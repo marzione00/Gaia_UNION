@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Più grande e più stupida
+::: problema Degrado delle reti molto profonde
 Prendi una rete di $20$ strati che riconosce bene le immagini, e aggiungine altri $36$. La rete più profonda può fare tutto ciò che faceva la prima: basta che gli strati nuovi copino il loro ingresso. Eppure nel $2015$, a parità di metodo, la rete di $56$ strati sbagliava di più, anche sulle immagini **già viste**. Com'è possibile?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un quinto in meno
+::: previsione Scala iniziale dei pesi e profondità
 Trenta strati con $\tanh$ ricevono pesi iniziali della larghezza giusta, e al primo strato arriva un gradiente di ampiezza $0{,}16$. Si ricomincia con pesi più stretti del $20\%$. Quanto vale ora il gradiente al primo strato?
 ( ) Circa $0{,}13$, il $20\%$ in meno.
 ( ) Circa $0{,}08$, la metà.
@@ -86,7 +86,7 @@ La **normalizzazione di lotto** fa lo stesso conto per ogni neurone, sugli esemp
 | normalizzazione | il volume, strato per strato | a ogni passo |
 | scorciatoia | una strada diretta per segnale e gradiente | sempre |
 
-::: approfondimento Il $2015$ delle immagini
+::: approfondimento Reti residuali, 2015
 La rete di $56$ strati peggiore di quella da $20$ apre l'articolo di Kaiming He, Xiangyu Zhang, Shaoqing Ren e Jian Sun che introdusse le scorciatoie. Con loro la profondità tornò a essere un vantaggio: una rete di $152$ strati vinse quell'anno la gara di riconoscimento ImageNet, con un errore del $3{,}57\%$ sulle prime cinque risposte. La normalizzazione di lotto è dello stesso anno, di Sergey Ioffe e Christian Szegedy. La stessa somma di ingresso e correzione si ritrova oggi in ogni rete che scrive testi.
 :::
 
@@ -108,7 +108,7 @@ Sono $2^L$ termini, uno per ogni scelta di blocchi attraversati. Il primo vale $
 
 ## Esempi svolti {#esempi}
 
-::: esempio La larghezza dei primi pesi
+::: esempio Deviazione iniziale per la rampa
 Uno strato ha $256$ ingressi e la rampa. Con quale deviazione si estraggono i pesi? Che cosa succede dopo $20$ strati se si usa invece $\tfrac1{16}$?
 
 **La scelta giusta.** $\sqrt{\tfrac2{256}}\approx 0{,}088$.
@@ -118,7 +118,7 @@ Uno strato ha $256$ ingressi e la rampa. Con quale deviazione si estraggono i pe
 **La lettura.** Fra $0{,}088$ e $0{,}0625$ c'è una differenza che a occhio sembra innocua. Moltiplicata per venti strati vale un fattore mille.
 :::
 
-::: esempio Normalizzare quattro valori
+::: esempio Normalizzazione di quattro valori
 Uno strato produce $2$, $4$, $6$, $8$. Che cosa ne fa la normalizzazione di strato, con $\gamma=1$ e $\beta=0$? E se tutti i valori fossero dieci volte più grandi?
 
 **Media e deviazione.** $\mu=5$, $s=\sqrt{\tfrac{9+1+1+9}4}=\sqrt5\approx 2{,}236$.
@@ -128,7 +128,7 @@ Uno strato produce $2$, $4$, $6$, $8$. Che cosa ne fa la normalizzazione di stra
 **Dieci volte tanto.** Media e deviazione crescono di dieci volte e il risultato è identico: il volume dell'ingresso è cancellato.
 :::
 
-::: esempio Togliere un blocco
+::: esempio Cammini di una rete residuale
 Una rete con scorciatoie ha $10$ blocchi. Quante strade ha dall'ingresso all'uscita? Quante ne restano se, a rete addestrata, si toglie un blocco? E in una rete senza scorciatoie?
 
 **Le strade.** Ogni blocco si attraversa oppure si salta: $2^{10}=1024$.
@@ -174,21 +174,21 @@ Ogni riga dà l'ampiezza del segnale dopo $10$, $20$, $30$ e $40$ strati. La pri
 
 ## Gli errori tipici {#errori}
 
-::: errore Scambiare il gradiente nullo per un minimo
+::: errore Gradiente nullo scambiato per minimo
 Una perdita ferma può voler dire che i primi strati ricevono un gradiente di $10^{-15}$. Si guarda l'ampiezza del gradiente **strato per strato**, prima di concludere che la rete ha imparato tutto.
 :::
 
-::: errore Lasciare acceso il dropout quando si usa la rete
+::: errore Dropout attivo in previsione
 Lo spegnimento casuale serve a imparare. Se resta acceso dopo, la stessa domanda riceve ogni volta una risposta diversa. Vale anche per la normalizzazione di lotto, che nell'uso si serve di medie già fissate.
 :::
 
-::: errore Sommare misure diverse
+::: errore Somma di dimensioni incompatibili
 La scorciatoia somma ingresso e uscita del blocco: devono avere la stessa forma. Quando un blocco cambia il numero dei valori, anche la scorciatoia ha bisogno di una piccola matrice che la adatti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quasi uno [base]
+::: esercizio Attenuazione del gradiente [base]
 Ogni strato moltiplica il gradiente per $0{,}9$. Quanto resta dopo $50$ strati? E se il fattore è $1{,}1$?
 >>> soluzione
 **Con $0{,}9$.** $0{,}9^{50}\approx 0{,}0052$.
@@ -196,7 +196,7 @@ Ogni strato moltiplica il gradiente per $0{,}9$. Quanto resta dopo $50$ strati? 
 **Con $1{,}1$.** $1{,}1^{50}\approx 117$. Fra i due casi c'è un rapporto di oltre ventimila.
 :::
 
-::: esercizio Neuroni spenti [base]
+::: esercizio Calcolo del dropout [base]
 Uno strato trasmette $(2,4,6)$ e si usa il dropout con $p=0{,}5$. Che cosa esce se si spegne soltanto il secondo? Quanto vale in media la somma delle tre uscite?
 >>> soluzione
 **Le uscite.** Chi resta si divide per $0{,}5$: $(4,0,12)$.
@@ -204,7 +204,7 @@ Uno strato trasmette $(2,4,6)$ e si usa il dropout con $p=0{,}5$. Che cosa esce 
 **In media** ogni uscita conserva il suo valore, quindi la somma vale $12$, come senza spegnere nulla.
 :::
 
-::: esercizio Quanti strati per sparire [medio]
+::: esercizio Attenuazione con inizializzazione inadatta [medio]
 Con la rampa e $\sigma^2=\tfrac1n$, dopo quanti strati l'ampiezza si riduce di mille volte? E con la logistica, contando un quarto per strato?
 >>> soluzione
 **La rampa.** Il quadrato medio si dimezza, quindi l'ampiezza si divide per $\sqrt2$: servono $\tfrac{\ln1000}{\ln\sqrt2}\approx 20$ strati.
@@ -212,7 +212,7 @@ Con la rampa e $\sigma^2=\tfrac1n$, dopo quanti strati l'ampiezza si riduce di m
 **La logistica.** $\tfrac{\ln1000}{\ln4}\approx 5$ strati. Ecco perché le reti profonde l'hanno abbandonata negli strati nascosti.
 :::
 
-::: esercizio Media e deviazione che spariscono [medio]
+::: esercizio Invarianza della normalizzazione di strato [medio]
 Mostra che la normalizzazione di strato dà lo stesso risultato per $z$ e per $cz+d$, con $c>0$. Che cosa significa per i pesi dello strato che precede? E perché allora si aggiungono $\gamma$ e $\beta$?
 >>> soluzione
 **Il conto.** La media diventa $c\mu+d$ e la deviazione $cs$: $\tfrac{cz_i+d-c\mu-d}{cs}=\tfrac{z_i-\mu}s$.
@@ -222,7 +222,7 @@ Mostra che la normalizzazione di strato dà lo stesso risultato per $z$ e per $c
 **Scala e quota.** Senza di loro ogni strato avrebbe per forza media $0$ e deviazione $1$. Così la rete può ritrovare la scala che le serve, con due numeri per neurone facili da imparare.
 :::
 
-::: esercizio La dose della correzione [avanzato]
+::: esercizio Scala dei blocchi residuali [avanzato]
 In una rete con $L$ blocchi a scorciatoia ogni correzione viene moltiplicata per $\tfrac1{\sqrt L}$ prima della somma. Se le derivate delle correzioni hanno media zero e varianza $1$, quanto può crescere l'ampiezza del gradiente, qualunque sia $L$? E senza quella dose?
 >>> soluzione
 **Con la dose** la varianza di ogni fattore è $\tfrac1L$, e il quadrato medio è $\big(1+\tfrac1L\big)^L$.
@@ -234,21 +234,21 @@ In una rete con $L$ blocchi a scorciatoia ogni correzione viene moltiplicata per
 
 ## Hai capito? {#domande}
 
-::: domanda La rete più profonda peggiora
+::: domanda Errore di addestramento e profondità
 Aggiungi venti strati e l'errore cresce **sui dati di addestramento**. Qual è la diagnosi giusta?
 (x) La discesa trova con fatica i pesi buoni. | Una soluzione buona almeno quanto la precedente esiste: basta che gli strati nuovi copino.
 ( ) Servono più dati. | Più dati aiutano sui casi nuovi, qui il problema è già sui visti.
 ( ) La rete ricorda a memoria. | In quel caso l'errore sui dati visti scenderebbe.
 :::
 
-::: domanda Perché la scorciatoia aiuta
+::: domanda Funzione della connessione residuale
 Che cosa garantisce la somma $a+F(a)$ quando i pesi di $F$ sono quasi nulli?
 ( ) Il blocco smette di imparare. | Il gradiente arriva, e i pesi di $F$ possono crescere se serve.
 ( ) Il blocco produce zero. | Produce il suo ingresso: copiare è diverso da tacere.
 (x) Segnale e gradiente passano quasi intatti. | Il fattore del ritorno è $1+F'$, vicino a uno.
 :::
 
-::: domanda La larghezza di partenza
+::: domanda Scala dei pesi e larghezza degli strati
 Raddoppi il numero di neuroni di ogni strato e lasci uguale la deviazione dei pesi iniziali. Che cosa succede al segnale, con molti strati?
 ( ) Nulla: ogni neurone lavora per conto suo. | Ogni neurone somma tutti quelli dello strato prima, e ora sono il doppio.
 (x) Cresce a ogni strato, fino a esplodere o a saturare. | Il quadrato medio si moltiplica per $n\sigma^2$, che è raddoppiato: la deviazione va ridotta di $\sqrt2$.

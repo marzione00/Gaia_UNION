@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The tower of Hanoi
+::: problema Tower of Hanoi
 Three pegs and a pile of discs with a hole, from the largest at the bottom to the smallest at the top. The pile has to be moved to another peg by moving one disc at a time, without ever placing a disc on a smaller one.
 
 With three discs seven moves are needed. How many with ten? With sixty-four? And how can we be sure that a method works with any number of discs, given that the trials we can make are always finite in number?
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One more disc
+::: previsione Growth of the number of moves
 With three discs the method takes seven moves. How many does it take with four?
 ( ) Eight: one more disc, one more move.
 ( ) Fourteen: twice as many.
@@ -112,7 +112,7 @@ The last part is a rare and precious kind of result: it concerns all possible me
 
 ## Worked examples {#esempi}
 
-::: esempio The greatest common divisor
+::: esempio Recursive Euclidean algorithm
 Euclid's algorithm computes the greatest common divisor with a single rule: $\gcd(a,b)=\gcd(b,\;a\bmod b)$, where $a\bmod b$ is the remainder of the division, and $\gcd(a,0)=a$. Prove that it is correct and apply it to $252$ and $105$.
 
 **The rule preserves the common divisors.** Let $a=qb+r$. A number that divides $b$ and $r$ also divides $qb+r=a$. A number that divides $a$ and $b$ also divides $a-qb=r$. The pairs $(a,b)$ and $(b,r)$ therefore have the same common divisors, and the same greatest one.
@@ -141,7 +141,7 @@ int main() {
 ```
 :::
 
-::: esempio How many comparisons binary search makes
+::: esempio Number of comparisons in binary search
 To look for a name in a sorted list we look in the middle: if the name comes earlier we carry on in the first half, if later in the second. How many comparisons are needed at most with $n$ names?
 
 **The recurrence.** One comparison leaves at most half of the list: $T(n)=T(n/2)+1$, with $T(1)=1$. For simplicity let $n=2^k$.
@@ -153,7 +153,7 @@ To look for a name in a sorted list we look in the middle: if the name comes ear
 **The numbers.** With a million names, a little less than $2^{20}=1\,048\,576$, about twenty comparisons are enough. Doubling the list adds one.
 :::
 
-::: esempio How much time we have left
+::: esempio Estimate of an exponential time
 The monks of the legend move one disc per second, without mistakes and without breaks. How long do they take with $64$ discs?
 
 **The moves.** $2^{64}-1=18\,446\,744\,073\,709\,551\,615$, about $1.84\cdot 10^{19}$.
@@ -165,21 +165,21 @@ The monks of the legend move one disc per second, without mistakes and without b
 
 ## Common mistakes {#errori}
 
-::: errore A step without a base
+::: errore Inductive step without a base case
 Consider the false statement “$n=n+1$ for every $n$”. The inductive step works: if $n=n+1$, adding one to both sides gives $n+1=n+2$. The base is missing, because $0=1$ is false. Without the base the step says only that, *if* the first case were true, the others would be too.
 :::
 
-::: errore Confusing number of calls and depth
+::: errore Number of calls confused with depth
 For the tower of Hanoi with $20$ discs the moves are more than a million, and the stack holds at most $21$ calls. A program may be extremely slow and use very little memory. The two quantities are computed separately: the first adds up the costs of the branches, the second looks only at the longest branch.
 :::
 
-::: errore “Two recursive calls, therefore exponential cost”
+::: errore Exponential cost inferred from two calls
 It depends on how much the problem shrinks. With two calls on $n-1$ the cost doubles at every level and there are $n$ levels: we reach $2^n$. With two calls on $n/2$ there are only $\log_2 n$ levels, and the total number of calls stays of the order of $n$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A recurrence to recognise [base]
+::: esercizio Recurrence of the triangular numbers [base]
 Compute $T(5)$ if $T(n)=T(n-1)+n$ and $T(0)=0$. Find a formula for $T(n)$.
 >>> soluzione
 **The first values.** $T(1)=1$, $T(2)=3$, $T(3)=6$, $T(4)=10$, $T(5)=15$.
@@ -189,7 +189,7 @@ Compute $T(5)$ if $T(n)=T(n-1)+n$ and $T(0)=0$. Find a formula for $T(n)$.
 **The formula.** It is the sum of the numbers from $1$ to $n$: $T(n)=\dfrac{n(n+1)}{2}$. For $n=5$ we have $\frac{5\cdot 6}{2}=15$.
 :::
 
-::: esercizio A sum by induction [base]
+::: esercizio Sum of powers by induction [base]
 Prove by induction that $1+2+4+\dots+2^n=2^{n+1}-1$ for every $n\ge 0$.
 >>> soluzione
 **The base.** For $n=0$ the sum is $1$ and the formula gives $2-1=1$.
@@ -199,7 +199,7 @@ Prove by induction that $1+2+4+\dots+2^n=2^{n+1}-1$ for every $n\ge 0$.
 **The step.** Add $2^{n+1}$ to both sides: the sum up to $2^{n+1}$ is $2^{n+1}-1+2^{n+1}=2\cdot 2^{n+1}-1=2^{n+2}-1$. This is the formula with $n+1$ in place of $n$.
 :::
 
-::: esercizio The calls of Fibonacci [medio]
+::: esercizio Number of calls for Fibonacci [medio]
 Let $C(n)$ be the number of calls opened to compute the Fibonacci number in place $n$, with $C(0)=C(1)=1$. Write the recurrence, compute $C(6)$ and verify that $C(n)=2F(n+1)-1$.
 >>> soluzione
 **The recurrence.** One call for itself, plus those of the two branches: $C(n)=1+C(n-1)+C(n-2)$.
@@ -211,7 +211,7 @@ Let $C(n)$ be the number of calls opened to compute the Fibonacci number in plac
 **The step.** If the formula holds for $n-1$ and $n-2$, then $C(n)=1+2F(n)-1+2F(n-1)-1=2\big(F(n)+F(n-1)\big)-1=2F(n+1)-1$. This is strong induction, because it uses two previous cases. For $n=6$: $2F(7)-1=2\cdot 13-1=25$.
 :::
 
-::: esercizio Fast power is correct [medio]
+::: esercizio Correctness of fast exponentiation [medio]
 A function computes $b^e$ like this: if $e=0$ it returns $1$; otherwise it computes $m=b^{\lfloor e/2\rfloor}$ with a recursive call and returns $m\cdot m$ if $e$ is even, $b\cdot m\cdot m$ if it is odd. Prove that it is correct and estimate the number of calls.
 >>> soluzione
 **The base.** $b^0=1$.
@@ -223,7 +223,7 @@ A function computes $b^e$ like this: if $e=0$ it returns $1$; otherwise it compu
 **An example.** For $e=1000$ they are $9+2=11$ calls, against the thousand multiplications of the direct procedure.
 :::
 
-::: esercizio Euclid is fast [avanzato]
+::: esercizio Complexity of Euclid's algorithm [avanzato]
 Prove that, if $a\ge b>0$, the remainder $r=a\bmod b$ satisfies $r<a/2$. Deduce how many calls are needed at most for numbers of about $300$ digits.
 >>> soluzione
 **First case, $b\le a/2$.** The remainder is less than the divisor: $r<b\le a/2$.
@@ -237,21 +237,21 @@ Prove that, if $a\ge b>0$, the remainder $r=a\bmod b$ satisfies $r<a/2$. Deduce 
 
 ## Did you get it? {#domande}
 
-::: domanda The induction hypothesis
+::: domanda Meaning of the inductive hypothesis
 In the step of a proof by induction the statement is supposed true for $n$. Why does the argument avoid going round in circles?
 ( ) Because the statement has already been checked by computer on many values. | Checks by computer stay outside the proof, which covers infinitely many cases.
 (x) Because one case is supposed true and a different one, the next, is proved. | The step establishes a link between neighbouring cases. It is the base, proved separately, that makes the first one true.
 ( ) Because for large $n$ the difference between $n$ and $n+1$ is negligible. | The step holds for every $n$ exactly, without approximations.
 :::
 
-::: domanda From code to recurrence
+::: domanda Recurrence of a function
 A function on a list of $n$ elements runs a loop over all the elements and then calls itself twice, on each of the two halves. Which recurrence describes it?
 ( ) $T(n)=2T(n-1)+c\,n$ | The calls concern half of the list: the argument is $n/2$.
 ( ) $T(n)=T(n/2)+c\,n$ | There are two calls, and their costs add up.
 (x) $T(n)=2T(n/2)+c\,n$ | Two problems half as large, plus work proportional to $n$. The solution grows like $n\log n$.
 :::
 
-::: domanda A disc a day
+::: domanda Lower bound for the tower of Hanoi
 A new method solves the tower of $n$ discs in $2^n-2$ moves, according to its author. What can we conclude?
 ( ) That it is slightly better than the recursive one. | The proof establishes that every method uses at least $2^n-1$ moves.
 (x) That it contains a mistake, even without reading it. | The minimum number of moves is $2^n-1$ for any method. One that uses fewer breaks the rules or leaves the tower incomplete.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The way back
+::: problema Return address
 A function that calculates the maximum of two numbers is called from a hundred different points of a program. Every time, once its work is done, it must return exactly to the point from which it was called. How does it know? And if the function calls another, which calls yet another, or if it calls itself?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many plates
+::: previsione Stack depth in a recursion
 A function calculates $n!$ by calling itself with $n-1$, down to $1$. Before every call it also places its own $n$. Starting from $n=4$, how many values are on the stack at the highest moment?
 ( ) $1$, because the function is only one.
 ( ) $4$
@@ -86,7 +86,7 @@ There is also an alignment rule: at the moment of every `call` the number in `rs
 - **Exit.** The result goes into `rax`, the local room is removed, the registers are taken back in **reverse** order, then `ret`.
 :::
 
-::: approfondimento When the note is rewritten
+::: approfondimento Overwriting of the return address
 The return address is in the same memory as the local variables. If a function copies a text into a local space of $64$ bytes without checking its length, a longer text goes on past the end and **rewrites the note**: at the moment of `ret` the program jumps where the text says. In November 1988 the first program that spread by itself over thousands of networked computers exploited, among others, a mistake of this kind. Today's defences are several: a secret value placed next to the address and checked before returning; the stack marked as an area from which executing instructions is forbidden; a second stack, kept by the processor, with the ways back alone. The first defence remains checking the length, and the more recent languages do it by themselves.
 :::
 
@@ -100,7 +100,7 @@ By induction on the depth of the nested calls. A function that calls nobody find
 
 ## Worked examples {#esempi}
 
-::: esempio A sum of squares
+::: esempio Function calling another function
 Write a function that receives $a$ in `rdi` and $b$ in `rsi` and returns $a^2+b^2$, calling `square` twice.
 
 **What must be put in a safe place.** After the first call $b$ and the first result are still needed. `square` may ruin `rsi` and `rax`. We use `rbx`, after saving it.
@@ -140,7 +140,7 @@ rax = 25
 
 The result is $25$, and the second line checks the politeness: if `rbx` had been ruined the sum would be another.
 
-::: esempio How far the stack goes down
+::: esempio Stack memory used
 A recursive function occupies $48$ bytes per call, return included. The typical room for the stack of a program is $8$ MiB. How deep can it go?
 
 **The count.** $8\cdot2^{20}/48\approx174\,000$ nested calls.
@@ -152,21 +152,21 @@ A recursive function occupies $48$ bytes per call, return included. The typical 
 
 ## Common mistakes {#errori}
 
-::: errore Taking the registers back in the wrong order
+::: errore Registers restored in the wrong order
 After `push rbx`, `push r12` we must write `pop r12`, `pop rbx`. With the same order the two values are exchanged, the function gives the right result, and it is the caller who goes wrong later.
 :::
 
-::: errore Leaving one plate too many
+::: errore Unbalanced stack
 A `push` without its `pop` makes `ret` find a datum in place of the address, and the program jumps to an arbitrary point. The mistake shows up far from its cause: counting the entries and the exits is the first check.
 :::
 
-::: errore Trusting a free register after a call
+::: errore Volatile register after a call
 A counter kept in `rcx` survives `square`, which leaves it alone. Replacing `square` with another function the loop goes mad. The agreement counts more than what is observed: if the register is in the list of the free ones, after a call it is to be considered lost.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Placing and taking back [base]
+::: esercizio Execution of `push` and `pop` [base]
 With `rax` $=1$ and `rbx` $=2$ we execute `push rax`, `push rbx`, `pop rax`, `pop rbx`. What do the registers contain? And by how much has `rsp` changed?
 >>> soluzione
 **The registers.** The first `pop` takes back the last one placed, $2$, and puts it into `rax`. The second puts $1$ into `rbx`: an exchange.
@@ -174,7 +174,7 @@ With `rax` $=1$ and `rbx` $=2$ we execute `push rax`, `push rbx`, `pop rax`, `po
 **The stack.** Two descents and two ascents of $8$: `rsp` is back as it was.
 :::
 
-::: esercizio Who saves what [base]
+::: esercizio Callee-saved registers [base]
 A function uses `rax`, `rcx`, `r12` and `r13` and calls nobody. Which registers must it save? In which does it find its two arguments?
 >>> soluzione
 **To be saved.** `r12` and `r13`, which must be returned as they were found. `rax` and `rcx` are free.
@@ -182,7 +182,7 @@ A function uses `rax`, `rcx`, `r12` and `r13` and calls nobody. Which registers 
 **The arguments.** In `rdi` and `rsi`.
 :::
 
-::: esercizio The maximum of three [medio]
+::: esercizio Maximum of three numbers with two calls [medio]
 The function `max` returns the larger of `rdi` and `rsi`. Write `max3`, which receives three numbers in `rdi`, `rsi`, `rdx` and calls it twice.
 >>> soluzione
 **What is needed afterwards.** The third number: `rdx` is a free register and must be put in a safe place.
@@ -192,7 +192,7 @@ The function `max` returns the larger of `rdi` and `rsi`. Write `max3`, which re
 **A saving.** The last two lines reduce to `jmp max`: it will return to the caller itself.
 :::
 
-::: esercizio The cost of Fibonacci [medio]
+::: esercizio Number of Fibonacci calls [medio]
 The function $F(n)$ returns $n$ if $n<2$, otherwise it calls $F(n-1)$ and $F(n-2)$ and adds. How many calls are needed in all for $F(5)$? How many frames are open together, at most? Why are the two numbers so different?
 >>> soluzione
 **The calls.** $C(0)=C(1)=1$ and $C(n)=1+C(n-1)+C(n-2)$: $3,5,9,15$. Hence $15$.
@@ -202,7 +202,7 @@ The function $F(n)$ returns $n$ if $n<2$, otherwise it calls $F(n-1)$ and $F(n-2
 **The reason.** The stack holds one path of the tree of calls, time travels them all. The first grows like $n$, the second like $1.618^n$.
 :::
 
-::: esercizio Removing recursion [avanzato]
+::: esercizio Tail-recursion elimination [avanzato]
 The function $p(n,r)$ returns $r$ if $n=0$, otherwise $p(n-1,\,n\cdot r)$. Prove that $p(n,1)=n!$, explain why its recursive call can be turned into a jump, and write the loop with $n$ in `rdi` and $r$ in `rax`. Why does the version $n!=n\cdot(n-1)!$ not lend itself?
 >>> soluzione
 **The value.** We prove $p(n,r)=n!\cdot r$ by induction: $p(0,r)=r$, and $p(n,r)=p(n-1,nr)=(n-1)!\cdot nr=n!\,r$. With $r=1$ we have $n!$.
@@ -216,21 +216,21 @@ The function $p(n,r)$ returns $r$ if $n=0$, otherwise $p(n-1,\,n\cdot r)$. Prove
 
 ## Did you get it? {#domande}
 
-::: domanda What `call` places
+::: domanda Value saved by `call`
 Which address ends up on the stack when `call f` is executed?
 (x) That of the instruction that follows `call`. | It is the point from which to resume.
 ( ) That of the function $f$. | That one is needed for jumping, and is in the instruction.
 ( ) That of `call` itself. | Returning there the function would be called for ever.
 :::
 
-::: domanda Why a stack
+::: domanda Rationale of the stack structure
 Why are return addresses kept in a stack, while a queue would be unsuitable?
 (x) Because the last function called is the first to finish. | The caller always waits for the called.
 ( ) Because the stack is faster to read. | They are the same memory, with the same speed.
 ( ) Because the functions are called in alphabetical order. | The order is decided by the program while it runs.
 :::
 
-::: domanda A register to be returned
+::: domanda Violation of the calling convention
 A function uses `rbx` without saving it, and its results are right. Who notices?
 ( ) The function itself, at the next call. | It starts from scratch, and it needs `rbx` only while working.
 ( ) The processor, which stops the program. | The processor ignores the agreement: it holds among those who write programs.

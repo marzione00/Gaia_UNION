@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twice the time
+::: problema Effect of more time
 Two teams receive the same computer. The first can use it for $n^2$ steps, the second for $n^3$. Is there a problem that the second solves and the first **never**, with no program, not even one that will be invented a hundred years from now? It seems obvious that there is. But how do you prove something about all future programs?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A certain border
+::: previsione Proved separations
 Which of these differences has been proved?
 ( ) $P\ne NP$.
 ( ) $P\ne PSPACE$.
@@ -87,7 +87,7 @@ Here is what is known, and what is still missing.
 | $P=PSPACE$? | open; thought not |
 | $L=P$? | open; thought not |
 
-::: approfondimento Why it is so hard to prove P different from NP
+::: approfondimento Relativisation
 One can try to use the diagonal. In $1975$ Theodore Baker, John Gill and Robert Solovay showed why on its own it fails. They imagined giving all computers an **oracle**, that is a box that answers a certain kind of question in one step. The diagonal works identically with any oracle. And yet there is an oracle with which P and NP become equal, and another with which they become different. An argument that holds in both worlds is blind to precisely this question. Twenty years later Alexander Razborov and Steven Rudich found a second obstacle for a whole family of methods on circuits. Knowing **which roads are closed** is one of the most instructive parts of this story.
 :::
 
@@ -104,7 +104,7 @@ $D$ takes exponential time, so its problem is in EXP. Suppose it is also in P: a
 
 ## Worked examples {#esempi}
 
-::: esempio Deducing a jump
+::: esempio Separations inferred from the hierarchy
 **What is known.** $L\subseteq P\subseteq NP\subseteq PSPACE$, and $L\ne PSPACE$.
 
 **The deduction.** If the three inclusions were all equalities, we would have $L=PSPACE$, which is false. So **at least one** of the three is strict.
@@ -112,7 +112,7 @@ $D$ takes exponential time, so its problem is in EXP. Suppose it is also in P: a
 **What remains open.** Which one. Almost everybody's favourite candidate is: all three.
 :::
 
-::: esempio A game that is truly hard
+::: esempio EXP-complete problem
 **The question.** Is there a **natural** problem known for certain to lie outside P?
 
 **The candidate.** Chess on an $n\times n$ board: given a position, who wins? In $1981$ Aviezri Fraenkel and David Lichtenstein proved that it is EXP-complete, that is that every problem of EXP reduces to it in polynomial time.
@@ -120,7 +120,7 @@ $D$ takes exponential time, so its problem is in EXP. Suppose it is also in P: a
 **The conclusion.** If it were in P, all of EXP would be in P, against the theorem. For enlarged chess, then, a polynomial method is impossible, with no need for conjectures. For the tour problem or for 3-SAT nobody yet knows how to write such a sentence.
 :::
 
-::: esempio A maze with few bookmarks
+::: esempio Reachability in little space
 **The problem.** In a directed graph with a million nodes, can we go from $a$ to $b$?
 
 **With breadth-first search.** We mark the nodes already seen: a million bits, and a few seconds.
@@ -178,21 +178,21 @@ With sixteen nodes the method of Savitch even asks for more memory than the sear
 
 ## Common mistakes {#errori}
 
-::: errore Reading an inclusion as a difference
+::: errore Inclusion read as strict inclusion
 $P\subseteq NP$ is an easy theorem, and leaves open the possibility that they are equal. The difference is written $\subsetneq$, and for many borders of the map nobody knows how to put it there.
 :::
 
-::: errore Using Savitch for time
+::: errore Savitch's theorem applied to time
 The theorem says that guessing saves little **memory**. The second half of the road reuses the cells of the first; for time this is impossible, and in fact the time of the method explodes.
 :::
 
-::: errore Saying "EXP is hard, so P differs from NP"
+::: errore Separation of P and NP inferred from EXP
 The jump between P and EXP could lie entirely between NP and PSPACE, or between PSPACE and EXP. Knowing that a staircase goes up does not say which step is high.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Consequences on the map [base]
+::: esercizio Consequences of $P=PSPACE$ [base]
 Suppose that tomorrow $P=PSPACE$ is proved. Which other classes coincide with P? Which difference remains certain?
 >>> soluzione
 **They coincide.** NP, BPP and coNP lie between P and PSPACE, so they would all be equal to P.
@@ -200,7 +200,7 @@ Suppose that tomorrow $P=PSPACE$ is proved. Which other classes coincide with P?
 **What remains certain.** $P\ne EXP$, hence also $PSPACE\ne EXP$. And $L\ne PSPACE$ would give $L\ne P$.
 :::
 
-::: esercizio When the exponential wins [base]
+::: esercizio Comparison of polynomial and exponential [base]
 Find the smallest $n_0$ such that $n^{10}<2^n$ for every $n\ge n_0$. Hint: compare $10\log_2n$ with $n$.
 >>> soluzione
 **The condition.** $10\log_2 n<n$.
@@ -208,7 +208,7 @@ Find the smallest $n_0$ such that $n^{10}<2^n$ for every $n\ge n_0$. Hint: compa
 **The trials.** For $n=58$: $58.58>58$. For $n=59$: $58.83<59$. From there on $n$ grows faster than $10\log_2n$: $n_0=59$.
 :::
 
-::: esercizio Half-way, by hand [medio]
+::: esercizio Execution of Savitch's method [medio]
 In the graph $1\to2\to3\to4\to5$ compute $\text{goes}(1,5,2)$. Which half-way points succeed at every level? How many situations are remembered at the worst moment?
 >>> soluzione
 **First level.** We need $\text{goes}(1,m,1)$ and $\text{goes}(m,5,1)$, that is at most two steps on each side: only $m=3$.
@@ -218,7 +218,7 @@ In the graph $1\to2\to3\to4\to5$ compute $\text{goes}(1,5,2)$. Which half-way po
 **The memory.** Three open levels ($k=2,1,0$): at most $(1,5)$ with $m=3$, then a pair with its $m$, then the last pair. Never both halves together.
 :::
 
-::: esercizio Another road to P different from NP [medio]
+::: esercizio Relation between NP and coNP [medio]
 coNP gathers the problems in which it is the **no** that has a short certificate. Prove that, if $NP\ne coNP$, then $P\ne NP$.
 >>> soluzione
 **P is symmetric.** If an algorithm decides a problem, swapping the two answers it decides the opposite problem, in the same time.
@@ -226,7 +226,7 @@ coNP gathers the problems in which it is the **no** that has a short certificate
 **The converse.** If $P=NP$, NP too would be symmetric, that is $NP=coNP$. Read backwards, it is the claim. $\square$
 :::
 
-::: esercizio Lengthening the inputs [avanzato]
+::: esercizio Padding argument [avanzato]
 Let NEXP be the class with certificates and checking in time $2^{n^c}$. Prove that, if $P=NP$, then $EXP=NEXP$. Hint: add $2^{n^c}$ zeros to the input.
 >>> soluzione
 **The padded input.** Let $A\in NEXP$ with time $2^{n^c}$, and $A'$ the set of the words "$x$ followed by $2^{\lvert x\rvert^c}$ zeros" with $x\in A$. With respect to the new length $N>2^{n^c}$, the check of $A$ is polynomial: $A'\in NP$.
@@ -238,21 +238,21 @@ Let NEXP be the class with certificates and checking in time $2^{n^c}$. Prove th
 
 ## Did you get it? {#domande}
 
-::: domanda Why more time is needed
+::: domanda Cost of the diagonal simulation
 In the proof of $P\ne EXP$, why does $D$ need a time larger than that of the programs it contradicts?
 ( ) Because it must try all the certificates. | There are no certificates here.
 (x) Because it must simulate them to the end before answering the opposite. | If time runs out first, the contradiction is lost.
 ( ) Because its code is longer. | The length of the code matters little.
 :::
 
-::: domanda At least one
+::: domanda Consequences of the separation of P and EXP
 From $P\ne EXP$ and the inclusions it follows that
 ( ) $PSPACE\ne EXP$. | It is possible, and remains to be proved.
 (x) at least one of $P\subseteq NP$, $NP\subseteq PSPACE$, $PSPACE\subseteq EXP$ is strict. | Otherwise P and EXP would coincide.
 ( ) $P\ne NP$. | The jump could be higher up.
 :::
 
-::: domanda Savitch's secret
+::: domanda Memory saving in Savitch's method
 Why does Savitch's method use little memory?
 (x) Because the two halves of the path are checked one after the other, in the same cells. | At every level only the half-way point is added.
 ( ) Because it marks the nodes already visited. | Marking them would cost one bit per node.

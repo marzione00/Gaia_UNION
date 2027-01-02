@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un secchio vuoto
+::: problema Svuotamento di un secchio e unicità
 Trovate un secchio con un foro sul fondo, vuoto. Da quanto tempo ha finito di perdere acqua? Può essersi svuotato un minuto fa oppure ieri: dal presente è impossibile saperlo. La legge dello svuotamento è un'equazione differenziale, $y'=-\sqrt y$, e guardata all'indietro ha molte soluzioni che passano per lo stesso punto. Quando possiamo essere certi che una legge e uno stato iniziale fissino un solo destino?
 :::
 
@@ -31,7 +31,7 @@ Il paragone con le strade ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due equazioni quasi uguali
+::: previsione Esplosione in tempo finito
 $y'=y$ e $y'=y^2$, entrambe con $y(0)=1$. La prima dà $e^x$. Che cosa fa la seconda in $x=1$?
 ( ) vale $e^2$
 ( ) vale $2$
@@ -85,7 +85,7 @@ Le soluzioni di un'equazione lineare omogenea di ordine $n$, con coefficienti co
 | $y'=y^2$ | no | sì | no |
 | $y'=2\sqrt y$ | no | no, da $y_0=0$ | sì |
 
-::: approfondimento Determinato e imprevedibile
+::: approfondimento Determinismo e imprevedibilità
 Laplace scrisse nel 1814 che un'intelligenza capace di conoscere le posizioni e le velocità di tutti i corpi avrebbe davanti agli occhi il futuro come il passato. È il teorema di unicità trasformato in filosofia. Manca un dettaglio: due stati quasi uguali restano distinti, e nulla vieta che si allontanino in fretta. Nel 1961 il meteorologo Edward Lorenz fece ripartire una simulazione scrivendo $0{,}506$ al posto di $0{,}506127$; dopo un paio di mesi simulati il tempo era completamente diverso. Il sistema è determinato, e la previsione a lungo termine è impossibile, perché ogni errore si moltiplica a intervalli regolari. Si chiama caos, e convive senza contraddizione con l'unicità.
 :::
 
@@ -101,7 +101,7 @@ La funzione $u\,e^{-2Lx}$ parte da zero e può soltanto calare, restando positiv
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il secchio e il suo passato
+::: esempio Soluzioni multiple della legge di Torricelli
 Il livello segue $y'=-\sqrt y$. Trovare tutte le storie che portano a $y(0)=0$.
 
 **Una famiglia.** Per $c\le0$ si ponga $y=\left(\tfrac{c-x}2\right)^2$ per $x\le c$ e $y=0$ dopo. Derivando, $y'=-\tfrac{c-x}2=-\sqrt y$.
@@ -111,7 +111,7 @@ Il livello segue $y'=-\sqrt y$. Trovare tutte le storie che portano a $y(0)=0$.
 **Il futuro.** In avanti, da $y_0>0$, la soluzione è una sola: finché $y>0$ il teorema vale. L'unicità manca nel punto in cui la derivata di $\sqrt y$ è infinita.
 :::
 
-::: esempio Comporre invece di risolvere
+::: esempio Combinazione di soluzioni fondamentali
 $y''+y=0$. Trovare la soluzione con $y(0)=2$ e $y'(0)=-3$.
 
 **Due soluzioni.** $\cos x$ e $\sin x$ vanno bene entrambe, e nessuna è multipla dell'altra: formano una base.
@@ -149,21 +149,21 @@ Ogni giro aggiunge un termine della serie di $e^x$. La stessa procedura funziona
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere «non so scriverla» con «non esiste»
+::: errore Esistenza confusa con espressione esplicita
 $y'=e^{-x^2}+\sin y$ è priva di una soluzione in formula. Il teorema assicura che c'è ed è unica, e un metodo numerico la calcola con la precisione voluta.
 :::
 
-::: errore Sommare soluzioni di un'equazione completa
+::: errore Sovrapposizione per un'equazione completa
 Se $y_1$ e $y_2$ risolvono $y'+y=1$, la loro somma risolve $y'+y=2$. La sovrapposizione vale per l'omogenea; nella completa si sommano una particolare e un'omogenea.
 :::
 
-::: errore Simulare oltre l'esplosione
+::: errore Simulazione oltre l'esplosione
 Con passo $h=0{,}1$ Eulero attraversa $x=1$ in $y'=y^2$, $y(0)=1$ e restituisce un numero finito in $x=1{,}1$. È privo di significato: la soluzione è finita prima. Quando i valori crescono molto, si dimezza il passo e si confronta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il teorema si applica? [base]
+::: esercizio Verifica delle ipotesi del teorema [base]
 Di' se il teorema garantisce esistenza e unicità per $y'=\sqrt[3]{y}$ da $y(0)=0$, per $y'=x\,y^2$ da $y(0)=5$, per $y'=\tfrac yx$ da $y(0)=1$.
 >>> soluzione
 **La prima.** La funzione è continua e la derivata rispetto a $y$ è infinita in $0$: esistenza sì, unicità senza garanzia.
@@ -173,7 +173,7 @@ Di' se il teorema garantisce esistenza e unicità per $y'=\sqrt[3]{y}$ da $y(0)=
 **La terza.** In $x=0$ la funzione è indefinita, e il teorema tace. In effetti le soluzioni $y=Cx$ passano tutte per l'origine e nessuna per $(0,1)$.
 :::
 
-::: esercizio Da secondo ordine a sistema [base]
+::: esercizio Riduzione a un sistema del primo ordine [base]
 Scrivi come sistema $x''+0{,}2x'+4x=\cos t$ e indica lo stato iniziale di un corpo fermo in $x=1$.
 >>> soluzione
 **Il sistema.** $x'=v$, $v'=\cos t-0{,}2v-4x$.
@@ -181,7 +181,7 @@ Scrivi come sistema $x''+0{,}2x'+4x=\cos t$ e indica lo stato iniziale di un cor
 **Lo stato.** $(x,v)=(1,0)$. In questa forma ogni metodo del primo ordine si applica senza modifiche.
 :::
 
-::: esercizio Il momento dell'esplosione [medio]
+::: esercizio Tempo di esplosione [medio]
 Verifica che $y=\tfrac{y_0}{1-y_0x}$ risolve $y'=y^2$ con $y(0)=y_0$. Per quali $y_0$ la soluzione vive per ogni $x\ge0$?
 >>> soluzione
 **La verifica.** $y'=\tfrac{y_0^2}{(1-y_0x)^2}=y^2$, e $y(0)=y_0$.
@@ -191,7 +191,7 @@ Verifica che $y=\tfrac{y_0}{1-y_0x}$ risolve $y'=y^2$ con $y(0)=y_0$. Per quali 
 **La risposta.** Per $y_0\le0$ la soluzione vive per sempre, e tende a zero dal basso.
 :::
 
-::: esercizio Una particolare e tutte le altre [medio]
+::: esercizio Soluzione particolare e soluzione generale [medio]
 Verifica che $y_p=x-1$ risolve $y'+y=x$ e scrivi tutte le soluzioni. Che cosa hanno in comune per $x$ grande?
 >>> soluzione
 **La particolare.** $1+(x-1)=x$.
@@ -201,7 +201,7 @@ Verifica che $y_p=x-1$ risolve $y'+y=x$ e scrivi tutte le soluzioni. Che cosa ha
 **Per $x$ grande.** Il termine con $C$ svanisce e tutte si appoggiano alla retta $x-1$: la condizione iniziale viene dimenticata.
 :::
 
-::: esercizio Quanto si allontanano due storie [avanzato]
+::: esercizio Disuguaglianza di Grönwall [avanzato]
 Due soluzioni di $y'=f(x,y)$ con $\left|\tfrac{\partial f}{\partial y}\right|\le L$ partono a distanza $\delta$. Mostra che dopo un tempo $x$ distano al massimo $\delta\,e^{Lx}$. Se $L=1$ e l'errore iniziale è $10^{-6}$, fino a quando la previsione ha errore sotto $0{,}1$?
 >>> soluzione
 **La stessa disuguaglianza.** Con $u=(y-z)^2$ si ha $u'\le2Lu$, quindi $u\,e^{-2Lx}$ decresce e $u(x)\le\delta^2e^{2Lx}$.
@@ -213,21 +213,21 @@ Due soluzioni di $y'=f(x,y)$ con $\left|\tfrac{\partial f}{\partial y}\right|\le
 
 ## Hai capito? {#domande}
 
-::: domanda Curve che si incrociano
+::: domanda Intersezione fra curve integrali
 Due soluzioni della stessa equazione del primo ordine, con $f$ regolare, hanno i grafici che si incrociano in un punto. Allora:
 ( ) Una delle due è sbagliata per forza di segno. | Il segno è irrilevante: conta che passino per lo stesso punto.
 (x) Sono la stessa soluzione. | Da quel punto ne parte una sola, in avanti e all'indietro.
 ( ) È normale, come per due moti di un pendolo. | Il pendolo ha un'equazione del secondo ordine: lì conta anche la velocità.
 :::
 
-::: domanda Che cosa promette il teorema
+::: domanda Carattere locale del teorema
 $f$ è regolare in tutto il piano. Il teorema garantisce che la soluzione da $(0,1)$:
 ( ) Esiste per ogni $x$. | $y'=y^2$ è regolare ovunque ed esplode in $x=1$.
 ( ) Si può scrivere con una formula. | Esistenza e formula sono cose diverse.
 (x) Esiste ed è unica su un intervallo attorno a $0$. | La lunghezza dell'intervallo dipende dal caso.
 :::
 
-::: domanda La somma di due soluzioni
+::: domanda Linearità e principio di sovrapposizione
 Per quale equazione la somma di due soluzioni è ancora una soluzione?
 ( ) $y'=y^2$ | $(y_1+y_2)^2$ contiene il doppio prodotto: la legge è priva di linearità.
 (x) $y''+x\,y=0$ | È lineare e omogenea; il coefficiente $x$ può variare liberamente.

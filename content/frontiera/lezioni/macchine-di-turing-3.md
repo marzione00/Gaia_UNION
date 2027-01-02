@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una macchina per ogni lavoro?
+::: problema Esistenza di una macchina universale
 Un frullatore frulla, un ferro stira. Una [macchina di Turing](unit:macchine-di-turing-1) che somma sa soltanto sommare: per moltiplicare se ne costruisce un'altra, con un'altra tabella. Il telefono che hai in tasca fa la calcolatrice, la mappa, il pianoforte, e i circuiti restano gli stessi. Come può una macchina, costruita una volta sola, fare il lavoro di tutte, comprese quelle che nessuno ha ancora pensato?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Correggere un carattere
+::: previsione Programma come dato modificabile
 La macchina qui sotto è scritta come testo e somma due numeri di trattini. Nella seconda riga cambiamo soltanto il simbolo scritto al posto del $+$: da `1` a `_`. Che cosa lascia sul nastro con `111+11`?
 ( ) Ancora cinque trattini.
 (x) Quattro trattini, con un buco in mezzo.
@@ -76,7 +76,7 @@ Tutto ciò che si può calcolare seguendo un procedimento preciso, passo dopo pa
 | $U$ | processore, oppure interprete |
 | cambiare $\langle M\rangle$ | installare un programma |
 
-::: approfondimento Cinquantadue minuti a Manchester
+::: approfondimento Primo programma memorizzato
 Per far cambiare lavoro ai primi calcolatori elettronici si spostavano cavi e interruttori, per giorni. Nel $1945$ John von Neumann, che conosceva l'articolo di Turing, descrisse una macchina in cui istruzioni e dati stanno nella stessa memoria; Turing ne progettò una sua pochi mesi dopo. Il $21$ giugno $1948$, a Manchester, un prototipo con una memoria di $32$ parole eseguì il primo programma mai conservato in una memoria elettronica: cercava il più grande divisore di $2^{18}$ provando tutti i numeri dall'alto in basso. Rispose $131\,072$ dopo $52$ minuti e tre milioni e mezzo di operazioni. Il programma, scritto da Tom Kilburn, era lungo diciassette istruzioni.
 :::
 
@@ -96,7 +96,7 @@ Costruiamo $U$ con tre nastri, che si possono poi [ridurre a uno](unit:macchine-
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una macchina scritta come numero
+::: esempio Codifica numerica di una macchina
 **Le cifre.** Usiamo $1$ per dare i numeri in trattini e $0$ come separatore. Stati $q_1,q_2,\dots$; simboli $a_1=\sqcup$, $a_2=1$; mosse $m_1=\leftarrow$, $m_2=\rightarrow$, $m_3=\cdot$.
 
 **Una riga.** $\delta(q_1,a_2)=(q_2,a_1,m_2)$ diventa $1\,0\,11\,0\,11\,0\,1\,0\,11$.
@@ -148,21 +148,21 @@ La funzione è scritta una volta, e i lavori arrivano come dati; la seconda macc
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire che la tesi di Church e Turing è un teorema
+::: errore Tesi di Church e Turing intesa come teorema
 Il teorema è l'esistenza di $U$, e si dimostra. La tesi collega una definizione alla nostra idea di procedimento, e si sostiene con l'esperienza.
 :::
 
-::: errore Credere che la macchina universale sappia che cosa farà l'altra
+::: errore Previsione attribuita alla macchina universale
 $U$ esegue, un passo dopo l'altro. Se $M$ lavora per sempre, $U$ resta al lavoro insieme a lei, senza scoprirlo.
 :::
 
-::: errore Confondere potenza e velocità
+::: errore Potenza di calcolo confusa con velocità
 Un telefono e un supercalcolatore, con memoria sufficiente, risolvono gli stessi problemi. Cambia il tempo, a volte di un fattore di miliardi, e nella pratica conta moltissimo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere una codifica [base]
+::: esercizio Decodifica di una riga di tabella [base]
 Con le convenzioni dell'esempio, quale riga di tabella è $11\,0\,1\,0\,1\,0\,11\,0\,1$?
 >>> soluzione
 **I cinque numeri.** $2,1,1,2,1$.
@@ -170,7 +170,7 @@ Con le convenzioni dell'esempio, quale riga di tabella è $11\,0\,1\,0\,1\,0\,11
 **La riga.** $\delta(q_2,a_1)=(q_1,a_2,m_1)$: nello stato $q_2$, su una casella vuota, scrive $1$, va a sinistra e passa a $q_1$.
 :::
 
-::: esercizio Che cosa fa questa macchina [base]
+::: esercizio Analisi di una macchina assegnata [base]
 Nel formato del programma: `A11>B B11>A A__=H`. Su quali ingressi di soli $1$ si ferma nello stato `H`? E sugli altri?
 >>> soluzione
 **Lunghezza pari.** Passa da `A` a `B` a ogni trattino; se ne trova un numero pari arriva in fondo nello stato `A`, e va in `H`.
@@ -178,7 +178,7 @@ Nel formato del programma: `A11>B B11>A A__=H`. Su quali ingressi di soli $1$ si
 **Lunghezza dispari.** Arriva in fondo in `B`, dove manca una riga per la casella vuota: si ferma lì. Letta così, `H` vuol dire sì e `B` no.
 :::
 
-::: esercizio Quante macchine in un chilobyte [medio]
+::: esercizio Numero di programmi di lunghezza limitata [medio]
 Quanti testi di al più $1000$ caratteri si possono scrivere con $100$ simboli? Quante macchine diverse, al massimo, hanno una codifica così corta? Perché ne segue che certe parole di $10\,000$ cifre binarie non sono prodotte da nessuna macchina così corta, a partire dal nastro vuoto?
 >>> soluzione
 **I testi.** Meno di $101^{1000}$, contando il carattere «vuoto» per le lunghezze minori: circa $10^{2004}$.
@@ -188,7 +188,7 @@ Quanti testi di al più $1000$ caratteri si possono scrivere con $100$ simboli? 
 **Il conto.** Ogni macchina produce al più una parola: non bastano. Quasi tutte le parole lunghe sono **incomprimibili**, e nessun programma corto le genera.
 :::
 
-::: esercizio Interpretare un interprete [medio]
+::: esercizio Composizione di interpreti [medio]
 $U$ esegue $M$ rallentandola di un fattore $20$. Che cosa succede dando a $U$ la codifica di $U$ con la codifica di $M$ e un ingresso? Quanto costa? Dove hai già visto qualcosa di simile?
 >>> soluzione
 **Il risultato.** $U(\langle U,\langle M,w\rangle\rangle)=U(\langle M,w\rangle)=M(w)$: la risposta è la stessa.
@@ -198,7 +198,7 @@ $U$ esegue $M$ rallentandola di un fattore $20$. Che cosa succede dando a $U$ la
 **Nella vita di ogni giorno.** Un programma Python è eseguito dall'interprete, che è un programma eseguito dal processore, a volte dentro una macchina virtuale: strati di macchine universali.
 :::
 
-::: esercizio Un programma che stampa sé stesso [avanzato]
+::: esercizio Programma che stampa sé stesso [avanzato]
 Scrivi un programma che stampi esattamente il proprio testo, senza leggere file. Suggerimento: dividi il lavoro fra una parte «dati» e una parte che usa i dati **due** volte. Che cosa dice sulle macchine di Turing?
 >>> soluzione
 **L'ostacolo.** Un `print("...")` dovrebbe contenere sé stesso fra le virgolette, e sarebbe senza fine.
@@ -210,21 +210,21 @@ Scrivi un programma che stampi esattamente il proprio testo, senza leggere file.
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa riceve la macchina universale
+::: domanda Ingresso della macchina universale
 Per eseguire la macchina $M$ sull'ingresso $w$, che cosa c'è sul nastro di $U$?
 (x) La tabella di $M$ scritta come parola, e $w$. | La macchina da imitare arriva come un dato.
 ( ) La risposta di $M$, da controllare. | È ciò che $U$ deve ancora scoprire.
 ( ) Soltanto $w$: $U$ conosce già tutte le macchine. | $U$ ha una tabella finita, e le macchine sono infinite.
 :::
 
-::: domanda Il numero di stati
+::: domanda Simulazione di macchine con molti stati
 $M$ ha un milione di stati, $U$ ne ha qualche centinaio. Come fa $U$ a seguirla?
 ( ) Raggruppa gli stati di $M$ in poche classi. | Perderebbe informazioni, e la risposta potrebbe cambiare.
 ( ) È impossibile: per questo serve una $U$ diversa per ogni taglia. | Una sola basta, ed è il punto del teorema.
 (x) Tiene sul nastro il numero dello stato, e lo confronta cifra per cifra. | Ciò che cresce sta sul nastro.
 :::
 
-::: domanda Che cosa smentirebbe la tesi
+::: domanda Confutazione possibile della tesi
 Quale scoperta metterebbe in crisi la tesi di Church e Turing?
 ( ) Un problema che nessuno sa risolvere. | Che manchi un metodo è compatibile con la tesi.
 (x) Un procedimento chiaro e ripetibile che risolve un problema impossibile per ogni macchina di Turing. | Sarebbe un calcolo fuori dalla definizione.

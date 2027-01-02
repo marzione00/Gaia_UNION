@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto dura il tragitto
+::: problema Stima per intervallo di una durata media
 Per otto mattine misuri il tempo del tuo tragitto: $31,28,34,30,27,33,29,36$ minuti. La media è $31$. Un'altra settimana darebbe una media un po' diversa. Vuoi scrivere un tratto, da un minimo a un massimo, che contenga la durata media vera, e vuoi poter dire quanto spesso un tratto costruito così ci riesce.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Cento reti
+::: previsione Copertura di cento intervalli
 Si lanciano cento reti al $95\%$, ognuna con un campione nuovo. Che cosa ti aspetti di vedere?
 ( ) Esattamente cinque mancano il bersaglio.
 ( ) Tutte lo prendono: il $95\%$ riguarda quanto ci arrivano vicino.
@@ -77,7 +77,7 @@ $$P\Big(\parte{r}{\bar X-1{,}96\tfrac\sigma{\sqrt n}}\le\parte{v}{\mu}\le\parte{
 
 Il $95\%$ è una consuetudine. Un livello più alto conviene quando mancare il valore vero costa caro, uno più basso quando serve soltanto un'idea.
 
-::: approfondimento Una parola sotto accusa
+::: approfondimento Jerzy Neyman e la confidenza
 Nel $1934$ il matematico polacco Jerzy Neyman presentò a Londra un nuovo modo di costruire intervalli e li chiamò «di confidenza». Alla fine della riunione l'economista Arthur Bowley, che doveva ringraziarlo, si chiese ad alta voce se quella «confidence» fosse un «confidence trick», in inglese una truffa. Il dubbio era serio: la frase «il parametro sta qui con probabilità $95\%$» era proprio ciò che tutti avrebbero voluto dire, e la costruzione di Neyman parlava d'altro, cioè di quanto spesso funziona il metodo. Novant'anni dopo l'equivoco è ancora il più comune della statistica.
 :::
 
@@ -91,7 +91,7 @@ Nel $1934$ il matematico polacco Jerzy Neyman presentò a Londra un nuovo modo d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una bilancia conosciuta
+::: esempio Intervallo con varianza nota
 Una bilancia ha errori a campana con deviazione $\sigma=2$ grammi, misurata in anni di uso. Quattro pesate di un pacco danno in media $503$ grammi. Trovare l'intervallo al $95\%$. Quante pesate servono per una rete larga in tutto $2$ grammi?
 
 **L'intervallo.** L'errore standard è $\tfrac2{\sqrt4}=1$: $503\pm 1{,}96$, da $501{,}04$ a $504{,}96$.
@@ -99,7 +99,7 @@ Una bilancia ha errori a campana con deviazione $\sigma=2$ grammi, misurata in a
 **Le pesate.** Serve $1{,}96\cdot\tfrac2{\sqrt n}\le 1$, cioè $n\ge 15{,}4$: sedici pesate.
 :::
 
-::: esempio Venti intervalli in un rapporto
+::: esempio Errori attesi in venti intervalli
 Un rapporto contiene venti intervalli al $95\%$, calcolati su dati indipendenti. Con quale probabilità contengono tutti il loro valore vero?
 
 **Il conto.** $0{,}95^{20}\approx 0{,}36$.
@@ -133,21 +133,21 @@ La seconda colonna è la larghezza della rete, la terza la frequenza dei success
 
 ## Gli errori tipici {#errori}
 
-::: errore «Il valore vero sta qui con probabilità 95%»
+::: errore Confidenza letta come probabilità del parametro
 Dopo aver visto i dati, l'intervallo contiene il valore vero oppure lo manca. Il $95\%$ è la frequenza con cui il metodo riesce. Per una probabilità sul parametro serve un'opinione di partenza, come nell'aggiornamento della [lezione sulle stime](unit:stima-4).
 :::
 
-::: errore Credere che contenga il 95% dei dati
+::: errore Intervallo riferito ai singoli dati
 L'intervallo per la media si stringe quanto si vuole aumentando $n$. I dati restano sparsi come prima. Con mille mattine la media è nota entro pochi secondi, e il tragitto di domani è incerto quanto oggi.
 :::
 
-::: errore Aspettarsi che un nuovo studio cada nell'intervallo
+::: errore Intervallo riferito a una replica
 La media di una replica cade nel vecchio intervallo al $95\%$ circa $83$ volte su $100$: sia la prima sia la seconda media oscillano, e la loro distanza ha un errore più grande di $\sqrt2$ volte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Bottiglie d'acqua [base]
+::: esercizio Intervallo e numerosità per una media [base]
 Una macchina riempie bottiglie con deviazione nota $\sigma=6$ millilitri. In $36$ bottiglie la media è $498$. Scrivi gli intervalli al $90\%$ e al $99\%$. Il valore $500$ è dentro?
 >>> soluzione
 **L'errore standard.** $\tfrac6{\sqrt{36}}=1$.
@@ -155,7 +155,7 @@ Una macchina riempie bottiglie con deviazione nota $\sigma=6$ millilitri. In $36
 **Gli intervalli.** Al $90\%$: da $496{,}36$ a $499{,}65$, e $500$ è fuori. Al $99\%$: da $495{,}42$ a $500{,}58$, e $500$ è dentro.
 :::
 
-::: esercizio Vero o falso [base]
+::: esercizio Affermazioni corrette su un intervallo [base]
 Un intervallo al $95\%$ per l'altezza media degli iscritti a un corso è $[168,172]$. Quali frasi sono corrette? (a) Il $95\%$ degli iscritti è alto fra $168$ e $172$. (b) Un metodo che riesce $95$ volte su $100$ ha prodotto questo tratto. (c) Raddoppiando gli iscritti misurati la larghezza si dimezza.
 >>> soluzione
 **La prima.** Falsa: riguarda la media, e le singole altezze sono molto più sparse.
@@ -165,7 +165,7 @@ Un intervallo al $95\%$ per l'altezza media degli iscritti a un corso è $[168,1
 **La terza.** Falsa: la larghezza si divide per $\sqrt2\approx 1{,}41$.
 :::
 
-::: esercizio Un intervallo da un solo lato [medio]
+::: esercizio Limite di confidenza unilaterale [medio]
 Di un cavo interessa soltanto che sia abbastanza resistente. Con $\sigma=4$, $n=16$ e media $52$ costruisci un limite inferiore: un numero $A$ con $P(A\le\mu)=0{,}95$. Perché è più alto dell'estremo sinistro dell'intervallo a due lati?
 >>> soluzione
 **Il pivot.** $P(Z\le 1{,}645)=0{,}95$ equivale a $P\big(\mu\ge\bar X-1{,}645\tfrac\sigma{\sqrt n}\big)=0{,}95$.
@@ -175,7 +175,7 @@ Di un cavo interessa soltanto che sia abbastanza resistente. Con $\sigma=4$, $n=
 **Il confronto.** A due lati l'estremo è $50{,}04$. Rinunciando a dire qualcosa sul massimo, tutto il $5\%$ di errore si spende da una parte sola.
 :::
 
-::: esercizio La replica [medio]
+::: esercizio Probabilità di cattura di una replica [medio]
 Verifica il numero $83\%$ degli errori comuni. Due medie indipendenti hanno lo stesso errore standard $s$ noto. Con quale probabilità la seconda cade in $\bar X_1\pm 1{,}96\,s$?
 >>> soluzione
 **La distanza.** $\bar X_2-\bar X_1$ ha media zero e deviazione $s\sqrt2$.
@@ -183,7 +183,7 @@ Verifica il numero $83\%$ degli errori comuni. Due medie indipendenti hanno lo s
 **La probabilità.** $P\big(|Z|\le\tfrac{1{,}96}{\sqrt2}\big)=P(|Z|\le 1{,}386)\approx 0{,}834$.
 :::
 
-::: esercizio Il pivot del massimo [avanzato]
+::: esercizio Intervallo per il massimo di una legge uniforme [avanzato]
 $X_1,\dots,X_n$ sono uniformi fra $0$ e $\theta$ e $M$ è il più grande. Mostra che $\tfrac M\theta$ è un pivot e costruisci un intervallo al $95\%$ per $\theta$ che parta da $M$. Applicalo a $n=4$, $M=60$.
 >>> soluzione
 **La legge.** $P\big(\tfrac M\theta\le u\big)=u^n$ per $0\le u\le 1$: tutti i dati devono stare sotto $u\theta$. Il parametro è sparito, quindi è un pivot.
@@ -195,21 +195,21 @@ $X_1,\dots,X_n$ sono uniformi fra $0$ e $\theta$ e $M$ è il più grande. Mostra
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si ripete
+::: domanda Oggetto della confidenza
 Nella frase «confidenza del $95\%$», a che cosa si riferisce il $95\%$?
 (x) Alla quota di campioni per cui il metodo produce un intervallo che contiene il valore vero. | È la frequenza con cui il lancio riesce.
 ( ) Alla quota di dati dentro l'intervallo. | Con molti dati l'intervallo ne contiene pochissimi.
 ( ) Alla probabilità che $\mu$ si trovi in questo intervallo già calcolato. | $\mu$ è fisso e l'intervallo ormai anche: di casuale resta soltanto il lancio.
 :::
 
-::: domanda Più stretto è meglio?
+::: domanda Ampiezza e affidabilità
 Due gruppi pubblicano intervalli al $95\%$ per la stessa quantità, uno largo $2$ e uno largo $10$. Che cosa puoi dire?
 (x) Il primo ha usato più dati, oppure dati meno dispersi. | A parità di livello la larghezza dipende da $\tfrac\sigma{\sqrt n}$.
 ( ) Il più largo è più prudente, quindi più affidabile. | L'affidabilità dichiarata è identica.
 ( ) Il più stretto è più probabile che contenga il valore vero. | Il livello è uguale: riescono con la stessa frequenza.
 :::
 
-::: domanda Il cento per cento
+::: domanda Confidenza del cento per cento
 Perché nessuno usa intervalli per la media al $100\%$?
 ( ) Perché il calcolo è troppo lungo. | Il risultato è immediato e inutile.
 ( ) Perché servirebbero infiniti dati. | Anche con moltissimi dati una rete finita fallisce con qualche probabilità, per quanto piccola la si voglia.

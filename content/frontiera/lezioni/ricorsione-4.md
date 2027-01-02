@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Come si legge un'espressione
+::: problema Interpretazione di un'espressione aritmetica
 Una calcolatrice riceve la scritta $2\cdot(3+4)-5$ e risponde $9$. Per una persona è facile: prima la parentesi, poi il prodotto, infine la differenza. Come lo si spiega a un programma, che deve cavarsela anche con parentesi annidate in venti livelli?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 Cominciamo da una struttura ricorsiva nascosta in un numero. L'esponente $13$ si dimezza così: $13\to 6\to 3\to 1\to 0$. Seguendo questa catena si calcola una potenza con pochissime moltiplicazioni.
 
-::: previsione Tredici fattori
+::: previsione Numero di moltiplicazioni per una potenza
 Per calcolare $2^{13}$ moltiplicando $2$ per sé stesso servono dodici moltiplicazioni. La potenza veloce dimezza l'esponente a ogni chiamata. Quante chiamate apre, contando quella con esponente $0$?
 ( ) Tredici.
 ( ) Sette, la metà.
@@ -108,7 +108,7 @@ Il secondo risultato si legge anche al contrario: per contenere un milione di no
 
 ## Esempi svolti {#esempi}
 
-::: esempio Calcolare un'espressione
+::: esempio Valutazione di un albero di espressione
 Rappresentare $2\cdot(3+4)-5$ e calcolarla.
 
 **La rappresentazione.** Un numero è un numero; un'operazione è una terna: simbolo, sinistro, destro. L'espressione diventa `("-", ("*", 2, ("+", 3, 4)), 5)`.
@@ -144,7 +144,7 @@ print(posticipata(espressione))
 **L'esecuzione.** La radice chiede il valore del prodotto, che chiede quello di $2$ e quello della somma. La somma risponde $7$, il prodotto $14$, la radice $14-5=9$. L'ordine corretto delle operazioni emerge dalla struttura, senza alcuna regola aggiuntiva.
 :::
 
-::: esempio Otto regine
+::: esempio Problema delle otto regine
 In quanti modi si possono disporre otto regine su una scacchiera senza che si minaccino? Due regine si minacciano se condividono riga, colonna o diagonale.
 
 **La decisione.** Ogni riga contiene esattamente una regina. Si procede riga per riga, scegliendo la colonna.
@@ -182,7 +182,7 @@ for n in range(4, 9):
 **Il risparmio.** Con una regina per riga le disposizioni possibili sono $8^8=16\,777\,216$. Il programma apre soltanto $2057$ chiamate, perché abbandona una disposizione appena due regine si minacciano.
 :::
 
-::: esempio Una curva infinita in uno spazio finito
+::: esempio Curva di Koch
 La curva di Koch si costruisce così: si divide un segmento in tre parti uguali e si sostituisce quella centrale con due segmenti della stessa lunghezza, a formare una punta. Poi si ripete su ciascuno dei quattro segmenti ottenuti. Partendo dai lati di un triangolo equilatero si ottiene un fiocco di neve. Quanto è lungo il suo contorno?
 
 **La ricorrenza.** A ogni passo un segmento diventa quattro segmenti lunghi un terzo. La lunghezza si moltiplica per $\tfrac43$.
@@ -194,21 +194,21 @@ La curva di Koch si costruisce così: si divide un segmento in tre parti uguali 
 
 ## Gli errori tipici {#errori}
 
-::: errore Una pila troppo alta
+::: errore Profondità eccessiva della ricorsione
 Python accetta di norma circa mille chiamate annidate. Una funzione che percorre un elenco di diecimila elementi con una chiamata per elemento si interrompe, anche se è corretta. Conviene riservare la ricorsione alle strutture la cui profondità cresce lentamente, come gli alberi ben riempiti e le divisioni a metà, e usare un ciclo per scorrere sequenze lunghe.
 :::
 
-::: errore Dimenticare di annullare la scelta
+::: errore Scelta non annullata nel backtracking
 Nel backtracking l'elenco delle scelte è condiviso da tutte le chiamate. Se dopo il ritorno manca la riga che toglie l'ultima regina, i tentativi successivi partono da una scacchiera già sporca e il conteggio risulta sbagliato, senza alcun messaggio d'errore. La coppia «faccio, disfaccio» va scritta insieme, attorno alla chiamata.
 :::
 
-::: errore Girare in tondo in un labirinto
+::: errore Visita di un grafo senza memoria dei nodi
 In un albero ogni nodo si raggiunge per una strada sola. In un labirinto, o in una rete di pagine web, si può tornare al punto di partenza, e una visita ricorsiva ingenua continua per sempre. Il rimedio consiste nel segnare i luoghi già visitati prima di proseguire.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre visite [base]
+::: esercizio Visite di un albero [base]
 Disegna l'albero di $(1+2)\cdot 3$ e scrivi le visite anticipata, simmetrica e posticipata.
 >>> soluzione
 **L'albero.** L'ultima operazione è il prodotto, che sta alla radice. A sinistra c'è la somma, con foglie $1$ e $2$; a destra la foglia $3$.
@@ -220,7 +220,7 @@ Disegna l'albero di $(1+2)\cdot 3$ e scrivi le visite anticipata, simmetrica e p
 **Posticipata.** Sinistro, destro, nodo: $1\;2\;+\;3\;\cdot$. Qui le parentesi sono superflue.
 :::
 
-::: esercizio Misurare un albero [base]
+::: esercizio Altezza di un albero di espressione [base]
 Scrivi la definizione ricorsiva dell'altezza di un'espressione, in livelli di nodi, e calcolala per $2\cdot(3+4)-5$. Verifica la relazione fra numeri e operazioni.
 >>> soluzione
 **La definizione.** Un numero ha altezza $1$. Un'operazione ha altezza $1$ più la maggiore fra le altezze dei due sottoalberi.
@@ -230,7 +230,7 @@ Scrivi la definizione ricorsiva dell'altezza di un'espressione, in livelli di no
 **Il controllo.** I numeri sono quattro, le operazioni tre. I nodi sono $7$, meno del massimo $2^4-1=15$ consentito dall'altezza.
 :::
 
-::: esercizio L'estensione di una macchia [medio]
+::: esercizio Area di una regione connessa [medio]
 In una griglia alcune caselle sono muri. Scrivi una funzione che conti le caselle raggiungibili da un punto, muovendosi in orizzontale e in verticale. Perché le caselle visitate vanno segnate?
 >>> soluzione
 **La definizione.** Una casella fuori dalla griglia, un muro o una casella già visitata contribuisce con $0$. Ogni altra contribuisce con $1$ più i contributi delle quattro vicine.
@@ -263,7 +263,7 @@ print(macchia(0, 0))
 **Il controllo.** Dall'angolo in alto a sinistra si scende per tre caselle, poi si va a destra di due e se ne trova una in basso: $3+2+1=6$. Le caselle in alto a destra e quella in basso a destra restano isolate.
 :::
 
-::: esercizio Quanti passi per la curva di Koch [medio]
+::: esercizio Perimetro del fiocco di Koch [medio]
 Un fiocco di Koch parte da un triangolo di lato $1$. Dopo quanti passi il perimetro supera $100$? Quanti segmenti lo compongono a quel punto?
 >>> soluzione
 **La condizione.** $3\left(\tfrac43\right)^n>100$, cioè $\left(\tfrac43\right)^n>33{,}3$.
@@ -273,7 +273,7 @@ Un fiocco di Koch parte da un triangolo di lato $1$. Dopo quanti passi il perime
 **I segmenti.** Il numero di segmenti si moltiplica per $4$ a ogni passo: $3\cdot 4^{13}=201\,326\,592$. Ciascuno è lungo $3^{-13}$, circa sei decimilionesimi.
 :::
 
-::: esercizio L'area del fiocco [avanzato]
+::: esercizio Area del fiocco di Koch [avanzato]
 Sia $A_0$ l'area del triangolo iniziale del fiocco di Koch. Trova l'area della figura limite.
 >>> soluzione
 **Ciò che si aggiunge.** Al passo $k$ si aggiunge un triangolo su ogni segmento esistente. I segmenti prima del passo $k$ sono $3\cdot 4^{k-1}$.
@@ -287,21 +287,21 @@ Sia $A_0$ l'area del triangolo iniziale del fiocco di Koch. Trova l'area della f
 
 ## Hai capito? {#domande}
 
-::: domanda La forma dei dati
+::: domanda Struttura dati ricorsiva
 Un documento contiene paragrafi e sezioni, e ogni sezione contiene a sua volta paragrafi e sezioni. Quale funzione conta i paragrafi nel modo più naturale?
 ( ) Un ciclo dentro un altro, uno per le sezioni e uno per i paragrafi. | Due cicli arrivano a due livelli. Le sezioni possono essere annidate a qualunque profondità.
 (x) Una funzione che somma i paragrafi diretti e chiama sé stessa su ogni sezione contenuta. | La funzione ricalca la definizione: dove il documento contiene una sezione, la funzione contiene una chiamata.
 ( ) Una funzione che divide il documento in due metà. | La divisione a metà è arbitraria: potrebbe spezzare una sezione. La struttura suggerisce già come dividere.
 :::
 
-::: domanda Leggere la forma posticipata
+::: domanda Valutazione della notazione postfissa
 Quanto vale l'espressione scritta in forma posticipata $5\;\;1\;\;2\;\;+\;\;\cdot$?
 ( ) $7$ | Sarebbe $5\cdot 1+2$. In forma posticipata un'operazione agisce sui due valori che la precedono immediatamente.
 (x) $15$ | Il segno $+$ agisce su $1$ e $2$ e dà $3$; il segno $\cdot$ agisce su $5$ e $3$.
 ( ) $11$ | Sarebbe $5\cdot 2+1$. L'addizione riguarda i due valori più vicini, $1$ e $2$.
 :::
 
-::: domanda Abbandonare un ramo
+::: domanda Potatura dell'albero di ricerca
 Nel problema delle regine, perché il programma apre soltanto $2057$ chiamate invece dei milioni di disposizioni possibili?
 ( ) Perché conserva i risultati già calcolati. | Le posizioni parziali sono tutte diverse, e il programma non tiene alcuna nota dei risultati.
 ( ) Perché prova soltanto alcune colonne scelte a caso. | Prova tutte le colonne lecite di ogni riga: il conteggio è completo.

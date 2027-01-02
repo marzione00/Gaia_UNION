@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due elenchi con gli stessi numeri ¦ Two lists with the same numbers
+::: problema Vettore contiguo e lista concatenata ¦ Contiguous array and linked list
 Dieci milioni di numeri si possono conservare in fila, uno accanto all'altro, oppure in una catena: ogni numero sta dove capita e porta con sé l'indirizzo del successivo. Sommarli richiede in entrambi i casi dieci milioni di passi. Su una macchina di prova il primo elenco costa $0{,}6$ nanosecondi per numero, il secondo $162$. Un conteggio delle operazioni li dichiarerebbe uguali. Che cosa bisogna contare?
 @ Ten million numbers can be kept in a row, one next to the other, or in a chain: every number is wherever it happens to be and carries with it the address of the next. Adding them up requires ten million steps in both cases. On a test machine the first list costs $0.6$ nanoseconds per number, the second $162$. A count of the operations would declare them equal. What should be counted?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Here there is one storehouse only. Real machines have four or five one behind the other, with different boxes and prices.
 
 # esperimento
-::: previsione Trovare un numero fra un miliardo ¦ Finding a number among a billion
+::: previsione Ricerca in un archivio su disco ¦ Search in an on-disk archive
 Un miliardo di numeri ordinati sta su un disco, in blocchi da $512$ numeri. Dimezzando ogni volta l'intervallo servono circa trenta confronti. Con un indice in cui ogni blocco contiene $512$ cartelli, quanti blocchi si leggono?
 @ A billion sorted numbers are on a disk, in blocks of $512$ numbers. Halving the interval every time about thirty comparisons are needed. With an index in which every block contains $512$ signs, how many blocks are read?
 ( ) $30$, uno per confronto.
@@ -88,7 +88,7 @@ $$\parte{d}{\tfrac NM\;\text{⟦corse¦runs⟧}}\;\to\;\parte{m}{\min}\big(\part
 :::
 In un passaggio si fondono circa $M/B$ corse insieme. Con memorie da gigabyte e blocchi da pochi megabyte sono migliaia, e un passaggio basta quasi sempre: i dati si leggono due volte e si scrivono due volte, qualunque sia la loro grandezza.
 @ In one pass about $M/B$ runs are merged together. With gigabytes of memory and blocks of a few megabytes they are thousands, and one pass is almost always enough: the data are read twice and written twice, whatever their size.
-::: approfondimento Anche la bolletta conta i viaggi ¦ The bill counts the journeys too
+::: approfondimento Energia dei trasferimenti di memoria ¦ Energy of memory transfers
 Spostare un dato costa più energia che usarlo. Secondo una stima molto citata di Mark Horowitz, del 2014, sommare due interi di $32$ bit consuma circa $0{,}1$ picojoule, leggerli dalla cache più vicina qualche decina di volte tanto, leggerli dalla memoria principale migliaia di volte tanto. La gran parte dell'elettricità di un calcolo scientifico, o dell'addestramento di una rete neurale, serve a trasportare numeri. Da qui nascono i circuiti che mettono la memoria sopra il processore, incollata a strati, e quelli che fanno i conti dentro la memoria. Un algoritmo con meno viaggi è più veloce e consuma di meno, e per una volta i due obiettivi vanno d'accordo.
 @ Moving a datum costs more energy than using it. According to a much cited estimate by Mark Horowitz, of 2014, adding two $32$-bit integers uses about $0.1$ picojoules, reading them from the nearest cache a few dozen times as much, reading them from main memory thousands of times as much. Most of the electricity of a scientific calculation, or of the training of a neural network, serves to carry numbers. From here come the circuits that put the memory on top of the processor, glued in layers, and those that do the calculations inside the memory. An algorithm with fewer journeys is faster and uses less, and for once the two aims agree.
 :::
@@ -100,7 +100,7 @@ Spostare un dato costa più energia che usarlo. Secondo una stima molto citata d
 @ **Searching by comparisons, fewer journeys than this is impossible.** At the beginning the possible places are $N$. A block brings $B$ elements, and comparing them with the one looked for we discover in which of the $B+1$ intervals it falls: one of them contains at least a fraction $\tfrac1{B+1}$ of the remaining places, and in the worst case it is the right one. After $v$ journeys at least $N/(B+1)^v$ places remain possible. To arrive at a single one $v\ge\log_{B+1}N$ is needed. The block index reaches this limit. $\square$
 
 # esempi
-::: esempio Un indice per un miliardo di schede ¦ An index for a billion cards
+::: esempio Indice ad albero per un miliardo di schede ¦ Tree index for a billion records
 Le schede sono ordinate per numero su un disco che consegna un blocco qualunque in $0{,}1$ ms. Quanto dura una ricerca dimezzando, e quanto con un indice da $512$ cartelli per blocco?
 @ The cards are sorted by number on a disk that delivers any block in $0.1$ ms. How long does a search by halving take, and how long with an index of $512$ signs per block?
 **Dimezzando.** $\log_2(10^9/512)\approx21$ viaggi: $2{,}1$ ms.
@@ -110,7 +110,7 @@ Le schede sono ordinate per numero su un disco che consegna un blocco qualunque 
 **Al secondo.** Un programma solo passa da $480$ a $5000$ ricerche al secondo, con lo stesso disco.
 @ **Per second.** A single program goes from $480$ to $5000$ searches per second, with the same disk.
 :::
-::: esempio Ordinare un terabyte con sedici gigabyte ¦ Sorting a terabyte with sixteen gigabytes
+::: esempio Ordinamento esterno di un terabyte ¦ External sorting of a terabyte
 Un file da $10^{12}$ byte va ordinato con $16$ GiB di memoria e blocchi da $4$ MiB. Il disco legge e scrive $2$ GB al secondo. Quanto tempo serve?
 @ A file of $10^{12}$ bytes must be sorted with $16$ GiB of memory and blocks of $4$ MiB. The disk reads and writes $2$ GB per second. How much time is needed?
 **Le corse.** $10^{12}/(16\cdot2^{30})\approx58{,}2$: ne servono $59$.
@@ -163,21 +163,21 @@ I viaggi sono esattamente $4N/B$: due letture e due scritture di ogni blocco. Ne
 @ The journeys are exactly $4N/B$: two reads and two writes of every block. In the last lines the data grow a million times and the block index goes from three to five journeys.
 
 # errori
-::: errore Scegliere la struttura contando soltanto le operazioni ¦ Choosing the structure counting only the operations
+::: errore Scelta basata sul solo numero di operazioni ¦ Choice based on the number of operations alone
 Inserire in mezzo a una catena richiede due scritture, in un vettore lo spostamento di metà degli elementi. Per qualche migliaio di elementi il vettore vince lo stesso: sposta byte vicini a miliardi al secondo, mentre la catena paga un viaggio per ogni passo fatto a cercare il punto.
 @ Inserting in the middle of a chain requires two writes, in an array moving half of the elements. For a few thousand elements the array wins all the same: it moves neighbouring bytes at billions per second, while the chain pays a journey for every step made looking for the point.
 :::
-::: errore Leggere poco per volta ¦ Reading little at a time
+::: errore Letture piccole e numerose ¦ Many small reads
 Chiedere a un disco un milione di letture da cento byte costa quasi quanto chiederne un milione da quattromila. Se i dati sono vicini si legge un pezzo grande e lo si consuma con calma; le librerie lo fanno da sole, purché si passi da loro.
 @ Asking a disk for a million reads of a hundred bytes costs almost as much as asking for a million of four thousand. If the data are close together we read a large piece and consume it at leisure; libraries do it by themselves, provided we go through them.
 :::
-::: errore Provare con pochi dati ¦ Testing with few data
+::: errore Collaudo con dati troppo piccoli ¦ Testing with data that are too small
 Con diecimila elementi tutto sta in cache, e la catena sparsa sembra buona quanto il vettore. Il crollo arriva quando i dati superano la cache, spesso soltanto in servizio. Una prova onesta usa dati della grandezza vera.
 @ With ten thousand elements everything fits in the cache, and the scattered chain looks as good as the array. The collapse comes when the data exceed the cache, often only in service. An honest test uses data of the real size.
 :::
 
 # esercizi
-::: esercizio Tempi a confronto ¦ Times compared [base]
+::: esercizio Tempi di scansione e di ricerca ¦ Scan and search times [base]
 Un vettore si scorre a $0{,}6$ ns per elemento, una catena sparsa a $160$ ns. Quanto durano su $50$ milioni di elementi? Con quanti elementi la catena impiega un secondo?
 @ An array is traversed at $0.6$ ns per element, a scattered chain at $160$ ns. How long do they take on $50$ million elements? With how many elements does the chain take one second?
 >>> soluzione
@@ -187,7 +187,7 @@ Un vettore si scorre a $0{,}6$ ns per elemento, una catena sparsa a $160$ ns. Qu
 **Un secondo.** $1/(160\cdot10^{-9})\approx6{,}25$ milioni.
 @ **One second.** $1/(160\cdot10^{-9})\approx6.25$ million.
 :::
-::: esercizio Quanti piani ha l'indice ¦ How many levels the index has [base]
+::: esercizio Altezza di un indice ¦ Height of an index [base]
 In un indice ogni blocco ha $99$ cartelli. Quanti viaggi servono, al più, per trovare un elemento fra $10^4$? E fra $10^8$? E fra $10^9$?
 @ In an index every block has $99$ signs. How many journeys are needed, at most, to find an element among $10^4$? And among $10^8$? And among $10^9$?
 >>> soluzione
@@ -197,7 +197,7 @@ In un indice ogni blocco ha $99$ cartelli. Quanti viaggi servono, al più, per t
 **I numeri.** $2$, poi $4$, poi $5$.
 @ **The numbers.** $2$, then $4$, then $5$.
 :::
-::: esercizio Saltare o scorrere ¦ Jumping or running through [medio]
+::: esercizio Accesso casuale e scansione completa ¦ Random access and full scan [medio]
 Un disco consegna un blocco qualunque in $0{,}1$ ms e legge in fila $2$ GB al secondo. Di un file da $10$ GB serve una piccola parte, sparsa in blocchi da $4$ kB. Fino a quale frazione dei blocchi conviene saltare, invece di leggere tutto?
 @ A disk delivers any block in $0.1$ ms and reads in order $2$ GB per second. Of a $10$ GB file a small part is needed, scattered in blocks of $4$ kB. Up to which fraction of the blocks does it pay to jump, instead of reading everything?
 >>> soluzione
@@ -210,7 +210,7 @@ Un disco consegna un blocco qualunque in $0{,}1$ ms e legge in fila $2$ GB al se
 **La soglia.** Il $2\%$. Oltre, leggere tutto e buttare il superfluo è più rapido. Le basi di dati fanno questo conto prima di decidere se usare un indice.
 @ **The threshold.** $2\%$. Beyond that, reading everything and throwing away the superfluous is quicker. Databases do this calculation before deciding whether to use an index.
 :::
-::: esercizio Quanti passaggi ¦ How many passes [medio]
+::: esercizio Passaggi di un ordinamento esterno ¦ Passes of an external sort [medio]
 Si ordinano $N=10^{10}$ elementi con una memoria da $M=10^6$ e blocchi da $B=10^4$. Quante corse si formano? Quante se ne fondono insieme? Quanti passaggi di fusione servono, e quanti viaggi in tutto?
 @ We sort $N=10^{10}$ elements with a memory of $M=10^6$ and blocks of $B=10^4$. How many runs are formed? How many are merged together? How many merging passes are needed, and how many journeys in all?
 >>> soluzione
@@ -226,7 +226,7 @@ Si ordinano $N=10^{10}$ elementi con una memoria da $M=10^6$ e blocchi da $B=10^
 **I viaggi.** Ogni giro legge e scrive tutto, $2\cdot10^6$ blocchi; con la formazione delle corse sono quattro giri: $8\cdot10^6$. Con una memoria appena più grande i passaggi scenderebbero a due.
 @ **The journeys.** Every round reads and writes everything, $2\cdot10^6$ blocks; with the formation of the runs they are four rounds: $8\cdot10^6$. With a memory just a little larger the passes would go down to two.
 :::
-::: esercizio Una catena che va in fila ¦ A chain that goes in order [avanzato]
+::: esercizio Riordino di una lista concatenata ¦ Reordering of a linked list [avanzato]
 Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che elementi consecutivi stiano vicini, con molti meno di $N$ viaggi. Supponi che ogni elemento conosca già la propria posizione $p$ nella catena. Come si fa, e quanto costa? Perché trovare $p$ è la parte difficile?
 @ A chain of $N$ elements is randomly scattered. We want to rewrite it so that consecutive elements are close together, with far fewer than $N$ journeys. Suppose that every element already knows its own position $p$ in the chain. How is it done, and how much does it cost? Why is finding $p$ the difficult part?
 >>> soluzione
@@ -241,7 +241,7 @@ Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che 
 :::
 
 # domande
-::: domanda Che cosa si conta ¦ What is counted
+::: domanda Costo nel modello a due livelli ¦ Cost in the two-level model
 Nel modello a due piani, due algoritmi fanno rispettivamente $10^9$ confronti con $10^3$ blocchi letti e $10^6$ confronti con $10^6$ blocchi letti. Quale costa meno?
 @ In the two-level model, two algorithms make respectively $10^9$ comparisons with $10^3$ blocks read and $10^6$ comparisons with $10^6$ blocks read. Which costs less?
 ( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
@@ -251,7 +251,7 @@ Nel modello a due piani, due algoritmi fanno rispettivamente $10^9$ confronti co
 (x) Il primo. | Contano i blocchi. Su un disco sono $0{,}1$ secondi contro $100$, e il miliardo di confronti aggiunge qualche secondo.
 @ The first. | The blocks count. On a disk they are $0.1$ seconds against $100$, and the billion comparisons add a few seconds.
 :::
-::: domanda Perché un indice con tanti rami ¦ Why an index with many branches
+::: domanda Grado elevato dei nodi di un indice ¦ High degree of index nodes
 Perché ogni nodo di un indice su disco ha centinaia di rami, quando due basterebbero?
 @ Why does every node of an index on disk have hundreds of branches, when two would be enough?
 ( ) Per occupare meno posto. | Lo spazio è simile; cambia l'altezza.
@@ -261,7 +261,7 @@ Perché ogni nodo di un indice su disco ha centinaia di rami, quando due bastere
 ( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
 @ To make fewer comparisons. | The comparisons remain about $\log_2N$.
 :::
-::: domanda Fondere con poca memoria ¦ Merging with little memory
+::: domanda Memoria minima per una fusione ¦ Minimum memory for a merge
 Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
 @ To merge $50$ sorted runs, how much memory is needed at least?
 (x) Un blocco per corsa, più uno per l'uscita. | Basta conoscere la testa di ciascuna.

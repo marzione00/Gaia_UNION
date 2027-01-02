@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tredici analisi per ogni bottiglia ¦ Thirteen analyses for every bottle
+::: problema Analisi chimiche di tre vini ¦ Chemical analyses of three wines
 Di centosettantotto vini piemontesi, fatti con uve di tre vitigni, un laboratorio ha misurato alcol, acidi, fenoli, colore, prolina: tredici numeri per bottiglia. Vuoi disegnarli su un foglio. Quante dimensioni nuove servono, e che cosa succede se le misure hanno unità diversissime?
 @ Of a hundred and seventy-eight wines from Piedmont, made with grapes of three varieties, a laboratory measured alcohol, acids, phenols, colour, proline: thirteen numbers per bottle. You want to draw them on a sheet. How many new dimensions are needed, and what happens if the measurements have very different units?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Even thirteen judges voting at random, on few wines, now and then seem to agree.
 
 # esperimento
-::: previsione Senza cambiare scala ¦ Without changing the scale
+::: previsione Dominio di una variabile non standardizzata ¦ Dominance of a non-standardised variable
 Calcoli le componenti sui numeri così come sono. Quanta varianza tiene la prima, e che cosa rappresenta?
 @ You calculate the components on the numbers as they are. How much variance does the first keep, and what does it represent?
 ( ) Circa il $36\%$: la ricchezza di fenoli.
@@ -95,7 +95,7 @@ Sulla scala comune la correlazione fra la misura $j$ e la componente $k$ è $\sq
 :::
 Nel primo asse pesano flavonoidi ($0{,}42$), fenoli totali ($0{,}40$) e assorbimento ($0{,}38$): si può leggere come ricchezza di fenoli. Nel secondo colore ($0{,}53$), alcol ($0{,}48$) e prolina ($0{,}37$): un vino robusto. Il Barolo è alto in entrambi, il Barbera basso nel primo e alto nel secondo, il Grignolino basso nel secondo.
 @ On the first axis flavonoids ($0.42$), total phenols ($0.40$) and absorbance ($0.38$) weigh: it can be read as richness in phenols. On the second colour ($0.53$), alcohol ($0.48$) and proline ($0.37$): a sturdy wine. Barolo is high on both, Barbera low on the first and high on the second, Grignolino low on the second.
-::: approfondimento Otto o due intelligenze ¦ Eight intelligences or two
+::: approfondimento Spearman e i fattori dell'intelligenza ¦ Spearman and the factors of intelligence
 Nel $1904$ Charles Spearman notò che i ragazzi bravi in una prova scolastica tendono a esserlo nelle altre, e propose un fattore comune. Da allora la domanda «quanti fattori?» ha diviso la psicologia: due, sette, otto. Il punto delicato è che i conti non lo decidono da soli. La stessa tabella di correlazioni si può raccontare con assi girati in modi diversi, tutti ugualmente precisi. Nel $1965$ John Horn propose di confrontare gli autovalori con quelli di dati senza legami: da quarant'anni gli studi di confronto la indicano fra le regole più affidabili, e i programmi spesso offrono come scelta predefinita la regola dell'uno, che ne tiene troppi.
 @ In $1904$ Charles Spearman noticed that children good at one school test tend to be good at the others, and proposed a common factor. Since then the question “how many factors?” has divided psychology: two, seven, eight. The delicate point is that the calculations do not decide it alone. The same table of correlations can be told with axes turned in different ways, all equally precise. In $1965$ John Horn proposed comparing the eigenvalues with those of data without ties: for forty years comparison studies have named it among the most reliable rules, and programs often offer as default the rule of one, which keeps too many.
 :::
@@ -109,7 +109,7 @@ Nel $1904$ Charles Spearman notò che i ragazzi bravi in una prova scolastica te
 @ **Chance spreads the eigenvalues.** With data without ties the true matrix is the identity, and every true eigenvalue is $1$. Those calculated on $n$ rows scatter: for large $n$ and $p$ they lie between $\big(1-\sqrt{p/n}\big)^2$ and $\big(1+\sqrt{p/n}\big)^2$, a result by Marčenko and Pastur. With $p=13$ and $n=178$ the upper limit is $1.61$: the rule of one promotes many components born from chance. Here the proof is only recalled.
 
 # esempi
-::: esempio Quanto racconta il primo asse ¦ How much the first axis tells
+::: esempio Correlazioni dalla prima componente ¦ Correlations from the first component
 Il primo autovalore è $4{,}71$, i pesi dei flavonoidi e delle ceneri sono $0{,}423$ e $-0{,}002$. Quanta varianza di ciascuna misura racconta il primo asse?
 @ The first eigenvalue is $4.71$, the weights of flavonoids and of ashes are $0.423$ and $-0.002$. How much of the variance of each measurement does the first axis tell?
 **I flavonoidi.** Correlazione $\sqrt{4{,}71}\cdot0{,}423\approx 0{,}92$, al quadrato $84\%$.
@@ -119,7 +119,7 @@ Il primo autovalore è $4{,}71$, i pesi dei flavonoidi e delle ceneri sono $0{,}
 **La lettura.** Una componente riassume bene alcune misure e ne ignora altre. Guardare soltanto la quota totale lo nasconde.
 @ **The reading.** A component summarises some measurements well and ignores others. Looking only at the total share hides it.
 :::
-::: esempio I gruppi sulle componenti ¦ The groups on the components
+::: esempio Raggruppamento sulle componenti ¦ Clustering on the components
 Con le tre medie i vini si dividono in tre gruppi. L'accordo con i vitigni è $0{,}37$ sui numeri grezzi, $0{,}90$ sulla scala comune con tutte le misure, $0{,}90$ con due sole componenti. Che cosa se ne ricava?
 @ With $3$-means the wines are divided into three groups. The agreement with the varieties is $0.37$ on the raw numbers, $0.90$ on the common scale with all the measurements, $0.90$ with two components only. What do we get from it?
 **La scala** conta moltissimo: senza, il metodo raggruppa per prolina.
@@ -129,7 +129,7 @@ Con le tre medie i vini si dividono in tre gruppi. L'accordo con i vitigni è $0
 **La lettura.** La parte scartata, il $45\%$ della varianza, parlava d'altro.
 @ **The reading.** The discarded part, $45\%$ of the variance, was talking about something else.
 :::
-::: esempio Tre regole, tre numeri ¦ Three rules, three numbers
+::: esempio Confronto fra tre regole di arresto ¦ Comparison of three stopping rules
 Un questionario con dieci domande e $100$ persone ha autovalori $3{,}1$; $1{,}6$; $1{,}15$; $1{,}02$; $0{,}8$ e poi minori. Quanti fattori?
 @ A questionnaire with ten questions and $100$ people has eigenvalues $3.1$, $1.6$, $1.15$, $1.02$, $0.8$ and then smaller. How many factors?
 **La regola dell'uno** dice quattro.
@@ -191,21 +191,21 @@ Sei misure, due cause nascoste. Il confronto con le colonne mescolate le trova e
 @ Six measurements, two hidden causes. The comparison with the shuffled columns finds both. The rule of one would have been in doubt about the third.
 
 # errori
-::: errore Cambiare scala per abitudine ¦ Changing the scale out of habit
+::: errore Standardizzazione non giustificata ¦ Unjustified standardisation
 In un'immagine un quadretto quasi sempre bianco ha varianza minuscola. Portandolo a varianza uno, il suo rumore conta quanto il centro della figura.
 @ In an image a square that is almost always white has a tiny variance. Bringing it to variance one, its noise counts as much as the centre of the picture.
 :::
-::: errore Tenere l'ottanta per cento come una legge ¦ Taking eighty per cent as a law
+::: errore Soglia fissa di varianza ¦ Fixed variance threshold
 Con misure molto rumorose l'$80\%$ contiene soprattutto rumore. Con misure quasi gemelle una componente arriva al $95\%$ e la seconda può contenere la notizia.
 @ With very noisy measurements $80\%$ contains mostly noise. With almost twin measurements one component reaches $95\%$ and the second may contain the news.
 :::
-::: errore Interpretare la componente undici ¦ Interpreting component eleven
+::: errore Componenti con autovalori vicini ¦ Components with close eigenvalues
 Le ultime componenti hanno autovalori vicini, quindi assi instabili: con altri vini i loro pesi cambierebbero del tutto.
 @ The last components have close eigenvalues, so unstable axes: with other wines their weights would change completely.
 :::
 
 # esercizi
-::: esercizio Fermarsi in tre modi ¦ Stopping in three ways [base]
+::: esercizio Tre regole per otto variabili ¦ Three rules for eight variables [base]
 Sulla scala comune otto misure danno autovalori $3{,}2$; $1{,}8$; $1{,}1$; $0{,}7$; $0{,}5$; $0{,}3$; $0{,}25$; $0{,}15$. Quante componenti tengono la regola dell'uno e quella dell'$80\%$?
 @ On the common scale eight measurements give eigenvalues $3.2$, $1.8$, $1.1$, $0.7$, $0.5$, $0.3$, $0.25$, $0.15$. How many components do the rule of one and that of $80\%$ keep?
 >>> soluzione
@@ -215,7 +215,7 @@ Sulla scala comune otto misure danno autovalori $3{,}2$; $1{,}8$; $1{,}1$; $0{,}
 **L'ottanta.** La somma è $8$. Le quote raccolte: $40\%$, $62{,}5\%$, $76{,}3\%$, $85\%$. Quattro.
 @ **The eighty.** The sum is $8$. The gathered shares: $40\%$, $62.5\%$, $76.3\%$, $85\%$. Four.
 :::
-::: esercizio Due misure alla pari ¦ Two measurements on a par [base]
+::: esercizio Componenti di due variabili standardizzate ¦ Components of two standardised variables [base]
 Due misure con correlazione $r$ sono portate sulla scala comune. Trova gli autovalori e gli assi. Quanta varianza tiene il primo per $r=0{,}5$ e $r=0{,}9$?
 @ Two measurements with correlation $r$ are brought to the common scale. Find the eigenvalues and the axes. How much variance does the first keep for $r=0.5$ and $r=0.9$?
 >>> soluzione
@@ -225,7 +225,7 @@ Due misure con correlazione $r$ sono portate sulla scala comune. Trova gli autov
 **Le quote.** $\tfrac{1+r}2$: $75\%$ e $95\%$. L'asse è sempre a $45°$, qualunque siano le misure.
 @ **The shares.** $\tfrac{1+r}2$: $75\%$ and $95\%$. The axis is always at $45°$, whatever the measurements.
 :::
-::: esercizio Il limite della sorte ¦ The limit of chance [medio]
+::: esercizio Limite di Marčenko e Pastur ¦ Marčenko-Pastur bound [medio]
 Calcola il limite alto di Marčenko e Pastur per $p=20$ con $n=50$, $n=200$, $n=2000$. Quante righe servono perché sia sotto $1{,}2$? Che cosa dice sulla regola dell'uno?
 @ Calculate the upper limit of Marčenko and Pastur for $p=20$ with $n=50$, $n=200$, $n=2000$. How many rows are needed for it to be below $1.2$? What does it say about the rule of one?
 >>> soluzione
@@ -238,7 +238,7 @@ Calcola il limite alto di Marčenko e Pastur per $p=20$ con $n=50$, $n=200$, $n=
 **La regola dell'uno** è ragionevole soltanto con moltissime righe per ogni misura.
 @ **The rule of one** is reasonable only with very many rows for every measurement.
 :::
-::: esercizio Componenti e regressione ¦ Components and regression [medio]
+::: esercizio Regressione sulle componenti principali ¦ Principal component regression [medio]
 Al posto di $p$ colonne correlate si usano le prime $q$ componenti come colonne di una regressione. Che cosa si guadagna nella stima dei coefficienti? Che cosa si rischia? Come si sceglie $q$?
 @ In place of $p$ correlated columns we use the first $q$ components as columns of a regression. What do we gain in estimating the coefficients? What do we risk? How do we choose $q$?
 >>> soluzione
@@ -251,7 +251,7 @@ Al posto di $p$ colonne correlate si usano le prime $q$ componenti come colonne 
 **La scelta.** Con la validazione incrociata sull'errore di previsione, ricalcolando media, scala e assi in ogni piega.
 @ **The choice.** With cross-validation on the prediction error, recalculating mean, scale and axes in every fold.
 :::
-::: esercizio Il voto che manca ¦ The missing vote [avanzato]
+::: esercizio Comunalità di una variabile ¦ Communality of a variable [avanzato]
 Sulla scala comune la somma $\sum_{k\le q}\lambda_ku_{jk}^2$ è la quota di varianza della misura $j$ raccontata dalle prime $q$ componenti. Mostra che la media di queste quote sulle misure è la quota totale di varianza tenuta. Per i vini, con due componenti, la quota totale è $55\%$: può esserci una misura raccontata al $90\%$ e una al $5\%$? Verificalo per i flavonoidi (pesi $0{,}423$ e $-0{,}003$) e il magnesio ($0{,}142$ e $0{,}300$).
 @ On the common scale the sum $\sum_{k\le q}\lambda_ku_{jk}^2$ is the share of the variance of measurement $j$ told by the first $q$ components. Show that the mean of these shares over the measurements is the total share of variance kept. For the wines, with two components, the total share is $55\%$: can there be a measurement told at $90\%$ and one at $5\%$? Check it for flavonoids (weights $0.423$ and $-0.003$) and magnesium ($0.142$ and $0.300$).
 >>> soluzione
@@ -266,7 +266,7 @@ Sulla scala comune la somma $\sum_{k\le q}\lambda_ku_{jk}^2$ è la quota di vari
 :::
 
 # domande
-::: domanda Con o senza scala comune ¦ With or without a common scale
+::: domanda Sensori con la stessa unità ¦ Sensors with the same unit
 Quattro sensori uguali misurano la stessa temperatura in quattro stanze, in gradi. Vuoi le componenti. Porti tutto sulla stessa scala?
 @ Four equal sensors measure temperature in four rooms, in degrees. You want the components. Do you bring everything to the same scale?
 (x) Probabilmente no: che una stanza vari più delle altre è un'informazione. | Se interessa soltanto chi varia insieme a chi, si può fare anche l'altra scelta, dicendolo.
@@ -276,7 +276,7 @@ Quattro sensori uguali misurano la stessa temperatura in quattro stanze, in grad
 ( ) Sì, sempre. | Con le stesse unità la scelta è aperta, e le differenze di varianza possono essere la notizia.
 @ Yes, always. | With the same units the choice is open, and the differences in variance may be the news.
 :::
-::: domanda Autovalori tutti vicini a uno ¦ Eigenvalues all close to one
+::: domanda Autovalori compatibili con il rumore ¦ Eigenvalues compatible with noise
 Su dodici misure in scala comune gli autovalori vanno da $1{,}25$ a $0{,}8$, con mille righe. Che cosa ne ricavi?
 @ On twelve measurements on a common scale the eigenvalues go from $1.25$ to $0.8$, with a thousand rows. What do you get from it?
 ( ) Che le prime sei componenti bastano. | Terrebbero poco più della metà della varianza, senza alcuna struttura.
@@ -286,7 +286,7 @@ Su dodici misure in scala comune gli autovalori vanno da $1{,}25$ a $0{,}8$, con
 (x) Che le misure sono quasi scorrelate, e c'è poco da riassumere. | Una nuvola quasi rotonda ha ombre tutte uguali.
 @ That the measurements are almost uncorrelated, and there is little to summarise. | An almost round cloud has shadows all alike.
 :::
-::: domanda Tre nuvole nel disegno ¦ Three clouds in the drawing
+::: domanda Gruppi visibili e classi note ¦ Visible clusters and known classes
 Nel disegno delle prime due componenti dei vini compaiono tre nuvole, e nessuno ha dato i vitigni al metodo. Che cosa si può affermare?
 @ In the drawing of the first two components of the wines three clouds appear, and nobody gave the varieties to the method. What can be stated?
 ( ) Che le altre undici componenti sono rumore. | Possono raccontare l'annata, la zona, la cantina.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A million numbers with ten lines
+::: problema Scan of an array
 A sensor has filled the memory with a million measurements, one after the other. They must be added up. A program with a million `add` lines would work, and would take more room than the data. The registers are sixteen. How is a very long list visited with a short program?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many times
+::: previsione Number of iterations of a loop
 A loop starts with `rcx` $=0$. At every round it does its work, then `inc rcx`, then `cmp rcx, 4`, then `jl` to the beginning, which jumps if $rcx<4$. How many times is the work done?
 ( ) $3$
 (x) $4$
@@ -81,7 +81,7 @@ The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the fl
 - A **loop** is a label, a body, a comparison and a jump backwards. To respect the case of zero repetitions we jump at once to the comparison, placed at the bottom.
 :::
 
-::: approfondimento Going on eight by eight
+::: approfondimento Vector instructions
 Many processors have wide registers, of $256$ or $512$ bits, which contain four or eight numbers side by side. A single instruction adds them all, each with its partner. The loop that adds a million measurements can thus go on by eight at a time: the rounds become one hundred and twenty-five thousand, and at the end the eight partial sums are added. Compilers do it by themselves when they can prove that the result is the same. With integers the order of the additions is indifferent and the proof is easy. With floating-point numbers changing the order changes the last digits, and the compiler asks for permission.
 :::
 
@@ -95,7 +95,7 @@ Many processors have wide registers, of $256$ or $512$ bits, which contain four 
 
 ## Worked examples {#esempi}
 
-::: esempio Counting the "a"s in a sentence
+::: esempio Counting a character in a string
 A text is a row of bytes that ends with a zero, as is customary in C. The address is in `rdi`. How many times does the letter "a" appear?
 
 **Reading a byte.** `movzx ecx, byte ptr [rdi]`: one byte, lengthened with zeros.
@@ -127,7 +127,7 @@ nop
 rax = 6
 ```
 
-::: esempio The same comparison, two answers
+::: esempio Signed and unsigned comparison
 In `rdi` there is $-1$ and in `rsi` there is $1$. After `cmp rdi, rsi`, do `jl` and `jb` jump?
 
 **Signed.** $-1<1$: `jl` jumps.
@@ -139,21 +139,21 @@ In `rdi` there is $-1$ and in `rsi` there is $1$. After `cmp rdi, rsi`, do `jl` 
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the size of the elements
+::: errore Omitted element size
 `[rdi + rcx]` moves on by one byte at a time. On eight-byte numbers it reads pieces of two neighbouring numbers, and the result looks random. The scale must be the size of the element.
 :::
 
-::: errore One too many
+::: errore Off-by-one error in a loop bound
 A list of $n$ elements has the places from $0$ to $n-1$. With `jle` in place of `jl` place $n$ is read too, which belongs to somebody else. In reading a wrong number is obtained; in writing the neighbour's data are ruined, and it is the door through which many cyberattacks have come in.
 :::
 
-::: errore Ruining the flags before the jump
+::: errore Flags altered before the jump
 Between `cmp` and the jump that uses it care is needed. Almost all arithmetic operations rewrite the flags: an `add` in between makes the jump decide on the sum. `mov` and `lea` leave them as they are.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Calculating an address [base]
+::: esercizio Address of an element [base]
 A list of $4$-byte integers begins at address $2000$. At which address is the element in place $15$? Which operand reaches it, with the base in `rbx` and the index in `rsi`?
 >>> soluzione
 **The address.** $2000+4\cdot15=2060$.
@@ -161,7 +161,7 @@ A list of $4$-byte integers begins at address $2000$. At which address is the el
 **The operand.** `[rbx + 4*rsi]`, read into a four-byte register, for example `eax`.
 :::
 
-::: esercizio Following a loop [base]
+::: esercizio Trace of a loop [base]
 With `rax` $=1$ and `rcx` $=5$ we repeat: `add rax, rax`, `dec rcx`, `jne` to the beginning. What is `rax` worth at the end? Which flag does `jne` look at, and who wrote it?
 >>> soluzione
 **The value.** Five doublings: $2^5=32$.
@@ -169,7 +169,7 @@ With `rax` $=1$ and `rcx` $=5$ we repeat: `add rax, rax`, `dec rcx`, `jne` to th
 **The flag.** `ZF`, written by `dec rcx`: counting backwards a `cmp` is superfluous.
 :::
 
-::: esercizio The absolute value [medio]
+::: esercizio Absolute value in assembly [medio]
 Write the instructions that put into `rax` the absolute value of `rdi`, with a jump. Then write them without jumps, using `cmovl`, which copies only if the condition "less" is true.
 >>> soluzione
 **With a jump.** `mov rax, rdi`, `cmp rax, 0`, `jge done`, `neg rax`, `done:`.
@@ -179,7 +179,7 @@ Write the instructions that put into `rax` the absolute value of `rdi`, with a j
 **A difference.** The second version always calculates the opposite, and in exchange the processor does not have to guess the way: how much a wrong guess costs is told by the fourth lesson.
 :::
 
-::: esercizio A table with two indices [medio]
+::: esercizio Address in a two-dimensional table [medio]
 A table has $R$ rows and $10$ columns of $8$-byte integers, written row after row from `rdi`. At which address is the element of row $i$, in `rsi`, and column $j$, in `rdx`? Reach it with three instructions.
 >>> soluzione
 **The address.** First there are $i$ rows of $10$ elements and then $j$ elements: $\text{base}+8(10i+j)$.
@@ -189,7 +189,7 @@ A table has $R$ rows and $10$ columns of $8$-byte integers, written row after ro
 **A remark.** The number of rows $R$ has disappeared: to find an element we need to know how wide a row is.
 :::
 
-::: esercizio An invariant for Euclid's algorithm [avanzato]
+::: esercizio Invariant of Euclid's algorithm [avanzato]
 The program starts with $a$ in `rax` and $b$ in `rbx`, $a,b>0$. It repeats: `cqo`, `idiv rbx`, `mov rax, rbx`, `mov rbx, rdx`, `cmp rbx, 0`, `jne` to the beginning. Find an invariant, prove that the loop ends, and say what `rax` contains at the end.
 >>> soluzione
 **One round.** If $a=qb+r$, the pair $(a,b)$ becomes $(b,r)$.
@@ -201,21 +201,21 @@ The program starts with $a$ in `rax` and $b$ in `rbx`, $a,b>0$. It repeats: `cqo
 
 ## Did you get it? {#domande}
 
-::: domanda What `cmp` keeps
+::: domanda Effects of the `cmp` instruction
 After `cmp rax, rbx`, where is the difference between the two registers?
 ( ) In `rax`. | That is the effect of `sub`.
 (x) Nowhere: only the flags of it remain. | They are enough for every comparison.
 ( ) In memory, on top of the stack. | `cmp` writes only the flags.
 :::
 
-::: domanda With brackets or without
+::: domanda Register and memory content
 `rbx` contains $5000$. What is the difference between `mov rax, rbx` and `mov rax, [rbx]`?
 ( ) None, the brackets are for the reader. | They change the instruction and its bytes.
 (x) The first puts the number $5000$ into `rax`, the second what is in memory at address $5000$. | The brackets open the house at that number.
 ( ) The second writes the value of `rax` into memory. | To write, memory goes on the left: `mov [rbx], rax`.
 :::
 
-::: domanda An age misread
+::: domanda Unsigned jump on a negative value
 A program checks `cmp rdi, 18` and then `jb` to reject minors. Somebody passes $-5$. What happens?
 ( ) They are rejected, because $-5<18$. | `jl` would do that, which reads with the sign.
 ( ) The processor reports an error. | To it, it is a row of bits like any other.

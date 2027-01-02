@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre recensioni perfette
+::: problema Confronto fra punteggi con poche recensioni
 Due negozi vendono lo stesso oggetto. Il primo ha $3$ recensioni, tutte positive: il $100\%$. Il secondo ne ha $100$, di cui $92$ positive. La stima di massima verosimiglianza mette in testa il primo. Dove compreresti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due opinioni, gli stessi dati
+::: previsione Convergenza di due distribuzioni a priori
 Prima dei dati, Anna ritiene ogni quota fra $0$ e $1$ ugualmente plausibile. Bruno è quasi certo che la quota sia vicina a $\tfrac12$: la sua opinione vale quaranta dati. Escono $7$ successi su $10$, poi $70$ su $100$. Come cambiano le loro stime?
 ( ) Bruno resta a $\tfrac12$: è già sicuro.
 ( ) Coincidono subito, perché i dati sono gli stessi.
@@ -79,7 +79,7 @@ Per ogni stimatore centrato $\hat\theta$, sotto condizioni di regolarità, $\ope
 
 Il teorema chiude una ricerca. Per una quota $\tfrac1I=\tfrac{p(1-p)}n$, che è la varianza di $\tfrac kn$: nessuna ricetta centrata, per quanto ingegnosa, può fare meglio della semplice frequenza. Chi vuole scendere sotto deve accettare una distorsione, cioè un'informazione che viene da fuori.
 
-::: approfondimento Quanto sono lontane due monete
+::: approfondimento Metrica di Fisher-Rao
 Le quote $0{,}50$ e $0{,}60$ differiscono di $0{,}10$, come $0{,}01$ e $0{,}11$. Distinguere le prime due richiede però molti più lanci. L'informazione di Fisher suggerisce una distanza che tiene conto di questo: si percorre il tratto fra i due valori contando ogni passo in unità dell'errore locale. Per una quota la distanza è $2\,|\arcsin\sqrt{p_1}-\arcsin\sqrt{p_2}|$, cioè $0{,}20$ nel primo caso e $0{,}48$ nel secondo. Nell'articolo del $1945$ in cui dimostrò il limite, lo statistico indiano C. R. Rao propose anche questa idea: le leggi di probabilità formano una superficie curva, e l'informazione è il suo metro. Oggi quel campo si chiama geometria dell'informazione.
 :::
 
@@ -95,7 +95,7 @@ L'uguaglianza vale quando $\hat\theta-\theta$ è proporzionale al punteggio, com
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanti pesci ci sono nel lago
+::: esempio Metodo di cattura e ricattura
 Si catturano $100$ pesci, si marcano e si liberano. Una settimana dopo se ne catturano $60$, e $12$ portano il segno. Quanti pesci ha il lago, e con quale errore?
 
 **L'idea.** La quota di marcati nella seconda rete, $\tfrac{12}{60}$, imita quella del lago, $\tfrac{100}N$. Quindi $\hat N=\tfrac{100\cdot 60}{12}=500$.
@@ -105,7 +105,7 @@ Si catturano $100$ pesci, si marcano e si liberano. Una settimana dopo se ne cat
 **Le condizioni.** Nessuno entra o esce dal lago, i segni restano, i marcati si rimescolano e si fanno prendere quanto gli altri.
 :::
 
-::: esempio Zero incidenti in venti voli
+::: esempio Stima con zero eventi osservati
 Un drone nuovo ha volato $20$ volte senza incidenti. La frequenza osservata è zero. Quale probabilità di incidente si può mettere in un preventivo?
 
 **Con un'opinione piatta.** $\text{Beta}(1,1)$ diventa $\text{Beta}(1,21)$, con media $\tfrac1{22}\approx 0{,}045$. È la regola di successione di Laplace: un successo e un insuccesso immaginari.
@@ -144,21 +144,21 @@ Gli errori sono in casi ogni mille abitanti. La contrazione quasi dimezza l'erro
 
 ## Gli errori tipici {#errori}
 
-::: errore Mettere in classifica campioni di grandezza diversa
+::: errore Classifica di campioni di numerosità diversa
 In testa e in coda finiscono i gruppi più piccoli, per il solo effetto del caso. Prima di ordinare si contraggono le stime, oppure si mostra per ognuna la fascia dei valori credibili.
 :::
 
-::: errore Nascondere l'opinione di partenza
+::: errore Distribuzione a priori non dichiarata
 Un risultato bayesiano vale quanto la legge a priori che contiene. Si scrive quale è, da dove viene, e quanto cambia il risultato con una scelta diversa.
 :::
 
-::: errore Marcare i pesci più facili da prendere
+::: errore Catture con probabilità disuguali
 Se alcuni animali cadono in trappola più volentieri di altri, nella seconda cattura i marcati abbondano e la popolazione risulta troppo piccola. L'indipendenza fra le due catture va pensata prima di gettare la rete.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un'opinione e venti prove [base]
+::: esercizio Aggiornamento di una legge beta [base]
 L'opinione di partenza è $\text{Beta}(3,7)$. Seguono $14$ successi su $20$. Trova la legge finale e la sua media, e confrontala con le due quote di partenza.
 >>> soluzione
 **La legge.** $\text{Beta}(17,13)$.
@@ -166,7 +166,7 @@ L'opinione di partenza è $\text{Beta}(3,7)$. Seguono $14$ successi su $20$. Tro
 **La media.** $\tfrac{17}{30}\approx 0{,}57$, fra $0{,}3$ e $0{,}7$, più vicina alla seconda perché venti prove pesano il doppio di dieci dati immaginari.
 :::
 
-::: esercizio Due correttori di bozze [base]
+::: esercizio Stima degli errori sfuggiti a due correttori [base]
 Due correttori leggono lo stesso libro senza parlarsi. Il primo trova $40$ errori, il secondo $30$, e $24$ sono in comune. Quanti errori ha il libro? Quanti restano da trovare?
 >>> soluzione
 **Il totale.** Il secondo ha ritrovato $24$ dei $40$ errori «marcati» dal primo: vede circa il $60\%$ degli errori. $\hat N=\tfrac{40\cdot 30}{24}=50$.
@@ -174,7 +174,7 @@ Due correttori leggono lo stesso libro senza parlarsi. Il primo trova $40$ error
 **I mancanti.** Ne sono stati visti $40+30-24=46$. Restano circa $4$ errori.
 :::
 
-::: esercizio L'ordine delle notizie [medio]
+::: esercizio Indipendenza dall'ordine dei dati [medio]
 Parti da $\text{Beta}(a,b)$. Prima arrivano $k_1$ successi su $n_1$, poi $k_2$ su $n_2$. Mostra che il risultato è uguale a quello ottenuto con tutti i dati insieme o in ordine inverso. Quale proprietà della verosimiglianza lo garantisce in generale?
 >>> soluzione
 **Il conto.** Dopo il primo gruppo $\text{Beta}(a+k_1,b+n_1-k_1)$, dopo il secondo $\text{Beta}(a+k_1+k_2,\ b+n_1+n_2-k_1-k_2)$. L'espressione è simmetrica nei due gruppi.
@@ -182,7 +182,7 @@ Parti da $\text{Beta}(a,b)$. Prima arrivano $k_1$ successi su $n_1$, poi $k_2$ s
 **La proprietà.** Per dati indipendenti la verosimiglianza totale è il prodotto delle due, e il prodotto è commutativo: $L_1L_2\,\pi=L_2L_1\,\pi$. L'opinione finale di oggi è quella di partenza di domani.
 :::
 
-::: esercizio Il limite per i conteggi [medio]
+::: esercizio Limite di Cramér-Rao per la legge di Poisson [medio]
 Per $n$ conteggi di Poisson con media $\lambda$ calcola l'informazione di Fisher e verifica che la media campionaria raggiunge il limite di Cramér e Rao.
 >>> soluzione
 **La curva.** $\ell(\lambda)=-n\lambda+\sum_ix_i\ln\lambda+c$, con $c$ indipendente da $\lambda$.
@@ -192,7 +192,7 @@ Per $n$ conteggi di Poisson con media $\lambda$ calcola l'informazione di Fisher
 **Il confronto.** $\operatorname{Var}(\bar X)=\tfrac\lambda n=\tfrac1I$. Uguaglianza: fra gli stimatori centrati la media è insuperabile.
 :::
 
-::: esercizio Quanto contrarre [avanzato]
+::: esercizio Contrazione ottimale [avanzato]
 Un dato $x$ ha media $\theta$ e varianza $\sigma^2$. Il parametro $\theta$ è a sua volta estratto da una legge con media $m$ e varianza $\tau^2$. Fra le stime $cx+(1-c)m$ trova il $c$ che rende minimo $E\big((cx+(1-c)m-\theta)^2\big)$. Quanto vale l'errore ottenuto rispetto a quello di $x$?
 >>> soluzione
 **La scomposizione.** $cx+(1-c)m-\theta=c(x-\theta)-(1-c)(\theta-m)$. I due pezzi hanno covarianza zero.
@@ -206,21 +206,21 @@ Un dato $x$ ha media $\theta$ e varianza $\sigma^2$. Il parametro $\theta$ è a 
 
 ## Hai capito? {#domande}
 
-::: domanda La provincia più malata
+::: domanda Tassi grezzi e popolazione
 Nella mappa dei tassi grezzi di una malattia rara i valori più alti sono quasi tutti in comuni di montagna con poche centinaia di abitanti. Anche i valori più bassi. Che cosa sospetti?
 ( ) Che i medici di montagna sbaglino le diagnosi. | Possibile, e superfluo: basta il caso.
 ( ) Che la quota faccia ammalare. | Spiegherebbe i valori alti e lascerebbe un mistero quelli bassi.
 (x) Che i comuni piccoli oscillino di più per caso. | Con poche centinaia di abitanti uno o due casi in più cambiano tutto il tasso.
 :::
 
-::: domanda Battere il limite
+::: domanda Stimatori distorti e limite di Cramér-Rao
 Un collega ha trovato uno stimatore con errore quadratico minore di $\tfrac1{I(\theta)}$. È possibile?
 ( ) No: il teorema lo vieta. | Il teorema riguarda gli stimatori centrati.
 ( ) Sì, con abbastanza dati. | Con più dati si abbassano insieme l'errore e il limite.
 (x) Sì, se lo stimatore è distorto. | La contrazione lo fa, quando la media verso cui spinge è vicina al vero.
 :::
 
-::: domanda I segni che si staccano
+::: domanda Perdita dei contrassegni
 Nel lago un terzo dei segni si è staccato prima della seconda cattura. La stima di $N$ risulta
 ( ) troppo piccola. | Accadrebbe se i marcati si facessero prendere più degli altri.
 (x) troppo grande. | Si ritrovano meno marcati, e $\tfrac{100\cdot 60}m$ cresce quando $m$ diminuisce.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The missing visits
+::: problema Lost updates of a counter
 A site counts its visits with a variable. To cope with the traffic two parts of the program work together, and each does `visits = visits + 1` a hundred thousand times. At the end of the trial the counter should say $200\,000$. It says $163\,482$. Another try: $171\,095$. The line is right, nobody has changed anything, and the number is different every time. Where have the visits gone?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many interleavings count right?
+::: previsione Number of correct interleavings
 Two threads each execute three lines: read `x`, add one to the copy, write `x` back. We start from $0$, and the right result is $2$. The lines of the two can alternate in $20$ ways. In how many is the result $2$?
 ( ) In all of them, except some rare case.
 ( ) In ten, half.
@@ -69,7 +69,7 @@ With two threads of three actions they are $\binom63=20$. With two of thirty the
 
 A result is considered correct if it equals that of **some** execution in a row, one thread whole and then the other. It is the same criterion as for [transactions](unit:basi-di-dati-4).
 
-::: approfondimento An alarm that stays silent
+::: approfondimento Blackout of 2003
 On $14$ August $2003$ a power failure left about fifty million people in the dark between the north-eastern United States and Canada. Among the causes was a program: in the control room of an Ohio company the alarm system had stopped more than an hour before, and the operators were looking at screens that seemed quiet. After weeks of analysis a race was found between parts of the program writing into the same data structure at the same moment. The system had worked for millions of hours. The window of time in which the fault could occur was thousandths of a second, and that day the alarms were many more than usual.
 :::
 
@@ -85,7 +85,7 @@ On $14$ August $2003$ a power failure left about fifty million people in the dar
 
 ## Worked examples {#esempi}
 
-::: esempio Two withdrawals of eighty euros
+::: esempio Simultaneous withdrawals from an account
 An account has $100$ euros. Two cash machines ask together for $80$ euros. Each reads the balance, checks that it is enough, hands out the money, writes the new balance.
 
 **In a row.** The first reads $100$, hands out, writes $20$. The second reads $20$ and refuses. $80$ out, $20$ left.
@@ -136,21 +136,21 @@ In the first line the right count appears twice out of twenty. In the second, fr
 
 ## Common mistakes {#errori}
 
-::: errore Believing that a line is indivisible
+::: errore Atomicity attributed to a line of code
 `x += 1` is one line of text and several instructions. It may happen that a language executes it whole, it is a detail of the interpreter one has at that moment, and the next version may change it.
 :::
 
-::: errore Trusting a thousand successful trials
+::: errore Correctness inferred from many tests
 A thousand trials look at a thousand interleavings, often always the same ones. A race is ruled out by reasoning about the shared variables: who touches them, who writes them, what puts the two things in order.
 :::
 
-::: errore Adding a pause
+::: errore Pause used as a remedy
 A pause of one millisecond makes the accident rarer, therefore harder to find again. The wrong program stays wrong, and slow as well.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting interleavings [base]
+::: esercizio Counting the interleavings [base]
 In how many ways do these alternate: (a) two threads of two actions; (b) one thread of four and one of two; (c) three threads of two actions?
 >>> soluzione
 **(a)** $\binom42=6$. **(b)** $\binom62=15$.
@@ -158,7 +158,7 @@ In how many ways do these alternate: (a) two threads of two actions; (b) one thr
 **(c)** $6!/(2!)^3=720/8=90$.
 :::
 
-::: esercizio Only six cases [base]
+::: esercizio Outcomes of two increments [base]
 Two threads each execute `read x` and then `write x + 1`, from $0$. List the six interleavings, writing 1 and 2 to say whose turn it is, and say which give $2$.
 >>> soluzione
 **The list.** 1122, 1212, 1221, 2112, 2121, 2211.
@@ -166,7 +166,7 @@ Two threads each execute `read x` and then `write x + 1`, from $0$. List the six
 **The results.** Only 1122 and 2211 give $2$, in which the second read comes after the first write. In the other four the two reads precede both writes, and the result is $1$.
 :::
 
-::: esercizio Finding the races [medio]
+::: esercizio Detection of race conditions [medio]
 Two threads work on `v`, `w`, `s`. The first: `s = v + 1`, then `t = w`. The second: `w = v * 2`, then `u = s`. Every name other than `v`, `w`, `s` is private. On which variables is there a race? And if the second thread started only when the first has finished?
 >>> soluzione
 **`v`** is read by both and written by nobody: no race.
@@ -176,7 +176,7 @@ Two threads work on `v`, `w`, `s`. The first: `s = v + 1`, then `t = w`. The sec
 **In a row.** "The second starts when the first has finished" puts every pair of actions in order. The races vanish, and with them the advantage of having two threads.
 :::
 
-::: esercizio One adds, the other doubles [medio]
+::: esercizio Concurrent addition and doubling [medio]
 From $x=3$, one thread does `a = x`, `a = a + 1`, `x = a`; the other `b = x`, `b = 2 * b`, `x = b`. Which endings are possible? Which are acceptable? Give an interleaving for each of the wrong values.
 >>> soluzione
 **In a row.** $8$ if the sum comes first, $7$ if the doubling comes first: both acceptable.
@@ -186,7 +186,7 @@ From $x=3$, one thread does `a = x`, `a = a + 1`, `x = a`; the other `b = x`, `b
 **Two examples.** 121212: both read $3$, and the last to write is the second, $6$. 212121: the last is the first, $4$.
 :::
 
-::: esercizio Two increments each [avanzato]
+::: esercizio Two increments per thread [avanzato]
 Two threads each do two increments, each made of a read and a write, from $x=0$. (a) How many interleavings are there? (b) Write one that gives $2$, following the proof. (c) How many give $4$? (d) The result $1$ is impossible: where does the proof fail if each thread does a single increment?
 >>> soluzione
 **(a)** Four actions each: $\binom84=70$.
@@ -200,21 +200,21 @@ Two threads each do two increments, each made of a read and a write, from $x=0$.
 
 ## Did you get it? {#domande}
 
-::: domanda What a race needs
+::: domanda Conditions for a race condition
 Two threads read the same list and nobody modifies it. Is there a race?
 (x) No, because a write is missing. | In whatever order they read, they see the same thing.
 ( ) Yes, because the list is shared. | Sharing data that stay still is harmless.
 ( ) It depends on how long the list is. | The length changes the duration, and the result stays the same.
 :::
 
-::: domanda An error that comes and goes
+::: domanda Intermittent error
 A program with several threads goes wrong once in ten thousand times. What is the most likely explanation?
 ( ) A rounding error. | Roundings repeat identically at every run.
 (x) A race: few interleavings give the wrong result. | The moment at which they swap varies from one run to the next.
 ( ) A defect of the processor. | It happens, and it is incomparably rarer than a defect of the program.
 :::
 
-::: domanda Checking and then acting
+::: domanda Non-atomic check and act
 Two customers buy the last ticket together, and the program checks `if seats > 0` before selling. Why can it sell two?
 ( ) Because `seats` becomes negative. | That is a consequence, and it comes after the sale.
 (x) Because between the check and the sale the other can slip in. | Both saw a free seat, and it was true.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un orologio fatto di atomi
+::: problema Orologio atomico al cesio
 Dal 1967 il secondo è definito contando $9\,192\,631\,770$ oscillazioni della radiazione che separa due livelli dell'atomo di cesio. Un oscillatore a microonde deve restare accordato su quella frequenza. Come si scopre che se ne è allontanato di pochi decimillesimi di hertz, una parte su trentamila miliardi?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Il circuito del laboratorio prepara il qubit con $H$, aggiunge una fase di $60°$ con la porta $P$, chiude con un'altra $H$.
 
-::: previsione Sessanta gradi di fase
+::: previsione Probabilità da una fase accumulata
 La lancetta ha ruotato di un sesto di giro. Con quale probabilità la misura finale dà $0$?
 ( ) $100\%$
 (x) $75\%$
@@ -102,7 +102,7 @@ Per la frequenza si divide ancora per $2\pi T$: $\Delta\delta=\tfrac{1}{2\pi T\s
 
 ## Esempi svolti {#esempi}
 
-::: esempio La precisione di un orologio al cesio
+::: esempio Precisione di un orologio a fontana
 In un orologio a fontana gli atomi vengono lanciati verso l'alto e ricadono: l'attesa è $T=0{,}5\ \text{s}$. Con un milione di atomi, qual è l'errore sulla frequenza in un solo ciclo?
 
 **La fase.** $\Delta\varphi=\tfrac{1}{\sqrt{10^6}}=10^{-3}$ radianti.
@@ -114,7 +114,7 @@ In un orologio a fontana gli atomi vengono lanciati verso l'alto e ricadono: l'a
 **Oltre.** Ripetendo il ciclo per giorni e facendo la media si arriva a poche parti su $10^{16}$. La localizzazione satellitare vive di questa precisione: un errore di un miliardesimo di secondo sposta la posizione di trenta centimetri.
 :::
 
-::: esempio Ricostruire uno stato
+::: esempio Ricostruzione di uno stato dai conteggi
 Tre serie di mille prove hanno dato il risultato «più» $810$ volte lungo $x$, $801$ lungo $y$, $752$ lungo $z$. Quale stato è stato preparato?
 
 **Le coordinate.** $x=2\cdot 0{,}810-1=0{,}620$; $y=0{,}602$; $z=0{,}504$.
@@ -126,7 +126,7 @@ Tre serie di mille prove hanno dato il risultato «più» $810$ volte lungo $x$,
 **L'errore.** Con mille prove ogni coordinata ha un'incertezza di circa $0{,}03$, cioè un paio di gradi. I dati sono compatibili con $\theta=60°$ e $\varphi=45°$.
 :::
 
-::: esempio Quanto conviene aspettare
+::: esempio Scelta del tempo di attesa
 Simuliamo un oscillatore che sbaglia di $0{,}02$ hertz e cerchiamo di scoprirlo. Per lavorare dove la curva è ripida si aggiunge una fase nota di $-90°$, così la probabilità diventa $\tfrac{1+\sin\varphi}{2}$ e il segno di $\delta$ si vede.
 
 ```python Stimare una frequenza
@@ -154,21 +154,21 @@ T = 10.0 s   stima 0.0201 Hz   errore tipico 0.0002 Hz
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare i giri completi
+::: errore Ambiguità dei giri completi
 Da $p_0=0{,}75$ si ricava $\varphi=60°$, ma anche $300°$, $420°$ e così via. Un'attesa lunga è precisa e ambigua. In pratica si comincia con attese brevi, che indicano il giro giusto, e si allunga gradualmente. Per distinguere $\varphi$ da $-\varphi$ si ripete la misura con una fase aggiuntiva di $90°$.
 :::
 
-::: errore Trascurare i disturbi
+::: errore Omissione della perdita di contrasto
 Durante l'attesa l'ambiente disturba la fase, un po' diversamente a ogni prova. L'altezza delle frange si riduce: $p_0=\tfrac{1+V\cos\varphi}{2}$, con il **contrasto** $V$ minore di $1$ e decrescente nel tempo. Oltre un certo punto aspettare peggiora il risultato.
 :::
 
-::: errore Chiamare quantistici i numeri di un simulatore
+::: errore Casualità quantistica attribuita a un simulatore
 Il laboratorio di questa pagina calcola le probabilità e poi estrae i risultati con un generatore ordinario, che parte da un seme. Riproduce le frequenze giuste, e la sua sequenza resta prevedibile. L'imprevedibilità di principio richiede un vero dispositivo fisico.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla frequenza alla fase [base]
+::: esercizio Fasi compatibili con una frequenza osservata [base]
 In un esperimento di Ramsey il risultato $0$ compare nel $25\%$ dei casi. Quali fasi fra $0°$ e $360°$ sono compatibili? Con $T=2\ \text{s}$, quali valori di $\delta$ corrispondono alle due fasi?
 >>> soluzione
 **Il coseno.** $\tfrac{1+\cos\varphi}{2}=0{,}25$ dà $\cos\varphi=-\tfrac12$.
@@ -180,7 +180,7 @@ In un esperimento di Ramsey il risultato $0$ compare nel $25\%$ dei casi. Quali 
 **L'ambiguità.** Ai due valori se ne aggiungono altri, distanziati di $\tfrac{1}{T}=0{,}5\ \text{Hz}$, uno per ogni giro completo.
 :::
 
-::: esercizio Tre filtri [base]
+::: esercizio Fotone attraverso tre filtri [base]
 Un fotone polarizzato orizzontalmente incontra un filtro verticale: con quale probabilità passa? E se prima di quello si inserisce un filtro inclinato di $45°$? Interpreta il risultato sulla sfera.
 >>> soluzione
 **Un filtro solo.** $\cos^2 90°=0$: il fotone è assorbito.
@@ -192,7 +192,7 @@ Un fotone polarizzato orizzontalmente incontra un filtro verticale: con quale pr
 **Sulla sfera.** Gli assi sono a $0°$, $90°$ e $180°$. È la catena di misure con $n=2$ della lezione precedente, che trascina $\ket{0}$ in $\ket{1}$ con probabilità $\tfrac14$.
 :::
 
-::: esercizio Correggere una moneta imperfetta [medio]
+::: esercizio Estrattore di von Neumann [medio]
 Un generatore quantistico difettoso dà $1$ con probabilità $0{,}6$, in modo indipendente a ogni prova. Von Neumann propose di leggere i bit a coppie: da $01$ si ricava $0$, da $10$ si ricava $1$, le coppie $00$ e $11$ si scartano. Dimostra che il risultato è equo e calcola quanti bit buoni si ottengono in media per ogni prova.
 >>> soluzione
 **Le due coppie utili.** $01$ ha probabilità $0{,}4\cdot 0{,}6=0{,}24$. $10$ ha probabilità $0{,}6\cdot 0{,}4=0{,}24$. Sono uguali, qualunque sia lo squilibrio.
@@ -204,7 +204,7 @@ Un generatore quantistico difettoso dà $1$ con probabilità $0{,}6$, in modo in
 **L'ipotesi essenziale.** Le prove devono essere indipendenti. Se un risultato influenza il successivo, il procedimento lascia passare lo squilibrio.
 :::
 
-::: esercizio Il prezzo dei disturbi [medio]
+::: esercizio Errore di fase con contrasto ridotto [medio]
 Con contrasto $V$ la probabilità è $p_0=\tfrac{1+V\cos\varphi}{2}$. Trova l'errore sulla fase, mostra che è minimo a $\varphi=90°$ e calcola quante prove in più servono con $V=0{,}8$ per avere la precisione del caso ideale.
 >>> soluzione
 **Il rumore.** $p_0(1-p_0)=\tfrac{1-V^2\cos^2\varphi}{4}$, quindi $\Delta p=\tfrac{\sqrt{1-V^2\cos^2\varphi}}{2\sqrt N}$.
@@ -218,7 +218,7 @@ Con contrasto $V$ la probabilità è $p_0=\tfrac{1+V\cos\varphi}{2}$. Trova l'er
 **Le prove.** Per compensare servono $1{,}25^2\approx 1{,}56$ volte le prove, il $56\%$ in più.
 :::
 
-::: esercizio L'attesa migliore [avanzato]
+::: esercizio Tempo di attesa ottimale [avanzato]
 Il contrasto decade come $V=e^{-T/T_2}$, dove $T_2$ è una costante del dispositivo. Si dispone di un tempo totale $\tau$ da dividere in prove di durata $T$, quindi $N=\tau/T$. Quale $T$ rende minimo l'errore sulla frequenza, lavorando a $90°$?
 >>> soluzione
 **L'errore.** $\Delta\delta=\dfrac{1}{2\pi T\,V\sqrt N}=\dfrac{1}{2\pi\,T\,e^{-T/T_2}\sqrt{\tau/T}}=\dfrac{e^{T/T_2}}{2\pi\sqrt{\tau\,T}}$.
@@ -232,21 +232,21 @@ Il contrasto decade come $V=e^{-T/T_2}$, dove $T_2$ è una costante del disposit
 
 ## Hai capito? {#domande}
 
-::: domanda Perché partire dall'equatore
+::: domanda Ruolo della prima porta di Hadamard
 Nell'interferometria di Ramsey, che cosa succederebbe senza la prima porta $H$?
 ( ) La fase si accumulerebbe più lentamente. | La velocità di rotazione dipende da $\delta$, e resterebbe uguale.
 (x) La fase sarebbe inosservabile, perché $\ket{0}$ sta su un polo. | Ruotare attorno all'asse verticale lascia fermi i poli. Serve uno stato con entrambe le ampiezze.
 ( ) Le frange avrebbero periodo doppio. | Le frange scomparirebbero: la probabilità finale sarebbe $\tfrac12$ per ogni attesa.
 :::
 
-::: domanda Migliorare la precisione
+::: domanda Riduzione dell'errore sulla frequenza
 Si vuole dimezzare l'errore sulla frequenza, con disturbi trascurabili. Quale scelta basta?
 ( ) Raddoppiare il numero delle prove. | L'errore si riduce di $\sqrt2$, circa il $29\%$ in meno. Per dimezzarlo servirebbero quattro volte le prove.
 (x) Raddoppiare il tempo di attesa. | L'errore è inversamente proporzionale a $T$.
 ( ) Misurare più volte lo stesso qubit alla fine di ogni prova. | Le letture successive alla prima ripetono il suo risultato e sono prive di informazione nuova.
 :::
 
-::: domanda Quanti assi servono
+::: domanda Ripartizione delle copie fra gli assi
 Si preparano tremila copie di uno stato sconosciuto. Come conviene usarle per ricostruirlo?
 ( ) Misurarle tutte lungo $z$, per avere la massima precisione. | Si conoscerebbe bene l'altezza, e la fase relativa resterebbe ignota.
 ( ) Misurare ogni copia lungo $x$, poi lungo $y$, poi lungo $z$. | La prima misura cambia lo stato, e le altre due descrivono ciò che la prima ha lasciato.

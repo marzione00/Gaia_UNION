@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Who ate what
+::: problema Reference of a pronoun
 “The cat saw an apple and ate it.” The word “it” has two letters, and on its own it means almost nothing. To understand it we must go back and find the apple. In a long sentence the word to be found may be three lines earlier. How does a network know **where** to look?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Queries without strength
+::: previsione Query scale and attention weights
 In the laboratory the word “it” looks for a thing, and gives $65\%$ of its attention to “apple”. If we multiply all the queries by zero, how is the attention distributed among the eight words?
 ( ) It all goes to “apple”.
 ( ) It vanishes: every word receives zero.
@@ -80,7 +80,7 @@ Without a mask and without the mark of the place, if we swap two rows of $X$ the
 
 **What it costs.** The comparisons are $n^2$: doubling the text quadruples the work. In exchange any two words are only **one** step apart, and all the calculations can be done together, without waiting for the previous word.
 
-::: approfondimento Born to translate
+::: approfondimento Origin of the attention mechanism
 In $2014$ networks translated by reading the whole sentence and compressing it into a single row of numbers, from which they then recovered the translation. With long sentences they got lost. Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio let the network, at every word written, go back and look at the whole starting sentence, weighing its places. It worked, and the table of the weights showed almost by itself which word translated which. In $2017$ eight researchers proposed keeping **only** attention, eliminating the reading in a row: the paper was entitled “Attention Is All You Need”, and the network was called the *transformer*.
 :::
 
@@ -96,7 +96,7 @@ In $2014$ networks translated by reading the whole sentence and compressing it i
 
 ## Worked examples {#esempi}
 
-::: esempio The laboratory's pronoun
+::: esempio Attention of a pronoun computed by hand
 The query of “it” is $(0;4)$. The keys are $(0;1)$ for “apple”, $(0;0.2)$ for “cat”, $(0;0.3)$ for “it” itself and zero for the other five words. With $d=2$, how much attention does “apple” receive?
 
 **The comparisons.** Divided by $\sqrt2$: $\tfrac4{\sqrt2}=2.83$; $\tfrac{0.8}{\sqrt2}=0.57$; $\tfrac{1.2}{\sqrt2}=0.85$; zero for the others.
@@ -106,7 +106,7 @@ The query of “it” is $(0;4)$. The keys are $(0;1)$ for “apple”, $(0;0.2)
 **The reading.** Even with a clear match a third of the attention is dispersed. A trained network learns to use stronger queries where needed.
 :::
 
-::: esempio Two places, two numbers
+::: esempio Attention over two positions
 The keys are $k_1=(1,0)$ and $k_2=(1,1)$, the values $v_1=10$ and $v_2=20$. Without dividing by $\sqrt d$, what do the queries $(1,0)$, $(0,1)$ and $(0,5)$ get?
 
 **The first.** Comparisons $1$ and $1$: half and half, result $15$.
@@ -118,7 +118,7 @@ The keys are $k_1=(1,0)$ and $k_2=(1,1)$, the values $v_1=10$ and $v_2=20$. With
 **The reading.** The result always lies between $10$ and $20$: attention takes means, and to get something new we need the dense layers that follow it.
 :::
 
-::: esempio What a long text costs
+::: esempio Quadratic cost in the length
 A model reads $1000$ tokens in a tenth of a second, almost all spent on the comparisons. How long does it take with $8000$? How much memory is needed for one table of weights, with four bytes per number?
 
 **The time.** Eight times the tokens, sixty-four times the comparisons: $6.4$ seconds.
@@ -160,21 +160,21 @@ Three strengths of the same query: indifference, preference, almost a clear-cut 
 
 ## Common mistakes {#errori}
 
-::: errore Reading the weights as an explanation
+::: errore Attention weights read as an explanation
 A high weight says where the information came from in **that** head. How much that information decided the final answer is another question, because afterwards there are other heads, other layers and the shortcuts.
 :::
 
-::: errore Forgetting the mask
+::: errore Omitted causal mask
 Without the mask training looks like a miracle: the loss collapses in a few minutes. The network copies the next word, which is before its eyes. When it then has to write on its own that word is missing, and the result is disastrous.
 :::
 
-::: errore Applying softmax in the wrong direction
+::: errore Softmax applied to the columns
 The shares must add up to one along the row of whoever **asks**. If we normalise along the columns, a place in great demand divides its voice among everyone, and whoever asks may end up with any total.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Shares from three comparisons [base]
+::: esercizio Weights from three scores [base]
 The comparisons of a query with three keys, already divided by $\sqrt d$, are $\ln6$, $\ln3$ and $0$. Find the shares and the result if the values are $5$, $10$, $20$.
 >>> soluzione
 **The shares.** $6$, $3$, $1$ out of $10$: $0.6$; $0.3$; $0.1$.
@@ -182,7 +182,7 @@ The comparisons of a query with three keys, already divided by $\sqrt d$, are $\
 **The result.** $3+3+2=8$.
 :::
 
-::: esercizio The sizes of the tables [base]
+::: esercizio Dimensions of the attention matrices [base]
 A text has $12$ tokens with rows of $64$ numbers. Queries, keys and values are $16$ long. What sizes do $W_Q$, $Q$, $QK^{\mathsf T}$ and the result have? How many weights do the three matrices have?
 >>> soluzione
 **The sizes.** $64\times16$; $12\times16$; $12\times12$; $12\times16$.
@@ -190,7 +190,7 @@ A text has $12$ tokens with rows of $64$ numbers. Queries, keys and values are $
 **The weights.** $3\cdot64\cdot16=3072$, with no trace of the length of the text: the same head reads twelve tokens or twelve thousand.
 :::
 
-::: esercizio Looking one place back [medio]
+::: esercizio Attention to the previous position [medio]
 You want a head that gives almost all its attention to the previous place, whatever the word. What must queries and keys contain? Why are the marks of the place enough?
 >>> soluzione
 **The keys** report the mark of their own place, $k_j=P_j$. **The queries** the mark of the place before, multiplied by a strength: $q_i=cP_{i-1}$.
@@ -200,7 +200,7 @@ You want a head that gives almost all its attention to the previous place, whate
 **It can be learned**: going from $P_i$ to $P_{i-1}$ is a rotation, that is a fixed matrix, which $W_Q$ can contain.
 :::
 
-::: esercizio A bottleneck [medio]
+::: esercizio Memory of a recurrent network and attention [medio]
 A network that reads in a row summarises everything in a memory of $512$ numbers. A text has $2000$ tokens with rows of $512$ numbers. How many times must it compress? With attention, what stays available, and at what price in comparisons?
 >>> soluzione
 **The compression.** From $2000\cdot512$ numbers to $512$: two thousand times.
@@ -210,7 +210,7 @@ A network that reads in a row summarises everything in a memory of $512$ numbers
 **The price.** $2000^2=4$ million comparisons, about half with the mask: $\tfrac{2000\cdot2001}2\approx 2$ million.
 :::
 
-::: esercizio A weighted mean you already know [avanzato]
+::: esercizio Attention and kernel regression [avanzato]
 You have $n$ examples $(x_j,y_j)$ and a new point $x$. Take $x$ as query, the $x_j$ as keys, the $y_j$ as values, and $-\tfrac{(x-x_j)^2}{2h^2}$ as comparison in place of the product. What does attention compute? What role does $h$ play? What changes when queries and keys are learned?
 >>> soluzione
 **The calculation.** $\sum_j\tfrac{e^{-(x-x_j)^2/2h^2}}{\sum_le^{-(x-x_l)^2/2h^2}}\,y_j$: a mean of the $y_j$, weighted by a bell around $x$.
@@ -222,21 +222,21 @@ You have $n$ examples $(x_j,y_j)$ and a new point $x$. Take $x$ as query, the $x
 
 ## Did you get it? {#domande}
 
-::: domanda The total of the attention
+::: domanda Sum of the attention weights
 A word finds no key that matches its query: all the comparisons are very negative and almost equal. What does it receive?
 ( ) Zero: nobody answers. | The shares always add up to one, even among bad answers.
 ( ) The value of the nearest word in the text. | Distance counts only if it is written in the queries and keys.
 (x) About the mean of all the values. | What counts is the differences between the comparisons, and here they are almost zero.
 :::
 
-::: domanda Twice the words
+::: domanda Parameters and memory with a doubled text
 A text goes from $500$ to $1000$ tokens. What happens to the weights to learn and to the comparisons to do?
 ( ) The weights quadruple, the comparisons stay the same. | It is the opposite.
 (x) The weights stay the same, the comparisons quadruple. | The matrices transform one row at a time; the pairs grow with the square.
 ( ) Both double. | The matrices ignore the length of the text, and the comparisons are pairs.
 :::
 
-::: domanda What the mask is for
+::: domanda Function of the causal mask
 In a model that writes, every place can look only at itself and those before it. Why?
 ( ) To save half the calculations. | It is a secondary advantage.
 ( ) Because the following words are less important. | To understand a sentence they are very useful, and those who classify texts use them.

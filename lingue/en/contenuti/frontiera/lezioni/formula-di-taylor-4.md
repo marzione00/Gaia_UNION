@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The step that is too small
+::: problema Optimal step of the difference quotient
 To differentiate the sine with a program we calculate $\tfrac{\sin(1+h)-\sin1}h$ with smaller and smaller $h$. With $h=10^{-4}$ the error is $4\cdot10^{-5}$, with $h=10^{-8}$ it is $3\cdot10^{-9}$. With $h=10^{-12}$ it goes back up to $4\cdot10^{-5}$. Why does getting closer to the limit make the result worse, and which is the best step?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Looking from both sides
+::: previsione Central difference
 Instead of $\tfrac{f(x+h)-f(x)}h$ we use $\tfrac{f(x+h)-f(x-h)}{2h}$. For $f=\sin$ at $1$ with $h=0.1$ the first is wrong by $0.043$. And the second?
 ( ) by about $0.021$, half
 ( ) by about $0.01$
@@ -75,7 +75,7 @@ The last one approximates the second derivative and is the brick with which wave
 
 In physics the second order has a name of its own: **harmonic oscillator**. If a potential energy $V(x)$ has a minimum at $x_0$, the linear term is zero and $V(x)\approx V(x_0)+\tfrac12V''(x_0)(x-x_0)^2$. It is the energy of a spring with constant $k=V''(x_0)$. A pendulum, a string, a bridge, two bound atoms: near equilibrium they are all springs, whatever the exact law. This is why the same equation returns in every chapter of physics, and why the pendulum measures time: as long as the arc is small, the period depends only on the length and on gravity.
 
-::: approfondimento The subtraction that cancels everything
+::: approfondimento Numerical cancellation
 Asking a computer for $\tfrac{1-\cos x}{x^2}$ with $x=10^{-8}$ gives zero, while the right value is $\tfrac12$. The cosine differs from $1$ by $5\cdot10^{-17}$, less than the smallest representable difference, and is rounded to exactly $1$. The useful digits die in the subtraction: it is **cancellation**. The remedy is to rewrite the same quantity in a form without subtractions, $\tfrac{2\sin^2(x/2)}{x^2}$, which gives $0.5$. For the same reason libraries offer a special function for $e^x-1$ and one for $\ln(1+x)$: near zero they use the expansion and skip the subtraction. Two formulas that are equal for a mathematician can be very different for a machine.
 :::
 
@@ -87,7 +87,7 @@ Asking a computer for $\tfrac{1-\cos x}{x^2}$ with $x=10^{-8}$ gives zero, while
 
 ## Worked examples {#esempi}
 
-::: esempio How far away the horizon is
+::: esempio Distance to the horizon
 From a height $h$ above the sea, how far away is the horizon? The radius of the Earth is $R=6371$ km.
 
 **The exact formula.** The line of sight is tangent to the sphere: $d=\sqrt{(R+h)^2-R^2}=\sqrt{2Rh+h^2}$.
@@ -97,7 +97,7 @@ From a height $h$ above the sea, how far away is the horizon? The radius of the 
 **The numbers.** With the eyes at $1.7$ m, $4.7$ km. From a lighthouse of $100$ m, $36$ km. From an aeroplane at $10$ km, $357$ km, and the correction is only $140$ metres.
 :::
 
-::: esempio Two atoms and a spring
+::: esempio Harmonic approximation of a potential
 Two argon atoms at distance $r$ have energy $V(r)=4\left(\tfrac1{r^{12}}-\tfrac1{r^6}\right)$, in suitable units. Which spring describes them near equilibrium?
 
 **The equilibrium.** $V'(r)=4\left(-\tfrac{12}{r^{13}}+\tfrac6{r^7}\right)=0$ gives $r_0^6=2$, $r_0\approx1.122$, with $V(r_0)=-1$.
@@ -134,21 +134,21 @@ The central difference reaches its bottom at $h=10^{-5}$ with eleven good digits
 
 ## Common mistakes {#errori}
 
-::: errore Taking the smallest possible step
+::: errore Indefinite reduction of the step
 In mathematics the limit is for $h\to0$; in a computer the rounding error grows like $\tfrac1h$. The step is chosen, and is usually between $10^{-5}$ and $10^{-8}$.
 :::
 
-::: errore Taking the approximation where it makes no sense
+::: errore Approximation used outside its domain
 $\sin\theta\approx\theta$ holds for a pendulum swinging by ten degrees. For a fairground ride reaching ninety the true period is $18\%$ longer.
 :::
 
-::: errore Confusing order and precision
+::: errore Confusion between order and accuracy
 A method of order $2$ beats one of order $1$ when $h$ is small. With a large step, on a function that oscillates quickly, it can be more wrong.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A derivative by hand [base]
+::: esercizio Central difference for the logarithm [base]
 With $\ln2.1=0.741937$ and $\ln1.9=0.641854$ estimate the derivative of the logarithm at $2$. Predict the error with the table.
 >>> soluzione
 **The estimate.** $\tfrac{0.741937-0.641854}{0.2}=0.500415$.
@@ -156,7 +156,7 @@ With $\ln2.1=0.741937$ and $\ln1.9=0.641854$ estimate the derivative of the loga
 **The predicted error.** $f'''=\tfrac2{x^3}=\tfrac14$, hence $\tfrac{0.01}6\cdot\tfrac14=0.000417$. The true value is $\tfrac12$: it agrees.
 :::
 
-::: esercizio Interest and the rule of seventy [base]
+::: esercizio Rule of seventy [base]
 A capital grows by $r\%$ a year. Use $\ln(1+x)\approx x$ to show that it doubles in about $\tfrac{70}r$ years. How wrong is the rule at $2\%$ and at $10\%$?
 >>> soluzione
 **The equation.** $\left(1+\tfrac r{100}\right)^n=2$ gives $n=\tfrac{\ln2}{\ln(1+r/100)}\approx\tfrac{0.693}{r/100}=\tfrac{69.3}r$.
@@ -164,7 +164,7 @@ A capital grows by $r\%$ a year. Use $\ln(1+x)\approx x$ to show that it doubles
 **The comparisons.** At $2\%$: $35$ against $35.0$. At $10\%$: $7$ against $7.27$, because $\ln1.1=0.0953$ is smaller than $0.1$.
 :::
 
-::: esercizio A second derivative from data [medio]
+::: esercizio Acceleration from measured positions [medio]
 A car is filmed every half second: positions $10.0$, $16.2$, $23.4$ metres. Estimate speed and acceleration at the central instant. If every position has an uncertainty of $5$ cm, how reliable is the acceleration?
 >>> soluzione
 **The speed.** $\tfrac{23.4-10.0}{1}=13.4$ m/s.
@@ -174,7 +174,7 @@ A car is filmed every half second: positions $10.0$, $16.2$, $23.4$ metres. Esti
 **The uncertainty.** In the worst case the numerator is wrong by $4\cdot0.05=0.2$ m, and the acceleration by $0.8$ m/s². For the speed the error is at most $0.1$ m/s. Differentiating twice amplifies the noise of the data.
 :::
 
-::: esercizio Dangerous subtractions [medio]
+::: esercizio Rewriting a difference of roots [medio]
 For large $x$ the quantity $\sqrt{x+1}-\sqrt x$ loses digits. Rewrite it without subtractions and find how it goes to zero.
 >>> soluzione
 **The safe form.** Multiplying and dividing by the sum: $\tfrac1{\sqrt{x+1}+\sqrt x}$.
@@ -184,7 +184,7 @@ For large $x$ the quantity $\sqrt{x+1}-\sqrt x$ loses digits. Rewrite it without
 **An example.** For $x=10^{16}$ the value is $5\cdot10^{-9}$; the direct subtraction gives zero, because $10^{16}+1$ and $10^{16}$ are written the same way in the machine.
 :::
 
-::: esercizio Two estimates make a better one [avanzato]
+::: esercizio Richardson extrapolation [avanzato]
 Let $D(h)$ be the central difference. Show that $\dfrac{4D(h/2)-D(h)}3$ has an error of the order of $h^4$. Try with $\sin$ at $1$ and $h=0.1$.
 >>> soluzione
 **The expansion.** $D(h)=f'+ah^2+bh^4+\dots$ with $a=\tfrac{f'''}6$: the odd powers are missing by symmetry.
@@ -196,21 +196,21 @@ Let $D(h)$ be the central difference. Show that $\dfrac{4D(h/2)-D(h)}3$ has an e
 
 ## Did you get it? {#domande}
 
-::: domanda The valley of the error
+::: domanda Total error as a function of the step
 Reducing $h$ from $10^{-9}$ to $10^{-11}$ the error of a forward numerical derivative increases. Which error dominates?
 ( ) Truncation. | That is proportional to $h$ and decreases.
 (x) Rounding. | The subtraction leaves few digits, and dividing by $h$ magnifies their error.
 ( ) A programming error. | The behaviour is expected: it comes from the finite number of digits.
 :::
 
-::: domanda Why everything resembles a spring
+::: domanda Universality of the harmonic approximation
 Near a point of stable equilibrium the energy is approximated by a parabola because:
 ( ) Forces in nature are linear. | Almost none is, far from equilibrium.
 (x) At a minimum the linear term is zero and the first that remains is quadratic. | It is the Taylor expansion at the point where $V'=0$ and $V''>0$.
 ( ) Friction makes the other terms negligible. | The approximation holds without friction too.
 :::
 
-::: domanda Choosing the method
+::: domanda Order of the method and error reduction
 One method has error $h$, another $h^2$, with similar constants. Halving the step:
 ( ) Both errors halve. | That holds for the first.
 (x) The first error is divided by $2$, the second by $4$. | The order is the exponent with which the error follows the step.

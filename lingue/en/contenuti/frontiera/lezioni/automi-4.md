@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Ten letters in three billion
+::: problema Search for a sequence in a genome
 The human genome is a word of about three billion letters, chosen from $A$, $C$, $G$, $T$. We want to find every point at which a certain sequence of ten letters appears. Is it possible to do so by reading each letter **only once**, without ever going back?
 :::
 
@@ -111,7 +111,7 @@ The proof makes clear why going back is unnecessary. Everything that the past te
 
 ## Worked examples {#esempi}
 
-::: esempio The table for abab
+::: esempio Search automaton for $abab$
 Build the search automaton for $abab$ over the alphabet $\{a,b\}$.
 
 **The right letters.** $0\to 1$ with $a$; $1\to 2$ with $b$; $2\to 3$ with $a$; $3\to 4$ with $b$.
@@ -127,7 +127,7 @@ Build the search automaton for $abab$ over the alphabet $\{a,b\}$.
 **The reading.** On $abababab$ the states are $0,1,2,3,4,3,4,3,4$: three occurrences.
 :::
 
-::: esempio The search program
+::: esempio Construction of the automaton in Python
 The definition of $\sigma$ is translated literally.
 
 ```python Building the automaton and searching
@@ -159,7 +159,7 @@ print(search("GATTACA", "CAGATTAGATTACAGATTACAT"))
 **A detail.** In the second text the first $GATTA$ is followed by $G$: the search fails at the sixth character, and the automaton starts again from state $1$, because that $G$ may be the beginning of the sequence.
 :::
 
-::: esempio From the text to the pieces
+::: esempio Lexical analyser in C++
 A lexical analyser in C++, with the automaton written as a function and the longest piece rule.
 
 ```cpp A lexical analyser
@@ -209,21 +209,21 @@ number 27
 
 ## Common mistakes {#errori}
 
-::: errore Asking an expression to count brackets
+::: errore Balanced parentheses with regular expressions
 Checking that brackets are closed in the right order, at any depth, lies beyond the reach of finite automata: it is the language $a^nb^n$ in another guise. The same holds for web pages, in which the elements stand one inside another. For nested structures a stack is needed, like that of recursive calls.
 :::
 
-::: errore Forgetting that the dot stands for everything
+::: errore Meaning of the dot in an expression
 In the expressions of programs the dot indicates any character. The expression `3.14` also accepts `3514`. To indicate the real dot we write `3\.14`.
 :::
 
-::: errore Writing expressions that explode
+::: errore Expressions with exponential time
 Many languages, among them Python, Java and JavaScript, try the roads one at a time instead of all together. With `(a+)+b` and a text of thirty $a$s without $b$, the ways of dividing the $a$s into groups are $2^{29}$, more than half a billion, and the program tries them before giving up. A text prepared on purpose can block a service. The expression `a+b` describes the same words, and the corresponding automaton reads each letter only once.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Well written numbers [base]
+::: esercizio Recognition of decimal numbers [base]
 With the automaton of decimal numbers in the second lab establish which words are accepted: `-9.9`, `9.`, `.9`, `--9`. Indicate where the reading stops.
 >>> soluzione
 **`-9.9`.** Start, sign, whole number, point, decimals: accepted.
@@ -235,7 +235,7 @@ With the automaton of decimal numbers in the second lab establish which words ar
 **`--9`.** From the state of the sign there is no arrow for a second sign: rejected at the second symbol.
 :::
 
-::: esercizio Searching for aab [base]
+::: esercizio Search automaton for $aab$ [base]
 Write the table of the search automaton for $aab$ and the sequence of states on the text $aaab$.
 >>> soluzione
 **From $0$.** With $a$ we go to $1$, with $b$ to $0$.
@@ -249,7 +249,7 @@ Write the table of the search automaton for $aab$ and the sequence of states on 
 **The reading.** $0,1,2,2,3$: the sequence is found at the end. Anyone starting again from zero at the third $a$ would lose it.
 :::
 
-::: esercizio A traffic light on request [medio]
+::: esercizio Automaton of a push-button traffic light [medio]
 A traffic light stays green for cars until a pedestrian presses the button. Then it turns yellow, after an interval red, after another interval green again. The events are $t$, end of an interval, and $p$, button. Write the table. What happens to someone who presses during the red? How can this be remedied?
 >>> soluzione
 **The table.** Green: with $t$ it stays green, with $p$ it turns yellow. Yellow: with $t$ it turns red, with $p$ it stays yellow. Red: with $t$ it turns green, with $p$ it stays red.
@@ -261,7 +261,7 @@ A traffic light stays green for cars until a pedestrian presses the button. Then
 **The remedy.** We add two states that remember the request. “Red with request” is reached from red with $p$; with $t$ it moves to “green with request”, which at the next $t$ turns yellow. Five states in all. Remembering more costs states.
 :::
 
-::: esercizio The possible times [medio]
+::: esercizio Regular expression for times of day [medio]
 Write a regular expression for the times from `00:00` to `23:59`. Check the result by counting the words it describes.
 >>> soluzione
 **The hours.** From $00$ to $19$: the first digit is $0$ or $1$, the second is any digit. From $20$ to $23$: the first is $2$, the second between $0$ and $3$.
@@ -273,7 +273,7 @@ Write a regular expression for the times from `00:00` to `23:59`. Check the resu
 **A frequent mistake.** `[0-2][0-9]` for the hours also accepts $24$ and $29$: the words would be $1800$.
 :::
 
-::: esercizio How many occurrences by chance [avanzato]
+::: esercizio Expected occurrences in a random text [avanzato]
 In a text of $3\cdot 10^9$ letters chosen at random from four, equally likely and independent, how many times do we expect to find a sequence of ten letters? How long must a sequence be for the expected number to be less than one?
 >>> soluzione
 **One position.** The probability that all ten letters coincide is $(1/4)^{10}=1/1\,048\,576$.
@@ -287,21 +287,21 @@ In a text of $3\cdot 10^9$ letters chosen at random from four, equally likely an
 
 ## Did you get it? {#domande}
 
-::: domanda Three equal letters
+::: domanda Overlapping occurrences of $aaa$
 The automaton that searches for $aaa$ reads $aaaaa$. How many times does it signal an occurrence?
 ( ) Once. | After the first occurrence the last three letters are still $aaa$ at every step.
 (x) Three times. | After the third, the fourth and the fifth letter. From the final state, with $a$, we stay in the final state.
 ( ) Five times. | The first two letters are too few to complete the sequence.
 :::
 
-::: domanda What to entrust to an automaton
+::: domanda Checks suited to a finite automaton
 Which check can a finite automaton carry out?
 ( ) Verifying that the brackets of a formula are balanced, at any depth. | The depth is unlimited, and it has to be remembered in full.
 (x) Verifying that a number plate is made of two letters, three digits and two letters. | The form is fixed and short: eight states and a sink are enough.
 ( ) Verifying that the same word is written twice in a row. | We have to remember the whole first word, which can be as long as we like.
 :::
 
-::: domanda The longest piece
+::: domanda Use of the longest match
 The analyser of the example reads `12.5.3`. How does it split it?
 ( ) `12`, `.`, `5`, `.`, `3` | The rule chooses the longest piece: after `12` the reading can go on with the point and a digit.
 (x) `12.5`, `.`, `3` | A number contains at most one point. At the second the reading stops, and the piece recognised is `12.5`.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Colpi di tamburo a caso ¦ Drumbeats at random
+::: problema Periodo con origine sconosciuta ¦ Period with unknown origin
 Un tamburo batte sempre con lo stesso intervallo: per esempio ai secondi $3,10,17,24,\dots$ Puoi ascoltare un solo colpo, scelto a caso, e poi la registrazione viene cancellata. Ne arriva un'altra con lo stesso passo e un inizio diverso, e anche lì senti un colpo solo. Dopo quante registrazioni conosci il passo?
 @ A drum always beats at the same interval: for example at seconds $3,10,17,24,\dots$ You can hear a single beat, chosen at random, and then the recording is erased. Another arrives with the same step and a different start, and there too you hear a single beat. After how many recordings do you know the step?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio il registro ha $5$ qubit, cioè $32$ posti. In alto ci sono le probabilità di leggere ogni posto prima della trasformata, in basso dopo. I cursori cambiano il passo del ritmo e la sua prima battuta.
 @ In the laboratory the register has $5$ qubits, that is $32$ places. At the top there are the probabilities of reading each place before the transform, at the bottom after. The sliders change the step of the rhythm and its first beat.
-::: previsione Spostare la prima battuta ¦ Moving the first beat
+::: previsione Invarianza delle letture per traslazione ¦ Invariance of the readings under translation
 Il passo è $4$. Sposti la prima battuta da $1$ a $2$. Che cosa accade ai picchi in basso?
 @ The step is $4$. You move the first beat from $1$ to $2$. What happens to the peaks below?
 ( ) Si spostano di uno anche loro.
@@ -86,7 +86,7 @@ Se $r$ divide $N$, uno stato con ampiezze uguali nei posti $x_0,x_0+r,x_0+2r,\do
 @ **From the readings to the step.** Every reading is a multiple of $\tfrac Nr$. By collecting a few, the greatest common divisor of the readings and $N$ is, almost always, exactly $\tfrac Nr$. It is the scheme [of Simon](unit:deutsch-jozsa-e-bernstein-vazirani-4) with one change: there the shift was an addition without carry and the $H$ were enough, here it is an ordinary addition of integers.
 **Se $r$ non divide $N$.** I picchi cadono vicino ai multipli di $\tfrac Nr$, che ora sono frazionari, e si allargano sulle colonne accanto. Con un registro abbastanza lungo restano stretti, e dalla lettura si risale al passo con una frazione. È ciò che accade nell'algoritmo di Shor.
 @ **If $r$ does not divide $N$.** The peaks fall near the multiples of $\tfrac Nr$, which are now fractional, and spread over the neighbouring columns. With a long enough register they stay narrow, and from the reading we go back to the step with a fraction. This is what happens in Shor's algorithm.
-::: approfondimento Perché le fasi girano ¦ Why the phases turn
+::: approfondimento Autostati della traslazione ¦ Eigenstates of the translation
 Gli stati $\mathrm{QFT}\ket x$ hanno una proprietà che li distingue da tutti gli altri: spostando il registro di un posto, $\ket y\to\ket{y+1}$ con l'ultimo che torna al primo, ciascuno di essi resta uguale a sé stesso a meno di una fase, $e^{-2\pi ix/N}$. Sono gli stati fermi dello spostamento. Un ritmo è uno stato che resta identico spostandolo di $r$ posti: scritto con questi stati contiene soltanto quelli per cui $r$ spostamenti fanno un numero intero di giri. Quelli sono i picchi.
 @ The states $\mathrm{QFT}\ket x$ have a property that sets them apart from all others: shifting the register by one place, $\ket y\to\ket{y+1}$ with the last going back to the first, each of them stays equal to itself up to a phase, $e^{-2\pi ix/N}$. They are the still states of the shift. A rhythm is a state that stays identical when shifted by $r$ places: written with these states it contains only those for which $r$ shifts make a whole number of turns. Those are the peaks.
 :::
@@ -101,7 +101,7 @@ Le lancette avanzano di $\varphi=\tfrac ym$, e $m\varphi=y$ è intero: la somma 
 @ The hands advance by $\varphi=\tfrac ym$, and $m\varphi=y$ is an integer: the sum is $m$ if $y$ is a multiple of $m=\tfrac Nr$, and zero otherwise. In the first case the modulus is $\tfrac m{\sqrt{mN}}=\sqrt{\tfrac mN}=\tfrac1{\sqrt r}$. $\square$
 
 # esempi
-::: esempio Sedici posti, passo quattro ¦ Sixteen places, step four
+::: esempio Periodo quattro in sedici posti ¦ Period four in sixteen places
 Il registro ha $N=16$ posti e lo stato è $\tfrac12\bigl(\ket3+\ket7+\ket{11}+\ket{15}\bigr)$. Che cosa si legge dopo la trasformata?
 @ The register has $N=16$ places and the state is $\tfrac12\bigl(\ket3+\ket7+\ket{11}+\ket{15}\bigr)$. What is read after the transform?
 **I picchi.** $\tfrac Nr=4$: le letture possibili sono $0$, $4$, $8$, $12$, ognuna con probabilità $\tfrac14$.
@@ -111,7 +111,7 @@ Il registro ha $N=16$ posti e lo stato è $\tfrac12\bigl(\ket3+\ket7+\ket{11}+\k
 **La lettura.** Uscendo $12$ e poi $8$, il massimo comun divisore fra $12$, $8$ e $16$ è $4$, e il passo è $\tfrac{16}4=4$.
 @ **The reading.** If $12$ and then $8$ come out, the greatest common divisor of $12$, $8$ and $16$ is $4$, and the step is $\tfrac{16}4=4$.
 :::
-::: esempio Una lettura sfortunata ¦ An unlucky reading
+::: esempio Periodo ridotto da un divisore comune ¦ Period reduced by a common divisor
 Il passo è $r=8$ in un registro di $N=64$ posti. Le letture sono multipli di $8$. Quali, da sole, rivelano $r$?
 @ The step is $r=8$ in a register of $N=64$ places. The readings are multiples of $8$. Which of them, alone, reveal $r$?
 **Il conto.** Dalla lettura $8k$ si calcola $\tfrac{8k}{64}=\tfrac k8$ e si riduce la frazione. Il denominatore è $8$ se $k$ è dispari.
@@ -121,7 +121,7 @@ Il passo è $r=8$ in un registro di $N=64$ posti. Le letture sono multipli di $8
 **Il rimedio.** Due letture. Il minimo comune multiplo dei due denominatori è $8$ se almeno un $k$ è dispari: tre volte su quattro.
 @ **The remedy.** Two readings. The least common multiple of the two denominators is $8$ if at least one $k$ is odd: three times out of four.
 :::
-::: esempio Quanto lavoro ¦ How much work
+::: esempio Costo della trasformata classica ¦ Cost of the classical transform
 Un registro di $30$ qubit ha un miliardo di ampiezze. Quante operazioni fa un calcolatore ordinario per trasformarle? Quante porte servono alla macchina quantistica?
 @ A register of $30$ qubits has a billion amplitudes. How many operations does an ordinary computer do to transform them? How many gates does the quantum machine need?
 **L'ordinario.** Con l'algoritmo veloce circa $N\log_2N=2^{30}\cdot30\approx3{,}2\cdot10^{10}$ operazioni.
@@ -171,21 +171,21 @@ Con inizio $0$ e con inizio $5$ le letture sono identiche. Con passo $6$ i picch
 @ With start $0$ and with start $5$ the readings are identical. With step $6$ the peaks fall between two places, and most of them are shared between the neighbours.
 
 # errori
-::: errore Credere di ottenere la trasformata di un elenco ¦ Believing we get the transform of a list
+::: errore Accesso atteso a tutte le ampiezze ¦ Expected access to all the amplitudes
 Lo stato trasformato contiene tutte le ampiezze, e se ne legge una configurazione sola. Per ricostruire lo spettro di un suono servirebbero milioni di preparazioni, e prima ancora un modo per caricare il suono nelle ampiezze.
 @ The transformed state contains all the amplitudes, and only one configuration of it is read. To reconstruct the spectrum of a sound millions of preparations would be needed, and before that a way to load the sound into the amplitudes.
 :::
-::: errore Confondere la lettura con il passo ¦ Confusing the reading with the step
+::: errore Lettura confusa con il periodo ¦ Reading confused with the period
 La lettura è un multiplo di $\tfrac Nr$. Con $N=64$ e lettura $24$ il passo si ricava riducendo $\tfrac{24}{64}=\tfrac38$: è $8$, o un suo multiplo.
 @ The reading is a multiple of $\tfrac Nr$. With $N=64$ and reading $24$ the step is obtained by reducing $\tfrac{24}{64}=\tfrac38$: it is $8$, or a multiple of it.
 :::
-::: errore Trasformare uno stato già letto ¦ Transforming a state already read
+::: errore Trasformata dopo la misura ¦ Transform after the measurement
 Se si misura prima, resta $\ket x$ e basta. La sua trasformata ha tutte le probabilità uguali a $\tfrac1N$, e il ritmo è perduto.
 @ If we measure first, only $\ket x$ is left. Its transform has all the probabilities equal to $\tfrac1N$, and the rhythm is lost.
 :::
 
 # esercizi
-::: esercizio Dove cadono i picchi ¦ Where the peaks fall [base]
+::: esercizio Posizione dei massimi ¦ Position of the maxima [base]
 $N=128$, passo $r=16$, inizio $9$. Quali letture sono possibili, e con quale probabilità?
 @ $N=128$, step $r=16$, start $9$. Which readings are possible, and with what probability?
 >>> soluzione
@@ -195,7 +195,7 @@ $N=128$, passo $r=16$, inizio $9$. Quali letture sono possibili, e con quale pro
 **Le probabilità.** Sono $16$ letture con probabilità $\tfrac1{16}$. L'inizio $9$ non compare.
 @ **The probabilities.** There are $16$ readings with probability $\tfrac1{16}$. The start $9$ does not appear.
 :::
-::: esercizio Tre letture ¦ Three readings [base]
+::: esercizio Periodo da tre letture ¦ Period from three readings [base]
 Con $N=256$ escono $96$, $160$ e $32$. Qual è il passo più probabile?
 @ With $N=256$ the readings $96$, $160$ and $32$ come out. What is the most likely step?
 >>> soluzione
@@ -205,7 +205,7 @@ Con $N=256$ escono $96$, $160$ e $32$. Qual è il passo più probabile?
 **Il passo.** $\tfrac{256}{32}=8$. Potrebbe essere anche un multiplo di $8$, se le letture fossero state tutte sfortunate; un'altra lettura lo chiarisce.
 @ **The step.** $\tfrac{256}{32}=8$. It could also be a multiple of $8$, if the readings had all been unlucky; another reading makes it clear.
 :::
-::: esercizio Quante letture sono buone ¦ How many readings are good [medio]
+::: esercizio Frazione di letture utili ¦ Fraction of useful readings [medio]
 Una lettura $k\tfrac Nr$ rivela $r$ da sola se $k$ e $r$ non hanno fattori comuni. Quanto vale la probabilità per $r=7$, $r=12$ e $r=16$?
 @ A reading $k\tfrac Nr$ reveals $r$ alone if $k$ and $r$ have no common factors. What is the probability for $r=7$, $r=12$ and $r=16$?
 >>> soluzione
@@ -218,7 +218,7 @@ Una lettura $k\tfrac Nr$ rivela $r$ da sola se $k$ e $r$ non hanno fattori comun
 **Sedici.** I dispari: $\tfrac8{16}=50\%$. Conta quanti fattori primi diversi ha $r$, e quanto sono piccoli.
 @ **Sixteen.** The odd ones: $\tfrac8{16}=50\%$. What counts is how many different prime factors $r$ has, and how small they are.
 :::
-::: esercizio Un ritmo con due battute ¦ A rhythm with two beats [medio]
+::: esercizio Sovrapposizione di due posizioni ¦ Superposition of two positions [medio]
 Lo stato è $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in un registro di $N$ posti. Calcola la probabilità della lettura $y$. Che cosa si legge per $d=\tfrac N2$?
 @ The state is $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in a register of $N$ places. Compute the probability of the reading $y$. What is read for $d=\tfrac N2$?
 >>> soluzione
@@ -231,7 +231,7 @@ Lo stato è $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in un registro di $N$ post
 **Con $d=\tfrac N2$.** $\cos^2\tfrac{\pi y}2$ vale $1$ per $y$ pari e $0$ per $y$ dispari: escono soltanto i pari.
 @ **With $d=\tfrac N2$.** $\cos^2\tfrac{\pi y}2$ is $1$ for even $y$ and $0$ for odd $y$: only the even ones come out.
 :::
-::: esercizio Lo spostamento e le fasi ¦ The shift and the phases [avanzato]
+::: esercizio Traslazione e fasi ¦ Translation and phases [avanzato]
 Dimostra che spostare uno stato qualunque di $s$ posti, $\ket x\to\ket{x+s}$ con ritorno da capo, moltiplica l'ampiezza trasformata di $\ket y$ per $e^{2\pi i\,sy/N}$. Che cosa ne segue per le probabilità?
 @ Prove that shifting any state by $s$ places, $\ket x\to\ket{x+s}$ wrapping around, multiplies the transformed amplitude of $\ket y$ by $e^{2\pi i\,sy/N}$. What follows for the probabilities?
 >>> soluzione
@@ -246,7 +246,7 @@ Dimostra che spostare uno stato qualunque di $s$ posti, $\ket x\to\ket{x+s}$ con
 :::
 
 # domande
-::: domanda Che cosa sparisce ¦ What disappears
+::: domanda Informazione perduta sull'origine ¦ Information lost about the origin
 Quale informazione sul ritmo va perduta leggendo dopo la trasformata?
 @ Which information about the rhythm is lost by reading after the transform?
 ( ) Il passo. | Il passo decide dove stanno i picchi.
@@ -256,7 +256,7 @@ Quale informazione sul ritmo va perduta leggendo dopo la trasformata?
 ( ) Nessuna: la trasformata si può invertire. | Si può invertire finché nessuno misura.
 @ None: the transform can be inverted. | It can be inverted as long as nobody measures.
 :::
-::: domanda Un ritmo più fitto ¦ A denser rhythm
+::: domanda Distanza fra i massimi e periodo ¦ Distance between the maxima and period
 Il passo del ritmo si dimezza. Che cosa accade ai picchi?
 @ The step of the rhythm is halved. What happens to the peaks?
 ( ) Restano gli stessi, più alti. | Cambia anche il posto in cui stanno.
@@ -266,7 +266,7 @@ Il passo del ritmo si dimezza. Che cosa accade ai picchi?
 (x) Diventano la metà, a distanza doppia. | La distanza è $\tfrac Nr$, e le letture possibili sono $r$.
 @ They become half as many, at twice the distance. | The distance is $\tfrac Nr$, and the possible readings are $r$.
 :::
-::: domanda Il confronto con il calcolatore ¦ The comparison with the computer
+::: domanda Natura del vantaggio quantistico ¦ Nature of the quantum advantage
 In che senso la trasformata quantistica è più veloce di quella ordinaria?
 @ In what sense is the quantum transform faster than the ordinary one?
 (x) Trasforma le ampiezze di uno stato con pochissime porte, e ne offre una lettura a caso. | Serve quando una lettura basta, come per trovare un passo.

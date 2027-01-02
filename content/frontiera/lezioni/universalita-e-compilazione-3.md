@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Otto porte che ne valgono una
+::: problema Semplificazione di una sequenza di porte
 Un programma produce questa fila su due qubit: $H_0$, $\mathrm{CNOT}_{10}$, $H_0$, $T_1$, $\mathrm{CZ}$, $T_1$, $H_1$, $H_1$. Ogni porta a due qubit sbaglia una volta su duecento. Prima di mandarla alla macchina, puoi scriverla in modo più corto? Quanto più corto?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il circuito di partenza sta in alto, quello attuale in basso. A ogni passo si accendono le porte coinvolte nella mossa successiva.
 
-::: previsione Due T lontane
+::: previsione Fusione di porte attraverso una CZ
 Fra le due $T$ sul qubit $1$ c'è una CZ. Che cosa si può fare?
 ( ) Nulla: la CZ le tiene separate.
 (x) Accostarle attraverso la CZ e fonderle in una $S$.
@@ -87,7 +87,7 @@ $$\mathrm{CNOT}_{10}\;\parte{z}{T_1}=\parte{z}{T_1}\;\mathrm{CNOT}_{10}\qquad\ma
 I numeri nei cerchi dicono quale qubit del programma si trova in ogni posto. Per ciascuno dei tre circuiti cerca la macchina più adatta. «Uno verso tutti» e «una catena» preparano lo stesso stato: quale scriveresti per una macchina in linea?
 :::
 
-::: approfondimento Come si controlla che nulla sia cambiato
+::: approfondimento Verifica di equivalenza fra circuiti
 Con pochi qubit si confrontano le uscite su tutte le configurazioni, fasi comprese. Con cinquanta qubit le configurazioni sono un milione di miliardi. Si esegue allora il circuito vecchio e poi il **contrario** del nuovo: se sono uguali ogni stato torna alla partenza. Bastano pochi stati scelti a caso per scoprire quasi sempre una differenza, e gli strumenti seri aggiungono una dimostrazione, regola per regola.
 :::
 
@@ -101,7 +101,7 @@ Con pochi qubit si confrontano le uscite su tutte le configurazioni, fasi compre
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le otto porte, una mossa alla volta
+::: esempio Semplificazione passo per passo
 Riduci $H_0,\ \mathrm{CNOT}_{10},\ H_0,\ T_1,\ \mathrm{CZ},\ T_1,\ H_1,\ H_1$.
 
 **Le T.** La seconda scavalca la CZ e si fonde con la prima: $S_1$. Restano sette porte.
@@ -115,7 +115,7 @@ Riduci $H_0,\ \mathrm{CNOT}_{10},\ H_0,\ T_1,\ \mathrm{CZ},\ T_1,\ H_1,\ H_1$.
 **La lettura.** Le due porte doppie erano sparse fra le altre, e nessuna delle due sembrava inutile. Il risultato si vede solo dopo due mosse che, da sole, guadagnano poco.
 :::
 
-::: esempio Lo stesso stato, due circuiti
+::: esempio Profondità di due preparazioni equivalenti
 Per preparare $\tfrac1{\sqrt2}(\ket{00000000}+\ket{11111111})$ su otto qubit si può usare una catena di CNOT, oppure raddoppiare ogni volta i qubit raggiunti. Confronta porte e profondità.
 
 **La catena.** $7$ CNOT, ognuno aspetta il precedente: profondità $7$, più la $H$.
@@ -125,7 +125,7 @@ Per preparare $\tfrac1{\sqrt2}(\ket{00000000}+\ket{11111111})$ su otto qubit si 
 **La lettura.** Le porte sono le stesse, il tempo è meno della metà. Il secondo circuito però usa qubit lontani: su una macchina in linea gli scambi mangiano il guadagno.
 :::
 
-::: esempio Quanto vale accorciare
+::: esempio Guadagno di affidabilità
 Un circuito con $60$ porte doppie, ciascuna con errore dello $0{,}5\%$, viene ridotto a $40$. Di quanto cresce la probabilità di riuscire? E quante esecuzioni si risparmiano per avere $1000$ risultati buoni?
 
 **Le probabilità.** $0{,}995^{60}\approx74\%$ e $0{,}995^{40}\approx82\%$.
@@ -194,21 +194,21 @@ Ogni riga è il circuito dopo una mossa, preceduto dal numero di porte. «p» è
 
 ## Gli errori tipici {#errori}
 
-::: errore Scavalcare guardando solo i fili
+::: errore Commutazione dedotta dai soli fili
 $T$ passa sul controllo di un CNOT e resta bloccata sul bersaglio. Conta l'asse su cui agisce l'altra porta, filo per filo.
 :::
 
-::: errore Contare tutte le porte allo stesso modo
+::: errore Porte contate con lo stesso peso
 Dieci giri attorno a $z$ possono costare zero, un CNOT costa molto. Un circuito con più porte in totale e meno porte doppie è quasi sempre migliore.
 :::
 
-::: errore Dimenticare dove sono finiti i qubit
+::: errore Permutazione finale dei qubit trascurata
 Dopo gli scambi il qubit $3$ può trovarsi nel posto $1$. Chi legge il posto $3$ legge un altro qubit. Gli strumenti tengono un elenco aggiornato, e chi compila a mano deve fare altrettanto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Sei porte [base]
+::: esercizio Riduzione di sei porte [base]
 Accorcia $S_1,\ \mathrm{CNOT}_{10},\ X_0,\ S_1,\ X_0,\ \mathrm{CNOT}_{10}$.
 >>> soluzione
 **Le X.** Fra loro c'è una porta sull'altro qubit: si annullano.
@@ -218,7 +218,7 @@ Accorcia $S_1,\ \mathrm{CNOT}_{10},\ X_0,\ S_1,\ X_0,\ \mathrm{CNOT}_{10}$.
 **Il resto.** $S_1S_1=Z_1$: una porta.
 :::
 
-::: esercizio Passa o non passa? [base]
+::: esercizio Commutazione con un CNOT [base]
 Quali di queste porte si lasciano scavalcare da $\mathrm{CNOT}_{10}$? $Z_1$, $Z_0$, $\sqrt X_0$, $H_1$, $\mathrm{CNOT}_{12}$, $\mathrm{CNOT}_{21}$.
 >>> soluzione
 **Sì.** $Z_1$, sul controllo attorno a $z$; $\sqrt X_0$, sul bersaglio attorno a $x$; $\mathrm{CNOT}_{12}$, che ha lo stesso controllo.
@@ -226,7 +226,7 @@ Quali di queste porte si lasciano scavalcare da $\mathrm{CNOT}_{10}$? $Z_1$, $Z_
 **No.** $Z_0$, sul bersaglio attorno a $z$; $H_1$; $\mathrm{CNOT}_{21}$, il cui bersaglio è il controllo dell'altro.
 :::
 
-::: esercizio Uno scambio che costa meno [medio]
+::: esercizio Scambio assorbito da un CNOT [medio]
 Il circuito contiene $\mathrm{SWAP}$ fra i qubit $1$ e $0$ e subito dopo $\mathrm{CNOT}_{10}$. Quanti CNOT servono davvero? Scrivi il risultato e controllalo su $\ket{01}$.
 >>> soluzione
 **Lo scambio.** Si può scrivere $\mathrm{CNOT}_{10}$, $\mathrm{CNOT}_{01}$, $\mathrm{CNOT}_{10}$, nell'ordine di esecuzione. L'ultimo si annulla con quello che segue.
@@ -236,7 +236,7 @@ Il circuito contiene $\mathrm{SWAP}$ fra i qubit $1$ e $0$ e subito dopo $\mathr
 **La prova.** Con lo scambio: $01\to10\to11$. Con i due CNOT: $01\to01\to11$.
 :::
 
-::: esercizio Scegliere i posti [medio]
+::: esercizio Assegnazione iniziale dei qubit [medio]
 Un circuito contiene CNOT fra le coppie $a$–$b$, $b$–$c$, $b$–$d$, una volta ciascuna. La macchina ha quattro posti in linea. Come disponi i qubit per usare meno scambi? E se la macchina fosse a stella?
 >>> soluzione
 **In linea.** $b$ ha tre compagni e in linea al più due vicini. Con l'ordine $a\,b\,c\,d$ le prime due coppie sono vicine, e per $b$–$d$ basta uno scambio.
@@ -244,7 +244,7 @@ Un circuito contiene CNOT fra le coppie $a$–$b$, $b$–$c$, $b$–$d$, una vol
 **A stella.** $b$ al centro: nessuno scambio. La collocazione iniziale può valere più di tutte le regole messe insieme.
 :::
 
-::: esercizio Attraversare con una sorpresa [avanzato]
+::: esercizio Propagazione di $X$ attraverso un CNOT [avanzato]
 Usa $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$ e la regola simile per $Z_0$ per spostare in fondo tutte le porte $X$ e $Z$ del circuito $X_1,\ \mathrm{CNOT}_{10},\ Z_0,\ H_0,\ \mathrm{CNOT}_{10}$. Perché è comodo avere tutte le $X$ e le $Z$ alla fine, se subito dopo si misura?
 >>> soluzione
 **Il primo CNOT.** $X_1$ lo attraversa e diventa $X_1X_0$. Il circuito è $\mathrm{CNOT}_{10}$, poi $X_1$, $X_0$, $Z_0$, $H_0$, $\mathrm{CNOT}_{10}$.
@@ -258,21 +258,21 @@ Usa $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$ e la regola simile per $Z_0$ per 
 
 ## Hai capito? {#domande}
 
-::: domanda Meno porte, più tempo
+::: domanda Compromesso fra porte e profondità
 Un circuito passa da $10$ a $8$ porte, e la sua profondità cresce da $4$ a $7$. Quando può convenire quello vecchio?
 ( ) Mai: meno porte sono sempre meglio. | I qubit che aspettano perdono il loro stato.
 ( ) Quando le porte sbagliano molto. | In quel caso conviene averne meno.
 (x) Quando i qubit perdono in fretta il loro stato, e le porte sbagliano poco. | L'attesa pesa allora più delle porte.
 :::
 
-::: domanda La stessa regola, altrove
+::: domanda Porta $T$ fra due CNOT
 Fra due CNOT uguali c'è una $T$ sul **bersaglio**. I due CNOT si annullano?
 (x) No: la $T$ agisce lungo $z$ e il CNOT, sul bersaglio, lungo $x$. | La fila CNOT, $T$, CNOT è una porta vera, che mette una fase sulla parità dei due bit.
 ( ) Sì, ma la $T$ diventa $T^\dagger$. | La regola vale per una $X$ che circonda un giro, e qui l'$X$ dipende dal controllo.
 ( ) Sì, come con la $T$ sul controllo. | Sul controllo gli assi coincidono, sul bersaglio no.
 :::
 
-::: domanda Dove si guadagna di più
+::: domanda Priorità nell'ottimizzazione
 Un programma per una macchina in linea ha dieci CNOT fra qubit lontani. Da dove conviene cominciare?
 (x) Dalla collocazione iniziale dei qubit. | Ogni scambio evitato vale tre CNOT.
 ( ) Dalle $H$ che si annullano. | Tolgono porte quasi gratuite.

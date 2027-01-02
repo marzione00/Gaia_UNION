@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un guasto invisibile
+::: problema Singolarità complesse e raggio di convergenza
 La funzione $\tfrac1{1+x^2}$ è liscia e tranquilla su tutta la retta. Eppure la sua serie, $1-x^2+x^4-x^6+\dots$, smette di funzionare esattamente a $x=1$ e a $x=-1$. Nella lezione precedente il raggio arrivava fino al primo guasto della funzione. Dov'è il guasto, se il grafico non ne mostra alcuno?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sul confine
+::: previsione Comportamento agli estremi dell'intervallo
 $\sum\tfrac{x^n}n$ ha raggio $1$. Che cosa succede in $x=1$ e in $x=-1$?
 ( ) converge in entrambi
 ( ) diverge in entrambi
@@ -87,7 +87,7 @@ La convergenza punto per punto lascia a ogni $x$ il suo tempo; quella uniforme p
 
 Una funzione uguale alla somma della sua serie attorno a ogni punto si dice **analitica**. Lo sono i polinomi, l'esponenziale, il seno, i quozienti dove il denominatore è diverso da zero. Avere tutte le derivate è una condizione più debole, come mostra l'approfondimento.
 
-::: approfondimento Una funzione che inganna Taylor
+::: approfondimento Funzione liscia con serie di Taylor nulla
 Sia $f(x)=e^{-1/x^2}$ per $x\neq0$ e $f(0)=0$. Vicino a zero è così piatta che tutte le sue derivate in $0$ valgono zero. La sua serie di Taylor è quindi $0+0+0+\dots$, che converge ovunque, e converge alla funzione sbagliata: $f$ è positiva in ogni punto diverso dall'origine. Cauchy la presentò nel 1823 contro l'idea, diffusa da Lagrange, che le derivate in un punto contenessero tutta la funzione. Nel piano complesso il mistero si chiarisce: mettendo $x=iy$ si ha $e^{1/y^2}$, che vicino a zero esplode. L'origine, che sulla retta sembra il punto più tranquillo, è un guasto gravissimo. Funzioni di questo tipo sono preziose per costruire raccordi perfettamente lisci fra due curve, per esempio nella grafica e nella teoria dei segnali.
 :::
 
@@ -103,7 +103,7 @@ La serie geometrica $\sum Mq^n$ converge, e per confronto converge assolutamente
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro raggi
+::: esempio Calcolo di quattro raggi
 Trovare $R$ per $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\sum\tfrac{x^{2n}}{9^n}$.
 
 **Il primo.** $\tfrac{a_n}{a_{n+1}}=\tfrac n{2^n}\cdot\tfrac{2^{n+1}}{n+1}=\tfrac{2n}{n+1}\to2$.
@@ -113,7 +113,7 @@ Trovare $R$ per $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, 
 **Il quarto.** Mancano le potenze dispari, e la formula del rapporto non si applica così com'è. Si pone $u=\tfrac{x^2}9$: la geometrica in $u$ converge per $|u|<1$, cioè $|x|<3$.
 :::
 
-::: esempio Il raggio senza i coefficienti
+::: esempio Raggio dalla distanza delle singolarità
 Quanto vale il raggio della serie di $f(x)=\tfrac1{x^2-2x+5}$ con centro in $0$? E in $1$?
 
 **I guasti.** $x^2-2x+5=0$ per $x=1\pm2i$.
@@ -153,21 +153,21 @@ I coefficienti sono frazioni ricavate con somme e prodotti, senza traccia di ang
 
 ## Gli errori tipici {#errori}
 
-::: errore Fidarsi del grafico reale
+::: errore Raggio dedotto dal grafico reale
 Una funzione liscia su tutta la retta può avere raggio finito. I guasti si cercano nel piano complesso: zeri del denominatore, argomenti proibiti di logaritmi e radici.
 :::
 
-::: errore Includere il bordo senza controllare
+::: errore Estremi inclusi senza verifica
 $R=1$ dà l'intervallo aperto $(-1,1)$. I due estremi si esaminano a mano, sostituendo e usando i criteri delle serie numeriche.
 :::
 
-::: errore Scambiare limite e integrale senza garanzia
+::: errore Scambio illecito fra limite e integrale
 Le funzioni $f_n(x)=n\,x^{n-1}$ su $[0,1)$ tendono a zero in ogni punto, e $\int_0^1f_n\,dx=1$ per ogni $n$. La massa scappa verso $1$: la convergenza lì è priva di uniformità, e lo scambio fallisce.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Raggi con il rapporto [base]
+::: esercizio Criterio del rapporto per il raggio [base]
 Trova il raggio di $\sum\tfrac{x^n}{n\,3^n}$ e di $\sum\tfrac{(2n)!}{(n!)^2}x^n$.
 >>> soluzione
 **La prima.** $\tfrac{(n+1)3^{n+1}}{n\,3^n}\to3$.
@@ -175,7 +175,7 @@ Trova il raggio di $\sum\tfrac{x^n}{n\,3^n}$ e di $\sum\tfrac{(2n)!}{(n!)^2}x^n$
 **La seconda.** $\tfrac{a_{n+1}}{a_n}=\tfrac{(2n+2)(2n+1)}{(n+1)^2}\to4$, quindi $R=\tfrac14$.
 :::
 
-::: esercizio Gli estremi dell'intervallo [base]
+::: esercizio Insieme di convergenza completo [base]
 Trova tutti gli $x$ reali per cui converge $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$.
 >>> soluzione
 **Il raggio.** $R=5$ con centro $2$: fra $-3$ e $7$.
@@ -185,7 +185,7 @@ Trova tutti gli $x$ reali per cui converge $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$
 **L'insieme.** $-3\le x<7$.
 :::
 
-::: esercizio Cercare il guasto [medio]
+::: esercizio Singolarità e raggio senza coefficienti [medio]
 Senza calcolare coefficienti, trova il raggio con centro $0$ di $\tfrac{\cos x}{x^2+x-6}$ e di $\tfrac x{e^x-1}$.
 >>> soluzione
 **La prima.** $x^2+x-6=(x-2)(x+3)$: il guasto più vicino è $2$, quindi $R=2$. Il coseno è tranquillo ovunque.
@@ -193,7 +193,7 @@ Senza calcolare coefficienti, trova il raggio con centro $0$ di $\tfrac{\cos x}{
 **La seconda.** $e^x=1$ per $x=2\pi ik$. In $0$ il rapporto tende a $1$ e il guasto è apparente. I successivi sono $\pm2\pi i$: $R=2\pi$.
 :::
 
-::: esercizio Uniforme sì, uniforme no [medio]
+::: esercizio Convergenza uniforme di $x^n$ [medio]
 Mostra che $x^n$ converge uniformemente a zero su $[0,0{,}9]$, e trova quanti passi servono per stare sotto $0{,}001$ su tutto l'intervallo. Che cosa cambia su $[0,1)$?
 >>> soluzione
 **Lo scarto massimo.** È nel punto più a destra: $0{,}9^n$, che tende a zero.
@@ -203,7 +203,7 @@ Mostra che $x^n$ converge uniformemente a zero su $[0,0{,}9]$, e trova quanti pa
 **Su $[0,1)$.** Per ogni $n$ si trova $x$ con $x^n>0{,}5$, per esempio $x=0{,}6^{1/n}$. Un numero di passi comune manca.
 :::
 
-::: esercizio Una serie risolve un'equazione [avanzato]
+::: esercizio Soluzione per serie di un'equazione differenziale [avanzato]
 Cerca una serie di potenze $y=\sum a_nx^n$ con $y'=x\,y$ e $y(0)=1$. Trova coefficienti, raggio e somma.
 >>> soluzione
 **Il confronto.** $y'=\sum(n+1)a_{n+1}x^n$ e $xy=\sum a_{n-1}x^n$. Quindi $a_1=0$ e $(n+1)a_{n+1}=a_{n-1}$.
@@ -215,21 +215,21 @@ Cerca una serie di potenze $y=\sum a_nx^n$ con $y'=x\,y$ e $y(0)=1$. Trova coeff
 
 ## Hai capito? {#domande}
 
-::: domanda Il centro migliore
+::: domanda Scelta del centro dello sviluppo
 Per $\tfrac1{1+x^2}$ quale centro reale dà il raggio più grande?
 ( ) $c=0$, il punto più regolare. | Da $0$ i guasti $\pm i$ distano $1$, il minimo possibile sulla retta.
 ( ) Il raggio è uguale per tutti i centri. | La distanza da $\pm i$ è $\sqrt{1+c^2}$, e cambia con $c$.
 (x) Più il centro è lontano da $0$, più il raggio cresce. | $\sqrt{1+c^2}$ aumenta senza limite.
 :::
 
-::: domanda Dal rapporto al raggio
+::: domanda Raggio dal limite del rapporto
 In una serie $\tfrac{a_{n+1}}{a_n}\to-4$. Il raggio è:
 ( ) $4$ | È il ritmo di crescita dei coefficienti; il raggio è il suo inverso.
 (x) $\tfrac14$ | Conta il valore assoluto: $|4x|<1$.
 ( ) La serie diverge sempre, perché il rapporto è negativo. | Il segno indica soltanto che i coefficienti si alternano.
 :::
 
-::: domanda Punto per punto o insieme
+::: domanda Convergenza puntuale e uniforme
 Una successione di funzioni continue converge in ogni punto a una funzione con un salto. Si può concludere che:
 (x) La convergenza è priva di uniformità. | Un limite uniforme di funzioni continue sarebbe continuo.
 ( ) C'è un errore nei conti. | Succede davvero: $x^n$ su $[0,1]$ tende a zero prima di $1$ e vale $1$ in $1$.

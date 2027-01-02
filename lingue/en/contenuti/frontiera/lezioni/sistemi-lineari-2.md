@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How many equations are there really?
+::: problema Independent equations of a system
 A system has four unknowns and three equations:
 
 $$\begin{cases}x_1+2x_2+x_3+x_4=4\\2x_1+4x_2+3x_3+x_4=9\\x_1+2x_2+2x_3=5\end{cases}$$
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The missing step
+::: previsione Free variable and missing pivot
 The system of the problem, once in echelon form, has a row of zeros. How many unknowns will remain free?
 ( ) None, because there are three equations to start with.
 ( ) One, the difference between four unknowns and three equations.
@@ -108,13 +108,13 @@ If it is absent, every non-zero row has its pivot in a column of $A$ and states 
 
 **Structure of the solutions.** If $A\vect{p}=\vect{b}$ and $A\vect{h}=\vect{0}$, then $A(\vect{p}+\vect{h})=\vect{b}+\vect{0}=\vect{b}$. Conversely, if $\vect{q}$ is any solution, the difference $\vect{h}=\vect{q}-\vect{p}$ satisfies $A\vect{h}=\vect{b}-\vect{b}=\vect{0}$, and $\vect{q}=\vect{p}+\vect{h}$. $\square$
 
-::: approfondimento Why the rank depends only on the matrix
+::: approfondimento Uniqueness of the rank
 Two echelon forms of the same $A$ describe the same homogeneous system, so they have the same solutions of $A\vect{x}=\vect{0}$. A column has no pivot when its unknown can be different from zero while all those to its right vanish. This condition is about the solutions and ignores the moves: the free columns are therefore the same in both forms, and with them the number of pivots.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio Bringing the opening system to echelon form
+::: esempio Row reduction of a system
 **First column.** With $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$ we get
 
 $$\left(\begin{array}{rrrr|r}1&2&1&1&4\\0&0&1&-1&1\\0&0&1&-1&1\end{array}\right).$$
@@ -128,7 +128,7 @@ $$\left(\begin{array}{rrrr|r}1&2&0&2&3\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right).
 **The reading.** The ranks of $A$ and of the augmented matrix are both $2$. The unknowns are $4$, so the free parameters are $2$.
 :::
 
-::: esempio A parameter in the coefficients
+::: esempio Rank as a parameter varies
 Study, as $k$ varies, the system with augmented matrix $\left(\begin{array}{rrr|r}1&1&1&1\\1&k&1&1\\1&1&k&2\end{array}\right)$.
 
 **The moves.** Subtracting the first row from the other two:
@@ -142,21 +142,21 @@ $$\left(\begin{array}{rrr|r}1&1&1&1\\0&k-1&0&0\\0&0&k-1&1\end{array}\right).$$
 
 ## Common mistakes {#errori}
 
-::: errore Using a row while changing it
+::: errore Simultaneous operations on different rows
 Performing $R_1\leftarrow R_1-R_2$ and $R_2\leftarrow R_2-R_1$ together, reading the old values in both, is wrong: the two new rows are opposites of each other, and a piece of information has been lost. Moves are carried out one after the other, and each uses the rows as they are at that moment.
 :::
 
-::: errore Reading the rank off the starting matrix
+::: errore Rank read on the unreduced matrix
 A matrix with three rows, all different, can have rank $2$, as in the opening problem. The rank is counted on the steps, after the moves.
 :::
 
-::: errore Mixing rows and columns
+::: errore Mixed row and column operations
 Moves on rows preserve the solutions. Adding to a column a multiple of another changes the meaning of the unknowns, and the solution read at the end belongs to another problem. To solve a system we work on rows only.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the freedoms [base]
+::: esercizio Number of free parameters [base]
 A compatible system has $7$ unknowns, $5$ equations and rank $4$. How many free parameters does it have? How many equations were redundant?
 >>> soluzione
 **The parameters.** They are $n-\operatorname{rg}A=7-4=3$.
@@ -164,7 +164,7 @@ A compatible system has $7$ unknowns, $5$ equations and rank $4$. How many free 
 **The equations.** The non-zero rows of the echelon form are $4$, so one of the $5$ was a combination of the others.
 :::
 
-::: esercizio From the reduced form to the solutions [base]
+::: esercizio Solutions from the reduced form [base]
 The reduced form of a system is $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0&0&0&0\end{array}\right)$. Write all the solutions.
 >>> soluzione
 **The free unknowns.** The third column has no pivot: $z=t$.
@@ -174,7 +174,7 @@ The reduced form of a system is $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0
 **In vector form.** $(x,y,z)=(5,-1,0)+t\,(2,-3,1)$: a line in space.
 :::
 
-::: esercizio A three by three system [medio]
+::: esercizio System of three equations in three unknowns [medio]
 Solve $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 >>> soluzione
 **First column.** $R_2\leftarrow R_2-R_1$ and $R_3\leftarrow R_3-2R_1$ give $y+2z=8$ and $-y-3z=-11$.
@@ -184,7 +184,7 @@ Solve $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 **Backwards.** $y=8-6=2$ and $x=6-2-3=1$. Check in the third: $2+2-3=1$.
 :::
 
-::: esercizio When it is compatible [medio]
+::: esercizio Compatibility condition [medio]
 Which relation must $a$, $b$ and $c$ satisfy for the system $x+y=a$, $y+z=b$, $x+2y+z=c$ to have solutions?
 >>> soluzione
 **The moves.** $R_3\leftarrow R_3-R_1$ gives $y+z=c-a$. Then $R_3\leftarrow R_3-R_2$ gives $0=c-a-b$.
@@ -194,7 +194,7 @@ Which relation must $a$, $b$ and $c$ satisfy for the system $x+y=a$, $y+z=b$, $x
 **The meaning.** The left-hand side of the third equation is the sum of the first two. The constant terms must obey the same relation.
 :::
 
-::: esercizio Building a system from its solutions [avanzato]
+::: esercizio System with given solutions [avanzato]
 Find a linear system in three unknowns whose solutions are exactly the points $(1,0,2)+t\,(1,1,-1)$.
 >>> soluzione
 **Eliminating the parameter.** From $y=t$ we have $x=1+y$ and $z=2-y$.
@@ -208,21 +208,21 @@ Find a linear system in three unknowns whose solutions are exactly the points $(
 
 ## Did you get it? {#domande}
 
-::: domanda Few equations
+::: domanda Underdetermined homogeneous system
 A homogeneous system has $3$ equations and $5$ unknowns. What is certainly true?
 ( ) It has only the zero solution. | The pivots are at most $3$, so at least two unknowns stay free and give solutions other than zero.
 (x) It has infinitely many solutions. | The zero solution is always there, and with at most $3$ pivots at least $5-3=2$ free parameters remain.
 ( ) It may be impossible. | A homogeneous system always has the zero solution: with zero constant terms a row $0=1$ cannot appear.
 :::
 
-::: domanda The misplaced pivot
+::: domanda Pivot in the constants column
 In the echelon form of the augmented matrix a pivot lies in the column of constant terms. What does it mean?
 (x) The system is impossible. | That row has all zero coefficients and a non-zero constant term: it says $0=c$ with $c\neq 0$.
 ( ) The last unknown is free. | The column of constant terms is outside the group of unknowns, and a pivot indicates the opposite of freedom anyway.
 ( ) The solutions are infinitely many. | Infinitely many solutions are recognised from the columns of $A$ without a pivot, provided the system is compatible.
 :::
 
-::: domanda Two solutions and their difference
+::: domanda Mean and difference of two solutions
 $\vect{p}$ and $\vect{q}$ solve $A\vect{x}=\vect{b}$, with $\vect{b}\neq\vect{0}$. Which vector solves the same system?
 ( ) $\vect{p}+\vect{q}$ | We get $A(\vect{p}+\vect{q})=2\vect{b}$, different from $\vect{b}$.
 ( ) $\vect{p}-\vect{q}$ | We get $\vect{0}$: the difference solves the associated homogeneous system.

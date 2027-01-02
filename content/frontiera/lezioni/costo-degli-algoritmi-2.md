@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un miliardo di aggiunte
+::: problema Costo di una lista che cresce
 Una lista di Python cresce di un elemento alla volta con `append`. La memoria è a blocchi: quando il blocco è pieno bisogna prenderne uno più grande e **ricopiare tutto**. Con un milione di elementi, una singola aggiunta può costare un milione di copie. Eppure i manuali dicono che `append` ha costo costante. Chi ha ragione?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante copie in tutto
+::: previsione Numero totale di copie
 Una lista parte con un posto e **raddoppia** ogni volta che è piena. Aggiungendo $1025$ elementi, quante copie si fanno in tutto?
 ( ) Circa mezzo milione.
 ( ) Circa $10\,000$.
@@ -76,7 +76,7 @@ Una struttura ha **costo ammortizzato** al più $c$ se ogni sequenza di $m$ oper
 
 Ora il problema iniziale ha una risposta: `append` costa $\Theta(n)$ nel caso peggiore, e ammortizzato $O(1)$. Chi scrive un milione di righe in un file può contare sul secondo; chi controlla il freno di un'auto deve guardare il primo.
 
-::: approfondimento Una lettera che ha cambiato mestiere
+::: approfondimento Origine della notazione O grande
 La $O$ nacque nel $1894$ in un libro di teoria dei numeri di Paul Bachmann, per dire quanto può essere grande un errore, e fu resa popolare da Edmund Landau. Per ottant'anni restò ai matematici. Quando gli informatici la presero, cominciarono a usarla per tutto, anche per dire «almeno». Nel $1976$ Donald Knuth, stanco della confusione, scrisse una breve lettera a una rivista con un titolo scherzoso, in cui proponeva $\Omega$ per i limiti dal basso e $\Theta$ per quelli esatti. Aveva cercato nei vecchi testi chi avesse già usato quei simboli, e aveva chiesto il parere di molti colleghi per posta. La proposta concludeva che, senza obiezioni, le riviste avrebbero dovuto adottarla. Così è stato, e nelle conversazioni la $O$ continua a essere usata anche dove si intende $\Theta$.
 :::
 
@@ -90,7 +90,7 @@ La $O$ nacque nel $1894$ in un libro di teoria dei numeri di Paul Bachmann, per 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trovare le costanti
+::: esempio Dimostrazione con le costanti
 Dimostra dalla definizione che $3n^2+50n+7=\Theta(n^2)$.
 
 **Il pavimento.** $3n^2+50n+7\ge3n^2$ per ogni $n\ge1$: $c_1=3$.
@@ -100,7 +100,7 @@ Dimostra dalla definizione che $3n^2+50n+7=\Theta(n^2)$.
 **Una fascia più stretta.** $c_2=4$ richiede $50n+7\le n^2$, vera da $n_0=51$. Soffitto più basso, $n_0$ più lontano. Per la definizione basta trovarne uno.
 :::
 
-::: esempio Un contatore binario
+::: esempio Costo ammortizzato di un contatore binario
 Un contatore di $k$ bit parte da zero e aumenta di uno $m$ volte. Un aumento può cambiare fino a $k$ bit. Quanti ne cambia in media?
 
 **Colonna per colonna.** Il bit $0$ cambia ogni volta, il bit $1$ una volta su due, il bit $j$ una volta ogni $2^j$.
@@ -153,21 +153,21 @@ Allargarsi di un ottavo costa più copie del raddoppio, e la media si ferma lo s
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire «O» e intendere «esattamente»
+::: errore Limite superiore usato come stima esatta
 «Questo metodo è $O(n^3)$, quello è $O(n^2)$, quindi il secondo è più veloce»: il primo potrebbe costare $n$, e la frase sarebbe vera. Per confrontare servono $\Theta$, oppure un limite dal basso sul primo.
 :::
 
-::: errore Legare O al caso peggiore
+::: errore O grande associato al caso peggiore
 $O$ e $\Omega$ sono relazioni fra funzioni. Il caso peggiore, il medio e il migliore sono tre funzioni, e di ciascuna si possono dire tutte e tre le lettere.
 :::
 
-::: errore Dimenticare il fattore quando conta
+::: errore Costante trascurata quando conta
 Due metodi $\Theta(n)$ possono differire di mille volte. La notazione serve a scegliere fra crescite diverse; a parità di crescita si misura.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Vero o falso [base]
+::: esercizio Verifica di quattro relazioni [base]
 Decidi: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; (d) $2^{n+1}=O(2^n)$; (e) $2^{2n}=O(2^n)$.
 >>> soluzione
 **Vere.** (a), (c) con fattore $\log_210\approx3{,}32$, (d) con fattore $2$.
@@ -175,7 +175,7 @@ Decidi: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; 
 **False.** (b): $\tfrac{n^2}{5n+3}$ cresce senza limite. (e): $\tfrac{2^{2n}}{2^n}=2^n$, nessuna costante la contiene.
 :::
 
-::: esercizio Semplificare [base]
+::: esercizio Semplificazione con Theta [base]
 Scrivi con $\Theta$, nel modo più semplice: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$; $3\sqrt n+\log_2n$; $\log_2(n^5)$; $n+n\,(1+\tfrac12+\dots+\tfrac1n)$.
 >>> soluzione
 **Le prime.** $\Theta(n^2)$; $\Theta(n^2)$; $\Theta(\sqrt n)$.
@@ -183,7 +183,7 @@ Scrivi con $\Theta$, nel modo più semplice: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$;
 **Le altre.** $5\log_2n=\Theta(\log n)$; la somma armonica è $\Theta(\log n)$, quindi $\Theta(n\log n)$.
 :::
 
-::: esercizio Il fattore di crescita [medio]
+::: esercizio Costo per un fattore di crescita generico [medio]
 Una lista si allarga ogni volta di un fattore $\varphi>1$. Mostra che le copie per aggiunta sono al più circa $\tfrac{\varphi}{\varphi-1}$ subito dopo una copia. Quanto fa per $\varphi=2$, $1{,}5$, $1{,}125$? Quanta memoria resta vuota, al massimo?
 >>> soluzione
 **La somma.** Le copie sono $m+\tfrac m\varphi+\tfrac m{\varphi^2}+\dots\le m\,\tfrac1{1-1/\varphi}=m\,\tfrac\varphi{\varphi-1}$, dove $m$ sono gli elementi dell'ultima copia.
@@ -193,7 +193,7 @@ Una lista si allarga ogni volta di un fattore $\varphi>1$. Mostra che le copie p
 **Lo spazio.** Appena allargata, la lista usa $\tfrac1\varphi$ dei posti: ne resta vuota la frazione $1-\tfrac1\varphi$, cioè $50\%$, $33\%$, $11\%$. Meno copie o meno spreco: si sceglie.
 :::
 
-::: esercizio Togliere senza ballare [medio]
+::: esercizio Oscillazioni nel ridimensionamento [medio]
 Una lista raddoppia quando è piena e si dimezza appena è piena a metà. Trova una sequenza di aggiunte e tolte che costa $\Theta(n)$ **ogni** volta. Perché dimezzare quando è piena a un quarto risolve?
 >>> soluzione
 **La sequenza.** Con $n=2^k$ posti pieni, aggiungi uno: raddoppia, $n$ copie. Togline uno: è a metà, si dimezza, $n$ copie. Aggiungi, togli, e così via.
@@ -203,7 +203,7 @@ Una lista raddoppia quando è piena e si dimezza appena è piena a metà. Trova 
 **Il costo.** Ogni cambio è preceduto da almeno $\tfrac n4$ operazioni e copia al più $n$ elementi: quattro monete a operazione bastano. Ammortizzato $O(1)$.
 :::
 
-::: esercizio Due crescite inconfrontabili [avanzato]
+::: esercizio Funzioni inconfrontabili [avanzato]
 Trova due funzioni positive crescenti $f,g$ per cui $f=O(g)$ e $g=O(f)$ sono entrambe false. Poi dimostra che $\log_2n!=\Theta(n\log n)$ senza la formula di Stirling.
 >>> soluzione
 **Due scale sfasate.** Costruisci due scale che a turno restano ferme mentre l'altra esplode. $f$ è costante sugli intervalli di posto dispari e $g$ su quelli di posto pari; quando si muove, ciascuna sale fino a $n$ volte il valore dell'altra. Per esempio $f(n)=k!$ con $k$ il più grande pari $\le n$, $g(n)=k!$ con $k$ il più grande dispari $\le n$.
@@ -215,21 +215,21 @@ Trova due funzioni positive crescenti $f,g$ per cui $f=O(g)$ e $g=O(f)$ sono ent
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice O
+::: domanda Interpretazione di un limite superiore
 Un algoritmo ha costo $O(n^2)$ nel caso peggiore. Quale frase è garantita?
 ( ) Raddoppiando $n$ il tempo quadruplica. | Potrebbe crescere di meno: $O$ è un soffitto.
 ( ) Su qualche ingresso fa almeno $n^2$ operazioni. | Sarebbe un'affermazione con $\Omega$.
 (x) Per $n$ abbastanza grande nessun ingresso costa più di $c\,n^2$. | Con una certa costante $c$, uguale per tutti.
 :::
 
-::: domanda Medio e ammortizzato
+::: domanda Costo medio e costo ammortizzato
 In che cosa il costo ammortizzato è diverso dal costo medio su dati casuali?
 (x) Vale per ogni sequenza di operazioni, senza ipotesi sul caso. | È un totale garantito, diviso per il numero di operazioni.
 ( ) Assicura che ogni operazione sia veloce. | Una singola operazione può costare moltissimo.
 ( ) È sempre più piccolo. | Le due quantità rispondono a domande diverse.
 :::
 
-::: domanda Una base che conta
+::: domanda Cambio di base e crescita
 Quale cambio di base modifica la crescita?
 ( ) Da $\log_2n$ a $\log_{10}n$. | Differiscono per il fattore $3{,}32$.
 ( ) Da $n\log_2n$ a $n\ln n$. | Anche qui c'è soltanto un fattore.

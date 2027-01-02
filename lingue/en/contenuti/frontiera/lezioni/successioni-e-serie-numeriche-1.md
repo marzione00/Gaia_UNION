@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The ball that bounces forever
+::: problema Total distance of a bouncing ball
 A ball falls from one metre and at every bounce rises to three quarters of the previous height. The bounces are infinitely many. How much ground does it cover in all? And how long does it take to stop?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ever smaller terms
+::: previsione Harmonic series
 We add $1+\tfrac12+\tfrac13+\tfrac14+\dots$ without ever stopping. What happens?
 ( ) The sum settles near $2$.
 ( ) The sum settles near $15$.
@@ -82,7 +82,7 @@ The fourth row contains a useful warning. If the terms approach a number differe
 
 Two convergent series can be added term by term and multiplied by a number, and the results behave as expected. Removing or changing a finite number of terms modifies the sum and leaves convergence intact: what decides is always the tail, that is what happens from some point on.
 
-::: approfondimento What Zeno really says
+::: approfondimento Zeno's paradox
 Achilles chases the tortoise. When he reaches the point where it was, it is already a little ahead, and so on to infinity. The story lists infinitely many stages, and all together they last a finite time, because the times form a geometric series. Mathematics therefore solves one part of the paradox: the sum exists and can be calculated. The physical question remains: can space and time really be divided without end? No measurement has ever verified it below $10^{-19}$ metres. Analysis describes motion with a line without holes because it works excellently; that nature is made in this way is another claim.
 :::
 
@@ -94,7 +94,7 @@ Achilles chases the tortoise. When he reaches the point where it was, it is alre
 
 ## Worked examples {#esempi}
 
-::: esempio The ball's accounts
+::: esempio Sum of a geometric series
 The ball falls from $1$ m and rises every time to three quarters.
 
 **The path.** One metre down, then every bounce counts twice: $1+2\left(\tfrac34+\tfrac9{16}+\dots\right)=1+2\cdot\dfrac{3/4}{1-3/4}=7$ m.
@@ -104,7 +104,7 @@ The ball falls from $1$ m and rises every time to three quarters.
 **The sum.** $0.4515\cdot\dfrac{1+0.866}{1-0.866}\approx 6.3$ s. Infinitely many bounces in a little more than six seconds.
 :::
 
-::: esempio A medicine in repeated doses
+::: esempio Accumulation of a drug
 A medicine has a half-life of $6$ hours: in that time the quantity in the blood halves. $200$ mg are taken every $8$ hours. At what level does it settle?
 
 **The ratio.** After $8$ hours the fraction $q=2^{-8/6}\approx 0.397$ remains.
@@ -114,7 +114,7 @@ A medicine has a half-life of $6$ hours: in that time the quantity in the blood 
 **The oscillation.** Just before the next dose $132$ remain. The level oscillates between the two values: it is the calculation behind the interval between one tablet and the next. The dosage is decided by the doctor, who also knows the rest.
 :::
 
-::: esempio Books beyond the edge of the table
+::: esempio Overhang of a stack of books
 Stacking equal books, how far can the top one stick out from the edge?
 
 **The rule.** The top book sticks out by $\tfrac12$ of its own length over the second, the second by $\tfrac14$ over the third, the third by $\tfrac16$, and so on.
@@ -147,21 +147,21 @@ Every four more units require about fifty-five times more terms, that is $e^4$: 
 
 ## Common mistakes {#errori}
 
-::: errore Believing that small terms give a finite sum
+::: errore Vanishing addends and convergence
 The harmonic series is the counterexample to remember. The terms must tend to zero **fast enough**, and the third lesson measures how fast.
 :::
 
-::: errore Trusting a sum that seems still
+::: errore Convergence inferred from a numerical computation
 After a million terms the harmonic sum changes in the sixth decimal digit. A computer in floating point would end up stopping it for real, and the reason would be rounding.
 :::
 
-::: errore Using the geometric formula outside its range
+::: errore Geometric formula outside its domain
 With $q=2$ the formula would give $1+2+4+\dots=-1$. Before applying it we check that $|q|<1$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Where they go [base]
+::: esercizio Limits of elementary sequences [base]
 For every sequence find the limit, if it exists: $\tfrac{3n+5}{n}$; $\tfrac{(-1)^n}n$; $2^n$; $\cos(\pi n)$.
 >>> soluzione
 **The first two.** $3+\tfrac5n\to3$. The second changes sign and flattens on $0$.
@@ -169,7 +169,7 @@ For every sequence find the limit, if it exists: $\tfrac{3n+5}{n}$; $\tfrac{(-1)
 **The others.** $2^n\to+\infty$. $\cos(\pi n)=(-1)^n$ oscillates between $1$ and $-1$: no limit.
 :::
 
-::: esercizio Three geometric series [base]
+::: esercizio Sums of three geometric series [base]
 Calculate $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0.3+0.03+0.003+\dots$
 >>> soluzione
 **The first.** $q=\tfrac13$: $\tfrac1{1-1/3}=\tfrac32$.
@@ -179,7 +179,7 @@ Calculate $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0.3+
 **The third.** $\tfrac{0.3}{0.9}=\tfrac13$: it is the decimal expansion of one third.
 :::
 
-::: esercizio How much cake each one eats [medio]
+::: esercizio Repeated division into equal parts [medio]
 Three friends divide a cake into four parts and take one each. With the leftover part they repeat the game, and so on. How much cake does each one get? Check with a series.
 >>> soluzione
 **The quick argument.** The shares are always equal to one another, and the leftover tends to zero: $\tfrac13$.
@@ -187,7 +187,7 @@ Three friends divide a cake into four parts and take one each. With the leftover
 **The series.** $\tfrac14+\tfrac1{16}+\tfrac1{64}+\dots=\dfrac{1/4}{1-1/4}=\tfrac13$.
 :::
 
-::: esercizio A sum that collapses [medio]
+::: esercizio Telescoping series [medio]
 Calculate $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ by observing that $\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}$.
 >>> soluzione
 **The partial sums.** $\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\dots+\left(\tfrac1n-\tfrac1{n+1}\right)=1-\tfrac1{n+1}$.
@@ -195,7 +195,7 @@ Calculate $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ by observing that $\dfrac1{n(n+1)}=
 **The limit.** $1$. Since $\tfrac1{(n+1)^2}<\tfrac1{n(n+1)}$, it follows that $\sum\tfrac1{n^2}$ stays below $2$.
 :::
 
-::: esercizio Removing a digit [avanzato]
+::: esercizio Harmonic series without one digit [avanzato]
 From the harmonic series we delete all the terms whose denominator contains the digit $9$. Prove that the remaining series converges.
 >>> soluzione
 **Counting by length.** The numbers with $k$ digits without the $9$ are $8\cdot 9^{k-1}$: eight choices for the first digit, nine for the others.
@@ -209,21 +209,21 @@ From the harmonic series we delete all the terms whose denominator contains the 
 
 ## Did you get it? {#domande}
 
-::: domanda What an experiment proves
+::: domanda Limits of a numerical check
 A program adds a billion terms of a series and the result now changes only in the ninth digit. What can we conclude?
 ( ) The series converges. | The harmonic series behaves in this way too.
 (x) Nothing certain about convergence. | We need an argument about the speed at which the terms fall.
 ( ) The sum is right to the ninth digit. | The remaining terms are infinitely many, and together they can weigh a lot.
 :::
 
-::: domanda Terms that settle at one tenth
+::: domanda Necessary condition for convergence
 The terms of a series tend to $0.1$. The series:
 ( ) Converges to $0.1$. | $0.1$ is the limit of the terms; the sums take another path.
 ( ) Converges if the terms decrease. | Even decreasing, at every step at least one tenth is added.
 (x) Diverges. | From some point on every ten terms the sum grows by almost one.
 :::
 
-::: domanda The right ratio
+::: domanda Ratio of a series from its sum
 Which geometric series has sum $4$, with first term $1$?
 (x) The one with $q=\tfrac34$. | $\tfrac1{1-q}=4$ gives $1-q=\tfrac14$.
 ( ) The one with $q=\tfrac14$. | The sum would be $\tfrac43$.

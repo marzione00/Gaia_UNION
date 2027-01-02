@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dieci minuti di media, dieci minuti di attesa
+::: problema Paradosso dell'ispezione
 Gli autobus passano in media ogni dieci minuti, ma il traffico li sparpaglia a caso. Chi arriva alla fermata in un momento qualunque si aspetta di attendere cinque minuti. Dopo un anno di appunti scopre che la sua attesa media è di dieci. La compagnia dichiara il vero e l'utente anche. Com'è possibile?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due anelli in fila
+::: previsione Durata media di un sistema in serie
 Due componenti hanno durate esponenziali indipendenti, di media $1000$ e $1500$ ore. L'apparecchio si ferma quando si rompe il primo dei due. Quanto dura in media?
 ( ) $1250$ ore, la media delle due.
 ( ) $1000$ ore, la durata del più debole.
@@ -80,7 +80,7 @@ Con durate indipendenti $T_1,\dots,T_n$: in serie $P(\min T_i>t)=\prod_iP(T_i>t)
 
 Per le misure la regola è un'altra. Se una grandezza si misura con strumenti indipendenti di deviazioni $\sigma_1$ e $\sigma_2$, la stima migliore è la media pesata con pesi proporzionali a $\tfrac1{\sigma_i^2}$, e la sua varianza è $\left(\tfrac1{\sigma_1^2}+\tfrac1{\sigma_2^2}\right)^{-1}$, più piccola di entrambe.
 
-::: approfondimento Corridori, amici, aule
+::: approfondimento Campionamento proporzionale alla dimensione
 Lo stesso meccanismo produce altre sorprese. Chi corre a velocità media in una gara con partenze sparse vede quasi soltanto persone molto più veloci e molto più lente, perché chi ha la sua velocità gli resta sempre alla stessa distanza. In una rete sociale i tuoi amici hanno in media più amici di te: una persona con molti contatti compare in molti elenchi. Una scuola con classi da dieci e da trenta alunni ha una media di venti, e intervistando gli alunni ne risultano venticinque. Prima di fidarsi di una media osservata dall'interno conviene chiedersi quanto pesa ogni caso nel campione. La risposta è spesso «in proporzione alla propria grandezza».
 :::
 
@@ -94,7 +94,7 @@ Lo stesso meccanismo produce altre sorprese. Chi corre a velocità media in una 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Gli stessi due pezzi in parallelo
+::: esempio Durata di due componenti in parallelo
 Le due durate, di media $1000$ e $1500$ ore, sono ora in parallelo: l'apparecchio funziona finché ne resta almeno uno. Quanto dura in media?
 
 **Il trucco.** $\min+\max=T_1+T_2$, sempre.
@@ -104,7 +104,7 @@ Le due durate, di media $1000$ e $1500$ ore, sono ora in parallelo: l'apparecchi
 **Il confronto.** Il secondo pezzo aggiunge $900$ ore al primo, pur durando da solo $1500$. La ridondanza rende meno di quanto promette la somma, e molto se conta la probabilità di arrivare a una data fissata.
 :::
 
-::: esempio Due termometri
+::: esempio Combinazione di due misure
 Un termometro preciso, con deviazione $0{,}3$ gradi, segna $21{,}0$; uno economico, con deviazione $0{,}6$, segna $21{,}9$. Qual è la stima migliore?
 
 **I pesi.** $\tfrac1{0{,}09}:\tfrac1{0{,}36}=4:1$.
@@ -114,7 +114,7 @@ Un termometro preciso, con deviazione $0{,}3$ gradi, segna $21{,}0$; uno economi
 **La precisione.** Varianza $\tfrac{0{,}09\cdot 0{,}36}{0{,}45}=0{,}072$, deviazione $\approx 0{,}27$: anche lo strumento peggiore aiuta un po'.
 :::
 
-::: esempio Autobus un po' irregolari
+::: esempio Attesa media con intervalli irregolari
 Gli intervalli sono uniformi fra $5$ e $15$ minuti. Quanto si aspetta in media?
 
 **Media e varianza.** $10$ e $\tfrac{10^2}{12}\approx 8{,}33$.
@@ -157,21 +157,21 @@ Le tre linee hanno lo stesso numero di corse e lo stesso intervallo medio. Cambi
 
 ## Gli errori tipici {#errori}
 
-::: errore Fare la media delle durate in un sistema in serie
+::: errore Media delle durate in un sistema in serie
 In serie si sommano i tassi, e la durata media è più corta di quella del pezzo più debole. Con cento pezzi da $100\,000$ ore l'apparecchio dura in media $1000$ ore.
 :::
 
-::: errore Sostituire per prevenzione ciò che è privo di usura
+::: errore Sostituzione preventiva senza usura
 Se il tasso di guasto è costante, un pezzo vecchio vale quanto uno nuovo, e cambiarlo in anticipo spreca denaro. La prevenzione serve quando $h$ cresce.
 :::
 
-::: errore Mediare misure di precisione diversa con lo stesso peso
+::: errore Media non pesata di misure diverse
 La media semplice dei due termometri ha deviazione $\tfrac{\sqrt{0{,}09+0{,}36}}2\approx 0{,}34$: peggio del solo strumento preciso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre pezzi in serie [base]
+::: esercizio Affidabilità di tre componenti in serie [base]
 Tre componenti esponenziali hanno durate medie di $600$, $1200$ e $400$ ore. Quanto dura in media l'apparecchio in serie? Quanto è probabile che superi $200$ ore?
 >>> soluzione
 **Il tasso.** $\tfrac1{600}+\tfrac1{1200}+\tfrac1{400}=\tfrac{2+1+3}{1200}=\tfrac1{200}$: duecento ore.
@@ -179,7 +179,7 @@ Tre componenti esponenziali hanno durate medie di $600$, $1200$ e $400$ ore. Qua
 **La probabilità.** $e^{-1}\approx 0{,}37$.
 :::
 
-::: esercizio Le classi viste dagli alunni [base]
+::: esercizio Dimensione media di una classe [base]
 Una scuola ha una classe da $10$ alunni e una da $30$. Qual è la dimensione media per la scuola? E quella riferita dagli alunni intervistati?
 >>> soluzione
 **Per la scuola.** $\tfrac{10+30}2=20$.
@@ -187,7 +187,7 @@ Una scuola ha una classe da $10$ alunni e una da $30$. Qual è la dimensione med
 **Per gli alunni.** Dieci dicono $10$, trenta dicono $30$: $\tfrac{100+900}{40}=25$.
 :::
 
-::: esercizio Un tasso che cresce [medio]
+::: esercizio Tasso di guasto crescente [medio]
 Una durata ha $P(T>t)=e^{-t^2/100}$, con $t$ in anni. Trova il tasso di guasto e confronta un pezzo nuovo con uno di cinque anni nella probabilità di superare altri cinque anni.
 >>> soluzione
 **Il tasso.** $f(t)=\tfrac{t}{50}e^{-t^2/100}$, quindi $h(t)=\tfrac t{50}$: cresce con l'età.
@@ -197,7 +197,7 @@ Una durata ha $P(T>t)=e^{-t^2/100}$, con $t$ in anni. Trova il tasso di guasto e
 **Il vecchio.** $\tfrac{e^{-100/100}}{e^{-25/100}}=e^{-0{,}75}\approx 0{,}47$. Qui la sostituzione preventiva ha senso.
 :::
 
-::: esercizio Chi si rompe per primo [medio]
+::: esercizio Probabilità del primo guasto [medio]
 Due componenti esponenziali indipendenti hanno tassi $\lambda_1$ e $\lambda_2$. Quanto è probabile che il primo ceda prima del secondo? Applica il risultato a durate medie di $1000$ e $1500$ ore.
 >>> soluzione
 **L'integrale.** $\int_0^\infty\lambda_1e^{-\lambda_1t}\,e^{-\lambda_2t}\,dt=\tfrac{\lambda_1}{\lambda_1+\lambda_2}$: il primo cede in $t$ mentre il secondo è ancora vivo.
@@ -207,7 +207,7 @@ Due componenti esponenziali indipendenti hanno tassi $\lambda_1$ e $\lambda_2$. 
 **La lettura.** In quattro guasti su dieci la colpa è del pezzo «migliore».
 :::
 
-::: esercizio Il ricambio già acceso [avanzato]
+::: esercizio Confronto fra parallelo e riserva [avanzato]
 Due lampade uguali, esponenziali di media $m$. Conviene accenderle insieme e tenere accesa quella che resta, oppure usarne una e accendere la seconda quando la prima si spegne? Confronta le durate medie e le varianze.
 >>> soluzione
 **Una dopo l'altra.** Media $2m$, varianza $2m^2$.
@@ -221,21 +221,21 @@ Due lampade uguali, esponenziali di media $m$. Conviene accenderle insieme e ten
 
 ## Hai capito? {#domande}
 
-::: domanda Stesso orario, attese diverse
+::: domanda Irregolarità e tempo di attesa
 Due linee hanno lo stesso numero di autobus al giorno. Su una si aspetta di più. Che cosa la distingue?
 (x) Intervalli più irregolari. | A parità di media l'attesa cresce con la varianza degli intervalli.
 ( ) Un intervallo medio più lungo. | Con lo stesso numero di corse l'intervallo medio è lo stesso.
 ( ) Più passeggeri. | Il numero di passeggeri lascia uguale l'attesa di ciascuno, finché gli autobus hanno posto.
 :::
 
-::: domanda Il pezzo di dieci anni
+::: domanda Componente con tasso costante
 Un componente ha tasso di guasto costante e funziona da dieci anni. Conviene sostituirlo per prudenza?
 ( ) Sì, perché ha superato la durata media. | La media riguarda i pezzi nuovi; per chi è privo di memoria il conto riparte da ogni istante.
 (x) No, uno nuovo sarebbe ugualmente affidabile. | È la proprietà di assenza di memoria dell'esponenziale.
 ( ) No, perché ormai ha dimostrato di essere più robusto. | Con tasso costante l'esperienza passata è priva di effetto in tutti e due i sensi.
 :::
 
-::: domanda Tre misure
+::: domanda Precisione di una media di misure
 Uno strumento ha deviazione standard $3$. Con la media di nove misure indipendenti la deviazione diventa:
 ( ) $\tfrac13$. | Si divide per la radice del numero di misure, e qui si è diviso per nove.
 ( ) $3$, perché lo strumento è lo stesso. | Gli errori indipendenti si compensano nella media.

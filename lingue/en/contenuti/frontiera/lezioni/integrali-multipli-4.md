@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema On a single finger
+::: problema Balance point of a tray
 A waiter balances on one finger a tray shaped like half a disc. Where must he place the finger? A director wants to know with what probability two actors, arriving at random within the hour, will cross each other on the set. A geophysicist knows the density of the Earth layer by layer and wants its mass. Are these three different questions?
 :::
 
@@ -29,7 +29,7 @@ The analogy between mass and probability has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The finger under the tray
+::: previsione Centroid of a half disc
 The tray is half a disc of radius $30$ cm, uniform. How far from the straight side is the balance point?
 ( ) $15$ cm, half way up
 (x) about $12.7$ cm
@@ -72,7 +72,7 @@ $$\bar y=\frac1{|D|}\iint_Dy\,dA=\frac1{|D|}\int_0^R\parte{h}{y}\cdot\parte{s}{2
 
 **Many dimensions.** With $n$ divisions per side a grid in $d$ dimensions has $n^d$ cells: with $d=10$ and $n=10$ they are ten billion. The **Monte Carlo** method abandons the grid and chooses $N$ points at random. The mean of the values of $f$, times the volume of the region, estimates the integral with an error that falls like $\tfrac1{\sqrt N}$ **in any dimension**. In two dimensions it is slow, in twenty it is often the only way.
 
-::: approfondimento A convalescence and a game of patience
+::: approfondimento Origin of the Monte Carlo method
 In 1946 Stanisław Ulam, confined to bed by an illness, was playing patience and wondered what the probability of a game coming out was. Counting the combinations was hopeless. He then thought of playing a hundred games and counting. At Los Alamos he worked on neutrons crossing matter, a problem with many variables and integrals out of reach: he proposed to John von Neumann to play at random with neutrons too, on the first electronic computers. Nicholas Metropolis suggested the name, thinking of an uncle of Ulam's who borrowed money because he “just had to go to Monte Carlo”. Today the same method gives the price of financial products, the doses in radiotherapy, the light in animated films, where every point of the picture is an integral over all the paths a ray can take.
 :::
 
@@ -88,7 +88,7 @@ The two central integrals are $M\bar x$ and $M\bar y$, which are zero because th
 
 ## Worked examples {#esempi}
 
-::: esempio Which reaches the bottom first
+::: esempio Moments of inertia and rolling
 A ring, a solid disc and a ball, of equal mass and radius, roll down a ramp. Which wins?
 
 **The ring.** All the mass is at distance $R$: $I=MR^2$.
@@ -100,7 +100,7 @@ A ring, a solid disc and a ball, of equal mass and radius, roll down a ramp. Whi
 **The race.** The acceleration is $\tfrac{g\sin\alpha}{1+I/(MR^2)}$: the ball has $0.71\,g\sin\alpha$, the disc $0.67$, the ring $0.5$. Mass and radius cancel: only the way the mass is distributed counts.
 :::
 
-::: esempio Crossing on the set
+::: esempio Probability of a meeting
 Two actors arrive at random and independent times between $9$ and $10$, and each stays a quarter of an hour. With what probability do they meet?
 
 **The plane of cases.** The two arrivals $x$, $y$ in hours are a point of the square $[0,1]^2$, with density $1$.
@@ -137,21 +137,21 @@ A hundred times more points, ten times more precision. The method states its own
 
 ## Common mistakes {#errori}
 
-::: errore Dividing by the area when the density varies
+::: errore Centre of mass with variable density
 The centre of mass has the **mass** in the denominator. Area and mass are interchangeable only if the body is uniform.
 :::
 
-::: errore Looking for the centre of mass inside the body
+::: errore Centre of mass outside the body
 In a ring or a boomerang it lies in empty space. It is an average of positions, and an average can fall where there are no data.
 :::
 
-::: errore Adding moments of inertia about different axes
+::: errore Sum of moments about different axes
 Moments add up if the axis is the same. First they are all brought to the common axis with the parallel axis theorem.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The centre of mass of a triangle [base]
+::: esercizio Centroid of a triangle [base]
 Find the centre of mass of the uniform shelf with vertices $(0,0)$, $(3,0)$, $(0,3)$.
 >>> soluzione
 **The area.** $\tfrac92$.
@@ -161,7 +161,7 @@ Find the centre of mass of the uniform shelf with vertices $(0,0)$, $(3,0)$, $(0
 **The point.** $\bar x=1$, and by symmetry $\bar y=1$: it is the average of the three vertices.
 :::
 
-::: esercizio A tighter appointment [base]
+::: esercizio Meeting with a ten-minute wait [base]
 Redo the calculation of the two actors if each waits ten minutes.
 >>> soluzione
 **The event.** $|x-y|\le\tfrac16$.
@@ -169,7 +169,7 @@ Redo the calculation of the two actors if each waits ten minutes.
 **The probability.** $1-\left(\tfrac56\right)^2=\tfrac{11}{36}=0.31$. Ten minutes are a sixth of the hour, and the probability is almost a third: one can arrive before or after.
 :::
 
-::: esercizio A turning door [medio]
+::: esercizio Moment of inertia of a door [medio]
 A uniform door has width $a$ and mass $M$. Find the moment of inertia about the hinges. Check it with the parallel axis theorem, knowing that about the central axis it is $\tfrac{Ma^2}{12}$.
 >>> soluzione
 **The integral.** With height $h$, $\delta=\tfrac M{ah}$: $I=\int_0^h\int_0^ax^2\,\delta\,dx\,dy=\tfrac M{ah}\cdot\tfrac{a^3h}3=\tfrac{Ma^2}3$.
@@ -177,7 +177,7 @@ A uniform door has width $a$ and mass $M$. Find the moment of inertia about the 
 **The check.** $\tfrac{Ma^2}{12}+M\left(\tfrac a2\right)^2=\tfrac{Ma^2}{12}+\tfrac{3Ma^2}{12}=\tfrac{Ma^2}3$.
 :::
 
-::: esercizio Weighing the Earth in shells [medio]
+::: esercizio Mass of a planet of variable density [medio]
 A rough model gives the Earth a density falling from the centre to the surface: $\delta=13-10\,\tfrac\rho R$, in tonnes per cubic metre. Find the average density.
 >>> soluzione
 **The mass.** $\int_0^R\left(13-10\tfrac\rho R\right)4\pi\rho^2\,d\rho=4\pi R^3\left(\tfrac{13}3-\tfrac{10}4\right)=4\pi R^3\cdot\tfrac{11}6$.
@@ -187,7 +187,7 @@ A rough model gives the Earth a density falling from the centre to the surface: 
 **The comparison.** Half way out the density is $8$. The average is lower because the outer shells have much more volume.
 :::
 
-::: esercizio A ball in any dimension [avanzato]
+::: esercizio Volume of the ball in $d$ dimensions [avanzato]
 Let $V_d$ be the volume of the ball of radius $1$ in $d$ dimensions. Calculate in two ways $\int e^{-|\mathbf x|^2}$ over all space and obtain $V_5$. What part of the cube of side $2$ does that ball fill?
 >>> soluzione
 **Coordinate by coordinate.** It is a product of $d$ bells: $\pi^{d/2}$.
@@ -201,21 +201,21 @@ Let $V_d$ be the volume of the ball of radius $1$ in $d$ dimensions. Calculate i
 
 ## Did you get it? {#domande}
 
-::: domanda The right quotient
+::: domanda Abscissa of the centre of mass
 A plate has variable density $\delta(x,y)$. The $x$ coordinate of its centre of mass is:
 ( ) $\iint x\,dA$ divided by the area | It holds if the density is constant.
 (x) $\iint x\,\delta\,dA$ divided by $\iint\delta\,dA$ | Average of the positions, weighted by the mass.
 ( ) $\iint x\,\delta\,dA$ divided by the area | The denominator needs the total mass.
 :::
 
-::: domanda A skater
+::: domanda Moment of inertia of a skater
 A spinning skater pulls her arms in. Her moment of inertia:
 ( ) Stays the same, because the mass is the same. | Where the mass lies counts too.
 ( ) Grows, because she spins faster. | The speed grows precisely as a consequence.
 (x) Falls, because the mass moves closer to the axis. | Every element weighs with the square of the distance.
 :::
 
-::: domanda When chance pays
+::: domanda Integrals in many variables
 For an integral in $12$ variables we prefer Monte Carlo to a grid because:
 ( ) It gives the exact value. | It gives an estimate with its uncertainty.
 (x) The error falls at the same rate in every dimension. | A grid with ten points per side would have a million million of them.

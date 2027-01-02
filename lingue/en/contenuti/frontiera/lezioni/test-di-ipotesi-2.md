@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The smoke detector
+::: problema False alarms and missed alarms
 A very sensitive smoke detector sounds every time you toast bread. A less sensitive one lets you sleep even when the kitchen is on fire. Both are wrong, in two different ways, and lowering one error raises the other. How do we choose the point at which it should go off?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione An experiment of common size
+::: previsione Power of a typical experiment
 Twenty observations, threshold $0.05$, and a true effect of half a standard deviation, which anyone would notice. How many times out of a hundred does the test realise it?
 ( ) $95$
 ( ) $80$
@@ -88,7 +88,7 @@ With $\alpha=0.05$ and power $0.8$ the numerator is $1.96+0.84=2.80$, and $n\app
 
 Which threshold to choose depends on how much the two errors cost. A test preceding a risky operation wants few false alarms. A first screening followed by more precise tests can afford many, provided it misses few sick people.
 
-::: approfondimento When almost nobody looks enough
+::: approfondimento Underpowered studies
 In $2013$ a group led by Katherine Button and Marcus Munafò examined dozens of collections of neuroscience studies and calculated their power. The median value was about $21\%$: for effects of that size, a typical study would have seen them one time in five. There are two consequences. The first is waste. The second is subtler: if a small effect becomes significant only when chance inflates it, published effects are systematically too large, and whoever tries to find them again is disappointed. The program of this lesson shows by how much.
 :::
 
@@ -106,7 +106,7 @@ It is the likelihood, again: we fill the allowance of false alarms with the data
 
 ## Worked examples {#esempi}
 
-::: esempio Designing the trial of a diet
+::: esempio Sample size for a given power
 A diet matters if it makes people lose at least $2$ kilos on average. The changes in weight have standard deviation $5$ kilos. How many people per group are needed to notice it $80$ times out of $100$? And $90$?
 
 **The effect.** $\delta=\tfrac25=0.4$.
@@ -118,7 +118,7 @@ A diet matters if it makes people lose at least $2$ kilos on average. The change
 **The reading.** Whoever starts with twenty volunteers already knows that, very probably, they will come back empty-handed.
 :::
 
-::: esempio Which threshold for a check
+::: esempio Optimal threshold with unequal costs
 A factory tests every batch. Stopping a good batch costs $100$ euros, shipping a defective one $2000$. One batch in ten is defective. With threshold A: $\alpha=5\%$ and power $60\%$. With threshold B: $\alpha=20\%$ and power $90\%$. Which costs less?
 
 **Threshold A.** $0.9\cdot 0.05\cdot 100+0.1\cdot 0.40\cdot 2000=4.5+80=84.5$ euros per batch.
@@ -154,21 +154,21 @@ The columns are the observations, the power, the mean size of the published effe
 
 ## Common mistakes {#errori}
 
-::: errore Reading a silence as a refutation
+::: errore Non-rejection read as absence of effect
 “The test is not significant, so the effect is absent.” With power $20\%$ silence was the most probable result in any case. Before concluding we look at what the experiment was able to see.
 :::
 
-::: errore Calculating the power with the observed effect
+::: errore Power computed with the observed effect
 Done afterwards, the calculation repeats what $p$ already says: a result at the limit of the threshold always has “observed” power of about $50\%$. Power is calculated beforehand, with the smallest effect that would be of interest.
 :::
 
-::: errore Believing that a tiny p indicates a large effect
+::: errore $p$-value confused with effect size
 With a million observations an effect of $0.01$ standard deviations has $z=10$. It is certain, and may be entirely negligible.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Recognising the errors [base]
+::: esercizio Recognition of the two types of error [base]
 For each case say which kind of error it is: (a) a filter moves a friend's message into the junk mail; (b) a security check lets a bomb through; (c) a jury convicts an innocent person, if the null hypothesis is innocence.
 >>> soluzione
 **The filter.** The null hypothesis is “normal message”: false alarm, first kind.
@@ -178,7 +178,7 @@ For each case say which kind of error it is: (a) a filter moves a friend's messa
 **The jury.** First kind. “Beyond any reasonable doubt” is a very small $\alpha$, paid for with more guilty people acquitted.
 :::
 
-::: esercizio Half the effect [base]
+::: esercizio Power and halving of the effect [base]
 An experiment with $50$ observations has power $80\%$ for a certain effect. How many observations are needed, with the same threshold and the same power, for an effect half as large? And a third as large?
 >>> soluzione
 **The rule.** $n$ is proportional to $\tfrac1{\delta^2}$.
@@ -186,7 +186,7 @@ An experiment with $50$ observations has power $80\%$ for a certain effect. How 
 **The numbers.** Half the effect: $200$. A third: $450$.
 :::
 
-::: esercizio The power of a test [medio]
+::: esercizio Computation of the power of a test [medio]
 A machine must fill $500$ grams, with $\sigma=5$. With $25$ packs and a two-sided threshold of $5\%$, how probable is it to notice that the mean has fallen to $497$?
 >>> soluzione
 **The effect.** $\delta=\tfrac35=0.6$, shift $0.6\cdot 5=3$.
@@ -194,7 +194,7 @@ A machine must fill $500$ grams, with $\sigma=5$. With $25$ packs and a two-side
 **The power.** $\Phi(3-1.96)=\Phi(1.04)\approx 0.85$.
 :::
 
-::: esercizio One direction only [medio]
+::: esercizio Advantage of a one-sided test [medio]
 A one-sided test at $5\%$ uses the threshold $1.645$. How many fewer observations does it need, for the same power $80\%$? When is it legitimate?
 >>> soluzione
 **The ratio.** $\left(\tfrac{1.645+0.842}{1.960+0.842}\right)^2=\left(\tfrac{2.487}{2.802}\right)^2\approx 0.79$: $21\%$ fewer.
@@ -202,7 +202,7 @@ A one-sided test at $5\%$ uses the threshold $1.645$. How many fewer observation
 **The legitimacy.** When an effect in the opposite direction would lead to the same action as no effect, and this is declared beforehand. For a drug it is rare: a worsening is news.
 :::
 
-::: esercizio The likelihood ratio [avanzato]
+::: esercizio Neyman-Pearson lemma [avanzato]
 A count $x$ is Poisson, with mean $2$ in the first world and $5$ in the second. Show that the most powerful test declares the effect for $x$ large enough. Find the threshold with $\alpha\le 0.06$ and calculate the power. Use $P_2(X\ge5)\approx 0.053$, $P_2(X\ge4)\approx 0.143$, $P_5(X\ge 5)\approx 0.560$.
 >>> soluzione
 **The ratio.** $\dfrac{e^{-5}5^x/x!}{e^{-2}2^x/x!}=e^{-3}\left(\tfrac52\right)^x$, which increases with $x$: exceeding a constant is equivalent to exceeding a certain count.
@@ -214,21 +214,21 @@ A count $x$ is Poisson, with mean $2$ in the first world and $5$ in the second. 
 
 ## Did you get it? {#domande}
 
-::: domanda Two ways of being wrong less
+::: domanda Simultaneous reduction of the two errors
 Which change reduces false alarms and missed effects together?
 ( ) Using a one-sided test. | It moves the line: it gains power on one side and loses it on the other.
 (x) Collecting more observations and then choosing a stricter threshold. | The two bells separate, and the line can move to the right losing less.
 ( ) Lowering the threshold from $0.05$ to $0.01$. | It reduces the former and increases the latter.
 :::
 
-::: domanda A small study with a large effect
+::: domanda Effect overestimated in a small study
 A study with $12$ people finds a huge effect, $p=0.03$. What should we expect from a replication with $300$?
 ( ) A larger effect, because there are more data. | The size of the effect does not grow with $n$.
 (x) Probably a smaller effect, perhaps none. | With twelve people only inflated estimates pass the threshold.
 ( ) The same effect, with a smaller $p$. | It would happen if the first estimate were free of selection.
 :::
 
-::: domanda What power is for
+::: domanda Time of the power calculation
 When should the power of a study be calculated?
 ( ) At the end, to explain why the result is not significant. | It would repeat the $p$-value in another form.
 ( ) Only if the result is significant. | At that point the error of the second kind is no longer possible.

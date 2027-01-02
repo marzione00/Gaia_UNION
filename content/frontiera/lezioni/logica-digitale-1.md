@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La luce delle scale
+::: problema Comando di una luce da due punti
 Una scala ha un interruttore in basso e uno in alto. Ognuno dei due deve accendere e spegnere la stessa lampada, comunque stia l'altro. Collegandoli uno dopo l'altro la lampada si accende soltanto se sono chiusi entrambi. Collegandoli affiancati si spegne soltanto se sono aperti entrambi. Come si fa?
 :::
 
@@ -29,7 +29,7 @@ L'analogia con le frasi ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Che cosa vede la lampada
+::: previsione Disgiunzione esclusiva
 Chiamiamo $a$ e $b$ le posizioni dei due interruttori della scala, $0$ giù e $1$ su. Muovendone uno qualsiasi la lampada deve cambiare. Con tutti e due giù è spenta. Quando è accesa?
 ( ) Quando almeno uno è su.
 (x) Quando sono in posizioni diverse.
@@ -87,7 +87,7 @@ Tre reti piccole tornano ovunque.
 - Il **decodificatore**: $n$ ingressi, $2^n$ uscite, e se ne accende una sola, quella con il numero scritto dagli ingressi.
 - Il **confronto** di uguaglianza: un $\oplus$ negato per ogni coppia di bit, e una «e» che le raccoglie.
 
-::: approfondimento Una tesi di laurea magistrale
+::: approfondimento Claude Shannon e i circuiti a relè
 Nel 1937 le centraline telefoniche erano stanze piene di relè, interruttori mossi da una calamita, e si progettavano a intuito. Claude Shannon aveva ventun anni e lavorava al Massachusetts Institute of Technology. Nella sua tesi mostrò che ogni circuito di relè corrisponde a una formula dell'algebra che George Boole aveva pubblicato nel secolo precedente per studiare il ragionamento. Semplificare la formula significa risparmiare relè, e due circuiti fanno la stessa cosa se le loro formule sono equivalenti. In fondo alla tesi c'è il disegno di un circuito che somma due numeri in base due. Undici anni dopo lo stesso Shannon avrebbe fondato la teoria dell'informazione.
 :::
 
@@ -101,7 +101,7 @@ Nel 1937 le centraline telefoniche erano stanze piene di relè, interruttori mos
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un allarme ragionevole
+::: esempio Formula di un allarme
 Una sirena deve suonare se il pulsante di emergenza $p$ è premuto, oppure se l'impianto è inserito, $i$, e si apre la porta $d$ o la finestra $f$. Scrivi la formula e conta le porte a due ingressi.
 
 **La formula.** $y=p\lor\big(i\land(d\lor f)\big)$.
@@ -111,7 +111,7 @@ Una sirena deve suonare se il pulsante di emergenza $p$ è premuto, oppure se l'
 **Una prova.** $p=0$, $i=1$, $d=0$, $f=1$: suona. Con $i=0$ tace, a meno che si prema $p$.
 :::
 
-::: esempio La «o» con le sole NAND
+::: esempio Realizzazione di OR e XOR con NAND
 Quante NAND servono per $a\lor b$? E per $a\oplus b$ applicando meccanicamente le sostituzioni?
 
 **La «o».** $\bar a$ e $\bar b$ ne chiedono una ciascuna, e una terza le unisce: tre.
@@ -156,21 +156,21 @@ Ogni funzione è una colonna di quattro cifre, una per riga della tavola. Le dec
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere la «o» per esclusiva
+::: errore Disgiunzione inclusiva ed esclusiva
 Nel linguaggio di ogni giorno «caffè o tè» di solito esclude tutti e due. La porta OR è accesa anche con entrambi gli ingressi accesi. Quando il testo vuole l'esclusione serve $\oplus$, e conviene chiederlo a chi scrive la richiesta.
 :::
 
-::: errore Spezzare la barra
+::: errore Negazione distribuita su una congiunzione
 $\overline{a\land b}$ e $\bar a\land\bar b$ sono diverse: con $a=1$, $b=0$ la prima vale $1$ e la seconda $0$. Quando la barra si divide, il segno sotto cambia: $\overline{a\land b}=\bar a\lor\bar b$.
 :::
 
-::: errore Lasciare un filo senza padrone
+::: errore Ingresso non collegato
 Un ingresso scollegato è indeciso: assume una tensione qualunque, e il circuito funziona a giorni alterni. Due uscite collegate allo stesso filo sono il guaio opposto, perché quando dicono cose diverse creano un corto circuito. Ogni filo ha esattamente una porta che lo comanda.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere una rete [base]
+::: esercizio Analisi di una rete di porte [base]
 Calcola $y=\overline{(a\lor b)}\lor(a\land b)$ per i quattro casi. Come si descrive a parole?
 >>> soluzione
 **I casi.** $00$: $1\lor0=1$. $\;01$: $0\lor0=0$. $\;10$: $0$. $\;11$: $0\lor1=1$.
@@ -178,7 +178,7 @@ Calcola $y=\overline{(a\lor b)}\lor(a\land b)$ per i quattro casi. Come si descr
 **A parole.** È accesa quando $a$ e $b$ sono uguali: la negazione di $a\oplus b$.
 :::
 
-::: esercizio Il forno e lo sportello [base]
+::: esercizio Consenso al funzionamento di un forno [base]
 Un forno a microonde scalda se il timer è attivo, $t$, e lo sportello è chiuso, $c$. La lampada interna è accesa quando scalda oppure quando lo sportello è aperto. Scrivi le due formule e semplifica la seconda.
 >>> soluzione
 **Le formule.** $r=t\land c$ e $\ell=(t\land c)\lor\bar c$.
@@ -186,7 +186,7 @@ Un forno a microonde scalda se il timer è attivo, $t$, e lo sportello è chiuso
 **La semplificazione.** Se $c=0$ vale $1$, se $c=1$ vale $t$: dunque $\ell=t\lor\bar c$. Una porta in meno, stessa tavola.
 :::
 
-::: esercizio Scegliere fra quattro [medio]
+::: esercizio Selettore a quattro ingressi [medio]
 Con le scelte a due ingressi, $y=(\bar s\land a)\lor(s\land b)$, costruisci una scelta fra quattro ingressi $x_0,x_1,x_2,x_3$ comandata da due bit $s_1s_0$. Quante ne servono? E fra $2^n$ ingressi?
 >>> soluzione
 **Il torneo.** Due scelte comandate da $s_0$: una fra $x_0$ e $x_1$, una fra $x_2$ e $x_3$. Una terza, comandata da $s_1$, sceglie fra le due uscite.
@@ -194,7 +194,7 @@ Con le scelte a due ingressi, $y=(\bar s\land a)\lor(s\land b)$, costruisci una 
 **Quante.** Ogni scelta elimina un concorrente: ne servono $3$, e in generale $2^n-1$, disposte su $n$ livelli.
 :::
 
-::: esercizio Le scale con tre interruttori [medio]
+::: esercizio Comando di una luce da tre punti [medio]
 Una casa ha tre piani e un interruttore per piano; ognuno deve cambiare lo stato della lampada. Trova la formula. Quando è accesa la lampada con $n$ interruttori?
 >>> soluzione
 **La formula.** $y=a\oplus b\oplus c$. Cambiare un ingresso di un $\oplus$ ne cambia sempre l'uscita, e il cambio si trasmette fino in fondo.
@@ -202,7 +202,7 @@ Una casa ha tre piani e un interruttore per piano; ognuno deve cambiare lo stato
 **Con $n$.** Partendo da tutti giù e lampada spenta, ogni interruttore alzato la fa cambiare: è accesa quando quelli su sono in numero **dispari**. Lo stesso circuito controlla se un byte è arrivato con un errore: è il bit di parità.
 :::
 
-::: esercizio Anche la NOR basta [avanzato]
+::: esercizio Universalità della porta NOR [avanzato]
 Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni rete. Poi dimostra che $\oplus$ da sola, anche con le costanti $0$ e $1$ a disposizione, è insufficiente.
 >>> soluzione
 **La NOR.** $\bar a=\overline{a\lor a}$, $\;a\lor b=\overline{\overline{a\lor b}}$, $\;a\land b=\overline{\bar a\lor\bar b}$. Con negazione, «e», «o» si scrive ogni tavola.
@@ -214,21 +214,21 @@ Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni 
 
 ## Hai capito? {#domande}
 
-::: domanda Un comando di sicurezza
+::: domanda Comando a due mani
 Una pressa si muove soltanto se l'operaio preme due pulsanti lontani, uno per mano. Quale porta li unisce?
 (x) AND | Serve che siano premuti il primo e il secondo.
 ( ) OR | Con un pulsante solo la pressa partirebbe, e l'altra mano sarebbe in pericolo.
 ( ) XOR | Partirebbe proprio quando ne è premuto uno solo.
 :::
 
-::: domanda Un ingresso fisso
+::: domanda XOR con un ingresso costante
 In una porta XOR un ingresso è collegato sempre a $1$. Che cosa fa la porta all'altro?
 ( ) L'uscita resta accesa. | Sarebbe il comportamento di una OR.
 ( ) Lo lascia com'è. | Succede con l'ingresso fisso a $0$.
 (x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
 :::
 
-::: domanda Un pezzo universale
+::: domanda Significato di porta universale
 Che cosa vuol dire che la NAND è universale?
 (x) Che con abbastanza copie si ottiene ogni tavola di verità. | Da lei nascono negazione, «e» e «o».
 ( ) Che una sola NAND realizza ogni funzione. | Una sola ne realizza una; le altre vogliono più copie.

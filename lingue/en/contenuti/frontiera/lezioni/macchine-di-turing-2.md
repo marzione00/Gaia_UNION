@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Is silence an answer?
+::: problema Absence of an answer and negative answer
 You are looking for a friend in an infinite city, one street after another. If he is there, sooner or later you find him and come back to say so. If he is not, you go on looking, and they wait for you at home. After a year without news, what do they know? Nothing: perhaps he is not there, perhaps he lives in the next street. A [Turing machine](unit:macchine-di-turing-1) can find itself in this situation. How do we tell the problems that can be **solved** from those in which we can only hope?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A machine that searches
+::: previsione Machine that does not halt on some inputs
 The machine in the laboratory goes right until it finds an $a$, and there it halts and accepts. What does it do with the word `bbb`?
 ( ) It rejects it after three steps.
 ( ) It stops at the first blank square.
@@ -85,7 +85,7 @@ The two laws say the same thing about the **possible** and very different things
 | random access memory, as in computers | the same | a power of $t$ |
 | non-deterministic | the same | $t\to b^t$, as far as we know |
 
-::: approfondimento Counting steps before computers
+::: approfondimento Wang's machine
 In $1957$ Hao Wang, a logician at Oxford, rewrote the Turing machine as a program with instructions such as "if the symbol is marked, jump to line $7$". In $1965$ Juris Hartmanis and Richard Stearns, in an article of about twenty pages, proposed classifying problems by the steps that a Turing machine takes. It was the beginning of complexity theory, and of the ladder of classes that you will find further on. They chose machines with several tapes because on those the sums came out clean. The law of the square, proved in the same article, ensures that the choice changes little.
 :::
 
@@ -99,7 +99,7 @@ In $1957$ Hao Wang, a logician at Oxford, rewrote the Turing machine as a progra
 
 ## Worked examples {#esempi}
 
-::: esempio Palindromes with one and with two tapes
+::: esempio Palindromes with one and two tapes
 **One tape.** The machine in the laboratory erases the first symbol, runs to the end, compares the last, comes back. On a word of $n$ symbols the trips are about $\tfrac n2$, of length $n$, then $n-1$, and so on: in all about $\tfrac{n^2}2$ steps.
 
 **Two tapes.** We copy the word onto the second tape ($n$ steps), bring the first head back to the start ($n$ steps), then read one tape forwards and the other backwards ($n$ steps): about $3n$.
@@ -150,21 +150,21 @@ On its own the first search would run for ever on primes, and the second on comp
 
 ## Common mistakes {#errori}
 
-::: errore Taking "it has not answered yet" for a no
+::: errore Silence interpreted as rejection
 Recognition gives certainty only on yes. Setting a time limit and declaring "no" when it expires produces mistakes, small or large, on words that needed more.
 :::
 
-::: errore Running one sentry at a time
+::: errore Sequential execution of two recognisers
 "First $M_1$ to the end, then $M_2$" gets stuck if $M_1$ does not halt. The alternation is the heart of the proof.
 :::
 
-::: errore Reading non-determinism as a coin
+::: errore Non-determinism confused with probability
 A non-deterministic machine accepts if a good road **exists**, even one in a billion. A machine that draws lots chooses one road and can be wrong: it is another model, and we shall see it with the [probabilistic classes](unit:spazio-casualita-e-bqp-2).
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Union and intersection [base]
+::: esercizio Closure under union and intersection [base]
 $L_1$ and $L_2$ are decidable. Are $L_1\cup L_2$ and $L_1\cap L_2$ decidable too? And if they are only recognisable, what remains true?
 >>> soluzione
 **Decidable.** We run the two machines one after the other, since they halt anyway, and combine the answers: yes for both.
@@ -174,7 +174,7 @@ $L_1$ and $L_2$ are decidable. Are $L_1\cup L_2$ and $L_1\cap L_2$ decidable too
 **Recognisable, union.** They must be alternated: it is enough that one accepts, and the other might run for ever. Both languages stay recognisable.
 :::
 
-::: esercizio How much imitating costs [base]
+::: esercizio Cost of the simulation with one tape [base]
 A two-tape machine solves a problem in $100\,n$ steps. What order of magnitude does the law guarantee for a single tape? And a non-deterministic one that accepts in $n$ steps with two choices per step, how many roads does it have?
 >>> soluzione
 **One tape.** $O(t^2)=O(n^2)$, with a larger constant.
@@ -182,7 +182,7 @@ A two-tape machine solves a problem in $100\,n$ steps. What order of magnitude d
 **The roads.** $2^n$: for $n=60$ they are more than $10^{18}$.
 :::
 
-::: esercizio Listing the words [medio]
+::: esercizio Enumeration of the words of a language [medio]
 A machine **enumerates** $L$ if, working without input, it prints sooner or later every word of $L$ and no other. Prove that from a machine that enumerates $L$ we obtain one that recognises it.
 >>> soluzione
 **The construction.** Given $w$, we start the enumeration and compare every printed word with $w$. If it is equal, we accept.
@@ -190,7 +190,7 @@ A machine **enumerates** $L$ if, working without input, it prints sooner or late
 **Why it works.** If $w\in L$ sooner or later it appears. If $w\notin L$ it never appears, and the machine goes on, or halts without accepting if the list ends.
 :::
 
-::: esercizio Listing in order [medio]
+::: esercizio Ordered enumeration and decidability [medio]
 If the machine prints the words of $L$ in order of length, and $L$ is infinite, prove that $L$ is decidable. Where is the order used?
 >>> soluzione
 **The decision.** Given $w$, we wait until $w$ appears, and then yes, or a word **longer** than $w$, and then no.
@@ -200,7 +200,7 @@ If the machine prints the words of $L$ in order of length, and $L$ is infinite, 
 **The order.** After a word longer than $w$ no others of the length of $w$ can come out. Without order the absence of $w$ would never be certain.
 :::
 
-::: esercizio From recognising to listing [avanzato]
+::: esercizio Enumerator from a recogniser [avanzato]
 Let $M$ be a machine that recognises $L$. Build a machine that enumerates $L$, paying attention to the words on which $M$ does not halt.
 >>> soluzione
 **The naive attempt.** Running $M$ on the first word to the end, then on the second, gets stuck at the first word on which $M$ runs for ever.
@@ -212,21 +212,21 @@ Let $M$ be a machine that recognises $L$. Build a machine that enumerates $L$, p
 
 ## Did you get it? {#domande}
 
-::: domanda A recognisable problem
+::: domanda Conclusions from a wait
 A machine recognises $L$. You start it on $w$ and after an hour it is still working. What do you know?
 ( ) That the machine has entered an endless loop. | It may be just a long job.
 ( ) That $w$ is outside $L$. | It might accept in a minute.
 (x) Nothing about $w$. | Recognition gives news only when the yes arrives.
 :::
 
-::: domanda What two tapes are for
+::: domanda Advantage of two tapes
 What do we gain by passing from one to two tapes?
 ( ) Nothing, not even in speed. | For palindromes we pass from about $n^2$ to about $n$.
 ( ) The ability to solve new problems. | A single tape imitates both.
 (x) Time, up to a quadratic factor. | The problems solved stay the same.
 :::
 
-::: domanda Why by levels
+::: domanda Breadth-first visit of the computation tree
 To imitate a non-deterministic machine we visit the tree of the choices by levels. Why would going deep be wrong?
 ( ) Because infinitely many states would be needed. | The states are enough both ways.
 (x) Because an infinite branch can prevent us from reaching one that accepts. | By levels every finite branch is reached.

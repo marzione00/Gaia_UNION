@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Still, but where?
+::: problema Nature of a stationary point
 A hiker in the fog feels that the ground underfoot is horizontal. He could be on top of a hill, at the bottom of a valley, or on a pass, where the ground rises on two sides and falls on the other two. The slope is zero in all three cases. Which piece of information tells them apart?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Are two positive numbers enough?
+::: previsione Positive coefficients and saddle point
 The surface $z=x^2+4xy+y^2$ rises along the $x$ axis and rises along the $y$ axis. Is there the bottom of a valley at the origin?
 ( ) Yes, because it rises in both main directions.
 ( ) Yes, because all the coefficients are positive.
@@ -82,7 +82,7 @@ The symmetry of the matrix is a choice of convenience and has deep consequences.
 
 The link with the hiker goes through derivatives. Near a **stationary point** of a function $f(x,y)$, where both partial derivatives are zero, moving by $(h,k)$ the height changes by about $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. The matrix of the second derivatives, called the **Hessian**, is symmetric, and the corresponding quadratic form decides whether the point is a minimum, a maximum or a saddle.
 
-::: approfondimento Saddles everywhere, when there are many variables
+::: approfondimento Saddle points in high dimension
 A function of two variables has valleys, hills and saddles in similar proportions. With a thousand variables a stationary point is a minimum only if the surface rises in a thousand perpendicular directions. If the sign of each were decided by tossing a coin, the probability would be $2^{-1000}$: almost all still points would be saddles. Real problems have more structure than a coin, and the indication remains valid. Whoever trains a neural network, going down the slope in a space with millions of dimensions, usually slows down near saddles, and leaves them by following the direction in which the curvature is negative.
 :::
 
@@ -104,7 +104,7 @@ It is verified by expanding the square: the term $\tfrac{b^2}{a}y^2$ that appear
 
 ## Worked examples {#esempi}
 
-::: esempio Recognising three surfaces
+::: esempio Classification of three quadratic forms
 Classify $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
 
 **The first.** $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, $\det=5>0$, $a=2>0$: valley.
@@ -114,7 +114,7 @@ Classify $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
 **The third.** $A=\begin{pmatrix}1&-3\\-3&9\end{pmatrix}$, $\det=0$: channel. Indeed $q_3=(x-3y)^2$, zero on the line $x=3y$.
 :::
 
-::: esempio The lowest cost
+::: esempio Minimum of a quadratic cost
 The production cost, in thousands of euros, is $f(x,y)=x^2+xy+y^2-9x-6y+30$, with $x$ and $y$ quantities of two raw materials. Where is it lowest?
 
 **The stationary point.** $2x+y-9=0$ and $x+2y-6=0$: $x=4$, $y=1$.
@@ -124,7 +124,7 @@ The production cost, in thousands of euros, is $f(x,y)=x^2+xy+y^2-9x-6y+30$, wit
 **The value.** $16+4+1-36-6+30=9$: nine thousand euros. Since $f$ is of second degree the approximation is exact, and the valley has a single bottom: the minimum is absolute.
 :::
 
-::: esempio A stack of bricks in equilibrium
+::: esempio Stability of a structure
 The energy of a structure with two hinges, near the vertical position, is $E=\tfrac12\left(3u^2-4uv+kv^2\right)$, where $u$ and $v$ are small displacements and $k$ the stiffness of a spring. For which $k$ is the position stable?
 
 **The requirement.** The position is stable if every displacement increases the energy, that is if the form is positive definite.
@@ -136,21 +136,21 @@ The energy of a structure with two hinges, near the vertical position, is $E=\tf
 
 ## Common mistakes {#errori}
 
-::: errore Placing the whole coefficient of $xy$ in the matrix
+::: errore Mixed coefficient not halved
 In $3x^2+8xy+y^2$ the number off the diagonal is $4$. The coefficient $8$ is shared between the two places, because $xy$ and $yx$ add up.
 :::
 
-::: errore Judging from the signs of the coefficients
+::: errore Sign of the form from the coefficients
 $x^2+4xy+y^2$ has all its coefficients positive and is a saddle; $5x^2-4xy+y^2$ has a negative one and is a valley, with determinant $5-4=1$.
 :::
 
-::: errore Deciding when the determinant of the Hessian is zero
+::: errore Degenerate Hessian
 In that case the second degree is silent along one direction, and the next terms decide. $x^2+y^4$ has a minimum at the origin, $x^2-y^4$ a kind of saddle, and the two Hessians are equal.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the formula to the matrix [base]
+::: esercizio Matrix of a quadratic form [base]
 Write the matrix of $q=4x^2-10xy+7y^2$ and classify it.
 >>> soluzione
 **The matrix.** $\begin{pmatrix}4&-5\\-5&7\end{pmatrix}$.
@@ -158,7 +158,7 @@ Write the matrix of $q=4x^2-10xy+7y^2$ and classify it.
 **The determinant.** $28-25=3>0$, and $4>0$: positive definite, a valley.
 :::
 
-::: esercizio Three variables [base]
+::: esercizio Quadratic form in three variables [base]
 Write the matrix of $q=x^2+2y^2+3z^2+4xy-2yz$.
 >>> soluzione
 **The diagonal.** $1,2,3$.
@@ -168,7 +168,7 @@ Write the matrix of $q=x^2+2y^2+3z^2+4xy-2yz$.
 **The matrix.** $\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
 :::
 
-::: esercizio Stationary points of a function [medio]
+::: esercizio Stationary points of a cubic [medio]
 Find and classify the stationary points of $f(x,y)=x^3-3x+y^2$.
 >>> soluzione
 **The points.** $3x^2-3=0$ and $2y=0$: $(1,0)$ and $(-1,0)$.
@@ -188,7 +188,7 @@ Write $q=2x^2+8xy+5y^2$ as a sum of squares with coefficients, classify it and f
 **The point.** The first square vanishes with $y=1$, $x=-2$: $q=8-16+5=-3$.
 :::
 
-::: esercizio A matrix that is always good [avanzato]
+::: esercizio Semidefiniteness of $B^{\mathsf T}B$ [avanzato]
 Let $B$ be any $m\times n$ matrix. Prove that $B^{\mathsf T}B$ is symmetric and positive semidefinite, and find when it is positive definite.
 >>> soluzione
 **The symmetry.** $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}(B^{\mathsf T})^{\mathsf T}=B^{\mathsf T}B$.
@@ -202,21 +202,21 @@ Let $B$ be any $m\times n$ matrix. Prove that $B^{\mathsf T}B$ is symmetric and 
 
 ## Did you get it? {#domande}
 
-::: domanda A form from its contour lines
+::: domanda Quadratic form from its level curves
 The contour lines of a quadratic form are hyperbolas. What do we know about the determinant?
 ( ) It is positive. | With a positive determinant the lines are ellipses.
 (x) It is negative. | Hyperbolas belong to saddles, that is to indefinite forms.
 ( ) It is zero. | In that case the lines would be parallel lines.
 :::
 
-::: domanda Two checks
+::: domanda Insufficiency of the values on the axes
 A technician checks that $q(1,0)>0$ and $q(0,1)>0$ and concludes that the form is positive definite. Is he right?
 ( ) Yes, because $(1,0)$ and $(0,1)$ are a basis. | The form contains squares, and its value on a combination also depends on the mixed term.
 (x) No, the check on the mixed term is missing. | We also need $ac-b^2>0$. With large $b$ the form goes down along a diagonal.
 ( ) No, because infinitely many checks are needed. | Two numbers are enough, provided they are $a$ and the determinant.
 :::
 
-::: domanda The hill and the valley
+::: domanda Trace and determinant of a negative form
 $A$ is a negative definite $2\times 2$ matrix. What can we say about $\det A$?
 ( ) It is negative. | A negative determinant indicates a saddle.
 (x) It is positive. | For $2\times 2$ matrices changing the sign of $A$ multiplies the determinant by $(-1)^2=1$, and $-A$ is positive definite.

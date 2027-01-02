@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una passeggiata di domenica
+::: problema Problema dei ponti di Königsberg
 La città di Königsberg era divisa da un fiume in quattro quartieri, uniti da sette ponti. Gli abitanti si chiedevano se fosse possibile una passeggiata che attraversasse **ogni ponte una volta sola**. Tutti ci provavano, nessuno ci riusciva. Era sfortuna, oppure qualcosa lo impediva?
 :::
 
@@ -31,7 +31,7 @@ Una volta vista l'idea, i grafi compaiono dappertutto: atomi e legami di una mol
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Strette di mano
+::: previsione Parità della somma dei gradi
 A una festa ci sono nove persone. Ognuna racconta di aver stretto la mano a esattamente cinque altre. È possibile?
 ( ) Sì, basta organizzarsi.
 (x) No, qualcuno ricorda male.
@@ -79,7 +79,7 @@ In un grafo connesso esiste un percorso che usa ogni arco una volta sola se e so
 
 La forza del teorema sta nella sproporzione fra domanda e risposta. La domanda parla di tutte le passeggiate possibili, che in una città grande sono più degli atomi dell'universo. La risposta chiede di contare quanti ponti ha ogni quartiere.
 
-::: approfondimento I tuoi amici hanno più amici di te
+::: approfondimento Paradosso dell'amicizia
 Prendi una rete di amicizie e scegli una persona a caso: ha in media $\bar d$ amici. Ora scegli una persona, e fra i suoi amici guardane uno. In media quello ne ha di più. Il motivo è che chi ha molti amici compare in molti elenchi, chi ne ha pochi in pochi. Contando ogni persona una volta per ciascun amico, la media diventa $\tfrac{\sum d^2}{\sum d}$, che supera $\tfrac{\sum d}{n}$ appena i gradi sono diversi fra loro. Il sociologo Scott Feld lo descrisse nel 1991. L'effetto ha usi pratici: per sorvegliare un'epidemia con pochi controlli conviene seguire gli amici di persone scelte a caso, che stanno più vicini al centro della rete e si ammalano prima.
 :::
 
@@ -93,7 +93,7 @@ Prendi una rete di amicizie e scegli una persona a caso: ha in media $\bar d$ am
 
 ## Esempi svolti {#esempi}
 
-::: esempio La casetta senza staccare la penna
+::: esempio Cammino euleriano su una figura
 Cinque nodi: $P$ e $Q$ in basso, $S$ e $R$ sopra di loro, $T$ sul tetto. Otto archi: i quattro lati, le due diagonali, i due spioventi.
 
 **I gradi.** $P$ e $Q$ hanno $3$, $R$ e $S$ hanno $4$, $T$ ha $2$. La somma è $16=2\cdot8$: il conto degli archi torna.
@@ -103,7 +103,7 @@ Cinque nodi: $P$ e $Q$ in basso, $S$ e $R$ sopra di loro, $T$ sul tetto. Otto ar
 **Un percorso.** $P\,Q\,R\,P\,S\,R\,T\,S\,Q$. Usa $PQ,QR,RP,PS,SR,RT,TS,SQ$: otto archi, tutti diversi.
 :::
 
-::: esempio Lo spazzaneve
+::: esempio Problema del postino cinese
 Le strade di un quartiere formano la casetta di prima. Lo spazzaneve deve passare in tutte e tornare al deposito in $T$. Quante strade percorre al minimo?
 
 **Il giro perfetto manca.** Per tornare alla partenza servono tutti gradi pari, e $P$, $Q$ sono dispari.
@@ -165,21 +165,21 @@ La casetta si disegna in $88$ modi, metà da ciascun angolo in basso. L'ultima r
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere il disegno al posto dei legami
+::: errore Disegno confuso con struttura
 Un quadrato con le diagonali e un triangolo con un punto al centro sembrano figure diverse. Hanno quattro nodi, tutti uniti fra loro: sono lo stesso grafo. Prima di confrontare due grafi si scrive l'elenco degli archi.
 :::
 
-::: errore Confondere «ogni arco» con «ogni nodo»
+::: errore Cammini euleriani e cammini hamiltoniani
 Passare una volta per ogni **ponte** si decide contando i gradi. Passare una volta per ogni **quartiere** è un'altra domanda, detta problema di Hamilton, e per quella nessuno conosce un criterio altrettanto semplice. Due domande quasi uguali possono avere difficoltà lontanissime.
 :::
 
-::: errore Dimenticare che il grafo dev'essere connesso
+::: errore Connessione trascurata
 Due triangoli separati hanno tutti i gradi pari, eppure la matita non può saltare da uno all'altro. La condizione sui gradi vale quando gli archi stanno tutti in una sola parte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare gli archi [base]
+::: esercizio Numero di archi dai gradi [base]
 In un gruppo di $12$ persone ognuna ha esattamente $5$ amici nel gruppo. Quante sono le amicizie? In un torneo con $8$ squadre in cui tutte giocano una volta con tutte, quante partite si giocano?
 >>> soluzione
 **Il gruppo.** La somma dei gradi è $60$, gli archi $30$.
@@ -187,7 +187,7 @@ In un gruppo di $12$ persone ognuna ha esattamente $5$ amici nel gruppo. Quante 
 **Il torneo.** Ogni nodo ha grado $7$: $\tfrac{8\cdot7}2=28$, che è anche $\binom82$.
 :::
 
-::: esercizio Con la penna sul foglio [base]
+::: esercizio Esistenza di cammini euleriani dai gradi [base]
 Quattro disegni connessi hanno questi gradi: a) $4,4,4,4,4$; b) $3,3,3,3$; c) $2,3,4,3,2$; d) $1,2,3,3,3$. Quali si tracciano senza staccare la penna? In quali si torna al punto di partenza? Qualcuno è impossibile come grafo?
 >>> soluzione
 **a)** Tutti pari: si traccia e si torna alla partenza. È la stella a cinque punte dentro il pentagono.
@@ -199,7 +199,7 @@ Quattro disegni connessi hanno questi gradi: a) $4,4,4,4,4$; b) $3,3,3,3$; c) $2
 **d)** La somma è $12$, pari, quindi il lemma lo permette. I dispari sono quattro, $1,3,3,3$: la penna si stacca.
 :::
 
-::: esercizio Il sindaco di Königsberg [medio]
+::: esercizio Ponti necessari per un cammino euleriano [medio]
 Il sindaco vuole costruire il minor numero di ponti. Quanti ne servono perché la passeggiata esista? Quanti perché si possa anche tornare a casa? E se invece volesse demolirne uno?
 >>> soluzione
 **Per la passeggiata.** Uno. Un ponte nuovo fra due quartieri qualsiasi rende pari quei due, e ne restano due dispari.
@@ -209,7 +209,7 @@ Il sindaco vuole costruire il minor numero di ponti. Quanti ne servono perché l
 **Demolendo.** Anche togliere un ponte cambia la parità di due quartieri: basta uno qualsiasi, e la città resta connessa.
 :::
 
-::: esercizio Lo stesso numero di amici [medio]
+::: esercizio Nodi con lo stesso grado [medio]
 Dimostra che in ogni gruppo di almeno due persone ce ne sono due con lo stesso numero di amici nel gruppo.
 >>> soluzione
 **I valori possibili.** Con $n$ persone il grado va da $0$ a $n-1$: sono $n$ valori, quanti le persone. Il principio dei cassetti da solo si ferma qui.
@@ -219,7 +219,7 @@ Dimostra che in ogni gruppo di almeno due persone ce ne sono due con lo stesso n
 **La conclusione.** I valori presenti sono al più $n-1$ per $n$ persone: due coincidono. $\square$
 :::
 
-::: esercizio Tutte le tessere del domino [avanzato]
+::: esercizio Catena chiusa di tessere del domino [avanzato]
 Le tessere del domino portano due numeri da $0$ a $6$, e ci sono tutte le coppie, doppioni compresi: sono $28$. Si possono mettere tutte in fila rispettando la regola che i numeri vicini siano uguali? E togliendo tutte le tessere con il $6$?
 >>> soluzione
 **La traduzione.** I numeri sono nodi, le tessere archi. Una fila è un percorso che usa ogni arco una volta. I doppioni sono archi che tornano sullo stesso nodo e contano due nel grado.
@@ -233,21 +233,21 @@ Le tessere del domino portano due numeri da $0$ a $6$, e ci sono tutte le coppie
 
 ## Hai capito? {#domande}
 
-::: domanda Gradi impossibili
+::: domanda Successioni di gradi impossibili
 Quale di questi elenchi di gradi è impossibile per qualunque grafo?
 (x) $1,2,2,3,3$ | La somma è $11$, dispari, e dovrebbe essere il doppio degli archi.
 ( ) $2,2,2,2$ | È un quadrato.
 ( ) $1,1,1,3$ | È una stella con tre raggi.
 :::
 
-::: domanda Il camion dei rifiuti
+::: domanda Circuito euleriano di una rete stradale
 Un camion deve percorrere ogni strada una volta e tornare al deposito. La rete è connessa. Che cosa deve valere?
 ( ) A ogni incrocio arrivano almeno quattro strade. | Anche un anello di strade, con due per incrocio, va benissimo.
 (x) A ogni incrocio arriva un numero pari di strade. | Ogni volta che si entra si deve poter uscire.
 ( ) Gli incroci con un numero dispari di strade sono esattamente due. | In quel caso il percorso esiste, e finisce lontano dalla partenza.
 :::
 
-::: domanda Amici popolari
+::: domanda Grado medio dei vicini
 Perché in media gli amici di una persona hanno più amici di lei?
 ( ) Perché ognuno sottovaluta la propria popolarità. | Il fenomeno sta nei numeri, prima di ogni impressione.
 ( ) Perché le reti crescono nel tempo. | Accade anche in una rete ferma.

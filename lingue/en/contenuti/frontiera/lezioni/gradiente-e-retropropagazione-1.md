@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The light on the stairs
+::: problema XOR function and linear separability
 A lamp has two switches, one at the bottom and one at the top. It is on when the switches are in different positions, off when they are equal. Draw the four cases as the four corners of a square. Can you separate the lit corners from the dark ones with a line?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many lines for a circle
+::: previsione Hidden neurons for a closed boundary
 One group of points sits at the centre, the other surrounds it like a ring. How many hidden neurons are needed, at least, to close the middle group inside a bounded figure?
 ( ) One.
 ( ) Two.
@@ -93,7 +93,7 @@ Let $f$ be a continuous function on a closed and bounded set. If the activation 
 
 The theorem says that the network **exists**. It is silent on how many neurons are needed, which may be a huge number, and on how to find the weights. With more layers the same function can cost much less: every layer folds what the previous one has already folded.
 
-::: approfondimento An enthusiasm, a disappointment, a return
+::: approfondimento History of the perceptron
 In $1943$ Warren McCulloch and Walter Pitts described a neuron as a small logical calculation. In $1958$ Frank Rosenblatt presented the *perceptron*, a single layer that learned from its errors, and the newspapers spoke of thinking machines. In $1969$ Marvin Minsky and Seymour Papert showed precisely what a single layer cannot compute, and the lamp with two switches became the most quoted example. That more layers were enough was known. What was missing was a practical way of finding their weights: it is the subject of the next lesson.
 :::
 
@@ -124,7 +124,7 @@ It takes only $2k$ ramps arranged in $k$ layers. A single layer, for the same dr
 
 ## Worked examples {#esempi}
 
-::: esempio The lamp with two ramps
+::: esempio ReLU network for the XOR function
 Find a network with two hidden neurons that gives $1$ when the switches differ and $0$ when they are equal.
 
 **The two ramps.** $h_1=\max(0,x_1+x_2)$ counts how many are up. $h_2=\max(0,x_1+x_2-1)$ lights up only if both are.
@@ -134,7 +134,7 @@ Find a network with two hidden neurons that gives $1$ when the switches differ a
 **The reading.** The two ramps have the same direction and different thresholds: between the two lines a strip remains, and the strip contains the lit corners.
 :::
 
-::: esempio A small hill with three ramps
+::: esempio Tent function with three ReLUs
 Build with ramps a function that is zero outside the interval from $0$ to $2$ and equals $1$ at $x=1$.
 
 **The slopes.** We need slope $1$ between $0$ and $1$, then $-1$ between $1$ and $2$, then $0$. The changes are $+1$, $-2$, $+1$.
@@ -144,7 +144,7 @@ Build with ramps a function that is zero outside the interval from $0$ to $2$ an
 **The reading.** By placing many small hills of different heights side by side we follow any continuous curve: it is the idea behind the approximation theorem, in one dimension.
 :::
 
-::: esempio The weights of a network for the digits
+::: esempio Number of parameters of a digit network
 A network reads $64$ squares, has $32$ hidden neurons and ten outputs. How many weights does it have? How many would it have with $1000$ hidden neurons?
 
 **The count.** $32\cdot65+10\cdot33=2080+330=2410$.
@@ -195,21 +195,21 @@ The second line of numbers counts the pieces of the tent applied one to six time
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that more layers are enough to curve a boundary
+::: errore Linear layers without activation
 A hundred layers without an activation are equivalent to one. It is the curve between one layer and the next that brings something new, and a single fold like that of the ramp is enough.
 :::
 
-::: errore Reading the theorem as a promise
+::: errore Existence theorem taken as a guarantee
 That a suitable network exists is also true of a table with a billion rows. The theorem is silent on how much data is needed, on how much time it takes and on how the network behaves far from the examples.
 :::
 
-::: errore Forgetting the threshold
+::: errore Omitted bias term
 Without $b$ every line passes through the origin, and a ramp neuron with all its inputs at zero always answers zero. The threshold costs one weight per neuron and frees the line.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio One neuron by hand [base]
+::: esercizio Output of a neuron [base]
 A neuron has weights $2$ and $-1$, threshold $-1$ and a ramp activation. What is the output at $(1,0)$, at $(1,3)$ and at $(2,1)$? What is the equation of its line?
 >>> soluzione
 **The sums.** $2-0-1=1$; $2-3-1=-2$; $4-1-1=2$.
@@ -217,7 +217,7 @@ A neuron has weights $2$ and $-1$, threshold $-1$ and a ramp activation. What is
 **The outputs.** $1$, $0$ and $2$. **The line** is $2x_1-x_2=1$: on one side the neuron is silent.
 :::
 
-::: esercizio Counting the weights [base]
+::: esercizio Parameter count [base]
 A network has layers of $10$, $20$, $20$ and $3$ neurons. How many weights does it have, thresholds included? Which layer has the most?
 >>> soluzione
 **Layer by layer.** $20\cdot11=220$; $20\cdot21=420$; $3\cdot21=63$.
@@ -225,7 +225,7 @@ A network has layers of $10$, $20$, $20$ and $3$ neurons. How many weights does 
 **In all** $703$, and more than half sits between the two hidden layers.
 :::
 
-::: esercizio Equal and different [medio]
+::: esercizio Equality function with two ReLUs [medio]
 With two ramps and a sum build the function that is $1$ when the two switches are **equal** and $0$ when they are different. You may use a threshold in the output too. Then explain why with a single neuron it remains impossible.
 >>> soluzione
 **The function.** $y=1-h_1+2h_2$, with the ramps of the lamp: $1$, $0$, $0$, $1-2+2=1$.
@@ -233,7 +233,7 @@ With two ramps and a sum build the function that is $1$ when the two switches ar
 **A single neuron** divides the plane with a line. If it separated the equal from the different, changing the sign of its weights would separate the different from the equal, and we have proved that this is impossible.
 :::
 
-::: esercizio The absolute value [medio]
+::: esercizio Absolute value and maximum as sums of ReLUs [medio]
 Write $|x|$ and $\max(x,y)$ as weighted sums of ramps. What does it teach about networks that look for the largest among many numbers?
 >>> soluzione
 **The absolute value.** $|x|=\max(0,x)+\max(0,-x)$.
@@ -243,7 +243,7 @@ Write $|x|$ and $\max(x,y)$ as weighted sums of ramps. What does it teach about 
 **Many numbers.** With a tournament in pairs the maximum of $2^k$ numbers is found in $k$ layers: depth grows like the logarithm.
 :::
 
-::: esercizio Interchangeable neurons [avanzato]
+::: esercizio Symmetries of the weights [avanzato]
 A hidden layer has $n$ neurons with $\tanh$ activation. Show that there are at least $n!\cdot2^n$ different choices of the weights that compute the same function. With ramps, which other transformations leave it the same? What follows for anyone comparing the weights of two trained networks?
 >>> soluzione
 **The swaps.** Changing the order of the neurons, moving incoming and outgoing weights together, leaves the sum the same: $n!$ ways.
@@ -257,21 +257,21 @@ A hidden layer has $n$ neurons with $\tanh$ activation. Show that there are at l
 
 ## Did you get it? {#domande}
 
-::: domanda What makes the boundary curved
+::: domanda Cause of a straight boundary
 A network with three hidden layers separates two classes with a line, whatever the training. What is the most likely explanation?
 (x) The activation between the layers is missing. | Without a curve in between the layers merge into a single matrix.
 ( ) It has too few layers for a curve. | One hidden layer with a good activation is already enough.
 ( ) The data are few. | With few data the boundary may be wrong, and it is usually curved all the same.
 :::
 
-::: domanda One layer, how many neurons
+::: domanda Scope of the approximation theorem
 The approximation theorem guarantees that one hidden layer is enough. Why then do we use networks with many layers?
 ( ) Because with many layers the theorem also gives the weights. | The theorem speaks of existence in any case; the weights are sought by training.
 ( ) Because the theorem holds only for functions of one variable. | It holds with any number of inputs.
 (x) Because in a single layer the neurons needed may be too many. | The tent repeated $k$ times asks for at least $2^k-1$ in one layer and $2k$ in $k$ layers.
 :::
 
-::: domanda A silent ramp
+::: domanda Inactive neuron
 A ramp neuron has negative weights and a negative threshold, and all its inputs are positive. What does it pass on?
 ( ) It depends on how large the inputs are. | Larger inputs make the sum even more negative.
 ( ) A negative number. | The ramp never goes below zero.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quando fermarsi
+::: problema Criterio di arresto per una serie
 Un programma calcola $e$ sommando $1+1+\tfrac12+\tfrac16+\tfrac1{24}+\dots$ Dopo quanti termini può fermarsi, con la garanzia di avere dieci cifre giuste? La stessa domanda, per $1+\tfrac14+\tfrac19+\tfrac1{16}+\dots$, ha una risposta molto diversa. Perché?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre serie, dieci termini
+::: previsione Velocità di convergenza di tre serie
 Quale fra queste somme, fermata dopo dieci termini, è più vicina al suo valore finale?
 ( ) $\sum\tfrac1{n^2}$
 ( ) $\sum\tfrac1{2^n}$
@@ -89,7 +89,7 @@ Per orientarsi basta una scala di velocità. Per $n$ grande, $\ln n\ll n^p\ll c^
 
 Anche per le potenze il resto si stima in una riga. Per $\sum\tfrac1{n^p}$ con $p>1$, ciò che manca dopo il termine $n$ è circa $\dfrac1{(p-1)\,n^{p-1}}$. Con $p=2$ si trova $\tfrac1n$: per una cifra in più servono dieci volte più termini. Con $p=4$ si trova $\tfrac1{3n^3}$, e dieci volte più termini danno tre cifre. La differenza con una serie geometrica, dove ogni cifra costa un numero fisso di termini, è enorme, e spiega perché per calcolare si cercano serie con esponenziali o fattoriali.
 
-::: approfondimento Una somma che obbedisce all'ordine
+::: approfondimento Riordinamento di una serie convergente
 $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0{,}693$. Gli stessi addendi, presi in un altro ordine, due positivi e un negativo alla volta, $1+\tfrac13-\tfrac12+\tfrac15+\tfrac17-\tfrac14+\dots$, danno $\tfrac32\ln2\approx 1{,}040$. Nessun termine è stato aggiunto o tolto. Bernhard Riemann dimostrò che una serie a convergenza semplice può essere riordinata in modo da dare qualunque somma si voglia: la parte positiva e la parte negativa sono entrambe infinite, e si può dosare quanto prendere dall'una e dall'altra. Con la convergenza assoluta il fenomeno sparisce. La proprietà commutativa, che sembra parte della natura dell'addizione, vale per somme finite e per serie assolutamente convergenti.
 :::
 
@@ -103,7 +103,7 @@ $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0{,}693$. Gli stessi addendi, pr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre verdetti
+::: esempio Applicazione di tre criteri
 Studiare $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ e $\sum\tfrac{2n}{5n+1}$.
 
 **La prima.** Per $n$ grande somiglia a $\tfrac n{n^3}=\tfrac1{n^2}$, e il rapporto con $\tfrac1{n^2}$ tende a $1$: converge.
@@ -113,7 +113,7 @@ Studiare $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ e $\sum\tfrac{2n}{5n+1
 **La terza.** Gli addendi tendono a $\tfrac25$: diverge.
 :::
 
-::: esempio Segni che aiutano
+::: esempio Serie a segni alterni
 Studiare $\sum\dfrac{(-1)^n}{\sqrt n}$ e $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 
 **I valori assoluti della prima.** $\tfrac1{\sqrt n}$ ha $p=\tfrac12$: diverge. La convergenza assoluta manca.
@@ -123,7 +123,7 @@ Studiare $\sum\dfrac{(-1)^n}{\sqrt n}$ e $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 **La seconda.** I valori assoluti somigliano a $\tfrac1{n^2}$: converge assolutamente, e Leibniz diventa superfluo.
 :::
 
-::: esempio Dieci cifre di e
+::: esempio Dieci cifre del numero $e$
 Quanti termini di $\sum\tfrac1{n!}$ servono perché l'errore sia minore di $10^{-10}$?
 
 **Il resto.** Dopo $\tfrac1{n!}$, il primo termine trascurato è $\tfrac1{(n+1)!}$ e ogni successivo è al più $\tfrac1{n+2}$ volte il precedente.
@@ -133,7 +133,7 @@ Quanti termini di $\sum\tfrac1{n!}$ servono perché l'errore sia minore di $10^{
 **Il risultato.** Basta arrivare a $\tfrac1{13!}$: quattordici addendi.
 :::
 
-::: esempio Aggiustare una serie lenta
+::: esempio Correzione del resto con un integrale
 Calcolare $\sum\tfrac1{n^2}$ con dieci termini e un errore di un decimillesimo.
 
 **La somma parziale.** $S_{10}\approx 1{,}5498$: ne manca parecchio, quasi un decimo.
@@ -169,21 +169,21 @@ for tolleranza in (1e-3, 1e-6, 1e-10):
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare il rapporto con le potenze di n
+::: errore Criterio del rapporto sulle potenze di $n$
 Per $\tfrac1n$ e per $\tfrac1{n^2}$ il rapporto tende a $1$, e la prima diverge mentre la seconda converge. Quando il limite è $1$ si cambia criterio.
 :::
 
-::: errore Confrontare dalla parte sbagliata
+::: errore Confronto nel verso inefficace
 Stare sotto una serie che diverge, o sopra una che converge, lascia tutto aperto. $\tfrac1{n^2}\le\tfrac1n$ è vero e inutile.
 :::
 
-::: errore Fermarsi quando un termine è piccolo
+::: errore Termine piccolo scambiato per resto piccolo
 Nella serie $\sum\tfrac1{n^2}$, quando il termine vale $10^{-6}$ l'errore è $10^{-3}$: mille volte di più. Il termine piccolo è una garanzia soltanto con una stima del resto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro serie [base]
+::: esercizio Studio di quattro serie [base]
 Converge o diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $\sum\tfrac{n}{n^2+4}$; $\sum\left(1+\tfrac1n\right)$.
 >>> soluzione
 **Le prime due.** $p=\tfrac32>1$: converge. Rapporto $\tfrac3{n+1}\to0$: converge.
@@ -191,7 +191,7 @@ Converge o diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $\sum\tfra
 **Le altre.** Somiglia a $\tfrac1n$: diverge. Gli addendi tendono a $1$: diverge.
 :::
 
-::: esercizio Un errore garantito [base]
+::: esercizio Stima del resto per segni alterni [base]
 Quanti termini di $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ servono per conoscere $\tfrac\pi4$ con errore minore di $0{,}001$?
 >>> soluzione
 **Il criterio di Leibniz.** Dopo $n$ termini il primo trascurato è $\tfrac1{2n+1}$.
@@ -199,7 +199,7 @@ Quanti termini di $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ servono per co
 **La condizione.** $\tfrac1{2n+1}<0{,}001$ dà $n\ge500$. È una serie elegante e pessima per calcolare.
 :::
 
-::: esercizio Con un parametro [medio]
+::: esercizio Insieme di convergenza di una serie [medio]
 Per quali $x$ converge $\sum\dfrac{x^n}{n}$?
 >>> soluzione
 **Il rapporto.** $|x|\tfrac n{n+1}\to|x|$: converge per $|x|<1$, diverge per $|x|>1$.
@@ -209,7 +209,7 @@ Per quali $x$ converge $\sum\dfrac{x^n}{n}$?
 **Il risultato.** $-1\le x<1$. Le serie di potenze si studiano tutte così.
 :::
 
-::: esercizio Una somma utile [medio]
+::: esercizio Serie aritmetico-geometrica [medio]
 Calcola $\sum_{n=1}^\infty\dfrac n{2^n}$ scrivendola come somma di serie geometriche.
 >>> soluzione
 **L'idea.** $\tfrac n{2^n}$ è $\tfrac1{2^n}$ ripetuto $n$ volte. Si sommano le colonne: la prima è $\tfrac12+\tfrac14+\dots=1$.
@@ -219,7 +219,7 @@ Calcola $\sum_{n=1}^\infty\dfrac n{2^n}$ scrivendola come somma di serie geometr
 **Il totale.** $1+\tfrac12+\tfrac14+\dots=2$: il numero medio di lanci per ottenere la prima testa.
 :::
 
-::: esercizio Al confine [avanzato]
+::: esercizio Serie di Bertrand [avanzato]
 Studia $\sum\dfrac1{n(\ln n)^p}$, da $n=2$, raggruppando i termini per potenze di due.
 >>> soluzione
 **Il blocco.** Fra $2^k$ e $2^{k+1}$ ci sono $2^k$ termini, ciascuno compreso fra $\dfrac1{2^{k+1}((k+1)\ln2)^p}$ e $\dfrac1{2^k(k\ln2)^p}$.
@@ -231,21 +231,21 @@ Studia $\sum\dfrac1{n(\ln n)^p}$, da $n=2$, raggruppando i termini per potenze d
 
 ## Hai capito? {#domande}
 
-::: domanda Scegliere il criterio
+::: domanda Scelta del criterio
 Quale criterio conviene per $\sum\dfrac{n^5}{2^n}$?
 ( ) Quello del termine. | Gli addendi tendono a zero, quindi tace.
 (x) Il rapporto. | $\tfrac12\left(1+\tfrac1n\right)^5\to\tfrac12<1$: converge.
 ( ) Leibniz. | Serve per i segni alterni, che qui mancano.
 :::
 
-::: domanda Sapere poco
+::: domanda Confronto inconcludente con la serie armonica
 Per ogni $n$ si ha $0\le a_n\le\tfrac1n$. La serie $\sum a_n$:
 ( ) Converge, perché $a_n\to0$. | Anche $a_n=\tfrac1n$ rispetta la condizione, e diverge.
 ( ) Diverge, perché diverge $\sum\tfrac1n$. | Anche $a_n=\tfrac1{n^2}$ rispetta la condizione, e converge.
 (x) Può fare l'una o l'altra cosa. | Stare sotto una serie divergente lascia aperte entrambe le possibilità.
 :::
 
-::: domanda Cambiare l'ordine
+::: domanda Convergenza assoluta e riordinamento
 Quando si può riordinare liberamente una serie senza cambiarne la somma?
 (x) Quando converge assolutamente. | In quel caso ciò che resta fuori è piccolo comunque lo si ordini.
 ( ) Sempre: l'addizione è commutativa. | Lo è per somme finite. Con infiniti addendi l'ordine può contare.

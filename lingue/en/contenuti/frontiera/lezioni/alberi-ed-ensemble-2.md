@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Who survived the Titanic
+::: problema Titanic data
 The register of the Titanic lists $2201$ people, with class, sex and age. $711$ survived. You may ask a single question about each person, and then you must say whether they survived. Which question do you choose?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Class, sex or age?
+::: previsione Choice of the first split
 On the Titanic data, which question reduces the disorder between survivors and victims most?
 ( ) Was it a child?
 ( ) Did they travel in first class?
@@ -90,7 +90,7 @@ With Gini and with entropy the gain is always $\ge0$, and it is zero only if the
 
 **What happens next.** Among women the best question becomes “third class?”: $90$ out of $196$ survived in third and $254$ out of $274$ elsewhere. Among men it is “a child?”, with a tiny gain. The same datum is worth much or little depending on the branch in which we ask for it: a tree discovers these **interactions** by itself.
 
-::: approfondimento An Italian index, a method born on the chessboard
+::: approfondimento Corrado Gini and the impurity index
 In $1912$ Corrado Gini published *Variabilità e mutabilità*, an essay on how to measure diversity in a set of people or things. His name has stayed with two indices: one describes the inequality of incomes, the other the mixture of categories, which we use here. Entropy entered trees with Ross Quinlan, at the end of the seventies. His program ID3 had to decide whether a position in a chess endgame, rook against knight, was lost. From a large collection of positions it derived a tree of questions that classified them all.
 :::
 
@@ -112,7 +112,7 @@ The gain grows with the distance between the two shares, and is held back when o
 
 ## Worked examples {#esempi}
 
-::: esempio The Titanic calculation
+::: esempio Gini gain for sex
 With $711$ survivors out of $2201$, calculate the Gini gain of “was it a woman?”.
 
 **The shares.** Women: $q=\tfrac{344}{470}\approx 0.732$. Men: $r=\tfrac{367}{1731}\approx 0.212$. Weight of the women: $a=\tfrac{470}{2201}\approx 0.2135$.
@@ -122,7 +122,7 @@ With $711$ survivors out of $2201$, calculate the Gini gain of “was it a woman
 **The reading.** Answering “survived” for women and “died” for men we are wrong $126+367=493$ times, $22.4\%$. Without questions we were wrong $32.3\%$ of the time.
 :::
 
-::: esempio Why counting errors is short-sighted
+::: esempio Limit of the error rate as a criterion
 Eighty cases, forty per class. Question A gives groups $(30,10)$ and $(10,30)$. Question B gives $(20,40)$ and $(20,0)$. Which do the three measures prefer?
 
 **The errors.** $20$ out of $80$ in both cases: a draw.
@@ -132,7 +132,7 @@ Eighty cases, forty per class. Question A gives groups $(30,10)$ and $(10,30)$. 
 **The reading.** B has already finished the job on twenty cases. Gini and entropy reward pure pieces, the share of errors ignores them: this is why it is rarely used for growing, and often for pruning.
 :::
 
-::: esempio The petals, threshold by threshold
+::: esempio Choice of the threshold on the petals
 Among fifty *versicolor* and fifty *virginica*, the question “width $\le1.75$?” gives $(49,5)$ and $(1,45)$; “length $\le4.75$?” gives $(44,1)$ and $(6,49)$. How much do they gain, with Gini?
 
 **The first.** $a=0.54$, $q=\tfrac{49}{54}$, $r=\tfrac1{46}$: $2\cdot0.54\cdot0.46\cdot0.8857^2\approx 0.390$.
@@ -179,21 +179,21 @@ The program redoes the first two rows of a tree: one question for everyone, then
 
 ## Common mistakes {#errori}
 
-::: errore Rewarding the column with a thousand values
+::: errore Variable with many distinct values
 The ticket number divides the passengers one by one: highest gain and no value for anyone else. A measurement with many values offers many thresholds, and among many one works by chance. Identifying columns are removed first.
 :::
 
-::: errore Comparing gains from different nodes
+::: errore Gains referred to different nodes
 $0.106$ among women looks like more than $0.091$ among everyone. The first concerns $470$ people out of $2201$: on the total it weighs $0.106\cdot\tfrac{470}{2201}\approx 0.023$.
 :::
 
-::: errore Treating a tiny gain as a discovery
+::: errore Negligible gain believed real
 With thirty cases a random question gains on average $\tfrac1{60\ln2}\approx 0.024$ bits, and the best of many a good deal more. A gain must be compared with what chance would do.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three groups [base]
+::: esercizio Gini, entropy and error of three groups [base]
 Calculate Gini, entropy and share of errors for the groups $(10,0)$, $(5,5)$, $(8,2)$.
 >>> soluzione
 **The first two.** $0$, $0$, $0$. Then $0.5$, $1$ bit, $0.5$.
@@ -201,7 +201,7 @@ Calculate Gini, entropy and share of errors for the groups $(10,0)$, $(5,5)$, $(
 **The third.** $G=1-0.64-0.04=0.32$; $H=-0.8\log_20.8-0.2\log_20.2\approx 0.722$; $E=0.2$.
 :::
 
-::: esercizio The better question [base]
+::: esercizio Comparison of two splits [base]
 A group $(20,20)$ is divided into $(18,6)$ and $(2,14)$, or into $(20,12)$ and $(0,8)$. Which question gains more, with Gini?
 >>> soluzione
 **The first.** $a=0.6$, $q=0.75$, $r=0.125$: $2\cdot0.6\cdot0.4\cdot0.625^2=0.1875$.
@@ -209,7 +209,7 @@ A group $(20,20)$ is divided into $(18,6)$ and $(2,14)$, or into $(20,12)$ and $
 **The second.** $a=0.8$, $q=0.625$, $r=0$: $2\cdot0.8\cdot0.2\cdot0.625^2=0.125$. The first wins.
 :::
 
-::: esercizio Proving the short formula [medio]
+::: esercizio Gain formula with two classes [medio]
 With two classes show that $G=2p(1-p)$, and that the gain is $2a(1-a)(q-r)^2$. When is it largest?
 >>> soluzione
 **Gini.** $1-p^2-(1-p)^2=2p-2p^2$.
@@ -219,7 +219,7 @@ With two classes show that $G=2p(1-p)$, and that the gain is $2a(1-a)(q-r)^2$. W
 **The largest value** is $\tfrac12$, with $a=\tfrac12$, $q=1$, $r=0$: two pure halves.
 :::
 
-::: esercizio Gain or luck? [medio]
+::: esercizio Significance of a gain [medio]
 With $100$ cases a question gains $0.03$ bits. Is it more than chance would do, at the $5\%$ level? And with $1000$ cases? And if the question is the best of twenty independent ones?
 >>> soluzione
 **A hundred cases.** $2\cdot100\cdot\ln2\cdot0.03\approx 4.16$, against the threshold $3.84$ of $\chi^2_1$: just beyond.
@@ -229,7 +229,7 @@ With $100$ cases a question gains $0.03$ bits. Is it more than chance would do, 
 **The best of twenty.** With $100$ cases the value $4.16$ has probability $0.041$ for each; that at least one exceeds it, $1-0.959^{20}\approx 0.57$. It may well be luck.
 :::
 
-::: esercizio The chessboard [avanzato]
+::: esercizio Interaction without initial gain [avanzato]
 Four points: $(0,0)$ and $(1,1)$ of class A, $(0,1)$ and $(1,0)$ of class B, with a hundred copies each. How much does the first question on $x$ gain? And on $y$? And a second question, after the first? What does it teach about stopping when the gain is small?
 >>> soluzione
 **The first question.** On $x$: every piece contains a hundred A and a hundred B, like the whole group. Zero gain. The same on $y$.
@@ -241,21 +241,21 @@ Four points: $(0,0)$ and $(1,1)$ of class A, $(0,1)$ and $(1,0)$ of class B, wit
 
 ## Did you get it? {#domande}
 
-::: domanda A pure, very small piece
+::: domanda Gain of a small group
 A question isolates $3$ cases out of $1000$, all of the same class. Is its gain high?
 ( ) Yes, because the piece is pure. | Purity counts in proportion to the cases it concerns.
 (x) No: the piece weighs three thousandths, and the other stays as mixed as before. | In the short formula the factor $a(1-a)$ is about $0.003$.
 ( ) It depends on the measure of disorder. | Gini and entropy both weight the pieces by the number of cases.
 :::
 
-::: domanda Zero gain
+::: domanda Variable with zero gain at the root
 A measurement has zero gain at the root. Can you remove it from the data?
 ( ) Yes, if there are many data. | The number of data makes the estimate surer, and the chessboard stays what it is.
 ( ) Yes: if it is silent alone, it is useless. | The chessboard is the counterexample: each measurement alone is silent, together they say everything.
 (x) No: it may be useful after another question. | The gain looks one step ahead only.
 :::
 
-::: domanda What the tree of the Titanic says
+::: domanda Interpretation of the first split
 The first question of the tree is sex. What can we conclude?
 ( ) That the same happens on every ship. | The data come from a single shipwreck, with its rules and its time.
 (x) That in those data sex is the single piece of information that most helps to predict the fate. | It is a statement about this prediction, with these columns.

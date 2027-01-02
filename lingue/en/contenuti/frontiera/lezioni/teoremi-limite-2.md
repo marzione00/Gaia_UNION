@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema From a rectangle to a bell
+::: problema Convergence to the normal distribution
 A die has six equally probable values: its graph is flat. The sum of two dice has a triangular graph, that of ten a bell. If we start from a very lopsided distribution, such as an exponential wait, the bell arrives all the same, more slowly. Why do all roads lead to the same curve?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ten waits
+::: previsione Shape of the mean of ten waiting times
 We average ten exponential waits with mean $1$, and repeat four thousand times. What shape does the histogram of the means have?
 ( ) That of an exponential, narrower.
 ( ) A perfect bell.
@@ -84,7 +84,7 @@ The two theorems look at the same object from different distances. The first say
 
 The central theorem says nothing about speed. A result by Berry and Esseen makes it precise: the error of the approximation is at most proportional to $\tfrac1{\sqrt n}$, with a constant that grows with the asymmetry of the starting distribution. This is why the rare event requires much larger samples than the die.
 
-::: approfondimento Converging in three ways
+::: approfondimento Types of convergence
 “The mean tends to $\mu$” can mean different things. In the weak law we fix a large $n$ and state that a considerable gap is unlikely. The strong law says more: with probability one the whole sequence of means, followed to infinity, converges to $\mu$, like the lines of the laboratory left running for ever. The central theorem concerns only the distributions: the cumulative curves approach $\Phi$, while the values of $Z_n$ go on fluctuating without ever settling. Telling the three ways apart avoids a common mistake, that of believing that $Z_n$ “tends” to a number.
 :::
 
@@ -98,7 +98,7 @@ The central theorem says nothing about speed. A result by Berry and Esseen makes
 
 ## Worked examples {#esempi}
 
-::: esempio Guarantee against estimate
+::: esempio Chebyshev and normal approximation
 A quantity has mean $100$ and standard deviation $10$. How likely is the mean of $25$ observations to be more than $5$ away from $100$?
 
 **The standard deviation of the mean.** $\tfrac{10}5=2$; the threshold is at $2.5$ standard deviations.
@@ -110,7 +110,7 @@ A quantity has mean $100$ and standard deviation $10$. How likely is the mean of
 **The choice.** The first is a guarantee, the second a good estimate. For a bridge we use the first, or study the tails.
 :::
 
-::: esempio A lift
+::: esempio Load of a lift
 A lift carries $900$ kg and twelve people. People have mean weight $70$ kg with standard deviation $12$. How likely are twelve random people to exceed the load?
 
 **The sum.** Mean $840$, standard deviation $12\sqrt{12}\approx 41.6$.
@@ -120,7 +120,7 @@ A lift carries $900$ kg and twelve people. People have mean weight $70$ kg with 
 **The assumption.** “At random” excludes the rugby team. Passengers who travel together resemble one another, and the true variance is larger.
 :::
 
-::: esempio Multiplying instead of adding
+::: esempio Lognormal distribution
 A capital grows or shrinks every year by a random independent factor. What shape does it have after many years?
 
 **The logarithm.** The logarithm of the capital is the sum of the logarithms of the factors: by the central theorem it is approximately normal.
@@ -132,21 +132,21 @@ A capital grows or shrinks every year by a random independent factor. What shape
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the data become normal
+::: errore Normality attributed to the data
 Collecting more incomes the histogram of the incomes stays asymmetric. What becomes normal is the mean of many samples.
 :::
 
-::: errore Using the bell for very rare events
+::: errore Normal approximation in the tails
 The approximation is good at the centre. At five or six standard deviations the relative error can be enormous, even with large $n$.
 :::
 
-::: errore Applying the theorems without checking the assumptions
+::: errore Hypotheses of the theorems not checked
 A calculated mean always exists, because it is enough to add and divide. Whether it approaches something depends on the distribution.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Chebyshev in practice [base]
+::: esercizio Application of Chebyshev's inequality [base]
 A quantity has mean $50$ and standard deviation $4$. What share of the values certainly lies between $38$ and $62$, whatever the distribution?
 >>> soluzione
 **The standard deviations.** $12=3\cdot 4$, hence $k=3$.
@@ -154,7 +154,7 @@ A quantity has mean $50$ and standard deviation $4$. What share of the values ce
 **The share.** Outside at most $\tfrac19$; inside at least $\tfrac89\approx 89\%$.
 :::
 
-::: esercizio Sixty-four waits [base]
+::: esercizio Mean time of sixty-four responses [base]
 The response time of a service has mean $200$ ms and standard deviation $80$ ms. How likely is the mean of $64$ requests to exceed $220$ ms?
 >>> soluzione
 **The standard deviation.** $\tfrac{80}8=10$ ms.
@@ -162,7 +162,7 @@ The response time of a service has mean $200$ ms and standard deviation $80$ ms.
 **The bell.** $z=2$: about $2.3\%$.
 :::
 
-::: esercizio Chebyshev's worst case [medio]
+::: esercizio Equality in Chebyshev's inequality [medio]
 $X$ equals $-2$ and $2$ with probability $\tfrac18$ each, and $0$ otherwise. Calculate $\sigma$ and $P(|X|\ge 2\sigma)$, and compare with the inequality.
 >>> soluzione
 **The variance.** $\tfrac14\cdot 4=1$, $\sigma=1$.
@@ -172,7 +172,7 @@ $X$ equals $-2$ and $2$ with probability $\tfrac18$ each, and $0$ otherwise. Cal
 **The reading.** Without other assumptions the estimate is the best possible.
 :::
 
-::: esercizio Rounding at the bank [medio]
+::: esercizio Sum of bank roundings [medio]
 Every transaction is rounded to the cent, with an error uniform between $-0.5$ and $0.5$ cents. After $120\,000$ transactions how likely is a total gap larger than two euros?
 >>> soluzione
 **The variance.** $\tfrac{120\,000}{12}=10\,000$; standard deviation $100$ cents, one euro.
@@ -182,7 +182,7 @@ Every transaction is rounded to the cent, with an error uniform between $-0.5$ a
 **The comparison.** If we always rounded down the gap would be $600$ euros, with no uncertainty worth mentioning.
 :::
 
-::: esercizio A mean that stays wide [avanzato]
+::: esercizio Cauchy distribution [avanzato]
 A lamp rotates in front of a wall at distance $1$, and flashes at an angle $\Theta$ uniform between $-\tfrac\pi2$ and $\tfrac\pi2$. The illuminated point is $X=\tan\Theta$. Find the density of $X$ and show that there is no expected value.
 >>> soluzione
 **The cumulative function.** $P(X\le x)=\tfrac12+\tfrac1\pi\arctan x$.
@@ -196,21 +196,21 @@ A lamp rotates in front of a wall at distance $1$, and flashes at an angle $\The
 
 ## Did you get it? {#domande}
 
-::: domanda What becomes normal
+::: domanda Object of the central limit theorem
 The fortunes of ten thousand families are measured. What does the central limit theorem predict?
 ( ) The histogram of the fortunes is a bell. | The histogram reproduces the distribution of the fortunes, which is very asymmetric.
 (x) The mean fortune, from one sample to another, fluctuates according to a bell. | The theorem concerns the mean, if the variance is finite.
 ( ) The mean fortune equals the true one. | It comes close, with an error whose shape the theorem describes.
 :::
 
-::: domanda The role of the square root
+::: domanda Choice of the scale factor
 Why is $\bar X_n-\mu$ divided by $\tfrac{\sigma}{\sqrt n}$?
 (x) To magnify the error just enough to see its shape. | Without the division the distribution collapses onto a point.
 ( ) To make it smaller. | Dividing by a small number magnifies.
 ( ) To remove the asymmetry. | The asymmetry disappears by adding many terms, whatever the scale.
 :::
 
-::: domanda Chebyshev and the bell
+::: domanda General guarantee and approximate estimate
 For an unknown distribution we want a guarantee on the probability of straying beyond three standard deviations. Which number can we state?
 ( ) $0.3\%$. | This is the value of the normal, and the distribution is unknown.
 ( ) None, without knowing the distribution. | Finite mean and variance are enough for Chebyshev.

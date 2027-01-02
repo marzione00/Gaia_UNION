@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A pair described, two singles not
+::: problema State of a pair and state of its parts
 Ada and Bruno have one qubit each. A trusted friend writes on a sheet the state of the pair, complete: four numbers, no doubt. Ada asks: “And mine, alone, what state is it in?”. The friend looks at the sheet for a long while and answers: “None”. What can it mean to know everything about a pair and nothing about its parts?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The table has the digits of qubit $1$, on the left in the ket, on the rows, and those of qubit $0$ on the columns. With four equal amplitudes the two qubits are independent: each is in $\ket+$.
 
-::: previsione Changing one sign
+::: previsione Relative sign and separability
 Only the sign of the last amplitude is changed, that of $\ket{11}$. The four probabilities stay $25\%$. What becomes of the pair?
 ( ) It stays a product: the probabilities are equal.
 ( ) A product of $\ket+$ and $\ket-$.
@@ -93,7 +93,7 @@ Go forward one gate at a time and watch the spheres of the two qubits: after whi
 
 Starting from the four states $\ket{00},\ket{01},\ket{10},\ket{11}$ the same circuit produces the four **Bell states**, $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$ and $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$: a basis of the pair made only of entangled states.
 
-::: approfondimento An article written to criticize
+::: approfondimento Paper by Einstein, Podolsky and Rosen
 In May $1935$ Albert Einstein, Boris Podolsky and Nathan Rosen published an example of two particles with this property, to argue that quantum mechanics was incomplete: if by measuring the first one can predict the second with certainty, far away, the second must already have had a value, and the theory ignored it. Schrödinger replied a few months later by coining the word. For thirty years it seemed a philosophical discussion. In the last lesson of this station it will become an experiment, with a score.
 :::
 
@@ -107,7 +107,7 @@ In May $1935$ Albert Einstein, Boris Podolsky and Nathan Rosen published an exam
 
 ## Worked examples {#esempi}
 
-::: esempio From two qubits to the table and back
+::: esempio Tensor product and factorisation
 Qubit $1$ is in $0.6\ket0+0.8\ket1$, qubit $0$ in $\tfrac{\ket0-\ket1}{\sqrt2}$. Write the table. How probable is it that the two digits are equal?
 
 **The table.** $\tfrac1{\sqrt2}\begin{pmatrix}0.6&-0.6\\0.8&-0.8\end{pmatrix}$. The second row is the first multiplied by $\tfrac43$.
@@ -117,7 +117,7 @@ Qubit $1$ is in $0.6\ket0+0.8\ket1$, qubit $0$ in $\tfrac{\ket0-\ket1}{\sqrt2}$.
 **The reading.** Going back: the direction of a row gives qubit $0$, the lengths of the two rows, $0.6$ and $0.8$, qubit $1$.
 :::
 
-::: esempio What Ada sees
+::: esempio Local measurement on an entangled pair
 The pair is $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$ and Ada has qubit $1$. What does she get measuring in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$? What can she say about Bruno in the two cases?
 
 **First basis.** $0$ or $1$ evenly. If she gets $0$, Bruno has $\ket1$, and vice versa.
@@ -127,7 +127,7 @@ The pair is $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$ and Ada has qubit $1$. What does
 **The reading.** Alone Ada always sees a coin. The pattern lies in the comparison of the two lists: opposite in the first basis, equal in the second.
 :::
 
-::: esempio How much a register weighs
+::: esempio Memory for a $50$-qubit state
 How much memory is needed to write a general state of $50$ qubits, at $16$ bytes per amplitude? And for a product state?
 
 **General.** $2^{50}\cdot16\approx 1.8\cdot10^{16}$ bytes: eighteen million billion, the memory of hundreds of thousands of computers.
@@ -174,21 +174,21 @@ The gates are operations on the rows and on the columns. The final check, the de
 
 ## Common mistakes {#errori}
 
-::: errore Entangled means correlated
+::: errore Entanglement confused with correlation
 Two envelopes with the same note inside are correlated and entirely ordinary. Entanglement gives correlations in **every** basis, stronger than those two envelopes can have. The third lesson measures the difference.
 :::
 
-::: errore Four equal probabilities, hence independent
+::: errore Independence inferred from the probabilities alone
 With different signs the same probabilities may come from a product or from a maximally entangled pair. To know which, the amplitudes are needed, or measurements in several bases.
 :::
 
-::: errore Swapping rows and columns
+::: errore Swap of rows and columns
 Qubit $1$ is on the left in the ket and on the rows. With the opposite numbering the table becomes its transpose: being separable stays, while $\ket{01}$ and $\ket{10}$ swap. Before copying a calculation it pays to check the convention on $\ket{01}$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Filling the table [base]
+::: esercizio Amplitude tables [base]
 Write the tables of $\ket1\ket+$, of $\ket+\ket1$ and of $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. Which are separable?
 >>> soluzione
 **The tables.** $\tfrac1{\sqrt2}\begin{pmatrix}0&0\\1&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}0&1\\0&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
@@ -196,7 +196,7 @@ Write the tables of $\ket1\ket+$, of $\ket+\ket1$ and of $\tfrac{\ket{00}-\ket{1
 **Separable** are the first two. In the third the rows are perpendicular.
 :::
 
-::: esercizio Probabilities from the margins [base]
+::: esercizio Marginal probabilities [base]
 The state is $0.5\ket{00}+0.1\ket{01}+0.7\ket{10}+0.5\ket{11}$. Check that it is normalized. With what probability does qubit $1$ give $1$? And qubit $0$ give $0$?
 >>> soluzione
 **The sum.** $0.25+0.01+0.49+0.25=1$.
@@ -206,17 +206,17 @@ The state is $0.5\ket{00}+0.1\ket{01}+0.7\ket{10}+0.5\ket{11}$. Check that it is
 **Qubit $0$.** First column: $0.25+0.49=0.74$.
 :::
 
-::: esercizio The circuit backwards [medio]
+::: esercizio Inverse of the Bell circuit [medio]
 Which circuit takes $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ to $\ket{00}$? What does it give, applied to the other three Bell states? What can it be used for?
 >>> soluzione
 **The circuit.** The same gates in the opposite order: first $C_{10}$, then $H_1$, because each is its own inverse.
 ---
 **The others.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
 ---
-**The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of teleportation and of superdense coding.
+**The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of [teleportation](unit:teletrasporto-e-codifica-superdensa-2) and of [superdense coding](unit:teletrasporto-e-codifica-superdensa-1).
 :::
 
-::: esercizio Sending two bits with one qubit [medio]
+::: esercizio Dense coding of two bits [medio]
 Ada and Bruno share $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applies to her qubit one of $I$, $Z$, $X$, $ZX$. Which state does each produce? If she then sends her qubit to Bruno, how many bits does she communicate?
 >>> soluzione
 **The states.** $I$: $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. $Z$: $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. $X$: $\tfrac{\ket{10}+\ket{01}}{\sqrt2}$. $ZX$: $\tfrac{-\ket{10}+\ket{01}}{\sqrt2}$.
@@ -226,7 +226,7 @@ Ada and Bruno share $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applies to her qubi
 **The account is honest**: two qubits are used, though one was already with Bruno before Ada chose the message.
 :::
 
-::: esercizio Three qubits [avanzato]
+::: esercizio Parameters of an $n$-qubit state [avanzato]
 How many free real numbers does a state of $n$ qubits have? And a product state? Compare them for $n=3$ and $n=10$. Does the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ stay entangled if qubit $0$ is measured in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$?
 >>> soluzione
 **The numbers.** $2\cdot2^n-2$ against $2n$: $14$ against $6$, and $2046$ against $20$.
@@ -238,21 +238,21 @@ How many free real numbers does a state of $n$ qubits have? And a product state?
 
 ## Did you get it? {#domande}
 
-::: domanda Which table is a product?
+::: domanda Recognition of a separable state
 Which of these states, up to normalization, is separable?
 (x) $\ket{00}+2\ket{01}+3\ket{10}+6\ket{11}$ | The second row is three times the first.
 ( ) $\ket{00}+\ket{01}+\ket{10}$ | The rows are $(1,1)$ and $(1,0)$.
 ( ) $\ket{01}+\ket{10}$ | The rows are $(0,1)$ and $(1,0)$.
 :::
 
-::: domanda Creating entanglement from afar
+::: domanda Local operations and entanglement
 Ada and Bruno, far apart, start from a product and each apply whatever gates they like to their own qubit. Can they obtain an entangled pair?
 ( ) Yes, if both apply $H$. | They obtain $\ket+\ket+$, a product.
 ( ) Yes, by choosing the right gates over the telephone. | Coordinating changes which product they obtain.
 (x) No: a gate touching both qubits is needed. | $U\otimes V$ sends products to products.
 :::
 
-::: domanda The friend's sheet
+::: domanda Information about a known pair
 On the sheet is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. What can Ada predict with certainty?
 (x) That in the basis $\ket0,\ket1$ her answer will equal Bruno's. | It is a certainty about the pair.
 ( ) Nothing. | The comparison of the two answers is predictable.
@@ -271,6 +271,6 @@ On the sheet is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. What can Ada predict with c
 
 **Before this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1); [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2).
+**After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2); [Superdense coding](unit:teletrasporto-e-codifica-superdensa-1), the first use of the four Bell states.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; A. Einstein, B. Podolsky, N. Rosen, “Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?”, 1935; E. Schrödinger, “Discussion of Probability Relations between Separated Systems”, 1935.

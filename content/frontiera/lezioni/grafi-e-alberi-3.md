@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Fuori dal labirinto
+::: problema Esplorazione di un labirinto
 Sei in un labirinto al buio, con un gessetto. Vedi soltanto il corridoio in cui ti trovi e i suoi incroci. Come ti muovi per essere sicuro di trovare l'uscita, se esiste? E se hai con te molti amici, disposti a esplorare insieme, come vi organizzate per trovare l'uscita **più vicina**?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Fasce orarie
+::: previsione Colorazione e orario di esami
 Una scuola ha $200$ esami da fissare. Due esami con uno studente in comune devono stare in fasce diverse, e ogni esame è in conflitto con al più quattro altri. Quante fasce bastano **di sicuro**?
 ( ) $2$
 ( ) $4$
@@ -96,7 +96,7 @@ I procedimenti di questo tipo si chiamano **golosi**: a ogni passo prendono ciò
 
 Una visita risolve anche altre domande. Se durante l'ampiezza un arco unisce due nodi dello stesso strato, il grafo ha un ciclo dispari, quindi manca di una divisione in due squadre. In un grafo orientato senza giri, la visita in profondità dà un **ordine dei lavori** in cui ogni compito viene dopo quelli da cui dipende: è ciò che fa un programma che installa pacchetti.
 
-::: approfondimento Quattro colori
+::: approfondimento Teorema dei quattro colori
 Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che quattro colori bastavano sempre perché due contee confinanti fossero diverse. Una carta è un grafo planare: ogni regione un nodo, ogni confine un arco. Dimostrare che quattro colori bastano per **ogni** carta richiese più di un secolo e molte prove sbagliate. Nel 1976 Kenneth Appel e Wolfgang Haken ridussero il problema a quasi duemila configurazioni e le fecero controllare da un computer, per oltre mille ore. Fu il primo grande teorema con una parte che nessuno aveva letto, e aprì una discussione su che cosa sia una dimostrazione. Nel 2005 Georges Gonthier ne scrisse una versione verificata riga per riga da un programma, l'assistente Coq. Che ne bastino cinque si dimostra invece in una pagina.
 :::
 
@@ -110,7 +110,7 @@ Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che qu
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una visita con la fila scritta
+::: esempio Visita in ampiezza con la coda
 La città del laboratorio ha gli archi $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
 
 | Esce | Entrano | Fila | Distanza dei nuovi |
@@ -125,7 +125,7 @@ La città del laboratorio ha gli archi $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,F
 **Il cammino.** $H$ è arrivato da $F$, $F$ da $C$, $C$ da $A$: tre archi, $A\,C\,F\,H$.
 :::
 
-::: esempio Collegare sei paesi
+::: esempio Albero di copertura di costo minimo
 Costi: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $EF\,3$.
 
 **In ordine di costo.** $BD\,1$ si prende. $AD\,2$ e $CE\,2$ si prendono. $EF\,3$ si prende. I gruppi ora sono $\{A,B,D\}$ e $\{C,E,F\}$.
@@ -135,7 +135,7 @@ Costi: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $
 **L'ultimo.** $BC\,5$ unisce i due gruppi. Cinque archi per sei nodi, costo $1+2+2+3+5=13$.
 :::
 
-::: esempio Sette esami in tre fasce
+::: esempio Numero cromatico di un grafo di conflitti
 Conflitti: $AB,AC,AD,BC,BE,CF,DE,DG,EG,FG$. Quante fasce servono?
 
 **Dal basso.** $A,B,C$ sono in conflitto a due a due: ne servono almeno $3$.
@@ -201,21 +201,21 @@ Su $720$ ordini, $480$ arrivano ai due colori indispensabili e $240$ ne sprecano
 
 ## Gli errori tipici {#errori}
 
-::: errore Segnare i nodi quando escono dalla fila
+::: errore Nodi segnati all'uscita dalla coda
 Un nodo va segnato **quando entra**. Se si aspetta l'uscita, nel frattempo altri vicini lo rimettono in fila, e in un grafo fitto la fila si riempie di copie.
 :::
 
-::: errore Cercare la strada più veloce con l'ampiezza
+::: errore Visita in ampiezza su archi pesati
 L'ampiezza minimizza il numero di archi. Se ogni arco ha un tempo diverso, tre autostrade possono battere un solo sentiero.
 :::
 
-::: errore Fidarsi della golosità senza una dimostrazione
+::: errore Ottimalità attribuita alla scelta golosa
 Per l'albero minimo l'argomento dello scambio funziona. Per i colori, per il resto in monete, per lo zaino da riempire, il passo migliore adesso può costare caro dopo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Distanze da un altro nodo [base]
+::: esercizio Distanze da un nodo assegnato [base]
 Nel grafo dei sei paesi, ignorando i costi, fai la visita in ampiezza partendo da $F$. Scrivi l'ordine e le distanze.
 >>> soluzione
 **Primo strato.** I vicini di $F$ sono $C$ ed $E$: distanza $1$.
@@ -225,7 +225,7 @@ Nel grafo dei sei paesi, ignorando i costi, fai la visita in ampiezza partendo d
 **Terzo strato.** Da $B$ si scopre $A$: distanza $3$. L'ordine è $F,C,E,B,D,A$.
 :::
 
-::: esercizio Un albero di costo minimo [base]
+::: esercizio Algoritmo di Kruskal [base]
 Collega cinque nodi con i costi $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE\,7$, $DE\,4$. Quale arco viene scartato, e quanto si spende?
 >>> soluzione
 **In ordine.** $AC\,1$, $BC\,2$ presi. $AB\,3$ chiuderebbe il triangolo: scartato. $DE\,4$ preso. $BD\,5$ unisce i due gruppi: preso.
@@ -233,7 +233,7 @@ Collega cinque nodi con i costi $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE
 **Il costo.** $1+2+4+5=12$. Gli ultimi due archi restano senza esame, perché quattro archi bastano a cinque nodi.
 :::
 
-::: esercizio Due squadre [medio]
+::: esercizio Bipartizione di un grafo di conflitti [medio]
 Sei persone, e le coppie che litigano: $12,23,34,14,45,56,36$. Si possono fare due squadre senza litigi interni? Usa una visita in ampiezza da $1$. Che cosa cambia se litigano anche $1$ e $3$?
 >>> soluzione
 **Gli strati.** $\{1\}$, $\{2,4\}$, $\{3,5\}$, $\{6\}$.
@@ -243,7 +243,7 @@ Sei persone, e le coppie che litigano: $12,23,34,14,45,56,36$. Si possono fare d
 **Con un litigio in più.** $1,2,3$ litigano a due a due, un ciclo di tre: due squadre sono impossibili, ne servono tre.
 :::
 
-::: esercizio Crescere da un nodo [medio]
+::: esercizio Algoritmo di Prim [medio]
 L'algoritmo di Robert Prim costruisce l'albero minimo a macchia d'olio: parte da un nodo e aggiunge ogni volta l'arco meno costoso che esce dalla macchia. Applicalo ai sei paesi partendo da $A$ e confronta con l'esempio. Perché il risultato ha lo stesso costo?
 >>> soluzione
 **I passi.** Da $A$: $AD\,2$. Da $\{A,D\}$: $DB\,1$. Da $\{A,B,D\}$ il meno costoso è $BC\,5$, contro $BE\,6$ e $DE\,8$. Poi $CE\,2$, infine $EF\,3$.
@@ -253,7 +253,7 @@ L'algoritmo di Robert Prim costruisce l'albero minimo a macchia d'olio: parte da
 **Il motivo.** Anche qui ogni arco è il meno costoso fra quelli che separano la macchia dal resto, e l'argomento dello scambio si ripete identico. Due alberi minimi hanno per definizione lo stesso costo. $\square$
 :::
 
-::: esercizio Quanto può sbagliare la golosità [avanzato]
+::: esercizio Caso peggiore della colorazione golosa [avanzato]
 Un grafo ha $k$ nodi $a_1,\dots,a_k$ e $k$ nodi $b_1,\dots,b_k$; $a_i$ e $b_j$ sono vicini quando $i\neq j$, gli altri mai. Quanti colori servono? Quanti ne usa la golosità nell'ordine $a_1,b_1,a_2,b_2,\dots$? Dimostra infine che in ogni grafo esiste un ordine per cui la golosità usa esattamente $\chi(G)$ colori.
 >>> soluzione
 **Quanti servono.** Il grafo è bipartito: $2$ colori, uno per gli $a$ e uno per i $b$, se $k\ge2$.
@@ -267,21 +267,21 @@ Un grafo ha $k$ nodi $a_1,\dots,a_k$ e $k$ nodi $b_1,\dots,b_k$; $a_i$ e $b_j$ s
 
 ## Hai capito? {#domande}
 
-::: domanda Fila o pila
+::: domanda Scelta fra coda e pila
 In un gioco si cerca la soluzione con meno mosse. Quale visita conviene?
 (x) In ampiezza: la prima volta che si raggiunge la soluzione è con il minor numero di mosse. | I nodi escono dalla fila in ordine di distanza.
 ( ) In profondità: arriva più lontano in meno tempo. | Trova una soluzione, spesso molto lunga.
 ( ) Una qualsiasi: visitano gli stessi nodi. | Li visitano in ordini diversi, e l'ordine decide la lunghezza del cammino trovato.
 :::
 
-::: domanda Un arco costoso
+::: domanda Arco costoso e tagli del grafo
 L'arco più costoso di una rete può stare nell'albero di costo minimo?
 ( ) Mai: Kruskal prende i meno costosi. | Prende i meno costosi fra quelli utili, e l'ultimo utile può essere il più caro.
 (x) Sì, quando è l'unico a collegare una parte della rete. | Senza di lui la rete si spezza, qualunque sia il prezzo.
 ( ) Sì, se i costi sono tutti diversi. | Con costi diversi l'albero minimo è unico, e può lasciarlo fuori.
 :::
 
-::: domanda Che cosa prova una colorazione
+::: domanda Limite superiore al numero cromatico
 Il procedimento goloso colora un grafo con $6$ colori. Che cosa si sa del numero cromatico?
 ( ) È $6$. | Un altro ordine potrebbe usarne meno.
 (x) È al più $6$. | Una colorazione esibita dà un limite dall'alto; per quello dal basso serve un altro argomento.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema In what order to install
+::: problema Installation order of components
 A program needs six components. Graphics requires the mathematics library and the window system; the window system requires the core; mathematics too requires the core; the application requires graphics and the network; the network requires the core. In what order should they be installed?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many possible lines
+::: previsione Number of compatible orderings
 The six components of the problem can be installed in many correct orders. How many?
 ( ) $1$
 ( ) $2$
@@ -85,7 +85,7 @@ An element is **minimal** if no other precedes it. There can be many minimal ele
 Every partial order on a finite set can be extended to a total order: choose a minimal element, put it in the line, remove it, and repeat.
 :::
 
-::: approfondimento The set that cannot exist
+::: approfondimento Russell's paradox
 For Cantor a set was any collection of objects described by a property. In 1901 Bertrand Russell tried the property "not belonging to itself". Let $R=\{x : x\notin x\}$. Does $R$ belong to $R$? If yes, it must satisfy the property, and hence $R\notin R$. If no, it satisfies it, and hence $R\in R$. In short $R\in R\leftrightarrow R\notin R$, a contradiction. It is the diagonal argument turned against the set of all sets. The remedy, built by Zermelo and others in the first decades of the twentieth century, is to limit the rules of formation: a property can **carve out** a set from one already given, $\{x\in A : P(x)\}$, and by itself is insufficient to create one. With this caution Russell's argument changes nature: it proves that $\{x\in A : x\notin x\}$ is outside $A$, hence that no set contains everything. A contradiction has become a theorem.
 :::
 
@@ -107,7 +107,7 @@ Students $=\{(1,\text{Ada}),(2,\text{Bo}),(3,\text{Cy})\}$, Exams $=\{(1,\text{F
 **The wrong shortcut.** Selecting the rows with course other than F would keep $(1,\text{M},30)$, hence Ada too. "Never" concerns all the rows of a student, and one row at a time it is impossible to see.
 :::
 
-::: esempio How long a join is
+::: esempio Size of a join
 A table of $1000$ customers and one of $50\,000$ orders, each with the code of its customer.
 
 **Product and join.** $1000\times50\,000$ pairs, fifty million. Those that agree on the code are $50\,000$: every order finds a single customer, because from order to customer there is a **function**.
@@ -117,7 +117,7 @@ A table of $1000$ customers and one of $50\,000$ orders, each with the code of i
 **If the key is missing.** Two customers with the same code would double the rows of their orders, and the totals would be silently wrong.
 :::
 
-::: esempio The correct mornings
+::: esempio Total orderings of a partial order
 Socks before shoes, shirt before jacket: in how many orders can one get dressed?
 
 **All the orders.** $4!=24$.
@@ -161,21 +161,21 @@ In the second case mathematics asks for graphics, which asks for mathematics. Th
 
 ## Common mistakes {#errori}
 
-::: errore Looking for the maximum where there are only maximal elements
+::: errore Maximum confused with maximal
 "The best phone" is a maximum that usually does not exist. If we compare price and battery, a phone is beaten when another is better in both; those never beaten are many, and choosing among them requires a further criterion.
 :::
 
-::: errore Treating incomparable as equal
+::: errore Incomparable elements treated as equal
 $4$ and $6$ are incomparable by divisibility, and so are $4$ and $3$; but $3$ divides $6$. Incomparability lacks transitivity, so grouping incomparable elements into classes is impossible.
 :::
 
-::: errore Forgetting that an SQL table can have duplicates
+::: errore Duplicate rows in a table
 In theory a relation is a set. Real systems keep repeated rows until `DISTINCT` is written, and counting rows or counting people gives different numbers.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Recognising orders [base]
+::: esercizio Recognition of partial and total orders [base]
 Which are partial orders, and which total? Among words, alphabetical order; among people, "is an ancestor of, or is the same person"; among people, "is at least as tall as"; among sets, $\subseteq$.
 >>> soluzione
 **Alphabetical.** Total: two different words can always be compared.
@@ -187,7 +187,7 @@ Which are partial orders, and which total? Among words, alphabetical order; amon
 **Inclusion.** Partial, as soon as the starting set has two elements.
 :::
 
-::: esercizio Three questions to a table [base]
+::: esercizio Relational algebra expressions [base]
 From the two tables of the example obtain with selections, projections and joins: the names of those with a mark of $28$ or more; the courses taken by Ada; the students without exams.
 >>> soluzione
 **The first.** Rows with mark $\ge28$: both with code $1$. Join and projection on the name: Ada, once only.
@@ -197,7 +197,7 @@ From the two tables of the example obtain with selections, projections and joins
 **The third.** All the codes minus those present in the exams: $\{1,2,3\}\setminus\{1,2\}=\{3\}$, Cy.
 :::
 
-::: esercizio The diagram of divisors [medio]
+::: esercizio Hasse diagram of the divisors of $30$ [medio]
 Draw the divisibility order on the divisors of $30$ and compare it with inclusion among the subsets of $\{2,3,5\}$.
 >>> soluzione
 **The divisors.** $1$; $2,3,5$; $6,10,15$; $30$. Eight on four floors, and every stroke multiplies by a prime.
@@ -207,7 +207,7 @@ Draw the divisibility order on the divisors of $30$ and compare it with inclusio
 **The order is preserved.** $a\mid b$ if and only if the factors of $a$ are among those of $b$. The two diagrams are the same cube. With $12=2^2\cdot 3$ the trick fails, because $2$ appears twice.
 :::
 
-::: esercizio Counting the lines [medio]
+::: esercizio Topological orderings of the divisors of $12$ [medio]
 In how many ways can the divisors of $12$ be lined up so that each comes after all its divisors?
 >>> soluzione
 **The ends.** $1$ first, $12$ last. What remains is $2,3,4,6$ with $2$ before $4$ and $6$, $3$ before $6$.
@@ -217,7 +217,7 @@ In how many ways can the divisors of $12$ be lined up so that each comes after a
 **The total.** $5$ lines.
 :::
 
-::: esercizio The barber and the catalogue [avanzato]
+::: esercizio Barber paradox [avanzato]
 A barber shaves all and only the inhabitants of the village who do not shave themselves. Show that such a barber, an inhabitant of the village, is impossible. A librarian then wants to compile the catalogue of all catalogues that do not list themselves: does it work?
 >>> soluzione
 **As a formula.** With $S(x,y)$ "$x$ shaves $y$": $\exists b\,\forall x\,\big(S(b,x)\leftrightarrow\lnot S(x,x)\big)$.
@@ -229,21 +229,21 @@ A barber shaves all and only the inhabitants of the village who do not shave the
 
 ## Did you get it? {#domande}
 
-::: domanda An order and a cycle
+::: domanda Cyclic constraints
 A work plan contains: $A$ before $B$, $B$ before $C$, $C$ before $A$. What can be done?
 ( ) Start from $A$, which is written first. | $A$ is waiting for $C$.
 (x) Remove at least one request. | In the cycle there is no minimal element to start from.
 ( ) Look patiently for a correct order. | Antisymmetry is violated: there are no correct orders.
 :::
 
-::: domanda What the join returns
+::: domanda Result of a natural join
 Table $R$ with rows $(1,a)$, $(2,b)$ and table $S$ with $(1,x)$, $(1,y)$, $(3,z)$. The join on the first column has:
 (x) $2$ rows. | $(1,a,x)$ and $(1,a,y)$; $2$ and $3$ have no partner.
 ( ) $6$ rows. | It is the Cartesian product, before comparing the codes.
 ( ) $3$ rows. | The row $(3,z)$ stays out: in $R$ there is no $3$.
 :::
 
-::: domanda Russell's lesson
+::: domanda Restrictions on set formation
 What does Russell's paradox teach about the word "set"?
 ( ) That infinite sets are contradictory. | Infinity plays no role in the argument.
 ( ) That logic has an error. | The argument is valid: what falls is the hypothesis it starts from.

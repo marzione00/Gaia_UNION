@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un vettore lungo zero
+::: problema Lunghezza di un vettore complesso
 Nel piano la lunghezza di $(x,y)$ è $\sqrt{x^2+y^2}$. Con numeri complessi la stessa formula applicata a $(1,i)$ dà $\sqrt{1+i^2}=0$: un vettore diverso da zero avrebbe lunghezza nulla, e sarebbe perpendicolare a se stesso. Come vanno misurati lunghezze e angoli perché abbiano di nuovo senso?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Agire su un filo solo
+::: previsione Operazione su uno solo di due sistemi
 Due sistemi a due stati partono da $(1,0)\otimes(1,0)=(1,0,0,0)$. Sul primo agisce $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, sul secondo niente. Quale lista si ottiene?
 ( ) $\tfrac1{\sqrt2}(1,1,0,0)$
 (x) $\tfrac1{\sqrt2}(1,0,1,0)$
@@ -84,7 +84,7 @@ Quando le dimensioni permettono i prodotti, $(A\otimes B)(C\otimes D)=(AC)\otime
 
 Ne segue che il prodotto tensoriale di due unitarie è unitario, quello di due hermitiane è hermitiano, e gli autovalori di $A\otimes B$ sono tutti i prodotti $\lambda_i\mu_j$.
 
-::: approfondimento Le unitarie sono reversibili, sempre
+::: approfondimento Reversibilità delle matrici unitarie
 Da $U^\dagger U=I$ segue che ogni unitaria ha un'inversa, e che l'inversa si ottiene senza fatica. Un circuito quantistico prima della misura si può quindi eseguire all'indietro, porta per porta. I circuiti dei calcolatori ordinari hanno un comportamento diverso: la porta AND riceve due bit e ne restituisce uno, e dal risultato $0$ è impossibile risalire agli ingressi. Per eseguire un calcolo ordinario con porte unitarie si conservano gli ingressi accanto al risultato, usando qualche filo in più. Questa contabilità compare in ogni algoritmo quantistico, e nasce tutta da una proprietà di algebra lineare.
 :::
 
@@ -98,7 +98,7 @@ Da $U^\dagger U=I$ segue che ogni unitaria ha un'inversa, e che l'inversa si ott
 
 ## Esempi svolti {#esempi}
 
-::: esempio Lunghezze e angoli complessi
+::: esempio Lunghezze e prodotti di vettori complessi
 Per $\vect{u}=(1,i)$ e $\vect{v}=(1,-i)$ calcolare lunghezze e prodotto.
 
 **Le lunghezze.** $|1|^2+|i|^2=2$: entrambi sono lunghi $\sqrt2$.
@@ -108,7 +108,7 @@ Per $\vect{u}=(1,i)$ e $\vect{v}=(1,-i)$ calcolare lunghezze e prodotto.
 **Il significato.** Divisi per $\sqrt2$ formano una base ortonormale di $\mathbb{C}^2$. Descrivono, per esempio, le due polarizzazioni circolari della luce.
 :::
 
-::: esempio Una matrice hermitiana con numeri complessi
+::: esempio Diagonalizzazione di una matrice hermitiana
 Trovare autovalori e autovettori di $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$.
 
 **È hermitiana.** La diagonale è reale, e $\overline{1-i}=1+i$.
@@ -118,7 +118,7 @@ Trovare autovalori e autovettori di $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$
 **Gli autovettori.** Per $4$: $-2x+(1-i)y=0$, per esempio $(1-i,\;2)$. Per $1$: $x+(1-i)y=0$, per esempio $(1-i,\;-1)$. Il loro prodotto è $\overline{(1-i)}(1-i)+2\cdot(-1)=2-2=0$.
 :::
 
-::: esempio Tre prodotti a confronto
+::: esempio Prodotti di Kronecker con $X$
 Scrivere $X\otimes I$, $I\otimes X$ e $X\otimes X$, con $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, e dire che cosa fanno alla lista $(a,b,c,d)$.
 
 **Le matrici.** $\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix}$, $\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$, $\begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}$.
@@ -130,21 +130,21 @@ Scrivere $X\otimes I$, $I\otimes X$ e $X\otimes X$, con $X=\begin{pmatrix}0&1\\1
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare il coniugato
+::: errore Omissione del coniugato
 Senza coniugare, $(1,i)$ risulterebbe perpendicolare a se stesso. Il segnale d'allarme è una lunghezza al quadrato nulla, negativa oppure complessa.
 :::
 
-::: errore Trasporre senza coniugare
+::: errore Trasposizione senza coniugazione
 Per $U=\begin{pmatrix}1&0\\0&i\end{pmatrix}$ la trasposta è $U$ stessa, e $UU=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\neq I$. L'inversa è $U^\dagger=\begin{pmatrix}1&0\\0&-i\end{pmatrix}$.
 :::
 
-::: errore Credere che ogni matrice del sistema composto sia un prodotto
+::: errore Matrici composte non fattorizzabili
 $\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$ è unitaria e ha blocchi $I$ e $X$ sulla diagonale. Se fosse $A\otimes B$, i due blocchi sarebbero multipli della stessa $B$, e $I$ e $X$ non lo sono. È una porta che mette in relazione i due sistemi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prodotto hermitiano [base]
+::: esercizio Calcolo di prodotti hermitiani [base]
 Calcola $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ e le lunghezze per $\vect{u}=(1+i,\;2)$ e $\vect{v}=(i,\;1-i)$.
 >>> soluzione
 **Il primo.** $(1-i)\,i+2(1-i)=i+1+2-2i=3-i$.
@@ -154,7 +154,7 @@ Calcola $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ e l
 **Le lunghezze.** $\sqrt{2+4}=\sqrt6$ e $\sqrt{1+2}=\sqrt3$. Controllo con Cauchy e Schwarz: $\sqrt{10}\le\sqrt{18}$.
 :::
 
-::: esercizio Unitaria o no [base]
+::: esercizio Verifica di unitarietà [base]
 Quali sono unitarie: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$?
 >>> soluzione
 **La prima.** Colonne lunghe $1$, prodotto $\tfrac12(\bar1\cdot i+\bar i\cdot1)=\tfrac12(i-i)=0$: sì.
@@ -164,7 +164,7 @@ Quali sono unitarie: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\be
 **La terza.** Sì, ed è anche hermitiana. È la matrice $Y$ di Pauli, con autovalori $1$ e $-1$.
 :::
 
-::: esercizio Un prodotto di Kronecker [medio]
+::: esercizio Prodotto di Kronecker di due matrici [medio]
 Calcola $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\end{pmatrix}$ e verifica la regola su $(1,1)\otimes(1,0)$.
 >>> soluzione
 **I blocchi.** $\begin{pmatrix}0&1&0&2\\1&1&2&2\\0&0&0&1\\0&0&1&1\end{pmatrix}$.
@@ -174,7 +174,7 @@ Calcola $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\end{
 **Con la regola.** $A(1,1)=(3,1)$ e $B(1,0)=(0,1)$: $(3,1)\otimes(0,1)=(0,3,0,1)$.
 :::
 
-::: esercizio Autovalori di un prodotto [medio]
+::: esercizio Autovalori di un prodotto di Kronecker [medio]
 $A$ ha autovalori $1$ e $-1$, $B$ ha autovalori $2$ e $3$. Trova quelli di $A\otimes B$ e quelli di $A\otimes I+I\otimes B$.
 >>> soluzione
 **Il prodotto.** Su $\vect{a}\otimes\vect{b}$, con $\vect{a}$ e $\vect{b}$ autovettori, si ha $\lambda\mu$: $2,\,3,\,-2,\,-3$.
@@ -184,7 +184,7 @@ $A$ ha autovalori $1$ e $-1$, $B$ ha autovalori $2$ e $3$. Trova quelli di $A\ot
 **Il senso.** L'energia di due sistemi che si ignorano è la somma delle energie, e la matrice che la descrive è del secondo tipo.
 :::
 
-::: esercizio Hermitiane e unitarie [avanzato]
+::: esercizio Autovalori delle matrici unitarie [avanzato]
 Dimostra che gli autovalori di una matrice unitaria hanno modulo $1$, e trova tutte le matrici che sono insieme hermitiane e unitarie.
 >>> soluzione
 **Il modulo.** Se $U\vect{v}=\lambda\vect{v}$, allora $\lVert\vect{v}\rVert=\lVert U\vect{v}\rVert=|\lambda|\lVert\vect{v}\rVert$, quindi $|\lambda|=1$.
@@ -198,21 +198,21 @@ Dimostra che gli autovalori di una matrice unitaria hanno modulo $1$, e trova tu
 
 ## Hai capito? {#domande}
 
-::: domanda Ruotare la fase di un vettore
+::: domanda Invarianza rispetto a una fase globale
 Si sostituisce $\vect{v}$ con $e^{i\theta}\vect{v}$. Che cosa succede a $\lVert\vect{v}\rVert$ e a $\langle\vect{u},\vect{v}\rangle$?
 ( ) Cambiano entrambi. | La lunghezza usa $|e^{i\theta}|^2=1$, e resta uguale.
 (x) La lunghezza resta uguale, il prodotto ruota di $\theta$. | $\langle\vect{u},e^{i\theta}\vect{v}\rangle=e^{i\theta}\langle\vect{u},\vect{v}\rangle$: il modulo resta lo stesso.
 ( ) Restano uguali entrambi. | Il prodotto è un numero complesso, e la sua fase cambia.
 :::
 
-::: domanda Agire su una parte
+::: domanda Operazione sul secondo sistema
 Quale matrice applica $B$ al secondo di due sistemi e lascia fermo il primo?
 ( ) $B\otimes I$ | Agisce sul primo: il fattore di sinistra appartiene al primo sistema.
 (x) $I\otimes B$ | Ha due copie di $B$ sulla diagonale, una per ogni stato del primo.
 ( ) $I+B$ | È una matrice dello spazio di un sistema solo, di dimensione troppo piccola.
 :::
 
-::: domanda La diagonale di un'hermitiana
+::: domanda Elementi diagonali di una matrice hermitiana
 Sulla diagonale di una matrice compare $2+i$. Può essere hermitiana?
 (x) No. | Un elemento sulla diagonale resta al suo posto nella trasposizione, quindi deve essere uguale al proprio coniugato.
 ( ) Sì, se altrove compare $2-i$. | Le coppie coniugate riguardano i posti $(i,j)$ e $(j,i)$; sulla diagonale i due posti coincidono.

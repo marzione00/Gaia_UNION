@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due colleghi, due risposte ¦ Two colleagues, two answers
+::: problema Convenzioni opposte sull'ordine dei qubit ¦ Opposite conventions on qubit order
 Due colleghi scrivono lo stesso circuito su tre qubit: una $X$ sul qubit $0$, e poi si misura tutto. Uno usa Qiskit e legge `001`. L'altra usa Q# e legge `[One, Zero, Zero]`. Uno dei due ha sbagliato?
 @ Two colleagues write the same circuit on three qubits: an $X$ on qubit $0$, and then everything is measured. One uses Qiskit and reads `001`. The other uses Q# and reads `[One, Zero, Zero]`. Has one of them made a mistake?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio un circuito è scritto in tre linguaggi. La porta scelta si accende nel disegno e nella riga che la produce.
 @ In the laboratory a circuit is written in three languages. The chosen gate lights up in the drawing and in the line that produces it.
-::: previsione Prima chi comanda? ¦ The controller first?
+::: previsione Ordine degli argomenti di un CNOT ¦ Order of the arguments of a CNOT
 Per un CNOT comandato dal qubit $1$ sul qubit $0$, quale linguaggio scrive per primo il bersaglio?
 @ For a CNOT controlled by qubit $1$ on qubit $0$, which language writes the target first?
 = ( ) Qiskit.
@@ -89,7 +89,7 @@ Misurare un qubit e poi applicare $U$ a un altro se l'esito è $1$ dà le stesse
 :::
 La legge lascia scegliere. Con il controllo quantistico si risparmia l'attesa della misura; con la decisione classica si risparmia una porta doppia, e i due qubit possono stare a chilometri di distanza.
 @ The law leaves a choice. With the quantum control one saves the wait for the measurement; with the classical decision one saves a two-qubit gate, and the two qubits can be kilometres apart.
-::: approfondimento Restituire i qubit puliti ¦ Giving the qubits back clean
+::: approfondimento Rilascio dei qubit ausiliari ¦ Release of the ancilla qubits
 In Q# i qubit presi con `use` durano fino alla fine del blocco, e vanno restituiti a $\ket0$: altrimenti il programma si ferma con un errore. È la regola del [calcolare e disfare](unit:porte-a-piu-qubit-3) trasformata in un controllo del linguaggio. La costruzione `within { … } apply { … }` scrive da sola la parte che disfa.
 @ In Q# the qubits taken with `use` last until the end of the block, and must be given back at $\ket0$: otherwise the program stops with an error. It is the rule of [compute and undo](unit:porte-a-piu-qubit-3) turned into a check by the language. The construct `within { … } apply { … }` writes the undoing part by itself.
 :::
@@ -105,7 +105,7 @@ In Q# i qubit presi con `use` durano fino alla fine del blocco, e vanno restitui
 @ **The order of the digits.** A number $x$ from $0$ to $2^n-1$ is written in only one way as $\sum_k q_k2^k$ with $q_k\in\{0,1\}$. The Qiskit string is $q_{n-1}\cdots q_1q_0$, that is $x$ written in base two. The Q# list is $q_0,q_1,\dots,q_{n-1}$: the same string read from the right. $\square$
 
 # esempi
-::: esempio Leggere un conteggio ¦ Reading a count
+::: esempio Interpretazione di una stringa di conteggio ¦ Interpretation of a count string
 Un circuito su quattro qubit, eseguito mille volte in Qiskit, dà `{'0110': 740, '1001': 260}`. Con quale frequenza il qubit $1$ vale $1$? E il qubit $3$?
 @ A circuit on four qubits, run a thousand times in Qiskit, gives `{'0110': 740, '1001': 260}`. With what frequency is qubit $1$ equal to $1$? And qubit $3$?
 **Le posizioni.** In $0110$ si legge $q_3q_2q_1q_0$: $q_3=0$, $q_2=1$, $q_1=1$, $q_0=0$.
@@ -117,7 +117,7 @@ Un circuito su quattro qubit, eseguito mille volte in Qiskit, dà `{'0110': 740,
 **La lettura.** Chi leggesse da sinistra risponderebbe $74\%$ e $26\%$ per i qubit $1$ e $0$, e per caso il primo numero sarebbe giusto. Un collaudo con una stringa asimmetrica, come $0001$, toglie ogni dubbio.
 @ **The reading.** Whoever read from the left would answer $74\%$ and $26\%$ for qubits $1$ and $0$, and by chance the first number would be right. A test with an asymmetric string, such as $0001$, removes all doubt.
 :::
-::: esempio Aspettare o controllare ¦ Waiting or controlling
+::: esempio Controllo classico e controllo quantistico ¦ Classical control and quantum control
 Una correzione dipende da una misura. Misurare e decidere dura $1{,}5$ microsecondi, e intanto l'altro qubit perde lo stato con un tempo caratteristico di $100$ microsecondi. Una porta controllata sbaglia con probabilità $0{,}5\%$. Che cosa conviene?
 @ A correction depends on a measurement. Measuring and deciding takes $1.5$ microseconds, and meanwhile the other qubit loses its state with a characteristic time of $100$ microseconds. A controlled gate errs with probability $0.5\%$. Which is better?
 **L'attesa.** $1-e^{-1{,}5/100}\approx1{,}5\%$.
@@ -127,7 +127,7 @@ Una correzione dipende da una misura. Misurare e decidere dura $1{,}5$ microseco
 **La lettura.** Con questi numeri conviene il controllo quantistico, se i due qubit sono vicini. Se per avvicinarli servono due scambi, cioè sei porte doppie, il conto si rovescia.
 @ **The reading.** With these numbers the quantum control is better, if the two qubits are neighbours. If two swaps, that is six two-qubit gates, are needed to bring them together, the result is reversed.
 :::
-::: esempio Un dado con tre monete ¦ A die with three coins
+::: esempio Generazione di un numero uniforme ¦ Generation of a uniform number
 Tre qubit con una $H$ ciascuno danno un numero da $0$ a $7$. Vuoi un numero da $1$ a $6$, tutti con la stessa probabilità.
 @ Three qubits with an $H$ each give a number from $0$ to $7$. You want a number from $1$ to $6$, all with the same probability.
 **L'idea.** Se esce $0$ o $7$ si ricomincia. In Q# è un ciclo `repeat { … } until (1 <= x and x <= 6);`.
@@ -209,21 +209,21 @@ Il testo in OpenQASM spiega anche che cosa sia la porta `cs`, con due CNOT e tre
 @ The OpenQASM text also explains what the gate `cs` is, with two CNOTs and three gates among $T$ and $T^\dagger$: it is the construction seen in [Decomposition of controlled gates](unit:universalita-e-compilazione-2). In the second program the state of `data` passes to a distant qubit, with no contact between the two, and two classical bits take care of the rest.
 
 # errori
-::: errore Rovesciare i qubit invece delle cifre ¦ Reversing the qubits instead of the digits
+::: errore Inversione dei qubit al posto della lettura ¦ Reversal of the qubits instead of the reading
 Se una stringa sembra al contrario, si corregge la lettura. Chi aggiunge scambi al circuito per «raddrizzarla» paga tre CNOT per coppia, e introduce errori veri.
 @ If a string looks backwards, one corrects the reading. Whoever adds swaps to the circuit to “straighten it” pays three CNOTs per pair, and introduces real errors.
 :::
-::: errore Assegnare un qubit a un'altra variabile ¦ Assigning a qubit to another variable
+::: errore Assegnazione scambiata per copia ¦ Assignment mistaken for a copy
 `let copia = q[0];` crea un secondo nome per lo stesso qubit. Lo stato resta uno solo, e una porta applicata a `copia` si vede da `q[0]`. Uno stato sconosciuto non si duplica in nessun linguaggio.
 @ `let copy = q[0];` creates a second name for the same qubit. The state is still a single one, and a gate applied to `copy` is seen from `q[0]`. An unknown state cannot be duplicated in any language.
 :::
-::: errore Copiare un programma vecchio di tre anni ¦ Copying a three-year-old program
+::: errore Uso di istruzioni obsolete ¦ Use of obsolete instructions
 Questi linguaggi cambiano in fretta: comandi molto diffusi nelle guide, come `execute` in Qiskit, sono stati tolti. I programmi di questa pagina sono stati eseguiti con Qiskit $2.6$ e con il pacchetto `qdk` $1.35$. Con altre versioni si guarda prima la documentazione.
 @ These languages change quickly: commands very common in guides, such as `execute` in Qiskit, have been removed. The programs on this page were run with Qiskit $2.6$ and with the package `qdk` $1.35$. With other versions one looks at the documentation first.
 :::
 
 # esercizi
-::: esercizio Tre scritture ¦ Three ways of writing [base]
+::: esercizio Stato e stringhe in due convenzioni ¦ State and strings in two conventions [base]
 Su quattro qubit si applica $X$ ai qubit $0$ e $2$. Che stringa dà Qiskit? Che elenco dà Q#? Quale numero rappresentano?
 @ On four qubits $X$ is applied to qubits $0$ and $2$. Which string does Qiskit give? Which list does Q# give? Which number do they represent?
 >>> soluzione
@@ -236,7 +236,7 @@ Su quattro qubit si applica $X$ ai qubit $0$ e $2$. Che stringa dà Qiskit? Che 
 **Il numero.** $1+4=5$, in entrambi i casi.
 @ **The number.** $1+4=5$, in both cases.
 :::
-::: esercizio Da Q# a Qiskit ¦ From Q# to Qiskit [base]
+::: esercizio Traduzione da Q# a Qiskit ¦ Translation from Q# to Qiskit [base]
 Traduci: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0]);`
 @ Translate: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0]);`
 >>> soluzione
@@ -246,7 +246,7 @@ Traduci: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0])
 **L'osservazione.** In `Controlled S` i controlli stanno fra parentesi quadre: sono un elenco, e possono essere più di uno.
 @ **The remark.** In `Controlled S` the controls are in square brackets: they are a list, and there can be more than one.
 :::
-::: esercizio Bit incrociati ¦ Crossed bits [medio]
+::: esercizio Corrispondenza incrociata fra qubit e bit ¦ Crossed mapping between qubits and bits [medio]
 In Qiskit scrivi `qc.x(0)` e poi `qc.measure([0, 1], [1, 0])` su un circuito con due qubit e due bit. Quale stringa leggi? E con `qc.measure([0, 1], [0, 1])`?
 @ In Qiskit you write `qc.x(0)` and then `qc.measure([0, 1], [1, 0])` on a circuit with two qubits and two bits. Which string do you read? And with `qc.measure([0, 1], [0, 1])`?
 >>> soluzione
@@ -256,7 +256,7 @@ In Qiskit scrivi `qc.x(0)` e poi `qc.measure([0, 1], [1, 0])` su un circuito con
 **I bit diritti.** $c_1c_0=01$. La stringa elenca i **bit classici**, e segue i qubit solo se la misura li collega in ordine.
 @ **The straight bits.** $c_1c_0=01$. The string lists the **classical bits**, and follows the qubits only if the measurement connects them in order.
 :::
-::: esercizio Quanti tentativi ¦ How many attempts [medio]
+::: esercizio Numero medio di tentativi ¦ Mean number of attempts [medio]
 Vuoi un numero uniforme da $0$ a $4$ con tre qubit, ripetendo finché l'esito è buono. Quanti tentativi servono in media? Con quale probabilità ne servono più di tre?
 @ You want a uniform number from $0$ to $4$ with three qubits, repeating until the outcome is good. How many attempts are needed on average? With what probability are more than three needed?
 >>> soluzione
@@ -266,7 +266,7 @@ Vuoi un numero uniforme da $0$ a $4$ con tre qubit, ripetendo finché l'esito è
 **Più di tre.** I primi tre falliscono tutti: $\bigl(\tfrac38\bigr)^3\approx5{,}3\%$.
 @ **More than three.** The first three all fail: $\bigl(\tfrac38\bigr)^3\approx5.3\%$.
 :::
-::: esercizio Rimandare le misure ¦ Postponing the measurements [avanzato]
+::: esercizio Misure differite nel teletrasporto ¦ Deferred measurements in teleportation [avanzato]
 Nel programma che trasporta uno stato, sostituisci le due decisioni con porte controllate e metti tutte le misure alla fine. Quali porte servono? Quale scopo del protocollo va perduto?
 @ In the program that transports a state, replace the two decisions with controlled gates and put all the measurements at the end. Which gates are needed? Which purpose of the protocol is lost?
 >>> soluzione
@@ -281,7 +281,7 @@ Nel programma che trasporta uno stato, sostituisci le due decisioni con porte co
 :::
 
 # domande
-::: domanda Una stringa da un altro programma ¦ A string from another program
+::: domanda Ambiguità di una stringa pubblicata ¦ Ambiguity of a published string
 Un articolo riporta l'esito `100` per tre qubit, senza dire quale sia il primo. Che cosa fai?
 @ An article reports the outcome `100` for three qubits, without saying which is the first. What do you do?
 ( ) È indifferente, perché i qubit sono uguali. | Il circuito li tratta in modo diverso.
@@ -291,7 +291,7 @@ Un articolo riporta l'esito `100` per tre qubit, senza dire quale sia il primo. 
 (x) Cerco un caso con risposta nota per capire quale ordine usano. | Una $X$ su un solo qubit basta a deciderlo.
 @ I look for a case with a known answer to understand which order they use. | An $X$ on a single qubit is enough to decide it.
 :::
-::: domanda Dentro o fuori dal circuito ¦ Inside or outside the circuit
+::: domanda Condizioni di costruzione e di esecuzione ¦ Construction-time and run-time conditions
 In un programma Qiskit la riga `if n > 3: qc.h(0)` e il blocco `with qc.if_test((0, 1)): qc.h(0)` sembrano simili. Che cosa li distingue?
 @ In a Qiskit program the line `if n > 3: qc.h(0)` and the block `with qc.if_test((0, 1)): qc.h(0)` look alike. What distinguishes them?
 ( ) Nulla: sono due modi di scrivere la stessa cosa. | La prima guarda un numero di Python, il secondo un bit misurato.
@@ -301,7 +301,7 @@ In un programma Qiskit la riga `if n > 3: qc.h(0)` e il blocco `with qc.if_test(
 ( ) Il secondo è solo più lento. | La differenza riguarda quando si decide.
 @ The second is just slower. | The difference concerns when the decision is made.
 :::
-::: domanda Una porta inversa della tua ¦ An inverse of your own gate
+::: domanda Inversa automatica di un'operazione ¦ Automatic inverse of an operation
 Hai scritto in Q# un'operazione `Prepara` di venti righe, fatta soltanto di porte, e dichiarata invertibile. Come ottieni quella che disfa?
 @ You have written in Q# an operation `Prepare` of twenty lines, made only of gates, and declared invertible. How do you get the one that undoes it?
 ( ) Misuro tutto e ricomincio. | Una misura cancella lo stato, e disfare è un'altra cosa.

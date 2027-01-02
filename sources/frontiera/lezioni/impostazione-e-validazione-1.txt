@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il voto perfetto ¦ The perfect mark
+::: problema Memorizzazione e generalizzazione ¦ Memorisation and generalisation
 Due studenti si preparano sugli stessi cinquanta esercizi risolti. Al controllo, sugli stessi cinquanta, il primo li fa tutti giusti e il secondo ne sbaglia sei. Chi dei due sceglieresti per risolvere l'esercizio cinquantuno?
 @ Two students prepare on the same fifty solved exercises. At the check, on the same fifty, the first gets them all right and the second gets six wrong. Which of the two would you choose to solve exercise fifty-one?
 :::
@@ -27,7 +27,7 @@ L'analogia con la scuola ha due limiti.
 @ At school the exam exercises resemble those in the book because a teacher writes them. In the world future cases may come from a different place, and no sealed envelope protects against that.
 
 # esperimento
-::: previsione Una curva sempre più libera ¦ An ever freer curve
+::: previsione Errore e flessibilità del modello ¦ Error and flexibility of the model
 Dodici punti seguono un'onda, con un poco di rumore. Su di loro si adatta un polinomio di grado $0$, poi $1$, $2$, fino a $11$. Che cosa succede agli errori sui dodici punti visti e su duecento punti nuovi?
 @ Twelve points follow a wave, with a little noise. To them we fit a polynomial of degree $0$, then $1$, $2$, up to $11$. What happens to the errors on the twelve points seen and on two hundred new points?
 ( ) Scendono entrambi, sempre più lentamente.
@@ -92,7 +92,7 @@ Se si confrontano $M$ regole decise in anticipo, con perdite fra $0$ e $1$, su $
 :::
 Il numero di regole entra con un logaritmo: provarne cento al posto di una, con mille esempi e $\delta=0{,}05$, allarga il margine da $0{,}039$ a $0{,}062$. Il numero di esempi entra con una radice al denominatore: per dimezzare il margine ne servono quattro volte tanti.
 @ The number of rules enters through a logarithm: trying a hundred instead of one, with a thousand examples and $\delta=0.05$, widens the margin from $0.039$ to $0.062$. The number of examples enters through a root in the denominator: halving the margin takes four times as many.
-::: approfondimento Che cosa vuol dire imparare ¦ What learning means
+::: approfondimento Vapnik, Červonenkis e la teoria dell'apprendimento ¦ Vapnik, Chervonenkis and learning theory
 Alla fine degli anni sessanta Vladimir Vapnik e Aleksej Červonenkis cercarono quando il rischio visto si avvicina a quello vero anche se le regole fra cui scegliere sono infinite. La risposta è una misura di flessibilità: il più grande numero di punti che la famiglia di regole riesce a dividere in tutti i modi possibili. Le rette del piano dividono in ogni modo tre punti, mai quattro. Se quel numero è finito, con abbastanza dati i due rischi si avvicinano, qualunque sia la popolazione. Le reti neurali di oggi hanno una flessibilità enorme e funzionano ugualmente: capire perché è ancora una domanda aperta.
 @ At the end of the nineteen-sixties Vladimir Vapnik and Alexey Chervonenkis asked when the seen risk approaches the true one even if the rules to choose from are infinitely many. The answer is a measure of flexibility: the largest number of points that the family of rules manages to divide in every possible way. The lines of the plane divide three points in every way, never four. If that number is finite, with enough data the two risks come close, whatever the population. Today's neural networks have an enormous flexibility and work all the same: understanding why is still an open question.
 :::
@@ -106,7 +106,7 @@ Alla fine degli anni sessanta Vladimir Vapnik e Aleksej Červonenkis cercarono q
 @ **Many rules together.** For a single rule Hoeffding's inequality says that $P(R(f)-\hat R(f)>\varepsilon)\le e^{-2n\varepsilon^2}$. The probability that it happens for at least one of the $M$ rules is at most the sum, $M\,e^{-2n\varepsilon^2}$. Setting it equal to $\delta$ we find $\varepsilon=\sqrt{\tfrac{\ln(M/\delta)}{2n}}$. $\square$
 
 # esempi
-::: esempio Quattro punti, due regole ¦ Four points, two rules
+::: esempio Confronto fra due regole su quattro punti ¦ Comparison of two rules on four points
 Gli esempi sono $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. Una regola è la retta dei minimi quadrati, l'altra è la cubica che passa per tutti e quattro. Quanto sbagliano sui dati visti, e che cosa prevedono per $x=4$?
 @ The examples are $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. One rule is the least-squares line, the other is the cubic that passes through all four. How much do they err on the data seen, and what do they predict for $x=4$?
 **La retta.** $f(x)=0{,}9+0{,}9\,x$, con errore quadratico medio $0{,}175$. Prevede $4{,}5$.
@@ -116,7 +116,7 @@ Gli esempi sono $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. Una regola è la retta dei m
 **La lettura.** L'errore zero dice soltanto che quattro coefficienti bastano a inseguire quattro numeri. Se il quinto punto fosse $(4,5)$, la retta sbaglierebbe di $0{,}5$ e la cubica di $6$.
 @ **The reading.** The zero error only says that four coefficients are enough to chase four numbers. If the fifth point were $(4,5)$, the line would be off by $0.5$ and the cubic by $6$.
 :::
-::: esempio Quanto è precisa una busta ¦ How precise an envelope is
+::: esempio Incertezza di un errore stimato ¦ Uncertainty of an estimated error
 Una regola sbaglia $12$ casi su $100$ messi da parte. Quanto vale il suo rischio vero? E se i casi fossero $1000$, con $120$ errori?
 @ A rule gets $12$ cases wrong out of $100$ set aside. What is its true risk? And if the cases were $1000$, with $120$ errors?
 **Con cento casi.** L'errore standard è $\sqrt{\tfrac{0{,}12\cdot0{,}88}{100}}\approx 0{,}032$: il rischio sta circa fra il $6\%$ e il $18\%$.
@@ -126,7 +126,7 @@ Una regola sbaglia $12$ casi su $100$ messi da parte. Quanto vale il suo rischio
 **La lettura.** Due regole con $12$ e $14$ errori su cento sono indistinguibili. Vantaggi così piccoli chiedono buste molto più grandi.
 @ **The reading.** Two rules with $12$ and $14$ errors out of a hundred cannot be told apart. Advantages this small call for much larger envelopes.
 :::
-::: esempio La macchina che ricorda tutto ¦ The machine that remembers everything
+::: esempio Regola di pura memoria ¦ Rule of pure memory
 Una regola tiene l'elenco degli esempi. Se il caso è nell'elenco dà la risposta scritta, altrimenti risponde sempre «no». I casi con risposta «sì» sono il $30\%$. Che rischio ha?
 @ A rule keeps the list of the examples. If the case is in the list it gives the answer written there, otherwise it always answers “no”. The cases with answer “yes” are $30\%$. What is its risk?
 **Sui dati visti.** Zero.
@@ -177,21 +177,21 @@ La regola dei vicini risponde con la media dei $k$ esempi più vicini. Con $k=1$
 @ The rule of the neighbours answers with the mean of the $k$ nearest examples. With $k=1$ every example is its own neighbour, and the error on the data seen is zero. The choice is made by looking at the second column, and the final number comes from data never used before.
 
 # errori
-::: errore Misurare sulla pila sbagliata ¦ Measuring on the wrong pile
+::: errore Errore misurato sui dati di addestramento ¦ Error measured on the training data
 «Il modello è preciso al $99\%$» è una frase vuota finché manca la pila su cui è stato misurato. Sui dati visti anche un elenco telefonico arriva al $100\%$.
 @ “The model is $99\%$ accurate” is an empty sentence until we know the pile on which it was measured. On the data seen even a telephone directory reaches $100\%$.
 :::
-::: errore Aprire la busta più volte ¦ Opening the envelope more than once
+::: errore Uso ripetuto dei dati di prova ¦ Repeated use of the test data
 Dopo un esame deludente si cambia qualcosa e si riprova sulla stessa busta. Al terzo tentativo quella busta è diventata una pila di scelta, e il suo punteggio è generoso come tutti gli altri.
 @ After a disappointing exam we change something and try again on the same envelope. At the third attempt that envelope has become a choosing pile, and its score is as generous as all the others.
 :::
-::: errore Dimenticare da dove vengono i dati ¦ Forgetting where the data come from
+::: errore Popolazione di provenienza ignorata ¦ Ignored source population
 La garanzia vale per casi estratti dalla stessa popolazione. Una regola imparata su fotografie di giorno può essere ottima sulla busta, anch'essa di giorno, e inutile di notte.
 @ The guarantee holds for cases drawn from the same population. A rule learned on photographs taken by day may be excellent on the envelope, also by day, and useless at night.
 :::
 
 # esercizi
-::: esercizio Che cosa succede qui ¦ What is happening here [base]
+::: esercizio Diagnosi di sovradattamento e sottoadattamento ¦ Diagnosis of overfitting and underfitting [base]
 Tre regole hanno questi errori (visti, nuovi): A $(2\%,25\%)$, B $(22\%,24\%)$, C $(9\%,11\%)$. Dire sempre la categoria più frequente dà il $25\%$. Che cosa diresti di ognuna?
 @ Three rules have these errors (seen, new): A $(2\%,25\%)$, B $(22\%,24\%)$, C $(9\%,11\%)$. Always saying the most frequent category gives $25\%$. What would you say of each?
 >>> soluzione
@@ -204,7 +204,7 @@ Tre regole hanno questi errori (visti, nuovi): A $(2\%,25\%)$, B $(22\%,24\%)$, 
 **C** è l'unica che ha imparato qualcosa che vale anche altrove.
 @ **C** is the only one that has learned something that holds elsewhere too.
 :::
-::: esercizio Quanto grande la busta ¦ How large an envelope [base]
+::: esercizio Numerosità dei dati di prova ¦ Size of the test set [base]
 Ti aspetti un rischio vicino al $10\%$ e vuoi un errore standard di $0{,}01$. Quanti casi metti nella busta? E per $0{,}005$?
 @ You expect a risk close to $10\%$ and want a standard error of $0.01$. How many cases do you put in the envelope? And for $0.005$?
 >>> soluzione
@@ -214,7 +214,7 @@ Ti aspetti un rischio vicino al $10\%$ e vuoi un errore standard di $0{,}01$. Qu
 **La metà.** $3600$: quattro volte tanti.
 @ **Half.** $3600$: four times as many.
 :::
-::: esercizio Il vicino di se stesso ¦ Its own neighbour [medio]
+::: esercizio Errore di addestramento del vicino più prossimo ¦ Training error of the nearest neighbour [medio]
 Una regola risponde con la categoria dell'esempio più vicino. In ogni punto le categorie sono due, con probabilità $0{,}8$ e $0{,}2$, senza che la posizione conti. Quanto vale l'errore sui dati visti, quello sui nuovi, e quello della regola che dice sempre la categoria frequente?
 @ A rule answers with the category of the nearest example. At every point there are two categories, with probabilities $0.8$ and $0.2$, and position does not matter. What is the error on the data seen, the one on new data, and that of the rule that always says the frequent category?
 >>> soluzione
@@ -227,7 +227,7 @@ Una regola risponde con la categoria dell'esempio più vicino. In ogni punto le 
 **Il confronto.** La regola fissa sbaglia $0{,}20$. Seguire il vicino significa imitare anche i casi strani.
 @ **The comparison.** The fixed rule errs $0.20$ of the time. Following the neighbour means imitating the odd cases too.
 :::
-::: esercizio Cinquanta regole in gara ¦ Fifty rules in a race [medio]
+::: esercizio Distorsione da selezione fra cinquanta regole ¦ Selection bias among fifty rules [medio]
 Con duecento esempi di scelta confronti $50$ regole, decise prima di guardarli. La migliore ha un errore visto di $0{,}18$. Con $\delta=0{,}05$, fino a quanto può arrivare il suo rischio vero? E quale margine avresti con una regola sola?
 @ With two hundred choosing examples you compare $50$ rules, decided before looking at them. The best has a seen error of $0.18$. With $\delta=0.05$, how high can its true risk be? And what margin would you have with a single rule?
 >>> soluzione
@@ -240,7 +240,7 @@ Con duecento esempi di scelta confronti $50$ regole, decise prima di guardarli. 
 **La lettura.** La formula è prudente, perché vale per qualunque popolazione. Il suo messaggio resta: il margine cresce con il numero di prove, piano, e cala con i dati, piano anch'esso.
 @ **The reading.** The formula is cautious, because it holds for any population. Its message remains: the margin grows with the number of trials, slowly, and falls with the data, slowly too.
 :::
-::: esercizio La generosità, calcolata ¦ Generosity, calculated [avanzato]
+::: esercizio Ottimismo dell'errore di addestramento ¦ Optimism of the training error [avanzato]
 La regola è una costante, la media $\bar y$ di $n$ esempi con varianza $\sigma^2$. Trova la media del rischio visto $\tfrac1n\sum(y_i-\bar y)^2$ e quella del rischio vero $E(y-\bar y)^2$ su un caso nuovo. Quanto vale la differenza?
 @ The rule is a constant, the mean $\bar y$ of $n$ examples with variance $\sigma^2$. Find the mean of the seen risk $\tfrac1n\sum(y_i-\bar y)^2$ and that of the true risk $E(y-\bar y)^2$ on a new case. What is the difference?
 >>> soluzione
@@ -255,7 +255,7 @@ La regola è una costante, la media $\bar y$ di $n$ esempi con varianza $\sigma^
 :::
 
 # domande
-::: domanda A che serve la seconda pila ¦ What the second pile is for
+::: domanda Funzione dei dati di validazione ¦ Function of the validation data
 Perché, oltre a quella dell'esame, si tiene una pila per scegliere?
 @ Why, besides the one for the exam, do we keep a pile for choosing?
 (x) Perché chi è stato scelto con dei dati riceve da quei dati un punteggio generoso. | La scelta consuma l'onestà della pila; l'esame deve restare intatto.
@@ -265,7 +265,7 @@ Perché, oltre a quella dell'esame, si tiene una pila per scegliere?
 ( ) Perché la macchina deve imparare due volte. | Sulla seconda pila la macchina risponde soltanto.
 @ Because the machine must learn twice. | On the second pile the machine only answers.
 :::
-::: domanda Un errore pari a zero ¦ An error equal to zero
+::: domanda Significato di un errore nullo ¦ Meaning of a zero error
 Una regola ha errore zero sui mille esempi con cui ha imparato. Che cosa se ne ricava sul suo rischio vero?
 @ A rule has zero error on the thousand examples it learned from. What does this tell us about its true risk?
 (x) Quasi nulla, finché non la si prova su casi nuovi. | Dipende da quanta libertà aveva e da quanto rumore c'era.
@@ -275,7 +275,7 @@ Una regola ha errore zero sui mille esempi con cui ha imparato. Che cosa se ne r
 ( ) È zero, o vicinissimo. | Un elenco che ricorda tutto ha errore zero e può sbagliare ovunque altrove.
 @ It is zero, or very close. | A list that remembers everything has zero error and may be wrong everywhere else.
 :::
-::: domanda Più dati o più libertà ¦ More data or more freedom
+::: domanda Scelta fra più dati e più flessibilità ¦ Choice between more data and more flexibility
 Una regola sbaglia il $30\%$ sui dati visti e il $31\%$ sui nuovi. Hai la possibilità di raccogliere dieci volte più dati. Conviene?
 @ A rule errs $30\%$ of the time on the data seen and $31\%$ on the new ones. You can collect ten times more data. Is it worth it?
 ( ) No, bisogna togliere coefficienti. | Togliere libertà a una regola già troppo rigida la peggiora.

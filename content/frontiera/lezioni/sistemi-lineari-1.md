@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Nove litri al trenta per cento
+::: problema Miscela di due soluzioni
 In un laboratorio ci sono due soluzioni di acqua e alcol, una al $20\%$ e una al $50\%$. Servono $9$ litri al $30\%$. Quanti litri si prendono dalla prima e quanti dalla seconda?
 :::
 
@@ -35,7 +35,7 @@ C'è anche un secondo modo di leggere lo stesso problema, e conviene averli pres
 
 Il laboratorio parte dal sistema $2x+y=5$, $x-y=1$, scritto come tabella: i coefficienti a sinistra della barra, i termini noti a destra. Ogni riga ha la sua retta.
 
-::: previsione Che cosa resta fermo
+::: previsione Invarianza dell'insieme delle soluzioni
 Alla seconda riga si aggiunge la prima moltiplicata per $-\tfrac12$. Che cosa resta uguale nel disegno?
 ( ) Tutte e due le rette, perché l'operazione è lecita.
 ( ) La seconda retta, che cambia soltanto scrittura.
@@ -112,7 +112,7 @@ Sostituendo in un sistema l'equazione $E_i$ con $E_i+kE_j$, dove $j\neq i$ e $k$
 
 ## Esempi svolti {#esempi}
 
-::: esempio I nove litri
+::: esempio Sistema di una miscela
 Risolvere $x+y=9$, $2x+5y=27$.
 
 **Una combinazione che elimina $x$.** Dalla seconda equazione si toglie il doppio della prima: $2x+5y-2(x+y)=27-18$, cioè $3y=9$ e $y=3$.
@@ -124,7 +124,7 @@ Risolvere $x+y=9$, $2x+5y=27$.
 **La lettura per colonne.** $6\,(1,2)+3\,(1,5)=(6+3,\;12+15)=(9,27)$.
 :::
 
-::: esempio Un coefficiente che decide tutto
+::: esempio Discussione di un sistema con parametri
 Quante soluzioni ha il sistema $x+2y=3$, $2x+ky=c$, al variare di $k$ e $c$?
 
 **La combinazione.** Togliendo dalla seconda il doppio della prima resta $(k-4)\,y=c-6$.
@@ -138,21 +138,21 @@ Quante soluzioni ha il sistema $x+2y=3$, $2x+ky=c$, al variare di $k$ e $c$?
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare le equazioni e fermarsi lì
+::: errore Conteggio delle equazioni come criterio
 «Due equazioni e due incognite, quindi una soluzione». Il conteggio dà soltanto un'aspettativa. Le equazioni $x+2y=3$ e $2x+4y=6$ sono due sulla carta e una sola nella sostanza; con $2x+4y=7$ al posto della seconda le soluzioni spariscono.
 :::
 
-::: errore Leggere $0=0$ come soluzione nulla
+::: errore Identità $0=0$ letta come soluzione nulla
 Quando il calcolo arriva a $0=0$ qualcuno conclude $x=0$ e $y=0$. L'uguaglianza $0=0$ dice che un'equazione era superflua e parla di infinite soluzioni, sempre che le altre siano compatibili. A segnalare l'assenza di soluzioni è invece un'uguaglianza falsa, come $0=1$.
 :::
 
-::: errore Controllare una sola equazione
+::: errore Verifica di una sola equazione
 La coppia $(4,5)$ soddisfa $x+y=9$, e chi si ferma alla prima verifica la accetta. Una soluzione deve passare tutte le equazioni: nella seconda $(4,5)$ dà $8+25=33$, lontano da $27$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due biglietti [base]
+::: esercizio Sistema dei biglietti di un museo [base]
 Un museo ha venduto $50$ biglietti fra interi, a $8$ euro, e ridotti, a $5$ euro, incassando $310$ euro. Quanti erano gli interi?
 >>> soluzione
 **Le equazioni.** Con $x$ interi e $y$ ridotti: $x+y=50$ e $8x+5y=310$.
@@ -162,7 +162,7 @@ Un museo ha venduto $50$ biglietti fra interi, a $8$ euro, e ridotti, a $5$ euro
 **Il controllo.** $20$ interi e $30$ ridotti: $160+150=310$ euro.
 :::
 
-::: esercizio Riconoscere il caso [base]
+::: esercizio Classificazione di tre sistemi [base]
 Senza trovare le soluzioni, di' quante ne hanno i sistemi: a) $3x-y=2$, $6x-2y=4$; b) $3x-y=2$, $6x-2y=5$; c) $3x-y=2$, $x+y=2$.
 >>> soluzione
 **Il confronto.** In a) e b) la seconda riga dei coefficienti è il doppio della prima: le rette hanno la stessa direzione.
@@ -172,7 +172,7 @@ Senza trovare le soluzioni, di' quante ne hanno i sistemi: a) $3x-y=2$, $6x-2y=4
 **L'ultimo.** In c) le righe $(3,-1)$ e $(1,1)$ non sono proporzionali, quindi le rette si incontrano in un punto solo, $(1,1)$.
 :::
 
-::: esercizio Raggiungere un bersaglio [medio]
+::: esercizio Coefficienti di una combinazione lineare [medio]
 Il vettore $(4,7)$ è una combinazione lineare di $(1,2)$ e $(2,3)$? Con quali coefficienti? E di $(1,2)$ e $(2,4)$?
 >>> soluzione
 **Il sistema.** Si cerca $x(1,2)+y(2,3)=(4,7)$, cioè $x+2y=4$ e $2x+3y=7$.
@@ -182,7 +182,7 @@ Il vettore $(4,7)$ è una combinazione lineare di $(1,2)$ e $(2,3)$? Con quali c
 **Il secondo caso.** Il vettore $(2,4)$ è il doppio di $(1,2)$: le combinazioni sono tutte multiple di $(1,2)$. Poiché $(4,7)$ ha il secondo numero diverso dal doppio del primo, resta fuori portata.
 :::
 
-::: esercizio Tre rette [medio]
+::: esercizio Concorrenza di tre rette [medio]
 Per quale valore di $c$ le tre rette $x+y=5$, $x-y=1$ e $2x+3y=c$ passano per uno stesso punto?
 >>> soluzione
 **Le prime due.** Sommandole si ha $2x=6$, quindi $x=3$ e $y=2$.
@@ -192,7 +192,7 @@ Per quale valore di $c$ le tre rette $x+y=5$, $x-y=1$ e $2x+3y=c$ passano per un
 **La lettura.** Con $c=12$ il sistema di tre equazioni in due incognite ha una soluzione. Con ogni altro valore ne ha zero: le tre rette formano un triangolo, e nessun punto sta su tutte e tre.
 :::
 
-::: esercizio Una differenza che si annulla [avanzato]
+::: esercizio Differenza di due soluzioni [avanzato]
 Le terne $(1,2,0)$ e $(3,1,1)$ sono soluzioni di uno stesso sistema $A\vect{x}=\vect{b}$. Trova altre due soluzioni, e una soluzione non nulla di $A\vect{x}=\vect{0}$.
 >>> soluzione
 **La differenza.** Sia $\vect{d}=(3,1,1)-(1,2,0)=(2,-1,1)$. Allora $A\vect{d}=\vect{b}-\vect{b}=\vect{0}$: è la soluzione richiesta di $A\vect{x}=\vect{0}$.
@@ -204,21 +204,21 @@ Le terne $(1,2,0)$ e $(3,1,1)$ sono soluzioni di uno stesso sistema $A\vect{x}=\
 
 ## Hai capito? {#domande}
 
-::: domanda Due soluzioni esatte
+::: domanda Numero possibile di soluzioni
 Un sistema lineare può avere esattamente due soluzioni?
 ( ) Sì, se le equazioni sono due. | Il numero di equazioni conta poco. Due soluzioni diverse individuano una retta intera di soluzioni.
 (x) Mai: con due ne ha infinite. | Tutti i punti della retta che passa per le due soluzioni risolvono il sistema. Due soluzioni esatte sono tipiche delle equazioni di secondo grado.
 ( ) Sì, quando le rette sono parallele. | Rette parallele e distinte hanno zero punti in comune, e rette coincidenti ne hanno infiniti.
 :::
 
-::: domanda Righe e colonne
+::: domanda Interpretazione per righe e per colonne
 Il sistema $A\vect{x}=\vect{b}$ è senza soluzioni. Che cosa si può dire delle colonne di $A$?
 (x) Nessuna loro combinazione lineare dà $\vect{b}$. | È la lettura per colonne: risolvere il sistema significa scrivere $\vect{b}$ come combinazione delle colonne.
 ( ) Sono tutte uguali a zero. | Colonne nulle renderebbero impossibile il sistema per ogni $\vect{b}$ diverso da zero, ma bastano colonne proporzionali fra loro.
 ( ) Sono più numerose delle righe. | Il numero di colonne, da solo, decide poco: $x+y=1$, $x+y=2$ ha due colonne e due righe ed è impossibile.
 :::
 
-::: domanda Dopo la mossa
+::: domanda Effetto di un'operazione elementare
 A una riga si aggiunge un multiplo di un'altra. Quale effetto ha sul sistema?
 ( ) Cambia le soluzioni, perché cambia le rette. | Le rette cambiano davvero, e il loro punto comune resta lo stesso.
 ( ) Toglie un'equazione. | Il numero di righe resta uguale. Una riga può diventare tutta zeri, quando era una combinazione delle altre.

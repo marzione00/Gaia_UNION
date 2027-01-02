@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A one-way street
+::: problema Asymmetry between differentiation and integration
 Differentiating $x\sin(x^2)$ takes thirty seconds and no imagination. Going back from $x\cos(x^2)$ to its antiderivative is easy if we see the trick. Removing the $x$ in front, $\cos(x^2)$, the trick vanishes: an antiderivative exists, and no combination of known functions expresses it. How do we proceed when the way back has no signs?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which of the three
+::: previsione Recognition of a substitution
 For which of these integrals does the substitution $u=x^2$ work at once?
 ( ) $\int\cos(x^2)\,dx$
 (x) $\int x\,e^{x^2}\,dx$
@@ -95,7 +95,7 @@ In front of a new integral a fixed order pays off.
 
 Two checks cost little and discover almost every mistake: differentiate the result, and compare the definite integral with an estimate by strips.
 
-::: approfondimento When the antiderivative has no name
+::: approfondimento Liouville's theorem
 In 1835 Joseph Liouville proved that the antiderivatives of $e^{-x^2}$, of $\tfrac{\sin x}x$ and of many other simple functions escape every finite combination of powers, roots, exponentials, logarithms and trigonometric functions. The areas are there, and only a name to write them is missing. The most used ones have been given a name: the error function for the bell curve, the sine integral for antennas, the elliptic integrals for the wide pendulum. In 1969 Robert Risch found a procedure that decides, for a very large class of functions, whether an elementary antiderivative exists and if so constructs it: programs for symbolic calculation use a version of it. A problem that for three centuries had asked for intuition has become to a large extent an algorithm.
 :::
 
@@ -107,7 +107,7 @@ In 1835 Joseph Liouville proved that the antiderivatives of $e^{-x^2}$, of $\tfr
 
 ## Worked examples {#esempi}
 
-::: esempio A change of unit with the limits
+::: esempio Substitution in a definite integral
 $\displaystyle\int_0^2x\,e^{-x^2}dx$
 
 **The variable.** $u=x^2$, $du=2x\,dx$, hence $x\,dx=\tfrac12du$.
@@ -117,7 +117,7 @@ $\displaystyle\int_0^2x\,e^{-x^2}dx$
 **The integral.** $\tfrac12\int_0^4e^{-u}du=\tfrac12\left(1-e^{-4}\right)=0.4908$. Going back to $x$ is unnecessary, because the limits are already converted.
 :::
 
-::: esempio An equation in place of a calculation
+::: esempio Cyclic integration by parts
 $I=\displaystyle\int e^x\cos x\,dx$
 
 **By parts once.** $u=\cos x$, $v'=e^x$: $I=e^x\cos x+\int e^x\sin x\,dx$.
@@ -127,7 +127,7 @@ $I=\displaystyle\int e^x\cos x\,dx$
 **The equation.** $2I=e^x(\cos x+\sin x)$, hence $I=\tfrac{e^x}2(\sin x+\cos x)+C$. The integral came back equal to itself, and this was enough to find it.
 :::
 
-::: esempio The logarithm alone
+::: esempio Integral of the logarithm
 $\displaystyle\int_1^e\ln x\,dx$
 
 **The hidden product.** $\ln x=\ln x\cdot1$. We take $u=\ln x$ and $v'=1$, hence $u'=\tfrac1x$ and $v=x$.
@@ -137,7 +137,7 @@ $\displaystyle\int_1^e\ln x\,dx$
 **A look at the figure.** The area under $\ln x$ between $1$ and $e$ is a rectangle of base $e$ and height $1$ minus the area to the left of the curve, that is $\int_0^1e^y\,dy=e-1$. It is the drawing of this lesson, read from the side.
 :::
 
-::: esempio A population with a ceiling
+::: esempio Logistic equation
 A population $y$, measured as a fraction of the maximum, grows at the rate $y(1-y)$ per month. How long does it take to go from $10\%$ to $90\%$?
 
 **Time as an integral.** To grow by $dy$ takes the time $\tfrac{dy}{y(1-y)}$: the total is $\int_{0.1}^{0.9}\tfrac{dy}{y(1-y)}$.
@@ -174,21 +174,21 @@ The last antiderivative contains a real mistake, left on purpose: the right fact
 
 ## Common mistakes {#errori}
 
-::: errore Changing the variable and leaving the limits
+::: errore Limits not updated after the substitution
 In $\int_0^2x\,e^{-x^2}dx$ with $u=x^2$ the limits become $0$ and $4$. Leaving $0$ and $2$ gives $0.4323$, a believable and wrong number.
 :::
 
-::: errore Integrating a product factor by factor
+::: errore Integral of a product factor by factor
 The integral of $x\cos x$ is $x\sin x+\cos x$. Multiplying the two antiderivatives would give $\tfrac{x^2}2\sin x$, and it is enough to differentiate it to see that it is something else.
 :::
 
-::: errore Choosing the parts the wrong way round
+::: errore Ineffective choice of the parts
 In $\int x\,e^x\,dx$ with $u=e^x$ and $v'=x$ there appears $\int\tfrac{x^2}2e^x\,dx$, harder than before. If the new integral is worse, swap the roles. Another wasted round comes from swapping them halfway: the second integration undoes the first and we return to the starting point.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three substitutions [base]
+::: esercizio Integrals by substitution [base]
 Calculate $\int\cos(3x)\,dx$, $\int\tfrac{x}{1+x^2}\,dx$ and $\int_0^{\pi/2}\sin^2x\cos x\,dx$.
 >>> soluzione
 **The first.** $u=3x$: $\tfrac13\sin(3x)+C$.
@@ -198,7 +198,7 @@ Calculate $\int\cos(3x)\,dx$, $\int\tfrac{x}{1+x^2}\,dx$ and $\int_0^{\pi/2}\sin
 **The third.** $u=\sin x$, limits $0$ and $1$: $\int_0^1u^2du=\tfrac13$.
 :::
 
-::: esercizio Twice by parts [base]
+::: esercizio Repeated integration by parts [base]
 Calculate $\int_0^\pi x\sin x\,dx$ and $\int x^2e^x\,dx$.
 >>> soluzione
 **The first.** $\big[-x\cos x\big]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$.
@@ -206,7 +206,7 @@ Calculate $\int_0^\pi x\sin x\,dx$ and $\int x^2e^x\,dx$.
 **The second.** $x^2e^x-2\int xe^x\,dx=(x^2-2x+2)\,e^x+C$. Every step lowers the degree of the power by one.
 :::
 
-::: esercizio A fraction in two [medio]
+::: esercizio Partial fraction decomposition [medio]
 Calculate $\int_0^1\dfrac{dx}{x^2+3x+2}$ and $\int\dfrac{x^2}{x^2+1}\,dx$.
 >>> soluzione
 **The first.** $\tfrac1{(x+1)(x+2)}=\tfrac1{x+1}-\tfrac1{x+2}$, hence $\left[\ln\tfrac{x+1}{x+2}\right]_0^1=\ln\tfrac23-\ln\tfrac12=\ln\tfrac43$.
@@ -214,7 +214,7 @@ Calculate $\int_0^1\dfrac{dx}{x^2+3x+2}$ and $\int\dfrac{x^2}{x^2+1}\,dx$.
 **The second.** The degrees are equal, and we divide: $1-\tfrac1{x^2+1}$. The integral is $x-\arctan x+C$.
 :::
 
-::: esercizio The area of the circle [medio]
+::: esercizio Trigonometric substitution and area of the circle [medio]
 With $x=a\sin t$ calculate $\int_0^a\sqrt{a^2-x^2}\,dx$ and find the area of the circle of radius $a$.
 >>> soluzione
 **The conversion.** $dx=a\cos t\,dt$, $\sqrt{a^2-x^2}=a\cos t$, limits $0$ and $\tfrac\pi2$.
@@ -224,7 +224,7 @@ With $x=a\sin t$ calculate $\int_0^a\sqrt{a^2-x^2}\,dx$ and find the area of the
 **The circle.** Four quarters: $\pi a^2$.
 :::
 
-::: esercizio A ladder of integrals [avanzato]
+::: esercizio Reduction formula for the powers of the sine [avanzato]
 Let $I_n=\int_0^{\pi/2}\sin^nx\,dx$. Prove by parts that $I_n=\tfrac{n-1}nI_{n-2}$ and calculate $I_4$ and $I_5$.
 >>> soluzione
 **The parts.** $u=\sin^{n-1}x$, $v'=\sin x$: the boundary term is zero and $I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx$.
@@ -236,21 +236,21 @@ Let $I_n=\int_0^{\pi/2}\sin^nx\,dx$. Prove by parts that $I_n=\tfrac{n-1}nI_{n-2
 
 ## Did you get it? {#domande}
 
-::: domanda Which method
+::: domanda Choice of the method for $\int x^3\ln x\,dx$
 For $\int x^3\ln x\,dx$ the first sensible move is:
 ( ) The substitution $u=x^3$. | There remains $\ln x$, which in $u$ drags a root along.
 (x) By parts, with $u=\ln x$. | Differentiated, the logarithm becomes $\tfrac1x$, and a power remains: $\tfrac{x^4}4\ln x-\tfrac{x^4}{16}$.
 ( ) By parts, with $u=x^3$. | The antiderivative of $\ln x$ would be needed, and the integral gets more complicated.
 :::
 
-::: domanda The conversion factor
+::: domanda Scale factor in a substitution
 With $u=5x+1$, the integral $\int_0^1(5x+1)^3\,dx$ becomes:
 ( ) $\int_0^1u^3\,du$ | The conversion of $dx$ and that of the limits are missing.
 ( ) $5\int_1^6u^3\,du$ | $du=5\,dx$, hence $dx=\tfrac15du$: the factor is the other way round.
 (x) $\tfrac15\int_1^6u^3\,du$ | Limits $1$ and $6$, and $dx=\tfrac15du$.
 :::
 
-::: domanda An antiderivative without a name
+::: domanda Integral without an elementary antiderivative
 We need $\int_0^1\cos(x^2)\,dx$. What is it best to do?
 ( ) Conclude that the integral does not exist. | The function is continuous, so the area exists.
 (x) Calculate it with strips or with a Taylor expansion. | Both give $0.9045$, with the error under control.

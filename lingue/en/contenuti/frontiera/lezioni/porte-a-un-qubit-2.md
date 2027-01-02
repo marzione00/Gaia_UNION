@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Eight numbers for three
+::: problema Parameters of a single-qubit gate
 A two by two matrix with complex numbers contains eight real numbers. A turn of a sphere asks for three: two to say where the axis points, one for the angle. If a gate is a turn, what are the other five doing? And how are the axis and the angle obtained from the matrix?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory two sliders orient the axis and the third chooses the angle. The matrix appears below the sphere.
 
-::: previsione Where is H hiding?
+::: previsione Rotation axis of $H$
 The gate $H$ takes $\ket0$ to $\ket+$ and brings $\ket+$ back to $\ket0$. Which turn is it?
 ( ) A quarter turn about $y$.
 (x) Half a turn about the direction halfway between $x$ and $z$.
@@ -96,7 +96,7 @@ The gates with a name almost all carry a common phase, chosen to give simple mat
 
 The phase is harmless as long as the gate acts alone. When another qubit decides whether to run it, the common phase becomes a difference between “run” and “left alone”, and it shows. This is discussed in the station on [gates on several qubits](unit:porte-a-piu-qubit-2).
 
-::: approfondimento Two turns to really come back
+::: approfondimento Periodicity of 720 degrees
 $R_{\hat n}(360°)=-I$, and only $R_{\hat n}(720°)=I$. In $1975$ two groups, one at the Grenoble reactor and one in the United States, split a beam of neutrons into two paths and used a magnetic field to turn the spin of those going along one of the two. After $360°$ the fringes were reversed, and they returned to their place after $720°$. The sign that is invisible on the sphere appears in the comparison with a path that has not turned.
 :::
 
@@ -112,7 +112,7 @@ $$R^\dagger R=\bigl(\cos\tfrac\theta2 I+i\sin\tfrac\theta2\Sigma\bigr)\bigl(\cos
 
 ## Worked examples {#esempi}
 
-::: esempio From a matrix to its turn
+::: esempio Axis and angle of a given matrix
 Find the axis and angle of $U=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$.
 
 **The angle.** The trace is $\tfrac2{\sqrt2}=\sqrt2$, so $\cos\tfrac\theta2=\tfrac1{\sqrt2}$ and $\theta=90°$.
@@ -122,7 +122,7 @@ Find the axis and angle of $U=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatri
 **The reading.** It is a quarter turn about $y$. The matrix resembles that of $H$, with a sign in another place, and the resemblance is deceptive: $H$ is half a turn about another axis.
 :::
 
-::: esempio The turn hidden in two gates
+::: esempio Composition of $T$ and $H$
 We apply $T$ and then $H$. The result is a single turn: by which angle?
 
 **The matrix.** $HT=\tfrac1{\sqrt2}\begin{pmatrix}1&e^{i\pi/4}\\1&-e^{i\pi/4}\end{pmatrix}$, with trace $\tfrac{1-e^{i\pi/4}}{\sqrt2}$.
@@ -134,7 +134,7 @@ We apply $T$ and then $H$. The result is a single turn: by which angle?
 **The reading.** Two gates with simple angles give one whose angle is no fraction of a turn. When the pair is repeated every arrival is a new point, and from this fact comes the possibility of getting close to [any gate](unit:universalita-e-compilazione-1).
 :::
 
-::: esempio The common phase, removed and put back
+::: esempio Global phase and rotation of $H$
 Write $H$ as a phase times a pure turn.
 
 **The trace.** $\operatorname{tr}H=0$, so $\theta=180°$ and the turn is $-i\Sigma$.
@@ -179,21 +179,21 @@ Each line gives the angle and the three components of the axis. $HT$ turns by $1
 
 ## Common mistakes {#errori}
 
-::: errore Reading the full angle in the matrix
+::: errore Half angle read as the whole angle
 $R_x(\theta)$ contains $\cos\tfrac\theta2$. Whoever sees $\cos30°$ in a matrix and concludes “a turn of $30°$” is wrong by a factor of two: the turn is $60°$.
 :::
 
-::: errore Saying that two different matrices are two different gates
+::: errore Different matrices for the same gate
 $Z$ and $R_z(180°)$ have different numbers and make the same turn. Before comparing two gates the common phase is removed, by dividing one matrix by the other: if all ratios are equal, on the qubit alone they are the same gate.
 :::
 
-::: errore Looking for a unique axis
+::: errore Ambiguity of the axis direction
 The turn by $\theta$ about $\hat n$ and that by $-\theta$ about $-\hat n$ coincide. Two programs can give different answers and both be right.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Is it a gate? [base]
+::: esercizio Unitarity check [base]
 Which of these matrices are unitary? $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\begin{pmatrix}0&i\\i&0\end{pmatrix}$, $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
 >>> soluzione
 **A.** The second column has length $\sqrt2$: no.
@@ -203,7 +203,7 @@ Which of these matrices are unitary? $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $
 **C.** The columns have length $\tfrac1{\sqrt2}$: no. With $\tfrac1{\sqrt2}$ in place of $\tfrac12$ it would be $H$.
 :::
 
-::: esercizio A turn of sixty degrees [base]
+::: esercizio Rotation of 60 degrees about $x$ [base]
 Write the matrix of $R_x(60°)$, and compute the probability of reading $1$ starting from $\ket0$.
 >>> soluzione
 **The matrix.** $\cos30°\,I-i\sin30°\,X=\tfrac12\begin{pmatrix}\sqrt3&-i\\-i&\sqrt3\end{pmatrix}$.
@@ -211,7 +211,7 @@ Write the matrix of $R_x(60°)$, and compute the probability of reading $1$ star
 **The probability.** The number at the bottom left is $-\tfrac i2$, and its squared modulus is $\tfrac14$.
 :::
 
-::: esercizio The turn of an unknown gate [medio]
+::: esercizio Decomposition of a given gate [medio]
 Find the angle and axis of $U=\tfrac12\begin{pmatrix}1-i&-1-i\\1-i&1+i\end{pmatrix}$. Check where $\ket0$ ends up.
 >>> soluzione
 **The angle.** The trace is $\tfrac12(1-i+1+i)=1$, so $\cos\tfrac\theta2=\tfrac12$ and $\theta=120°$.
@@ -221,7 +221,7 @@ Find the angle and axis of $U=\tfrac12\begin{pmatrix}1-i&-1-i\\1-i&1+i\end{pmatr
 **The check.** $U\ket0=\tfrac{1-i}2(\ket0+\ket1)$, that is $\ket+$ up to a phase. A third of a turn about the diagonal sends the axis $z$ to $x$, $x$ to $y$, $y$ to $z$.
 :::
 
-::: esercizio Where the sign shows [medio]
+::: esercizio Observation of the sign in an interferometer [medio]
 A beam splits into two paths with equal amplitudes. On the first the state turns by an angle $\theta$ about an axis, on the other it stays still, and then the paths rejoin. At the start the spin is along that axis. What is the probability of leaving through the exit that, without the turn, collects everything? For which angle is it zero?
 >>> soluzione
 **The amplitudes.** Whoever turns receives $e^{-i\theta/2}$, whoever stays still receives $1$. The sum is $\tfrac12(1+e^{-i\theta/2})$.
@@ -231,7 +231,7 @@ A beam splits into two paths with equal amplitudes. On the first the state turns
 **The zero.** It vanishes for $\theta=360°$, and returns to $1$ for $720°$: this is what was seen with the neutrons.
 :::
 
-::: esercizio Gates that can be swapped [avanzato]
+::: esercizio Commutativity of two rotations [avanzato]
 Two turns are carried out one after the other, in one order or in the other. Prove that the result is the same turn of the sphere if the axes coincide, and that there is another case, with two half turns about perpendicular axes.
 >>> soluzione
 **Same axis.** The two matrices are combinations of $I$ and of the same $\Sigma$, and so they can be swapped. The angles add, and the sum does not depend on the order.
@@ -243,21 +243,21 @@ Two turns are carried out one after the other, in one order or in the other. Pro
 
 ## Did you get it? {#domande}
 
-::: domanda Zero trace
+::: domanda Meaning of a zero trace
 A gate has a matrix with zero trace. What can be said with certainty?
 (x) That it is half a turn, about an axis still to be found. | $\cos\tfrac\theta2=0$ means $\theta=180°$; the axis requires the other numbers.
 ( ) That it is the gate that does nothing. | That one has trace $2$, the largest value.
 ( ) That its axis is $z$. | $X$ and $H$ have zero trace and different axes.
 :::
 
-::: domanda Two opposite matrices
+::: domanda Opposite gates on an isolated qubit
 The matrices $U$ and $-U$ act on an isolated qubit. Which experiment, on that qubit, tells them apart?
 ( ) A measurement after an $H$. | $H$ acts on the state, and the sign stays in front of everything.
 (x) None. | The sign is a common phase and disappears from every probability.
 ( ) A measurement along the axis of the gate. | The probabilities are equal along any axis.
 :::
 
-::: domanda The still points
+::: domanda Axis determined by the fixed points
 A gate leaves $\ket+$ and $\ket-$ still, and takes $\ket0$ to $\ket{-i}$. Which gate can it be?
 (x) $\sqrt X$. | The axis passes through $\ket+$ and $\ket-$, so it is $x$; from the pole to the equator is a quarter turn.
 ( ) $X$. | The axis is right, and the angle would take $\ket0$ to $\ket1$.

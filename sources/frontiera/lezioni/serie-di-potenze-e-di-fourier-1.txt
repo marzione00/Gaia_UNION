@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Cinquanta cifre a mano ¦ Fifty digits by hand
+::: problema Serie del logaritmo e calcolo di Newton ¦ Logarithm series and Newton's computation
 Nel 1665 Cambridge chiuse per la peste e Isaac Newton, ventiduenne, tornò in campagna. Fra le carte di quei mesi c'è un calcolo di $\ln1{,}1$ con più di cinquanta cifre decimali, fatto sommando $0{,}1-\tfrac{0{,}1^2}2+\tfrac{0{,}1^3}3-\dots$ Ogni termine aggiunge circa una cifra. Con lo stesso metodo $\ln2$ richiederebbe un migliaio di termini per averne tre, e $\ln3$ sfuggirebbe del tutto. Che cosa distingue questi tre casi?
 @ In 1665 Cambridge closed because of the plague and Isaac Newton, twenty-two years old, went back to the country. Among the papers of those months there is a calculation of $\ln1.1$ with more than fifty decimal digits, done by adding $0.1-\tfrac{0.1^2}2+\tfrac{0.1^3}3-\dots$ Every term adds about one digit. With the same method $\ln2$ would need a thousand terms to have three of them, and $\ln3$ would escape altogether. What distinguishes these three cases?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ Exactly on the border, at the two points whose distance equals the radius, anything can happen, and it must be checked case by case.
 
 # esperimento
-::: previsione Più termini, meglio? ¦ More terms, better?
+::: previsione Serie usata fuori dal raggio di convergenza ¦ Series used outside the radius of convergence
 Si approssima $\ln3=1{,}0986$ mettendo $x=2$ in $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ Che cosa succede aggiungendo termini?
 @ We approximate $\ln3=1.0986$ by putting $x=2$ in $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ What happens as terms are added?
 ( ) la stima migliora sempre, anche se lentamente
@@ -94,7 +94,7 @@ Derivando $\tfrac1{1-x}$ si ha $\tfrac1{(1-x)^2}=1+2x+3x^2+\dots$ Nessuna deriva
 @ Differentiating $\tfrac1{1-x}$ we have $\tfrac1{(1-x)^2}=1+2x+3x^2+\dots$ No successive derivative was calculated at the centre: series are built from pieces, like the polynomials of the earlier station.
 La serie si può leggere anche come una definizione. Per una funzione senza nome, come l'area sotto $e^{-x^2}$, la serie $x-\tfrac{x^3}3+\tfrac{x^5}{10}-\tfrac{x^7}{42}+\dots$ è la sua scheda completa: con quella si calcola il valore in ogni punto, si derivano le proprietà, si scrive il programma. Molte funzioni della fisica matematica sono nate così, come soluzioni di un'equazione scritte in potenze.
 @ The series can also be read as a definition. For a function without a name, such as the area under $e^{-x^2}$, the series $x-\tfrac{x^3}3+\tfrac{x^5}{10}-\tfrac{x^7}{42}+\dots$ is its complete record: with it we calculate the value at every point, derive the properties, write the program. Many functions of mathematical physics were born this way, as solutions of an equation written in powers.
-::: approfondimento Una fila di conigli dentro una frazione ¦ A row of rabbits inside a fraction
+::: approfondimento Funzioni generatrici ¦ Generating functions
 Una serie di potenze può anche servire da armadio: i coefficienti sono i cassetti e $x$ è soltanto un'etichetta che li tiene in ordine. Si mettano i numeri di Fibonacci, $0,1,1,2,3,5,8,\dots$, come coefficienti di $F(x)=x+x^2+2x^3+3x^4+5x^5+\dots$ La regola «ognuno è la somma dei due precedenti» diventa $F(x)=x+xF(x)+x^2F(x)$, e quindi $F(x)=\tfrac x{1-x-x^2}$. L'infinità dei conigli sta in una frazione. Mettendo $x=\tfrac1{10}$ si legge $\tfrac{10}{89}=0{,}1123595\dots$: le prime cifre sono $1,1,2,3,5$, poi i riporti confondono la fila. Il raggio di questa serie è $0{,}618$, l'inverso del rapporto aureo, perché il rapporto fra un numero e il precedente tende a $1{,}618$. Queste serie, dette funzioni generatrici, contano alberi, parole e strade nelle lezioni di matematica discreta.
 @ A power series can also serve as a cupboard: the coefficients are the drawers and $x$ is only a label that keeps them in order. Put the Fibonacci numbers, $0,1,1,2,3,5,8,\dots$, as coefficients of $F(x)=x+x^2+2x^3+3x^4+5x^5+\dots$ The rule “each is the sum of the two before it” becomes $F(x)=x+xF(x)+x^2F(x)$, and hence $F(x)=\tfrac x{1-x-x^2}$. The infinity of rabbits fits in a fraction. Putting $x=\tfrac1{10}$ we read $\tfrac{10}{89}=0.1123595\dots$: the first digits are $1,1,2,3,5$, then the carries scramble the row. The radius of this series is $0.618$, the inverse of the golden ratio, because the ratio between a number and the previous one tends to $1.618$. These series, called generating functions, count trees, words and roads in the lessons on discrete mathematics.
 :::
@@ -110,7 +110,7 @@ Il resto tende a zero per ogni $x$ fra $0$ e $1$, estremi inclusi. In particolar
 @ The remainder tends to zero for every $x$ between $0$ and $1$, ends included. In particular $\ln2=1-\tfrac12+\tfrac13-\tfrac14+\dots$, with an error of the order of $\tfrac1n$: this is why it is so slow. For $x=0.1$ the error is below $\tfrac{10^{-n-1}}{n+1}$, and we gain more than one digit at every step. $\square$
 
 # esempi
-::: esempio Pi greco con cinque termini ¦ Pi with five terms
+::: esempio Formula di Machin per $\pi$ ¦ Machin's formula for $\pi$
 La serie dell'arcotangente in $x=1$ dà $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, lentissima. John Machin nel 1706 usò $\tfrac\pi4=4\arctan\tfrac15-\arctan\tfrac1{239}$. Quanto rende?
 @ The arctangent series at $x=1$ gives $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, extremely slow. John Machin in 1706 used $\tfrac\pi4=4\arctan\tfrac15-\arctan\tfrac1{239}$. How well does it pay?
 **I due pezzi.** Cinque termini per $\tfrac15$, due per $\tfrac1{239}$: gli argomenti sono piccoli e le potenze crollano.
@@ -120,7 +120,7 @@ La serie dell'arcotangente in $x=1$ dà $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, 
 **La lezione.** La stessa funzione, calcolata più vicino al centro, costa milioni di volte meno. Machin ottenne cento decimali con la penna.
 @ **The lesson.** The same function, calculated closer to the centre, costs millions of times less. Machin obtained a hundred decimals with a pen.
 :::
-::: esempio Un'area senza primitiva ¦ An area without an antiderivative
+::: esempio Integrale di $\tfrac{\sin x}{x}$ ¦ Integral of $\tfrac{\sin x}{x}$
 Calcolare $\int_0^1\tfrac{\sin x}x\,dx$.
 @ Calculate $\int_0^1\tfrac{\sin x}x\,dx$.
 **La serie.** $\tfrac{\sin x}x=1-\tfrac{x^2}{3!}+\tfrac{x^4}{5!}-\tfrac{x^6}{7!}+\dots$, valida ovunque.
@@ -130,7 +130,7 @@ Calcolare $\int_0^1\tfrac{\sin x}x\,dx$.
 **L'errore.** La serie ha segni alterni e termini che calano: l'errore è più piccolo del primo termine omesso, $\tfrac1{9\cdot9!}=3\cdot10^{-7}$.
 @ **The error.** The series has alternating signs and decreasing terms: the error is smaller than the first omitted term, $\tfrac1{9\cdot9!}=3\cdot10^{-7}$.
 :::
-::: esempio L'energia di un corpo veloce ¦ The energy of a fast body
+::: esempio Serie dell'energia relativistica ¦ Series of the relativistic energy
 In relatività l'energia di una massa $m$ con velocità $v$ è $E=\tfrac{mc^2}{\sqrt{1-v^2/c^2}}$. Che cosa resta a velocità ordinarie?
 @ In relativity the energy of a mass $m$ with speed $v$ is $E=\tfrac{mc^2}{\sqrt{1-v^2/c^2}}$. What remains at ordinary speeds?
 **La serie.** Il binomio con $\alpha=-\tfrac12$ dà $(1-u)^{-1/2}=1+\tfrac u2+\tfrac38u^2+\dots$, per $|u|<1$. Qui $u=\tfrac{v^2}{c^2}$, e il raggio $1$ dice che la formula vale per ogni velocità sotto quella della luce.
@@ -171,21 +171,21 @@ Una cinquantina di termini vicino al centro, più di mille vicino al bordo, per 
 @ About fifty terms near the centre, more than a thousand near the border, for the same fifty digits.
 
 # errori
-::: errore Usare la serie fuori dal raggio ¦ Using the series outside the radius
+::: errore Somma assegnata a una serie divergente ¦ Sum assigned to a divergent series
 Con $x=2$ in $1+x+x^2+\dots=\tfrac1{1-x}$ si leggerebbe $1+2+4+8+\dots=-1$. La frazione ha senso in $2$, la serie no: l'uguaglianza vale dove vale la serie.
 @ With $x=2$ in $1+x+x^2+\dots=\tfrac1{1-x}$ we would read $1+2+4+8+\dots=-1$. The fraction makes sense at $2$, the series does not: the equality holds where the series holds.
 :::
-::: errore Dimenticare di cambiare il raggio ¦ Forgetting to change the radius
+::: errore Raggio non aggiornato dopo una sostituzione ¦ Radius not updated after a substitution
 In $\tfrac1{1-3x}=\sum3^nx^n$ la condizione è $|3x|<1$, quindi il raggio è $\tfrac13$. Sostituendo si trasforma anche la disuguaglianza.
 @ In $\tfrac1{1-3x}=\sum3^nx^n$ the condition is $|3x|<1$, so the radius is $\tfrac13$. When substituting, the inequality is transformed too.
 :::
-::: errore Credere che un raggio finito renda la serie inutile ¦ Believing that a finite radius makes the series useless
+::: errore Serie ritenuta inutile fuori dal raggio ¦ Series believed useless outside the radius
 Si può quasi sempre riportare il punto dentro. Per $\ln3$ si scrive $\ln3=-\ln\tfrac13=-2\ln\tfrac1{\sqrt3}$, oppure si usa $\ln\tfrac{1+y}{1-y}$ con $y=\tfrac12$, che converge bene.
 @ The point can almost always be brought back inside. For $\ln3$ we write $\ln3=-\ln\tfrac13=-2\ln\tfrac1{\sqrt3}$, or use $\ln\tfrac{1+y}{1-y}$ with $y=\tfrac12$, which converges well.
 :::
 
 # esercizi
-::: esercizio Tre serie per sostituzione ¦ Three series by substitution [base]
+::: esercizio Serie ottenute per sostituzione ¦ Series obtained by substitution [base]
 Scrivi i primi quattro termini e il raggio di $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac x{1-x^2}$.
 @ Write the first four terms and the radius of $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac x{1-x^2}$.
 >>> soluzione
@@ -198,7 +198,7 @@ Scrivi i primi quattro termini e il raggio di $\tfrac1{1+3x}$, $e^{-2x}$, $\tfra
 **La terza.** $x+x^3+x^5+x^7$, con $R=1$.
 @ **The third.** $x+x^3+x^5+x^7$, with $R=1$.
 :::
-::: esercizio Quanti termini ¦ How many terms [base]
+::: esercizio Numero di termini per una precisione assegnata ¦ Number of terms for a given accuracy [base]
 Quanti termini di $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ bastano per $\ln1{,}2$ con errore sotto $10^{-5}$?
 @ How many terms of $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ are enough for $\ln1.2$ with error below $10^{-5}$?
 >>> soluzione
@@ -208,7 +208,7 @@ Quanti termini di $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ bastano per $\ln1{,}2$ con
 **Il risultato.** Sei termini garantiscono la precisione: $0{,}182320$, contro $0{,}182322$.
 @ **The result.** Six terms guarantee the precision: $0.182320$, against $0.182322$.
 :::
-::: esercizio Una somma con il fattore n ¦ A sum with the factor n [medio]
+::: esercizio Derivazione della serie geometrica ¦ Differentiation of the geometric series [medio]
 Deriva la serie geometrica per trovare $\sum_{n\ge1}n\,x^n$, poi calcola $\tfrac12+\tfrac24+\tfrac38+\tfrac4{16}+\dots$
 @ Differentiate the geometric series to find $\sum_{n\ge1}n\,x^n$, then calculate $\tfrac12+\tfrac24+\tfrac38+\tfrac4{16}+\dots$
 >>> soluzione
@@ -221,7 +221,7 @@ Deriva la serie geometrica per trovare $\sum_{n\ge1}n\,x^n$, poi calcola $\tfrac
 **Il valore.** In $\tfrac12$: $\tfrac{1/2}{1/4}=2$. È il numero medio di lanci per vedere la prima testa.
 @ **The value.** At $\tfrac12$: $\tfrac{1/2}{1/4}=2$. It is the mean number of tosses to see the first head.
 :::
-::: esercizio Una serie più veloce per i logaritmi ¦ A faster series for logarithms [medio]
+::: esercizio Serie accelerata per i logaritmi ¦ Accelerated series for logarithms [medio]
 Sottrai le serie di $\ln(1+y)$ e $\ln(1-y)$ e usa il risultato per stimare $\ln2$ con tre termini.
 @ Subtract the series of $\ln(1+y)$ and $\ln(1-y)$ and use the result to estimate $\ln2$ with three terms.
 >>> soluzione
@@ -234,7 +234,7 @@ Sottrai le serie di $\ln(1+y)$ e $\ln(1-y)$ e usa il risultato per stimare $\ln2
 **La stima.** $2\left(\tfrac13+\tfrac1{81}+\tfrac1{1215}\right)=0{,}69300$, contro $0{,}69315$. La serie originale con tre termini dava $0{,}833$.
 @ **The estimate.** $2\left(\tfrac13+\tfrac1{81}+\tfrac1{1215}\right)=0.69300$, against $0.69315$. The original series with three terms gave $0.833$.
 :::
-::: esercizio La formula di Binet ¦ Binet's formula [avanzato]
+::: esercizio Formula di Binet ¦ Binet's formula [avanzato]
 Parti da $F(x)=\tfrac x{1-x-x^2}$ e, con i fratti semplici, trova una formula diretta per il numero di Fibonacci $F_n$.
 @ Start from $F(x)=\tfrac x{1-x-x^2}$ and, with partial fractions, find a direct formula for the Fibonacci number $F_n$.
 >>> soluzione
@@ -249,7 +249,7 @@ Parti da $F(x)=\tfrac x{1-x-x^2}$ e, con i fratti semplici, trova una formula di
 :::
 
 # domande
-::: domanda Leggere un raggio ¦ Reading a radius
+::: domanda Convergenza da un punto noto ¦ Convergence from a known point
 Una serie di potenze di centro $2$ converge in $x=5$. Che cosa si sa di $x=0$?
 @ A power series with centre $2$ converges at $x=5$. What do we know about $x=0$?
 (x) Converge anche lì. | $5$ dista $3$ dal centro, quindi $R\ge3$, e $0$ dista $2$.
@@ -259,7 +259,7 @@ Una serie di potenze di centro $2$ converge in $x=5$. Che cosa si sa di $x=0$?
 ( ) Niente di sicuro. | Sarebbe vero per $x=-1$, che sta esattamente a distanza $3$.
 @ Nothing certain. | That would be true for $x=-1$, which is exactly at distance $3$.
 :::
-::: domanda Da dove viene il limite ¦ Where the limit comes from
+::: domanda Raggio di $\tfrac1{5-x}$ ¦ Radius of $\tfrac1{5-x}$
 Con centro in $0$, la serie di $\tfrac1{5-x}$ ha raggio:
 @ With centre at $0$, the series of $\tfrac1{5-x}$ has radius:
 ( ) $1$ | È il raggio della geometrica in $x$; qui la quantità piccola è $\tfrac x5$.
@@ -269,7 +269,7 @@ Con centro in $0$, la serie di $\tfrac1{5-x}$ ha raggio:
 ( ) infinito | La funzione esplode in $5$, e una serie convergente lì sarebbe finita.
 @ infinite | The function blows up at $5$, and a series converging there would be finite.
 :::
-::: domanda Operazioni lecite ¦ Permitted operations
+::: domanda Operazioni termine a termine ¦ Term-by-term operations
 Dentro il raggio di convergenza una serie di potenze si può derivare termine per termine. Il raggio della serie derivata:
 @ Inside the radius of convergence a power series can be differentiated term by term. The radius of the differentiated series:
 ( ) Si riduce, perché compaiono i fattori $n$. | $n$ cresce troppo piano per contrastare una potenza.

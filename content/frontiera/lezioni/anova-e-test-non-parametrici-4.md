@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un valore impazzito
+::: problema Effetto di un valore anomalo sul test $t$
 Due gruppi di cinque misure: $3{,}1;\ 4{,}2;\ 5{,}0;\ 6{,}4;\ 7{,}7$ e $5{,}6;\ 6{,}9;\ 8{,}1;\ 9{,}3;\ 12$. Il secondo è più alto, e il test di Student dà $p=0{,}055$. Se l'ultimo valore fosse $60$ al posto di $12$ la differenza fra le medie sarebbe molto più grande, e il $p$ di Student salirebbe a $0{,}29$. Un indizio in più a favore ha indebolito la conclusione. Perché?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Da dodici a sessanta
+::: previsione Invarianza dei ranghi
 Si sostituiscono i valori con i loro posti in fila, da $1$ a $10$, e si confrontano le somme dei posti dei due gruppi. Passando dall'ultimo valore $12$ a $60$, il $p$ del test sui posti
 (x) resta identico.
 ( ) scende, perché la differenza è più grande.
@@ -73,7 +73,7 @@ Per gruppi grandi $U$ è quasi normale, con media $\tfrac{nm}2$ e varianza $\tfr
 
 **Che cosa verifica.** «Le due popolazioni sono uguali.» Se una differisce soltanto per uno spostamento, il test riguarda anche le mediane. Se le forme sono diverse può segnalare una differenza anche con mediane uguali.
 
-::: approfondimento Un chimico e quattro pagine
+::: approfondimento Frank Wilcoxon
 Frank Wilcoxon era un chimico e provava insetticidi e fungicidi per un'azienda americana. Doveva confrontare trattamenti a decine, e i calcoli di Student a mano erano lunghi. Nel $1945$ propose in quattro pagine di sostituire i numeri con i loro posti e di sommare quelli: bastavano una matita e una tabellina. Era convinto di avere trovato una scorciatoia un po' rozza. Due anni dopo Henry Mann e il suo allievo Donald Whitney studiarono la stessa idea con gli strumenti della matematica, e negli anni seguenti si scoprì che la scorciatoia perde pochissimo quando Student è al suo meglio, e lo supera spesso quando è in difficoltà.
 :::
 
@@ -87,7 +87,7 @@ Frank Wilcoxon era un chimico e provava insetticidi e fungicidi per un'azienda a
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le coppie vinte
+::: esempio Applicazione del test di Mann e Whitney
 Eseguire il test di Mann e Whitney sui due gruppi del problema, contando le disposizioni.
 
 **Le coppie.** $6{,}4$ batte $5{,}6$; $7{,}7$ batte $5{,}6$ e $6{,}9$; gli altri tre valori di A perdono sempre. $U=3$ su $25$.
@@ -97,7 +97,7 @@ Eseguire il test di Mann e Whitney sui due gruppi del problema, contando le disp
 **Il valore p.** Con le due code $\tfrac{14}{252}\approx 0{,}056$.
 :::
 
-::: esempio Il mais, terza lettura
+::: esempio Test dei ranghi con segno
 Le quindici differenze di Darwin avevano $p=0{,}050$ con Student e $0{,}007$ con i soli segni. Che cosa dice il test di Wilcoxon?
 
 **I ranghi.** Si ordinano le differenze senza segno. Le due negative, $-6{,}0$ e $-8{,}375$, occupano i posti $10$ e $14$: somma $24$. Le positive hanno il resto, $120-24=96$.
@@ -141,21 +141,21 @@ L'ultima riga mostra il limite dei campioni minuscoli: con tre contro tre anche 
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che basti cambiare test per salvare dati cattivi
+::: errore Test sui ranghi con dati non validi
 I ranghi difendono dai valori lontani e dalle forme strane. Osservazioni legate fra loro o gruppi scelti male li ingannano quanto Student.
 :::
 
-::: errore Dare soltanto il valore p
+::: errore Valore $p$ senza misura dell'effetto
 Un test sui ranghi tace sulla grandezza dell'effetto. Accanto si scrivono le mediane, la differenza tipica e la quota di coppie vinte.
 :::
 
-::: errore Dire «senza ipotesi»
+::: errore Assenza completa di ipotesi presunta
 Cade l'ipotesi della campana. Restano l'indipendenza dei dati e, per parlare di mediane, che le due forme siano simili.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Mettere in fila [base]
+::: esercizio Assegnazione dei ranghi con parità [base]
 Assegna i ranghi a $3;\ 5;\ 5;\ 8;\ 1$. Quanto fa la loro somma, e perché resta la stessa anche con le parità?
 >>> soluzione
 **I ranghi.** $2;\ 3{,}5;\ 3{,}5;\ 5;\ 1$.
@@ -163,7 +163,7 @@ Assegna i ranghi a $3;\ 5;\ 5;\ 8;\ 1$. Quanto fa la loro somma, e perché resta
 **La somma.** $15=\tfrac{5\cdot6}2$. Dare a due dati la media dei posti $3$ e $4$ conserva la loro somma.
 :::
 
-::: esercizio Contare le vittorie [base]
+::: esercizio Calcolo della statistica $U$ [base]
 Per $A=\{2,4,5\}$ e $B=\{1,3,6\}$ calcola $U$ contando le coppie e poi con la formula dei ranghi. Quale quota di coppie vince A?
 >>> soluzione
 **Le coppie.** $2$ batte $1$; $4$ batte $1$ e $3$; $5$ batte $1$ e $3$: $U=5$.
@@ -173,7 +173,7 @@ Per $A=\{2,4,5\}$ e $B=\{1,3,6\}$ calcola $U$ contando le coppie e poi con la fo
 **La quota.** $\tfrac59\approx 0{,}56$: quasi pari.
 :::
 
-::: esercizio Il più piccolo p possibile [medio]
+::: esercizio Valore $p$ minimo raggiungibile [medio]
 Calcola il minimo $p$ a due code per $3$ contro $3$, $4$ contro $4$ e $5$ contro $5$. Da quale numero un esperimento può arrivare sotto $0{,}05$? E sotto $0{,}01$?
 >>> soluzione
 **I minimi.** $\tfrac2{20}=0{,}10$; $\tfrac2{70}\approx 0{,}029$; $\tfrac2{252}\approx 0{,}0079$.
@@ -181,7 +181,7 @@ Calcola il minimo $p$ a due code per $3$ contro $3$, $4$ contro $4$ e $5$ contro
 **Le risposte.** Da quattro per gruppo, e da cinque.
 :::
 
-::: esercizio Sei differenze [medio]
+::: esercizio Test di Wilcoxon su sei differenze [medio]
 Le differenze di sei coppie sono $1{,}2;\ -0{,}4;\ 2{,}1;\ 0{,}9;\ 3{,}0;\ 0{,}7$. Esegui il test di Wilcoxon contando i segni possibili.
 >>> soluzione
 **I ranghi.** In valore assoluto: $0{,}4\to1$, $0{,}7\to2$, $0{,}9\to3$, $1{,}2\to4$, $2{,}1\to5$, $3{,}0\to6$. La somma delle negative è $1$.
@@ -191,7 +191,7 @@ Le differenze di sei coppie sono $1{,}2;\ -0{,}4;\ 2{,}1;\ 0{,}9;\ 3{,}0;\ 0{,}7
 **Il valore p.** $\tfrac{2\cdot 2}{64}\approx 0{,}063$.
 :::
 
-::: esercizio La correlazione dei posti [avanzato]
+::: esercizio Coefficiente di Spearman [avanzato]
 Senza parità mostra che la correlazione fra due liste di ranghi è $1-\dfrac{6\sum d_i^2}{n(n^2-1)}$, con $d_i$ la differenza dei posti. Calcolala per gli ordini $1,2,3,4,5$ e $2,1,4,3,5$.
 >>> soluzione
 **La base.** Le due liste contengono gli stessi numeri da $1$ a $n$, quindi hanno la stessa media e la stessa somma di scarti al quadrato, $S=\tfrac{n(n^2-1)}{12}$.
@@ -205,21 +205,21 @@ Senza parità mostra che la correlazione fra due liste di ranghi è $1-\dfrac{6\
 
 ## Hai capito? {#domande}
 
-::: domanda Quando conviene
+::: domanda Situazioni favorevoli ai ranghi
 In quale situazione il test sui ranghi è nettamente preferibile a quello di Student?
 ( ) Due gruppi di tre osservazioni. | Con tre contro tre i ranghi non possono scendere sotto $0{,}1$.
 (x) Quindici tempi di attesa per gruppo, con qualche valore enorme. | I valori enormi gonfiano la deviazione e lasciano fermi i posti.
 ( ) Mille misure quasi normali per gruppo. | I due test darebbero la stessa risposta, e le medie si raccontano meglio.
 :::
 
-::: domanda Una scala di giudizi
+::: domanda Dati ordinali
 I clienti rispondono «scarso, discreto, buono, ottimo». Perché i ranghi sono adatti?
 ( ) Le risposte sono parole, e con le parole ogni calcolo è vietato. | Si possono contare e, qui, ordinare.
 ( ) Perché mancano parità. | Con quattro risposte le parità sono moltissime, e la formula le corregge.
 (x) Le risposte hanno un ordine, e nessuno sa se il passo da discreto a buono vale quanto quello da buono a ottimo. | I ranghi usano soltanto ciò che si sa.
 :::
 
-::: domanda Un cambio di scala
+::: domanda Trasformazioni monotone e ranghi
 Si prende il logaritmo di tutti i dati, positivi. Che cosa succede a $U$ e al $t$ di Student?
 (x) $U$ resta uguale, $t$ cambia. | Il logaritmo cresce e conserva l'ordine; le distanze cambiano.
 ( ) Restano uguali entrambi. | Medie e deviazioni dei logaritmi sono altre.

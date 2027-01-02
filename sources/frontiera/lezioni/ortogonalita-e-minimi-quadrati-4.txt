@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un termometro da correggere ¦ A thermometer to correct
+::: problema Taratura di un sensore di temperatura ¦ Calibration of a temperature sensor
 Un sensore economico segna $2$, $12$, $21$, $33$, $42$ gradi quando un termometro di riferimento ne indica $0$, $10$, $20$, $30$, $40$. Lo si vuole usare lo stesso. Se domani segnerà $27$, qual è la temperatura vera? Quanto ci si può fidare, e che cosa succederebbe se segnasse $90$?
 @ A cheap sensor reads $2$, $12$, $21$, $33$, $42$ degrees when a reference thermometer shows $0$, $10$, $20$, $30$, $40$. We want to use it all the same. If tomorrow it reads $27$, what is the true temperature? How far can we trust the answer, and what would happen if it read $90$?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ On a seesaw the weight is a property of the child. In least squares the push is proportional to the residual: the further a point is from the line, the harder it pulls, which is why a gross error counts so much.
 
 # esperimento
-::: previsione Un punto sbagliato su cinque ¦ One wrong point out of five
+::: previsione Influenza di un dato anomalo ¦ Influence of an outlier
 Quattro punti stanno esattamente sulla retta $y=x+1$: $(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$. Il quinto, $(5,6)$, viene trascritto male e diventa $(5,2)$. Come cambia la pendenza della retta migliore?
 @ Four points lie exactly on the line $y=x+1$: $(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$. The fifth, $(5,6)$, is copied wrongly and becomes $(5,2)$. How does the slope of the best line change?
 ( ) Resta quasi $1$, perché quattro punti su cinque sono giusti.
@@ -92,7 +92,7 @@ Il risultato è un consiglio per chi progetta le misure: allargare l'intervallo 
 @ | size growing with $x$ | the precision changes | weight the measurements |
 | uno molto più grande degli altri | errore, oppure un caso raro e interessante | controllare la fonte prima di toglierlo |
 @ | one much larger than the others | a mistake, or a rare and interesting case | check the source before removing it |
-::: approfondimento Più colonne, meno scarti, previsioni peggiori ¦ More columns, smaller residuals, worse predictions
+::: approfondimento Sovradattamento ¦ Overfitting
 Aggiungendo colonne ad $A$ lo spazio colonna si allarga e l'errore sui dati diminuisce sempre. Con tante incognite quanti sono i punti si azzera: un polinomio di grado $6$ attraversa sette punti qualsiasi. Il vantaggio è illusorio, perché quella curva ha imparato anche gli errori di misura, e fra un punto e l'altro oscilla. Il rimedio è semplice: si nasconde un dato, si costruisce il modello con gli altri, si confronta la previsione con il valore nascosto. Ripetendo per ogni dato si ottiene un giudizio onesto, e di solito vince un modello con poche colonne. Il programma di questa lezione esegue la prova.
 @ Adding columns to $A$ the column space grows and the error on the data always decreases. With as many unknowns as there are points it vanishes: a polynomial of degree $6$ passes through any seven points. The advantage is illusory, because that curve has also learned the measurement errors, and between one point and the next it oscillates. The remedy is simple: hide one data point, build the model with the others, compare the prediction with the hidden value. Repeating for every point we obtain an honest judgement, and usually a model with few columns wins. The program of this lesson carries out the test.
 :::
@@ -106,7 +106,7 @@ Aggiungendo colonne ad $A$ lo spazio colonna si allarga e l'errore sui dati dimi
 @ **The uncertainty of the slope.** $m=\sum c_iy_i$ with $c_i=\tfrac{u_i}{\sum u_j^2}$. The variance of a sum of independent terms is the sum of the variances, and a constant factor comes out squared: $\sigma^2\sum c_i^2=\sigma^2\tfrac{\sum u_i^2}{(\sum u_j^2)^2}=\tfrac{\sigma^2}{\sum u_i^2}$. $\square$
 
 # esempi
-::: esempio Tarare il sensore ¦ Calibrating the sensor
+::: esempio Retta di taratura ¦ Calibration line
 Trovare la retta che lega la lettura $y$ alla temperatura vera $x$ e correggere la lettura $27$.
 @ Find the line that links the reading $y$ to the true temperature $x$ and correct the reading $27$.
 **Le medie.** $\bar x=20$, $\bar y=22$. Gli scostamenti sono $u=(-20,-10,0,10,20)$ e $(-20,-10,-1,11,20)$.
@@ -118,7 +118,7 @@ Trovare la retta che lega la lettura $y$ alla temperatura vera $x$ e correggere 
 **La fiducia.** Gli scarti sono $0{,}2$; $0{,}1$; $-1$; $0{,}9$; $-0{,}2$: ci si può aspettare un errore attorno a un grado. Per una lettura di $90$ la formula darebbe $87{,}3$, fuori dall'intervallo provato. Il sensore potrebbe comportarsi in tutt'altro modo, e l'unica risposta seria è misurare.
 @ **The confidence.** The residuals are $0.2$; $0.1$; $-1$; $0.9$; $-0.2$: we can expect an error of around one degree. For a reading of $90$ the formula would give $87.3$, outside the tested interval. The sensor might behave in a completely different way, and the only serious answer is to measure.
 :::
-::: esempio Quanto spiega la retta ¦ How much the line explains
+::: esempio Calcolo di $R^2$ ¦ Computation of $R^2$
 Calcolare $R^2$ per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ e la retta $y=1{,}1x$.
 @ Calculate $R^2$ for the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ and the line $y=1.1x$.
 **La dispersione totale.** $\bar y=2{,}75$ e $S_{\text{tot}}=3{,}0625+0{,}0625+0{,}5625+5{,}0625=8{,}75$.
@@ -128,7 +128,7 @@ Calcolare $R^2$ per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ e la retta $y=1{,
 **Il rapporto.** $R^2=1-\tfrac{2{,}7}{8{,}75}\approx 0{,}69$. La retta rende conto di circa sette decimi della dispersione. Con quattro punti è un'indicazione debole: due soli dati darebbero sempre $R^2=1$, qualunque sia il fenomeno.
 @ **The ratio.** $R^2=1-\tfrac{2.7}{8.75}\approx 0.69$. The line accounts for about seven tenths of the spread. With four points this is a weak indication: only two data points would always give $R^2=1$, whatever the phenomenon.
 :::
-::: esempio Una pendenza che resiste agli errori ¦ A slope that resists errors
+::: esempio Stima robusta della pendenza ¦ Robust slope estimate
 Per i cinque punti dell'esperimento, con il dato sbagliato $(5,2)$, calcolare le pendenze di tutte le coppie e prenderne la mediana.
 @ For the five points of the experiment, with the wrong value $(5,2)$, calculate the slopes of all the pairs and take their median.
 **Le coppie.** Fra i quattro punti giusti le sei pendenze valgono tutte $1$. Con il quinto si hanno $0$, $-\tfrac13$, $-1$, $-3$.
@@ -179,21 +179,21 @@ for g in (0, 1, 2, 3, 4, 5):
 ```
 
 # errori
-::: errore Scambiare correlazione e causa ¦ Confusing correlation and cause
+::: errore Correlazione scambiata per causalità ¦ Correlation mistaken for causation
 Le vendite di gelati e gli annegamenti crescono insieme, perché d'estate aumentano entrambi. La retta descrive l'andamento comune e tace sul motivo. Per stabilire una causa serve un esperimento in cui si cambi una sola cosa.
 @ Ice cream sales and drownings rise together, because both increase in summer. The line describes the common trend and is silent about the reason. To establish a cause we need an experiment in which a single thing is changed.
 :::
-::: errore Invertire la retta scambiando gli assi ¦ Inverting the line by swapping the axes
+::: errore Inversione della retta di regressione ¦ Inversion of the regression line
 La retta migliore per prevedere $y$ da $x$ rende minimi gli scarti verticali. Quella per prevedere $x$ da $y$ rende minimi gli scarti orizzontali, ed è una retta diversa, tranne quando $R^2=1$. Il prodotto delle due pendenze vale $R^2$.
 @ The best line for predicting $y$ from $x$ minimises the vertical residuals. The one for predicting $x$ from $y$ minimises the horizontal residuals, and is a different line, except when $R^2=1$. The product of the two slopes equals $R^2$.
 :::
-::: errore Prolungare la retta oltre i dati ¦ Extending the line beyond the data
+::: errore Estrapolazione oltre i dati ¦ Extrapolation beyond the data
 Un bambino cresce di circa $6$ centimetri all'anno fra i quattro e i dieci anni. La stessa retta gli assegnerebbe quasi quattro metri a cinquant'anni. I dati garantiscono la forma soltanto dove sono stati raccolti.
 @ A child grows by about $6$ centimetres a year between the ages of four and ten. The same line would assign him almost four metres at the age of fifty. The data guarantee the shape only where they were collected.
 :::
 
 # esercizi
-::: esercizio Usare la retta ¦ Using the line [base]
+::: esercizio Previsioni da una retta di regressione ¦ Predictions from a regression line [base]
 Una retta di regressione è $y=4+1{,}5x$, trovata con $x$ fra $0$ e $20$. Prevedi $y$ per $x=8$ e calcola lo scarto se il valore osservato è $15{,}2$.
 @ A regression line is $y=4+1.5x$, found with $x$ between $0$ and $20$. Predict $y$ for $x=8$ and calculate the residual if the observed value is $15.2$.
 >>> soluzione
@@ -203,7 +203,7 @@ Una retta di regressione è $y=4+1{,}5x$, trovata con $x$ fra $0$ e $20$. Preved
 **Lo scarto.** $15{,}2-16=-0{,}8$: il dato sta sotto la retta. Il punto $x=8$ è dentro l'intervallo, quindi la previsione è legittima.
 @ **The residual.** $15.2-16=-0.8$: the data point lies below the line. The point $x=8$ is inside the interval, so the prediction is legitimate.
 :::
-::: esercizio Dalle medie alla retta ¦ From the means to the line [base]
+::: esercizio Retta dalle medie e dalle somme centrate ¦ Line from the means and centred sums [base]
 Per i punti $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ trova la retta con la formula delle medie.
 @ For the points $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ find the line with the formula of the means.
 >>> soluzione
@@ -216,7 +216,7 @@ Per i punti $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ trova la retta con la formula del
 **La retta.** $y=4+0{,}9(x-5)=0{,}9x-0{,}5$.
 @ **The line.** $y=4+0.9(x-5)=0.9x-0.5$.
 :::
-::: esercizio Il coefficiente di determinazione ¦ The coefficient of determination [medio]
+::: esercizio Coefficiente di determinazione in due modi ¦ Coefficient of determination in two ways [medio]
 Calcola $R^2$ per l'esercizio precedente in due modi.
 @ Calculate $R^2$ for the previous exercise in two ways.
 >>> soluzione
@@ -226,7 +226,7 @@ Calcola $R^2$ per l'esercizio precedente in due modi.
 **Con il coseno.** $\tfrac{18^2}{20\cdot 18}=0{,}9$.
 @ **With the cosine.** $\tfrac{18^2}{20\cdot 18}=0.9$.
 :::
-::: esercizio Cambiare unità ¦ Changing units [medio]
+::: esercizio Effetto di un cambio di unità ¦ Effect of a change of units [medio]
 Una retta $y=q+mx$ lega l'altezza $x$ in centimetri alla massa $y$ in chilogrammi. Come cambiano $q$, $m$ e $R^2$ se le altezze si misurano in metri?
 @ A line $y=q+mx$ links the height $x$ in centimetres to the mass $y$ in kilograms. How do $q$, $m$ and $R^2$ change if the heights are measured in metres?
 >>> soluzione
@@ -239,7 +239,7 @@ Una retta $y=q+mx$ lega l'altezza $x$ in centimetri alla massa $y$ in chilogramm
 **La qualità.** Lo spazio colonna è lo stesso, quindi anche la proiezione, gli scarti e $R^2$. Una pendenza grande dipende dalle unità, e da sola dice poco sulla forza del legame.
 @ **The quality.** The column space is the same, and so are the projection, the residuals and $R^2$. A large slope depends on the units, and by itself says little about the strength of the link.
 :::
-::: esercizio Dove mettere sei misure ¦ Where to place six measurements [avanzato]
+::: esercizio Progetto di un esperimento ¦ Design of an experiment [avanzato]
 Si possono fare sei misure con $x$ fra $0$ e $10$. Confronta l'incertezza sulla pendenza se si scelgono $0,2,4,6,8,10$ oppure tre misure in $0$ e tre in $10$. Qual è il prezzo della seconda scelta?
 @ Six measurements can be made with $x$ between $0$ and $10$. Compare the uncertainty on the slope if we choose $0,2,4,6,8,10$ or three measurements at $0$ and three at $10$. What is the price of the second choice?
 >>> soluzione
@@ -257,7 +257,7 @@ Si possono fare sei misure con $x$ fra $0$ e $10$. Confronta l'incertezza sulla 
 :::
 
 # domande
-::: domanda Il punto al centro ¦ The point in the centre
+::: domanda Effetto di un'anomalia al centro ¦ Effect of an outlier at the centre
 Un dato anomalo ha ascissa uguale alla media $\bar x$. Che effetto ha sulla pendenza?
 @ An anomalous data point has x-coordinate equal to the mean $\bar x$. What effect does it have on the slope?
 (x) Nessuno. | Il suo peso nella formula è $(x_i-\bar x)^2=0$. Sposta la retta in verticale.
@@ -267,7 +267,7 @@ Un dato anomalo ha ascissa uguale alla media $\bar x$. Che effetto ha sulla pend
 ( ) Dipende da quanto è anomalo. | Moltiplicando per un peso nullo, qualunque anomalia sparisce dalla pendenza.
 @ It depends on how anomalous it is. | Multiplying by a zero weight, any anomaly disappears from the slope.
 :::
-::: domanda Un $R^2$ perfetto ¦ A perfect $R^2$
+::: domanda Interpretazione di $R^2=1$ ¦ Interpretation of $R^2=1$
 Un polinomio di grado $9$ costruito su dieci punti ha $R^2=1$. Che cosa se ne deduce?
 @ A polynomial of degree $9$ built on ten points has $R^2=1$. What do we deduce?
 ( ) Che descrive perfettamente il fenomeno. | Qualunque gruppo di dieci punti con ascisse diverse darebbe lo stesso risultato, anche numeri scelti a caso.
@@ -277,7 +277,7 @@ Un polinomio di grado $9$ costruito su dieci punti ha $R^2=1$. Che cosa se ne de
 ( ) Che i dati sono privi di errori. | Gli errori sono stati assorbiti dalla curva insieme al resto.
 @ That the data are free of errors. | The errors have been absorbed by the curve together with everything else.
 :::
-::: domanda Scarti a forma di sorriso ¦ Residuals in the shape of a smile
+::: domanda Struttura sistematica negli scarti ¦ Systematic structure in the residuals
 Gli scarti di una retta sono $+3,0,-1,-2,-2,-1,0,+3$, nell'ordine delle $x$. Che cosa suggeriscono?
 @ The residuals of a line are $+3,0,-1,-2,-2,-1,0,+3$, in the order of the $x$ values. What do they suggest?
 ( ) Che la retta è buona, perché la somma è zero. | La somma è zero per ogni retta di regressione con intercetta.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The sons of giants
+::: problema Regression towards the mean
 A very tall father has tall sons, on average less tall than he is. A very short father has short sons, on average less short than he is. Francis Galton noticed this at the end of the nineteenth century and was troubled: if every generation goes back towards the mean height, will we all be the same in a few centuries?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A father two standard deviations above the mean
+::: previsione Prediction from an extreme value
 Heights are measured in standard deviations from the mean. The link between fathers and sons, called correlation, is about $0.5$. A father is two standard deviations above the mean. What do we expect of the son?
 ( ) Two standard deviations above the mean.
 (x) One standard deviation above the mean.
@@ -80,7 +80,7 @@ The words “margin” and “marginal” come precisely from here: in ledgers t
 
 With these numbers the mean delay is $6.5$ minutes. On rainy days it rises to $13.3$, on the others it drops to $3.6$. The last two questions of the table use the same cell with different denominators: it is Bayes' theorem, drawn.
 
-::: approfondimento The return towards the mean, outside genetics
+::: approfondimento Regression towards the mean in other fields
 Galton's phenomenon appears wherever two measurements are imperfectly linked. Flight instructors used to say that a rebuke after a terrible manoeuvre worked, and praise after an excellent one made the next worse. Daniel Kahneman pointed out that it would have happened in silence too: a terrible manoeuvre is partly bad luck, and the next one is usually better. The same deception concerns the team that dismisses its coach at the worst moment, the patient who takes a remedy when feeling dreadful, the junctions where a traffic light is installed after a year of many accidents. To attribute the improvement to the intervention we need a comparison group, chosen in the same way and left alone.
 :::
 
@@ -92,7 +92,7 @@ Galton's phenomenon appears wherever two measurements are imperfectly linked. Fl
 
 ## Worked examples {#esempi}
 
-::: esempio Reading the table both ways
+::: esempio Conditional probabilities by rows and by columns
 The cells are: without rain $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$, for delays of $0$, $10$, $20$ minutes. The train arrives twenty minutes late. How likely is it to be raining?
 
 **The column.** $0.05+0.15=0.20$.
@@ -102,7 +102,7 @@ The cells are: without rain $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0
 **The comparison.** A punctual train instead takes the probability of rain to $\tfrac{0.05}{0.55}\approx 0.09$. The delay informs us about the weather, and the weather about the delay.
 :::
 
-::: esempio The first die and the sum
+::: esempio Joint distribution of a die and a sum
 Two dice are thrown; $X$ is the first score, $S$ the sum. How does the distribution of $S$ change if $X=5$? And knowing that $S=10$, what can $X$ be?
 
 **Given the first.** $S=5+$ second die: uniform from $6$ to $11$, with mean $8.5$ instead of $7$.
@@ -112,7 +112,7 @@ Two dice are thrown; $X$ is the first score, $S$ the sum. How does the distribut
 **A special case.** For $S=7$ all the values of $X$ stay equally probable: knowing that the sum is seven is useless for guessing the first die.
 :::
 
-::: esempio The same shadows
+::: esempio Equal marginals and different joints
 Two fair coins. In the first experiment they are tossed separately; in the second they are glued together, and always give the same face. What sets the two tables apart?
 
 **Separate.** Four cells of $\tfrac14$.
@@ -124,21 +124,21 @@ Two fair coins. In the first experiment they are tossed separately; in the secon
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the margins are enough
+::: errore Joint inferred from the marginals
 Knowing how many people smoke and how many fall ill says little about how many smokers fall ill. The link is in the cells.
 :::
 
-::: errore Reading the return towards the mean as a force
+::: errore Regression towards the mean read as a cause
 Nothing pushes the sons towards the mean. An exceptional value usually contains a little luck, and luck rarely repeats itself.
 :::
 
-::: errore Conditioning by dividing by the wrong margin
+::: errore Conditioning on the wrong margin
 “It is raining, how much delay?” divides by the total of the row; “it is late, is it raining?” by the total of the column. After dividing, the numbers of the row or column must add up to one.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Completing the table [base]
+::: esercizio Completion of a joint table [base]
 $X$ and $Y$ equal $0$ or $1$. $P(X=0,Y=0)=0.4$, $P(X=0)=0.6$, $P(Y=0)=0.5$. Find the other cells and $P(Y=1\mid X=1)$.
 >>> soluzione
 **The cells.** $(0,1)$: $0.2$. $(1,0)$: $0.1$. $(1,1)$: $0.3$.
@@ -146,7 +146,7 @@ $X$ and $Y$ equal $0$ or $1$. $P(X=0,Y=0)=0.4$, $P(X=0)=0.6$, $P(Y=0)=0.5$. Find
 **The conditional.** $\tfrac{0.3}{0.4}=0.75$.
 :::
 
-::: esercizio The mean delay [base]
+::: esercizio Conditional mean from the table [base]
 With the rain table calculate the mean delay on rainy days and on dry days.
 >>> soluzione
 **With rain.** $\tfrac{10\cdot 0.10+20\cdot 0.15}{0.30}=\tfrac{4}{0.3}\approx 13.3$ minutes.
@@ -154,7 +154,7 @@ With the rain table calculate the mean delay on rainy days and on dry days.
 **Without.** $\tfrac{10\cdot 0.15+20\cdot 0.05}{0.70}=\tfrac{2.5}{0.7}\approx 3.6$ minutes.
 :::
 
-::: esercizio Minimum and maximum [medio]
+::: esercizio Joint distribution of minimum and maximum [medio]
 Two dice are thrown; $A$ is the smaller and $B$ the larger of the scores. What is $P(A=2,B=5)$? And $P(A=3,B=3)$? What is the distribution of $A$ given $B=2$?
 >>> soluzione
 **Different scores.** $(2,5)$ and $(5,2)$: $\tfrac2{36}$.
@@ -164,7 +164,7 @@ Two dice are thrown; $A$ is the smaller and $B$ the larger of the scores. What i
 **Given $B=2$.** The pairs are $(1,2)$, $(2,1)$, $(2,2)$: $A=1$ with probability $\tfrac23$, $A=2$ with $\tfrac13$.
 :::
 
-::: esercizio The second exam [medio]
+::: esercizio Prediction of a second mark [medio]
 In a course the marks of two tests have correlation $0.6$ and the same mean, $24$, and standard deviation, $3$. A student scored $30$ in the first. What mark do we expect in the second, with what standard deviation?
 >>> soluzione
 **In standard deviations.** $\tfrac{30-24}3=2$; the prediction is $0.6\cdot 2=1.2$ standard deviations.
@@ -174,7 +174,7 @@ In a course the marks of two tests have correlation $0.6$ and the same mean, $24
 **The spread.** $3\sqrt{1-0.36}=2.4$. A $27$ in the second test would be entirely ordinary, without the student having stopped studying.
 :::
 
-::: esercizio How many possible tables [avanzato]
+::: esercizio Joints compatible with two marginals [avanzato]
 $X$ and $Y$ equal $0$ or $1$, each with probability $\tfrac12$. Describe all the possible joint tables with a single parameter. Which values are allowed, and what do the extremes correspond to?
 >>> soluzione
 **The parameter.** Let $t=P(X=1,Y=1)$. The margins force the other cells: $P(1,0)=P(0,1)=\tfrac12-t$ and $P(0,0)=t$.
@@ -188,21 +188,21 @@ $X$ and $Y$ equal $0$ or $1$, each with probability $\tfrac12$. Describe all the
 
 ## Did you get it? {#domande}
 
-::: domanda From the shadows to the cloud
+::: domanda Limits of marginal information
 You know the distributions of $X$ and $Y$, separately. What can you obtain?
 ( ) The joint table. | Many tables have the same margins.
 (x) $E(X+Y)$. | The mean of the sum uses only the margins, whatever the link.
 ( ) Whether they are independent. | Independence is read in the cells.
 :::
 
-::: domanda The champion of the year
+::: domanda Exceptional performance and the following season
 An athlete has an extraordinary season and the next one is good, less so than the previous. The simplest explanation?
 ( ) Fame has distracted him. | It is possible, and to claim it we need a comparison with athletes who had similar seasons.
 ( ) He is in decline. | A decline shows over many seasons.
 (x) An extraordinary season also contains luck, which rarely repeats itself. | It is the return towards the mean, expected with any correlation below one.
 :::
 
-::: domanda Rows that look alike
+::: domanda Independence from the normalised rows
 In a joint table all the rows, divided by their own margin, are identical. What does it mean?
 (x) Knowing $X$ is useless for predicting $Y$. | The conditional distribution is the same for every $x$: the variables are independent.
 ( ) $X$ and $Y$ have the same distribution. | The two distributions can be very different.

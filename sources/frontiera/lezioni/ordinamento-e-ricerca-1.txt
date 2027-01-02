@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Cento compiti quasi in ordine ¦ A hundred papers almost in order
+::: problema Ordinamento di un elenco quasi ordinato ¦ Sorting of a nearly sorted list
 Un insegnante raccoglie cento compiti già in ordine alfabetico. Tre studenti consegnano in ritardo e i loro fogli finiscono in fondo. Rimettere a posto tre fogli è questione di un minuto. Un programma che ordina da capo farebbe quasi cinquemila confronti. Come si scrive un metodo che si accorge del lavoro già fatto?
 @ A teacher collects a hundred papers already in alphabetical order. Three students hand in late and their sheets end up at the bottom. Putting three sheets back in place is a matter of a minute. A program that sorts from scratch would make almost five thousand comparisons. How does one write a method that notices the work already done?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Slipping in a card moves the others with a single gesture. In an array each moves by one box, and this is counted too.
 
 # esperimento
-::: previsione Un elenco già a posto ¦ A list already in place
+::: previsione Inserimento su dati già ordinati ¦ Insertion sort on sorted data
 Mille numeri sono **già** in ordine crescente. Quanti confronti fa l'ordinamento per selezione?
 @ A thousand numbers are **already** in increasing order. How many comparisons does selection sort make?
 ( ) Zero.
@@ -82,7 +82,7 @@ Per una fila a caso le inversioni sono in media $\tfrac{n(n-1)}4$. Con un milion
 @ For a random row the inversions are on average $\tfrac{n(n-1)}4$. With a million elements it makes $250$ billion: too many. To go lower the elements must be moved **far** in a single go, and this is what the methods of the following lessons do.
 I due metodi hanno comunque un mestiere. La selezione scrive poco, e conviene quando scrivere è caro. L'inserimento è imbattibile sotto la ventina di elementi e su dati quasi in ordine.
 @ The two methods have a trade all the same. Selection writes little, and pays when writing is expensive. Insertion is unbeatable under twenty elements or so and on almost sorted data.
-::: approfondimento Il metodo che ordina il mondo, e il suo errore ¦ The method that sorts the world, and its mistake
+::: approfondimento Timsort ¦ Timsort
 Nel $2002$ Tim Peters scrisse un ordinamento per Python partendo da un'osservazione: i dati veri contengono tratti già in ordine. Il suo programma cerca questi tratti, allunga i più corti **per inserimento**, e poi li fonde a coppie. Funzionò così bene che passò a Java e ai telefoni Android. Nel $2015$ un gruppo guidato da Stijn de Gouw provò a dimostrare la versione di Java corretta, con l'aiuto di un programma per dimostrazioni. La dimostrazione si fermava sempre nello stesso punto: l'invariante che il codice dichiarava su certe lunghezze era falso, in casi rarissimi. Costruirono un elenco che faceva fallire il metodo più usato del mondo, e proposero la correzione. Tredici anni di prove avevano visto miliardi di ordinamenti riusciti. L'errore lo ha trovato chi cercava di scrivere **perché** funziona.
 @ In $2002$ Tim Peters wrote a sort for Python starting from an observation: real data contain stretches already in order. His program looks for these stretches, lengthens the shorter ones **by insertion**, and then merges them in pairs. It worked so well that it passed to Java and to Android phones. In $2015$ a group led by Stijn de Gouw tried to prove the Java version correct, with the help of a program for proofs. The proof always stopped at the same point: the invariant that the code declared on certain lengths was false, in extremely rare cases. They built a list that made the most used method in the world fail, and proposed the correction. Thirteen years of tests had seen billions of successful sorts. The mistake was found by those who were trying to write **why** it works.
 :::
@@ -96,7 +96,7 @@ Nel $2002$ Tim Peters scrisse un ordinamento per Python partendo da un'osservazi
 @ **The average.** Pair every row with its reverse. Every pair of elements is an inversion in one of the two and in order in the other: together they have $\tfrac{n(n-1)}2$ inversions. On average each has $\tfrac{n(n-1)}4$. $\square$
 
 # esempi
-::: esempio Seguire i due metodi ¦ Following the two methods
+::: esempio Confronti e movimenti di due metodi ¦ Comparisons and moves of two methods
 Ordina $5,2,4,6,1,3$ con entrambi. Conta confronti e movimenti.
 @ Sort $5,2,4,6,1,3$ with both. Count comparisons and moves.
 **Selezione.** Il minimo $1$ si scambia con $5$: $1,2,4,6,5,3$. Poi $2$ resta. $3$ si scambia con $4$: $1,2,3,6,5,4$. $4$ con $6$: $1,2,3,4,5,6$. Tre scambi, e $5+4+3+2+1=15$ confronti.
@@ -106,7 +106,7 @@ Ordina $5,2,4,6,1,3$ con entrambi. Conta confronti e movimenti.
 **I confronti.** Uno per scavalcato, più uno che ferma, tranne per $2$ e $1$, arrivati in testa: $1+2+1+4+4=12$.
 @ **The comparisons.** One for each climbed over, plus one that stops, except for $2$ and $1$, which got to the head: $1+2+1+4+4=12$.
 :::
-::: esempio Quanto si somigliano due classifiche ¦ How similar two rankings are
+::: esempio Distanza fra due classifiche ¦ Distance between two rankings
 Anna ordina cinque film $A,B,C,D,E$. Bruno li ordina $B,A,D,E,C$. Come si misura il loro disaccordo?
 @ Anna ranks five films $A,B,C,D,E$. Bruno ranks them $B,A,D,E,C$. How is their disagreement measured?
 **I numeri.** Al posto dei film di Bruno si scrivono i posti che hanno per Anna: $2,1,4,5,3$.
@@ -179,21 +179,21 @@ La colonna delle caselle e quella delle inversioni sono uguali, come dimostrato.
 @ The column of the boxes and that of the inversions are equal, as proved. With three elements out of place insertion does a hundredth of the work.
 
 # errori
-::: errore Credere che un metodo sia lento e basta ¦ Believing that a method is simply slow
+::: errore Caso peggiore esteso a ogni ingresso ¦ Worst case extended to every input
 «L'inserimento è quadratico» descrive il caso medio e il peggiore. Su dati quasi in ordine è lineare, e nelle librerie vere ordina i tratti corti dentro i metodi veloci.
 @ "Insertion is quadratic" describes the average and the worst case. On almost sorted data it is linear, and in real libraries it sorts the short stretches inside the fast methods.
 :::
-::: errore Contare soltanto i confronti ¦ Counting only the comparisons
+::: errore Costo limitato ai confronti ¦ Cost limited to comparisons
 Se ogni elemento è un oggetto pesante, spostarlo costa più che confrontarlo. La selezione fa al più $n-1$ scambi, e su certi dati è la scelta giusta. Prima di contare si decide che cosa costa.
 @ If every element is a heavy object, moving it costs more than comparing it. Selection makes at most $n-1$ exchanges, and on certain data it is the right choice. Before counting we decide what costs.
 :::
-::: errore Ordinare per trovare il minimo ¦ Sorting to find the minimum
+::: errore Ordinamento completo per il solo minimo ¦ Full sorting for the minimum alone
 Per il minimo basta una passata, $n-1$ confronti. Si ordina quando l'ordine servirà più volte, o quando si vuole tutto l'elenco.
 @ For the minimum one pass is enough, $n-1$ comparisons. We sort when the order will be needed several times, or when we want the whole list.
 :::
 
 # esercizi
-::: esercizio Quattro carte ¦ Four cards [base]
+::: esercizio Traccia di un ordinamento per inserimento ¦ Trace of an insertion sort [base]
 Ordina $3,1,4,2$ per inserimento, scrivendo la fila dopo ogni carta. Quante caselle in tutto? Elenca le inversioni e controlla.
 @ Sort $3,1,4,2$ by insertion, writing the row after every card. How many boxes in all? List the inversions and check.
 >>> soluzione
@@ -203,7 +203,7 @@ Ordina $3,1,4,2$ per inserimento, scrivendo la fila dopo ogni carta. Quante case
 **Le inversioni.** $(3,1)$, $(3,2)$, $(4,2)$: tre, come le caselle.
 @ **The inversions.** $(3,1)$, $(3,2)$, $(4,2)$: three, like the boxes.
 :::
-::: esercizio I cento compiti ¦ The hundred papers [base]
+::: esercizio Costo dell'aggiunta di pochi elementi ¦ Cost of adding a few elements [base]
 Un elenco di $100$ nomi è ordinato, e in fondo se ne aggiungono $3$. Quanti confronti fa al più l'inserimento? E la selezione, sui $103$?
 @ A list of $100$ names is sorted, and $3$ are added at the end. How many comparisons does insertion make at most? And selection, on the $103$?
 >>> soluzione
@@ -213,7 +213,7 @@ Un elenco di $100$ nomi è ordinato, e in fondo se ne aggiungono $3$. Quanti con
 **Selezione.** $\tfrac{103\cdot102}2=5253$, in ogni caso.
 @ **Selection.** $\tfrac{103\cdot102}2=5253$, in any case.
 :::
-::: esercizio Nessuno è lontano da casa ¦ Nobody is far from home [medio]
+::: esercizio Elementi vicini alla posizione finale ¦ Elements close to their final position [medio]
 In una fila ogni elemento dista al più $1$ posto da quello che avrà alla fine. Quante inversioni ci sono al massimo? Quanto lavora l'inserimento? Che forma hanno queste file?
 @ In a row every element is at most $1$ place away from the one it will have at the end. How many inversions are there at most? How much does insertion work? What shape do these rows have?
 >>> soluzione
@@ -226,7 +226,7 @@ In una fila ogni elemento dista al più $1$ posto da quello che avrà alla fine.
 **Il lavoro.** Al più $\tfrac n2+n-1$ confronti: lineare. È il caso dei dati che arrivano da una rete con piccoli ritardi.
 @ **The work.** At most $\tfrac n2+n-1$ comparisons: linear. It is the case of data that arrive from a network with small delays.
 :::
-::: esercizio Saltare invece di camminare ¦ Jumping instead of walking [medio]
+::: esercizio Inserimento con ricerca binaria ¦ Insertion with binary search [medio]
 Per trovare il posto di $v_k$ nella parte già ordinata si può usare la ricerca per metà. Quanti confronti servono in tutto con $n=1000$, al più? Che cosa resta quadratico?
 @ To find the place of $v_k$ in the part already sorted we can use the search by halves. How many comparisons are needed in all with $n=1000$, at most? What stays quadratic?
 >>> soluzione
@@ -239,7 +239,7 @@ Per trovare il posto di $v_k$ nella parte già ordinata si può usare la ricerca
 **Quando conviene.** Se confrontare è caro e spostare quasi gratis, per esempio lunghi testi di cui si spostano soltanto gli indirizzi.
 @ **When it pays.** If comparing is expensive and moving almost free, for example long texts of which only the addresses are moved.
 :::
-::: esercizio Il minimo degli scambi ¦ The minimum of exchanges [avanzato]
+::: esercizio Scambi minimi e cicli di una permutazione ¦ Minimum swaps and cycles of a permutation [avanzato]
 Ora si possono scambiare due elementi **qualunque**. Disegna una freccia da ogni posto al posto in cui deve andare il suo elemento: si formano dei cicli. Dimostra che servono almeno $n-c$ scambi, dove $c$ è il numero di cicli, contando anche quelli di un solo posto, e che bastano. Quanti per $3,1,2,5,4$?
 @ Now any two elements **whatever** can be exchanged. Draw an arrow from every place to the place where its element must go: cycles are formed. Prove that at least $n-c$ exchanges are needed, where $c$ is the number of cycles, counting also those of a single place, and that they are enough. How many for $3,1,2,5,4$?
 >>> soluzione
@@ -254,7 +254,7 @@ Ora si possono scambiare due elementi **qualunque**. Disegna una freccia da ogni
 :::
 
 # domande
-::: domanda Quale metodo si accorge dell'ordine ¦ Which method notices the order
+::: domanda Scelta del metodo per dati quasi ordinati ¦ Choice of the method for nearly sorted data
 Un file con un milione di righe è già ordinato, tranne due righe vicine scambiate. Quale metodo finisce in circa un milione di confronti?
 @ A file with a million lines is already sorted, except for two neighbouring lines exchanged. Which method ends in about a million comparisons?
 ( ) La selezione. | Ne fa cinquecento miliardi, in ogni caso.
@@ -264,7 +264,7 @@ Un file con un milione di righe è già ordinato, tranne due righe vicine scambi
 (x) L'inserimento. | $I=1$: i confronti sono al più $n$.
 @ Insertion. | $I=1$: the comparisons are at most $n$.
 :::
-::: domanda Il massimo disordine ¦ The greatest disorder
+::: domanda Massimo numero di inversioni ¦ Maximum number of inversions
 Quante inversioni ha la fila $5,4,3,2,1$?
 @ How many inversions does the row $5,4,3,2,1$ have?
 ( ) $5$. | Uno per elemento sarebbe troppo poco.
@@ -274,7 +274,7 @@ Quante inversioni ha la fila $5,4,3,2,1$?
 (x) $10$. | Tutte le coppie: $\tfrac{5\cdot4}2$.
 @ $10$. | All the pairs: $\tfrac{5\cdot4}2$.
 :::
-::: domanda Perché i vicini sono un limite ¦ Why neighbours are a limit
+::: domanda Limite degli scambi fra elementi adiacenti ¦ Limit of swaps between adjacent elements
 Perché un metodo che scambia soltanto elementi vicini è lento su dati a caso?
 @ Why is a method that exchanges only neighbouring elements slow on random data?
 (x) Perché ogni scambio toglie al più un'inversione. | E in media ce ne sono $\tfrac{n(n-1)}4$.

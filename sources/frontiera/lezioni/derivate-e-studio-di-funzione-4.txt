@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La lattina che costa meno ¦ The cheapest can
+::: problema Superficie minima a volume assegnato ¦ Minimum surface for a given volume
 Una lattina deve contenere $330$ millilitri. Si può fare alta e stretta oppure bassa e larga. Quale forma usa meno metallo?
 @ A can must hold $330$ millilitres. It can be made tall and narrow or short and wide. Which shape uses the least metal?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A person's step is more or less always the same length. For a program the length of the step is a choice, and getting it wrong can make it bounce from one side to the other.
 
 # esperimento
-::: previsione Passi troppo lunghi ¦ Steps that are too long
+::: previsione Discesa con passo eccessivo ¦ Descent with an excessive step
 Si cerca il minimo di $f(x)=(x-1)^2$ partendo da $x=3$, con la regola $x\leftarrow x-\eta f'(x)$. Che cosa accade con $\eta=1{,}05$?
 @ We look for the minimum of $f(x)=(x-1)^2$ starting from $x=3$, with the rule $x\leftarrow x-\eta f'(x)$. What happens with $\eta=1.05$?
 ( ) Si arriva al minimo più in fretta.
@@ -84,7 +84,7 @@ $$\parte{n}{x_{n+1}}=\parte{x}{x_n}-\frac{\parte{f}{f(x_n)}}{\parte{p}{f'(x_n)}}
 @ | Newton | $f$ and $f'$ | the correct digits double | starts far away and escapes |
 | discesa | $f'$ | errore ridotto di un fattore fisso | passo troppo lungo, valle sbagliata |
 @ | descent | $f'$ | error reduced by a fixed factor | step too long, wrong valley |
-::: approfondimento Come impara una rete ¦ How a network learns
+::: approfondimento Discesa del gradiente nelle reti neurali ¦ Gradient descent in neural networks
 Una rete neurale ha una funzione di perdita $L$ che dipende da milioni o miliardi di parametri, e l'addestramento è una discesa: si calcola la derivata di $L$ rispetto a ciascun parametro con la retropropagazione, si fa un passo nella direzione che scende, si ricomincia. La derivata esatta richiederebbe di guardare tutti i dati; se ne usa un piccolo gruppo estratto a caso, che dà una pendenza approssimata e quasi gratis. Il rumore introdotto si è rivelato utile, perché aiuta a uscire dalle conche poco profonde. La scelta di $\eta$, detta *learning rate*, resta la più delicata: troppo piccola e si aspetta per settimane, troppo grande e la perdita esplode in pochi passi. Il comportamento osservato in questa lezione con $(x-1)^2$ è lo stesso, un parametro alla volta.
 @ A neural network has a loss function $L$ that depends on millions or billions of parameters, and training is a descent: we calculate the derivative of $L$ with respect to each parameter by backpropagation, take a step in the direction that goes down, start again. The exact derivative would require looking at all the data; we use a small group drawn at random, which gives an approximate slope almost for free. The noise introduced has proved useful, because it helps to leave shallow hollows. The choice of $\eta$, called the *learning rate*, remains the most delicate: too small and we wait for weeks, too large and the loss blows up in a few steps. The behaviour observed in this lesson with $(x-1)^2$ is the same, one parameter at a time.
 :::
@@ -96,7 +96,7 @@ Una rete neurale ha una funzione di perdita $L$ che dipende da milioni o miliard
 @ **Descent converges for small steps.** Let $0<m\le f''\le M$, and $c$ the minimum. By the mean value theorem $f'(x)=f''(\xi)(x-c)$, hence $x_{n+1}-c=(1-\eta f''(\xi))(x_n-c)$. If $0<\eta<\tfrac2M$ the factor has absolute value less than $1$, uniformly: the map is a contraction. $\square$
 
 # esempi
-::: esempio La lattina ¦ The can
+::: esempio Proporzioni ottimali di un cilindro ¦ Optimal proportions of a cylinder
 Rendere minima la superficie di un cilindro di volume $V=330$ cm³.
 @ Minimise the surface of a cylinder of volume $V=330$ cm³.
 **Una variabile sola.** $h=\tfrac V{\pi r^2}$, quindi $S(r)=2\pi r^2+2\pi r h=2\pi r^2+\tfrac{2V}r$.
@@ -106,7 +106,7 @@ Rendere minima la superficie di un cilindro di volume $V=330$ cm³.
 **La forma.** $h=\tfrac V{\pi r^2}=2r\approx7{,}49$ cm: altezza uguale al diametro. $S\approx264{,}4$ cm². Le lattine vere sono più alte: con $r=3{,}3$ cm si usa soltanto l'$1{,}5\%$ in più.
 @ **The shape.** $h=\tfrac V{\pi r^2}=2r\approx7.49$ cm: height equal to diameter. $S\approx264.4$ cm². Real cans are taller: with $r=3.3$ cm only $1.5\%$ more is used.
 :::
-::: esempio Il prezzo giusto ¦ The right price
+::: esempio Prezzo di massimo profitto ¦ Price of maximum profit
 A prezzo $p$ si vendono $1000-20p$ copie di un manuale; ognuna costa $10$ euro. Quale prezzo rende di più?
 @ At price $p$, $1000-20p$ copies of a manual are sold; each costs $10$ euros. Which price earns the most?
 **Il guadagno.** $G(p)=(p-10)(1000-20p)=-20p^2+1200p-10\,000$.
@@ -116,7 +116,7 @@ A prezzo $p$ si vendono $1000-20p$ copie di un manuale; ognuna costa $10$ euro. 
 **L'equilibrio.** In quel punto un euro in più guadagna $400$ euro sulle copie vendute e ne perde $20\cdot20=400$ sulle copie mancate.
 @ **The balance.** At that point one more euro earns $400$ euros on the copies sold and loses $20\cdot20=400$ on the copies not sold.
 :::
-::: esempio Quanto pesa un errore sul raggio ¦ How much an error on the radius weighs
+::: esempio Errore sul volume di una sfera ¦ Error on the volume of a sphere
 Una sfera ha raggio $5{,}0\pm0{,}1$ cm. Con quale errore si conosce il volume?
 @ A sphere has radius $5.0\pm0.1$ cm. With what error do we know the volume?
 **La derivata.** $V=\tfrac43\pi r^3$, $V'=4\pi r^2\approx314$ cm².
@@ -154,21 +154,21 @@ Newton arriva alla precisione della macchina in cinque passi. La discesa procede
 @ Newton reaches machine precision in five steps. Descent proceeds steadily, and pays for using less information: with millions of parameters that thrift becomes its merit.
 
 # errori
-::: errore Ottimizzare la quantità sbagliata ¦ Optimising the wrong quantity
+::: errore Funzione obiettivo errata ¦ Wrong objective function
 Il prezzo che rende massimo l'incasso, $25$ euro, è diverso da quello che rende massimo il guadagno, $30$. Prima della derivata va deciso che cosa conta.
 @ The price that maximises revenue, $25$ euros, differs from the one that maximises profit, $30$. Before the derivative we must decide what counts.
 :::
-::: errore Dimenticare il dominio ¦ Forgetting the domain
+::: errore Vincoli del dominio trascurati ¦ Neglected domain constraints
 Un raggio negativo, metà di una persona, un prezzo a cui si vendono $-50$ copie: la formula li accetta, il problema no. Il massimo può trovarsi sul bordo dei valori permessi.
 @ A negative radius, half a person, a price at which $-50$ copies are sold: the formula accepts them, the problem does not. The maximum can lie on the border of the allowed values.
 :::
-::: errore Lanciare Newton da un punto qualunque ¦ Launching Newton from any point
+::: errore Metodo di Newton da un punto arbitrario ¦ Newton's method from an arbitrary point
 Per $\arctan x=0$, partendo da $1{,}5$, il metodo salta a $-1{,}69$, poi a $2{,}32$, poi a $-5{,}11$, e scappa. Si parte vicino, magari dopo qualche passo di bisezione.
 @ For $\arctan x=0$, starting from $1.5$, the method jumps to $-1.69$, then to $2.32$, then to $-5.11$, and escapes. We start close by, perhaps after a few bisection steps.
 :::
 
 # esercizi
-::: esercizio Un recinto lungo il fiume ¦ A fence along the river [base]
+::: esercizio Recinto rettangolare di area massima ¦ Rectangular enclosure of maximum area [base]
 Con $200$ m di rete si recinta un terreno rettangolare lungo un fiume, che fa da quarto lato. Quale forma ha l'area massima?
 @ With $200$ m of netting we fence a rectangular plot along a river, which acts as the fourth side. Which shape has the greatest area?
 >>> soluzione
@@ -178,7 +178,7 @@ Con $200$ m di rete si recinta un terreno rettangolare lungo un fiume, che fa da
 **L'ottimo.** $200-4x=0$: $x=50$, il lato lungo il fiume $100$, area $5000$ m². Metà della rete va al lato lungo.
 @ **The optimum.** $200-4x=0$: $x=50$, the side along the river $100$, area $5000$ m². Half of the netting goes to the long side.
 :::
-::: esercizio Un passo di Newton ¦ One Newton step [base]
+::: esercizio Metodo di Newton per la radice quadrata ¦ Newton's method for the square root [base]
 Scrivi il metodo di Newton per $x^2-a=0$. Che cosa riconosci? Fai due passi per $a=10$ da $x_0=3$.
 @ Write Newton's method for $x^2-a=0$. What do you recognise? Take two steps for $a=10$ from $x_0=3$.
 >>> soluzione
@@ -188,7 +188,7 @@ Scrivi il metodo di Newton per $x^2-a=0$. Che cosa riconosci? Fai due passi per 
 **I passi.** $3{,}16667$; $3{,}162281$. Il valore vero è $3{,}162278$.
 @ **The steps.** $3.16667$; $3.162281$. The true value is $3.162278$.
 :::
-::: esercizio Il punto più vicino ¦ The nearest point [medio]
+::: esercizio Distanza minima da una parabola ¦ Minimum distance from a parabola [medio]
 Quale punto della parabola $y=x^2$ è più vicino a $(0,2)$? Perché il vertice è una risposta sbagliata?
 @ Which point of the parabola $y=x^2$ is nearest to $(0,2)$? Why is the vertex a wrong answer?
 >>> soluzione
@@ -201,7 +201,7 @@ Quale punto della parabola $y=x^2$ è più vicino a $(0,2)$? Perché il vertice 
 **Il confronto.** $D(0)=4$, $D(\pm\sqrt{1{,}5})=1{,}75$: distanza $1{,}32$. Il vertice è un massimo locale della distanza.
 @ **The comparison.** $D(0)=4$, $D(\pm\sqrt{1.5})=1.75$: distance $1.32$. The vertex is a local maximum of the distance.
 :::
-::: esercizio Il passo della discesa ¦ The step of descent [medio]
+::: esercizio Condizione di convergenza sul passo ¦ Convergence condition on the step [medio]
 Per $f(x)=5x^2$ con la regola $x\leftarrow x-\eta f'(x)$: per quali $\eta$ si converge? Qual è il migliore? Se la funzione fosse $5x^2$ in una direzione e $\tfrac12y^2$ in un'altra, con lo stesso $\eta$, che cosa accadrebbe?
 @ For $f(x)=5x^2$ with the rule $x\leftarrow x-\eta f'(x)$: for which $\eta$ do we converge? Which is the best? If the function were $5x^2$ in one direction and $\tfrac12y^2$ in another, with the same $\eta$, what would happen?
 >>> soluzione
@@ -214,7 +214,7 @@ Per $f(x)=5x^2$ con la regola $x\leftarrow x-\eta f'(x)$: per quali $\eta$ si co
 **La lettura.** La direzione ripida limita il passo, quella dolce detta l'attesa. È la difficoltà principale nell'addestrare modelli con molti parametri.
 @ **The reading.** The steep direction limits the step, the gentle one dictates the wait. It is the main difficulty in training models with many parameters.
 :::
-::: esercizio Riflessione e rifrazione ¦ Reflection and refraction [avanzato]
+::: esercizio Legge di Snell dal tempo minimo ¦ Snell's law from least time [avanzato]
 La luce va da un punto nell'aria a uno nell'acqua per la strada più rapida. Le velocità sono $v_1$ e $v_2$. Dimostra che nel punto in cui attraversa la superficie $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
 @ Light goes from a point in air to one in water by the fastest road. The speeds are $v_1$ and $v_2$. Prove that at the point where it crosses the surface $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
 >>> soluzione
@@ -232,7 +232,7 @@ La luce va da un punto nell'aria a uno nell'acqua per la strada più rapida. Le 
 :::
 
 # domande
-::: domanda Vicino all'ottimo ¦ Near the optimum
+::: domanda Insensibilità vicino all'ottimo ¦ Insensitivity near the optimum
 Il raggio migliore è $3{,}745$ cm e si usa $3{,}7$. Perché la superficie resta quasi uguale?
 @ The best radius is $3.745$ cm and $3.7$ is used. Why does the surface stay almost the same?
 ( ) Perché $3{,}7$ è un arrotondamento corretto. | Lo stesso arrotondamento lontano dall'ottimo costerebbe molto di più.
@@ -242,7 +242,7 @@ Il raggio migliore è $3{,}745$ cm e si usa $3{,}7$. Perché la superficie resta
 ( ) Perché il volume è fisso. | Il volume è fisso per ogni raggio.
 @ Because the volume is fixed. | The volume is fixed for every radius.
 :::
-::: domanda Errore relativo ¦ Relative error
+::: domanda Errore relativo di una potenza ¦ Relative error of a power
 L'energia cinetica dipende dal quadrato della velocità. Se la velocità è nota al $3\%$, l'energia è nota a circa:
 @ Kinetic energy depends on the square of speed. If the speed is known to $3\%$, the energy is known to about:
 ( ) $3\%$ | Varrebbe per una dipendenza proporzionale.
@@ -252,7 +252,7 @@ L'energia cinetica dipende dal quadrato della velocità. Se la velocità è nota
 (x) $6\%$ | L'errore relativo si moltiplica per l'esponente $2$.
 @ $6\%$ | The relative error is multiplied by the exponent $2$.
 :::
-::: domanda Che cosa trova la discesa ¦ What descent finds
+::: domanda Limiti della discesa del gradiente ¦ Limits of gradient descent
 La discesa del gradiente con passi piccoli si ferma in un punto. Quel punto è di sicuro:
 @ Gradient descent with small steps stops at a point. That point is certainly:
 (x) Un punto dove la derivata è quasi zero. | Di solito un minimo locale; se la funzione è convessa, il minimo assoluto.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un foglio che si contraddice ¦ A sheet that contradicts itself
+::: problema Ridondanza e anomalie di aggiornamento ¦ Redundancy and update anomalies
 La segreteria di una scuola tiene gli esami in un foglio unico: matricola, nome, corso, aula, voto. L'aula di fisica cambia, e qualcuno corregge la riga che ha davanti. Le altre duecento restano com'erano. Per un corso appena istituito, ancora senza esami, il posto manca. Si cancella l'unico esame di un corso, e con lui scompare l'aula. I dati erano tutti giusti. Che cosa era sbagliato?
 @ A school office keeps the exams in a single sheet: id, name, course, room, grade. The physics room changes, and somebody corrects the row in front of them. The other two hundred stay as they were. A newly created course, still without exams, has no place. The only exam of a course is deleted, and with it the room disappears. The data were all right. What was wrong?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ An address book is consulted by hand. Split tables must be put together again at every question, and putting together costs: at times one chooses to repeat a datum on purpose, knowing it will have to be kept up to date.
 
 # esperimento
-::: previsione Quali colonne bastano ¦ Which columns are enough
+::: previsione Chiusura e chiavi ¦ Closure and keys
 Si sa che la matricola determina il nome, il corso determina l'aula, e matricola e corso insieme determinano il voto. Quale gruppo di colonne basta a individuare una riga intera?
 @ We know that the id determines the name, the course determines the room, and id and course together determine the grade. Which group of columns is enough to identify a whole row?
 ( ) La matricola.
@@ -85,7 +85,7 @@ $$\parte{s}{\text{⟦matricola¦id⟧}\to\text{⟦nome¦name⟧}}\qquad\parte{c}
 :::
 Le tabelle nascono di solito prima, da un disegno delle **cose** e dei loro **legami**. Studenti e corsi sono cose, e ognuna diventa una tabella. Un legame «uno a molti», come un reparto con i suoi dipendenti, diventa una colonna dalla parte dei molti. Un legame «molti a molti», come studenti e corsi, diventa una tabella propria con le due chiavi, ed è lì che si scrivono le informazioni del legame.
 @ Tables are usually born earlier, from a drawing of the **things** and their **relationships**. Students and courses are things, and each becomes a table. A "one to many" relationship, such as a department with its employees, becomes a column on the side of the many. A "many to many" relationship, such as students and courses, becomes a table of its own with the two keys, and it is there that the information about the relationship is written.
-::: approfondimento Quando la forma perfetta costa qualcosa ¦ When the perfect shape costs something
+::: approfondimento Forma di Boyce-Codd e dipendenze perdute ¦ Boyce-Codd form and lost dependencies
 Una tabella dice quale insegnante di quale corso segue ciascuno studente. Ogni insegnante tiene un corso solo, quindi «insegnante $\to$ corso». E uno studente ha un insegnante per corso, quindi «studente, corso $\to$ insegnante». La prima freccia viola la forma normale. Dividendo in (insegnante, corso) e (studente, insegnante) le ripetizioni spariscono, e però la **seconda** regola sfugge al controllo di una tabella sola, e nulla impedisce di assegnare a uno studente due insegnanti di fisica. Esiste una forma un po' più permissiva, la **terza**, che tollera frecce dirette verso colonne di qualche chiave: si può sempre raggiungere conservando ogni regola dentro una tabella. La scelta fra le due è fra zero ripetizioni e zero controlli incrociati.
 @ A table says which teacher of which course each student follows. Every teacher gives one course only, hence "teacher $\to$ course". And a student has one teacher per course, hence "student, course $\to$ teacher". The first arrow violates the normal form. Splitting into (teacher, course) and (student, teacher) the repetitions disappear, and yet the **second** rule can no longer be checked in a single table: nothing prevents assigning two physics teachers to a student. There is a slightly more permissive form, the **third**, which tolerates arrows pointing at columns of some key: it can always be reached keeping every rule within a table. The choice between the two is between zero repetitions and zero cross checks.
 :::
@@ -99,7 +99,7 @@ Senza la dipendenza la riunione può **inventare** righe. Con studente, sport, l
 @ Without the dependency the join can **invent** rows. With student, sport, language, splitting into (student, sport) and (student, language), whoever practises two sports and studies two languages comes back with four rows. If the rows were two, two are false.
 
 # esempi
-::: esempio Trovare chiavi e difetti ¦ Finding keys and flaws
+::: esempio Normalizzazione di una biblioteca ¦ Normalisation of a library
 Una biblioteca annota: codice del libro, titolo, editore, città dell'editore, lettore, data del prestito. Valgono codice $\to$ titolo, editore; editore $\to$ città; codice, data $\to$ lettore. Trova la chiave e dividi.
 @ A library notes: code of the book, title, publisher, city of the publisher, reader, date of the loan. The following hold: code $\to$ title, publisher; publisher $\to$ city; code, date $\to$ reader. Find the key and split.
 **La chiave.** Codice e data: danno titolo ed editore, poi la città, poi il lettore. Nessuna freccia arriva a codice o data, quindi ogni chiave li contiene: è l'unica.
@@ -109,7 +109,7 @@ Una biblioteca annota: codice del libro, titolo, editore, città dell'editore, l
 **La divisione.** Editori (editore, città). Libri (codice, titolo, editore). Prestiti (codice, data, lettore). Tre fatti diversi, tre tabelle.
 @ **The splitting.** Publishers (publisher, city). Books (code, title, publisher). Loans (code, date, reader). Three different facts, three tables.
 :::
-::: esempio Le regole affidate alla macchina ¦ The rules entrusted to the machine
+::: esempio Vincoli dichiarati nelle tabelle ¦ Constraints declared in the tables
 Le chiavi dichiarate diventano controlli automatici. Le tre tabelle degli esami, con una riga giusta e tre sbagliate.
 @ Declared keys become automatic checks. The three tables of the exams, with one right row and three wrong ones.
 :::
@@ -185,21 +185,21 @@ L'ultima riga è il caso dell'approfondimento, con $S$ studente, $C$ corso, $I$ 
 @ The last line is the case of the box above, with $S$ student, $C$ course, $I$ instructor: two keys, and a splitting in which the rule $SC\to I$ stays astride two tables.
 
 # errori
-::: errore Leggere le dipendenze dai dati presenti ¦ Reading the dependencies from the data at hand
+::: errore Dipendenze dedotte dai dati presenti ¦ Dependencies inferred from present data
 In un elenco di dieci persone nessun cognome si ripete, e si conclude che il cognome determina la persona. All'undicesima il programma si rompe. Le dipendenze si chiedono a chi conosce la materia; i dati possono soltanto smentirle.
 @ In a list of ten people no surname is repeated, and one concludes that the surname determines the person. At the eleventh the program breaks. The dependencies are asked of whoever knows the subject; the data can only refute them.
 :::
-::: errore Mettere un elenco in una casella ¦ Putting a list in a box
+::: errore Elenco in una sola casella ¦ List in a single cell
 Una colonna `corsi` con dentro «fisica, logica» impedisce di cercare, contare e collegare. Un legame con molti elementi vuole una tabella propria, con una riga per ciascuno.
 @ A column `courses` containing "physics, logic" prevents searching, counting and linking. A relationship with many elements wants a table of its own, with one row for each.
 :::
-::: errore Usare come chiave qualcosa che cambia ¦ Using as a key something that changes
+::: errore Chiave soggetta a modifiche ¦ Key subject to change
 Un indirizzo di posta o un numero di telefono sembrano unici. Quando cambiano bisogna correggere tutti i rimandi. Un codice privo di significato resta valido per sempre.
 @ An e-mail address or a telephone number seem unique. When they change all the references must be corrected. A code without meaning stays valid for ever.
 :::
 
 # esercizi
-::: esercizio Calcolare chiusure ¦ Calculating closures [base]
+::: esercizio Calcolo di chiusure e chiavi ¦ Computation of closures and keys [base]
 Con $A\to B$, $\;BC\to D$, $\;D\to E$, trova $A^+$, $\;AC^+$ e tutte le chiavi di $ABCDE$.
 @ With $A\to B$, $\;BC\to D$, $\;D\to E$, find $A^+$, $\;AC^+$ and all the keys of $ABCDE$.
 >>> soluzione
@@ -209,7 +209,7 @@ Con $A\to B$, $\;BC\to D$, $\;D\to E$, trova $A^+$, $\;AC^+$ e tutte le chiavi d
 **Le chiavi.** Nessuna freccia arriva ad $A$ o a $C$: ogni chiave li contiene, e insieme bastano. L'unica è $AC$.
 @ **The keys.** No arrow reaches $A$ or $C$: every key contains them, and together they are enough. The only one is $AC$.
 :::
-::: esercizio Riconoscere la ripetizione ¦ Recognising the repetition [base]
+::: esercizio Dipendenza che causa una ripetizione ¦ Dependency causing a repetition [base]
 Una tabella ha CAP, città, via, numero, abitante. Con le regole CAP $\to$ città, e via, numero, CAP $\to$ abitante, quale fatto si ripete? Come si divide?
 @ A table has postcode, city, street, number, inhabitant. With the rules postcode $\to$ city, and street, number, postcode $\to$ inhabitant, which fact is repeated? How is it split?
 >>> soluzione
@@ -219,7 +219,7 @@ Una tabella ha CAP, città, via, numero, abitante. Con le regole CAP $\to$ citt�
 **La divisione.** (CAP, città) e (CAP, via, numero, abitante).
 @ **The splitting.** (postcode, city) and (postcode, street, number, inhabitant).
 :::
-::: esercizio Dal racconto alle tabelle ¦ From the story to the tables [medio]
+::: esercizio Progetto delle tabelle di un cinema ¦ Design of the tables of a cinema [medio]
 Un cinema ha sale con un numero di posti, film con titolo e durata, proiezioni di un film in una sala a una certa ora, e biglietti per una proiezione, ciascuno con un posto. Quali tabelle, chiavi e rimandi servono? Come si vieta di vendere due volte lo stesso posto?
 @ A cinema has halls with a number of seats, films with title and length, screenings of a film in a hall at a certain time, and tickets for a screening, each with a seat. Which tables, keys and references are needed? How is selling the same seat twice prevented?
 >>> soluzione
@@ -232,7 +232,7 @@ Un cinema ha sale con un numero di posti, film con titolo e durata, proiezioni d
 **Il divieto.** La chiave dei biglietti è la coppia proiezione e posto: una seconda vendita viene respinta. Allo stesso modo, sala e ora insieme vanno dichiarate uniche fra le proiezioni.
 @ **The prohibition.** The key of the tickets is the pair screening and seat: a second sale is rejected. In the same way, hall and time together must be declared unique among the screenings.
 :::
-::: esercizio Una divisione che mente ¦ A split that lies [medio]
+::: esercizio Scomposizione con perdita ¦ Lossy decomposition [medio]
 La tabella (studente, sport, lingua) contiene (Ada, vela, inglese) e (Ada, nuoto, greco). La si divide in (studente, sport) e (studente, lingua). Che cosa si ottiene riunendole? In quale situazione reale la divisione sarebbe invece corretta?
 @ The table (student, sport, language) contains (Ada, sailing, English) and (Ada, swimming, Greek). It is split into (student, sport) and (student, language). What do we get putting them together again? In which real situation would the split instead be correct?
 >>> soluzione
@@ -242,7 +242,7 @@ La tabella (studente, sport, lingua) contiene (Ada, vela, inglese) e (Ada, nuoto
 **Quando è corretta.** Se sport e lingue sono fatti **indipendenti**, e la riga unica voleva dire soltanto «Ada pratica questo e studia quello». Allora la tabella di partenza avrebbe dovuto contenere tutte e quattro le combinazioni, e la divisione toglie la ripetizione. Se invece la riga voleva dire «Ada fa vela con un allenatore inglese», i due valori vanno tenuti insieme.
 @ **When it is correct.** If sports and languages are **independent** facts, and the single row meant only "Ada practises this and studies that". Then the initial table should have contained all four combinations, and the split removes the repetition. If instead the row meant "Ada sails with an English coach", the two values must be kept together.
 :::
-::: esercizio Tabelle di due colonne ¦ Tables with two columns [avanzato]
+::: esercizio Forma normale delle tabelle binarie ¦ Normal form of binary tables [avanzato]
 Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Codd, qualunque siano le dipendenze. Deduci che il metodo di divisione termina sempre. Perché allora non dividere tutto in tabelle di due colonne?
 @ Prove that every table with only two columns is in Boyce–Codd normal form, whatever the dependencies. Deduce that the splitting method always ends. Why then not split everything into two-column tables?
 >>> soluzione
@@ -257,7 +257,7 @@ Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Co
 :::
 
 # domande
-::: domanda Che cos'è una dipendenza ¦ What a dependency is
+::: domanda Significato di una dipendenza funzionale ¦ Meaning of a functional dependency
 In una tabella vale corso $\to$ aula. Che cosa si può dire?
 @ In a table course $\to$ room holds. What can be said?
 ( ) Il corso è una chiave della tabella. | Lo è soltanto se determina tutte le colonne.
@@ -267,7 +267,7 @@ In una tabella vale corso $\to$ aula. Che cosa si può dire?
 ( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
 @ Every room hosts one course only. | It would be the opposite arrow.
 :::
-::: domanda Il sintomo ¦ The symptom
+::: domanda Indizi di una tabella da dividere ¦ Signs of a table to be split
 Quale segnale indica che una tabella andrebbe divisa?
 @ Which signal indicates that a table should be split?
 (x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
@@ -277,7 +277,7 @@ Quale segnale indica che una tabella andrebbe divisa?
 ( ) Ha milioni di righe. | La quantità riguarda gli indici e i dischi.
 @ It has millions of rows. | Quantity concerns indexes and disks.
 :::
-::: domanda Molti a molti ¦ Many to many
+::: domanda Relazione molti a molti ¦ Many-to-many relationship
 Un attore recita in molti film, un film ha molti attori. Dove si scrive il nome del personaggio?
 @ An actor plays in many films, a film has many actors. Where is the name of the character written?
 ( ) Nella tabella degli attori. | Un attore ha un personaggio diverso per ogni film.

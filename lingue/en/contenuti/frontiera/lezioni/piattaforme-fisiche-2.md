@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Too many equal steps
+::: problema Equidistant levels and selectivity
 A coil and a capacitor form a circuit that oscillates, like a spring. Cooled to twenty millikelvin it has well-separated energy levels, $5$ gigahertz each. The lowest could be $\ket0$, the next $\ket1$. You send the pulse that takes $\ket0$ to $\ket1$. What happens to whatever was already in $\ket1$?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory on the left is the well with its levels, on the right the error of a pulse that should take $\ket0$ to $\ket1$, as the duration varies. In yellow the part that escapes to $\ket2$.
 
-::: previsione A pulse that is too short
+::: previsione Spectral width of a short pulse
 The two steps differ by $287$ megahertz. What part of the state does a pulse of $5$ nanoseconds send to $\ket2$?
 ( ) None: the frequency is that of the first step.
 (x) About six per cent.
@@ -101,7 +101,7 @@ With $|\alpha|=287$ megahertz, $\tfrac1{|\alpha|}\approx3.5$ nanoseconds, and re
 
 **Tuning, joining, reading.** Two junctions in parallel form a loop, and a small magnetic field changes $E_J$: the frequency becomes a knob. Two neighbouring transmons, brought for an instant to the same frequency, exchange the excitation, and from that a [controlled gate](unit:porte-a-piu-qubit-1) is born. To read one uses a resonator beside the qubit: its note shifts a little depending on whether the qubit is in $\ket0$ or in $\ket1$, and a microwave crossing it brings back the answer in half a microsecond.
 
-::: approfondimento A circuit worth a Nobel
+::: approfondimento Macroscopic quantum tunnelling
 Between $1984$ and $1985$, in Berkeley, John Clarke, Michel Devoret and John Martinis cooled a junction and studied it as if it were an atom. They found that it escaped from its well by passing **through** the wall, and that it absorbed microwaves only at certain frequencies: a circuit visible to the naked eye, with tunnelling and energy levels. In $2025$ they received the Nobel Prize in Physics. From that work descend the first superconducting qubit, built in Japan in $1999$, and the transmon.
 :::
 
@@ -115,7 +115,7 @@ Between $1984$ and $1985$, in Berkeley, John Clarke, Michel Devoret and John Mar
 
 ## Worked examples {#esempi}
 
-::: esempio Designing a five-gigahertz qubit
+::: esempio Parameters for a $5$-gigahertz transmon
 With $E_C=0.25$ gigahertz, what $E_J$ is needed for $f_{01}=5$ gigahertz? Is it a transmon?
 
 **The equation.** $\sqrt{8\cdot0.25\,E_J}=5.25$, so $2E_J=27.56$ and $E_J\approx13.8$ gigahertz.
@@ -125,7 +125,7 @@ With $E_C=0.25$ gigahertz, what $E_J$ is needed for $f_{01}=5$ gigahertz? Is it 
 **In the laboratory.** $E_C=0.25$ gigahertz corresponds to a capacitor of about $77$ femtofarads, two plates half a millimetre wide. The junction carries about $28$ nanoamperes.
 :::
 
-::: esempio How much to shorten
+::: esempio Minimum duration of a pulse
 With $\alpha=-287$ megahertz, a bell-shaped pulse gives an escape to $\ket2$ of $6.2\%$ in $5$ nanoseconds, $0.015\%$ in $8$ and $1.6\cdot10^{-5}$ in $20$. A coherence of $89$ microseconds costs $\tfrac\tau{3T_2}$. What duration is best?
 
 **The coherence.** $\tfrac{0.005}{267}\approx1.9\cdot10^{-5}$ at $5$ nanoseconds, $3\cdot10^{-5}$ at $8$, $7.5\cdot10^{-5}$ at $20$.
@@ -135,7 +135,7 @@ With $\alpha=-287$ megahertz, a bell-shaped pulse gives an escape to $\ket2$ of 
 **The reading.** One stays a little above the meeting point, and the shape of the pulse does the rest.
 :::
 
-::: esempio Passing charges
+::: esempio Charge sensitivity
 In the worst case the jump shifts by the whole value written in the table. After how long is the phase wrong by one radian, with ratio $5$, $50$ and $100$?
 
 **The formula.** A shift $\Delta f$ accumulates $2\pi\,\Delta f\,t$ radians: $t=\tfrac1{2\pi\Delta f}$.
@@ -190,21 +190,21 @@ The approximate formula is already good for a ratio of $20$, and at $50$ it is w
 
 ## Common mistakes {#errori}
 
-::: errore Believing that a superconducting qubit has two levels
+::: errore Transmon reduced to two levels
 It has many, and two are used. The level $\ket2$ is always there, and what ends up in it leaves the computation: none of the gates designed for $\ket0$ and $\ket1$ brings it back.
 :::
 
-::: errore Wanting more anharmonicity at any cost
+::: errore Maximum anharmonicity as a goal
 Very different steps allow faster gates. In the transmon they are paid for with sensitivity to charges, and a fast qubit that lasts half a nanosecond is of no use. Other circuits, such as the fluxonium, seek a different balance.
 :::
 
-::: errore Thinking that they are all the same
+::: errore Uniformity attributed to the devices
 Two rubidium atoms are identical. Two transmons designed in the same way differ by a few per cent, because the insulating layer never comes out the same. Each qubit must be measured, and each pulse tuned for it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the parameters to the frequencies [base]
+::: esercizio Frequencies from the circuit parameters [base]
 $E_J=20$ and $E_C=0.2$ gigahertz. Estimate $f_{01}$, $f_{12}$ and the anharmonicity.
 >>> soluzione
 **The root.** $\sqrt{8\cdot20\cdot0.2}=\sqrt{32}\approx5.66$.
@@ -212,7 +212,7 @@ $E_J=20$ and $E_C=0.2$ gigahertz. Estimate $f_{01}$, $f_{12}$ and the anharmonic
 **The frequencies.** $5.46$ and $5.26$ gigahertz. The anharmonicity is about $-200$ megahertz.
 :::
 
-::: esercizio A spring as a qubit [base]
+::: esercizio Driven harmonic oscillator [base]
 A perfect oscillator at $5$ gigahertz starts from $\ket0$. It receives a pulse at its frequency. Can it end up exactly in $\ket1$?
 >>> soluzione
 **The passages.** As soon as $\ket1$ begins to fill, the same frequency pushes it towards $\ket2$, and so on.
@@ -220,7 +220,7 @@ A perfect oscillator at $5$ gigahertz starts from $\ket0$. It receives a pulse a
 **The answer.** No: the state spreads over many levels together. With pulses alone a spring stays a spring, and $\ket1$ by itself is not reached.
 :::
 
-::: esercizio The magnetic knob [medio]
+::: esercizio Flux-tunable transmon [medio]
 In a loop with two equal junctions $E_J$ becomes $E_J\,|\cos\pi\Phi|$, with $\Phi$ the flux in natural units. A transmon has $f_{01}=5$ and $E_C=0.25$ gigahertz for $\Phi=0$. What is $f_{01}$ for $\Phi=\tfrac13$?
 >>> soluzione
 **The junction.** $\cos60°=\tfrac12$: $E_J$ is halved.
@@ -230,7 +230,7 @@ In a loop with two equal junctions $E_J$ becomes $E_J\,|\cos\pi\Phi|$, with $\Ph
 **The price.** A sensitive knob also feels stray magnetic fields. At the point $\Phi=0$, where the curve is flat, the effect of small disturbances vanishes to first order.
 :::
 
-::: esercizio Same shape, other scale [medio]
+::: esercizio Scaling of duration and anharmonicity [medio]
 With $\alpha=-287$ megahertz and a pulse of $10$ nanoseconds the escape to $\ket2$ is $2.7\cdot10^{-4}$. Another transmon has $\alpha=-205$. What duration gives the same escape?
 >>> soluzione
 **The product.** For pulses of the same shape everything depends on $\alpha\tau$, which is a pure number.
@@ -238,7 +238,7 @@ With $\alpha=-287$ megahertz and a pulse of $10$ nanoseconds the escape to $\ket
 **The duration.** $10\cdot\tfrac{287}{205}=14$ nanoseconds.
 :::
 
-::: esercizio All the steps [avanzato]
+::: esercizio Spectrum of the transmon [avanzato]
 Use $E_m\approx\sqrt{8E_JE_C}\,\bigl(m+\tfrac12\bigr)-\tfrac{E_C}4(2m^2+2m+1)$ to find the step from $m$ to $m+1$. Up to which level do the steps stay positive with $\tfrac{E_J}{E_C}=50$? Why does the formula stop holding earlier?
 >>> soluzione
 **The step.** $2(m+1)^2+2(m+1)-2m^2-2m=4(m+1)$, so $E_{m+1}-E_m=\sqrt{8E_JE_C}-(m+1)E_C$: each step is shorter than the previous one by $E_C$.
@@ -250,21 +250,21 @@ Use $E_m\approx\sqrt{8E_JE_C}\,\bigl(m+\tfrac12\bigr)-\tfrac{E_C}4(2m^2+2m+1)$ t
 
 ## Did you get it? {#domande}
 
-::: domanda What the junction is for
+::: domanda Function of the Josephson junction
 Why is a junction put in place of the coil in a superconducting qubit?
 ( ) To raise the working temperature. | The cold is needed anyway: the jump is still a few gigahertz.
 (x) To make the energy steps different. | So a pulse can choose between $\ket0$ and $\ket1$ without climbing further.
 ( ) To let more current through. | A junction lets very little through, tens of nanoamperes.
 :::
 
-::: domanda A larger capacitor
+::: domanda Effect of a doubled capacitance
 You double the capacitor keeping the same junction. What do you get?
 ( ) More different steps and faster gates. | The anharmonicity is about $-E_C$, which has been halved.
 (x) Less disturbance from charges and slower gates. | The ratio doubles, the anharmonicity is halved.
 ( ) A higher frequency. | $\sqrt{8E_JE_C}$ falls.
 :::
 
-::: domanda The speed limit
+::: domanda Limit on the gate speed
 You have a perfect generator, capable of very short pulses. Why do you not use a one-nanosecond gate?
 ( ) It would use too much energy. | The energy is tiny: what counts is the spectrum.
 ( ) The qubit needs time to cool. | In one nanosecond the temperature has no time to change anything.

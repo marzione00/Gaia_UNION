@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Infinite rette, tutte giuste
+::: problema Scelta fra infinite rette separatrici
 Due gruppi di punti sono ben separati. Fra l'uno e l'altro passano infinite rette, e tutte fanno zero errori. Ne scegli una a caso? Arriverà un punto nuovo, vicino al bordo di un gruppo, e una retta che sfiora quel gruppo lo sbaglierà.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Togliere una casa
+::: previsione Rimozione di un vettore di supporto
 Nel laboratorio ci sono dodici punti, e la strada più larga ne tocca tre. Se togli uno degli altri nove e ricalcoli, che cosa cambia?
 (x) Nulla: la strada è identica.
 ( ) La strada si allarga un poco.
@@ -84,7 +84,7 @@ Sostituendo, la regola diventa $f(x)=\sum_i\alpha_iy_i\,(x_i\cdot x)+b$. I dati 
 | risponde con | una probabilità | un lato e una distanza |
 | classi separate | coefficienti senza fine | una soluzione sola |
 
-::: approfondimento Mosca, 1963
+::: approfondimento Vapnik e Červonenkis, 1963
 Vladimir Vapnik e Aleksej Červonenkis lavoravano nel laboratorio di Aleksandr Lerner, all'Istituto di scienze del controllo di Mosca, quando, all'inizio degli anni sessanta, descrissero il confine con il margine più largo. L'idea rimase quasi ignota in Occidente. Negli stessi anni cercavano una risposta a una domanda più generale: quando l'errore sui dati visti dice qualcosa di quello futuro? La loro misura della ricchezza di una famiglia di modelli, la dimensione VC, è un pilastro della teoria. La strada larga divenne famosa trent'anni dopo, quando Vapnik lavorava negli Stati Uniti e il metodo sfidò le reti neurali nella lettura dei codici postali.
 :::
 
@@ -102,7 +102,7 @@ Annullando le derivate rispetto a $w$ e a $b$ si trovano le due somme della legg
 
 ## Esempi svolti {#esempi}
 
-::: esempio La strada del laboratorio, a mano
+::: esempio Calcolo del margine massimo
 I tre punti che toccano il bordo sono $(2{,}6;\,2{,}4)$ e $(3{,}4;\,1{,}4)$ da un lato, $(5;\,3{,}2)$ dall'altro. Trova il confine e la larghezza.
 
 **La direzione.** Il bordo passa per i primi due, lungo $(0{,}8;\,-1)$. La perpendicolare è $(5,4)$.
@@ -112,7 +112,7 @@ I tre punti che toccano il bordo sono $(2{,}6;\,2{,}4)$ e $(3{,}4;\,1{,}4)$ da u
 **Il confine.** A metà: $5x+4y=30{,}2$. Con la scala giusta $f=\tfrac{5x+4y-30{,}2}{7{,}6}$, quindi $w\approx(0{,}658;\,0{,}526)$.
 :::
 
-::: esempio In una dimensione
+::: esempio Margine massimo in una dimensione
 Classe $-1$ in $1$ e $2$, classe $+1$ in $5$ e $7$. Trova confine, larghezza, $w$, $b$.
 
 **Il confine.** A metà fra $2$ e $5$: $3{,}5$. **La larghezza** è $3$.
@@ -122,7 +122,7 @@ Classe $-1$ in $1$ e $2$, classe $+1$ in $5$ e $7$. Trova confine, larghezza, $w
 **La lettura.** I punti in $1$ e in $7$ potrebbero stare ovunque, purché più in là.
 :::
 
-::: esempio Quanto promette
+::: esempio Limite sull'errore dai vettori di supporto
 Con $200$ dati separati da una strada, i vettori di supporto sono $8$. Che cosa si può dire dell'errore?
 
 **Il limite.** Lasciando fuori un dato alla volta gli errori sono al massimo $8$ su $200$, il $4\%$, senza rifare un solo calcolo.
@@ -170,21 +170,21 @@ Il programma usa il **percettrone**: a ogni errore sposta la retta verso il punt
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare le unità di misura
+::: errore Variabili non standardizzate
 La larghezza è una distanza, quindi mescola le misure. Con una in metri e una in millimetri la seconda comanda da sola. Prima si portano tutte sulla stessa scala.
 :::
 
-::: errore Leggere $f(x)$ come una probabilità
+::: errore Punteggio letto come probabilità
 $f(x)=0{,}8$ dice che il punto sta dentro la strada, dal lato positivo. Vale come punteggio. Per farne una probabilità serve un passo in più, per esempio una logistica adattata su dati tenuti da parte.
 :::
 
-::: errore Credere che pochi punti bastino
+::: errore Sufficienza dei soli vettori di supporto
 Decidono pochi punti, e per sapere quali sono bisogna averli visti tutti. Gettare i dati lontani prima di cominciare significa indovinare la risposta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Distanze [base]
+::: esercizio Distanza di tre punti da una retta [base]
 Il confine è $3x+4y-10=0$. Quanto distano da esso $(3,4)$, $(2,1)$, $(0,0)$? Da quale lato stanno?
 >>> soluzione
 **I valori.** $f=15$, $0$, $-10$; $\lVert w\rVert=5$.
@@ -192,7 +192,7 @@ Il confine è $3x+4y-10=0$. Quanto distano da esso $(3,4)$, $(2,1)$, $(0,0)$? Da
 **Le distanze.** $3$ dal lato positivo, $0$ sul confine, $2$ dal lato negativo.
 :::
 
-::: esercizio Mettere in scala [base]
+::: esercizio Normalizzazione canonica [base]
 Un confine ha $w=(3,4)$, $b=-10$, e il punto più vicino a esso ha $|f|=5$. Trova $w$ e $b$ con la scala del margine, e la larghezza della strada.
 >>> soluzione
 **La scala.** Si divide per $5$: $w=(0{,}6;\,0{,}8)$, $b=-2$.
@@ -200,7 +200,7 @@ Un confine ha $w=(3,4)$, $b=-10$, e il punto più vicino a esso ha $|f|=5$. Trov
 **La larghezza.** $\lVert w\rVert=1$: la strada è larga $2$, purché il punto più vicino dell'altra classe stia alla stessa distanza.
 :::
 
-::: esercizio Tre punti [medio]
+::: esercizio Margine massimo per tre punti [medio]
 Classe $-1$ in $(0,0)$ e $(0,2)$, classe $+1$ in $(4,1)$. Trova $w$, $b$ e i tre moltiplicatori.
 >>> soluzione
 **Il confine.** Per simmetria $x=2$, con strada larga $4$: $w=(\tfrac12,0)$, $b=-1$.
@@ -210,7 +210,7 @@ Classe $-1$ in $(0,0)$ e $(0,2)$, classe $+1$ in $(4,1)$. Trova $w$, $b$ e i tre
 **Il controllo.** $\sum\alpha_i=\tfrac14=\lVert w\rVert^2$.
 :::
 
-::: esercizio Due elastici [medio]
+::: esercizio Margine e involucri convessi [medio]
 Tendi un elastico intorno a ogni gruppo di punti. Spiega perché la strada più larga è larga quanto la distanza fra i due elastici, e usa l'idea per ritrovare $2{,}37$ con il segmento fra $(2{,}6;\,2{,}4)$ e $(3{,}4;\,1{,}4)$.
 >>> soluzione
 **L'idea.** Una striscia che lascia i punti ai due lati lascia ai due lati anche le loro medie pesate, cioè gli elastici pieni: è larga al massimo quanto la loro distanza. La striscia perpendicolare al segmento più corto fra i due la raggiunge.
@@ -220,7 +220,7 @@ Tendi un elastico intorno a ogni gruppo di punti. Spiega perché la strada più 
 **Il controllo.** Il piede della perpendicolare è $\big(5-\tfrac{76}{41};\,3{,}2-\tfrac{60{,}8}{41}\big)\approx(3{,}15;\,1{,}72)$, dentro il segmento.
 :::
 
-::: esercizio Quante correzioni fa il percettrone [avanzato]
+::: esercizio Teorema di convergenza del percettrone [avanzato]
 Un confine per l'origine separa i dati con distanza almeno $\gamma$ da ogni punto, e tutti i punti stanno entro $R$ dall'origine. Il percettrone parte da $w=0$ e a ogni errore fa $w\leftarrow w+y_ix_i$. Mostra che le correzioni sono al massimo $(R/\gamma)^2$.
 >>> soluzione
 **Si avvicina.** Sia $u$ il versore del confine buono: $y_i\,u\cdot x_i\ge\gamma$. Dopo $k$ correzioni $u\cdot w\ge k\gamma$.
@@ -232,21 +232,21 @@ Un confine per l'origine separa i dati con distanza almeno $\gamma$ da ogni punt
 
 ## Hai capito? {#domande}
 
-::: domanda Un milione di punti in più
+::: domanda Aggiunta di punti lontani dal margine
 Aggiungi un milione di punti, tutti dal lato giusto e lontani dalla strada. Il confine cambia?
 (x) No. | I loro moltiplicatori sono nulli: la strada è fermata dagli stessi punti.
 ( ) Sì, la strada si allarga. | Aggiungendo vincoli la strada può soltanto restare uguale o stringersi.
 ( ) Sì, si sposta verso il gruppo più numeroso. | Succede con metodi in cui ogni punto pesa.
 :::
 
-::: domanda Un punto nuovo dentro la strada
+::: domanda Punto nuovo all'interno del margine
 Un caso nuovo cade a metà fra la mezzeria e il bordo positivo. Che cosa dichiara la regola?
 ( ) Nulla: la strada è vietata. | Era vietata ai dati usati per costruirla.
 (x) La classe positiva, con $f=0{,}5$: meno sicura di ogni caso visto. | Tutti i dati usati hanno $|f|\ge1$.
 ( ) La classe negativa, per prudenza. | Decide il segno di $f$, che qui è positivo.
 :::
 
-::: domanda Un punto isolato
+::: domanda Sensibilità a un punto anomalo
 Un solo punto positivo, forse trascritto male, sta vicinissimo al gruppo negativo. Che cosa succede alla strada?
 ( ) Resta uguale: è un punto solo. | Un punto solo, se è il più vicino, decide.
 ( ) Lo lascia dal lato sbagliato. | I vincoli lo vietano: zero errori, a qualunque costo.

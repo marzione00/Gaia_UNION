@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema I buoni stanno in mezzo
+::: problema Classe centrale non separabile linearmente
 Una dose bassa non cura, una dose alta fa male, una dose media guarisce. Su una retta, i pazienti guariti stanno in mezzo e gli altri ai due lati. Nessuna soglia li separa. Eppure un metodo che traccia soltanto soglie può risolvere il problema, se prima si aggiunge una colonna.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante colonne servirebbero
+::: previsione Numero di monomi
 Una cifra scritta a mano ha $64$ quadretti. Vuoi tutte le colonne fatte con prodotti di al massimo quattro quadretti. Quante sono?
 ( ) $256$.
 ( ) Circa $4000$.
@@ -90,7 +90,7 @@ $$f(x)=\sum_ic_iK(x_i,x),\qquad c=(K+\lambda I)^{-1}y.$$
 
 **Quale scegliere.** Il lineare se le misure sono già tantissime, come le parole di un testo. Il polinomio se contano i prodotti fra poche misure. La campana negli altri casi, con le misure portate sulla stessa scala e $\gamma$ scelto con la validazione.
 
-::: approfondimento Confrontare proteine come parole
+::: approfondimento Teorema di Mercer e kernel per sequenze
 Il teorema sulle somiglianze lecite viene da un lavoro di James Mercer del $1909$ sulle equazioni integrali. A usarlo per riconoscere forme furono Mark Ajzerman, Emmanuil Braverman e Lev Rozonoer a Mosca nel $1964$. Nel $1992$ Bernhard Boser, Isabelle Guyon e Vladimir Vapnik lo unirono alla strada più larga. Dieci anni dopo, un kernel che conta quante brevi sequenze di amminoacidi due proteine hanno in comune permise di assegnarle alle loro famiglie senza allinearle una per una. Per calcolarlo le proteine restano parole: nessuno ne scrive le coordinate.
 :::
 
@@ -114,7 +114,7 @@ quindi $\varphi_k(x)=e^{-\gamma x^2}\sqrt{\tfrac{(2\gamma)^k}{k!}}\,x^k$ per $k=
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una parabola nascosta
+::: esempio Frontiera di un kernel quadratico
 Nel laboratorio, con il kernel $(xx'+1)^2$, la strada più larga tocca tre punti: $-1{,}9$ e $1{,}7$ fuori, $0{,}8$ dentro, con $\alpha=0{,}0635$, $0{,}2820$, $0{,}3455$ e $b=1{,}658$. Dove cambia la risposta?
 
 **La funzione.** Sviluppando i quadrati e sommando con i segni, $f(x)\approx1{,}658-0{,}165x-0{,}823x^2$.
@@ -124,7 +124,7 @@ Nel laboratorio, con il kernel $(xx'+1)^2$, la strada più larga tocca tre punti
 **La lettura.** Il metodo sapeva tracciare soltanto confini dritti. Quaggiù ha prodotto due soglie.
 :::
 
-::: esempio Distanze in uno spazio mai visitato
+::: esempio Distanza nello spazio delle caratteristiche
 Quanto distano $\varphi(x)$ e $\varphi(x')$ con il kernel gaussiano? Calcola per $\gamma=1$ e due punti a distanza $0{,}5$ e $3$.
 
 **La formula.** $\lVert\varphi(x)-\varphi(x')\rVert^2=K(x,x)-2K(x,x')+K(x',x')=2-2K(x,x')$.
@@ -134,7 +134,7 @@ Quanto distano $\varphi(x)$ e $\varphi(x')$ con il kernel gaussiano? Calcola per
 **La lettura.** Tutti i punti stanno su una sfera di raggio uno, e i lontani finiscono quasi perpendicolari.
 :::
 
-::: esempio Quando conviene
+::: esempio Costo del kernel e delle coordinate esplicite
 Hai $n$ dati con $p$ misure e vuoi i prodotti a due a due. Scrivere le colonne costa circa $n\,p^2/2$ numeri, la tabella del kernel $n^2$. Con $p=64$, quale è più piccola per $n=500$? E per $n=50\,000$?
 
 **Pochi dati.** Colonne $500\cdot2048\approx 10^6$; tabella $250\,000$: vince il kernel.
@@ -191,21 +191,21 @@ campana     2    9 0.008
 
 ## Gli errori tipici {#errori}
 
-::: errore Inventare una somiglianza qualunque
+::: errore Funzione non semidefinita positiva
 $K(x,x')=-\lVert x-x'\rVert$ sembra ragionevole, e la sua tabella viola la condizione. Il problema della strada perde la convessità, e il programma può restituire risultati senza senso.
 :::
 
-::: errore Credere che più dimensioni significhi più sicurezza
+::: errore Separabilità in dimensione elevata
 In uno spazio abbastanza grande qualunque insieme di punti distinti si separa, anche con le classi assegnate a sorte. Zero errori sui dati visti, con un kernel ricco, è la norma.
 :::
 
-::: errore Cercare i coefficienti delle misure
+::: errore Pesi delle variabili con un kernel non lineare
 Con un kernel curvo il peso di una singola misura non esiste più. Per capire che cosa guarda il modello si provano le sue risposte, mescolando una colonna alla volta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre somiglianze [base]
+::: esercizio Calcolo di tre kernel [base]
 Per $x=(1,2)$ e $x'=(3,1)$ calcola il kernel lineare, quello quadrato $(x\cdot x'+1)^2$, la campana con $\gamma=0{,}1$.
 >>> soluzione
 **I primi due.** $x\cdot x'=5$; $(5+1)^2=36$.
@@ -213,7 +213,7 @@ Per $x=(1,2)$ e $x'=(3,1)$ calcola il kernel lineare, quello quadrato $(x\cdot x
 **La campana.** La distanza al quadrato è $4+1=5$: $e^{-0{,}5}\approx 0{,}607$.
 :::
 
-::: esercizio Trovare le coordinate [base]
+::: esercizio Coordinate di un kernel quadratico [base]
 Per $K(x,x')=(x\cdot x')^2$ con due misure trova $\varphi$, e verificala con $x=(1,2)$, $x'=(3,1)$.
 >>> soluzione
 **Le coordinate.** $\varphi(x)=(x_1^2,\sqrt2x_1x_2,x_2^2)$.
@@ -221,7 +221,7 @@ Per $K(x,x')=(x\cdot x')^2$ con due misure trova $\varphi$, e verificala con $x=
 **Il controllo.** $(1,2\sqrt2,4)\cdot(9,3\sqrt2,1)=9+12+4=25=5^2$.
 :::
 
-::: esercizio Lecita o illecita [medio]
+::: esercizio Validità di una funzione kernel [medio]
 Su due punti una somiglianza dà la tabella $\begin{pmatrix}1&2\\2&1\end{pmatrix}$. Può venire da un kernel? E $K(x,x')=xx'-1$ per numeri reali? E $K(x,x')=\min(x,x')$ per numeri positivi, sui punti $1$ e $3$?
 >>> soluzione
 **La tabella.** Con $c=(1,-1)$: $1-4+1=-2<0$. No: due punti non possono somigliarsi più di quanto somiglino a se stessi.
@@ -231,7 +231,7 @@ Su due punti una somiglianza dà la tabella $\begin{pmatrix}1&2\\2&1\end{pmatrix
 **Il minimo.** $\begin{pmatrix}1&1\\1&3\end{pmatrix}$: $c_1^2+2c_1c_2+3c_2^2=(c_1+c_2)^2+2c_2^2\ge0$. Sì, ed è vero per ogni scelta di punti: conta la parte comune dei segmenti $[0,x]$ e $[0,x']$.
 :::
 
-::: esercizio Il centro di un gruppo [medio]
+::: esercizio Distanza dal centro di un gruppo [medio]
 Hai $m$ punti di un gruppo e un kernel. Trova la distanza al quadrato fra $\varphi(x)$ e la media delle $\varphi(x_i)$, usando soltanto $K$. Come se ne ricava un classificatore?
 >>> soluzione
 **La distanza.** $K(x,x)-\tfrac2m\sum_iK(x,x_i)+\tfrac1{m^2}\sum_{i,j}K(x_i,x_j)$.
@@ -239,7 +239,7 @@ Hai $m$ punti di un gruppo e un kernel. Trova la distanza al quadrato fra $\varp
 **Il classificatore.** Si calcola per ogni classe e si sceglie il centro più vicino. L'ultimo termine è una costante di ogni gruppo.
 :::
 
-::: esercizio Costruire kernel nuovi [avanzato]
+::: esercizio Somma e prodotto di kernel [avanzato]
 Mostra che se $K_1$ e $K_2$ sono kernel lo sono anche $K_1+K_2$ e $K_1K_2$. Deduci che per insiemi finiti $K(A,B)=2^{|A\cap B|}$ è un kernel.
 >>> soluzione
 **La somma.** Si affiancano le coordinate: $\varphi=(\varphi_1,\varphi_2)$.
@@ -251,21 +251,21 @@ Mostra che se $K_1$ e $K_2$ sono kernel lo sono anche $K_1+K_2$ e $K_1K_2$. Dedu
 
 ## Hai capito? {#domande}
 
-::: domanda Dove abita il trucco
+::: domanda Condizione per applicare un kernel
 Che cosa permette di usare un kernel in un metodo?
 ( ) Che i dati abbiano poche misure. | Anzi, i kernel servono soprattutto quando le misure sono tante.
 ( ) Che le classi siano due. | Vale anche per la regressione, i gruppi, le componenti principali.
 (x) Che i dati compaiano soltanto attraverso prodotti scalari. | Allora si sostituisce ogni prodotto con $K$, e il resto rimane uguale.
 :::
 
-::: domanda Una campana strettissima
+::: domanda Kernel gaussiano molto stretto
 Con $\gamma$ enorme, che aspetto ha la tabella delle somiglianze?
 ( ) Numeri a caso. | Ogni numero è fissato dalla distanza fra i due punti.
 (x) Uno sulla diagonale, quasi zero altrove. | Ogni punto somiglia soltanto a se stesso: il modello impara a memoria.
 ( ) Tutti uno. | È il caso opposto, $\gamma$ vicino a zero.
 :::
 
-::: domanda Quanto ricordare
+::: domanda Dati conservati dopo l'addestramento
 Dopo l'addestramento, che cosa bisogna conservare per classificare casi nuovi con un kernel gaussiano?
 ( ) Tutti i dati. | Quelli con $\alpha_i=0$ non entrano nella somma.
 (x) I vettori di supporto, i loro $\alpha_iy_i$ e $b$. | Ogni previsione è una somma di somiglianze con loro.

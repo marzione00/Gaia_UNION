@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two lists with the same numbers
+::: problema Contiguous array and linked list
 Ten million numbers can be kept in a row, one next to the other, or in a chain: every number is wherever it happens to be and carries with it the address of the next. Adding them up requires ten million steps in both cases. On a test machine the first list costs $0.6$ nanoseconds per number, the second $162$. A count of the operations would declare them equal. What should be counted?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Finding a number among a billion
+::: previsione Search in an on-disk archive
 A billion sorted numbers are on a disk, in blocks of $512$ numbers. Halving the interval every time about thirty comparisons are needed. With an index in which every block contains $512$ signs, how many blocks are read?
 ( ) $30$, one per comparison.
 (x) $4$
@@ -78,7 +78,7 @@ $$\parte{d}{\tfrac NM\;\text{runs}}\;\to\;\parte{m}{\min}\big(\parte{t}{2,1,3}\b
 
 In one pass about $M/B$ runs are merged together. With gigabytes of memory and blocks of a few megabytes they are thousands, and one pass is almost always enough: the data are read twice and written twice, whatever their size.
 
-::: approfondimento The bill counts the journeys too
+::: approfondimento Energy of memory transfers
 Moving a datum costs more energy than using it. According to a much cited estimate by Mark Horowitz, of 2014, adding two $32$-bit integers uses about $0.1$ picojoules, reading them from the nearest cache a few dozen times as much, reading them from main memory thousands of times as much. Most of the electricity of a scientific calculation, or of the training of a neural network, serves to carry numbers. From here come the circuits that put the memory on top of the processor, glued in layers, and those that do the calculations inside the memory. An algorithm with fewer journeys is faster and uses less, and for once the two aims agree.
 :::
 
@@ -90,7 +90,7 @@ Moving a datum costs more energy than using it. According to a much cited estima
 
 ## Worked examples {#esempi}
 
-::: esempio An index for a billion cards
+::: esempio Tree index for a billion records
 The cards are sorted by number on a disk that delivers any block in $0.1$ ms. How long does a search by halving take, and how long with an index of $512$ signs per block?
 
 **By halving.** $\log_2(10^9/512)\approx21$ journeys: $2.1$ ms.
@@ -100,7 +100,7 @@ The cards are sorted by number on a disk that delivers any block in $0.1$ ms. Ho
 **Per second.** A single program goes from $480$ to $5000$ searches per second, with the same disk.
 :::
 
-::: esempio Sorting a terabyte with sixteen gigabytes
+::: esempio External sorting of a terabyte
 A file of $10^{12}$ bytes must be sorted with $16$ GiB of memory and blocks of $4$ MiB. The disk reads and writes $2$ GB per second. How much time is needed?
 
 **The runs.** $10^{12}/(16\cdot2^{30})\approx58.2$: $59$ are needed.
@@ -154,21 +154,21 @@ The journeys are exactly $4N/B$: two reads and two writes of every block. In the
 
 ## Common mistakes {#errori}
 
-::: errore Choosing the structure counting only the operations
+::: errore Choice based on the number of operations alone
 Inserting in the middle of a chain requires two writes, in an array moving half of the elements. For a few thousand elements the array wins all the same: it moves neighbouring bytes at billions per second, while the chain pays a journey for every step made looking for the point.
 :::
 
-::: errore Reading little at a time
+::: errore Many small reads
 Asking a disk for a million reads of a hundred bytes costs almost as much as asking for a million of four thousand. If the data are close together we read a large piece and consume it at leisure; libraries do it by themselves, provided we go through them.
 :::
 
-::: errore Testing with few data
+::: errore Testing with data that are too small
 With ten thousand elements everything fits in the cache, and the scattered chain looks as good as the array. The collapse comes when the data exceed the cache, often only in service. An honest test uses data of the real size.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Times compared [base]
+::: esercizio Scan and search times [base]
 An array is traversed at $0.6$ ns per element, a scattered chain at $160$ ns. How long do they take on $50$ million elements? With how many elements does the chain take one second?
 >>> soluzione
 **The times.** $0.03$ seconds and $8$ seconds.
@@ -176,7 +176,7 @@ An array is traversed at $0.6$ ns per element, a scattered chain at $160$ ns. Ho
 **One second.** $1/(160\cdot10^{-9})\approx6.25$ million.
 :::
 
-::: esercizio How many levels the index has [base]
+::: esercizio Height of an index [base]
 In an index every block has $99$ signs. How many journeys are needed, at most, to find an element among $10^4$? And among $10^8$? And among $10^9$?
 >>> soluzione
 **The rule.** With $99$ signs one chooses among $100$ branches: $v$ journeys tell $100^v=10^{2v}$ elements apart.
@@ -184,7 +184,7 @@ In an index every block has $99$ signs. How many journeys are needed, at most, t
 **The numbers.** $2$, then $4$, then $5$.
 :::
 
-::: esercizio Jumping or running through [medio]
+::: esercizio Random access and full scan [medio]
 A disk delivers any block in $0.1$ ms and reads in order $2$ GB per second. Of a $10$ GB file a small part is needed, scattered in blocks of $4$ kB. Up to which fraction of the blocks does it pay to jump, instead of reading everything?
 >>> soluzione
 **Everything.** $10/2=5$ seconds.
@@ -194,7 +194,7 @@ A disk delivers any block in $0.1$ ms and reads in order $2$ GB per second. Of a
 **The threshold.** $2\%$. Beyond that, reading everything and throwing away the superfluous is quicker. Databases do this calculation before deciding whether to use an index.
 :::
 
-::: esercizio How many passes [medio]
+::: esercizio Passes of an external sort [medio]
 We sort $N=10^{10}$ elements with a memory of $M=10^6$ and blocks of $B=10^4$. How many runs are formed? How many are merged together? How many merging passes are needed, and how many journeys in all?
 >>> soluzione
 **The runs.** $10^{10}/10^6=10^4$.
@@ -206,7 +206,7 @@ We sort $N=10^{10}$ elements with a memory of $M=10^6$ and blocks of $B=10^4$. H
 **The journeys.** Every round reads and writes everything, $2\cdot10^6$ blocks; with the formation of the runs they are four rounds: $8\cdot10^6$. With a memory just a little larger the passes would go down to two.
 :::
 
-::: esercizio A chain that goes in order [avanzato]
+::: esercizio Reordering of a linked list [avanzato]
 A chain of $N$ elements is randomly scattered. We want to rewrite it so that consecutive elements are close together, with far fewer than $N$ journeys. Suppose that every element already knows its own position $p$ in the chain. How is it done, and how much does it cost? Why is finding $p$ the difficult part?
 >>> soluzione
 **With known positions.** Sort the elements by $p$, by runs and merging: about $\tfrac{4N}B$ journeys when one pass is enough. Then run through in order.
@@ -218,21 +218,21 @@ A chain of $N$ elements is randomly scattered. We want to rewrite it so that con
 
 ## Did you get it? {#domande}
 
-::: domanda What is counted
+::: domanda Cost in the two-level model
 In the two-level model, two algorithms make respectively $10^9$ comparisons with $10^3$ blocks read and $10^6$ comparisons with $10^6$ blocks read. Which costs less?
 ( ) They are equal. | They differ a thousandfold in the quantity that the model measures.
 ( ) The second, with a thousand times fewer comparisons. | Comparisons in internal memory are free in the model.
 (x) The first. | The blocks count. On a disk they are $0.1$ seconds against $100$, and the billion comparisons add a few seconds.
 :::
 
-::: domanda Why an index with many branches
+::: domanda High degree of index nodes
 Why does every node of an index on disk have hundreds of branches, when two would be enough?
 ( ) To take less room. | The space is similar; the height changes.
 (x) Because a block is paid for whole, and it pays to fill it with signs. | In this way every journey excludes a much larger fraction of the data.
 ( ) To make fewer comparisons. | The comparisons remain about $\log_2N$.
 :::
 
-::: domanda Merging with little memory
+::: domanda Minimum memory for a merge
 To merge $50$ sorted runs, how much memory is needed at least?
 (x) One block per run, plus one for the output. | It is enough to know the head of each.
 ( ) Enough for the longest run. | The length of the runs is irrelevant: they are loaded in pieces.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Can one do better?
+::: problema Existence of a lower bound
 Sorting a million elements by insertion costs on average $250$ billion comparisons. By merging fewer than twenty million are enough. One hopes that an even better idea will ask for ten, or two. How far down can we go? And how does one prove something about **all** algorithms, including those nobody has invented yet?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three elements, two questions?
+::: previsione Comparisons for three elements
 Three different numbers in unknown order. Are two comparisons always enough to sort them?
 ( ) Yes, choosing well which ones.
 (x) No, at times three are needed.
@@ -86,7 +86,7 @@ A sort is **stable** if two elements with the same key come out in the order in 
 
 Stability allows sorting by several criteria: first by name, then by city with a stable method, and inside every city the names stay in order. Merging and insertion are stable; selection, which exchanges distant elements, can reverse two equal ones.
 
-::: approfondimento Steinhaus's tournament
+::: approfondimento Ford-Johnson sorting
 In his book of mathematical games the Pole Hugo Steinhaus asked how to rank tennis players with as few matches as possible, and conjectured the answer. In $1959$ Lester Ford and Selmer Johnson found a method that did better: pair everybody, sort the winners, and slip in the others choosing each time groups of the right size. With $12$ players it uses $30$ matches, while $\lceil\log_212!\rceil$ is $29$. Who was right, the limit or the method? In $1965$ Mark Wells had a computer explore all the trees, and the answer was $30$: the limit says how many questions are needed **at least**, and at times no tree reaches it. For larger numbers of players the exact answer has been known only thanks to enormous computer searches, and beyond a certain point it is still unknown.
 :::
 
@@ -110,7 +110,7 @@ $\log_2120\approx6.9$: at least $7$ comparisons are needed. Merging in the worst
 **The last.** $c$ comes before $d$, and in front of $d$ there are at most three elements, $a$, $b$ and perhaps $e$: two more comparisons. $3+2+2=7$ in all. The trick is to slip in among $3$ elements, which exploits two questions to the full.
 :::
 
-::: esempio The maximum and the second
+::: esempio Maximum and second maximum
 To find the maximum of $n$ elements $n-1$ comparisons are needed: each of the others must lose at least once. How many to have also the **second**?
 
 **As a tournament.** With $n=8$ we play a knockout: $4+2+1=7$ matches.
@@ -167,21 +167,21 @@ Up to six elements the best tree reaches the rounded limit. Merging pays somethi
 
 ## Common mistakes {#errori}
 
-::: errore Reading the limit as a promise
+::: errore Lower bound read as a guarantee
 $\log_2n!$ says that below that number it is impossible to go in the worst case. That it can be reached must be proved separately, by showing an algorithm; for twelve elements it is false.
 :::
 
-::: errore Forgetting the hypothesis
+::: errore Neglected hypothesis of the bound
 "Sorting costs at least $n\log_2n$" holds for those who use **only comparisons**. A count on small keys is faster, and the theorem stays true.
 :::
 
-::: errore Confusing the worst case with every case
+::: errore Worst case confused with generic case
 On data already in order insertion makes $n-1$ comparisons, fewer than $\log_2n!$. No contradiction: the longest road of the tree is another one.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four elements [base]
+::: esercizio Bound for four elements [base]
 How many comparisons are needed at least to sort four elements in the worst case? How many does merging use? Is it optimal?
 >>> soluzione
 **The limit.** $4!=24$ and $2^4=16<24\le32=2^5$: at least $5$.
@@ -189,7 +189,7 @@ How many comparisons are needed at least to sort four elements in the worst case
 **Merging.** Two pairs, one comparison each; merging two rows of two costs at most $3$. Total $5$: optimal.
 :::
 
-::: esercizio Stable or not [base]
+::: esercizio Stability of selection sort [base]
 Sort by selection the pairs $(2,a),(2,b),(1,c)$ looking only at the number. In what order do $a$ and $b$ come out? And by insertion?
 >>> soluzione
 **Selection.** The minimum $(1,c)$ is exchanged with the first: $(1,c),(2,b),(2,a)$. The two equal ones have been reversed.
@@ -197,7 +197,7 @@ Sort by selection the pairs $(2,a),(2,b),(1,c)$ looking only at the number. In w
 **Insertion.** $(2,b)$ stops after $(2,a)$, because $2$ is not greater than $2$. Then $(1,c)$ passes in front of both: $(1,c),(2,a),(2,b)$. Stable.
 :::
 
-::: esercizio The counterfeit coin [medio]
+::: esercizio False coin among nine [medio]
 Among $9$ coins one is lighter. With a two-pan balance, which has **three** outcomes, how many weighings are needed at least? Find a method that reaches them. And if the counterfeit is one among $13$, lighter **or** heavier: can three weighings always say which it is and how it differs?
 >>> soluzione
 **The limit.** $p$ weighings tell apart at most $3^p$ cases: $3^2=9$, at least two.
@@ -207,7 +207,7 @@ Among $9$ coins one is lighter. With a two-pan balance, which has **three** outc
 **Thirteen.** The cases are $26$ and $3^3=27$: the count leaves the door open. Let us look at the first weighing, $k$ against $k$. If it tilts $2k$ cases remain, and two weighings tell apart $9$: $k\le4$. If it stays level at least $5$ are left over, that is $10$ cases: too many. Three weighings are too few. The limit of the count is necessary, and here it is insufficient.
 :::
 
-::: esercizio Minimum and maximum together [medio]
+::: esercizio Simultaneous minimum and maximum [medio]
 Find the minimum and maximum of $8$ numbers with $10$ comparisons. How many are needed in general with the same method, for $n$ even? How much is saved compared with two separate searches?
 >>> soluzione
 **The method.** We compare in pairs: $4$ comparisons. The maximum is among the $4$ winners, $3$ comparisons; the minimum among the $4$ losers, another $3$. Total $10$.
@@ -217,7 +217,7 @@ Find the minimum and maximum of $8$ numbers with $10$ comparisons. How many are 
 **The saving.** Two searches cost $2n-2$: about a third more than needed. The first comparison of every pair works for both questions.
 :::
 
-::: esercizio The limit also holds on average [avanzato]
+::: esercizio Lower bound in the average case [avanzato]
 Can an algorithm be slow in the worst case and fast almost always? Prove that, on equally likely orders, the average number of comparisons is at least $\log_2n!$. Hint: for the depths $p_1,\dots,p_m$ of the leaves $\sum2^{-p_i}\le1$ holds.
 >>> soluzione
 **The inequality.** Going down at random, with a coin at every node, we get to leaf $i$ with probability $2^{-p_i}$. The probabilities add up to at most $1$.
@@ -229,21 +229,21 @@ Can an algorithm be slow in the worst case and fast almost always? Prove that, o
 
 ## Did you get it? {#domande}
 
-::: domanda What the leaves count
+::: domanda Number of leaves of a decision tree
 Why must a tree that sorts $n$ elements have at least $n!$ leaves?
 ( ) Because it makes $n!$ comparisons. | The comparisons are the internal nodes of a road, far fewer.
 (x) Because different arrival orders require different moves. | In the same leaf they would receive the same treatment.
 ( ) Because every element can end up in $n$ places. | It would give $n^n$, which also counts repeated places.
 :::
 
-::: domanda A suspicious announcement
+::: domanda Performance incompatible with the bound
 A company announces a method that sorts any list of a million elements with ten million comparisons. What do you answer?
 ( ) It must be tried on many lists. | No test can refute a theorem.
 (x) It is impossible: at least $18.5$ million are needed in the worst case. | $\log_2(10^6!)\approx18.49$ million.
 ( ) It is plausible with fast enough computers. | The limit concerns the number of questions, and speed has nothing to do with it.
 :::
 
-::: domanda What stability is for
+::: domanda Usefulness of stability
 A list is sorted by date. It is sorted again by customer with a stable method. What is obtained?
 ( ) The dates in order throughout the list. | The second sort takes precedence.
 ( ) The customers in order, and the dates of each jumbled. | It would happen with an unstable method.

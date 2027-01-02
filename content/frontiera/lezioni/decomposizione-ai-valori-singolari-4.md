@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre domande, una sola risposta
+::: problema Applicazioni comuni della decomposizione
 Una fotografia in bianco e nero di mille righe per ottocento colonne contiene ottocentomila numeri: quanti ne servono davvero? Un servizio di film conosce pochi voti per ogni utente: come indovina quelli mancanti? Un programma risolve un sistema lineare e restituisce un numero con sedici cifre: quante sono vere?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un centesimo di differenza
+::: previsione Sensibilità di un sistema mal condizionato
 Il sistema $3x+2{,}5y=5{,}5$, $2{,}5x+2y=4{,}5$ ha soluzione $(1,1)$. Il primo termine noto viene misurato di nuovo e risulta $5{,}51$. Di quanto cambia la soluzione?
 ( ) Di circa un centesimo.
 ( ) Di circa due millesimi, la stessa variazione relativa del dato.
@@ -85,7 +85,7 @@ Una regola pratica: risolvendo un sistema con $\kappa\approx 10^p$ si perdono ci
 
 Quando l'inversione è pericolosa si rinuncia a una parte del risultato. **Troncare** significa ignorare gli strati con $\sigma_i$ sotto una soglia. **Regolarizzare** significa sostituire $\tfrac1{\sigma_i}$ con $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$: per $\sigma_i$ grande non cambia quasi nulla, per $\sigma_i$ piccolo il fattore si spegne con dolcezza.
 
-::: approfondimento Rimettere a fuoco una fotografia
+::: approfondimento Ricostruzione di un'immagine mossa
 Una foto mossa è l'immagine nitida moltiplicata per una matrice, che sostituisce ogni punto con una media dei vicini. Conoscendo il movimento la matrice è nota, e sembrerebbe bastare l'inversa. Il risultato di quell'inversa è un mare di puntini senza forma. La sfocatura cancella quasi del tutto i dettagli fini, cioè ha valori singolari piccolissimi in quelle direzioni, e il ritorno li ingrandisce insieme al rumore del sensore. Con la regolarizzazione si ottiene un'immagine più nitida della foto e meno dell'originale. Il telescopio Hubble, lanciato con uno specchio difettoso nel 1990, fu usato per tre anni con tecniche di questa famiglia, in attesa della riparazione.
 :::
 
@@ -99,7 +99,7 @@ Una foto mossa è l'immagine nitida moltiplicata per una matrice, che sostituisc
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una fotografia più leggera
+::: esempio Compressione di un'immagine
 Per una foto di $1000\times 800$ pixel si conservano $50$ strati. Quanto si risparmia?
 
 **Il conto.** $50\cdot(1000+800+1)=90\,050$ numeri al posto di $800\,000$: circa l'$11\%$.
@@ -109,7 +109,7 @@ Per una foto di $1000\times 800$ pixel si conservano $50$ strati. Quanto si risp
 **Quando funziona.** Grandi zone uniformi e linee orizzontali o verticali richiedono pochi strati. Una diagonale netta ne richiede moltissimi, perché ogni riga è diversa dalle altre. I formati comuni per le immagini usano altre basi, pensate per l'occhio e più economiche.
 :::
 
-::: esempio Indovinare un voto
+::: esempio Previsione di un voto
 Due tendenze, avventura e romanticismo. Tre film le contengono così: $(1;\,0)$, $(0{,}8;\,0{,}2)$, $(0;\,1)$. Un'utente ha dato $2$ al primo film e $4$ al terzo. Che voto darebbe al secondo?
 
 **I gusti.** Il primo e il terzo film sono «puri», quindi il suo vettore di gusti è $(2,4)$.
@@ -119,7 +119,7 @@ Due tendenze, avventura e romanticismo. Tre film le contengono così: $(1;\,0)$,
 **La realtà.** Nessuno conosce in anticipo le tendenze, e la tabella ha più caselle vuote che piene. Si cercano $F$ e $G$ che riproducano bene i voti noti, e in quel caso la decomposizione va sostituita con un procedimento che ignori i vuoti. L'idea del rango basso resta il motore di tutto. Resta anche il rischio: un sistema che propone soltanto ciò che somiglia al passato restringe a poco a poco il panorama.
 :::
 
-::: esempio Rinunciare a una direzione
+::: esempio Troncamento di una direzione instabile
 Per il sistema dell'esperimento, con dato $5{,}51$, confrontare la soluzione esatta e quella con uno strato solo.
 
 **L'esatta.** $(0{,}92;\;1{,}10)$, molto sensibile al dato.
@@ -196,21 +196,21 @@ Il primo strato coglie soltanto le due direzioni prevalenti, il terzo mostra gi�
 
 ## Gli errori tipici {#errori}
 
-::: errore Giudicare dal determinante
+::: errore Condizionamento giudicato dal determinante
 $0{,}1\,I$ in dimensione $20$ ha determinante $10^{-20}$ e condizionamento $1$: si inverte senza alcun rischio. La matrice dell'esperimento ha determinante $-0{,}25$ e condizionamento $102$.
 :::
 
-::: errore Fidarsi del controllo per sostituzione
+::: errore Verifica per sostituzione
 Con una matrice mal condizionata una soluzione molto sbagliata può soddisfare le equazioni quasi perfettamente. Nell'esempio due soluzioni che differiscono di circa due decimi danno termini noti uguali a meno di un centesimo circa.
 :::
 
-::: errore Dare la colpa al programma
+::: errore Condizionamento attribuito all'algoritmo
 Il condizionamento appartiene al problema. Un algoritmo perfetto, con dati imprecisi, darebbe la stessa incertezza. Per migliorare occorrono altre misure, scelte in modo che le righe della matrice puntino in direzioni ben diverse.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il condizionamento di una diagonale [base]
+::: esercizio Numero di condizionamento di matrici semplici [base]
 Calcola $\kappa$ per $\begin{pmatrix}100&0\\0&0{,}5\end{pmatrix}$ e per una rotazione.
 >>> soluzione
 **La diagonale.** $\tfrac{100}{0{,}5}=200$.
@@ -218,7 +218,7 @@ Calcola $\kappa$ per $\begin{pmatrix}100&0\\0&0{,}5\end{pmatrix}$ e per una rota
 **La rotazione.** Tutti i valori singolari sono $1$, quindi $\kappa=1$. Le rotazioni conservano gli errori senza ingrandirli, e per questo gli algoritmi affidabili le usano volentieri.
 :::
 
-::: esercizio Quanti numeri conservare [base]
+::: esercizio Numero di strati conveniente [base]
 Un'immagine è $600\times 400$. Quanti strati si possono conservare usando al massimo un quinto dei numeri di partenza?
 >>> soluzione
 **Il limite.** $\tfrac{240\,000}5=48\,000$ numeri.
@@ -226,7 +226,7 @@ Un'immagine è $600\times 400$. Quanti strati si possono conservare usando al ma
 **Gli strati.** Ciascuno ne chiede $1001$: $\tfrac{48\,000}{1001}\approx 47{,}95$, quindi $47$.
 :::
 
-::: esercizio Cifre perdute [medio]
+::: esercizio Perdita di cifre significative [medio]
 I dati di un sistema hanno sei cifre affidabili e $\kappa\approx 3\cdot10^4$. Quante cifre della soluzione sono credibili? E se si passa dalle equazioni normali in un calcolo con sei cifre?
 >>> soluzione
 **La perdita.** $\log_{10}(3\cdot10^4)\approx 4{,}5$: restano una o due cifre.
@@ -234,7 +234,7 @@ I dati di un sistema hanno sei cifre affidabili e $\kappa\approx 3\cdot10^4$. Qu
 **Con le equazioni normali.** $\kappa^2\approx 9\cdot10^8$: si perdono nove cifre su sei, cioè il risultato è privo di valore.
 :::
 
-::: esercizio Regolarizzare [medio]
+::: esercizio Regolarizzazione di Tikhonov [medio]
 Con $\sigma_1=10$, $\sigma_2=0{,}01$ e $\alpha=0{,}01$ confronta $\tfrac1{\sigma_i}$ e $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$.
 >>> soluzione
 **Il primo.** $0{,}1$ contro $\tfrac{10}{100{,}01}\approx 0{,}09999$: nessuna differenza pratica.
@@ -244,7 +244,7 @@ Con $\sigma_1=10$, $\sigma_2=0{,}01$ e $\alpha=0{,}01$ confronta $\tfrac1{\sigma
 **Il passaggio.** La transizione avviene attorno a $\sigma=\sqrt\alpha=0{,}1$, che fa quindi da soglia morbida.
 :::
 
-::: esercizio Misure ben scelte [avanzato]
+::: esercizio Scelta ottimale di due misure [avanzato]
 Si possono misurare due combinazioni $\cos\theta_i\,x+\sin\theta_i\,y$ con $\theta_1=0$ e $\theta_2=\theta$ a scelta. Per quale $\theta$ il condizionamento è migliore, e quanto vale in generale?
 >>> soluzione
 **La matrice.** $A=\begin{pmatrix}1&0\\\cos\theta&\sin\theta\end{pmatrix}$, $AA^{\mathsf T}=\begin{pmatrix}1&\cos\theta\\\cos\theta&1\end{pmatrix}$.
@@ -258,21 +258,21 @@ Si possono misurare due combinazioni $\cos\theta_i\,x+\sin\theta_i\,y$ con $\the
 
 ## Hai capito? {#domande}
 
-::: domanda Una lista di valori
+::: domanda Decadimento dei valori singolari e compressione
 I valori singolari di una matrice $100\times 100$ sono $1,\,\tfrac12,\,\tfrac14,\,\tfrac18,\dots$, ognuno la metà del precedente. Che cosa si può dire?
 ( ) È facile da comprimere e da invertire. | L'inversione richiede di dividere per $2^{-99}$: con sedici cifre è senza speranza.
 (x) È facile da comprimere e pessima da invertire. | Pochi strati bastano, e $\kappa=2^{99}$.
 ( ) È difficile da comprimere e facile da invertire. | Sarebbe il caso di valori tutti simili.
 :::
 
-::: domanda Moltiplicare per mille
+::: domanda Invarianza del condizionamento per scala
 Si moltiplicano tutte le equazioni di un sistema per $1000$. Che cosa succede a $\kappa$?
 (x) Resta uguale. | Tutti i valori singolari crescono dello stesso fattore, e il rapporto si conserva.
 ( ) Cresce di mille volte. | Cresce $\sigma_1$, e anche $\sigma_n$.
 ( ) Diminuisce, perché i numeri sono più grandi. | La grandezza dei numeri è indifferente: conta il loro rapporto.
 :::
 
-::: domanda Chi ha nominato i fattori
+::: domanda Interpretazione dei fattori latenti
 In un sistema di raccomandazione il terzo fattore latente ha valori alti per film molto diversi fra loro. Che cosa si conclude?
 ( ) Che il calcolo è sbagliato. | Il fattore riduce l'errore sui voti, e può farlo senza avere un nome.
 (x) Che un fattore può mescolare più tendenze. | Il metodo cerca direzioni ortogonali e utili a ricostruire i dati; l'interpretazione è un'aggiunta nostra.

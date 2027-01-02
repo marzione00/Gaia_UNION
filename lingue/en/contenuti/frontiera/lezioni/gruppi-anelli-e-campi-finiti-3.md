@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Dividing one byte by another
+::: problema Arithmetic on bytes
 A byte has $256$ values. To encrypt and to correct errors we would like to add, multiply and **divide** bytes, always obtaining a byte. With remainders modulo $256$ division fails: every even number has no inverse. And $256$ is far from being prime. Can it be done in another way?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many elements it can have
+::: previsione Possible orders of a finite field
 For which of these numbers is there a field with that number of elements: $4$, $6$, $8$, $9$, $10$?
 ( ) For none: they must be prime.
 (x) For $4$, $8$ and $9$.
@@ -84,7 +84,7 @@ The last row uses Lagrange's theorem: the multiplicative group has $q-1$ element
 
 When $x$ generates the whole group, the polynomial is called **primitive**, and the field can be written as a list of powers. Multiplying becomes adding exponents modulo $q-1$, and a table of logarithms replaces the loop over the bits. With $x^3+x+1$ this happens; with $x^4+x^3+x^2+x+1$, which is irreducible too, it does not: $x$ returns to $1$ after only $5$ steps, and a generator must be looked for elsewhere, for example $x+1$.
 
-::: approfondimento The encryption used every day
+::: approfondimento Finite fields in the AES standard
 The AES standard, adopted in 2001 after a public competition won by the Belgians Joan Daemen and Vincent Rijmen, protects a good part of the traffic on the Internet and of disks. It works on bytes, and treats them as elements of $\mathbb F_{256}$, built with the polynomial $x^8+x^4+x^3+x+1$. One of its steps replaces every byte with its inverse in the field, then shuffles it with a simple transformation. Inversion is the ingredient that makes life hard for the attacker: with respect to digit-by-digit sums it behaves in the most irregular way possible, and this can be proved. Another step multiplies groups of four bytes by a matrix with coefficients in the field. The matrix is chosen so that changing one byte in the input changes all four in the output. A theory born to understand equations has ended up inside every telephone.
 :::
 
@@ -96,7 +96,7 @@ The AES standard, adopted in 2001 after a public competition won by the Belgians
 
 ## Worked examples {#esempi}
 
-::: esempio The field of four elements
+::: esempio Construction of $\mathbb F_4$
 Build $\mathbb F_4$ and its product table.
 
 **The polynomial.** $x^2+x+1$ at $0$ and at $1$ is $1$: no roots, hence irreducible. It is the only one of second degree.
@@ -106,7 +106,7 @@ Build $\mathbb F_4$ and its product table.
 **The products.** $x\cdot x=x+1$; $x(x+1)=x^2+x=1$; $(x+1)^2=x^2+1=x$. The two new elements are inverses of each other.
 :::
 
-::: esempio An inverse with Euclid
+::: esempio Inverse by Euclid's algorithm
 Find the inverse of $x^2+x$ in $\mathbb F_8$, with $f=x^3+x+1$.
 
 **The division.** $x^3+x+1=(x+1)(x^2+x)+1$. Check: $(x+1)(x^2+x)=x^3+2x^2+x=x^3+x$.
@@ -116,7 +116,7 @@ Find the inverse of $x^2+x$ in $\mathbb F_8$, with $f=x^3+x+1$.
 **The result.** The inverse is $x+1$: in bits, $110\cdot011=001$.
 :::
 
-::: esempio A field of nine
+::: esempio Construction of a field of nine elements
 Over $\mathbb Z_3$, is $x^2+1$ irreducible? What is $(x+1)(2x+1)$?
 
 **The roots.** $0^2+1=1$, $1+1=2$, $4+1=5\equiv2$: none. It is irreducible, and in $\mathbb F_9$ we have $x^2=-1=2$.
@@ -163,21 +163,21 @@ The last line confirms that every non-zero byte has an inverse. The generator us
 
 ## Common mistakes {#errori}
 
-::: errore Believing that $\mathbb F_8$ is $\mathbb Z_8$
+::: errore $\mathbb F_8$ identified with $\mathbb Z_8$
 They have the same number of elements. In $\mathbb Z_8$ the sum $1+1$ is $2$ and $2\cdot4=0$; in $\mathbb F_8$ $1+1=0$ and no product of non-zero elements vanishes.
 :::
 
-::: errore Adding with carries
+::: errore Addition with carry
 $011\oplus001=010$, and integer addition would give $100$. In fields of characteristic two every digit works alone.
 :::
 
-::: errore Reducing with a polynomial that factors
+::: errore Reducible modulus
 Modulo $x^2+1=(x+1)^2$ we have $(x+1)^2=0$: it is the analogue of a composite modulus, and $x+1$ has no inverse.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Sums and products in eight [base]
+::: esercizio Operations in $\mathbb F_8$ [base]
 In $\mathbb F_8$ with $x^3=x+1$ calculate $110+011$, $010\cdot100$ and $111\cdot010$.
 >>> soluzione
 **The sum.** Digit by digit: $101$.
@@ -187,7 +187,7 @@ In $\mathbb F_8$ with $x^3=x+1$ calculate $110+011$, $010\cdot100$ and $111\cdot
 **The second.** $x(x^2+x+1)=x^3+x^2+x=x^2+1$: $101$.
 :::
 
-::: esercizio Irreducible or not [base]
+::: esercizio Irreducibility test [base]
 Over $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Over $\mathbb Z_3$: $x^2+x+2$.
 >>> soluzione
 **$x^2+1$.** At $1$ it is $0$: it factors, $(x+1)^2$.
@@ -199,7 +199,7 @@ Over $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Over $\mathbb Z_3$: $x^2+x+2$
 **Over $\mathbb Z_3$.** At $0,1,2$ it is $2,4\equiv1,8\equiv2$: irreducible.
 :::
 
-::: esercizio The table of logarithms [medio]
+::: esercizio Logarithms in a finite field [medio]
 In $\mathbb F_8$ write the powers of $x$ from $x^0$ to $x^6$, and use them to calculate $110\cdot111$ and the inverse of $111$.
 >>> soluzione
 **The powers.** $001,010,100,011,110,111,101$.
@@ -209,7 +209,7 @@ In $\mathbb F_8$ write the powers of $x$ from $x^0$ to $x^6$, and use them to ca
 **The inverse.** $x^{-5}=x^2=100$. Check: $x^5\cdot x^2=x^7=1$.
 :::
 
-::: esercizio Squaring [medio]
+::: esercizio Frobenius automorphism [medio]
 Prove that in $\mathbb F_{2^k}$ we have $(a+b)^2=a^2+b^2$, and that every element has one and only one square root. Find that of $011$ in $\mathbb F_8$.
 >>> soluzione
 **The square.** The mixed term is $2ab=ab+ab=0$. $\square$
@@ -219,7 +219,7 @@ Prove that in $\mathbb F_{2^k}$ we have $(a+b)^2=a^2+b^2$, and that every elemen
 **The case.** $011=x^3=x^{10}=(x^5)^2$: the root is $111$.
 :::
 
-::: esercizio How many irreducibles [avanzato]
+::: esercizio Number of irreducible polynomials [avanzato]
 Count the irreducible polynomials of degree $2$ over $\mathbb Z_p$ with leading coefficient $1$. Check the formula for $p=2$ and $p=3$.
 >>> soluzione
 **All.** $x^2+bx+c$: $p^2$ polynomials.
@@ -233,21 +233,21 @@ Count the irreducible polynomials of degree $2$ over $\mathbb Z_p$ with leading 
 
 ## Did you get it? {#domande}
 
-::: domanda Which field exists
+::: domanda Existence of a field with $12$ elements
 Is there a field with $12$ elements?
 ( ) Yes, $\mathbb Z_{12}$. | In $\mathbb Z_{12}$ $3\cdot4=0$: it is only a ring.
 ( ) Yes, by choosing a polynomial well. | The polynomials of degree less than $k$ over $\mathbb Z_p$ are $p^k$, and $12$ is of another form.
 (x) No, $12$ is not a power of a prime. | A finite field is a vector space over $\mathbb Z_p$.
 :::
 
-::: domanda Adding to itself
+::: domanda Characteristic two
 In $\mathbb F_{256}$ what is $a+a$, for any byte $a$?
 (x) $0$ | The coefficients are added modulo $2$.
 ( ) $2a$, which is another byte | In this field $2=0$.
 ( ) It depends on $a$ | The digit-by-digit sum of two equal words is always zero.
 :::
 
-::: domanda What irreducibility is for
+::: domanda Need for irreducibility
 Why must the polynomial $f$ be irreducible?
 ( ) To have the right number of elements. | The number depends only on the degree.
 (x) To give an inverse to every non-zero element. | If $f=gh$, in the quotient $g\cdot h=0$.

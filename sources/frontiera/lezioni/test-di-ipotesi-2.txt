@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il rilevatore di fumo ¦ The smoke detector
+::: problema Falsi allarmi e allarmi mancati ¦ False alarms and missed alarms
 Un rilevatore di fumo molto sensibile suona ogni volta che tosti il pane. Uno poco sensibile ti lascia dormire anche quando brucia la cucina. Entrambi sbagliano, in due modi diversi, e abbassare un errore alza l'altro. Come si sceglie il punto in cui farlo scattare?
 @ A very sensitive smoke detector sounds every time you toast bread. A less sensitive one lets you sleep even when the kitchen is on fire. Both are wrong, in two different ways, and lowering one error raises the other. How do we choose the point at which it should go off?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ The minimum brightness of a telescope is written in the manual. That of an experiment must be calculated beforehand, by whoever designs it.
 
 # esperimento
-::: previsione Un esperimento di taglia comune ¦ An experiment of common size
+::: previsione Potenza di un esperimento tipico ¦ Power of a typical experiment
 Venti osservazioni, soglia $0{,}05$, e un effetto vero di mezza deviazione standard, che chiunque noterebbe. Quante volte su cento il test se ne accorge?
 @ Twenty observations, threshold $0.05$, and a true effect of half a standard deviation, which anyone would notice. How many times out of a hundred does the test realise it?
 ( ) $95$
@@ -95,7 +95,7 @@ Con $\alpha=0{,}05$ e potenza $0{,}8$ il numeratore vale $1{,}96+0{,}84=2{,}80$,
 | $0{,}8$ | $13$ | $25$ |
 Quale soglia scegliere dipende da quanto costano i due errori. Un esame che precede un'operazione rischiosa vuole pochi falsi allarmi. Un primo controllo seguito da esami più precisi può permettersene molti, purché manchi pochi malati.
 @ Which threshold to choose depends on how much the two errors cost. A test preceding a risky operation wants few false alarms. A first screening followed by more precise tests can afford many, provided it misses few sick people.
-::: approfondimento Quando quasi nessuno guarda abbastanza ¦ When almost nobody looks enough
+::: approfondimento Studi con potenza insufficiente ¦ Underpowered studies
 Nel $2013$ un gruppo guidato da Katherine Button e Marcus Munafò esaminò decine di raccolte di studi di neuroscienze e ne calcolò la potenza. Il valore mediano era circa $21\%$: per effetti di quella grandezza, uno studio tipico li avrebbe visti una volta su cinque. Le conseguenze sono due. La prima è lo spreco. La seconda è più sottile: se un effetto piccolo diventa significativo soltanto quando il caso lo gonfia, gli effetti pubblicati sono sistematicamente troppo grandi, e chi prova a ritrovarli resta deluso. Il programma di questa lezione mostra di quanto.
 @ In $2013$ a group led by Katherine Button and Marcus Munafò examined dozens of collections of neuroscience studies and calculated their power. The median value was about $21\%$: for effects of that size, a typical study would have seen them one time in five. There are two consequences. The first is waste. The second is subtler: if a small effect becomes significant only when chance inflates it, published effects are systematically too large, and whoever tries to find them again is disappointed. The program of this lesson shows by how much.
 :::
@@ -111,7 +111,7 @@ Nel $2013$ un gruppo guidato da Katherine Button e Marcus Munafò esaminò decin
 @ It is the likelihood, again: we fill the allowance of false alarms with the data that most favour the second world. For two bells of equal width the ratio increases with $x$, and the best region is everything to the right of a line.
 
 # esempi
-::: esempio Progettare la prova di una dieta ¦ Designing the trial of a diet
+::: esempio Numerosità per una potenza assegnata ¦ Sample size for a given power
 Una dieta interessa se fa perdere almeno $2$ chili in media. Le variazioni di peso hanno deviazione $5$ chili. Quante persone per gruppo servono per accorgersene $80$ volte su $100$? E $90$?
 @ A diet matters if it makes people lose at least $2$ kilos on average. The changes in weight have standard deviation $5$ kilos. How many people per group are needed to notice it $80$ times out of $100$? And $90$?
 **L'effetto.** $\delta=\tfrac25=0{,}4$.
@@ -123,7 +123,7 @@ Una dieta interessa se fa perdere almeno $2$ chili in media. Le variazioni di pe
 **La lettura.** Chi parte con venti volontari sa già che, molto probabilmente, tornerà a mani vuote.
 @ **The reading.** Whoever starts with twenty volunteers already knows that, very probably, they will come back empty-handed.
 :::
-::: esempio Quale soglia per un controllo ¦ Which threshold for a check
+::: esempio Soglia ottimale con costi diversi ¦ Optimal threshold with unequal costs
 Una fabbrica prova ogni lotto. Fermare un lotto buono costa $100$ euro, spedirne uno difettoso $2000$. Un lotto su dieci è difettoso. Con la soglia A: $\alpha=5\%$ e potenza $60\%$. Con la soglia B: $\alpha=20\%$ e potenza $90\%$. Quale costa meno?
 @ A factory tests every batch. Stopping a good batch costs $100$ euros, shipping a defective one $2000$. One batch in ten is defective. With threshold A: $\alpha=5\%$ and power $60\%$. With threshold B: $\alpha=20\%$ and power $90\%$. Which costs less?
 **Soglia A.** $0{,}9\cdot 0{,}05\cdot 100+0{,}1\cdot 0{,}40\cdot 2000=4{,}5+80=84{,}5$ euro per lotto.
@@ -158,21 +158,21 @@ Le colonne sono le osservazioni, la potenza, la grandezza media degli effetti pu
 @ The columns are the observations, the power, the mean size of the published effects and the share of those with the wrong sign. With twenty observations the significant effects are on average almost three times the true one, and a few even have the opposite sign.
 
 # errori
-::: errore Leggere un silenzio come una smentita ¦ Reading a silence as a refutation
+::: errore Mancato rifiuto letto come assenza di effetto ¦ Non-rejection read as absence of effect
 «Il test non è significativo, quindi l'effetto manca.» Con potenza $20\%$ il silenzio era il risultato più probabile in ogni caso. Prima di concludere si guarda che cosa l'esperimento era in grado di vedere.
 @ “The test is not significant, so the effect is absent.” With power $20\%$ silence was the most probable result in any case. Before concluding we look at what the experiment was able to see.
 :::
-::: errore Calcolare la potenza con l'effetto osservato ¦ Calculating the power with the observed effect
+::: errore Potenza calcolata con l'effetto osservato ¦ Power computed with the observed effect
 Fatto dopo, il calcolo ripete ciò che $p$ dice già: un risultato al limite della soglia ha sempre potenza «osservata» circa $50\%$. La potenza si calcola prima, con il più piccolo effetto che avrebbe interesse.
 @ Done afterwards, the calculation repeats what $p$ already says: a result at the limit of the threshold always has “observed” power of about $50\%$. Power is calculated beforehand, with the smallest effect that would be of interest.
 :::
-::: errore Credere che un p minuscolo indichi un effetto grande ¦ Believing that a tiny p indicates a large effect
+::: errore Valore $p$ confuso con grandezza dell'effetto ¦ $p$-value confused with effect size
 Con un milione di osservazioni un effetto di $0{,}01$ deviazioni ha $z=10$. È certo, e può essere del tutto trascurabile.
 @ With a million observations an effect of $0.01$ standard deviations has $z=10$. It is certain, and may be entirely negligible.
 :::
 
 # esercizi
-::: esercizio Riconoscere gli errori ¦ Recognising the errors [base]
+::: esercizio Riconoscimento dei due tipi di errore ¦ Recognition of the two types of error [base]
 Per ognuno dei casi di' quale specie di errore è: (a) un filtro sposta nella posta indesiderata il messaggio di un amico; (b) un controllo lascia passare un ordigno; (c) una giuria condanna un innocente, se l'ipotesi nulla è l'innocenza.
 @ For each case say which kind of error it is: (a) a filter moves a friend's message into the junk mail; (b) a security check lets a bomb through; (c) a jury convicts an innocent person, if the null hypothesis is innocence.
 >>> soluzione
@@ -185,7 +185,7 @@ Per ognuno dei casi di' quale specie di errore è: (a) un filtro sposta nella po
 **La giuria.** Prima specie. «Oltre ogni ragionevole dubbio» è un $\alpha$ molto piccolo, pagato con più colpevoli assolti.
 @ **The jury.** First kind. “Beyond any reasonable doubt” is a very small $\alpha$, paid for with more guilty people acquitted.
 :::
-::: esercizio Metà dell'effetto ¦ Half the effect [base]
+::: esercizio Potenza e dimezzamento dell'effetto ¦ Power and halving of the effect [base]
 Un esperimento con $50$ osservazioni ha potenza $80\%$ per un certo effetto. Quante osservazioni servono, con la stessa soglia e la stessa potenza, per un effetto grande la metà? E grande un terzo?
 @ An experiment with $50$ observations has power $80\%$ for a certain effect. How many observations are needed, with the same threshold and the same power, for an effect half as large? And a third as large?
 >>> soluzione
@@ -195,7 +195,7 @@ Un esperimento con $50$ osservazioni ha potenza $80\%$ per un certo effetto. Qua
 **I numeri.** Metà effetto: $200$. Un terzo: $450$.
 @ **The numbers.** Half the effect: $200$. A third: $450$.
 :::
-::: esercizio La potenza di un test ¦ The power of a test [medio]
+::: esercizio Calcolo della potenza di un test ¦ Computation of the power of a test [medio]
 Una macchina deve riempire $500$ grammi, con $\sigma=5$. Con $25$ confezioni e soglia $5\%$ a due versi, quanto è probabile accorgersi che la media è scesa a $497$?
 @ A machine must fill $500$ grams, with $\sigma=5$. With $25$ packs and a two-sided threshold of $5\%$, how probable is it to notice that the mean has fallen to $497$?
 >>> soluzione
@@ -205,7 +205,7 @@ Una macchina deve riempire $500$ grammi, con $\sigma=5$. Con $25$ confezioni e s
 **La potenza.** $\Phi(3-1{,}96)=\Phi(1{,}04)\approx 0{,}85$.
 @ **The power.** $\Phi(3-1.96)=\Phi(1.04)\approx 0.85$.
 :::
-::: esercizio Un solo verso ¦ One direction only [medio]
+::: esercizio Vantaggio di un test unilaterale ¦ Advantage of a one-sided test [medio]
 Un test a un verso al $5\%$ usa la soglia $1{,}645$. Quante osservazioni in meno richiede, a parità di potenza $80\%$? Quando è lecito?
 @ A one-sided test at $5\%$ uses the threshold $1.645$. How many fewer observations does it need, for the same power $80\%$? When is it legitimate?
 >>> soluzione
@@ -215,7 +215,7 @@ Un test a un verso al $5\%$ usa la soglia $1{,}645$. Quante osservazioni in meno
 **La liceità.** Quando un effetto nel verso opposto porterebbe alla stessa azione di nessun effetto, e lo si dichiara prima. Per un farmaco è raro: un peggioramento è una notizia.
 @ **The legitimacy.** When an effect in the opposite direction would lead to the same action as no effect, and this is declared beforehand. For a drug it is rare: a worsening is news.
 :::
-::: esercizio Il rapporto delle verosimiglianze ¦ The likelihood ratio [avanzato]
+::: esercizio Lemma di Neyman-Pearson ¦ Neyman-Pearson lemma [avanzato]
 Un conteggio $x$ è di Poisson, con media $2$ nel primo mondo e $5$ nel secondo. Mostra che il test più potente dichiara l'effetto per $x$ abbastanza grande. Trova la soglia con $\alpha\le 0{,}06$ e calcola la potenza. Usa $P_2(X\ge5)\approx 0{,}053$, $P_2(X\ge4)\approx 0{,}143$, $P_5(X\ge 5)\approx 0{,}560$.
 @ A count $x$ is Poisson, with mean $2$ in the first world and $5$ in the second. Show that the most powerful test declares the effect for $x$ large enough. Find the threshold with $\alpha\le 0.06$ and calculate the power. Use $P_2(X\ge5)\approx 0.053$, $P_2(X\ge4)\approx 0.143$, $P_5(X\ge 5)\approx 0.560$.
 >>> soluzione
@@ -230,7 +230,7 @@ Un conteggio $x$ è di Poisson, con media $2$ nel primo mondo e $5$ nel secondo.
 :::
 
 # domande
-::: domanda Due modi di sbagliare meno ¦ Two ways of being wrong less
+::: domanda Riduzione simultanea dei due errori ¦ Simultaneous reduction of the two errors
 Quale cambiamento riduce insieme falsi allarmi ed effetti mancati?
 @ Which change reduces false alarms and missed effects together?
 ( ) Usare un test a un verso. | Sposta la riga: guadagna potenza da un lato e la perde dall'altro.
@@ -240,7 +240,7 @@ Quale cambiamento riduce insieme falsi allarmi ed effetti mancati?
 ( ) Abbassare la soglia da $0{,}05$ a $0{,}01$. | Riduce i primi e aumenta i secondi.
 @ Lowering the threshold from $0.05$ to $0.01$. | It reduces the former and increases the latter.
 :::
-::: domanda Un piccolo studio con un grande effetto ¦ A small study with a large effect
+::: domanda Effetto sovrastimato in uno studio piccolo ¦ Effect overestimated in a small study
 Uno studio con $12$ persone trova un effetto enorme, $p=0{,}03$. Che cosa aspettarsi da una replica con $300$?
 @ A study with $12$ people finds a huge effect, $p=0.03$. What should we expect from a replication with $300$?
 ( ) Un effetto più grande, perché i dati sono di più. | La grandezza dell'effetto non cresce con $n$.
@@ -250,7 +250,7 @@ Uno studio con $12$ persone trova un effetto enorme, $p=0{,}03$. Che cosa aspett
 ( ) Lo stesso effetto, con un $p$ più piccolo. | Accadrebbe se la prima stima fosse priva di selezione.
 @ The same effect, with a smaller $p$. | It would happen if the first estimate were free of selection.
 :::
-::: domanda A che cosa serve la potenza ¦ What power is for
+::: domanda Momento del calcolo della potenza ¦ Time of the power calculation
 Quando va calcolata la potenza di uno studio?
 @ When should the power of a study be calculated?
 ( ) Alla fine, per spiegare perché il risultato non è significativo. | Ripeterebbe in altra forma il valore $p$.

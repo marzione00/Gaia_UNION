@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un invio e mille passaggi
+::: problema Esecuzione di un comando
 Scrivi `conta relazione.txt` in un terminale e premi invio. Dopo un attimo compare un numero. In mezzo un programma ha chiesto di farne partire un altro, qualcuno ha trovato un file per nome fra un milione, ha controllato che tu potessi leggerlo, e il risultato è arrivato sullo schermo. Chi ha fatto che cosa? E se a metà del salvataggio di quel file fosse mancata la corrente, che cosa avresti trovato alla riaccensione?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una funzione che ritorna due volte
+::: previsione Valore restituito da `fork`
 La chiamata `fork` crea una copia del processo che la esegue. La copia ha la sua memoria e riprende dallo stesso punto. Un programma ha `x` uguale a $1$, chiama `fork`, e la copia aggiunge $41$ a `x`. Quanto vale `x` nel processo originale?
 (x) $1$
 ( ) $42$
@@ -78,7 +78,7 @@ La scheda contiene pochi indirizzi di blocchi, abbastanza per i file piccoli. Pe
 Per salvare una nuova versione di un file: si scrive il contenuto in un file provvisorio nella stessa cartella; si chiede al sistema di portarlo davvero sul disco, con `fsync`; si **rinomina** il provvisorio con il nome definitivo. Il sistema garantisce che la rinomina avvenga tutta o per niente. Un'operazione di questo tipo si dice **atomica**.
 :::
 
-::: approfondimento Contenitori
+::: approfondimento Contenitori e isolamento
 Un processo vede il mondo attraverso le chiamate di sistema: l'elenco dei file, dei processi, delle schede di rete. Se il nucleo risponde a quel processo con elenchi **diversi**, il processo crede di trovarsi su un'altra macchina. Su Linux questi elenchi separati si chiamano spazi dei nomi, e insieme ai limiti di memoria e di processore formano un contenitore. Dentro, il primo processo ha il numero $1$, la cartella principale è una cartella qualunque del vero disco, e la rete ha un indirizzo suo. Un contenitore parte in una frazione di secondo, perché è un processo come gli altri. Una **macchina virtuale** va più a fondo: finge un intero computer, su cui si avvia un nucleo suo. Isola di più e pesa di più. La gran parte dei servizi in rete gira oggi in contenitori, spesso dentro macchine virtuali.
 :::
 
@@ -90,7 +90,7 @@ Un processo vede il mondo attraverso le chiamate di sistema: l'elenco dei file, 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due nomi per un file
+::: esempio Collegamenti e contatore dei nomi
 Nella cartella ci sono le righe «`a`, scheda $77$» e «`b`, scheda $77$». Si cancella `a`. Che cosa succede al contenuto?
 
 **La cancellazione.** Si toglie la riga della cartella, e il contatore dei nomi nella scheda passa da $2$ a $1$.
@@ -98,7 +98,7 @@ Nella cartella ci sono le righe «`a`, scheda $77$» e «`b`, scheda $77$». Si 
 **Il contenuto.** Resta, raggiungibile come `b`. I blocchi si liberano quando il contatore arriva a zero e nessun processo tiene il file aperto. Per questo un registro cancellato può continuare a occupare il disco finché il programma che lo scrive non viene riavviato.
 :::
 
-::: esempio Quanto è grande un file al massimo
+::: esempio Dimensione massima di un file
 Una scheda ha dodici indirizzi diretti, uno a un blocco di indirizzi, uno a due livelli, uno a tre livelli. I blocchi sono da $4$ KiB e un indirizzo occupa $4$ byte.
 
 **Quanti per blocco.** $4096/4=1024$ indirizzi.
@@ -151,21 +151,21 @@ Il figlio ha cambiato la sua `x` e lasciato intatta quella del genitore. Nella s
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere scritto ciò che è soltanto affidato
+::: errore Scrittura affidata alla memoria del nucleo
 Quando `write` ritorna, i byte sono nella memoria del nucleo, che li porterà al disco con calma, anche dopo mezzo minuto. Se la corrente manca prima, si perdono. Per i dati importanti si chiede `fsync` e si aspetta la risposta.
 :::
 
-::: errore Riscrivere un file al suo posto
+::: errore Riscrittura diretta di un file
 Aprire un file in scrittura lo **svuota** subito. Fra quel momento e la fine del salvataggio, un errore lascia un file vuoto o a metà, e la versione vecchia è già andata. Il giro del file provvisorio costa una riga in più.
 :::
 
-::: errore Ignorare il codice di uscita
+::: errore Codice di uscita ignorato
 Un programma che fallisce lo dice con un numero diverso da zero, e spesso in silenzio. Una sequenza di comandi che prosegue comunque può cancellare gli originali dopo una copia mai riuscita.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i processi [base]
+::: esercizio Numero di processi creati da `fork` [base]
 Un programma esegue `fork` tre volte di seguito, senza controllare il risultato. Quanti processi ci sono alla fine? E se poi ciascuno scrive una riga, quante righe compaiono, e in che ordine?
 >>> soluzione
 **I processi.** Ogni chiamata è eseguita da tutti quelli presenti e li raddoppia: $2^3=8$.
@@ -173,7 +173,7 @@ Un programma esegue `fork` tre volte di seguito, senza controllare il risultato.
 **Le righe.** Otto. L'ordine lo decide chi distribuisce il processore, e può cambiare a ogni esecuzione.
 :::
 
-::: esercizio Cercare per nome [base]
+::: esercizio Risoluzione di un percorso [base]
 Quante schede e quante cartelle si leggono, partendo dalla scheda della cartella principale, per arrivare alla scheda di `/casa/ada/relazione.txt`? Perché la seconda volta è quasi istantaneo?
 >>> soluzione
 **Il cammino.** Scheda e contenuto di `/`, di `casa`, di `ada`, poi la scheda del file: quattro schede e tre cartelle.
@@ -181,7 +181,7 @@ Quante schede e quante cartelle si leggono, partendo dalla scheda della cartella
 **La seconda volta.** Schede e cartelle lette da poco sono rimaste in memoria. È ancora una cache.
 :::
 
-::: esercizio Raccogliere le richieste [medio]
+::: esercizio Raggruppamento delle scritture [medio]
 Una chiamata di sistema costa circa $200$ ns, e copiare un byte $0{,}1$ ns. Quanto dura scrivere un file di un milione di byte con una chiamata per byte? E a pezzi da $4096$? Con quale grandezza la chiamata costa quanto la copia?
 >>> soluzione
 **Un byte alla volta.** $10^6\cdot200{,}1$ ns $\approx0{,}2$ secondi.
@@ -191,7 +191,7 @@ Una chiamata di sistema costa circa $200$ ns, e copiare un byte $0{,}1$ ns. Quan
 **Il pareggio.** $0{,}1\,n=200$: duemila byte. Le librerie raccolgono da sole qualche migliaio di byte prima di chiamare.
 :::
 
-::: esercizio Un tubo fra due programmi [medio]
+::: esercizio Comunicazione tramite una pipe [medio]
 Nel comando `genera | filtra` il sistema crea un canale con una memoria di $64$ KiB. Che cosa succede se `genera` è molto più veloce? E se `filtra` finisce subito? Che vantaggio c'è rispetto a scrivere un file provvisorio e leggerlo dopo?
 >>> soluzione
 **Chi scrive è veloce.** Quando il canale è pieno `write` lo ferma, e lo sveglia appena si libera posto: i due vanno al passo del più lento.
@@ -201,7 +201,7 @@ Nel comando `genera | filtra` il sistema crea un canale con una memoria di $64$ 
 **Il vantaggio.** Lavorano insieme, il primo risultato esce subito, e bastano $64$ KiB anche per dati infiniti.
 :::
 
-::: esercizio Un giornale che regge [avanzato]
+::: esercizio Idempotenza di un giornale [avanzato]
 Il giornale contiene la riga «aggiungi $10$ alla lunghezza del file». La macchina si spegne a metà e alla riaccensione si riesegue tutto. Perché questa riga è pericolosa? Come va scritta? Dimostra che con la forma giusta il recupero funziona anche se la corrente manca **durante** il recupero, quante volte si vuole.
 >>> soluzione
 **Il pericolo.** Se la modifica era già stata eseguita, rifarla aggiunge $10$ due volte.
@@ -213,21 +213,21 @@ Il giornale contiene la riga «aggiungi $10$ alla lunghezza del file». La macch
 
 ## Hai capito? {#domande}
 
-::: domanda Dopo `exec`
+::: domanda Effetto di `exec` sul processo
 Un processo chiama `exec` con successo. Che cosa resta del programma che ha fatto la chiamata?
 (x) Nulla: il processo esegue il programma nuovo dall'inizio. | Restano il numero del processo e i file aperti.
 ( ) Riprende dalla riga seguente quando il nuovo finisce. | Per questo si usa prima `fork`, e aspetta il genitore.
 ( ) Continua in parallelo con quello nuovo. | Due programmi insieme richiedono due processi.
 :::
 
-::: domanda Chi apre i file
+::: domanda Controllo dei permessi nel nucleo
 Un programma scritto male prova a leggere un file riservato. Dove viene fermato?
 ( ) Nella libreria del linguaggio. | Una libreria si può aggirare: gira con gli stessi poteri del programma.
 ( ) Nel disco, che riconosce l'utente. | Il disco obbedisce al nucleo e ignora gli utenti.
 (x) Nel nucleo, che confronta la richiesta con i permessi sulla scheda. | È l'unica strada verso il disco.
 :::
 
-::: domanda Il momento peggiore
+::: domanda Interruzione durante un salvataggio atomico
 Con il salvataggio per rinomina la corrente manca mentre si scrive il file provvisorio. Che cosa trova l'utente?
 (x) La versione precedente, intera. | Il nome definitivo porta ancora alla vecchia scheda.
 ( ) Nessun file con quel nome. | Il nome si sposta soltanto alla fine, in un colpo.

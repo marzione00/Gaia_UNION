@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La luce delle scale ¦ The light on the stairs
+::: problema Comando di una luce da due punti ¦ Control of a light from two points
 Una scala ha un interruttore in basso e uno in alto. Ognuno dei due deve accendere e spegnere la stessa lampada, comunque stia l'altro. Collegandoli uno dopo l'altro la lampada si accende soltanto se sono chiusi entrambi. Collegandoli affiancati si spegne soltanto se sono aperti entrambi. Come si fa?
 @ A staircase has a switch at the bottom and one at the top. Each of the two must turn the same lamp on and off, whatever the state of the other. Connecting them one after the other the lamp is lit only if both are closed. Connecting them side by side it goes off only if both are open. How is it done?
 :::
@@ -27,7 +27,7 @@ L'analogia con le frasi ha due limiti.
 @ True and false are two and no more. The voltage can be halfway, and a good circuit is made so as to move quickly away from the middle positions.
 
 # esperimento
-::: previsione Che cosa vede la lampada ¦ What the lamp sees
+::: previsione Disgiunzione esclusiva ¦ Exclusive disjunction
 Chiamiamo $a$ e $b$ le posizioni dei due interruttori della scala, $0$ giù e $1$ su. Muovendone uno qualsiasi la lampada deve cambiare. Con tutti e due giù è spenta. Quando è accesa?
 @ Call $a$ and $b$ the positions of the two staircase switches, $0$ down and $1$ up. Moving either one the lamp must change. With both down it is off. When is it on?
 ( ) Quando almeno uno è su.
@@ -90,7 +90,7 @@ Tre reti piccole tornano ovunque.
 @ The **decoder**: $n$ inputs, $2^n$ outputs, and only one lights up, the one with the number spelled by the inputs.
 - Il **confronto** di uguaglianza: un $\oplus$ negato per ogni coppia di bit, e una «e» che le raccoglie.
 @ The equality **comparator**: a negated $\oplus$ for every pair of bits, and an "and" that gathers them.
-::: approfondimento Una tesi di laurea magistrale ¦ A master's thesis
+::: approfondimento Claude Shannon e i circuiti a relè ¦ Claude Shannon and relay circuits
 Nel 1937 le centraline telefoniche erano stanze piene di relè, interruttori mossi da una calamita, e si progettavano a intuito. Claude Shannon aveva ventun anni e lavorava al Massachusetts Institute of Technology. Nella sua tesi mostrò che ogni circuito di relè corrisponde a una formula dell'algebra che George Boole aveva pubblicato nel secolo precedente per studiare il ragionamento. Semplificare la formula significa risparmiare relè, e due circuiti fanno la stessa cosa se le loro formule sono equivalenti. In fondo alla tesi c'è il disegno di un circuito che somma due numeri in base due. Undici anni dopo lo stesso Shannon avrebbe fondato la teoria dell'informazione.
 @ In 1937 telephone exchanges were rooms full of relays, switches moved by a magnet, and were designed by intuition. Claude Shannon was twenty-one and worked at the Massachusetts Institute of Technology. In his thesis he showed that every relay circuit corresponds to a formula of the algebra that George Boole had published in the previous century to study reasoning. Simplifying the formula means saving relays, and two circuits do the same thing if their formulas are equivalent. Towards the end of the thesis is the drawing of a circuit that adds two numbers in base two. Eleven years later the same Shannon was to found information theory.
 :::
@@ -104,7 +104,7 @@ Nel 1937 le centraline telefoniche erano stanze piene di relè, interruttori mos
 @ **Why "and" and "or" are not enough.** Turning on one more input, the output of a network made only of $\land$ and $\lor$ may turn on and never off: it holds for each gate, and hence for their composition. Negation turns off when the input turns on, and remains out of reach. $\square$
 
 # esempi
-::: esempio Un allarme ragionevole ¦ A sensible alarm
+::: esempio Formula di un allarme ¦ Formula of an alarm
 Una sirena deve suonare se il pulsante di emergenza $p$ è premuto, oppure se l'impianto è inserito, $i$, e si apre la porta $d$ o la finestra $f$. Scrivi la formula e conta le porte a due ingressi.
 @ A siren must sound if the emergency button $p$ is pressed, or if the system is armed, $i$, and the door $d$ or the window $f$ opens. Write the formula and count the two-input gates.
 **La formula.** $y=p\lor\big(i\land(d\lor f)\big)$.
@@ -114,7 +114,7 @@ Una sirena deve suonare se il pulsante di emergenza $p$ è premuto, oppure se l'
 **Una prova.** $p=0$, $i=1$, $d=0$, $f=1$: suona. Con $i=0$ tace, a meno che si prema $p$.
 @ **A test.** $p=0$, $i=1$, $d=0$, $f=1$: it sounds. With $i=0$ it is silent, unless $p$ is pressed.
 :::
-::: esempio La «o» con le sole NAND ¦ "Or" with NANDs only
+::: esempio Realizzazione di OR e XOR con NAND ¦ Realisation of OR and XOR with NAND
 Quante NAND servono per $a\lor b$? E per $a\oplus b$ applicando meccanicamente le sostituzioni?
 @ How many NANDs are needed for $a\lor b$? And for $a\oplus b$ applying the replacements mechanically?
 **La «o».** $\bar a$ e $\bar b$ ne chiedono una ciascuna, e una terza le unisce: tre.
@@ -158,21 +158,21 @@ Ogni funzione è una colonna di quattro cifre, una per riga della tavola. Le dec
 @ Every function is a column of four digits, one per row of the table. The possible decisions on two inputs are sixteen, and the most expensive is "equal", with five gates. The search confirms that for the light on the stairs four is the minimum.
 
 # errori
-::: errore Prendere la «o» per esclusiva ¦ Taking "or" as exclusive
+::: errore Disgiunzione inclusiva ed esclusiva ¦ Inclusive and exclusive disjunction
 Nel linguaggio di ogni giorno «caffè o tè» di solito esclude tutti e due. La porta OR è accesa anche con entrambi gli ingressi accesi. Quando il testo vuole l'esclusione serve $\oplus$, e conviene chiederlo a chi scrive la richiesta.
 @ In everyday language "coffee or tea" usually excludes both. The OR gate is on also with both inputs on. When the text wants the exclusion $\oplus$ is needed, and it pays to ask whoever writes the request.
 :::
-::: errore Spezzare la barra ¦ Breaking the bar
+::: errore Negazione distribuita su una congiunzione ¦ Negation distributed over a conjunction
 $\overline{a\land b}$ e $\bar a\land\bar b$ sono diverse: con $a=1$, $b=0$ la prima vale $1$ e la seconda $0$. Quando la barra si divide, il segno sotto cambia: $\overline{a\land b}=\bar a\lor\bar b$.
 @ $\overline{a\land b}$ and $\bar a\land\bar b$ are different: with $a=1$, $b=0$ the first is $1$ and the second $0$. When the bar is divided, the sign beneath it changes: $\overline{a\land b}=\bar a\lor\bar b$.
 :::
-::: errore Lasciare un filo senza padrone ¦ Leaving a wire without an owner
+::: errore Ingresso non collegato ¦ Unconnected input
 Un ingresso scollegato è indeciso: assume una tensione qualunque, e il circuito funziona a giorni alterni. Due uscite collegate allo stesso filo sono il guaio opposto, perché quando dicono cose diverse creano un corto circuito. Ogni filo ha esattamente una porta che lo comanda.
 @ A disconnected input is undecided: it takes any voltage whatever, and the circuit works one day and fails the next. Two outputs connected to the same wire are the opposite trouble, because when they say different things they create a short circuit. Every wire has exactly one gate that drives it.
 :::
 
 # esercizi
-::: esercizio Leggere una rete ¦ Reading a network [base]
+::: esercizio Analisi di una rete di porte ¦ Analysis of a gate network [base]
 Calcola $y=\overline{(a\lor b)}\lor(a\land b)$ per i quattro casi. Come si descrive a parole?
 @ Calculate $y=\overline{(a\lor b)}\lor(a\land b)$ for the four cases. How is it described in words?
 >>> soluzione
@@ -182,7 +182,7 @@ Calcola $y=\overline{(a\lor b)}\lor(a\land b)$ per i quattro casi. Come si descr
 **A parole.** È accesa quando $a$ e $b$ sono uguali: la negazione di $a\oplus b$.
 @ **In words.** It is on when $a$ and $b$ are equal: the negation of $a\oplus b$.
 :::
-::: esercizio Il forno e lo sportello ¦ The oven and the door [base]
+::: esercizio Consenso al funzionamento di un forno ¦ Operating interlock of an oven [base]
 Un forno a microonde scalda se il timer è attivo, $t$, e lo sportello è chiuso, $c$. La lampada interna è accesa quando scalda oppure quando lo sportello è aperto. Scrivi le due formule e semplifica la seconda.
 @ A microwave oven heats if the timer is running, $t$, and the door is closed, $c$. The inner lamp is on when it heats or when the door is open. Write the two formulas and simplify the second.
 >>> soluzione
@@ -192,7 +192,7 @@ Un forno a microonde scalda se il timer è attivo, $t$, e lo sportello è chiuso
 **La semplificazione.** Se $c=0$ vale $1$, se $c=1$ vale $t$: dunque $\ell=t\lor\bar c$. Una porta in meno, stessa tavola.
 @ **The simplification.** If $c=0$ it is $1$, if $c=1$ it is $t$: hence $\ell=t\lor\bar c$. One gate less, same table.
 :::
-::: esercizio Scegliere fra quattro ¦ Choosing among four [medio]
+::: esercizio Selettore a quattro ingressi ¦ Four-input multiplexer [medio]
 Con le scelte a due ingressi, $y=(\bar s\land a)\lor(s\land b)$, costruisci una scelta fra quattro ingressi $x_0,x_1,x_2,x_3$ comandata da due bit $s_1s_0$. Quante ne servono? E fra $2^n$ ingressi?
 @ With two-input selectors, $y=(\bar s\land a)\lor(s\land b)$, build a selector among four inputs $x_0,x_1,x_2,x_3$ controlled by two bits $s_1s_0$. How many are needed? And among $2^n$ inputs?
 >>> soluzione
@@ -202,7 +202,7 @@ Con le scelte a due ingressi, $y=(\bar s\land a)\lor(s\land b)$, costruisci una 
 **Quante.** Ogni scelta elimina un concorrente: ne servono $3$, e in generale $2^n-1$, disposte su $n$ livelli.
 @ **How many.** Every selector eliminates one competitor: $3$ are needed, and in general $2^n-1$, arranged on $n$ levels.
 :::
-::: esercizio Le scale con tre interruttori ¦ The stairs with three switches [medio]
+::: esercizio Comando di una luce da tre punti ¦ Control of a light from three points [medio]
 Una casa ha tre piani e un interruttore per piano; ognuno deve cambiare lo stato della lampada. Trova la formula. Quando è accesa la lampada con $n$ interruttori?
 @ A house has three floors and one switch per floor; each must change the state of the lamp. Find the formula. When is the lamp on with $n$ switches?
 >>> soluzione
@@ -212,7 +212,7 @@ Una casa ha tre piani e un interruttore per piano; ognuno deve cambiare lo stato
 **Con $n$.** Partendo da tutti giù e lampada spenta, ogni interruttore alzato la fa cambiare: è accesa quando quelli su sono in numero **dispari**. Lo stesso circuito controlla se un byte è arrivato con un errore: è il bit di parità.
 @ **With $n$.** Starting from all down and lamp off, every switch raised makes it change: it is on when those up are **odd** in number. The same circuit checks whether a byte arrived with an error: it is the parity bit.
 :::
-::: esercizio Anche la NOR basta ¦ NOR is enough too [avanzato]
+::: esercizio Universalità della porta NOR ¦ Universality of the NOR gate [avanzato]
 Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni rete. Poi dimostra che $\oplus$ da sola, anche con le costanti $0$ e $1$ a disposizione, è insufficiente.
 @ Prove that the NOR gate, $\overline{a\lor b}$, is enough on its own to build every network. Then prove that $\oplus$ alone, even with the constants $0$ and $1$ available, is insufficient.
 >>> soluzione
@@ -227,7 +227,7 @@ Dimostra che la porta NOR, $\overline{a\lor b}$, basta da sola a costruire ogni 
 :::
 
 # domande
-::: domanda Un comando di sicurezza ¦ A safety control
+::: domanda Comando a due mani ¦ Two-hand control
 Una pressa si muove soltanto se l'operaio preme due pulsanti lontani, uno per mano. Quale porta li unisce?
 @ A press moves only if the worker presses two buttons far apart, one per hand. Which gate joins them?
 (x) AND | Serve che siano premuti il primo e il secondo.
@@ -237,7 +237,7 @@ Una pressa si muove soltanto se l'operaio preme due pulsanti lontani, uno per ma
 ( ) XOR | Partirebbe proprio quando ne è premuto uno solo.
 @ XOR | It would start precisely when only one is pressed.
 :::
-::: domanda Un ingresso fisso ¦ A fixed input
+::: domanda XOR con un ingresso costante ¦ XOR with a constant input
 In una porta XOR un ingresso è collegato sempre a $1$. Che cosa fa la porta all'altro?
 @ In an XOR gate one input is always connected to $1$. What does the gate do to the other?
 ( ) L'uscita resta accesa. | Sarebbe il comportamento di una OR.
@@ -247,7 +247,7 @@ In una porta XOR un ingresso è collegato sempre a $1$. Che cosa fa la porta all
 (x) Lo nega. | $a\oplus1$ vale $1$ quando $a=0$ e $0$ quando $a=1$.
 @ It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
 :::
-::: domanda Un pezzo universale ¦ A universal piece
+::: domanda Significato di porta universale ¦ Meaning of universal gate
 Che cosa vuol dire che la NAND è universale?
 @ What does it mean that NAND is universal?
 (x) Che con abbastanza copie si ottiene ogni tavola di verità. | Da lei nascono negazione, «e» e «o».

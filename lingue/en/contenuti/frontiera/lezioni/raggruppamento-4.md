@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four types of customers
+::: problema Checking a customer segmentation
 A consultant presents four types of customers, each with a name and a colour. The data were a single cloud, without any division. The method gave four because four had been asked for. How could this have been noticed before the meeting?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Letting the inertia decide
+::: previsione Inertia and number of clusters
 On a cloud of eighty points you try from one to eighty groups and keep the number with the lowest inertia. Which wins?
 ( ) The true number.
 ( ) One.
@@ -83,7 +83,7 @@ On the three clouds the two methods agree. On the single one the gap answers **o
 
 **The agreement between two divisions.** We count the pairs of points on which they agree, together in both or apart in both, and take away what chance would do. The index is $1$ if they coincide and on average $0$ if one is random. It is useful in two ways: to compare the groups with known labels, and to measure **stability**, by redoing the clustering on subsamples.
 
-::: approfondimento How many kinds of cells in a body
+::: approfondimento Cell types and clustering
 Today we can read which genes are switched on in every single cell, for hundreds of thousands of cells. By clustering them cell types never described before are discovered. In $2018$ two research groups found in this way, in the airways, a rare cell: less than one in a hundred, very rich in the gene that fails in cystic fibrosis. With a different number of groups it would have stayed hidden inside a commoner type. To believe it other evidence was needed: staining it under the microscope, finding it in different laboratories, seeing what happens when it is missing.
 :::
 
@@ -101,7 +101,7 @@ which is $1$ if $I=A=B$ and zero when $I$ is what chance expects. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio A silhouette by hand
+::: esempio Computation of the silhouette
 Groups $\{1,2,3\}$ and $\{8,10\}$. Find the silhouette of $3$ and that of $8$.
 
 **The $3$.** $a=\tfrac{2+1}2=1.5$, $b=\tfrac{5+7}2=6$: $s=\tfrac{4.5}6=0.75$.
@@ -111,7 +111,7 @@ Groups $\{1,2,3\}$ and $\{8,10\}$. Find the silhouette of $3$ and that of $8$.
 **The reading.** Both are well where they are. A value of $0.2$ would call them borderline.
 :::
 
-::: esempio How many species of petals
+::: esempio Choice by the BIC criterion
 To the hundred widths without a name we fit one, two, three bells. The likelihoods, in logarithm, are $-55.77$, $-47.97$, $-45.08$. How many does the BIC advise?
 
 **The parameters.** $2$, $5$, $8$: two per bell, plus the shares.
@@ -121,7 +121,7 @@ To the hundred widths without a name we fit one, two, three bells. The likelihoo
 **The reading.** Two wins, which is the truth, and it wins narrowly. With fifty flowers instead of a hundred the answer could be one.
 :::
 
-::: esempio When they are all wrong
+::: esempio Error common to several criteria
 A wide cloud of ninety points has beside it two dense little clouds of fourteen. The silhouette advises $2$ groups, the gap from chance $7$. Why?
 
 **The common cause.** Both judge divisions made with $k$-means, which cut the wide cloud and never find the right triple.
@@ -168,21 +168,21 @@ The columns go from one to five groups. In the first row the jump is at three. I
 
 ## Common mistakes {#errori}
 
-::: errore Trying criteria until one agrees
+::: errore Criterion chosen according to the result
 There are dozens, and on doubtful data they advise different numbers. We choose beforehand which to use, and report the disagreement too.
 :::
 
-::: errore Taking stability as proof
+::: errore Stability mistaken for proof
 Cutting an elongated cloud in half is a very stable result, and the groups are still invented. An unstable result must be discarded; a stable one still has to be defended.
 :::
 
-::: errore Looking for the true number when a useful one is needed
+::: errore True number and useful number of clusters
 To reduce the colours of an image, or divide the city into delivery zones, what counts is the cost. With eight vans the groups are eight.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading a curve [base]
+::: esercizio Interpretation of the inertia curve [base]
 The inertias from one to six groups are $900$, $420$, $130$, $112$, $98$, $87$. Where is the elbow? How much does it fall in proportion at every step?
 >>> soluzione
 **The ratios.** $0.47$; $0.31$; $0.86$; $0.88$; $0.89$.
@@ -190,7 +190,7 @@ The inertias from one to six groups are $900$, $420$, $130$, $112$, $98$, $87$. 
 **The elbow** is at three: up to there every extra group halves the inertia or does better, then it takes away little more than a tenth.
 :::
 
-::: esercizio A negative silhouette [base]
+::: esercizio Negative silhouette [base]
 Groups $\{0,1,6\}$ and $\{7,8\}$. Find the silhouette of $6$. What does it suggest?
 >>> soluzione
 **The calculation.** $a=\tfrac{6+5}2=5.5$, $b=\tfrac{1+2}2=1.5$: $s=\tfrac{1.5-5.5}{5.5}\approx-0.73$.
@@ -198,7 +198,7 @@ Groups $\{0,1,6\}$ and $\{7,8\}$. Find the silhouette of $6$. What does it sugge
 **The suggestion.** The $6$ would be much better with $7$ and $8$.
 :::
 
-::: esercizio The agreement, corrected [medio]
+::: esercizio Adjusted Rand index [medio]
 Six points: the first division is $(a,a,a,b,b,b)$, the second $(c,c,d,d,d,d)$. Count the pairs together in both, and calculate the index corrected for chance.
 >>> soluzione
 **The pairs.** In the first $3+3=6$; in the second $1+6=7$; in both $1$ (the first two) plus $3$ (the last three) $=4$. The total pairs are $15$.
@@ -208,7 +208,7 @@ Six points: the first division is $(a,a,a,b,b,b)$, the second $(c,c,d,d,d,d)$. C
 **The reading.** A single point changes place, and with six points the agreement falls a lot.
 :::
 
-::: esercizio The fall of chance [medio]
+::: esercizio Gap statistic on uniform data [medio]
 Uniform points in a square: how much does $\ln W_k$ fall going from $k$ to $2k$? And with ten independent measurements? Why is the elbow harder to see with many measurements?
 >>> soluzione
 **The square.** $W_k\propto\tfrac1k$: it falls by $\ln2\approx 0.69$.
@@ -218,7 +218,7 @@ Uniform points in a square: how much does $\ln W_k$ fall going from $k$ to $2k$?
 **The elbow.** In many dimensions the curve is almost flat and the points are all almost equidistant: a real division moves the inertia little.
 :::
 
-::: esercizio When one more bell pays [avanzato]
+::: esercizio Cost of an additional component [avanzato]
 Adding one bell on a line costs three parameters. With the BIC, by how much must $\ln L$ grow for it to pay, with $n=100$ and with $n=10\,000$? If two real bells give a gain of $0.078$ per datum, from which $n$ onwards does the criterion see them?
 >>> soluzione
 **The condition.** $2\,\Delta\ln L>3\ln n$: $\Delta>6.9$ and $\Delta>13.8$.
@@ -230,21 +230,21 @@ Adding one bell on a line costs three parameters. With the BIC, by how much must
 
 ## Did you get it? {#domande}
 
-::: domanda The silhouette and the number one
+::: domanda Interpretation of a low silhouette
 The mean silhouette is largest for $k=5$ and is $0.28$. What do you think?
 (x) Perhaps real groups are missing: we need the comparison with chance. | Values around $0.3$ appear even where the cloud is one.
 ( ) There are five groups. | There is always a maximum, even in a single cloud.
 ( ) We should try with a larger $k$. | More groups divide more, without making the structure more real.
 :::
 
-::: domanda Redoing it with other data
+::: domanda Replicability on split data
 You split the data in half, cluster each half, and compare how they assign the same points. The agreement is $0.15$. What do you do?
 ( ) You keep the half with the lower inertia. | The problem is that the two halves tell different stories.
 (x) You give up giving those groups a meaning. | An agreement near zero is that of two random divisions.
 ( ) You average the centres. | Centres of different groups have a meaningless mean.
 :::
 
-::: domanda Who has the last word
+::: domanda External validation of the clusters
 Three criteria advise four groups. What is missing to maintain that the groups exist?
 (x) A difference between the groups in something the method has not used. | Another measurement, another collection, a cause: as with the gamma-ray flashes.
 ( ) A fourth criterion. | It would be calculated on the same data, with the same limits.

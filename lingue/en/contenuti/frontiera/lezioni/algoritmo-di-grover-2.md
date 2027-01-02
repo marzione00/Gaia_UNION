@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema When to stop
+::: problema Optimal number of iterations
 Grover's search on $64$ cases must be stopped after $6$ steps: at that point the solution comes out $99.7\%$ of the time. After $12$ steps it comes out less than once in a thousand. How is the right number computed, without simulating the whole state, which for $60$ qubits would not fit in any computer?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the arrow is the state. The horizontal axis collects the wrong cases, the vertical one the solutions. On the right the probability of success, step after step.
 
-::: previsione Four times the solutions
+::: previsione Effect of the number of solutions
 With $64$ cases and one solution $6$ steps are needed. If the solutions become four, how many steps are needed to reach the maximum?
 ( ) Six: the solution to be found is always one.
 (x) Three.
@@ -81,7 +81,7 @@ The solution read is one of the $M$, chosen at random. To have them all one must
 
 **How precise the machine must be.** With a million cases and one solution each step turns by a little more than a tenth of a degree. If the gates err each time by a thousandth of a degree, after $785$ steps the arrow is out of place by less than a degree, and the probability is barely affected. A qubit that loses its phase does much worse: it takes the state out of the plane, and no later step brings it back.
 
-::: approfondimento Reaching one hundred per cent
+::: approfondimento Search with unit probability
 If $M$ is known, the last step can be shortened. In place of the two minus signs we use two phases $e^{i\varphi}$ chosen so that the final rotation covers exactly the missing angle. Certainty costs at most one extra question. For a single solution the gain is minimal: already with a thousand cases the probability of error is below one in a thousand, and the faults of the machine weigh much more.
 :::
 
@@ -95,7 +95,7 @@ If $M$ is known, the last step can be shortened. In place of the two minus signs
 
 ## Worked examples {#esempi}
 
-::: esempio Sixty-four cases
+::: esempio Search among sixty-four cases
 $N=64$, $M=1$. Find the angle, the number of steps and the probability.
 
 **The angle.** $\sin\theta=\tfrac18$: $\theta\approx7.18°$.
@@ -105,7 +105,7 @@ $N=64$, $M=1$. Find the angle, the number of steps and the probability.
 **The probability.** $13\cdot7.18°\approx93.4°$, and $\sin^293.4°\approx0.997$. With $12$ steps the angle is about $179.5°$: the arrow is horizontal again.
 :::
 
-::: esempio Getting the number of solutions wrong
+::: esempio Wrong estimate of the number of solutions
 You prepare the search for one solution in $1024$ cases, and in fact there are four. What happens?
 
 **The planned steps.** $\tfrac\pi4\cdot32\approx25$.
@@ -115,7 +115,7 @@ You prepare the search for one solution in $1024$ cases, and in fact there are f
 **The result.** $51\cdot3.583°\approx182.7°$, and $\sin^2182.7°\approx0.002$. The machine worked well and the arrow went past, down to the ground. With twelve steps it was almost certain.
 :::
 
-::: esempio Three solutions, all to be found
+::: esempio Finding all the solutions
 Among $4096$ cases there are $3$ solutions, and you want them all. How many questions, excluding each time those already found?
 
 **The first.** $\tfrac\pi4\sqrt{4096/3}\approx29$ steps.
@@ -161,21 +161,21 @@ The formula and the whole state coincide. The last line is the example of the wr
 
 ## Common mistakes {#errori}
 
-::: errore Using the angle between the states instead of its double
+::: errore Starting angle and rotation angle
 Each step turns by $2\theta$, and we start from $\theta$. Whoever divides $90°$ by $\theta$ finds twice the steps, and the arrow goes back to the ground.
 :::
 
-::: errore Always rounding up
+::: errore Rounding up
 What counts is the distance from $90°$. With $N=8$ the computed value is $1.67$ and two steps are fine; with $N=5$ it is $1.19$, and one step gives $97\%$ against the $54\%$ of two.
 :::
 
-::: errore Believing that more solutions complicate the search
+::: errore Difficulty attributed to more solutions
 They shorten it, provided one knows how many there are. The trouble arises when the number differs from the one expected, as in the second example.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An exact step [base]
+::: esercizio Solutions for a single exact iteration [base]
 With $N=256$ how many solutions must there be for a single step to give certainty? And which share of solutions gives it with two steps?
 >>> soluzione
 **One step.** $3\theta=90°$, so $\sin^230°=\tfrac14$: $64$ solutions.
@@ -183,7 +183,7 @@ With $N=256$ how many solutions must there be for a single step to give certaint
 **Two steps.** $5\theta=90°$: $\sin^218°\approx0.0955$, about $9.5\%$. With $256$ cases no integer achieves it exactly; with $24$ we get very close.
 :::
 
-::: esercizio The number of steps [base]
+::: esercizio Iterations for a million cases [base]
 Compute the right steps for $N=10^6$ with $M=1$, $M=4$, $M=100$.
 >>> soluzione
 **The formula.** $\tfrac\pi4\sqrt{N/M}$, with roots $1000$, $500$, $100$.
@@ -191,7 +191,7 @@ Compute the right steps for $N=10^6$ with $M=1$, $M=4$, $M=100$.
 **The values.** About $785$, $392$ and $78$, subtracting the starting half step.
 :::
 
-::: esercizio Halfway twice [medio]
+::: esercizio Search stopped halfway and repeated [medio]
 For large $N$ and one solution, compare two plans: one complete search of $\tfrac\pi4\sqrt N$ steps, or shorter searches that reach $45°$, repeated until one succeeds. Which asks fewer questions on average?
 >>> soluzione
 **The short ones.** We reach $45°$ with half the steps, $\tfrac\pi8\sqrt N$, and the probability is $\tfrac12$: two searches on average, that is $\tfrac\pi4\sqrt N$. It is the same cost.
@@ -199,7 +199,7 @@ For large $N$ and one solution, compare two plans: one complete search of $\tfra
 **Even better.** Stopping at the angle $\varphi$ the average cost is $\tfrac{\varphi/2}{\sin^2\varphi}\sqrt N$, smallest for $\tan\varphi=2\varphi$, that is $\varphi\approx66.8°$. It is about $0.69\sqrt N$: $12\%$ less than $0.785\sqrt N$.
 :::
 
-::: esercizio Almost all solutions [medio]
+::: esercizio Prevalence of solutions [medio]
 $90\%$ of the cases are fine. What happens with one Grover step? And if we add a qubit, calling good only the solutions with that qubit at $1$?
 >>> soluzione
 **One step.** $\sin^2\theta=0.9$ gives $\theta\approx71.6°$, and $3\theta\approx214.7°$: probability $\sin^2214.7°\approx0.32$. It is much worse than zero steps.
@@ -207,7 +207,7 @@ $90\%$ of the cases are fine. What happens with one Grover step? And if we add a
 **With one more qubit.** The share becomes $0.45$, the angle $42.1°$, and $3\theta\approx126.4°$: probability $0.65$. The method becomes usable, and drawing lots is still better.
 :::
 
-::: esercizio The step as a matrix [avanzato]
+::: esercizio Matrix of the Grover iteration [avanzato]
 Write the matrix of $G$ in the basis $\ket B,\ket C$ and check that it is a rotation by $2\theta$. What are its eigenvalues?
 >>> soluzione
 **The two reflections.** The box is $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$. With $s=\sin\theta$ and $c=\cos\theta$ the flip is $\begin{pmatrix}2s^2-1&2sc\\2sc&2c^2-1\end{pmatrix}=\begin{pmatrix}-\cos2\theta&\sin2\theta\\\sin2\theta&\cos2\theta\end{pmatrix}$.
@@ -219,21 +219,21 @@ Write the matrix of $G$ in the basis $\ket B,\ket C$ and check that it is a rota
 
 ## Did you get it? {#domande}
 
-::: domanda The plane of the search
+::: domanda Reduction to a two-dimensional space
 Why are two numbers enough to describe the state of $n$ qubits during the search?
 (x) Because cases of the same family always have equal amplitudes. | Box and flip treat them in the same way.
 ( ) Because only two qubits change. | The amplitudes of all the configurations change.
 ( ) Because the other numbers are too small to matter. | They are small, and all together they carry almost all the probability at the start.
 :::
 
-::: domanda When the answer is certain
+::: domanda Condition for a certain answer
 In which case does a single step find a solution with certainty?
 ( ) When half of the cases are solutions. | The probability stays $\tfrac12$.
 (x) When a quarter of the cases are solutions. | We start from $30°$ and arrive at $90°$.
 ( ) When there is only one solution. | With one solution in a thousand a step is of little use.
 :::
 
-::: domanda One step too many
+::: domanda Sensitivity to one extra iteration
 For $N=10^6$ the right number is $785$. What happens if we stop at $786$?
 ( ) The probability goes back to one millionth. | That takes about another $785$ steps.
 ( ) The probability is halved. | It is halved after about $390$ more steps.

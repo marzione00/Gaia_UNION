@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una formula che produce numeri primi
+::: problema Polinomio di Eulero e controesempi
 Prendi $n^2+n+41$ e prova $n=0,1,2,3,\dots$ Ottieni $41,43,47,53,61,71,83,\dots$, tutti primi. Continui fino a $n=39$, e sono ancora tutti primi. Quaranta conferme su quaranta. La formula dà sempre un numero primo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante prove servono
+::: previsione Verifica numerica e dimostrazione
 Un'affermazione sui numeri interi è stata verificata al calcolatore fino a un miliardo, senza eccezioni. Che cosa si può dire?
 ( ) È vera.
 ( ) È vera con probabilità altissima.
@@ -80,7 +80,7 @@ La scelta fra diretta e contronominale dipende da quale delle due ipotesi è pi�
 
 Per i numeri naturali c'è una quinta strada, l'**induzione**, che dimostra infiniti casi facendo passare la verità da ciascuno al successivo. Ha una stazione tutta sua.
 
-::: approfondimento Vero e dimostrabile
+::: approfondimento Verità e dimostrabilità
 Una dimostrazione scritta per intero, con ogni passo ridotto a una regola, si può controllare con un programma. Esistono sistemi che lo fanno davvero, come Lean, Rocq e Isabelle, e con essi sono stati verificati teoremi lunghi centinaia di pagine. Viene da chiedersi se ogni affermazione vera abbia una dimostrazione. Kurt Gödel diede due risposte, a un anno di distanza. La prima, del 1930, è incoraggiante: ciò che è vero in **tutti** i mondi in cui valgono gli assiomi si dimostra a partire da quegli assiomi. La seconda, del 1931, pone un limite: se un sistema di assiomi è coerente, si può elencare con un programma ed è abbastanza ricco da parlare di somme e prodotti di numeri naturali, allora esistono frasi sui numeri che il sistema lascia senza dimostrazione, insieme alle loro negazioni. Fra le due risposte c'è accordo. Gli assiomi scelti descrivono più di un mondo, e quelle frasi sono vere in alcuni e false in altri.
 :::
 
@@ -94,7 +94,7 @@ Il numero $N$ può essere composto: $2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13+1=30
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una dimostrazione diretta, commentata
+::: esempio Somma di due numeri dispari
 La somma di due numeri dispari è pari.
 
 **Che cosa si suppone.** Siano $m$ e $n$ dispari qualsiasi: $m=2a+1$, $n=2b+1$, con $a,b$ interi. Due lettere diverse, perché i due numeri possono essere diversi.
@@ -104,7 +104,7 @@ La somma di due numeri dispari è pari.
 **La chiusura.** $a+b+1$ è intero, quindi $m+n$ è pari, per definizione. $\square$
 :::
 
-::: esempio Sapere che esiste senza sapere chi è
+::: esempio Dimostrazione non costruttiva
 Esistono due numeri irrazionali $x$ e $y$ con $x^y$ razionale.
 
 **Un candidato.** Sia $s=\sqrt2^{\sqrt2}$. I casi sono due.
@@ -116,7 +116,7 @@ Esistono due numeri irrazionali $x$ e $y$ con $x^y$ razionale.
 **Che cosa resta aperto.** In ogni caso la coppia esiste, e la dimostrazione tace su quale delle due sia. Un altro teorema, molto più difficile, dice che $s$ è irrazionale.
 :::
 
-::: esempio Una dimostrazione con un buco
+::: esempio Divisione per zero in una dimostrazione
 Sia $a=b$. Allora $a^2=ab$, $a^2-b^2=ab-b^2$, $(a-b)(a+b)=b(a-b)$, quindi $a+b=b$; con $a=b=1$ si legge $2=1$.
 
 **La ricerca.** Si controlla ogni passo con numeri veri, $a=b=1$: $1=1$, $0=0$, $0\cdot 2=1\cdot 0$, poi $2=1$.
@@ -151,21 +151,21 @@ La terza è una congettura di Christian Goldbach, meno nota della sua sorella ce
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare la tesi per dimostrare la tesi
+::: errore Ragionamento a ritroso dalla tesi
 Partire da $q$, trasformarla e arrivare a qualcosa di vero, come $0=0$, dimostra che da $q$ segue il vero, e questo accade anche alle frasi false: $1=-1$, elevata al quadrato, dà $1=1$. La catena va letta nell'altro verso, e ogni passo deve reggere anche così.
 :::
 
-::: errore Scegliere l'elemento «qualsiasi»
+::: errore Caso particolare usato come generico
 «Sia $n$ un numero dispari qualsiasi, per esempio $7$.» Da lì in poi si parla di $7$. L'elemento generico ha soltanto le proprietà dichiarate nell'ipotesi: $n=2k+1$, e niente altro.
 :::
 
-::: errore Negare male quando si ragiona per assurdo
+::: errore Negazione errata nel ragionamento per assurdo
 Per dimostrare per assurdo «ogni numero di un certo tipo è pari» si suppone che **ce ne sia uno** dispari. Supporre che siano tutti dispari è una negazione troppo forte, e l'assurdo che se ne ricava lascia aperti i casi intermedi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dirette [base]
+::: esercizio Dimostrazioni dirette [base]
 Dimostra: il prodotto di un numero pari per un intero qualsiasi è pari; se $a$ divide $b$ e $a$ divide $c$, allora $a$ divide $b+c$.
 >>> soluzione
 **La prima.** $m=2k$ e $n$ intero: $mn=2(kn)$, con $kn$ intero.
@@ -173,7 +173,7 @@ Dimostra: il prodotto di un numero pari per un intero qualsiasi è pari; se $a$ 
 **La seconda.** $b=ah$ e $c=ak$ con $h,k$ interi, quindi $b+c=a(h+k)$.
 :::
 
-::: esercizio Trovare il controesempio [base]
+::: esercizio Ricerca di controesempi [base]
 Smentisci: «se $n$ è primo, $n+2$ è primo»; «se $a^2=b^2$, allora $a=b$»; «la somma di due irrazionali è irrazionale».
 >>> soluzione
 **La prima.** $n=7$: $9=3\cdot 3$. Anche $n=2$ va bene, con $4$.
@@ -183,7 +183,7 @@ Smentisci: «se $n$ è primo, $n+2$ è primo»; «se $a^2=b^2$, allora $a=b$»; 
 **La terza.** $\sqrt2+(-\sqrt2)=0$.
 :::
 
-::: esercizio Dalla parte della tesi negata [medio]
+::: esercizio Dimostrazione per contronominale [medio]
 Dimostra per contronominale: se il prodotto $ab$ di due numeri positivi supera $100$, almeno uno dei due supera $10$.
 >>> soluzione
 **La negazione della tesi.** «Almeno uno supera $10$» si nega con «nessuno dei due supera $10$»: $0<a\le10$ e $0<b\le10$.
@@ -193,7 +193,7 @@ Dimostra per contronominale: se il prodotto $ab$ di due numeri positivi supera $
 **L'ipotesi usata.** Senza «positivi» cade: $a=b=-11$ dà $121$.
 :::
 
-::: esercizio Un quadrato e il quattro [medio]
+::: esercizio Resti dei quadrati modulo quattro [medio]
 Dimostra, dividendo i casi, che il quadrato di un intero diviso per $4$ dà resto $0$ oppure $1$. Deduci che $4k+3$ è sempre estraneo alle somme di due quadrati.
 >>> soluzione
 **Caso pari.** $n=2k$: $n^2=4k^2$, resto $0$.
@@ -203,7 +203,7 @@ Dimostra, dividendo i casi, che il quadrato di un intero diviso per $4$ dà rest
 **La somma.** Due resti fra $0$ e $1$ danno $0$, $1$ oppure $2$. Il resto $3$ è irraggiungibile: $7$, $11$, $2023$ sono privi di una scrittura come somma di due quadrati.
 :::
 
-::: esercizio Sei persone a una festa [avanzato]
+::: esercizio Teorema dell'amicizia fra sei persone [avanzato]
 Fra sei persone, due qualsiasi si conoscono oppure sono estranee. Dimostra che ce ne sono tre che si conoscono tutte fra loro, oppure tre tutte estranee fra loro.
 >>> soluzione
 **Una persona.** Si prende Ada. Le altre sono cinque, divise fra conoscenti ed estranee: uno dei due gruppi ne contiene almeno tre.
@@ -217,21 +217,21 @@ Fra sei persone, due qualsiasi si conoscono oppure sono estranee. Dimostra che c
 
 ## Hai capito? {#domande}
 
-::: domanda Il punto di partenza
+::: domanda Ipotesi iniziale di un assurdo
 Per dimostrare per assurdo «se $x$ è razionale e $y$ è irrazionale, $x+y$ è irrazionale» si suppone che:
 ( ) $x$ sia irrazionale. | Così si cambia un'ipotesi; per assurdo si nega la tesi.
 (x) $x$ sia razionale, $y$ irrazionale e $x+y$ razionale. | Ipotesi più tesi negata: poi $y=(x+y)-x$ è razionale, assurdo.
 ( ) $x+y$ sia irrazionale. | È la tesi: supporla è girare in tondo.
 :::
 
-::: domanda Che cosa vale un controesempio
+::: domanda Valore di un controesempio
 Uno studente trova un numero per cui un'affermazione «per ogni $n$» fallisce. Il collega obietta che per tutti gli altri numeri provati funziona. Chi ha ragione?
 (x) Lo studente: l'affermazione è falsa. | Un'eccezione smentisce un «per ogni».
 ( ) Il collega: un'eccezione è trascurabile. | Lo sarebbe in statistica; qui la frase parla di tutti.
 ( ) Nessuno: serve una dimostrazione generale. | Per negare «per ogni» il caso singolo è già una dimostrazione.
 :::
 
-::: domanda Il numero di Euclide
+::: domanda Prodotto di primi aumentato di uno
 Si moltiplicano i primi $k$ numeri primi e si aggiunge $1$. Il numero $N$ ottenuto:
 ( ) È sempre primo. | $30031=59\cdot 509$ smentisce.
 (x) Ha soltanto divisori primi più grandi del $k$-esimo. | Per i primi $k$ dà resto $1$.

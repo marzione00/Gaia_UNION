@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un miliardo di somme in zero secondi
+::: problema Eliminazione di un ciclo inutile
 Per sapere quanto è veloce il suo calcolatore, una studentessa scrive un ciclo che fa un miliardo di somme e misura il tempo. Il cronometro segna $0{,}000$ secondi. Riprova con dieci miliardi: $0{,}000$. Il calcolatore è buono, e nessuno è così buono. Aggiunge una riga che stampa la somma, e di colpo compare un tempo ragionevole. Che cosa è successo al suo ciclo?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sette righe, quante restano?
+::: previsione Semplificazione di un tratto di codice
 Il tratto di codice è: `ora = 60 * 60`, `a = x * ora`, `b = ora * x`, `t = b * 2`, `c = t + 0`, `prova = a - b`, `y = a + c`. Dopo, serve soltanto `y`. Applicando tutti i miglioramenti possibili, quante operazioni restano?
 ( ) Sei: si toglie soltanto `prova`.
 ( ) Cinque.
@@ -74,7 +74,7 @@ $$\parte{v}{V_{\text{prima}}}=\big(V_{\text{dopo}}\setminus\{d\}\big)\cup\{a,b\}
 
 Nei **cicli** i miglioramenti rendono di più. Un calcolo che dà lo stesso valore a ogni giro si porta fuori, e passa da mille volte a una.
 
-::: approfondimento Chi legge i dettagli
+::: approfondimento Frances Allen e l'ottimizzazione
 La teoria di queste passate nacque all'IBM negli anni Sessanta, in gran parte per merito di Frances Allen, che insieme a John Cocke descrisse un programma come un grafo di tratti senza salti, su cui le informazioni scorrono in avanti o all'indietro. Nel $2006$ fu la prima donna a ricevere il premio Turing. Il lato oscuro sta nelle regole dei linguaggi. In C sommare $1$ all'intero più grande è vietato, e il compilatore ha il diritto di supporre che sia impossibile. Un controllo scritto come `if (x + 1 > x)` può diventare «sempre vero» e sparire. Con i numeri in virgola $(a+b)+c$ e $a+(b+c)$ possono differire, e un compilatore onesto li lascia nell'ordine scritto, a meno che qualcuno gli chieda, con un'opzione, di preferire la velocità.
 :::
 
@@ -88,7 +88,7 @@ La teoria di queste passate nacque all'IBM negli anni Sessanta, in gran parte pe
 
 ## Esempi svolti {#esempi}
 
-::: esempio Portare fuori da un ciclo
+::: esempio Spostamento di codice fuori da un ciclo
 Il ciclo, ripetuto $n=1000$ volte, contiene: `k = w * h`, `t = i * 4`, `s = s + k + t`. I nomi `w` e `h` non cambiano mai dentro il ciclo.
 
 **Prima.** Quattro operazioni a giro, due prodotti e due somme: $4000$.
@@ -159,21 +159,21 @@ Di sei righe ne resta una. `t` valeva zero, e saperlo ha reso inutili due somme;
 
 ## Gli errori tipici {#errori}
 
-::: errore Migliorare a mano ciò che il compilatore sa già fare
+::: errore Ottimizzazione manuale superflua
 Scrivere `x + x` al posto di `x * 2` rende il codice meno chiaro e il programma identico. Al compilatore sfuggono altre cose, come scegliere un [algoritmo](unit:costo-degli-algoritmi-1) migliore o sapere che un dato è già ordinato.
 :::
 
-::: errore Misurare un calcolo di cui nessuno usa il risultato
+::: errore Misura di un risultato inutilizzato
 È il ciclo da un miliardo di somme. Una misura onesta usa il risultato, per esempio stampandolo, e parte da dati che il compilatore non può conoscere in anticipo.
 :::
 
-::: errore Riprendere un calcolo senza guardare che cosa è cambiato
+::: errore Riuso di un'espressione modificata
 Due scritte uguali hanno lo stesso valore soltanto se fra l'una e l'altra i nomi sono rimasti fermi. Se in mezzo c'è una chiamata a una funzione sconosciuta, il compilatore deve supporre che abbia toccato tutto ciò che può raggiungere.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio I vivi, dal fondo [base]
+::: esercizio Analisi di vitalità [base]
 Righe: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. In fondo serve `y`. Calcola i nomi vivi prima di ogni riga e di' quale riga si può togliere.
 >>> soluzione
 **Dal fondo.** Dopo l'ultima: $\{y\}$. Prima di `y = b + 2`: $\{b\}$. La riga di `c` scrive un nome che lì è morto: si toglie, e i vivi restano $\{b\}$.
@@ -181,7 +181,7 @@ Righe: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. In fondo serve `y`. C
 **Le altre.** Prima di `b = a * x`: $\{a,x\}$. Prima di `a = x + 1`: $\{x\}$, l'unico ingresso.
 :::
 
-::: esercizio Che cosa resta [base]
+::: esercizio Codice dopo cinque passate [base]
 Semplifica con le cinque passate: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a - b`, `y = d + n`, se dopo serve soltanto `y`.
 >>> soluzione
 **I numeri.** `k` vale $8$, quindi `a = n * 8`, e `b` ripete lo stesso calcolo: `b = a`.
@@ -189,7 +189,7 @@ Semplifica con le cinque passate: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a 
 **L'algebra.** `d = a - a` è $0$, `y = 0 + n` è `n`. Le altre righe sono morte: resta `y = n`, senza alcuna operazione.
 :::
 
-::: esercizio L'ordine delle passate [medio]
+::: esercizio Dipendenza dall'ordine delle passate [medio]
 Righe: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) Se si toglie prima il codice morto, quante righe spariscono? (b) Trova un ordine in cui alla fine resta una riga sola. (c) Perché i compilatori ripetono le stesse passate più volte?
 >>> soluzione
 **(a)** Nessuna: `a` è letta da `c`, `c` da `y`. Sono tutte vive.
@@ -199,7 +199,7 @@ Righe: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) Se si toglie prima il codice m
 **(c)** Ogni passata crea occasioni per le altre: l'algebra ha creato copie, le copie propagate hanno creato codice morto. Un ordine buono per tutti i programmi non si conosce, e si ripete finché conviene.
 :::
 
-::: esercizio Lecito o no [medio]
+::: esercizio Trasformazioni ammissibili [medio]
 Il compilatore può sostituire: (a) `x / 5 * 5` con `x`, per interi; (b) `f(3) + f(3)` con `2 * f(3)`; (c) `(a + 0.1) - a` con `0.1`? Rispondi con un controesempio, o con la condizione che serve.
 >>> soluzione
 **(a)** No: la divisione fra interi butta il resto, e con $x=7$ si ottiene $5$.
@@ -209,7 +209,7 @@ Il compilatore può sostituire: (a) `x / 5 * 5` con `x`, per interi; (b) `f(3) +
 **(c)** No. Con $a=10^{17}$ la somma si arrotonda ad $a$, e il risultato è $0$. Per i numeri della macchina le parentesi contano.
 :::
 
-::: esercizio Vivi in un ciclo [avanzato]
+::: esercizio Vitalità in presenza di un ciclo [avanzato]
 Il ciclo è: `while i < n:` con dentro `t = s + i`, `s = t`, `i = i + 1`; dopo serve `s`. (a) Perché una sola passata dal fondo è insufficiente? (b) Calcola i vivi all'inizio del ciclo ripetendo finché niente cambia. (c) Dimostra che la ripetizione finisce sempre.
 >>> soluzione
 **(a)** Dopo l'ultima riga del corpo si torna alla condizione: per sapere che cosa è vivo in fondo serve sapere che cosa è vivo in cima, che si calcola dopo.
@@ -221,21 +221,21 @@ Il ciclo è: `while i < n:` con dentro `t = s + i`, `s = t`, `i = i + 1`; dopo s
 
 ## Hai capito? {#domande}
 
-::: domanda Dal fondo o dalla cima
+::: domanda Verso dell'analisi di vitalità
 Perché i nomi vivi si calcolano dal fondo?
 ( ) Perché così si eseguono meno righe. | Qui si legge il testo, senza eseguire niente.
 ( ) Perché le ultime righe sono più importanti. | Contano tutte allo stesso modo.
 (x) Perché dipendono da chi li leggerà dopo. | L'informazione viene dal futuro del programma.
 :::
 
-::: domanda Il ciclo scomparso
+::: domanda Effetto osservabile di una stampa
 Perché aggiungere una stampa ha fatto ricomparire il tempo di calcolo?
 (x) Perché il risultato è diventato vivo. | Il compilatore non può più togliere chi lo calcola.
 ( ) Perché la stampa disattiva i miglioramenti. | Restano tutti attivi, e ne trovano meno da fare.
 ( ) Perché stampare è molto lento. | Una riga sola costa pochi microsecondi.
 :::
 
-::: domanda Una riga identica
+::: domanda Condizione per il riuso di un'espressione
 `a = x * y` compare due volte, e in mezzo c'è `y = y + 1`. Si può riprendere il primo risultato?
 ( ) Sì, il testo è identico. | Conta il valore, e `y` è cambiata.
 (x) No: un ingresso è stato riscritto. | La stessa scritta indica ora un altro numero.

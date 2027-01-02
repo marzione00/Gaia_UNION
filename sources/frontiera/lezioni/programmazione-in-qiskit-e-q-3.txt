@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Cinquecentododici su mille ¦ Five hundred and twelve out of a thousand
+::: problema Scarto statistico e scarto sistematico ¦ Statistical and systematic deviation
 Un circuito dovrebbe dare $1$ metà delle volte. Lo esegui mille volte e leggi $512$ volte $1$. Un collega sostiene che la macchina è sbilanciata e che la probabilità vera è $0{,}53$. Il tuo dato gli dà ragione, torto, o non basta per decidere? E quante esecuzioni servirebbero?
 @ A circuit should give $1$ half of the time. You run it a thousand times and read $1$ on $512$ occasions. A colleague claims that the machine is unbalanced and that the true probability is $0.53$. Does your datum prove him right, wrong, or is it not enough to decide? And how many runs would be needed?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio venti gruppi di ricerca eseguono lo stesso circuito, ognuno per conto suo. Ogni linea è la frequenza trovata da un gruppo, al crescere delle esecuzioni. La fascia è larga uno scarto tipico per parte.
 @ In the laboratory twenty research groups run the same circuit, each by itself. Every line is the frequency found by a group, as the runs increase. The band is one typical deviation wide on each side.
-::: previsione Da trecento a tremila ¦ From three hundred to three thousand
+::: previsione Riduzione dell'incertezza ¦ Reduction of the uncertainty
 Passando da $300$ a $3000$ esecuzioni, di quanto si stringe la fascia?
 @ Going from $300$ to $3000$ runs, by how much does the band narrow?
 ( ) Di dieci volte.
@@ -97,7 +97,7 @@ Attenzione quando i confronti sono molti: guardando cento esiti diversi, cinque 
 @ **When little is enough.** Many algorithms look for an answer that can be **checked**, such as a divisor of a number. There counting is useless: one repeats until an answer passes the check. If every run succeeds with probability $p$, after $k$ attempts one has always failed with probability $(1-p)^k$, which falls quickly.
 **Prima di partire.** Il circuito scritto dal programma viene tradotto per la macchina: porte native, posti, scambi, accorciamenti, cioè tutto il lavoro di [Ottimizzazione e instradamento dei circuiti](unit:universalita-e-compilazione-3). In Qiskit lo fa `transpile`, con un livello da $0$ a $3$ che dice quanto impegnarsi. Meno porte doppie vogliono dire meno guasti, e i guasti **spostano** la frequenza, un danno che le ripetizioni non curano.
 @ **Before starting.** The circuit written by the program is translated for the machine: native gates, sites, swaps, shortenings, that is all the work of [Circuit optimisation and routing](unit:universalita-e-compilazione-3). In Qiskit `transpile` does it, with a level from $0$ to $3$ that says how hard to try. Fewer two-qubit gates mean fewer faults, and faults **shift** the frequency, a damage that repetitions do not cure.
-::: approfondimento Contare in modo quantistico ¦ Counting in a quantum way
+::: approfondimento Stima quantistica delle ampiezze ¦ Quantum amplitude estimation
 La legge $\tfrac1{\sqrt N}$ vale quando ogni esecuzione è separata dalle altre. Se invece si ripete il circuito $N$ volte **prima** di misurare, le ampiezze si accumulano, e l'errore può scendere come $\tfrac1N$. È la stima di ampiezza, parente stretta della ricerca di Grover, che si incontrerà fra gli algoritmi. Il prezzo è un circuito $N$ volte più lungo, e quindi più esposto ai guasti.
 @ The law $\tfrac1{\sqrt N}$ holds when every run is separate from the others. If instead the circuit is repeated $N$ times **before** measuring, the amplitudes accumulate, and the error can fall as $\tfrac1N$. It is amplitude estimation, a close relative of Grover's search, which will be met among the algorithms. The price is a circuit $N$ times longer, and so more exposed to faults.
 :::
@@ -112,7 +112,7 @@ Le esecuzioni sono indipendenti, e le varianze di quantità indipendenti si somm
 @ **Why two thirds and ninety-five per cent.** A sum of many independent quantities is distributed like a bell. It is the [central limit theorem](unit:teoremi-limite-2), and for the bell the shares within $\sigma$ and $2\sigma$ are $68\%$ and $95\%$. $\square$
 
 # esempi
-::: esempio Separare due ipotesi ¦ Separating two hypotheses
+::: esempio Esecuzioni per distinguere due ipotesi ¦ Runs needed to distinguish two hypotheses
 Quante esecuzioni servono per distinguere $0{,}50$ da $0{,}53$?
 @ How many runs are needed to distinguish $0.50$ from $0.53$?
 **Il criterio.** Le due campane devono restare separate: due scarti da una parte e due dall'altra, $4\sigma\le0{,}03$.
@@ -122,7 +122,7 @@ Quante esecuzioni servono per distinguere $0{,}50$ da $0{,}53$?
 **La lettura.** Differenze dieci volte più piccole ne chiedono cento volte tante. Prima di misurare conviene chiedersi quale differenza importa davvero.
 @ **The reading.** Differences ten times smaller ask for a hundred times as many. Before measuring it is worth asking which difference really matters.
 :::
-::: esempio Una risposta che si controlla ¦ An answer that can be checked
+::: esempio Ripetizione con risposta verificabile ¦ Repetition with a verifiable answer
 Un algoritmo trova la chiave giusta con probabilità $0{,}4$, e una chiave si prova in un attimo. Quante esecuzioni per avere una probabilità del $99{,}9\%$ di trovarla?
 @ An algorithm finds the right key with probability $0.4$, and a key can be tried in a moment. How many runs for a probability of $99.9\%$ of finding it?
 **Il conto.** $0{,}6^k\le0{,}001$ dà $k\ge\tfrac{\ln0{,}001}{\ln0{,}6}\approx13{,}5$: bastano $14$ esecuzioni.
@@ -130,7 +130,7 @@ Un algoritmo trova la chiave giusta con probabilità $0{,}4$, e una chiave si pr
 **La lettura.** Per stimare quel $0{,}4$ con due cifre ne servirebbero migliaia. Trovare è diverso da stimare.
 @ **The reading.** To estimate that $0.4$ to two digits thousands would be needed. Finding is different from estimating.
 :::
-::: esempio Un'energia a pezzi ¦ An energy in pieces
+::: esempio Incertezza di una somma di medie ¦ Uncertainty of a sum of means
 L'energia di una piccola molecola è $0{,}5\,\langle ZZ\rangle+0{,}3\,\langle XI\rangle$. I due termini chiedono due circuiti diversi. Hai $20\,000$ esecuzioni: come le dividi?
 @ The energy of a small molecule is $0.5\,\langle ZZ\rangle+0.3\,\langle XI\rangle$. The two terms ask for two different circuits. You have $20\,000$ runs: how do you divide them?
 **In parti uguali.** Nel caso peggiore ogni media ha scarto $\tfrac1{\sqrt{10\,000}}=0{,}01$. In tutto $\sqrt{0{,}5^2+0{,}3^2}\cdot0{,}01\approx0{,}0058$.
@@ -140,7 +140,7 @@ L'energia di una piccola molecola è $0{,}5\,\langle ZZ\rangle+0{,}3\,\langle XI
 **La lettura.** Qui il guadagno è piccolo. Con centinaia di termini, molti dei quali minuscoli, la divisione giusta fa risparmiare gran parte del tempo.
 @ **The reading.** Here the gain is small. With hundreds of terms, many of them tiny, the right division saves a large part of the time.
 :::
-::: esempio Quanto vale una traduzione migliore ¦ What a better translation is worth
+::: esempio Effetto della compilazione sull'incertezza ¦ Effect of compilation on the uncertainty
 Il programma qui sotto traduce un circuito su cinque qubit per una macchina in linea. Al livello $0$ escono $41$ porte doppie, al livello $3$ ne escono $24$. Ognuna sbaglia con probabilità $0{,}5\%$. Che cosa cambia nel risultato?
 @ The program below translates a circuit on five qubits for a machine in a line. At level $0$ it gives $41$ two-qubit gates, at level $3$ it gives $24$. Each errs with probability $0.5\%$. What changes in the result?
 **Le esecuzioni intatte.** $0{,}995^{41}\approx81\%$ contro $0{,}995^{24}\approx89\%$.
@@ -196,21 +196,21 @@ La colonna «uguale» confronta il circuito tradotto con quello di partenza, pos
 @ The “equal” column compares the translated circuit with the starting one, sites and swaps included. In the last lines the true probability is $0.3$.
 
 # errori
-::: errore Curare uno spostamento con le ripetizioni ¦ Curing a shift with repetitions
+::: errore Errore sistematico e ripetizioni ¦ Systematic error and repetitions
 Se la macchina legge $0{,}53$ dove dovrebbe essere $0{,}50$, un milione di esecuzioni darà $0{,}530$ con grande precisione. Le ripetizioni riducono l'incertezza casuale e lasciano intatto l'errore sistematico.
 @ If the machine reads $0.53$ where it should be $0.50$, a million runs will give $0.530$ with great precision. Repetitions reduce the random uncertainty and leave the systematic error untouched.
 :::
-::: errore Fermarsi quando il risultato piace ¦ Stopping when the result pleases
+::: errore Interruzione condizionata al risultato ¦ Stopping conditioned on the result
 Guardare la frequenza dopo ogni esecuzione e fermarsi appena supera $0{,}5$ garantisce quasi sempre un «sì». Il numero di esecuzioni si decide prima.
 @ Looking at the frequency after each run and stopping as soon as it exceeds $0.5$ almost always guarantees a “yes”. The number of runs is decided beforehand.
 :::
-::: errore Dichiarare impossibile un esito mai visto ¦ Declaring impossible an outcome never seen
+::: errore Esito mai osservato ritenuto impossibile ¦ Outcome never observed believed impossible
 Zero volte su mille significa «probabilmente meno di tre su mille». Per l'incertezza con $f=0$ la formula darebbe $\sigma=0$, e lì non si può usare.
 @ Zero times out of a thousand means “probably less than three in a thousand”. For the uncertainty with $f=0$ the formula would give $\sigma=0$, and there it cannot be used.
 :::
 
 # esercizi
-::: esercizio Uno scarto da calcolare ¦ A deviation to compute [base]
+::: esercizio Scarto tipico di una frequenza ¦ Standard deviation of a frequency [base]
 Un esito ha probabilità $0{,}2$. Qual è lo scarto tipico con $1600$ esecuzioni?
 @ An outcome has probability $0.2$. What is the typical deviation with $1600$ runs?
 >>> soluzione
@@ -220,7 +220,7 @@ Un esito ha probabilità $0{,}2$. Qual è lo scarto tipico con $1600$ esecuzioni
 **La lettura.** Due volte su tre la frequenza cade fra $0{,}19$ e $0{,}21$, e quasi sempre fra $0{,}18$ e $0{,}22$.
 @ **The reading.** Two times out of three the frequency falls between $0.19$ and $0.21$, and almost always between $0.18$ and $0.22$.
 :::
-::: esercizio Il prezzo di una cifra ¦ The price of a digit [base]
+::: esercizio Costo di una precisione maggiore ¦ Cost of greater precision [base]
 Con $500$ esecuzioni l'incertezza è del $2\%$. Quante ne servono per arrivare allo $0{,}5\%$?
 @ With $500$ runs the uncertainty is $2\%$. How many are needed to get to $0.5\%$?
 >>> soluzione
@@ -230,7 +230,7 @@ Con $500$ esecuzioni l'incertezza è del $2\%$. Quante ne servono per arrivare a
 **Il risultato.** $8000$.
 @ **The result.** $8000$.
 :::
-::: esercizio Compatibile o no? ¦ Compatible or not? [medio]
+::: esercizio Compatibilità con un valore teorico ¦ Compatibility with a theoretical value [medio]
 Su $4000$ esecuzioni un esito compare $1480$ volte. La teoria prevede $0{,}40$. Il dato è compatibile?
 @ In $4000$ runs an outcome appears $1480$ times. The theory predicts $0.40$. Is the datum compatible?
 >>> soluzione
@@ -243,7 +243,7 @@ Su $4000$ esecuzioni un esito compare $1480$ volte. La teoria prevede $0{,}40$. 
 **La conclusione.** La macchina, il circuito o la teoria vanno rivisti. Aumentare le esecuzioni confermerebbe soltanto il disaccordo.
 @ **The conclusion.** The machine, the circuit or the theory must be revised. Increasing the runs would only confirm the disagreement.
 :::
-::: esercizio Mai visto ¦ Never seen [medio]
+::: esercizio Limite superiore per un esito assente ¦ Upper limit for an absent outcome [medio]
 In $3000$ esecuzioni l'esito `111` non compare mai. Quanto può valere al massimo la sua probabilità, se si accetta un rischio del $5\%$?
 @ In $3000$ runs the outcome `111` never appears. How large can its probability be at most, if a risk of $5\%$ is accepted?
 >>> soluzione
@@ -253,7 +253,7 @@ In $3000$ esecuzioni l'esito `111` non compare mai. Quanto può valere al massim
 **Il conto.** $p\le1-0{,}05^{1/3000}\approx0{,}001$: uno su mille, cioè circa $\tfrac3N$.
 @ **The count.** $p\le1-0.05^{1/3000}\approx0.001$: one in a thousand, that is about $\tfrac3N$.
 :::
-::: esercizio Quando conviene fermarsi ¦ When it is worth stopping [avanzato]
+::: esercizio Numero utile di esecuzioni ¦ Useful number of runs [avanzato]
 Una macchina sposta una probabilità di $0{,}01$, sempre dalla stessa parte. L'errore complessivo si stima con $\sqrt{0{,}01^2+\sigma^2}$, con $\sigma=\tfrac1{2\sqrt N}$. Calcolalo per $N=2500$, $10\,000$ e un milione. Che cosa consigli?
 @ A machine shifts a probability by $0.01$, always in the same direction. The overall error is estimated with $\sqrt{0.01^2+\sigma^2}$, with $\sigma=\tfrac1{2\sqrt N}$. Compute it for $N=2500$, $10\,000$ and one million. What do you advise?
 >>> soluzione
@@ -268,7 +268,7 @@ Una macchina sposta una probabilità di $0{,}01$, sempre dalla stessa parte. L'e
 :::
 
 # domande
-::: domanda Dieci volte più precisi ¦ Ten times more precise
+::: domanda Tempo di misura e precisione ¦ Measurement time and precision
 Per avere una cifra decimale in più, quanto cresce il tempo di macchina?
 @ To have one more decimal digit, how much does the machine time grow?
 ( ) Raddoppia. | Raddoppiando si guadagna solo il $30\%$ circa.
@@ -278,7 +278,7 @@ Per avere una cifra decimale in più, quanto cresce il tempo di macchina?
 ( ) Dieci volte. | Dieci volte le esecuzioni riducono l'incertezza di $3{,}2$ volte.
 @ Ten times. | Ten times the runs reduce the uncertainty by $3.2$ times.
 :::
-::: domanda Due laboratori ¦ Two laboratories
+::: domanda Combinazione di due misure indipendenti ¦ Combination of two independent measurements
 Un laboratorio trova $0{,}48\pm0{,}02$, un altro $0{,}51\pm0{,}02$, per lo stesso circuito. Che cosa concludi?
 @ One laboratory finds $0.48\pm0.02$, another $0.51\pm0.02$, for the same circuit. What do you conclude?
 ( ) La probabilità vera è $0{,}495$. | È la stima migliore, e ha ancora la sua incertezza.
@@ -288,7 +288,7 @@ Un laboratorio trova $0{,}48\pm0{,}02$, un altro $0{,}51\pm0{,}02$, per lo stess
 ( ) Uno dei due ha sbagliato. | La differenza, $0{,}03$, è circa quanto ci si aspetta dal caso.
 @ One of the two has made a mistake. | The difference, $0.03$, is about what one expects from chance.
 :::
-::: domanda Trovare o stimare ¦ Finding or estimating
+::: domanda Differenza fra ricerca e stima ¦ Difference between search and estimation
 Un algoritmo restituisce un fattore di un numero con probabilità $\tfrac13$ a ogni esecuzione. Quante esecuzioni consigli?
 @ An algorithm returns a factor of a number with probability $\tfrac13$ at each run. How many runs do you advise?
 ( ) Diecimila, per stimare bene la probabilità. | La probabilità qui non interessa a nessuno.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La lattina che costa meno
+::: problema Superficie minima a volume assegnato
 Una lattina deve contenere $330$ millilitri. Si può fare alta e stretta oppure bassa e larga. Quale forma usa meno metallo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Passi troppo lunghi
+::: previsione Discesa con passo eccessivo
 Si cerca il minimo di $f(x)=(x-1)^2$ partendo da $x=3$, con la regola $x\leftarrow x-\eta f'(x)$. Che cosa accade con $\eta=1{,}05$?
 ( ) Si arriva al minimo più in fretta.
 ( ) Si arriva al minimo in un passo.
@@ -76,7 +76,7 @@ $$\parte{n}{x_{n+1}}=\parte{x}{x_n}-\frac{\parte{f}{f(x_n)}}{\parte{p}{f'(x_n)}}
 | Newton | $f$ e $f'$ | le cifre giuste raddoppiano | parte lontano e scappa |
 | discesa | $f'$ | errore ridotto di un fattore fisso | passo troppo lungo, valle sbagliata |
 
-::: approfondimento Come impara una rete
+::: approfondimento Discesa del gradiente nelle reti neurali
 Una rete neurale ha una funzione di perdita $L$ che dipende da milioni o miliardi di parametri, e l'addestramento è una discesa: si calcola la derivata di $L$ rispetto a ciascun parametro con la retropropagazione, si fa un passo nella direzione che scende, si ricomincia. La derivata esatta richiederebbe di guardare tutti i dati; se ne usa un piccolo gruppo estratto a caso, che dà una pendenza approssimata e quasi gratis. Il rumore introdotto si è rivelato utile, perché aiuta a uscire dalle conche poco profonde. La scelta di $\eta$, detta *learning rate*, resta la più delicata: troppo piccola e si aspetta per settimane, troppo grande e la perdita esplode in pochi passi. Il comportamento osservato in questa lezione con $(x-1)^2$ è lo stesso, un parametro alla volta.
 :::
 
@@ -88,7 +88,7 @@ Una rete neurale ha una funzione di perdita $L$ che dipende da milioni o miliard
 
 ## Esempi svolti {#esempi}
 
-::: esempio La lattina
+::: esempio Proporzioni ottimali di un cilindro
 Rendere minima la superficie di un cilindro di volume $V=330$ cm³.
 
 **Una variabile sola.** $h=\tfrac V{\pi r^2}$, quindi $S(r)=2\pi r^2+2\pi r h=2\pi r^2+\tfrac{2V}r$.
@@ -98,7 +98,7 @@ Rendere minima la superficie di un cilindro di volume $V=330$ cm³.
 **La forma.** $h=\tfrac V{\pi r^2}=2r\approx7{,}49$ cm: altezza uguale al diametro. $S\approx264{,}4$ cm². Le lattine vere sono più alte: con $r=3{,}3$ cm si usa soltanto l'$1{,}5\%$ in più.
 :::
 
-::: esempio Il prezzo giusto
+::: esempio Prezzo di massimo profitto
 A prezzo $p$ si vendono $1000-20p$ copie di un manuale; ognuna costa $10$ euro. Quale prezzo rende di più?
 
 **Il guadagno.** $G(p)=(p-10)(1000-20p)=-20p^2+1200p-10\,000$.
@@ -108,7 +108,7 @@ A prezzo $p$ si vendono $1000-20p$ copie di un manuale; ognuna costa $10$ euro. 
 **L'equilibrio.** In quel punto un euro in più guadagna $400$ euro sulle copie vendute e ne perde $20\cdot20=400$ sulle copie mancate.
 :::
 
-::: esempio Quanto pesa un errore sul raggio
+::: esempio Errore sul volume di una sfera
 Una sfera ha raggio $5{,}0\pm0{,}1$ cm. Con quale errore si conosce il volume?
 
 **La derivata.** $V=\tfrac43\pi r^3$, $V'=4\pi r^2\approx314$ cm².
@@ -147,21 +147,21 @@ Newton arriva alla precisione della macchina in cinque passi. La discesa procede
 
 ## Gli errori tipici {#errori}
 
-::: errore Ottimizzare la quantità sbagliata
+::: errore Funzione obiettivo errata
 Il prezzo che rende massimo l'incasso, $25$ euro, è diverso da quello che rende massimo il guadagno, $30$. Prima della derivata va deciso che cosa conta.
 :::
 
-::: errore Dimenticare il dominio
+::: errore Vincoli del dominio trascurati
 Un raggio negativo, metà di una persona, un prezzo a cui si vendono $-50$ copie: la formula li accetta, il problema no. Il massimo può trovarsi sul bordo dei valori permessi.
 :::
 
-::: errore Lanciare Newton da un punto qualunque
+::: errore Metodo di Newton da un punto arbitrario
 Per $\arctan x=0$, partendo da $1{,}5$, il metodo salta a $-1{,}69$, poi a $2{,}32$, poi a $-5{,}11$, e scappa. Si parte vicino, magari dopo qualche passo di bisezione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un recinto lungo il fiume [base]
+::: esercizio Recinto rettangolare di area massima [base]
 Con $200$ m di rete si recinta un terreno rettangolare lungo un fiume, che fa da quarto lato. Quale forma ha l'area massima?
 >>> soluzione
 **L'area.** Due lati $x$ e uno $200-2x$: $A=x(200-2x)$.
@@ -169,7 +169,7 @@ Con $200$ m di rete si recinta un terreno rettangolare lungo un fiume, che fa da
 **L'ottimo.** $200-4x=0$: $x=50$, il lato lungo il fiume $100$, area $5000$ m². Metà della rete va al lato lungo.
 :::
 
-::: esercizio Un passo di Newton [base]
+::: esercizio Metodo di Newton per la radice quadrata [base]
 Scrivi il metodo di Newton per $x^2-a=0$. Che cosa riconosci? Fai due passi per $a=10$ da $x_0=3$.
 >>> soluzione
 **La formula.** $x-\dfrac{x^2-a}{2x}=\dfrac12\left(x+\dfrac ax\right)$: il metodo antico delle radici.
@@ -177,7 +177,7 @@ Scrivi il metodo di Newton per $x^2-a=0$. Che cosa riconosci? Fai due passi per 
 **I passi.** $3{,}16667$; $3{,}162281$. Il valore vero è $3{,}162278$.
 :::
 
-::: esercizio Il punto più vicino [medio]
+::: esercizio Distanza minima da una parabola [medio]
 Quale punto della parabola $y=x^2$ è più vicino a $(0,2)$? Perché il vertice è una risposta sbagliata?
 >>> soluzione
 **La distanza al quadrato.** $D(x)=x^2+(x^2-2)^2=x^4-3x^2+4$. Rendere minimo il quadrato equivale a rendere minima la distanza.
@@ -187,7 +187,7 @@ Quale punto della parabola $y=x^2$ è più vicino a $(0,2)$? Perché il vertice 
 **Il confronto.** $D(0)=4$, $D(\pm\sqrt{1{,}5})=1{,}75$: distanza $1{,}32$. Il vertice è un massimo locale della distanza.
 :::
 
-::: esercizio Il passo della discesa [medio]
+::: esercizio Condizione di convergenza sul passo [medio]
 Per $f(x)=5x^2$ con la regola $x\leftarrow x-\eta f'(x)$: per quali $\eta$ si converge? Qual è il migliore? Se la funzione fosse $5x^2$ in una direzione e $\tfrac12y^2$ in un'altra, con lo stesso $\eta$, che cosa accadrebbe?
 >>> soluzione
 **Il fattore.** $1-10\eta$: converge per $0<\eta<0{,}2$. Il migliore è $0{,}1$, un passo solo.
@@ -197,7 +197,7 @@ Per $f(x)=5x^2$ con la regola $x\leftarrow x-\eta f'(x)$: per quali $\eta$ si co
 **La lettura.** La direzione ripida limita il passo, quella dolce detta l'attesa. È la difficoltà principale nell'addestrare modelli con molti parametri.
 :::
 
-::: esercizio Riflessione e rifrazione [avanzato]
+::: esercizio Legge di Snell dal tempo minimo [avanzato]
 La luce va da un punto nell'aria a uno nell'acqua per la strada più rapida. Le velocità sono $v_1$ e $v_2$. Dimostra che nel punto in cui attraversa la superficie $\dfrac{\sin\theta_1}{v_1}=\dfrac{\sin\theta_2}{v_2}$.
 >>> soluzione
 **Il tempo.** Punti a distanza $a$ e $b$ dalla superficie, separati in orizzontale da $d$, attraversamento in $x$: $T(x)=\dfrac{\sqrt{a^2+x^2}}{v_1}+\dfrac{\sqrt{b^2+(d-x)^2}}{v_2}$.
@@ -211,21 +211,21 @@ La luce va da un punto nell'aria a uno nell'acqua per la strada più rapida. Le 
 
 ## Hai capito? {#domande}
 
-::: domanda Vicino all'ottimo
+::: domanda Insensibilità vicino all'ottimo
 Il raggio migliore è $3{,}745$ cm e si usa $3{,}7$. Perché la superficie resta quasi uguale?
 ( ) Perché $3{,}7$ è un arrotondamento corretto. | Lo stesso arrotondamento lontano dall'ottimo costerebbe molto di più.
 (x) Perché nell'ottimo la derivata è zero. | Lo scarto cresce con il quadrato dell'errore sul raggio.
 ( ) Perché il volume è fisso. | Il volume è fisso per ogni raggio.
 :::
 
-::: domanda Errore relativo
+::: domanda Errore relativo di una potenza
 L'energia cinetica dipende dal quadrato della velocità. Se la velocità è nota al $3\%$, l'energia è nota a circa:
 ( ) $3\%$ | Varrebbe per una dipendenza proporzionale.
 ( ) $9\%$ | L'errore si moltiplica per l'esponente; elevarlo al quadrato darebbe $0{,}09\%$.
 (x) $6\%$ | L'errore relativo si moltiplica per l'esponente $2$.
 :::
 
-::: domanda Che cosa trova la discesa
+::: domanda Limiti della discesa del gradiente
 La discesa del gradiente con passi piccoli si ferma in un punto. Quel punto è di sicuro:
 (x) Un punto dove la derivata è quasi zero. | Di solito un minimo locale; se la funzione è convessa, il minimo assoluto.
 ( ) Il minimo assoluto. | Dipende dalla valle in cui si è partiti.

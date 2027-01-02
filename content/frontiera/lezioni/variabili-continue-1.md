@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'autobus delle quattro virgola zero
+::: problema Attesa uniforme a una fermata
 Un autobus passa ogni dieci minuti esatti. Arrivi alla fermata senza guardare l'orologio. Quanto è probabile che l'attesa sia di quattro minuti? Quattro minuti precisi, fino all'ultimo decimale?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Fra tre e cinque minuti
+::: previsione Probabilità di un intervallo
 Autobus ogni dieci minuti, arrivo a caso. Quanto è probabile un'attesa fra tre e cinque minuti? E una di quattro minuti esatti?
 (x) $20\%$ e zero.
 ( ) $20\%$ e $10\%$.
@@ -81,7 +81,7 @@ La **legge uniforme** su $[a,b]$ ha densità $\tfrac1{b-a}$, media $\tfrac{a+b}2
 
 Per scegliere una densità si parte da ciò che si sa. Se conta soltanto l'intervallo dei valori, l'uniforme è la scelta più prudente. Se si hanno molti dati, un istogramma con colonne di area uno ne mostra la forma, e la curva si adatta alle colonne.
 
-::: approfondimento Probabilità zero e impossibile
+::: approfondimento Eventi di probabilità nulla
 Ogni attesa precisa ha probabilità zero, e una di esse accadrà. «Probabilità zero» vuol dire quindi qualcosa di più debole di «impossibile»: indica un insieme così sottile da non pesare. Accade anche in geometria, dove un segmento ha area zero e contiene infiniti punti. Nella pratica il paradosso svanisce, perché ogni strumento ha una risoluzione. Un cronometro che segna $4{,}00$ dichiara un intervallo largo un centesimo, e quell'intervallo ha probabilità positiva. La densità serve proprio a questo: sapere quanto pesa un intervallo prima di aver deciso la risoluzione dello strumento.
 :::
 
@@ -95,7 +95,7 @@ Ogni attesa precisa ha probabilità zero, e una di esse accadrà. «Probabilità
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il triangolo per intero
+::: esempio Studio di una densità triangolare
 $X$ ha densità $f(x)=\tfrac x8$ fra $0$ e $4$. Controllare che sia una densità e trovare ripartizione, media e mediana.
 
 **L'area.** Il triangolo ha base $4$ e altezza $\tfrac12$: area $1$.
@@ -107,7 +107,7 @@ $X$ ha densità $f(x)=\tfrac x8$ fra $0$ e $4$. Controllare che sia una densità
 **La mediana.** $\tfrac{x^2}{16}=\tfrac12$ dà $x=2\sqrt2\approx 2{,}83$, più a destra della media: la coda verso sinistra trascina il fulcro.
 :::
 
-::: esempio Freccette
+::: esempio Distanza dal centro di un bersaglio
 Una freccetta cade in un punto a caso di un bersaglio circolare di raggio $1$. Quanto dista in media dal centro?
 
 **La ripartizione.** «A caso» significa in proporzione all'area: $P(R\le r)=\tfrac{\pi r^2}{\pi}=r^2$.
@@ -117,7 +117,7 @@ Una freccetta cade in un punto a caso di un bersaglio circolare di raggio $1$. Q
 **La media.** $\int_0^1 2r^2dr=\tfrac23$. Metà delle freccette cade oltre $\tfrac1{\sqrt2}\approx 0{,}71$.
 :::
 
-::: esempio Una densità maggiore di uno
+::: esempio Densità con valori maggiori di uno
 Un segnale arriva in un istante a caso fra $0$ e $0{,}2$ secondi. Quanto vale la densità, e quanto è probabile che arrivi nei primi $50$ millisecondi?
 
 **La densità.** $\tfrac1{0{,}2}=5$ per secondo.
@@ -127,7 +127,7 @@ Un segnale arriva in un istante a caso fra $0$ e $0{,}2$ secondi. Quanto vale la
 **L'unità.** Misurando in millisecondi la densità diventa $0{,}005$, e la probabilità $0{,}005\cdot 50$ è ancora $0{,}25$. La densità dipende dall'unità di misura, la probabilità no.
 :::
 
-::: esempio Il costo di un'attesa
+::: esempio Valore atteso di una funzione a tratti
 L'autobus passa ogni dieci minuti e tu arrivi a caso. I primi sei minuti si sopportano; ogni minuto oltre il sesto costa un euro in taxi condiviso, che si paga in proporzione al tempo. Quanto costa in media la mattina?
 
 **La funzione.** Il costo è $g(x)=0$ se $x\le 6$ e $g(x)=x-6$ altrimenti.
@@ -139,25 +139,25 @@ L'autobus passa ogni dieci minuti e tu arrivi a caso. I primi sei minuti si sopp
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere $f(x)$ come una probabilità
+::: errore Densità letta come probabilità
 $f(4)=0{,}1$ vuol dire che un intervallo piccolo di larghezza $h$ attorno a $4$ pesa circa $0{,}1\,h$. Il valore da solo è uno spessore.
 :::
 
-::: errore Dimenticare dove la densità è zero
+::: errore Ripartizione fuori dal supporto
 $F(x)=\tfrac{x^2}{16}$ vale fra $0$ e $4$. Oltre $4$ la ripartizione resta $1$: calcolare $F(5)=\tfrac{25}{16}$ produce una probabilità maggiore di uno.
 :::
 
-::: errore Dire «a caso» senza dire rispetto a che cosa
+::: errore Scelta casuale priva di una legge dichiarata
 Scegliere a caso il raggio della freccetta fra $0$ e $1$ è un esperimento diverso dallo scegliere a caso un punto del cerchio: i punti si affollerebbero al centro.
 :::
 
-::: errore Aspettarsi che la media cada a metà dell'area
+::: errore Media confusa con mediana
 A metà dell'area sta la mediana. La media è il punto di equilibrio, e una coda lunga la trascina dalla propria parte. Coincidono quando la curva è simmetrica.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una parabola [base]
+::: esercizio Normalizzazione di una densità parabolica [base]
 $f(x)=c\,x(1-x)$ fra $0$ e $1$. Trova $c$ e la probabilità di $X\le\tfrac12$.
 >>> soluzione
 **La costante.** $\int_0^1x(1-x)dx=\tfrac12-\tfrac13=\tfrac16$, quindi $c=6$.
@@ -165,7 +165,7 @@ $f(x)=c\,x(1-x)$ fra $0$ e $1$. Trova $c$ e la probabilità di $X\le\tfrac12$.
 **La probabilità.** La curva è simmetrica attorno a $\tfrac12$: $\tfrac12$.
 :::
 
-::: esercizio Fra due e dieci [base]
+::: esercizio Legge uniforme su un intervallo [base]
 $X$ è uniforme su $[2,10]$. Calcola $P(X>7)$, la media e la deviazione standard.
 >>> soluzione
 **La probabilità.** $\tfrac{10-7}{8}=\tfrac38$.
@@ -173,7 +173,7 @@ $X$ è uniforme su $[2,10]$. Calcola $P(X>7)$, la media e la deviazione standard
 **Media e deviazione.** $6$ e $\tfrac{8}{\sqrt{12}}\approx 2{,}31$.
 :::
 
-::: esercizio Arrotondare cento volte [medio]
+::: esercizio Somma di errori di arrotondamento [medio]
 Arrotondando all'intero più vicino si commette un errore uniforme fra $-0{,}5$ e $0{,}5$. Sommando cento numeri arrotondati, quanto vale la deviazione standard dell'errore totale, se gli errori sono indipendenti?
 >>> soluzione
 **Un errore.** Media $0$, varianza $\tfrac1{12}$.
@@ -183,7 +183,7 @@ Arrotondando all'intero più vicino si commette un errore uniforme fra $-0{,}5$ 
 **Il confronto.** Il caso peggiore sarebbe $50$. La compensazione lo rende praticamente irraggiungibile.
 :::
 
-::: esercizio La più piccola di due [medio]
+::: esercizio Minimo di due variabili uniformi [medio]
 $U$ e $V$ sono uniformi su $[0,1]$ e indipendenti. Trova la densità e la media di $M=\min(U,V)$.
 >>> soluzione
 **La coda.** $M>x$ quando entrambe superano $x$: $(1-x)^2$.
@@ -193,7 +193,7 @@ $U$ e $V$ sono uniformi su $[0,1]$ e indipendenti. Trova la densità e la media 
 **La media.** $\int_0^12x(1-x)dx=\tfrac13$. Il massimo ha media $\tfrac23$: due punti a caso dividono in media il segmento in tre parti uguali.
 :::
 
-::: esercizio Un incontro [avanzato]
+::: esercizio Probabilità di un incontro con attesa limitata [avanzato]
 Due amici arrivano al bar in istanti a caso, indipendenti, fra le $17$ e le $18$, e ciascuno aspetta quindici minuti. Quanto è probabile che si incontrino?
 >>> soluzione
 **Il quadrato.** I due arrivi, in ore, sono un punto $(x,y)$ a caso nel quadrato di lato $1$. Si incontrano se $|x-y|\le\tfrac14$.
@@ -207,21 +207,21 @@ Due amici arrivano al bar in istanti a caso, indipendenti, fra le $17$ e le $18$
 
 ## Hai capito? {#domande}
 
-::: domanda Può valere tre?
+::: domanda Valori ammessi per una densità
 Una densità vale $3$ in un punto. Che cosa si può dire?
 ( ) È un errore, perché le probabilità sono al massimo uno. | La densità è una probabilità per unità di lunghezza, e può superare uno.
 (x) Va bene, se l'area totale è uno. | Per esempio l'uniforme su un tratto lungo un terzo.
 ( ) Quel valore è tre volte più probabile degli altri. | Ogni singolo valore ha probabilità zero.
 :::
 
-::: domanda Estremi compresi
+::: domanda Estremi di un intervallo
 Per una variabile continua, $P(2<X<3)$ e $P(2\le X\le 3)$:
 (x) Sono uguali. | I due estremi hanno probabilità zero.
 ( ) La seconda è un po' più grande. | Accade nel caso discreto, dove un punto può avere peso.
 ( ) Dipendono dalla densità in $2$ e in $3$. | Qualunque altezza, moltiplicata per una larghezza nulla, dà zero.
 :::
 
-::: domanda Leggere la ripartizione
+::: domanda Pendenza della funzione di ripartizione
 La curva $F$ è molto ripida attorno a $x=5$. Che cosa significa?
 ( ) Che $5$ è il valore massimo. | La ripartizione arriva a uno al valore massimo, e può essere ripida altrove.
 ( ) Che metà dei valori è sotto $5$. | Questo riguarda l'altezza $F(5)=\tfrac12$, che la pendenza lascia indeterminata.

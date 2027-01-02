@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The wheels that turn backwards
+::: problema Aliasing in film footage
 In films the wheels of a stagecoach sometimes look still, sometimes turn backwards, while the horses run forward. A music recorder, if the sound contains frequencies that are too high, invents low ones that nobody played. They are the same error. What is lost when we look at a continuous phenomenon only at separate instants, and when is nothing lost instead?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The curl near the jump
+::: previsione Gibbs phenomenon
 With many harmonics the sum copies the square wave almost everywhere, whose maximum is $1$. Next to the jump the sum exceeds $1$ by a little. With a hundred harmonics that overshoot:
 ( ) is a hundred times smaller than with one
 ( ) disappears altogether
@@ -84,7 +84,7 @@ With $N$ samples the recipe has $N$ ingredients, and is called the **discrete Fo
 | derivative | harmonic $n$ is multiplied by $n$ |
 | heat in a ring | harmonic $n$ fades like $e^{-n^2kt}$ |
 
-::: approfondimento An algorithm discovered twice
+::: approfondimento Fast Fourier transform
 In 1965 James Cooley and John Tukey published the fast transform. One of the motives came from the cold war: to ban underground nuclear tests it was necessary to recognise them from seismograms, and fast frequency analyses on many instruments were needed. Within a few years the method spread to every laboratory. Later it was discovered that Gauss had used it around 1805 to interpolate the orbit of an asteroid, two years before Fourier's memoir, in a manuscript in Latin published after his death and long overlooked. The idea is to divide the samples into even and odd, transform the two halves and put them back together: the same strategy as merge sort. The quantum version of this transform is at the heart of Shor's algorithm.
 :::
 
@@ -96,7 +96,7 @@ In 1965 James Cooley and John Tukey published the fast transform. One of the mot
 
 ## Worked examples {#esempi}
 
-::: esempio How much wave in few harmonics
+::: esempio Energy of the first harmonics
 What part of the energy of the square wave lies in the first three non-zero harmonics?
 
 **The total.** The mean of $f^2$ is $1$.
@@ -106,7 +106,7 @@ What part of the energy of the square wave lies in the first three non-zero harm
 **The result.** $93.3\%$ of the energy in three numbers. The remaining $6.7\%$ is spread over infinitely many frequencies, and keeps the corners straight.
 :::
 
-::: esempio Heat erases the details
+::: esempio Heat equation on a ring
 In a metal ring the temperature $u(x,t)$ obeys $u_t=k\,u_{xx}$. At the start $u=10\sin x+4\sin5x$. How does it evolve?
 
 **One harmonic at a time.** Try $u=c(t)\sin nx$: the equation becomes $c'=-n^2k\,c$, with solution $c(t)=c(0)e^{-n^2kt}$.
@@ -148,21 +148,21 @@ The two notes emerge with amplitudes close to $1$ and to $0.5$. The noise, which
 
 ## Common mistakes {#errori}
 
-::: errore Sampling at exactly twice
+::: errore Sampling at the limiting frequency
 With $f_s=2f$ we may always fall on the zeros of the wave and record silence. The condition is strict, $f_s>2B$, and in practice a margin is left.
 :::
 
-::: errore Filtering after sampling
+::: errore Filter applied after sampling
 A folded frequency falls among the good ones, looking just like them. The filter must be placed before the sampler.
 :::
 
-::: errore Adding harmonics to remove the curl
+::: errore Harmonics added against the Gibbs peak
 The Gibbs peak stays $0.18$ high with any number of harmonics. It is softened by lowering the last ones gradually instead of cutting them off at once, and accepting a less steep jump.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An invented note [base]
+::: esercizio Apparent frequency of an ultrasound [base]
 An ultrasound of $30$ kHz reaches a converter sampling at $44.1$ kHz without a filter. Which note is recorded?
 >>> soluzione
 **The check.** $44.1<2\cdot30$: the samples are too sparse.
@@ -170,7 +170,7 @@ An ultrasound of $30$ kHz reaches a converter sampling at $44.1$ kHz without a f
 **The apparent frequency.** $|30-44.1|=14.1$ kHz, clearly audible. This is what the input filter is for.
 :::
 
-::: esercizio A sum from the energy [base]
+::: esercizio Sum of the reciprocals of the odd squares [base]
 Apply Parseval to the square wave and find $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 >>> soluzione
 **The identity.** $1=\tfrac12\cdot\tfrac{16}{\pi^2}\left(1+\tfrac19+\tfrac1{25}+\dots\right)$.
@@ -178,7 +178,7 @@ Apply Parseval to the square wave and find $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 **The sum.** $\tfrac{\pi^2}8\approx1.2337$.
 :::
 
-::: esercizio A filter that softens [medio]
+::: esercizio Effect of a filter on regularity [medio]
 A circuit attenuates frequency $n$ by the factor $\tfrac1{\sqrt{1+n^2}}$. It receives the square wave $\tfrac4\pi\sum\tfrac{\sin nx}n$ with $n$ odd. Compare the third harmonic with the first, before and after.
 >>> soluzione
 **Before.** The ratio is $\tfrac13=33\%$.
@@ -188,7 +188,7 @@ A circuit attenuates frequency $n$ by the factor $\tfrac1{\sqrt{1+n^2}}$. It rec
 **After.** $\tfrac13\cdot\tfrac{0.316}{0.707}=15\%$. The amplitudes now fall roughly like $\tfrac1{n^2}$, and the jumps have become ramps: the output resembles a triangular wave.
 :::
 
-::: esercizio When a single wave remains [medio]
+::: esercizio Selective decay of the harmonics [medio]
 In the ring of the example the start is $u=\sin x+\sin3x$. After how long is the third harmonic $1\%$ of the first?
 >>> soluzione
 **The ratio.** $\tfrac{e^{-9kt}}{e^{-kt}}=e^{-8kt}$.
@@ -196,7 +196,7 @@ In the ring of the example the start is $u=\sin x+\sin3x$. After how long is the
 **The time.** $8kt=\ln100$, hence $kt=0.576$. At that moment the first is still $e^{-0.576}=0.56$: every distribution of temperature, before dying out, becomes a sine wave.
 :::
 
-::: esercizio The cost of the fast transform [avanzato]
+::: esercizio Complexity of the fast transform [avanzato]
 Show that the transform of $N$ samples is obtained from two transforms of $\tfrac N2$ samples, and that the cost satisfies $T(N)=2T\left(\tfrac N2\right)+cN$. What is $T(N)$ for $N=2^m$?
 >>> soluzione
 **Even and odd.** $X_k=\sum_js_{2j}\,w^{2jk}+w^k\sum_js_{2j+1}\,w^{2jk}$, with $w=e^{-2\pi i/N}$.
@@ -208,21 +208,21 @@ Show that the transform of $N$ samples is obtained from two transforms of $\tfra
 
 ## Did you get it? {#domande}
 
-::: domanda Gathering energy
+::: domanda Quadratic error and number of harmonics
 We keep $N$ harmonics of a wave. Passing to $N+1$, the mean squared error:
 ( ) May grow, if the new harmonic is wrong. | The Fourier coefficient is the best possible, at worst zero.
 (x) Falls or stays the same. | The quantity $\tfrac12(a_{N+1}^2+b_{N+1}^2)$, positive or zero, is removed.
 ( ) Halves. | It depends on how much energy lies in the new harmonic.
 :::
 
-::: domanda The still wheel
+::: domanda Apparently stationary wheel
 A film has $24$ frames per second. A wheel with $8$ identical spokes appears still. Which speed is compatible?
 ( ) Only zero. | A rotation that takes one spoke onto the next is invisible.
 (x) $3$ turns per second. | Between two frames the wheel makes $\tfrac3{24}=\tfrac18$ of a turn, and every spoke takes the place of the next.
 ( ) $4$ turns per second. | In one frame it would make a sixth of a turn, which with $8$ spokes can be seen.
 :::
 
-::: domanda What can be thrown away
+::: domanda Regularity and compression
 A photograph of a hazy sky compresses much better than a page of printed text, with the same frequency method. Why?
 ( ) The sky has fewer pixels. | For the same dimensions the number of pixels is the same.
 ( ) The text has more colours. | It usually has two.

@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio disegna un grafo e, accanto, la probabilità di ogni numero di archi tagliati. Le colonne grigie descrivono la scelta a caso, quelle colorate il circuito.
 @ The laboratory draws a graph and, beside it, the probability of every number of cut edges. The grey columns describe the random choice, the coloured ones the circuit.
-::: previsione Un solo strato su un anello ¦ A single layer on a ring
+::: previsione QAOA a uno strato su un anello ¦ One-layer QAOA on a ring
 Sei nodi in cerchio, sei archi. Alternando i gruppi si tagliano tutti. A caso se ne tagliano in media tre. Quanti ne taglia in media il circuito con un solo strato e gli angoli migliori?
 @ Six nodes in a circle, six edges. Alternating the groups all are cut. At random three are cut on average. How many does the circuit with a single layer and the best angles cut on average?
 ( ) Tre: uno strato solo non basta a imparare qualcosa.
@@ -216,7 +216,7 @@ Sul cubo il taglio massimo esce nel $18{,}6\%$ dei casi con uno strato e nell'$8
 **La conclusione.** Qui conviene andare in profondità. Con un errore dieci volte peggiore i tre strati terminano intatti nel $2{,}5\%$ dei casi, e vince lo strato solo.
 @ **The conclusion.** Here it pays to go deeper. With an error ten times worse the three layers end intact in $2.5\%$ of cases, and the single layer wins.
 :::
-::: esercizio Un problema con pesi ¦ A problem with weights [medio]
+::: esercizio Taglio massimo pesato ¦ Weighted maximum cut [medio]
 Gli archi hanno pesi $w_{ab}$ e si vuole tagliare il peso più grande. Come cambiano $C$ e il circuito? Con pesi $1$ e $\sqrt2$, la probabilità è ancora periodica in $\gamma$?
 @ The edges have weights $w_{ab}$ and one wants to cut the largest weight. How do $C$ and the circuit change? With weights $1$ and $\sqrt2$, is the probability still periodic in $\gamma$?
 >>> soluzione

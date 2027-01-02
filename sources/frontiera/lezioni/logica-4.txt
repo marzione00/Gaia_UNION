@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'isola dei cavalieri e dei furfanti ¦ The island of knights and knaves
+::: problema Cavalieri e furfanti ¦ Knights and knaves
 Sull'isola i cavalieri dicono sempre il vero e i furfanti sempre il falso. Ada dice: «Bruno e Carla sono dello stesso tipo». Bruno: «Almeno uno fra Ada e Carla è un furfante». Carla: «Ada è un cavaliere». Chi è chi?
 @ On the island knights always tell the truth and knaves always lie. Ada says: "Bruno and Carla are of the same type". Bruno: "At least one of Ada and Carla is a knave". Carla: "Ada is a knight". Who is who?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The wrong click does not always come early. There are formulas in which the error reveals itself only at the last dial, and the search becomes extremely long again.
 
 # esperimento
-::: previsione Sessanta interruttori ¦ Sixty switches
+::: previsione Crescita esponenziale dei casi ¦ Exponential growth of the cases
 Un programma prova un milione di combinazioni al secondo. Con $30$ interruttori impiega circa $18$ minuti a provarle tutte. Quanto impiega con $60$?
 @ A program tries one million combinations per second. With $30$ switches it takes about $18$ minutes to try them all. How long does it take with $60$?
 ( ) Il doppio, $36$ minuti.
@@ -85,7 +85,7 @@ Delle otto assegnazioni se ne è guardata una intera, e quattro sono state scart
 @ Of the eight assignments only one was examined in full, and four were discarded in one move. The saving grows with the number of letters, and depends on the formula. Nobody knows a method that is fast on **all** of them: it is one of the great open questions of computer science.
 Il verso contrario, dalla tavola alla formula, è altrettanto utile. Per ogni riga in cui l'uscita è vera si scrive la «e» dei letterali di quella riga, e si uniscono con «o»: è la **forma normale disgiuntiva**. Chi progetta un circuito parte di solito da lì: descrive in una tavola che cosa deve accadere, ne ricava la formula, e la semplifica per usare meno porte.
 @ The opposite direction, from the table to the formula, is equally useful. For every row in which the output is true write the "and" of the literals of that row, and join them with "or": it is the **disjunctive normal form**. A circuit designer usually starts from there: describes in a table what must happen, obtains the formula, and simplifies it to use fewer gates.
-::: approfondimento Dove si nascondono le formule difficili ¦ Where the hard formulas hide
+::: approfondimento Transizione di fase nella soddisfacibilità ¦ Phase transition in satisfiability
 Si prendono a caso clausole di tre letterali su $n$ lettere. Con poche clausole una soluzione si trova subito, perché i vincoli sono larghi. Con moltissime si scopre presto che è impossibile soddisfarli. Le formule che fanno faticare i programmi stanno in mezzo, attorno a $4{,}27$ clausole per lettera, dove la probabilità di avere una soluzione crolla da quasi uno a quasi zero. Il passaggio diventa più brusco al crescere di $n$, come il ghiaccio che fonde a una temperatura precisa, e i fisici della materia disordinata hanno contribuito a studiarlo con i loro metodi. Le formule che nascono dalla pratica sono diverse da quelle casuali: hanno una struttura, e i programmi moderni la sfruttano per risolverne di enormi, con milioni di clausole, in pochi minuti. Resta la garanzia mancante: una formula piccola e cattiva può bloccarli per anni.
 @ Take at random clauses of three literals on $n$ letters. With few clauses a solution is found at once, because the constraints are loose. With very many we soon discover that satisfying them is impossible. The formulas that make programs struggle lie in the middle, around $4.27$ clauses per letter, where the probability of having a solution collapses from almost one to almost zero. The passage becomes sharper as $n$ grows, like ice melting at a precise temperature, and physicists of disordered matter have helped to study it with their methods. The formulas that arise in practice are different from random ones: they have a structure, and modern programs exploit it to solve enormous ones, with millions of clauses, in a few minutes. The missing guarantee remains: a small, nasty formula can block them for years.
 :::
@@ -97,7 +97,7 @@ Si prendono a caso clausole di tre letterali su $n$ lettere. Con poche clausole 
 @ **Simplification is correct.** Let $\ell$ be true. A clause containing $\ell$ is already satisfied, and removing it leaves the problem unchanged. A clause $\lnot\ell\lor D$ is true if and only if $D$ is. Hence the formula has a solution with $\ell$ true if and only if the reduced formula has one. Trying $\ell$ and then $\lnot\ell$ exhausts the cases, and at every step the letters decrease: the search terminates and the answer is exact. $\square$
 
 # esempi
-::: esempio I furfanti, ragionando ¦ The knaves, by reasoning
+::: esempio Formalizzazione di tre dichiarazioni ¦ Formalisation of three statements
 Le tre frasi del problema diventano $a\leftrightarrow(b\leftrightarrow c)$, $b\leftrightarrow(\lnot a\lor\lnot c)$, $c\leftrightarrow a$.
 @ The three sentences of the problem become $a\leftrightarrow(b\leftrightarrow c)$, $b\leftrightarrow(\lnot a\lor\lnot c)$, $c\leftrightarrow a$.
 **La più semplice prima.** La terza dice che $a$ e $c$ hanno lo stesso valore.
@@ -107,7 +107,7 @@ Le tre frasi del problema diventano $a\leftrightarrow(b\leftrightarrow c)$, $b\l
 **Caso $a$ e $c$ false.** La seconda dà $b$ vera. La prima chiede $b\leftrightarrow c$ falsa, e lo è. Soluzione unica: soltanto Bruno è un cavaliere.
 @ **Case $a$ and $c$ false.** The second gives $b$ true. The first requires $b\leftrightarrow c$ false, and it is. Unique solution: only Bruno is a knight.
 :::
-::: esempio Un voto a maggioranza ¦ A majority vote
+::: esempio Circuito di maggioranza ¦ Majority circuit
 Tre sensori controllano una valvola, e si agisce quando almeno due sono d'accordo. Quale formula realizza il circuito?
 @ Three sensors monitor a valve, and we act when at least two agree. Which formula realises the circuit?
 **La tavola.** L'uscita è vera in quattro righe su otto: tre con due sensori accesi, una con tutti e tre.
@@ -117,7 +117,7 @@ Tre sensori controllano una valvola, e si agisce quando almeno due sono d'accord
 **La semplificazione.** Ogni coppia accesa basta: $(a\land b)\lor(a\land c)\lor(b\land c)$. Cinque operazioni al posto di quattordici, e un sensore guasto da solo lascia l'uscita com'era.
 @ **The simplification.** Every pair that is on is enough: $(a\land b)\lor(a\land c)\lor(b\land c)$. Five operations instead of fourteen, and one faulty sensor alone leaves the output as it was.
 :::
-::: esempio Un orario di esami ¦ An exam timetable
+::: esempio Orario di esami come problema di vincoli ¦ Exam timetable as a constraint problem
 Matematica e fisica hanno studenti in comune, e così fisica e informatica, matematica e informatica. Bastano due giornate?
 @ Mathematics and physics have students in common, and so do physics and computer science, mathematics and computer science. Are two days enough?
 **Le lettere.** $m,f,i$: vera se l'esame è il primo giorno, falsa se è il secondo.
@@ -166,21 +166,21 @@ Il primo risultato conferma il ragionamento: le lettere $1$ e $3$, Ada e Carla, 
 @ The first result confirms the reasoning: letters $1$ and $3$, Ada and Carla, are false. The second adds chemistry, in conflict with computer science only: three days are enough for four exams.
 
 # errori
-::: errore Tradurre ciò che uno dice con ciò che è ¦ Translating what someone says as what is
+::: errore Traduzione errata di una dichiarazione ¦ Wrong translation of a statement
 Se Ada dice $F$, la formula è $a\leftrightarrow F$. Scrivere soltanto $a\to F$ usa metà della regola, quella dei cavalieri, e lascia liberi i furfanti di dire il vero.
 @ If Ada says $F$, the formula is $a\leftrightarrow F$. Writing only $a\to F$ uses half of the rule, that of the knights, and leaves the knaves free to tell the truth.
 :::
-::: errore Dimenticare un vincolo ovvio ¦ Forgetting an obvious constraint
+::: errore Vincolo implicito omesso ¦ Omitted implicit constraint
 Chi scrive l'orario sa che ogni esame va fatto. La formula lo ignora finché manca la clausola «giorno 1 o giorno 2 o giorno 3», e la soluzione più comoda diventa non fissare alcun esame. Una macchina risolve ciò che è scritto.
 @ Whoever writes the timetable knows that every exam must take place. The formula does not know it as long as the clause "day 1 or day 2 or day 3" is missing, and the most convenient solution becomes scheduling no exam at all. A machine solves what is written.
 :::
-::: errore Credere che insoddisfacibile voglia dire falso ¦ Believing that unsatisfiable means false
+::: errore Insoddisfacibilità confusa con falsità ¦ Unsatisfiability confused with falsity
 Una formula può essere falsa con i valori di oggi e vera con altri. Insoddisfacibile significa falsa con **tutti** i valori, ed è un'informazione molto più forte: la negazione è una tautologia.
 @ A formula may be false with today's values and true with others. Unsatisfiable means false with **all** values, and it is much stronger information: the negation is a tautology.
 :::
 
 # esercizi
-::: esercizio Due abitanti ¦ Two inhabitants [base]
+::: esercizio Deduzione su due abitanti ¦ Deduction about two inhabitants [base]
 Ada dice: «Io sono un furfante oppure Bruno è un cavaliere». Che cosa sono?
 @ Ada says: "I am a knave or Bruno is a knight". What are they?
 >>> soluzione
@@ -193,7 +193,7 @@ Ada dice: «Io sono un furfante oppure Bruno è un cavaliere». Che cosa sono?
 **Caso $a$ vera.** Serve $\lnot a\lor b$ vera, quindi $b$ vera. Sono entrambi cavalieri.
 @ **Case $a$ true.** $\lnot a\lor b$ must be true, hence $b$ true. They are both knights.
 :::
-::: esercizio In forma di clausole ¦ In the form of clauses [base]
+::: esercizio Forma normale congiuntiva ¦ Conjunctive normal form [base]
 Porta in forma normale congiuntiva: $p\to(q\land r)$; $(p\lor q)\to r$.
 @ Bring to conjunctive normal form: $p\to(q\land r)$; $(p\lor q)\to r$.
 >>> soluzione
@@ -203,7 +203,7 @@ Porta in forma normale congiuntiva: $p\to(q\land r)$; $(p\lor q)\to r$.
 **La seconda.** $\lnot(p\lor q)\lor r\equiv(\lnot p\land\lnot q)\lor r\equiv(\lnot p\lor r)\land(\lnot q\lor r)$.
 @ **The second.** $\lnot(p\lor q)\lor r\equiv(\lnot p\land\lnot q)\lor r\equiv(\lnot p\lor r)\land(\lnot q\lor r)$.
 :::
-::: esercizio Una ricerca a mano ¦ A search by hand [medio]
+::: esercizio Ricerca manuale di un'assegnazione ¦ Manual search for an assignment [medio]
 Trova una soluzione di $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\land(p\lor\lnot r)$, partendo da $p$ vera. Poi di' se esistono soluzioni con $p$ falsa.
 @ Find a solution of $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\land(p\lor\lnot r)$, starting with $p$ true. Then say whether solutions with $p$ false exist.
 >>> soluzione
@@ -213,7 +213,7 @@ Trova una soluzione di $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\l
 **Con $p$ falsa.** Restano $q$, $\lnot q\lor\lnot r$, $\lnot r$: $q$ vera e $r$ falsa, tutto soddisfatto. Una seconda soluzione esiste.
 @ **With $p$ false.** What remains is $q$, $\lnot q\lor\lnot r$, $\lnot r$: $q$ true and $r$ false, everything satisfied. A second solution exists.
 :::
-::: esercizio Dalla tavola al circuito ¦ From the table to the circuit [medio]
+::: esercizio Interruttori e disgiunzione esclusiva ¦ Switches and exclusive disjunction [medio]
 Una luce ha due interruttori: premendone uno qualsiasi cambia stato. È spenta quando entrambi sono in basso. Scrivi la tavola con $a,b$ vere per «in alto», la forma disgiuntiva, e il connettivo corrispondente.
 @ A light has two switches: pressing either one changes its state. It is off when both are down. Write the table with $a,b$ true for "up", the disjunctive form, and the corresponding connective.
 >>> soluzione
@@ -226,7 +226,7 @@ Una luce ha due interruttori: premendone uno qualsiasi cambia stato. È spenta q
 **Il connettivo.** $a\oplus b$. Con tre interruttori la stessa idea dà $a\oplus b\oplus c$.
 @ **The connective.** $a\oplus b$. With three switches the same idea gives $a\oplus b\oplus c$.
 :::
-::: esercizio Un sudoku tascabile ¦ A pocket sudoku [avanzato]
+::: esercizio Sudoku come formula proposizionale ¦ Sudoku as a propositional formula [avanzato]
 Una griglia $2\times2$ va riempita con $1$ e $2$ in modo che righe e colonne abbiano numeri diversi. In alto a sinistra c'è $1$. Scrivi il problema come clausole, risolvilo, e conta lettere e clausole di un sudoku $9\times9$ usando una lettera per ogni terna riga, colonna, numero.
 @ A $2\times2$ grid is to be filled with $1$ and $2$ so that rows and columns have different numbers. At the top left there is $1$. Write the problem as clauses, solve it, and count the letters and clauses of a $9\times9$ sudoku using one letter for each triple row, column, number.
 >>> soluzione
@@ -244,7 +244,7 @@ Una griglia $2\times2$ va riempita con $1$ e $2$ in modo che righe e colonne abb
 :::
 
 # domande
-::: domanda La clausola unitaria ¦ The unit clause
+::: domanda Propagazione unitaria ¦ Unit propagation
 Durante una ricerca restano le clausole $\lnot q$, $p\lor q$, $\lnot p\lor r$. Che cosa se ne ricava senza tentativi?
 @ During a search the clauses $\lnot q$, $p\lor q$, $\lnot p\lor r$ remain. What can be derived without guessing?
 (x) $q$ falsa, $p$ vera, $r$ vera. | Ogni semplificazione produce una nuova clausola unitaria.
@@ -254,7 +254,7 @@ Durante una ricerca restano le clausole $\lnot q$, $p\lor q$, $\lnot p\lor r$. C
 ( ) Che la formula è insoddisfacibile. | Nessuna clausola si svuota.
 @ That the formula is unsatisfiable. | No clause becomes empty.
 :::
-::: domanda Che cosa dice l'isolano ¦ What the islander says
+::: domanda Conclusione da una dichiarazione falsa ¦ Conclusion from a false statement
 Un abitante afferma $F$, e si sa che $F$ è falsa. Che cosa si conclude?
 @ An inhabitant asserts $F$, and we know that $F$ is false. What do we conclude?
 ( ) Niente, potrebbe essersi sbagliato. | Sull'isola un cavaliere dice sempre il vero.
@@ -264,7 +264,7 @@ Un abitante afferma $F$, e si sa che $F$ è falsa. Che cosa si conclude?
 (x) È un furfante. | $a\leftrightarrow F$ con $F$ falsa dà $a$ falsa.
 @ They are a knave. | $a\leftrightarrow F$ with $F$ false gives $a$ false.
 :::
-::: domanda Una formula con molte lettere ¦ A formula with many letters
+::: domanda Difficoltà effettiva e numero di variabili ¦ Actual difficulty and number of variables
 Per una formula con $300$ lettere un risolutore risponde in un secondo «insoddisfacibile». È credibile?
 @ For a formula with $300$ letters a solver answers "unsatisfiable" in one second. Is this credible?
 ( ) No, dovrebbe provare $2^{300}$ righe. | Una mossa può scartarne una quantità enorme.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dividere un byte per un altro
+::: problema Aritmetica sui byte
 Un byte ha $256$ valori. Per cifrare e per correggere errori si vorrebbe sommare, moltiplicare e **dividere** byte, ottenendo sempre un byte. Con i resti modulo $256$ la divisione fallisce: ogni numero pari è senza inverso. E $256$ è lontano dall'essere primo. Si può fare in un altro modo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti elementi può avere
+::: previsione Ordini possibili di un campo finito
 Per quali di questi numeri esiste un campo con quel numero di elementi: $4$, $6$, $8$, $9$, $10$?
 ( ) Per nessuno: devono essere primi.
 (x) Per $4$, $8$ e $9$.
@@ -84,7 +84,7 @@ L'ultima riga usa il teorema di Lagrange: il gruppo moltiplicativo ha $q-1$ elem
 
 Quando $x$ genera tutto il gruppo, il polinomio si dice **primitivo**, e il campo si può scrivere come elenco di potenze. Moltiplicare diventa sommare esponenti modulo $q-1$, e una tabella di logaritmi sostituisce il ciclo sui bit. Con $x^3+x+1$ accade; con $x^4+x^3+x^2+x+1$, che pure è irriducibile, no: $x$ torna a $1$ dopo $5$ passi soltanto, e un generatore va cercato altrove, per esempio $x+1$.
 
-::: approfondimento La cifratura che si usa ogni giorno
+::: approfondimento Campi finiti nello standard AES
 Lo standard AES, adottato nel 2001 dopo una gara pubblica vinta dai belgi Joan Daemen e Vincent Rijmen, protegge buona parte del traffico su Internet e dei dischi. Lavora su byte, e li tratta come elementi di $\mathbb F_{256}$, costruito con il polinomio $x^8+x^4+x^3+x+1$. Uno dei suoi passi sostituisce ogni byte con il suo inverso nel campo, poi lo rimescola con una trasformazione semplice. L'inversione è l'ingrediente che rende difficile la vita a chi attacca: rispetto alle somme cifra per cifra si comporta nel modo più irregolare possibile, e questo si può dimostrare. Un altro passo moltiplica gruppi di quattro byte per una matrice a coefficienti nel campo. La matrice è scelta in modo che cambiando un byte in entrata cambino tutti e quattro in uscita. Una teoria nata per capire le equazioni è finita dentro ogni telefono.
 :::
 
@@ -96,7 +96,7 @@ Lo standard AES, adottato nel 2001 dopo una gara pubblica vinta dai belgi Joan D
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il campo di quattro elementi
+::: esempio Costruzione di $\mathbb F_4$
 Costruire $\mathbb F_4$ e la tabella del prodotto.
 
 **Il polinomio.** $x^2+x+1$ in $0$ e in $1$ vale $1$: senza radici, quindi irriducibile. È l'unico di secondo grado.
@@ -106,7 +106,7 @@ Costruire $\mathbb F_4$ e la tabella del prodotto.
 **I prodotti.** $x\cdot x=x+1$; $x(x+1)=x^2+x=1$; $(x+1)^2=x^2+1=x$. I due elementi nuovi sono uno l'inverso dell'altro.
 :::
 
-::: esempio Un inverso con Euclide
+::: esempio Inverso con l'algoritmo di Euclide
 Trovare l'inverso di $x^2+x$ in $\mathbb F_8$, con $f=x^3+x+1$.
 
 **La divisione.** $x^3+x+1=(x+1)(x^2+x)+1$. Controllo: $(x+1)(x^2+x)=x^3+2x^2+x=x^3+x$.
@@ -116,7 +116,7 @@ Trovare l'inverso di $x^2+x$ in $\mathbb F_8$, con $f=x^3+x+1$.
 **Il risultato.** L'inverso è $x+1$: in bit, $110\cdot011=001$.
 :::
 
-::: esempio Un campo di nove
+::: esempio Costruzione di un campo di nove elementi
 Su $\mathbb Z_3$, $x^2+1$ è irriducibile? Quanto fa $(x+1)(2x+1)$?
 
 **Le radici.** $0^2+1=1$, $1+1=2$, $4+1=5\equiv2$: nessuna. È irriducibile, e in $\mathbb F_9$ vale $x^2=-1=2$.
@@ -163,21 +163,21 @@ L'ultima riga conferma che ogni byte diverso da zero ha un inverso. Il generator
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che $\mathbb F_8$ sia $\mathbb Z_8$
+::: errore $\mathbb F_8$ identificato con $\mathbb Z_8$
 Hanno lo stesso numero di elementi. In $\mathbb Z_8$ la somma $1+1$ vale $2$ e $2\cdot4=0$; in $\mathbb F_8$ $1+1=0$ e nessun prodotto di elementi diversi da zero si annulla.
 :::
 
-::: errore Sommare con i riporti
+::: errore Somma con riporto
 $011\oplus001=010$, e la somma di interi darebbe $100$. Nei campi di caratteristica due ogni cifra lavora da sola.
 :::
 
-::: errore Ridurre con un polinomio che si scompone
+::: errore Modulo riducibile
 Modulo $x^2+1=(x+1)^2$ si ha $(x+1)^2=0$: è l'analogo di un modulo composto, e l'inverso di $x+1$ manca.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Somme e prodotti in otto [base]
+::: esercizio Operazioni in $\mathbb F_8$ [base]
 In $\mathbb F_8$ con $x^3=x+1$ calcola $110+011$, $010\cdot100$ e $111\cdot010$.
 >>> soluzione
 **La somma.** Cifra per cifra: $101$.
@@ -187,7 +187,7 @@ In $\mathbb F_8$ con $x^3=x+1$ calcola $110+011$, $010\cdot100$ e $111\cdot010$.
 **Il secondo.** $x(x^2+x+1)=x^3+x^2+x=x^2+1$: $101$.
 :::
 
-::: esercizio Irriducibili o no [base]
+::: esercizio Test di irriducibilità [base]
 Su $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Su $\mathbb Z_3$: $x^2+x+2$.
 >>> soluzione
 **$x^2+1$.** In $1$ vale $0$: si scompone, $(x+1)^2$.
@@ -199,7 +199,7 @@ Su $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Su $\mathbb Z_3$: $x^2+x+2$.
 **Su $\mathbb Z_3$.** In $0,1,2$ vale $2,4\equiv1,8\equiv2$: irriducibile.
 :::
 
-::: esercizio La tabella dei logaritmi [medio]
+::: esercizio Logaritmi in un campo finito [medio]
 In $\mathbb F_8$ scrivi le potenze di $x$ da $x^0$ a $x^6$, e usale per calcolare $110\cdot111$ e l'inverso di $111$.
 >>> soluzione
 **Le potenze.** $001,010,100,011,110,111,101$.
@@ -209,7 +209,7 @@ In $\mathbb F_8$ scrivi le potenze di $x$ da $x^0$ a $x^6$, e usale per calcolar
 **L'inverso.** $x^{-5}=x^2=100$. Controllo: $x^5\cdot x^2=x^7=1$.
 :::
 
-::: esercizio Elevare al quadrato [medio]
+::: esercizio Automorfismo di Frobenius [medio]
 Dimostra che in $\mathbb F_{2^k}$ vale $(a+b)^2=a^2+b^2$, e che ogni elemento ha una e una sola radice quadrata. Trova quella di $011$ in $\mathbb F_8$.
 >>> soluzione
 **Il quadrato.** Il termine misto è $2ab=ab+ab=0$. $\square$
@@ -219,7 +219,7 @@ Dimostra che in $\mathbb F_{2^k}$ vale $(a+b)^2=a^2+b^2$, e che ogni elemento ha
 **Il caso.** $011=x^3=x^{10}=(x^5)^2$: la radice è $111$.
 :::
 
-::: esercizio Quanti irriducibili [avanzato]
+::: esercizio Numero di polinomi irriducibili [avanzato]
 Conta i polinomi irriducibili di grado $2$ su $\mathbb Z_p$ con coefficiente direttivo $1$. Verifica la formula per $p=2$ e $p=3$.
 >>> soluzione
 **Tutti.** $x^2+bx+c$: $p^2$ polinomi.
@@ -233,21 +233,21 @@ Conta i polinomi irriducibili di grado $2$ su $\mathbb Z_p$ con coefficiente dir
 
 ## Hai capito? {#domande}
 
-::: domanda Quale campo esiste
+::: domanda Esistenza di un campo con $12$ elementi
 Esiste un campo con $12$ elementi?
 ( ) Sì, $\mathbb Z_{12}$. | In $\mathbb Z_{12}$ $3\cdot4=0$: è soltanto un anello.
 ( ) Sì, scegliendo bene un polinomio. | I polinomi di grado minore di $k$ su $\mathbb Z_p$ sono $p^k$, e $12$ è di un'altra forma.
 (x) No, $12$ manca di essere una potenza di un primo. | Un campo finito è uno spazio vettoriale su $\mathbb Z_p$.
 :::
 
-::: domanda Sommare a se stesso
+::: domanda Caratteristica due
 In $\mathbb F_{256}$ quanto vale $a+a$, per un byte $a$ qualsiasi?
 (x) $0$ | I coefficienti si sommano modulo $2$.
 ( ) $2a$, che è un altro byte | In questo campo $2=0$.
 ( ) Dipende da $a$ | La somma cifra per cifra di due parole uguali è sempre zero.
 :::
 
-::: domanda A che serve l'irriducibilità
+::: domanda Necessità dell'irriducibilità
 Perché il polinomio $f$ deve essere irriducibile?
 ( ) Per avere il numero giusto di elementi. | Il numero dipende dal grado soltanto.
 (x) Per dare un inverso a ogni elemento diverso da zero. | Se $f=gh$, nel quoziente $g\cdot h=0$.

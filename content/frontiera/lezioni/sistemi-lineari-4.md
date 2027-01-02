@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro incroci
+::: problema Flussi in una rete stradale
 In un quartiere ci sono quattro incroci collegati ad anello da strade a senso unico. I sensori contano le auto che entrano nel quartiere e quelle che escono, all'ora di punta: nel primo incrocio ne entrano $400$, nel secondo ne escono $250$, nel terzo ne entrano $300$, nel quarto ne escono $450$. Sulle quattro strade interne mancano i sensori. Quante auto le percorrono in un'ora?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Chiamiamo $x_1$ le auto fra il primo e il secondo incrocio, $x_2$ fra il secondo e il terzo, $x_3$ fra il terzo e il quarto, $x_4$ fra il quarto e il primo. I bilanci sono $x_1-x_4=400$, $x_1-x_2=250$, $x_3-x_2=300$, $x_3-x_4=450$. Nel laboratorio i numeri sono divisi per $50$.
 
-::: previsione Bastano quattro bilanci?
+::: previsione Bilanci dipendenti in una rete
 Quante soluzioni avrà il sistema dei quattro incroci?
 ( ) Una, perché equazioni e incognite sono quattro.
 (x) Infinite: i bilanci lasciano un flusso libero.
@@ -96,7 +96,7 @@ Il ragionamento è istruttivo perché evita ogni conto sulla matrice: sapere qua
 
 ## Esempi svolti {#esempi}
 
-::: esempio Bilanciare una combustione
+::: esempio Bilanciamento della combustione del propano
 Trovare i coefficienti interi più piccoli di $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$.
 
 **Una riga per elemento.** Carbonio: $3a=c$. Idrogeno: $8a=2d$. Ossigeno: $2b=2c+d$. Tre equazioni omogenee in quattro incognite: almeno un parametro resta libero, com'è giusto, perché una reazione si può scrivere anche con tutti i coefficienti raddoppiati.
@@ -106,7 +106,7 @@ Trovare i coefficienti interi più piccoli di $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2
 **La scelta.** Con $t=1$ si ha $\mathrm{C_3H_8}+5\,\mathrm{O_2}\to 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}$. Dieci atomi di ossigeno a sinistra, $6+4$ a destra.
 :::
 
-::: esempio Una parabola per tre punti
+::: esempio Parabola per tre punti
 Trovare $p(x)=c_0+c_1x+c_2x^2$ che passa per $(1,2)$, $(2,3)$ e $(4,11)$.
 
 **Il sistema.** Una riga per punto:
@@ -118,7 +118,7 @@ $$\left(\begin{array}{rrr|r}1&1&1&2\\1&2&4&3\\1&4&16&11\end{array}\right).$$
 **All'indietro.** $c_2=1$, $c_1=1-3=-2$, $c_0=2+2-1=3$. La parabola è $p(x)=x^2-2x+3$, e infatti $p(4)=16-8+3=11$.
 :::
 
-::: esempio Un circuito con due maglie
+::: esempio Circuito a due maglie
 Una pila da $10$ volt alimenta una resistenza da $2$ ohm, dopo la quale la corrente $I_1$ si divide in $I_2$, attraverso $4$ ohm, e $I_3$, attraverso $4$ ohm. Trovare le correnti.
 
 **Le equazioni.** Il nodo dà $I_1=I_2+I_3$. Lungo la prima maglia le cadute sommano a $10$: $2I_1+4I_2=10$. Lungo la seconda, $4I_2-4I_3=0$.
@@ -128,21 +128,21 @@ Una pila da $10$ volt alimenta una resistenza da $2$ ohm, dopo la quale la corre
 
 ## Gli errori tipici {#errori}
 
-::: errore Cambiare verso a metà strada
+::: errore Verso dei collegamenti modificato durante il calcolo
 Il verso di ogni collegamento si fissa all'inizio e vale in tutti i bilanci. Se una strada è positiva quando esce da un incrocio, nell'incrocio successivo entra. Decidere il segno ogni volta in base a ciò che sembra plausibile produce un sistema incoerente. Un verso sbagliato, purché tenuto sempre uguale, è innocuo: il risultato esce negativo e avverte da solo.
 :::
 
-::: errore Scartare un sistema con infinite soluzioni
+::: errore Sistema indeterminato scartato
 Nei problemi reali un parametro libero è un'informazione. Nel quartiere dice che serve un altro sensore; nella reazione, che conta soltanto la proporzione fra i coefficienti.
 :::
 
-::: errore Accettare il risultato senza guardarlo
+::: errore Risultato privo di controllo fisico
 Un flusso di $-30$ auto su una strada a senso unico, $2{,}5$ molecole o una quantità negativa di metallo sono soluzioni del sistema e risposte sbagliate al problema. Le equazioni ignorano i vincoli che nessuno ha scritto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il quinto sensore [base]
+::: esercizio Rete con un sensore aggiuntivo [base]
 Nel quartiere del problema un sensore conta $120$ auto l'ora sulla strada $x_4$. Trova gli altri tre flussi.
 >>> soluzione
 **Le relazioni.** $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$.
@@ -152,7 +152,7 @@ Nel quartiere del problema un sensore conta $120$ auto l'ora sulla strada $x_4$.
 **Un controllo.** Nel terzo incrocio arrivano $270+300=570$ auto, tante quante ripartono.
 :::
 
-::: esercizio Una lega [base]
+::: esercizio Composizione di una lega [base]
 Si hanno due leghe, una con il $60\%$ di rame e una con l'$85\%$. Quanti grammi di ciascuna servono per $500$ grammi di lega al $70\%$?
 >>> soluzione
 **Il sistema.** $x+y=500$ e $0{,}60x+0{,}85y=350$.
@@ -162,7 +162,7 @@ Si hanno due leghe, una con il $60\%$ di rame e una con l'$85\%$. Quanti grammi 
 **Il controllo.** $180+170=350$ grammi di rame, il $70\%$ di $500$.
 :::
 
-::: esercizio Bilanciare con una matrice [medio]
+::: esercizio Ossidazione del ferro [medio]
 Bilancia $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 >>> soluzione
 **Le righe.** Ferro: $a=2c$. Ossigeno: $2b=3c$.
@@ -172,7 +172,7 @@ Bilancia $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 **Numeri interi.** Il più piccolo $t$ che elimina la frazione è $2$: $4\,\mathrm{Fe}+3\,\mathrm{O_2}\to 2\,\mathrm{Fe_2O_3}$.
 :::
 
-::: esercizio Una cubica con quattro condizioni [medio]
+::: esercizio Interpolazione cubica di Hermite [medio]
 Trova il polinomio $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ con $p(0)=1$, $p'(0)=0$, $p(1)=0$, $p'(1)=0$, usato per raccordare due tratti di una curva.
 >>> soluzione
 **In zero.** $c_0=1$ e $c_1=0$.
@@ -184,7 +184,7 @@ Trova il polinomio $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ con $p(0)=1$, $p'(0)=0$, $p(1)=
 **La lettura.** Anche le condizioni sulla derivata sono lineari nei coefficienti: è ciò che rende trattabili le curve usate nel disegno al calcolatore.
 :::
 
-::: esercizio Un sensore di troppo [avanzato]
+::: esercizio Misure sovrabbondanti [avanzato]
 Nel quartiere si contano ora $450$ auto in uscita dal quarto incrocio e $260$ dal secondo, mentre in entrata restano $400$ e $300$. Che cosa dice il sistema? Da dove può venire l'incoerenza?
 >>> soluzione
 **La somma dei bilanci.** Entrano $700$ auto e ne escono $710$. Sommando le quattro equazioni le strade interne si cancellano e resta $700=710$.
@@ -198,21 +198,21 @@ Nel quartiere si contano ora $450$ auto in uscita dal quarto incrocio e $260$ da
 
 ## Hai capito? {#domande}
 
-::: domanda Il bilancio ripetuto
+::: domanda Dipendenza dei bilanci in una rete chiusa
 In una rete chiusa ogni collegamento va da un nodo a un altro. Perché le equazioni dei nodi sono sempre dipendenti?
 (x) Perché ogni collegamento compare una volta con $+1$ e una con $-1$, e la somma di tutte le righe è nulla. | Ciò che esce da un nodo entra in un altro: sommando su tutti i nodi i flussi interni si cancellano.
 ( ) Perché i flussi sono tutti positivi. | Il segno dei flussi riguarda le soluzioni. La dipendenza è già visibile nei coefficienti.
 ( ) Perché i nodi sono pari ai collegamenti. | La somma delle righe è nulla con qualunque numero di nodi e di collegamenti.
 :::
 
-::: domanda Che cosa è lineare
+::: domanda Linearità rispetto ai coefficienti
 Si cercano $A$ e $B$ tali che $A\sin t+B\cos t$ assuma due valori dati in due istanti dati. Il sistema è lineare?
 ( ) Mai, perché seno e coseno sono funzioni curve. | Gli istanti sono dati, quindi $\sin t$ e $\cos t$ sono numeri: fanno da coefficienti.
 (x) Sì, perché le incognite $A$ e $B$ compaiono al primo grado. | La linearità si giudica rispetto a ciò che si cerca. I dati possono entrare in modo complicato quanto si vuole.
 ( ) Soltanto se i due istanti sono uguali. | Con istanti uguali le due righe sarebbero uguali, e resterebbe un'equazione sola.
 :::
 
-::: domanda Troppi punti
+::: domanda Interpolazione sovradeterminata
 Si vuole una parabola che passi per cinque punti scelti a caso. Che cosa ci si aspetta?
 ( ) Infinite parabole. | Le incognite sono tre e le condizioni cinque: abbondano le condizioni, mancano le libertà.
 ( ) Una parabola, perché per punti diversi ne passa sempre una. | Vale per tre punti con ascisse diverse. Ogni punto in più aggiunge una riga che di solito contraddice le altre.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four drillings, one deposit
+::: problema Estimate of a deposit from few measurements
 A drilling costs a fortune. You have made four along a line of ten kilometres, and in each you have measured the grade of the ore. You want to estimate it at every other point, and above all to know **how far to trust** the estimate. Where is the fifth drilling worth making?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where we know least
+::: previsione Uncertainty and distance from the data
 The measurements are at $1$, $2$, $3.4$ and $7$. At which of these points is the prediction most uncertain?
 ( ) At $2.5$, between two measurements.
 ( ) At $5$, in the middle of the largest gap.
@@ -81,7 +81,7 @@ The first term rewards fitting the data, the second punishes models able to fit 
 
 The credibility has a simple reading. A model that admits curves of every kind spreads its probability over very many outcomes, and each gets little. A rigid one concentrates it on a few, and risks having bet elsewhere. The winner is the one that had foreseen data like these, with the least freedom necessary. **The price.** We must solve a system with $n$ equations: the work grows as $n^3$. With a thousand data it is an instant, with a hundred thousand approximations are needed.
 
-::: approfondimento From South African gold to automatic laboratories
+::: approfondimento Danie Krige and kriging
 In $1951$ Danie Krige, a mining engineer, studied how to estimate the gold grade of the Witwatersrand deposits from few samples, taking into account how much nearby samples resemble each other. The French mathematician Georges Matheron made it a theory and in his honour called it *krigeage*, kriging. The same formulas, rediscovered by those who studied machine learning, today guide experiments: a program chooses the next alloy, or the next settings of a model, where the prediction is promising or very uncertain. It is called Bayesian optimisation.
 :::
 
@@ -97,7 +97,7 @@ $$K(x,x)-2k^{\mathsf T}M^{-1}k+k^{\mathsf T}M^{-1}MM^{-1}k=K(x,x)-k^{\mathsf T}M
 
 ## Worked examples {#esempi}
 
-::: esempio A single measurement
+::: esempio Prediction from a single measurement
 With $a=1$, $\ell=1$ and a perfect instrument, we measure $y=2$ at $x=0$. What do we predict at $x=1$? And if the instrument has noise $s=0.5$?
 
 **Perfect instrument.** $k=e^{-0.5}\approx 0.607$: mean $1.21$, variance $1-0.368=0.632$, deviation $0.80$.
@@ -107,7 +107,7 @@ With $a=1$, $\ell=1$ and a perfect instrument, we measure $y=2$ at $x=0$. What d
 **The reading.** A less certain datum moves the prediction less and leaves more uncertainty.
 :::
 
-::: esempio Where to drill
+::: esempio Choice of the next measurement
 With four measurements at $1$, $2$, $3.4$, $7$, $\ell=1.2$ and $a=1.2$, the deviation is largest at the far edges: at $10$ it is $1.20$. Is it worth measuring right there?
 
 **The calculation.** We try every position and calculate the mean variance that would be left along the whole line. Today it is $0.51$. With the fifth measurement at $10$ it falls to $0.35$, at $9$ to $0.28$, at $5$ to $0.34$.
@@ -115,7 +115,7 @@ With four measurements at $1$, $2$, $3.4$, $7$, $\ell=1.2$ and $a=1.2$, the devi
 **The reading.** A point a little further in lights up both sides. And we decided without knowing the value we shall find.
 :::
 
-::: esempio Too sure
+::: esempio Excessive length scale
 With $\ell=5$ the prediction at $5$ is $0.66\pm0.21$, a very narrow band. Is it the best?
 
 **The credibility.** The logarithm is $-19.8$ against $-4.65$: the data are about $e^{15}$, three million times less probable.
@@ -165,21 +165,21 @@ With $K+s^2I=LL^{\mathsf T}$ mean and variance become products of columns solved
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting that the starting mean is zero
+::: errore Neglected prior mean
 Far from the data the prediction goes back to zero. If we predict temperatures around $15$ degrees, first we remove the mean, or a trend, and at the end we put it back.
 :::
 
-::: errore Confusing the two uncertainties
+::: errore Uncertainty of the function and measurement noise
 $v(x)$ concerns the function $f$, and falls with the data. A future measurement will also have the noise of the instrument, variance $v(x)+s^2$, which no amount of data removes.
 :::
 
-::: errore Taking the band for a guarantee
+::: errore Band understood as a guarantee
 The $95\%$ holds if the kernel describes reality well. We check by leaving out some measurements and counting how many fall inside the band.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio One length away [base]
+::: esercizio Prediction at a given distance [base]
 With $a=2$ and a perfect instrument we measure $y=3$. What do we predict at distance $\ell$, and with what deviation? And at distance $3\ell$?
 >>> soluzione
 **At distance $\ell$.** The ratio $k/a^2$ is $e^{-0.5}\approx 0.607$: mean $1.82$, variance $4(1-0.368)=2.53$, deviation $1.59$.
@@ -187,7 +187,7 @@ With $a=2$ and a perfect instrument we measure $y=3$. What do we predict at dist
 **At distance $3\ell$.** $e^{-4.5}\approx 0.011$: mean $0.03$, deviation $2.00$. It is as if we had not measured.
 :::
 
-::: esercizio Reading the band [base]
+::: esercizio Intervals for the function and for a measurement [base]
 At a point the prediction is $12$ with deviation $1.5$ and the noise of the instrument is $2$. Give the $95\%$ interval for the function and the one for a new measurement.
 >>> soluzione
 **The function.** $12\pm1.96\cdot1.5=12\pm2.94$.
@@ -195,7 +195,7 @@ At a point the prediction is $12$ with deviation $1.5$ and the noise of the inst
 **The measurement.** The deviation is $\sqrt{1.5^2+2^2}=2.5$: $12\pm4.9$.
 :::
 
-::: esercizio Measuring twice [medio]
+::: esercizio Repeated measurements at the same point [medio]
 At the same point we measure $n$ times, with $a=1$ and noise $s$. Show that the prediction there is $\tfrac n{n+s^2}\bar y$, with variance $\tfrac{s^2}{n+s^2}$. Calculate for $s=0.5$, with $n=1$ and $n=2$.
 >>> soluzione
 **The calculation.** The mean of the measurements $\bar y$ has variance $1+\tfrac{s^2}n$ and covariance $1$ with $f$. With the formula for one measurement: mean $\tfrac{\bar y}{1+s^2/n}$, variance $1-\tfrac1{1+s^2/n}$.
@@ -203,7 +203,7 @@ At the same point we measure $n$ times, with $a=1$ and noise $s$. Show that the 
 **The numbers.** $n=1$: $0.8\,\bar y$ and $0.2$. $n=2$: $0.889\,\bar y$ and $0.111$.
 :::
 
-::: esercizio Designing beforehand [medio]
+::: esercizio Sequential design of the measurements [medio]
 You have measurements at $0$ and $4$, with $\ell=1$, $a=1$, a perfect instrument. Where, between $0$ and $4$, is the variance largest, and what is it roughly? Why are the positions enough to answer?
 >>> soluzione
 **In the middle.** At $x=2$ the two kernels are $e^{-2}\approx 0.135$, and the measurements are almost independent of each other ($e^{-8}$): $v\approx1-2\cdot0.0183\approx 0.96$.
@@ -211,7 +211,7 @@ You have measurements at $0$ and $4$, with $\ell=1$, $a=1$, a perfect instrument
 **The reason.** In $v(x)=K(x,x)-k^{\mathsf T}M^{-1}k$ the values $y$ do not appear.
 :::
 
-::: esercizio The same curve by another road [avanzato]
+::: esercizio Equivalence with kernel ridge regression [avanzato]
 Look for $f(x)=\sum_ic_iK(x_i,x)$ that minimises $\sum_i(y_i-f(x_i))^2+\lambda\,c^{\mathsf T}Kc$. Show that we find the mean of the Gaussian process again, with $\lambda=s^2$. What is missing, along this road?
 >>> soluzione
 **In matrices.** $\lVert y-Kc\rVert^2+\lambda c^{\mathsf T}Kc$ has gradient $-2K(y-Kc)+2\lambda Kc$.
@@ -223,21 +223,21 @@ Look for $f(x)=\sum_ic_iK(x_i,x)$ that minimises $\sum_i(y_i-f(x_i))^2+\lambda\,
 
 ## Did you get it? {#domande}
 
-::: domanda A surprising value
+::: domanda Updating after a surprising value
 The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens there to the band of uncertainty, compared with before drilling?
 (x) It narrows as with any other value. | What counts is where we measured. The value moves the mean.
 ( ) It stays the same. | One more measurement removes uncertainty around there.
 ( ) It widens: the model now knows it was wrong. | The formula of the variance ignores the values. What signals the surprise is the credibility.
 :::
 
-::: domanda A hundred kilometres away
+::: domanda Prediction far from the data
 You ask the model for the grade a hundred kilometres from the last drilling. What does it answer?
 ( ) An enormous value, like a polynomial of high degree. | A sum of distant bells is almost zero.
 (x) The starting mean, with the starting uncertainty. | There the data say nothing, and the model admits it.
 ( ) It prolongs the trend of the last points. | That is what a line would do. With this kernel the influence of the data fades.
 :::
 
-::: domanda Two models, same data
+::: domanda Comparison of two models
 Model A gives $0.2\pm0.4$ and credibility $-20$; model B gives $0.2\pm1.6$ and credibility $-5$. Which do you use to decide whether to invest?
 ( ) Either one: the prediction is the same. | The risk changes: with B the true value may be very different.
 (x) B, because the data make it much more credible. | Fifteen units of logarithm are a factor of about three million.

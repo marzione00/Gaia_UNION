@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Mille miliardi di strade insieme ¦ A thousand billion roads at once
+::: problema Parallelismo quantistico frainteso ¦ Misunderstood quantum parallelism
 Un articolo di giornale spiega: «un calcolatore quantistico con quaranta qubit prova mille miliardi di soluzioni **contemporaneamente**». Se fosse così, basterebbe scrivere tutti i certificati possibili, controllarli insieme e leggere quello buono: ogni problema di NP sarebbe risolto. Eppure chi li progetta dice il contrario. Dov'è l'errore?
 @ A newspaper article explains: "a quantum computer with forty qubits tries a thousand billion solutions **at the same time**". If this were so, it would be enough to write all the possible certificates, check them together and read the good one: every problem of NP would be solved. And yet those who design them say the opposite. Where is the mistake?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The loudspeakers are a thousand objects. With $n$ qubits the objects are $n$, while the amplitudes to compute are $2^n$.
 
 # esperimento
-::: previsione Quattro mosse uguali ¦ Four equal moves
+::: previsione Somma sui cammini di quattro porte ¦ Sum over paths of four gates
 Partendo da $\ket0$ si applica $H$ quattro volte. I cammini sono $16$, e otto arrivano in $1$. Con quale probabilità si misura $1$?
 @ Starting from $\ket0$ we apply $H$ four times. The paths are $16$, and eight arrive at $1$. With what probability is $1$ measured?
 ( ) $\tfrac12$, otto cammini su sedici.
@@ -83,7 +83,7 @@ L'ultima inclusione ha una conseguenza importante: ciò che è [indecidibile](un
 @ | Finding one object among $N$ in no order | about $\sqrt N$ questions (Grover, $1996$), and this is proved to be the best possible |
 | Problemi NP-completi | ignoto; si pensa che restino fuori da BQP |
 @ | NP-complete problems | unknown; thought to stay outside BQP |
-::: approfondimento Una domanda di Feynman ¦ A question of Feynman's
+::: approfondimento Proposta di Feynman ¦ Feynman's proposal
 Nel $1981$ Richard Feynman fece notare che simulare la natura su un calcolatore ordinario sembra costare un tempo esponenziale, perché le ampiezze da seguire raddoppiano a ogni particella. Propose di rovesciare il problema: costruire calcolatori fatti di materia quantistica. Nel $1993$ Ethan Bernstein e Umesh Vazirani diedero alla classe BQP la sua definizione, e l'anno dopo Peter Shor mostrò che cosa se ne poteva fare. Che BQP sia più grande di BPP lo suggeriscono molti indizi, e una dimostrazione manca: proverebbe anche che P è diversa da PSPACE. Le stazioni di [Quantumbra](unit:qubit-1) raccontano gli algoritmi, uno per uno.
 @ In $1981$ Richard Feynman pointed out that simulating nature on an ordinary computer seems to cost exponential time, because the amplitudes to follow double with every particle. He proposed turning the problem around: building computers made of quantum matter. In $1993$ Ethan Bernstein and Umesh Vazirani gave the class BQP its definition, and the year after Peter Shor showed what could be done with it. Many clues suggest that BQP is larger than BPP, and a proof is missing: it would also prove that P differs from PSPACE. The stations of [Quantumbra](unit:qubit-1) tell the story of the algorithms, one by one.
 :::
@@ -97,7 +97,7 @@ Nel $1981$ Richard Feynman fece notare che simulare la natura su un calcolatore 
 @ **$BPP\subseteq BQP$, the idea.** An ordinary computation can be rewritten with gates that permute the basis states, keeping the inputs. To toss a coin we apply $H$ to a qubit in $\ket0$ and measure it. $\square$
 
 # esempi
-::: esempio Perché leggere non basta ¦ Why reading is not enough
+::: esempio Informazione estraibile da quaranta qubit ¦ Information extractable from forty qubits
 **Il tentativo.** Con $H$ su ognuno dei quaranta qubit si ottengono tutte le stringhe di quaranta bit, ciascuna con ampiezza $2^{-20}$. Un circuito calcola accanto a ognuna se è un certificato valido.
 @ **The attempt.** With $H$ on each of the forty qubits we obtain all the strings of forty bits, each with amplitude $2^{-20}$. A circuit computes next to each whether it is a valid certificate.
 **La misura.** Esce **una** stringa, con probabilità $2^{-40}$ ciascuna. Se il certificato buono è uno solo, lo si vede una volta su mille miliardi: come tirare quaranta monete.
@@ -150,21 +150,21 @@ Il secondo metodo tiene in memoria un solo cammino: al più trenta stati. Lo pag
 @ The second method keeps a single path in memory: at most thirty states. It pays with a number of steps that grows like $2$ to the power of the number of $H$ gates.
 
 # errori
-::: errore Prova tutte le soluzioni insieme e prende quella giusta ¦ It tries all the solutions at once and picks the right one
+::: errore Ricerca simultanea fra tutte le soluzioni ¦ Simultaneous search among all solutions
 La misura sceglie a caso secondo le ampiezze. Senza un'interferenza che spenga i risultati sbagliati, il calcolatore quantistico vale quanto un mazzo di monete.
 @ Measurement chooses at random according to the amplitudes. Without an interference that switches off the wrong results, the quantum computer is worth as much as a handful of coins.
 :::
-::: errore Credere che risolva i problemi NP-completi ¦ Believing that it solves NP-complete problems
+::: errore Soluzione attribuita ai problemi NP-completi ¦ Solution attributed to NP-complete problems
 Nessun algoritmo quantistico veloce è noto per loro. Per la ricerca alla cieca è dimostrato che il guadagno si ferma alla radice quadrata: con chiavi da $256$ bit restano $2^{128}$ tentativi.
 @ No fast quantum algorithm is known for them. For blind search it is proved that the gain stops at the square root: with keys of $256$ bits there remain $2^{128}$ attempts.
 :::
-::: errore Contare come informazione tutte le ampiezze ¦ Counting all the amplitudes as information
+::: errore Ampiezze contate come informazione ¦ Amplitudes counted as information
 Descrivere $n$ qubit richiede $2^n$ numeri; misurarli ne restituisce $n$ bit. Le ampiezze lavorano durante il calcolo, e nessuna si può leggere direttamente.
 @ Describing $n$ qubits takes $2^n$ numbers; measuring them returns $n$ bits. The amplitudes work during the computation, and none can be read directly.
 :::
 
 # esercizi
-::: esercizio Quattro cammini ¦ Four paths [base]
+::: esercizio Cammini di una sequenza di tre porte ¦ Paths of a three-gate sequence [base]
 La porta $X$ scambia $0$ e $1$. Elenca i cammini di $H,X,H$ partendo da $\ket0$, con i loro pesi, e trova le probabilità.
 @ The gate $X$ swaps $0$ and $1$. List the paths of $H,X,H$ starting from $\ket0$, with their weights, and find the probabilities.
 >>> soluzione
@@ -177,7 +177,7 @@ La porta $X$ scambia $0$ e $1$. Elenca i cammini di $H,X,H$ partendo da $\ket0$,
 **Il risultato.** Si misura sempre $0$. Scambiare due ampiezze uguali le lascia uguali.
 @ **The result.** We always measure $0$. Swapping two equal amplitudes leaves them equal.
 :::
-::: esercizio Contare i cammini ¦ Counting the paths [base]
+::: esercizio Numero di cammini su trenta qubit ¦ Number of paths on thirty qubits [base]
 Su $30$ qubit si applica $H$ a ognuno, poi alcune porte $Z$, poi di nuovo $H$ a ognuno. Quanti sono i cammini? Qual è il modulo del peso di ciascuno? Quanti arrivano nello stesso risultato?
 @ On $30$ qubits we apply $H$ to each, then some $Z$ gates, then $H$ to each again. How many paths are there? What is the modulus of the weight of each? How many arrive at the same result?
 >>> soluzione
@@ -190,7 +190,7 @@ Su $30$ qubit si applica $H$ a ognuno, poi alcune porte $Z$, poi di nuovo $H$ a 
 **Per risultato.** I risultati sono $2^{30}$, e in ciascuno ne arrivano $2^{30}$. Se hanno tutti lo stesso segno l'ampiezza è $1$.
 @ **Per result.** The results are $2^{30}$, and at each $2^{30}$ arrive. If they all have the same sign the amplitude is $1$.
 :::
-::: esercizio Quanto vale una radice quadrata ¦ What a square root is worth [medio]
+::: esercizio Ricerca quantistica di una chiave ¦ Quantum search for a key [medio]
 Una chiave ha $128$ bit. A un miliardo di tentativi al secondo, quanto dura una ricerca quantistica da $2^{64}$ giri? E quella ordinaria, in media $2^{127}$? Come si difende chi crea la chiave?
 @ A key has $128$ bits. At a billion attempts per second, how long does a quantum search of $2^{64}$ rounds last? And the ordinary one, $2^{127}$ on average? How can whoever creates the key defend themselves?
 >>> soluzione
@@ -203,7 +203,7 @@ Una chiave ha $128$ bit. A un miliardo di tentativi al secondo, quanto dura una 
 **La difesa.** Raddoppiare i bit: con $256$ la ricerca quantistica torna a $2^{128}$ giri.
 @ **The defence.** Doubling the bits: with $256$ the quantum search goes back to $2^{128}$ rounds.
 :::
-::: esercizio Chi lascia tracce smette di interferire ¦ Whoever leaves traces stops interfering [medio]
+::: esercizio Tracce e perdita di interferenza ¦ Traces and loss of interference [medio]
 Due qubit partono da $00$. Al bit di destra si applica $H$; poi il suo valore si copia nel bit di sinistra con un NOT controllato; poi di nuovo $H$ a destra. Elenca i cammini e trova la probabilità che il bit di destra valga $1$. Confronta con $H,H$ senza copia.
 @ Two qubits start from $00$. To the right bit we apply $H$; then its value is copied into the left bit with a controlled NOT; then $H$ to the right one again. List the paths and find the probability that the right bit is $1$. Compare with $H,H$ without the copy.
 >>> soluzione
@@ -216,7 +216,7 @@ Due qubit partono da $00$. Al bit di destra si applica $H$; poi il suo valore si
 **Il confronto.** Senza la copia la probabilità è $0$. I cammini interferiscono soltanto se arrivano nello stesso stato di **tutti** i qubit: per questo gli algoritmi quantistici cancellano con cura i conti intermedi.
 @ **The comparison.** Without the copy the probability is $0$. Paths interfere only if they arrive at the same state of **all** the qubits: this is why quantum algorithms carefully erase the intermediate calculations.
 :::
-::: esercizio Senza il meno niente quantistica ¦ Without the minus no quantum [avanzato]
+::: esercizio Porte reali con elementi non negativi ¦ Real gates with non-negative entries [avanzato]
 Una porta reale $U$ ha colonne di lunghezza $1$ e perpendicolari fra loro. Supponi che tutti i suoi numeri siano maggiori o uguali a zero. Dimostra che $U$ si limita a permutare gli stati di base.
 @ A real gate $U$ has columns of length $1$ perpendicular to one another. Suppose that all its numbers are greater than or equal to zero. Prove that $U$ merely permutes the basis states.
 >>> soluzione
@@ -231,7 +231,7 @@ Una porta reale $U$ ha colonne di lunghezza $1$ e perpendicolari fra loro. Suppo
 :::
 
 # domande
-::: domanda Che cosa rende utile un algoritmo quantistico ¦ What makes a quantum algorithm useful
+::: domanda Ruolo dell'interferenza in un algoritmo ¦ Role of interference in an algorithm
 Dopo aver creato una sovrapposizione di tutte le risposte possibili, che cosa serve ancora?
 @ After creating a superposition of all the possible answers, what is still needed?
 (x) Far interferire i cammini, in modo che quelli sbagliati si annullino. | È la parte difficile, e dipende dalla struttura del problema.
@@ -241,7 +241,7 @@ Dopo aver creato una sovrapposizione di tutte le risposte possibili, che cosa se
 ( ) Soltanto misurare. | La misura darebbe una risposta a caso.
 @ Only to measure. | The measurement would give a random answer.
 :::
-::: domanda Che cosa dice BQP dentro PSPACE ¦ What BQP inside PSPACE says
+::: domanda Conseguenze dell'inclusione in PSPACE ¦ Consequences of the inclusion in PSPACE
 Dall'inclusione $BQP\subseteq PSPACE$ segue che
 @ From the inclusion $BQP\subseteq PSPACE$ it follows that
 (x) l'arresto resta indecidibile anche per un calcolatore quantistico. | Tutto ciò che fa si simula con un calcolatore ordinario.
@@ -251,7 +251,7 @@ Dall'inclusione $BQP\subseteq PSPACE$ segue che
 ( ) i problemi NP-completi sono in BQP. | Il rapporto fra NP e BQP è ignoto.
 @ NP-complete problems are in BQP. | The relation between NP and BQP is unknown.
 :::
-::: domanda Il segno meno ¦ The minus sign
+::: domanda Assenza di interferenza nelle probabilità ¦ Absence of interference in probabilities
 Perché le probabilità di una moneta non danno mai interferenza distruttiva?
 @ Why do the probabilities of a coin never give destructive interference?
 ( ) Perché una moneta ha due facce sole. | Anche un qubit ha due risultati soltanto.

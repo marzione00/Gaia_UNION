@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dal testo al risultato
+::: problema Interpretazione di un'espressione testuale
 Una calcolatrice riceve `2*(3+4)-5`, una fila di nove caratteri. Per rispondere $9$ deve scoprire l'albero nascosto nella fila, e per rispondere «manca una parentesi al posto $6$» deve accorgersi subito dell'errore. Provare tutti gli alberi possibili sarebbe disastroso: sono un numero che cresce come una potenza. Un compilatore legge milioni di righe in pochi secondi, da sinistra a destra, **senza mai tornare indietro**. Come sceglie la regola giusta ogni volta?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una funzione che si chiama subito
+::: previsione Ricorsione a sinistra in un analizzatore
 Traduciamo $E\to E-T\mid T$ in un programma: la funzione `E` per prima cosa chiama `E`, poi legge il segno meno, poi chiama `T`. Che cosa succede con `8-4`?
 ( ) Calcola $4$.
 (x) Continua a chiamarsi senza leggere nulla, fino a esaurire la memoria.
@@ -87,7 +87,7 @@ La sigla dice: si legge da sinistra, si costruisce la derivazione sinistra, si g
 
 Nel ciclo il risultato si accumula da sinistra, e `8-4-2` torna a valere $2$: la grammatica riscritta ha perso la forma dell'albero, e il programma la rimette.
 
-::: approfondimento Far tradurre alla macchina
+::: approfondimento Grace Hopper e i primi compilatori
 All'inizio degli anni Cinquanta Grace Hopper, matematica e ufficiale della marina americana, propose di far tradurre i programmi alla macchina stessa. Le risposero che i calcolatori sapevano fare soltanto conti. Il primo compilatore di FORTRAN, nel $1957$, costò a un gruppo di IBM circa diciotto anni di lavoro di una persona, in gran parte perché nessuno sapeva ancora come trattare le espressioni in modo ordinato. Negli anni Sessanta le grammatiche e gli analizzatori diventarono teoria, e dagli anni Settanta un programma, `yacc`, prende una grammatica e **scrive** l'analizzatore. Oggi si costruisce un piccolo linguaggio in un pomeriggio.
 :::
 
@@ -107,7 +107,7 @@ Una grammatica LL(1) è non ambigua, e l'analizzatore accetta una parola se e so
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una casella della tabella
+::: esempio Costruzione di una casella della tabella
 Quale regola usa $S$ quando arriva $+$?
 
 **Prima strada.** $S\to*FS$ comincia con $*$: esclusa.
@@ -185,21 +185,21 @@ Tre funzioni, una per livello di forza. La forma del programma **è** la forma d
 
 ## Gli errori tipici {#errori}
 
-::: errore Cominciare chiamando sé stessi
+::: errore Ricorsione a sinistra non eliminata
 Una regola $A\to A\alpha$, o un giro $A\to B\dots$, $B\to A\dots$, fa ripartire la funzione nello stesso punto. Prima si riscrive la grammatica, poi si programma.
 :::
 
-::: errore Dimenticare la fine del testo
+::: errore Fine dell'ingresso non verificata
 Con `7 7` la funzione `E` legge il primo numero e torna soddisfatta. Se nessuno controlla che il testo sia finito, il secondo $7$ sparisce in silenzio.
 :::
 
-::: errore Due strade con lo stesso inizio
+::: errore Prefisso comune a due alternative
 $V\to n\mid n(E)$, un nome oppure una chiamata: vedendo $n$ la scelta è impossibile. Si raccoglie la parte comune: $V\to n\,X$, $X\to(E)\mid\varepsilon$, e la decisione si prende un passo dopo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire la pila [base]
+::: esercizio Traccia della pila di un analizzatore [base]
 Con la grammatica delle espressioni, scrivi la pila dell'analizzatore su `n*n` a ogni mossa, con la cima a sinistra.
 >>> soluzione
 **Fino al primo n.** $E\$$, $TR\$$, $FSR\$$, $nSR\$$; si legge $n$: $SR\$$.
@@ -209,7 +209,7 @@ Con la grammatica delle espressioni, scrivi la pila dell'analizzatore su `n*n` a
 **La fine.** Arriva $\$$: $S$ e $R$ spariscono. Pila $\$$, testo $\$$: accettata.
 :::
 
-::: esercizio Primi e seguenti di una lista [base]
+::: esercizio Insiemi FIRST e FOLLOW di una lista [base]
 Per $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L$ calcola primi e seguenti di $C$ e di $R$.
 >>> soluzione
 **I primi.** $C$ comincia come $V$, con $n$ o $[$, oppure sparisce. $R$ comincia con la virgola, oppure sparisce.
@@ -219,7 +219,7 @@ Per $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L
 **Il controllo.** Per $C$: $n$ o $[$ per la prima regola, $]$ per la seconda. Per $R$: la virgola e $]$. Nessun conflitto.
 :::
 
-::: esercizio Aggiungere la potenza [medio]
+::: esercizio Aggiunta dell'operatore potenza [medio]
 Aggiungi alla calcolatrice l'operazione `^`, che lega più del prodotto e si raggruppa da destra. Scrivi la regola e la funzione. Quanto fa `2^3^2`?
 >>> soluzione
 **La regola.** $T$ usa $P$ al posto di $F$, e $P\to F\mid F\uparrow P$, cioè $P\to F\,Q$ con $Q\to\uparrow P\mid\varepsilon$.
@@ -229,7 +229,7 @@ Aggiungi alla calcolatrice l'operazione `^`, che lega più del prodotto e si rag
 **Il conto.** $2^{(3^2)}=512$.
 :::
 
-::: esercizio Il meno davanti [medio]
+::: esercizio Segno meno unario [medio]
 Si vuole accettare anche `-3*2` e `4*-2`. Quale regola si aggiunge, e a quale livello? La grammatica resta LL(1)?
 >>> soluzione
 **La regola.** $F\to-F$, accanto a $F\to(E)\mid n$.
@@ -239,7 +239,7 @@ Si vuole accettare anche `-3*2` e `4*-2`. Quale regola si aggiunge, e a quale li
 **Il valore.** `-3*2` si legge $(-3)\cdot2=-6$, e `4*-2` vale $-8$.
 :::
 
-::: esercizio La ricorsione a sinistra esclude LL(1) [avanzato]
+::: esercizio Ricorsione a sinistra e proprietà LL(1) [avanzato]
 Dimostra che una grammatica con una regola $A\to A\alpha$, in cui $A$ è raggiungibile e genera almeno una parola, e $\alpha$ genera almeno una parola piena, è fuori dalla classe LL(1).
 >>> soluzione
 **Serve un'altra regola.** Perché $A$ generi una parola, deve avere una regola $A\to\beta$ con $\beta\Rightarrow^*w$ senza passare da $A\to A\alpha$ in cima.
@@ -251,21 +251,21 @@ Dimostra che una grammatica con una regola $A\to A\alpha$, in cui $A$ è raggiun
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa sta in cima alla pila
+::: domanda Significato della cima della pila
 Durante l'analisi, che cosa dice il simbolo in cima alla pila?
 ( ) Il risultato parziale del calcolo. | Questa pila tiene simboli della grammatica.
 ( ) L'ultimo pezzo letto. | Ciò che è già letto ha lasciato la pila.
 (x) Che cosa ci si aspetta di leggere adesso. | Un terminale si confronta, una variabile si sviluppa.
 :::
 
-::: domanda Quando usare la parola vuota
+::: domanda Scelta della produzione vuota
 $R\to+TR\mid\varepsilon$. Quando l'analizzatore sceglie $\varepsilon$?
 ( ) Quando nessun'altra regola ha funzionato, dopo averle provate. | L'analizzatore decide prima, senza prove.
 (x) Quando arriva un simbolo che può stare subito dopo $R$. | Sono i seguenti di $R$, cioè $)$ e la fine.
 ( ) Quando il testo è finito, e in nessun altro caso. | Anche una parentesi chiusa conclude una somma.
 :::
 
-::: domanda Il messaggio di errore
+::: domanda Posizione della segnalazione di errore
 Su `2+*3` la calcolatrice protesta al secondo segno. Perché proprio lì?
 (x) Perché fino a `2+` il testo poteva ancora diventare giusto. | L'analizzatore si ferma al primo simbolo senza futuro.
 ( ) Perché il prodotto va calcolato prima. | L'errore riguarda la forma, e il calcolo segue.

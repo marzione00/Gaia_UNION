@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'album delle figurine ¦ The sticker album
+::: problema Problema del collezionista ¦ Coupon collector's problem
 In ogni pacco di biscotti c'è una figurina, scelta a caso fra sei. Quanti pacchi bisogna comprare, in media, per completare la serie? Sei sono il minimo. Dodici? Venti?
 @ Every packet of biscuits contains a sticker, chosen at random among six. How many packets must be bought, on average, to complete the set? Six is the minimum. Twelve? Twenty?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The mean alone leaves open the question about the shape. For the probabilities of the single values we need to know the distribution.
 
 # esperimento
-::: previsione Cento cappelli ¦ A hundred hats
+::: previsione Numero medio di punti fissi ¦ Mean number of fixed points
 Cento invitati lasciano il cappello all'ingresso. All'uscita i cappelli vengono restituiti completamente a caso. Quanti invitati, in media, ricevono il proprio?
 @ A hundred guests leave their hats at the entrance. On the way out the hats are returned completely at random. How many guests, on average, get their own?
 ( ) Quasi zero.
@@ -87,7 +87,7 @@ Da $N$ oggetti, dei quali $K$ speciali, se ne estraggono $n$ senza rimetterli. I
 :::
 La media è la stessa della binomiale con $p=\tfrac KN$: lo dicono le indicatrici, che ignorano la dipendenza. La varianza è più piccola del fattore $\tfrac{N-n}{N-1}$, perché ogni estrazione toglie una possibilità alle successive. Con $n=N$ si estrae tutto, e l'incertezza sparisce.
 @ The mean is the same as that of the binomial with $p=\tfrac KN$: the indicators say so, since they ignore the dependence. The variance is smaller by the factor $\tfrac{N-n}{N-1}$, because every draw removes a possibility from the next ones. With $n=N$ everything is drawn, and the uncertainty disappears.
-::: approfondimento Contare gli assenti ¦ Counting the absent
+::: approfondimento Conteggio degli elementi assenti ¦ Counting the absent elements
 Le indicatrici risolvono anche problemi in cui l'oggetto da contare è un'assenza. Quante figurine diverse si hanno dopo $m$ pacchi? Ogni figurina manca con probabilità $\left(\tfrac56\right)^m$, quindi in media se ne hanno $6\left(1-\left(\tfrac56\right)^m\right)$: con dodici pacchi circa $5{,}3$. Lo stesso conto dice quante specie di uccelli si sono viste dopo un certo numero di avvistamenti, quante parole diverse contiene un testo, quanti posti di una tabella restano vuoti. Gli ecologi lo usano al contrario: dal numero di specie viste una volta sola stimano quante ne restano da scoprire.
 @ Indicators also solve problems in which the object to count is an absence. How many different stickers do we have after $m$ packets? Each sticker is missing with probability $\left(\tfrac56\right)^m$, so on average we have $6\left(1-\left(\tfrac56\right)^m\right)$: with twelve packets about $5.3$. The same calculation says how many bird species have been seen after a certain number of sightings, how many different words a text contains, how many places of a table stay empty. Ecologists use it in reverse: from the number of species seen only once they estimate how many remain to be discovered.
 :::
@@ -101,7 +101,7 @@ Le indicatrici risolvono anche problemi in cui l'oggetto da contare è un'assenz
 @ **The variance of the hats.** With $I_i$ the indicator of guest $i$, $E(N^2)=\sum_iE(I_i)+\sum_{i\ne j}E(I_iI_j)$. The two guests $i$ and $j$ both have their own hat with probability $\tfrac1{n(n-1)}$, and the ordered pairs are $n(n-1)$. Hence $E(N^2)=1+1=2$ and $\operatorname{Var}(N)=2-1^2=1$. Mean and variance are equal, as in a Poisson distribution with mean one, which $N$ indeed approaches as $n$ grows. $\square$
 
 # esempi
-::: esempio Cambi di faccia ¦ Changes of face
+::: esempio Numero medio di alternanze ¦ Mean number of alternations
 Una moneta equa viene lanciata dieci volte. In media, quante volte il risultato cambia rispetto al lancio precedente?
 @ A fair coin is tossed ten times. On average, how many times does the result change with respect to the previous toss?
 **Gli interruttori.** Uno per ogni coppia di lanci vicini: sono nove.
@@ -111,7 +111,7 @@ Una moneta equa viene lanciata dieci volte. In media, quante volte il risultato 
 **La media.** $\tfrac92=4{,}5$. Chi inventa una sequenza «a caso» ne mette di solito sei o sette, e si fa scoprire.
 @ **The mean.** $\tfrac92=4.5$. People who invent a “random” sequence usually put in six or seven, and give themselves away.
 :::
-::: esempio L'ambo al lotto ¦ A pair at the Italian lottery
+::: esempio Probabilità di un ambo ¦ Probability of a two-number match
 Su ogni ruota del lotto si estraggono $5$ numeri fra $90$. Chi gioca due numeri vince se escono entrambi, e riceve $250$ volte la puntata. Quanto è probabile, e quanto rende in media un euro?
 @ On each wheel of the Italian lottery $5$ numbers are drawn from $90$. Whoever plays two numbers wins if both come up, and receives $250$ times the stake. How likely is it, and what does one euro return on average?
 **La legge.** Ipergeometrica: $\binom52$ coppie vincenti su $\binom{90}{2}$. $\tfrac{10}{4005}=\tfrac1{400{,}5}$.
@@ -121,7 +121,7 @@ Su ogni ruota del lotto si estraggono $5$ numeri fra $90$. Chi gioca due numeri 
 **Il confronto.** La roulette rende $0{,}97$. Un premio grande e raro nasconde meglio una perdita.
 @ **The comparison.** Roulette returns $0.97$. A large rare prize hides a loss better.
 :::
-::: esempio Controllare un lotto ¦ Inspecting a batch
+::: esempio Legge ipergeometrica per un controllo ¦ Hypergeometric distribution for an inspection
 In un lotto di $50$ pezzi $4$ sono difettosi. Se ne controllano $5$. Quanto è probabile non trovarne nessuno?
 @ In a batch of $50$ parts $4$ are defective. Five are inspected. How likely is it to find none?
 **Esatta.** $\dfrac{\binom{46}{5}}{\binom{50}{5}}=\dfrac{46\cdot45\cdot44\cdot43\cdot42}{50\cdot49\cdot48\cdot47\cdot46}\approx 0{,}647$.
@@ -159,21 +159,21 @@ Un album da cento figurine richiede in media più di cinquecento pacchi. Gli sca
 @ An album of a hundred stickers takes more than five hundred packets on average. This is why friends swap.
 
 # errori
-::: errore Cercare la distribuzione quando basta la media ¦ Looking for the distribution when the mean is enough
+::: errore Distribuzione completa calcolata senza necessità ¦ Full distribution computed unnecessarily
 Se la domanda chiede soltanto un numero medio, le indicatrici evitano quasi tutto il lavoro. La distribuzione completa serve per domande del tipo «quanto è probabile superare venti?».
 @ If the question asks only for a mean number, indicators avoid almost all the work. The full distribution is needed for questions such as “how likely is it to exceed twenty?”.
 :::
-::: errore Usare le indicatrici per la varianza senza i termini misti ¦ Using indicators for the variance without the mixed terms
+::: errore Covarianze omesse nella varianza ¦ Covariances omitted from the variance
 $\operatorname{Var}(N)=\sum\operatorname{Var}(I_i)$ vale con eventi indipendenti. Negli altri casi si aggiungono i termini con le coppie, come nel conto dei cappelli.
 @ $\operatorname{Var}(N)=\sum\operatorname{Var}(I_i)$ holds for independent events. In the other cases we add the terms with the pairs, as in the calculation of the hats.
 :::
-::: errore Dimenticare che cosa è fissato ¦ Forgetting what is fixed
+::: errore Grandezza fissata e grandezza casuale ¦ Fixed quantity and random quantity
 «Dieci lanci, quante teste?» e «quanti lanci per dieci teste?» sembrano simili. Nella prima è fissato il numero di prove, nella seconda quello dei successi, e le leggi sono diverse.
 @ “Ten tosses, how many heads?” and “how many tosses for ten heads?” look alike. In the first the number of trials is fixed, in the second the number of successes, and the distributions differ.
 :::
 
 # esercizi
-::: esercizio Quattro situazioni ¦ Four situations [base]
+::: esercizio Riconoscimento di quattro leggi ¦ Recognition of four distributions [base]
 Indica la legge. (a) Telefonate in un'ora a un piccolo ufficio. (b) Assi in cinque carte da un mazzo di $52$. (c) Rigori segnati su otto, ognuno con probabilità $0{,}75$. (d) Concorsi tentati prima di vincerne uno.
 @ Name the distribution. (a) Telephone calls in an hour to a small office. (b) Aces in five cards from a pack of $52$. (c) Penalties scored out of eight, each with probability $0.75$. (d) Competitions entered until one is won.
 >>> soluzione
@@ -186,7 +186,7 @@ Indica la legge. (a) Telefonate in un'ora a un piccolo ufficio. (b) Assi in cinq
 **(c)** Binomiale con $n=8$, se i tiri sono indipendenti. **(d)** Geometrica, se la probabilità resta la stessa.
 @ **(c)** Binomial with $n=8$, if the shots are independent. **(d)** Geometric, if the probability stays the same.
 :::
-::: esercizio Coppie di compleanni ¦ Pairs of birthdays [base]
+::: esercizio Coppie con lo stesso compleanno ¦ Pairs with the same birthday [base]
 In una classe di $30$ persone, quante coppie festeggiano in media lo stesso giorno?
 @ In a class of $30$ people, how many pairs on average celebrate on the same day?
 >>> soluzione
@@ -196,7 +196,7 @@ In una classe di $30$ persone, quante coppie festeggiano in media lo stesso gior
 **La media.** $\tfrac{435}{365}\approx 1{,}19$.
 @ **The mean.** $\tfrac{435}{365}\approx 1.19$.
 :::
-::: esercizio Quanto disordine ¦ How much disorder [medio]
+::: esercizio Numero medio di inversioni ¦ Mean number of inversions [medio]
 Dieci libri numerati vengono messi in fila a caso. Un'inversione è una coppia in cui il numero maggiore sta prima del minore. Quante ce ne sono in media?
 @ Ten numbered books are lined up at random. An inversion is a pair in which the larger number comes before the smaller. How many are there on average?
 >>> soluzione
@@ -209,7 +209,7 @@ Dieci libri numerati vengono messi in fila a caso. Un'inversione è una coppia i
 **L'uso.** È il numero medio di scambi fra vicini che un ordinamento per inserzione compie: in generale $\tfrac{n(n-1)}4$.
 @ **The use.** It is the mean number of neighbour swaps that insertion sort makes: in general $\tfrac{n(n-1)}4$.
 :::
-::: esercizio Mezzo album ¦ Half an album [medio]
+::: esercizio Costo di metà collezione ¦ Cost of half a collection [medio]
 Un album ha $100$ figurine. Quanti pacchi servono in media per averne $50$ diverse? E per le altre $50$? Usa $1+\tfrac12+\dots+\tfrac1{100}\approx 5{,}187$ e $1+\tfrac12+\dots+\tfrac1{50}\approx 4{,}499$.
 @ An album has $100$ stickers. How many packets are needed on average to have $50$ different ones? And for the other $50$? Use $1+\tfrac12+\dots+\tfrac1{100}\approx 5.187$ and $1+\tfrac12+\dots+\tfrac1{50}\approx 4.499$.
 >>> soluzione
@@ -222,7 +222,7 @@ Un album ha $100$ figurine. Quanti pacchi servono in media per averne $50$ diver
 **Il confronto.** Più di sei volte tanto per lo stesso numero di figurine.
 @ **The comparison.** More than six times as many for the same number of stickers.
 :::
-::: esercizio Il massimo di una lista ¦ The maximum of a list [avanzato]
+::: esercizio Aggiornamenti del massimo in una lista ¦ Updates of the maximum in a list [avanzato]
 Un programma scorre una lista di $n$ numeri diversi in ordine casuale e tiene il massimo trovato finora. Quante volte lo aggiorna, in media, contando la prima? Calcola il valore per $n=1000$, sapendo che $1+\tfrac12+\dots+\tfrac1{1000}\approx 7{,}485$.
 @ A program runs through a list of $n$ different numbers in random order and keeps the maximum found so far. How many times does it update it, on average, counting the first? Calculate the value for $n=1000$, knowing that $1+\tfrac12+\dots+\tfrac1{1000}\approx 7.485$.
 >>> soluzione
@@ -240,7 +240,7 @@ Un programma scorre una lista di $n$ numeri diversi in ordine casuale e tiene il
 :::
 
 # domande
-::: domanda Serve l'indipendenza? ¦ Is independence needed?
+::: domanda Linearità senza indipendenza ¦ Linearity without independence
 La formula $E(N)=\sum P(A_i)$ richiede che gli eventi siano indipendenti?
 @ Does the formula $E(N)=\sum P(A_i)$ require the events to be independent?
 ( ) Sì, altrimenti si conta due volte. | Il rischio di contare due volte riguarda la probabilità dell'unione; qui si vuole proprio il numero di eventi.
@@ -250,7 +250,7 @@ La formula $E(N)=\sum P(A_i)$ richiede che gli eventi siano indipendenti?
 ( ) Soltanto se sono disgiunti. | Se fossero disgiunti $N$ varrebbe al massimo uno.
 @ Only if they are disjoint. | If they were disjoint $N$ would be at most one.
 :::
-::: domanda Pescare senza rimettere ¦ Drawing without replacement
+::: domanda Estrazioni senza reinserimento ¦ Draws without replacement
 Da un'urna con $10$ palline, $5$ bianche, se ne estraggono $5$. Rispetto all'estrazione con reimmissione, il numero di bianche ha:
 @ From an urn with $10$ balls, $5$ white, five are drawn. Compared with drawing with replacement, the number of white balls has:
 ( ) La stessa media e varianza maggiore. | Ogni bianca estratta rende meno probabile la successiva, e questo frena gli estremi.
@@ -260,7 +260,7 @@ Da un'urna con $10$ palline, $5$ bianche, se ne estraggono $5$. Rispetto all'est
 (x) La stessa media e varianza minore. | Il fattore è $\tfrac{N-n}{N-1}=\tfrac59$.
 @ The same mean and a smaller variance. | The factor is $\tfrac{N-n}{N-1}=\tfrac59$.
 :::
-::: domanda Una figurina ancora ¦ One more sticker
+::: domanda Attesa dell'ultima figurina ¦ Waiting for the last sticker
 Manca una sola figurina su sei. Si sono già comprati dieci pacchi inutili. Quanti ne servono ancora in media?
 @ A single sticker out of six is missing. Ten useless packets have already been bought. How many more are needed on average?
 (x) Sei. | L'attesa geometrica è priva di memoria.

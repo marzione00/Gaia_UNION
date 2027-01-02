@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un miliardo di conti in un colpo
+::: problema Valutazione simultanea di una funzione
 Trenta qubit, una porta $H$ su ciascuno, e poi una sola esecuzione del circuito $U_f$. Lo stato che ne esce contiene il valore di $f$ per tutti gli ingressi di trenta bit: sono più di un miliardo. Quanti di quei valori riesci a leggere?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio $f$ ha otto ingressi e valori $0$ o $1$. Ogni colonna è un ingresso, e il pallino dice qual è il valore. Toccando una casella si cambia la funzione.
 
-::: previsione Leggerli tutti
+::: previsione Lettura completa di una tabella
 A ogni preparazione si legge un ingresso a caso fra otto. Quante preparazioni servono, in media, per averli visti tutti almeno una volta?
 ( ) Otto.
 ( ) Circa dodici.
@@ -93,7 +93,7 @@ Stati uguali danno sempre $0$; stati perpendicolari danno $0$ o $1$ alla pari.
 
 La prova confronta due stati senza rivelare quali siano. Funziona anche con registri interi, con uno scambio controllato per ogni coppia di qubit: due stati di $1000$ qubit si confrontano con $1000$ porte e una sola lettura.
 
-::: approfondimento Perché alcune relazioni e altre no
+::: approfondimento Limiti dell'informazione estraibile
 Con $n$ qubit la lettura finale dà $n$ bit. Uno stato ha $2^n$ ampiezze, e da $n$ bit se ne possono conoscere ben poche proprietà. La domanda utile è quindi: quale trasformazione porta la proprietà cercata, da sparsa che era, su poche configurazioni con ampiezza grande? Per i periodi la trasformazione esiste, ed è quella di Fourier. Per «c'è un $x$ con $f(x)=1$?» esiste un procedimento che porta l'ampiezza dove serve in circa $\sqrt{2^n}$ passi, e si sa dimostrare che di più in fretta non si può.
 :::
 
@@ -111,7 +111,7 @@ perché $\braket ab\braket ba=|\braket ab|^2$. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trenta qubit
+::: esempio Preparazioni necessarie per $30$ qubit
 Quante configurazioni ha un registro di $30$ qubit? Quante preparazioni servono in media per leggere tutti i valori di $f$?
 
 **Le configurazioni.** $2^{30}=1\,073\,741\,824$.
@@ -121,7 +121,7 @@ Quante configurazioni ha un registro di $30$ qubit? Quante preparazioni servono 
 **La lettura.** Venti volte il lavoro di un calcolatore ordinario. Per questa domanda la sovrapposizione è uno svantaggio.
 :::
 
-::: esempio Costante o bilanciata, con due bit
+::: esempio Funzione bilanciata su due bit
 $f$ ha quattro ingressi di due bit e vale $f=(0,1,1,0)$. Con il metodo dei segni, quale probabilità ha la lettura $00$? E se fosse $f=(0,0,0,1)$?
 
 **La prima.** I segni sono $+,-,-,+$: la media è $0$, e $00$ non esce mai.
@@ -131,7 +131,7 @@ $f$ ha quattro ingressi di due bit e vale $f=(0,1,1,0)$. Con il metodo dei segni
 **La lettura.** Se si sa in anticipo che $f$ è costante oppure divisa a metà, una lettura decide. Senza questa promessa la risposta diventa una probabilità.
 :::
 
-::: esempio Due sorgenti uguali?
+::: esempio Confronto fra stati con la prova dello scambio
 Due sorgenti dichiarano di produrre lo stesso stato. In realtà i loro stati formano sulla sfera un angolo di $60°$. Quante prove dello scambio servono per scoprirlo con probabilità del $99\%$?
 
 **Il ricoprimento.** Un angolo di $60°$ sulla sfera è $30°$ fra i vettori: $|\braket ab|^2=\cos^230°=0{,}75$.
@@ -178,21 +178,21 @@ La simulazione conferma il conto delle ventidue preparazioni. Nella tabella la s
 
 ## Gli errori tipici {#errori}
 
-::: errore «Prova tutte le risposte e sceglie quella giusta»
+::: errore Ricerca simultanea fra tutte le risposte
 La seconda metà della frase nasconde tutto il lavoro. La lettura sceglie a caso. Perché esca la risposta giusta serve un'interferenza che ne ingrandisca l'ampiezza, e per molti problemi nessuno sa costruirla.
 :::
 
-::: errore Contare le ampiezze come memoria
+::: errore Ampiezze contate come memoria
 Trenta qubit hanno un miliardo di ampiezze, ed è forte la tentazione di dire che conservano un miliardo di numeri. Da trenta qubit si estraggono al più trenta bit, qualunque cosa si faccia. È un teorema di Alexander Holevo, del $1973$.
 :::
 
-::: errore Dimenticare i qubit di servizio
+::: errore Qubit di servizio trascurati
 La media dei segni si ottiene solo se $U_f$ restituisce puliti i suoi scarti. Con uno [scarto sporco](unit:porte-a-piu-qubit-3) i termini smettono di interferire, e si torna alla scelta a caso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre qubit [base]
+::: esercizio Sovrapposizione uniforme di tre qubit [base]
 Scrivi $H^{\otimes3}\ket{000}$ come somma. Quanto vale ogni ampiezza? Con quale probabilità il numero letto è pari?
 >>> soluzione
 **La somma.** $\tfrac1{\sqrt8}(\ket{000}+\ket{001}+\dots+\ket{111})$: otto termini con ampiezza $\tfrac1{\sqrt8}\approx0{,}354$.
@@ -200,7 +200,7 @@ Scrivi $H^{\otimes3}\ket{000}$ come somma. Quanto vale ogni ampiezza? Con quale 
 **I pari.** Sono quelli con il qubit $0$ a zero: quattro su otto, cioè $\tfrac12$.
 :::
 
-::: esercizio Un valore e i suoi compagni [base]
+::: esercizio Misura del registro di uscita [base]
 Dopo $U_f$ si misura **solo** il registro di uscita, con $f=(0,1,1,0,1,0,0,1)$ sugli ingressi da $000$ a $111$. Esce $1$. In quale stato resta l'ingresso?
 >>> soluzione
 **I compagni.** Restano gli ingressi con $f(x)=1$: $001$, $010$, $100$, $111$.
@@ -208,7 +208,7 @@ Dopo $U_f$ si misura **solo** il registro di uscita, con $f=(0,1,1,0,1,0,0,1)$ s
 **Lo stato.** $\tfrac12(\ket{001}+\ket{010}+\ket{100}+\ket{111})$. Leggere un valore dell'uscita raccoglie insieme tutti gli ingressi che lo danno: gli algoritmi che cercano un periodo cominciano così.
 :::
 
-::: esercizio Uno su otto [medio]
+::: esercizio Media dei segni per un solo valore diverso [medio]
 $f$ vale $1$ per un solo ingresso su otto. Quanto vale la media dei segni, e con quale probabilità si legge $000$ dopo le ultime $H$? Una lettura diversa da $000$ dice quale sia l'ingresso speciale?
 >>> soluzione
 **La media.** $\tfrac{7-1}8=\tfrac34$, e la probabilità è $\tfrac9{16}\approx56\%$.
@@ -216,7 +216,7 @@ $f$ vale $1$ per un solo ingresso su otto. Quanto vale la media dei segni, e con
 **Le altre letture.** Tolto $\tfrac9{16}$, i restanti $\tfrac7{16}$ si dividono in parti uguali fra le sette configurazioni: $\tfrac1{16}$ ciascuna. Esce un numero a caso, senza relazione con l'ingresso speciale: per trovarlo servono altre porte.
 :::
 
-::: esercizio Uguali o perpendicolari [medio]
+::: esercizio Affidabilità di una prova ripetuta [medio]
 Ti danno coppie di qubit. In ogni partita sono tutte uguali fra loro: o due copie dello stesso stato sconosciuto, o due stati perpendicolari. Quante prove dello scambio servono per sbagliare meno di una volta su mille?
 >>> soluzione
 **Una prova.** Con stati uguali esce sempre $0$. Con stati perpendicolari esce $0$ metà delle volte.
@@ -226,7 +226,7 @@ Ti danno coppie di qubit. In ogni partita sono tutte uguali fra loro: o due copi
 **Quante.** $2^{-10}\approx0{,}00098$: bastano dieci coppie.
 :::
 
-::: esercizio Il confronto con meno porte [avanzato]
+::: esercizio Prova dello scambio nella base di Bell [avanzato]
 Per due qubit la prova dello scambio si può fare senza il controllo: un CNOT dal primo al secondo, una $H$ sul primo, e si leggono entrambi. Si risponde «scambio con segno meno» quando esce $11$. Dimostra che $11$ esce con probabilità $\tfrac{1-|\braket ab|^2}2$, usando la coppia $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$.
 >>> soluzione
 **Che cosa diventa la coppia.** Il CNOT porta $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$ in $\tfrac1{\sqrt2}(\ket{01}-\ket{11})=\ket-\ket1$, e la $H$ in $\ket{11}$. Leggere $11$ equivale quindi a chiedere «sei quella coppia?».
@@ -238,21 +238,21 @@ Per due qubit la prova dello scambio si può fare senza il controllo: un CNOT da
 
 ## Hai capito? {#domande}
 
-::: domanda Dove sta il guadagno
+::: domanda Origine del vantaggio quantistico
 Due programmi preparano $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$. Il primo legge subito, il secondo applica altre porte e poi legge. Che cosa può avere in più il secondo?
 (x) Una proprietà che lega fra loro molti valori di $f$. | L'interferenza somma le ampiezze di tutti gli ingressi.
 ( ) Un valore di $f$ per un ingresso a scelta. | Per averlo basta un calcolo ordinario.
 ( ) Più valori di $f$ da una sola preparazione. | La lettura finale dà lo stesso numero di bit.
 :::
 
-::: domanda Una fila di zeri
+::: domanda Interpretazione di esiti tutti nulli
 La prova dello scambio su cinque coppie dà cinque volte $0$. Che cosa si può concludere?
 (x) Che è improbabile che siano perpendicolari. | La probabilità sarebbe $\bigl(\tfrac12\bigr)^5\approx3\%$.
 ( ) Che i due stati sono uguali. | Stati perpendicolari danno cinque zeri una volta su trentadue, e stati simili molto più spesso.
 ( ) Che i due stati sono $\ket0$. | La prova non rivela quali siano gli stati.
 :::
 
-::: domanda Quante porte per tutti gli ingressi
+::: domanda Numero di porte per una sovrapposizione uniforme
 Quante porte $H$ servono per preparare la somma delle $2^{20}$ configurazioni di venti qubit?
 ( ) $400$. | Le porte agiscono su qubit singoli, una volta ciascuna.
 ( ) $2^{20}$. | Ogni porta raddoppia i termini, quindi ne bastano poche.

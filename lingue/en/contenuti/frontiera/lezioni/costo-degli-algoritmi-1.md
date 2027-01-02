@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## The problem {#problema}
 
-::: problema It worked, with a hundred
+::: problema Quadratic growth of a running time
 A program looks for duplicate photographs by comparing them two by two. With a hundred photos it finishes in an instant, and is delivered. A customer has a hundred thousand: after a day the program is still working. No line is wrong. What should one have asked beforehand, and why would a computer ten times faster help very little?
 :::
 
@@ -28,7 +28,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A machine a thousand times faster
+::: previsione Machine speed and exponential cost
 A program tries all the $2^n$ subsets of $n$ objects, and in an hour gets to $n=40$. With a machine **a thousand times** faster, to which $n$ does it get in an hour?
 ( ) $40\,000$.
 ( ) $400$.
@@ -90,13 +90,13 @@ If $\tfrac{f(n)}{g(n)}\to0$, then for every factor $c$ there exists an $n_0$ bey
 
 It is the definition of limit. The factor $c$ includes the machine, the language, the skill of the programmer: it shifts $n_0$, and leaves the winner the same.
 
-::: approfondimento Counting before having the machine
+::: approfondimento Origins of the analysis of algorithms
 Charles Babbage never saw his analytical engine finished, and already in $1864$ he wrote that, as soon as one existed, the question would become by what road to reach the result in the shortest time. In $1948$ Alan Turing, studying how to solve large systems of equations, proposed measuring the work by counting multiplications and writings, without naming any machine. In $1965$ Jack Edmonds, presenting a method for matching the nodes of a graph, noticed that he needed a word to say "good": he called so the algorithms whose work grows like a power of $n$, as opposed to those that grow exponentially. Many colleagues found the distinction strange: for small $n$ an exponential can win. Today it is one of the most important borderlines in computer science.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio Three loops to count
+::: esempio Step count of three loops
 How many times is the body run? (a) `for i in range(n)`, inside `for j in range(i)`. (b) `while n > 1: n = n // 2`. (c) `for i in range(1, n+1)`, inside `for j in range(i, n+1, i)`.
 
 **(a)** $0+1+\dots+(n-1)=\tfrac{n(n-1)}2$. Doubling $n$, four times as much.
@@ -106,7 +106,7 @@ How many times is the body run? (a) `for i in range(n)`, inside `for j in range(
 **(c)** For every $i$ the multiples up to $n$ are about $\tfrac ni$: $n(1+\tfrac12+\dots+\tfrac1n)\approx n\ln n$. Two nested loops and an almost linear cost: the look of the code can deceive.
 :::
 
-::: esempio The duplicate photographs
+::: esempio Time of all pairwise comparisons
 Comparing two photos takes a tenth of a millisecond. How long does the method by pairs last with $100$ photos and with $100\,000$? Calculating a fingerprint of the photo and looking it up in a table takes $5$ milliseconds per photo: from how many photos does it pay?
 
 **By pairs.** $\tfrac{100\cdot99}2=4950$ comparisons: half a second. With a hundred thousand they are $5\cdot10^9$: $5\cdot10^5$ seconds, almost six days.
@@ -151,21 +151,21 @@ The pairs quadruple, the triples go towards eight, the multiples stay a little a
 
 ## Common mistakes {#errori}
 
-::: errore Counting the loops instead of the rounds
+::: errore Cost inferred from the number of loops
 Two nested loops suggest $n^2$. If the inner one makes $n$ rounds in all, because its mark always advances without going back, the cost is linear: it happens with two fingers on sorted lists.
 :::
 
-::: errore Hiding a loop in a line
+::: errore Loop hidden in a statement
 `x in some_list`, `v.pop(0)`, `text + "a"` look like one step and make up to $n$. Inside a loop, the work becomes quadratic without being seen.
 :::
 
-::: errore Choosing by looking at small data
+::: errore Choice based on small data
 With $n=20$ almost everything is instantaneous. A useful test doubles $n$ several times and looks at the **ratio** between the times.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Predicting a time [base]
+::: esercizio Prediction of a time for larger data [base]
 A quadratic algorithm takes $2$ seconds with $n=1000$. How long does it take with $n=10\,000$? And a cubic one? And a linear one?
 >>> soluzione
 **Quadratic.** Ten times the data, a hundred times the work: $200$ seconds.
@@ -173,7 +173,7 @@ A quadratic algorithm takes $2$ seconds with $n=1000$. How long does it take wit
 **The others.** Cubic: $2000$ seconds, more than half an hour. Linear: $20$ seconds.
 :::
 
-::: esercizio Recognising the fingerprint [base]
+::: esercizio Order of growth from measurements [base]
 Three programs have these times for $n=1000,2000,4000$: $A$: $3$, $12$, $48$; $B$: $5$, $10.9$, $23.6$; $C$: $7$, $7.7$, $8.4$. What growth do they have?
 >>> soluzione
 **A.** Ratio $4$: quadratic.
@@ -183,7 +183,7 @@ Three programs have these times for $n=1000,2000,4000$: $A$: $3$, $12$, $48$; $B
 **C.** It always increases by $0.7$: logarithmic.
 :::
 
-::: esercizio When the slow starter wins [medio]
+::: esercizio Crossover between two methods [medio]
 One method costs $n^2$ steps, another $100\,n\log_2n$. From which $n$ does the second pay? If the first runs on a machine a hundred times faster, from which?
 >>> soluzione
 **The balance.** $n=100\log_2n$. Trying: $n=1000$ gives $997$, $n=996$ gives $996$. From about a thousand on the second pays.
@@ -193,7 +193,7 @@ One method costs $n^2$ steps, another $100\,n\log_2n$. From which $n$ does the s
 **Reading.** The balance point moves, and is always there. Beyond a million the algorithm wins, whichever of the two machines it is.
 :::
 
-::: esercizio The loop of multiples [medio]
+::: esercizio Cost of a loop over multiples [medio]
 In loop (c) of the example, how many rounds are made with $n=10$? What does every round really count? Use the answer to say how many divisors a number up to $1000$ has on average.
 >>> soluzione
 **Ten.** $10+5+3+2+2+1+1+1+1+1=27$.
@@ -203,7 +203,7 @@ In loop (c) of the example, how many rounds are made with $n=10$? What does ever
 **The average.** For $n=1000$ the sum of the $\lfloor\tfrac{1000}i\rfloor$ is $7069$: about $7.1$ divisors each, close to $\ln1000\approx6.9$.
 :::
 
-::: esercizio A very distant victory [avanzato]
+::: esercizio Comparison of logarithms and powers [avanzato]
 Prove that every power of the logarithm grows less than every power of $n$: $\tfrac{(\log_2n)^a}{n^b}\to0$ for $a,b>0$. Then find from which $n$ on $(\log_2n)^{10}<n$. What does it teach?
 >>> soluzione
 **The change of variable.** With $n=2^L$ the ratio is $\tfrac{L^a}{2^{bL}}$: a power of $L$ against an exponential in $L$.
@@ -217,21 +217,21 @@ Prove that every power of the logarithm grows less than every power of $n$: $\tf
 
 ## Did you get it? {#domande}
 
-::: domanda What a fast machine changes
+::: domanda Effect of a machine a hundred times faster
 We move to a computer a hundred times faster. For a quadratic algorithm, in the same time we handle data
 ( ) a hundred times larger. | It would hold for a linear algorithm.
 ( ) twice as large. | Doubling the data costs only four times.
 (x) ten times larger. | $(10n)^2=100\,n^2$.
 :::
 
-::: domanda Two nested loops
+::: domanda Cost of two nested loops
 A program has two loops one inside the other. How much does it cost?
 (x) It depends on how many rounds the inner one makes in all. | It can be $n$, $n\log n$, $n^2$ or something else.
 ( ) $2n$. | Two loops in a row add up; nested, the rounds multiply.
 ( ) Always $n^2$. | It holds if the inner one always makes $n$ rounds.
 :::
 
-::: domanda A straight line of slope three
+::: domanda Slope on logarithmic axes
 On logarithmic axes the measurements of a program lie on a straight line of slope $3$. What does it mean?
 (x) The time grows like $n^3$. | $\log T=3\log n+\text{constant}$.
 ( ) The time increases by three seconds for every element. | It would be a straight line on ordinary axes.

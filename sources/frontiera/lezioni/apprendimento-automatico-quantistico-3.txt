@@ -100,7 +100,7 @@ Una volta addestrato, un circuito con $L$ ricariche è una serie con $2L+1$ coef
 @ **The scales $1,3,9$.** With scales $w_l$ the factors become $e^{\pm ixw_l/2}$, and the difference between two paths is $\sum_ls_lw_l$ with $s_l\in\{-1,0,1\}$. With the powers of $3$ every integer between $0$ and $\tfrac{3^L-1}2$ is written this way in a single manner: it is writing in base three with the digits $-1,0,1$. $\square$
 
 # esempi
-::: esempio Una sola ricarica ¦ A single upload
+::: esempio Modello con una ricarica ¦ Model with one upload
 Calcola $\langle Z\rangle$ per $R_y(b)\,R_x(x)\,R_y(a)\ket0$.
 @ Compute $\langle Z\rangle$ for $R_y(b)\,R_x(x)\,R_y(a)\ket0$.
 **La freccia.** Parte da $(0,0,1)$. Dopo $R_y(a)$ è $(\sin a,0,\cos a)$. Il giro attorno a $x$ la porta in $(\sin a,-\cos a\sin x,\cos a\cos x)$.

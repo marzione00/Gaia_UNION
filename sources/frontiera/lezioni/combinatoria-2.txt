@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quattro gelati in apparenza uguali ¦ Four ice creams that look the same
+::: problema Ordine e ripetizione in una scelta ¦ Order and repetition in a selection
 Una gelateria ha $10$ gusti. Si vuole un gelato con $3$ palline. Quanti gelati diversi esistono?
 @ An ice-cream shop has $10$ flavours. We want an ice cream with $3$ scoops. How many different ice creams are there?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A problem can mix the cases: a president and two councillors are one distinct role and two equal ones. It is built in stages, and every stage has its own cell.
 
 # esperimento
-::: previsione Più grande, più scelte? ¦ Larger, more choices?
+::: previsione Massimo del coefficiente binomiale ¦ Maximum of the binomial coefficient
 Fra $20$ persone si sceglie un gruppo. Di quale grandezza ci sono più gruppi possibili?
 @ From $20$ people a group is chosen. For which size are there more possible groups?
 ( ) $19$, perché è il più numeroso.
@@ -91,7 +91,7 @@ Quando i gruppi da formare sono più di due si usa il **coefficiente multinomial
 @ When there are more than two groups to form we use the **multinomial coefficient**. Dividing $n$ objects into named groups, of sizes $k_1,\dots,k_m$, can be done in $\dfrac{n!}{k_1!\cdots k_m!}$ ways. It is the formula of anagrams: the groups are the places occupied by each letter.
 Per calcolare $\binom nk$ a mano conviene scrivere $k$ fattori sopra e $k$ sotto, partendo da $n$ e da $k$, e semplificare prima di moltiplicare: $\binom{12}4=\tfrac{12\cdot11\cdot10\cdot9}{4\cdot3\cdot2\cdot1}=495$. Se $k$ è più di metà di $n$ si usa la simmetria.
 @ To calculate $\binom nk$ by hand it is best to write $k$ factors above and $k$ below, starting from $n$ and from $k$, and simplify before multiplying: $\binom{12}4=\tfrac{12\cdot11\cdot10\cdot9}{4\cdot3\cdot2\cdot1}=495$. If $k$ is more than half of $n$ use the symmetry.
-::: approfondimento Un triangolo con molti nomi ¦ A triangle with many names
+::: approfondimento Storia del triangolo aritmetico ¦ History of the arithmetical triangle
 In Italia il triangolo porta il nome di Niccolò Fontana, detto Tartaglia, che lo pubblicò nel Cinquecento. In Francia e nei paesi di lingua inglese è di Blaise Pascal, che nel Seicento ne fece un trattato e lo usò per i problemi di gioco. In Iran è di Omar Khayyam, matematico e poeta dell'undicesimo secolo; in Cina di Yang Hui, che nel Duecento lo attribuiva a un autore ancora precedente, Jia Xian. In India la regola per costruirlo compare in commenti medievali a un antico testo sulla metrica dei versi. Lo stesso oggetto è stato trovato più volte perché più domande vi conducono: estrarre radici, contare i ritmi di una poesia, sviluppare una potenza, dividere la posta di una partita interrotta. È un buon indizio dell'importanza di un'idea matematica.
 @ In Italy the triangle bears the name of Niccolò Fontana, known as Tartaglia, who published it in the sixteenth century. In France and in English-speaking countries it is Blaise Pascal's, who in the seventeenth century wrote a treatise on it and used it for gambling problems. In Iran it is Omar Khayyam's, a mathematician and poet of the eleventh century; in China Yang Hui's, who in the thirteenth century attributed it to a still earlier author, Jia Xian. In India the rule for building it appears in medieval commentaries on an ancient text on the metre of verse. The same object has been found several times because several questions lead to it: extracting roots, counting the rhythms of a poem, expanding a power, dividing the stakes of an interrupted game. It is a good clue to the importance of a mathematical idea.
 :::
@@ -105,7 +105,7 @@ In Italia il triangolo porta il nome di Niccolò Fontana, detto Tartaglia, che l
 @ **Combinations with repetition.** A choice corresponds to a line of $k$ balls and $n-1$ bars: the balls before the first bar are of the first flavour, and so on. The correspondence is one-to-one, and the lines are counted by choosing the $k$ places of the balls among $n+k-1$. $\square$
 
 # esempi
-::: esempio I quattro gelati ¦ The four ice creams
+::: esempio Quattro conteggi per tre palline ¦ Four counts for three scoops
 $n=10$ gusti, $k=3$ palline.
 @ $n=10$ flavours, $k=3$ scoops.
 **Cono, gusti anche ripetuti.** $10^3=1000$.
@@ -117,7 +117,7 @@ $n=10$ gusti, $k=3$ palline.
 **Coppetta, gusti anche ripetuti.** $\binom{12}3=220$. Il controllo: tre gusti diversi $120$, uno doppio e uno singolo $10\cdot9=90$, tre uguali $10$. La somma fa $220$.
 @ **Cup, flavours possibly repeated.** $\binom{12}3=220$. The check: three different flavours $120$, one double and one single $10\cdot9=90$, three equal $10$. The sum is $220$.
 :::
-::: esempio Una commissione ¦ A committee
+::: esempio Composizione di una commissione ¦ Composition of a committee
 Da $8$ docenti e $12$ studenti si forma una commissione con $2$ docenti e $3$ studenti, uno dei quali fa da portavoce.
 @ From $8$ teachers and $12$ students a committee is formed with $2$ teachers and $3$ students, one of whom acts as spokesperson.
 **I docenti.** Senza ordine: $\binom82=28$.
@@ -127,7 +127,7 @@ Da $8$ docenti e $12$ studenti si forma una commissione con $2$ docenti e $3$ st
 **Il totale.** $28\cdot660=18\,480$. Due strade con lo stesso risultato sono il miglior controllo.
 @ **The total.** $28\cdot660=18\,480$. Two roads with the same result are the best check.
 :::
-::: esempio Soluzioni di un'equazione ¦ Solutions of an equation
+::: esempio Soluzioni intere di un'equazione ¦ Integer solutions of an equation
 Quante terne di numeri naturali soddisfano $x+y+z=10$? E se ciascuno deve essere almeno $1$?
 @ How many triples of natural numbers satisfy $x+y+z=10$? And if each must be at least $1$?
 **Palline e sbarre.** Dieci unità, due sbarre: $\binom{12}2=66$.
@@ -172,21 +172,21 @@ Le funzioni di `itertools` hanno un nome per ciascuna casella, e `math.comb` cal
 @ The functions of `itertools` have a name for each cell, and `math.comb` calculates the coefficients without going through enormous factorials. The two counts, the list and the formula, agree in all four.
 
 # errori
-::: errore Applicare la formula prima delle due domande ¦ Applying the formula before the two questions
+::: errore Formula scelta senza analizzare il problema ¦ Formula chosen without analysing the problem
 «Tre premi a $20$ concorrenti» può voler dire tre premi uguali, tre premi diversi, premi cumulabili. Le risposte vanno da $1140$ a $8000$. Prima si scrive un esempio di esito, poi si scambiano due elementi e si guarda se è cambiato.
 @ "Three prizes to $20$ competitors" may mean three equal prizes, three different prizes, prizes that can be accumulated. The answers go from $1140$ to $8000$. First write an example of an outcome, then swap two elements and see whether it has changed.
 :::
-::: errore Dividere $n^k$ per $k!$ ¦ Dividing $n^k$ by $k!$
+::: errore Fattoriale usato con ripetizioni ¦ Factorial used with repetitions
 Per la coppetta con ripetizioni verrebbe $\tfrac{1000}6$. Le classi sono diseguali: tre gusti diversi si riordinano in $6$ modi, tre uguali in uno. Servono palline e sbarre.
 @ For the cup with repetitions we would get $\tfrac{1000}6$. The classes are unequal: three different flavours are rearranged in $6$ ways, three equal ones in one. Balls and bars are needed.
 :::
-::: errore Dimenticare i termini misti in una potenza ¦ Forgetting the mixed terms in a power
+::: errore Termini misti omessi in una potenza ¦ Mixed terms omitted in a power
 $(a+b)^2=a^2+b^2$ perde $2ab$. Con $a=b=1$ si vede subito: $4$ da una parte, $2$ dall'altra.
 @ $(a+b)^2=a^2+b^2$ loses $2ab$. With $a=b=1$ it is seen at once: $4$ on one side, $2$ on the other.
 :::
 
 # esercizi
-::: esercizio Riconoscere la casella ¦ Recognising the cell [base]
+::: esercizio Classificazione dei problemi di scelta ¦ Classification of selection problems [base]
 Per ognuno di' se l'ordine conta e se si può ripetere, poi calcola: il podio di una gara fra $12$; un ambo fra $90$ numeri; una combinazione di $4$ cifre per una valigia; $5$ paste da un vassoio di $4$ tipi.
 @ For each say whether the order counts and whether repetition is allowed, then calculate: the podium of a race among $12$; a pair drawn from $90$ numbers; a $4$-digit code for a suitcase; $5$ pastries from a tray with $4$ types.
 >>> soluzione
@@ -202,7 +202,7 @@ Per ognuno di' se l'ordine conta e se si può ripetere, poi calcola: il podio di
 **Paste.** Ordine no, ripetizione sì: $\binom{4+5-1}5=56$.
 @ **Pastries.** Order no, repetition yes: $\binom{4+5-1}5=56$.
 :::
-::: esercizio Sviluppare una potenza ¦ Expanding a power [base]
+::: esercizio Coefficienti di una potenza di binomio ¦ Coefficients of a binomial power [base]
 Scrivi $(x+2)^4$ e trova il coefficiente di $x^3$ in $(1+2x)^7$.
 @ Write $(x+2)^4$ and find the coefficient of $x^3$ in $(1+2x)^7$.
 >>> soluzione
@@ -212,7 +212,7 @@ Scrivi $(x+2)^4$ e trova il coefficiente di $x^3$ in $(1+2x)^7$.
 **La seconda.** $\binom73\cdot2^3=35\cdot8=280$.
 @ **The second.** $\binom73\cdot2^3=35\cdot8=280$.
 :::
-::: esercizio Percorsi con una tappa ¦ Routes with a stop [medio]
+::: esercizio Percorsi con una tappa obbligata ¦ Paths with a compulsory stop [medio]
 Si va da $(0,0)$ a $(7,5)$ con passi di uno verso destra o verso l'alto. Quanti percorsi? Quanti passano per $(4,2)$? Quanti lo evitano?
 @ We go from $(0,0)$ to $(7,5)$ with steps of one to the right or upwards. How many routes? How many pass through $(4,2)$? How many avoid it?
 >>> soluzione
@@ -225,7 +225,7 @@ Si va da $(0,0)$ a $(7,5)$ con passi di uno verso destra o verso l'alto. Quanti 
 **Evitandola.** $792-300=492$.
 @ **Avoiding it.** $792-300=492$.
 :::
-::: esercizio Libri sugli scaffali ¦ Books on the shelves [medio]
+::: esercizio Ripartizione di libri su tre scaffali ¦ Distribution of books on three shelves [medio]
 $9$ libri diversi vanno su tre scaffali, $4$ sul primo, $3$ sul secondo, $2$ sul terzo. Quanti modi, se conta soltanto quale libro sta su quale scaffale? E se conta anche l'ordine sullo scaffale?
 @ $9$ different books go on three shelves, $4$ on the first, $3$ on the second, $2$ on the third. How many ways, if only which book is on which shelf counts? And if the order on the shelf counts too?
 >>> soluzione
@@ -235,7 +235,7 @@ $9$ libri diversi vanno su tre scaffali, $4$ sul primo, $3$ sul secondo, $2$ sul
 **Anche l'ordine.** Si torna a $9!=362\,880$: basta mettere i libri in fila e tagliare dopo il quarto e il settimo.
 @ **The order too.** We go back to $9!=362\,880$: it is enough to line the books up and cut after the fourth and the seventh.
 :::
-::: esercizio Lontani fra loro ¦ Far from one another [avanzato]
+::: esercizio Scelte senza elementi adiacenti ¦ Selections without adjacent elements [avanzato]
 In quanti modi si scelgono $k$ sedie da una fila di $n$ in modo che due scelte non siano mai vicine? Applica il risultato a $n=10$, $k=3$, e somma su tutti i $k$ per $n=5$.
 @ In how many ways are $k$ chairs chosen from a row of $n$ so that no two chosen ones are adjacent? Apply the result to $n=10$, $k=3$, and sum over all $k$ for $n=5$.
 >>> soluzione
@@ -253,7 +253,7 @@ In quanti modi si scelgono $k$ sedie da una fila di $n$ in modo che due scelte n
 :::
 
 # domande
-::: domanda Che cosa conta il coefficiente ¦ What the coefficient counts
+::: domanda Significato di $\binom{15}4$ ¦ Meaning of $\binom{15}4$
 $\binom{15}4$ è il numero di:
 @ $\binom{15}4$ is the number of:
 ( ) Classifiche dei primi quattro fra $15$. | In una classifica l'ordine conta: $15\cdot14\cdot13\cdot12$.
@@ -263,7 +263,7 @@ $\binom{15}4$ è il numero di:
 ( ) Codici di $4$ lettere con un alfabeto di $15$. | Le lettere possono ripetersi: $15^4$.
 @ Codes of $4$ letters with an alphabet of $15$. | Letters may repeat: $15^4$.
 :::
-::: domanda Simmetria ¦ Symmetry
+::: domanda Simmetria dei coefficienti binomiali ¦ Symmetry of the binomial coefficients
 Perché $\binom{100}{98}=\binom{100}2$?
 @ Why is $\binom{100}{98}=\binom{100}2$?
 (x) Scegliere $98$ elementi equivale a scegliere i $2$ esclusi. | Fra le due scelte c'è una corrispondenza biunivoca.
@@ -273,7 +273,7 @@ Perché $\binom{100}{98}=\binom{100}2$?
 ( ) Perché $98!$ è quasi uguale a $100!$. | $100!$ è $9900$ volte più grande.
 @ Because $98!$ is almost equal to $100!$. | $100!$ is $9900$ times larger.
 :::
-::: domanda Palline e sbarre ¦ Balls and bars
+::: domanda Distribuzione di oggetti identici ¦ Distribution of identical objects
 Sei caramelle uguali si distribuiscono fra tre bambini, qualcuno può restare senza. I modi sono:
 @ Six equal sweets are distributed among three children, and someone may get none. The ways are:
 ( ) $3^6=729$ | Andrebbe bene con sei caramelle tutte diverse.

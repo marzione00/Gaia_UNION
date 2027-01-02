@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dividere un byte per un altro ¦ Dividing one byte by another
+::: problema Aritmetica sui byte ¦ Arithmetic on bytes
 Un byte ha $256$ valori. Per cifrare e per correggere errori si vorrebbe sommare, moltiplicare e **dividere** byte, ottenendo sempre un byte. Con i resti modulo $256$ la divisione fallisce: ogni numero pari è senza inverso. E $256$ è lontano dall'essere primo. Si può fare in un altro modo?
 @ A byte has $256$ values. To encrypt and to correct errors we would like to add, multiply and **divide** bytes, always obtaining a byte. With remainders modulo $256$ division fails: every even number has no inverse. And $256$ is far from being prime. Can it be done in another way?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The number $i$ can be drawn in the plane. For the new symbol there is no picture, and its rule of calculation remains, which is all that is needed.
 
 # esperimento
-::: previsione Quanti elementi può avere ¦ How many elements it can have
+::: previsione Ordini possibili di un campo finito ¦ Possible orders of a finite field
 Per quali di questi numeri esiste un campo con quel numero di elementi: $4$, $6$, $8$, $9$, $10$?
 @ For which of these numbers is there a field with that number of elements: $4$, $6$, $8$, $9$, $10$?
 ( ) Per nessuno: devono essere primi.
@@ -94,7 +94,7 @@ L'ultima riga usa il teorema di Lagrange: il gruppo moltiplicativo ha $q-1$ elem
 @ The last row uses Lagrange's theorem: the multiplicative group has $q-1$ elements, hence $a^{q-1}=1$ and $a\cdot a^{q-2}=1$.
 Quando $x$ genera tutto il gruppo, il polinomio si dice **primitivo**, e il campo si può scrivere come elenco di potenze. Moltiplicare diventa sommare esponenti modulo $q-1$, e una tabella di logaritmi sostituisce il ciclo sui bit. Con $x^3+x+1$ accade; con $x^4+x^3+x^2+x+1$, che pure è irriducibile, no: $x$ torna a $1$ dopo $5$ passi soltanto, e un generatore va cercato altrove, per esempio $x+1$.
 @ When $x$ generates the whole group, the polynomial is called **primitive**, and the field can be written as a list of powers. Multiplying becomes adding exponents modulo $q-1$, and a table of logarithms replaces the loop over the bits. With $x^3+x+1$ this happens; with $x^4+x^3+x^2+x+1$, which is irreducible too, it does not: $x$ returns to $1$ after only $5$ steps, and a generator must be looked for elsewhere, for example $x+1$.
-::: approfondimento La cifratura che si usa ogni giorno ¦ The encryption used every day
+::: approfondimento Campi finiti nello standard AES ¦ Finite fields in the AES standard
 Lo standard AES, adottato nel 2001 dopo una gara pubblica vinta dai belgi Joan Daemen e Vincent Rijmen, protegge buona parte del traffico su Internet e dei dischi. Lavora su byte, e li tratta come elementi di $\mathbb F_{256}$, costruito con il polinomio $x^8+x^4+x^3+x+1$. Uno dei suoi passi sostituisce ogni byte con il suo inverso nel campo, poi lo rimescola con una trasformazione semplice. L'inversione è l'ingrediente che rende difficile la vita a chi attacca: rispetto alle somme cifra per cifra si comporta nel modo più irregolare possibile, e questo si può dimostrare. Un altro passo moltiplica gruppi di quattro byte per una matrice a coefficienti nel campo. La matrice è scelta in modo che cambiando un byte in entrata cambino tutti e quattro in uscita. Una teoria nata per capire le equazioni è finita dentro ogni telefono.
 @ The AES standard, adopted in 2001 after a public competition won by the Belgians Joan Daemen and Vincent Rijmen, protects a good part of the traffic on the Internet and of disks. It works on bytes, and treats them as elements of $\mathbb F_{256}$, built with the polynomial $x^8+x^4+x^3+x+1$. One of its steps replaces every byte with its inverse in the field, then shuffles it with a simple transformation. Inversion is the ingredient that makes life hard for the attacker: with respect to digit-by-digit sums it behaves in the most irregular way possible, and this can be proved. Another step multiplies groups of four bytes by a matrix with coefficients in the field. The matrix is chosen so that changing one byte in the input changes all four in the output. A theory born to understand equations has ended up inside every telephone.
 :::
@@ -106,7 +106,7 @@ Lo standard AES, adottato nel 2001 dopo una gara pubblica vinta dai belgi Joan D
 @ **The number of elements is a prime power.** Let $F$ be a finite field. Adding $1$ to itself we return to $0$ after $p$ steps, and $p$ is prime, because from $p=ab$ would follow a zero product of non-zero elements. $F$ then contains $\mathbb Z_p$, and is a vector space over it. If its dimension is $k$, every element is written in exactly one way with $k$ coordinates in $\mathbb Z_p$: the elements are $p^k$. $\square$
 
 # esempi
-::: esempio Il campo di quattro elementi ¦ The field of four elements
+::: esempio Costruzione di $\mathbb F_4$ ¦ Construction of $\mathbb F_4$
 Costruire $\mathbb F_4$ e la tabella del prodotto.
 @ Build $\mathbb F_4$ and its product table.
 **Il polinomio.** $x^2+x+1$ in $0$ e in $1$ vale $1$: senza radici, quindi irriducibile. È l'unico di secondo grado.
@@ -116,7 +116,7 @@ Costruire $\mathbb F_4$ e la tabella del prodotto.
 **I prodotti.** $x\cdot x=x+1$; $x(x+1)=x^2+x=1$; $(x+1)^2=x^2+1=x$. I due elementi nuovi sono uno l'inverso dell'altro.
 @ **The products.** $x\cdot x=x+1$; $x(x+1)=x^2+x=1$; $(x+1)^2=x^2+1=x$. The two new elements are inverses of each other.
 :::
-::: esempio Un inverso con Euclide ¦ An inverse with Euclid
+::: esempio Inverso con l'algoritmo di Euclide ¦ Inverse by Euclid's algorithm
 Trovare l'inverso di $x^2+x$ in $\mathbb F_8$, con $f=x^3+x+1$.
 @ Find the inverse of $x^2+x$ in $\mathbb F_8$, with $f=x^3+x+1$.
 **La divisione.** $x^3+x+1=(x+1)(x^2+x)+1$. Controllo: $(x+1)(x^2+x)=x^3+2x^2+x=x^3+x$.
@@ -126,7 +126,7 @@ Trovare l'inverso di $x^2+x$ in $\mathbb F_8$, con $f=x^3+x+1$.
 **Il risultato.** L'inverso è $x+1$: in bit, $110\cdot011=001$.
 @ **The result.** The inverse is $x+1$: in bits, $110\cdot011=001$.
 :::
-::: esempio Un campo di nove ¦ A field of nine
+::: esempio Costruzione di un campo di nove elementi ¦ Construction of a field of nine elements
 Su $\mathbb Z_3$, $x^2+1$ è irriducibile? Quanto fa $(x+1)(2x+1)$?
 @ Over $\mathbb Z_3$, is $x^2+1$ irreducible? What is $(x+1)(2x+1)$?
 **Le radici.** $0^2+1=1$, $1+1=2$, $4+1=5\equiv2$: nessuna. È irriducibile, e in $\mathbb F_9$ vale $x^2=-1=2$.
@@ -172,21 +172,21 @@ L'ultima riga conferma che ogni byte diverso da zero ha un inverso. Il generator
 @ The last line confirms that every non-zero byte has an inverse. The generator usually used for $\mathbb F_{256}$ is $3$, that is $x+1$: it goes through all $255$ elements.
 
 # errori
-::: errore Credere che $\mathbb F_8$ sia $\mathbb Z_8$ ¦ Believing that $\mathbb F_8$ is $\mathbb Z_8$
+::: errore $\mathbb F_8$ identificato con $\mathbb Z_8$ ¦ $\mathbb F_8$ identified with $\mathbb Z_8$
 Hanno lo stesso numero di elementi. In $\mathbb Z_8$ la somma $1+1$ vale $2$ e $2\cdot4=0$; in $\mathbb F_8$ $1+1=0$ e nessun prodotto di elementi diversi da zero si annulla.
 @ They have the same number of elements. In $\mathbb Z_8$ the sum $1+1$ is $2$ and $2\cdot4=0$; in $\mathbb F_8$ $1+1=0$ and no product of non-zero elements vanishes.
 :::
-::: errore Sommare con i riporti ¦ Adding with carries
+::: errore Somma con riporto ¦ Addition with carry
 $011\oplus001=010$, e la somma di interi darebbe $100$. Nei campi di caratteristica due ogni cifra lavora da sola.
 @ $011\oplus001=010$, and integer addition would give $100$. In fields of characteristic two every digit works alone.
 :::
-::: errore Ridurre con un polinomio che si scompone ¦ Reducing with a polynomial that factors
+::: errore Modulo riducibile ¦ Reducible modulus
 Modulo $x^2+1=(x+1)^2$ si ha $(x+1)^2=0$: è l'analogo di un modulo composto, e l'inverso di $x+1$ manca.
 @ Modulo $x^2+1=(x+1)^2$ we have $(x+1)^2=0$: it is the analogue of a composite modulus, and $x+1$ has no inverse.
 :::
 
 # esercizi
-::: esercizio Somme e prodotti in otto ¦ Sums and products in eight [base]
+::: esercizio Operazioni in $\mathbb F_8$ ¦ Operations in $\mathbb F_8$ [base]
 In $\mathbb F_8$ con $x^3=x+1$ calcola $110+011$, $010\cdot100$ e $111\cdot010$.
 @ In $\mathbb F_8$ with $x^3=x+1$ calculate $110+011$, $010\cdot100$ and $111\cdot010$.
 >>> soluzione
@@ -199,7 +199,7 @@ In $\mathbb F_8$ con $x^3=x+1$ calcola $110+011$, $010\cdot100$ e $111\cdot010$.
 **Il secondo.** $x(x^2+x+1)=x^3+x^2+x=x^2+1$: $101$.
 @ **The second.** $x(x^2+x+1)=x^3+x^2+x=x^2+1$: $101$.
 :::
-::: esercizio Irriducibili o no ¦ Irreducible or not [base]
+::: esercizio Test di irriducibilità ¦ Irreducibility test [base]
 Su $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Su $\mathbb Z_3$: $x^2+x+2$.
 @ Over $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Over $\mathbb Z_3$: $x^2+x+2$.
 >>> soluzione
@@ -215,7 +215,7 @@ Su $\mathbb Z_2$: $x^2+1$, $x^3+x^2+1$, $x^3+1$. Su $\mathbb Z_3$: $x^2+x+2$.
 **Su $\mathbb Z_3$.** In $0,1,2$ vale $2,4\equiv1,8\equiv2$: irriducibile.
 @ **Over $\mathbb Z_3$.** At $0,1,2$ it is $2,4\equiv1,8\equiv2$: irreducible.
 :::
-::: esercizio La tabella dei logaritmi ¦ The table of logarithms [medio]
+::: esercizio Logaritmi in un campo finito ¦ Logarithms in a finite field [medio]
 In $\mathbb F_8$ scrivi le potenze di $x$ da $x^0$ a $x^6$, e usale per calcolare $110\cdot111$ e l'inverso di $111$.
 @ In $\mathbb F_8$ write the powers of $x$ from $x^0$ to $x^6$, and use them to calculate $110\cdot111$ and the inverse of $111$.
 >>> soluzione
@@ -228,7 +228,7 @@ In $\mathbb F_8$ scrivi le potenze di $x$ da $x^0$ a $x^6$, e usale per calcolar
 **L'inverso.** $x^{-5}=x^2=100$. Controllo: $x^5\cdot x^2=x^7=1$.
 @ **The inverse.** $x^{-5}=x^2=100$. Check: $x^5\cdot x^2=x^7=1$.
 :::
-::: esercizio Elevare al quadrato ¦ Squaring [medio]
+::: esercizio Automorfismo di Frobenius ¦ Frobenius automorphism [medio]
 Dimostra che in $\mathbb F_{2^k}$ vale $(a+b)^2=a^2+b^2$, e che ogni elemento ha una e una sola radice quadrata. Trova quella di $011$ in $\mathbb F_8$.
 @ Prove that in $\mathbb F_{2^k}$ we have $(a+b)^2=a^2+b^2$, and that every element has one and only one square root. Find that of $011$ in $\mathbb F_8$.
 >>> soluzione
@@ -241,7 +241,7 @@ Dimostra che in $\mathbb F_{2^k}$ vale $(a+b)^2=a^2+b^2$, e che ogni elemento ha
 **Il caso.** $011=x^3=x^{10}=(x^5)^2$: la radice è $111$.
 @ **The case.** $011=x^3=x^{10}=(x^5)^2$: the root is $111$.
 :::
-::: esercizio Quanti irriducibili ¦ How many irreducibles [avanzato]
+::: esercizio Numero di polinomi irriducibili ¦ Number of irreducible polynomials [avanzato]
 Conta i polinomi irriducibili di grado $2$ su $\mathbb Z_p$ con coefficiente direttivo $1$. Verifica la formula per $p=2$ e $p=3$.
 @ Count the irreducible polynomials of degree $2$ over $\mathbb Z_p$ with leading coefficient $1$. Check the formula for $p=2$ and $p=3$.
 >>> soluzione
@@ -259,7 +259,7 @@ Conta i polinomi irriducibili di grado $2$ su $\mathbb Z_p$ con coefficiente dir
 :::
 
 # domande
-::: domanda Quale campo esiste ¦ Which field exists
+::: domanda Esistenza di un campo con $12$ elementi ¦ Existence of a field with $12$ elements
 Esiste un campo con $12$ elementi?
 @ Is there a field with $12$ elements?
 ( ) Sì, $\mathbb Z_{12}$. | In $\mathbb Z_{12}$ $3\cdot4=0$: è soltanto un anello.
@@ -269,7 +269,7 @@ Esiste un campo con $12$ elementi?
 (x) No, $12$ manca di essere una potenza di un primo. | Un campo finito è uno spazio vettoriale su $\mathbb Z_p$.
 @ No, $12$ is not a power of a prime. | A finite field is a vector space over $\mathbb Z_p$.
 :::
-::: domanda Sommare a se stesso ¦ Adding to itself
+::: domanda Caratteristica due ¦ Characteristic two
 In $\mathbb F_{256}$ quanto vale $a+a$, per un byte $a$ qualsiasi?
 @ In $\mathbb F_{256}$ what is $a+a$, for any byte $a$?
 (x) $0$ | I coefficienti si sommano modulo $2$.
@@ -279,7 +279,7 @@ In $\mathbb F_{256}$ quanto vale $a+a$, per un byte $a$ qualsiasi?
 ( ) Dipende da $a$ | La somma cifra per cifra di due parole uguali è sempre zero.
 @ It depends on $a$ | The digit-by-digit sum of two equal words is always zero.
 :::
-::: domanda A che serve l'irriducibilità ¦ What irreducibility is for
+::: domanda Necessità dell'irriducibilità ¦ Need for irreducibility
 Perché il polinomio $f$ deve essere irriducibile?
 @ Why must the polynomial $f$ be irreducible?
 ( ) Per avere il numero giusto di elementi. | Il numero dipende dal grado soltanto.

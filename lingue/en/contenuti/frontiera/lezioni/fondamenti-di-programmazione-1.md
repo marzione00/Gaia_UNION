@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The change of a vending machine
+::: problema Change with the fewest coins
 A vending machine must give back $87$ cents using few coins. A cashier does it without thinking: one of fifty, one of twenty, and so on. Now try to dictate the procedure to somebody who carries things out to the letter, who can only compare and subtract, and who forgets everything that is not written down. Which sentences are needed? How do we say "as long as it is needed"?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A copied value
+::: previsione Copy of a value
 Three lines: `a = 5`, then `b = a`, then `a = 7`. What is `b` worth at the end?
 ( ) $7$, because `b` is equal to `a`.
 (x) $5$.
@@ -73,7 +73,7 @@ Following a program with a pencil means filling this table: one column per name,
 Every procedure described with jumps from one line to another, however tangled, can be rewritten with sequence, choice and the `while` loop, adding at most a few more names.
 :::
 
-::: approfondimento An Italian theorem
+::: approfondimento Böhm-Jacopini theorem
 In the first languages the finger could jump anywhere, with an instruction called `goto`. A program of a thousand lines became a tangle in which it was impossible to know where one had come from. In $1966$ Corrado Böhm and Giuseppe Jacopini, in Rome, proved that free jumps are superfluous: sequence, choice and loop are enough. Two years later Edsger Dijkstra wrote a letter to a journal, and the editor published it with a title that has remained famous, "Go To Statement Considered Harmful". Dijkstra's argument was about people: to understand a program one must be able to say, looking at a line, what has happened **before** getting there. With nested blocks this is possible, with arbitrary jumps it is not. Almost all the languages born later have done without `goto`.
 :::
 
@@ -89,7 +89,7 @@ Whether the coins are also **few** is another question, and depends on their val
 
 ## Worked examples {#esempi}
 
-::: esempio A leap year
+::: esempio Conditions for a leap year
 A year is a leap year if it is divisible by $4$, except centuries, which are leap only if divisible by $400$. Write the condition and try it on $2024$, $1900$, $2000$, $2026$.
 
 **Translating the words.** "Divisible by $4$" is `a % 4 == 0`: the remainder of the division is zero. The double equals sign **compares**, the single one writes.
@@ -99,7 +99,7 @@ A year is a leap year if it is divisible by $4$, except centuries, which are lea
 **The tests.** $2024$: divisible by $4$ and outside the centuries, true. $1900$: a century, and $1900=4\cdot400+300$, false. $2000=5\cdot400$, true. $2026=4\cdot506+2$, false. The four cases touch every part of the condition.
 :::
 
-::: esempio The digits of a number
+::: esempio Sum of the digits of a number
 How are the digits of $n$ added with operations on numbers? Follow the program of the laboratory for $n=2026$.
 
 **Detaching a digit.** `n % 10` is the last digit, `n // 10` is the number without the last digit: `//` is integer division.
@@ -154,21 +154,21 @@ The form `s, n = s + n % 10, n // 10` first calculates **all** the values on the
 
 ## Common mistakes {#errori}
 
-::: errore Reading = as equals
+::: errore Assignment read as equality
 `x = y` and `y = x` do different things: the first changes `x`, the second `y`. In mathematics an equality always holds; here it is an action that happens at an instant.
 :::
 
-::: errore One too many, one too few
+::: errore Off-by-one error in the bounds
 `range(1, 10)` gets to $9$. To add from $1$ to $10$ we need `range(1, 11)`. The remedy is to try the first and the last round by hand: they are where mistakes happen.
 :::
 
-::: errore The loop that turns forever
+::: errore Non-terminating loop
 If in the block of a `while` no line brings the condition closer to false, the program turns forever. Forgetting `n = n // 10` is enough. For every loop it is worth asking which quantity decreases.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three mysterious lines [base]
+::: esercizio Swap without an auxiliary variable [base]
 We start from `x` $=3$, `y` $=4$. We run `x = x + y`, `y = x - y`, `x = x - y`. What are they worth at the end? What do the three lines do with any values?
 >>> soluzione
 **The steps.** `x` $=7$; `y` $=7-4=3$; `x` $=7-3=4$.
@@ -176,7 +176,7 @@ We start from `x` $=3$, `y` $=4$. We run `x = x + y`, `y = x - y`, `x = x - y`. 
 **In general.** From $(\alpha,\beta)$ to $(\alpha+\beta,\beta)$, then $(\alpha+\beta,\alpha)$, then $(\beta,\alpha)$: an exchange without a third name. It is a curiosity; three names are easier to read.
 :::
 
-::: esercizio Counting the rounds [base]
+::: esercizio Number of iterations of nested loops [base]
 How many times is the inner line of `for i in range(4):` with inside `for j in range(i):` executed? And with $n$ in place of $4$?
 >>> soluzione
 **With four.** For $i=0,1,2,3$ the inner loop makes $0,1,2,3$ rounds: $6$ in all.
@@ -184,7 +184,7 @@ How many times is the inner line of `for i in range(4):` with inside `for j in r
 **With $n$.** $0+1+\dots+(n-1)=\tfrac{n(n-1)}2$: the pairs that can be formed with $n$ objects.
 :::
 
-::: esercizio The maximum and its place [medio]
+::: esercizio Maximum of a list and its position [medio]
 Write a program that finds the largest value of a list `v` and the place where it first appears, with a single loop. How many comparisons does it make? What changes if we write `>=` in place of `>`?
 >>> soluzione
 **The program.** `k = 0`; `for i in range(1, len(v)):` with inside `if v[i] > v[k]:` and further inside `k = i`. At the end the place is `k`, the value `v[k]`.
@@ -194,7 +194,7 @@ Write a program that finds the largest value of a list `v` and the place where i
 **With `>=`.** For equal values we update all the same, and get the **last** appearance.
 :::
 
-::: esercizio Finding the mistake [medio]
+::: esercizio Wrong initialisation of a maximum [medio]
 The program `m = 0`, `for x in v:`, `    if x > m:`, `        m = x` should find the maximum of `v`. On which lists does it go wrong? How is it corrected?
 >>> soluzione
 **The bad case.** If all the values are negative, for example $[-3,-1,-7]$, the condition is always false and $0$ remains, which is missing from the list.
@@ -204,7 +204,7 @@ The program `m = 0`, `for x in v:`, `    if x > m:`, `        m = x` should find
 **The empty list.** `v[0]` would give an error, and rightly so: the maximum of nothing does not exist. With the initial zero the program would have answered something false without warning.
 :::
 
-::: esercizio Which loop always stops [avanzato]
+::: esercizio Termination of programs with `for` loops only [avanzato]
 Prove that a program that uses only assignments, `if` and `for` loops over `range(…)` always ends, whatever the initial values. Why then is `while` needed too? Give an example in which the number of rounds is unknown before starting.
 >>> soluzione
 **The idea.** We reason on the nesting depth of the loops. A block without loops has a finite number of lines, and each is executed at most once: it ends.
@@ -216,21 +216,21 @@ Prove that a program that uses only assignments, `if` and `for` loops over `rang
 
 ## Did you get it? {#domande}
 
-::: domanda What remains on the whiteboard
+::: domanda State after a series of assignments
 After `x = 10`, `y = x * 2`, `x = 1`, what is `y` worth?
 ( ) It stays without a value. | Every assigned name always has a precise value.
 (x) $20$ | The calculation took place when `x` was $10$, once and for all.
 ( ) $2$ | `y` remembers the number calculated, and has forgotten the formula.
 :::
 
-::: domanda The last reading
+::: domanda Evaluations of a loop condition
 A `while` loop runs its block seven times. How many times has it looked at the condition?
 ( ) One. | With a single reading it would be an `if`.
 ( ) Seven. | The reading that found the condition false is missing.
 (x) Eight. | Seven times true, and one false that made it leave.
 :::
 
-::: domanda Trying a program
+::: domanda Choice of test cases
 A program finds the maximum of a list. Which test says more, after one with random numbers has been made?
 ( ) A much longer list, still random. | It repeats the situation already tested.
 ( ) The same list in another order. | It helps little: it touches the same roads of the program.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A 128-bit key
+::: problema Search for a $128$-bit key
 A message is encrypted with a key of $128$ bits. Trying them all takes on average $2^{127}$ attempts. Grover's search asks for $\tfrac\pi4\cdot2^{64}$: a number with nineteen fewer zeros. Must all ciphers be changed?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 The laboratory compares the durations of the two machines as the cases grow. The sliders are the speeds, in questions per second, on a scale where each notch multiplies by ten.
 
-::: previsione Ten times slower
+::: previsione Break-even with a slower machine
 The quantum machine slows down ten times. By how much does the number of cases beyond which it pays shift? And the duration of the computation at that point?
 ( ) Ten times more cases, same duration.
 ( ) Ten times more cases, duration ten times longer.
@@ -79,7 +79,7 @@ $$\underbrace{\parte{o}{\frac N{2v}}}_{\text{ordinary}}=\underbrace{\parte{q}{\f
 
 **Many machines together.** With $p$ ordinary machines the cases are divided into $p$ parts and we finish $p$ times earlier. With $p$ quantum machines each part has $\tfrac Np$ cases and needs $\tfrac\pi4\sqrt{\tfrac Np}$ steps: we finish $\sqrt p$ times earlier. This too is the best possible.
 
-::: approfondimento Keys, in practice
+::: approfondimento Parallel attacks on ciphers
 Keys are attacked with many machines in parallel and with a deadline, and this is exactly the situation in which quantum search yields least. NIST, the American institute that sets the standards, believes that for a $128$-bit key the advantage will be small or nil, and that those keys will stay secure for a long time. Whoever wants a margin moves to $256$ bits, at minimal expense. Public-key ciphers such as RSA are in a different condition, because there is a structure to exploit: it is the subject of the [station on Shor](unit:algoritmo-di-shor-1).
 :::
 
@@ -99,7 +99,7 @@ In the second step we used that the average of the squares exceeds the square of
 
 ## Worked examples {#esempi}
 
-::: esempio A circuit that succeeds once in a hundred
+::: esempio Amplification of a rarely successful circuit
 $p=0.01$. How many times is $A$ used, by repeating or by amplifying?
 
 **Repeating.** $100$ times on average.
@@ -109,7 +109,7 @@ $p=0.01$. How many times is $A$ used, by repeating or by amplifying?
 **The probability.** $\sin^2(15\cdot5.74°)\approx0.995$. Almost seven times less work.
 :::
 
-::: esempio A million machines against a key
+::: esempio Parallel attack on a key
 A $128$-bit key, steps at a million per second. How long do a million quantum machines take?
 
 **One alone.** $\tfrac\pi4\cdot2^{64}\approx1.45\cdot10^{19}$ steps, that is $1.45\cdot10^{13}$ seconds: about $460\,000$ years.
@@ -119,7 +119,7 @@ A $128$-bit key, steps at a million per second. How long do a million quantum ma
 **The reading.** To get down to one year $460\,000^2\approx2.1\cdot10^{11}$ machines would be needed. And a million steps per second is already very generous: each step contains thousands of Toffoli gates in a row.
 :::
 
-::: esempio Where break-even lies
+::: esempio Computation of the break-even point
 A computing centre asks $v=10^{12}$ questions per second, a quantum machine $w=10^4$. When does the second pay?
 
 **Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^8\bigr)^2\approx2.47\cdot10^{16}$, about $2^{54}$ cases.
@@ -171,21 +171,21 @@ The first table says when it pays, the second why the attack on keys yields litt
 
 ## Common mistakes {#errori}
 
-::: errore Saying that the security of keys is halved
+::: errore Reduction of security misunderstood
 The number of bits is halved in the count of the questions. The real time depends on the depth of the circuit, on the speed of the gates and on how many machines can be used together, and all three are against quantum search.
 :::
 
-::: errore Comparing with brute force
+::: errore Comparison with exhaustive search alone
 The real rival is the best ordinary program. If that tries $2^{0.4n}$ cases instead of $2^n$, Grover's search over all the cases, with $2^{0.5n}$, comes second.
 :::
 
-::: errore Expecting the gain by multiplying the machines
+::: errore Gain expected from parallelism
 Each extra machine yields less than the previous one. With $p$ machines the total work grows by $\sqrt p$, and at some point it is better to use ordinary ones, which divide the work without losses.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Succeeding four times in a hundred [base]
+::: esercizio Amplification with $4\%$ success [base]
 A circuit succeeds with $p=0.04$. How many amplification steps are needed, and how many times is $A$ used?
 >>> soluzione
 **The angle.** $\sin\theta=0.2$, $\theta\approx11.54°$. $\tfrac{90°}{23.07°}-\tfrac12\approx3.4$: three steps.
@@ -193,7 +193,7 @@ A circuit succeeds with $p=0.04$. How many amplification steps are needed, and h
 **The count.** $2\cdot3+1=7$ uses of $A$ or $A^\dagger$, with probability $\sin^2(7\cdot11.54°)\approx0.97$. Repeating would take $25$ on average.
 :::
 
-::: esercizio Shifting break-even [base]
+::: esercizio Shift of the break-even point [base]
 With $v=10^9$ and $w=10^3$ compute $N^*$ and the duration. What changes if the ordinary machine becomes a hundred times faster?
 >>> soluzione
 **Break-even.** $N^*=\bigl(\tfrac\pi2\cdot10^6\bigr)^2\approx2.467\cdot10^{12}$, duration $\tfrac{2.467\cdot10^{12}}{2\cdot10^9}\approx1234$ seconds: twenty minutes.
@@ -201,7 +201,7 @@ With $v=10^9$ and $w=10^3$ compute $N^*$ and the duration. What changes if the o
 **A hundred times faster.** $N^*$ grows by $10^4$, the duration by $10^4/10^2=100$: about $34$ hours.
 :::
 
-::: esercizio A deadline [medio]
+::: esercizio Search within one day [medio]
 You want to find a solution among $2^{60}$ cases in one day, with quantum machines that do $10^4$ steps per second. How many are needed?
 >>> soluzione
 **The possible steps.** In one day $8.64\cdot10^8$.
@@ -211,7 +211,7 @@ You want to find a solution among $2^{60}$ cases in one day, with quantum machin
 **In one hour.** We must go $23.43$ times faster, and $23.43^2\approx549$ machines are needed. The deadline is paid for squared.
 :::
 
-::: esercizio Half ordinary and half quantum [medio]
+::: esercizio Combination with a classical analysis [medio]
 A problem has $2^{80}$ cases. An ordinary analysis, which lasts an hour, leaves $2^{50}$. How long does the quantum search last after the analysis, at $10^4$ steps per second? And without it?
 >>> soluzione
 **After the analysis.** $\tfrac\pi4\cdot2^{25}\approx2.64\cdot10^7$ steps: $2640$ seconds, three quarters of an hour.
@@ -221,7 +221,7 @@ A problem has $2^{80}$ cases. An ordinary analysis, which lasts an hour, leaves 
 **The reading.** An hour of mathematics is worth more than a thousand days of machine. The structure is used first, the search afterwards.
 :::
 
-::: esercizio Two nearby states [avanzato]
+::: esercizio Distance between states and probabilities [avanzato]
 Prove that two states of length $1$ at distance $d$ give, for any set of outcomes of a measurement in the starting basis, total probabilities that differ by at most $2d$. (The limit used in the proof, $d$, is finer and is obtained in a similar way.)
 >>> soluzione
 **A part of the state.** Let $S$ be the set of outcomes, and $\ket{\psi_S}$, $\ket{\varphi_S}$ the parts of the two states with the configurations in $S$. The probabilities are the squares of their lengths, $\ell^2$ and $\lambda^2$.
@@ -233,21 +233,21 @@ Prove that two states of length $1$ at distance $d$ give, for any set of outcome
 
 ## Did you get it? {#domande}
 
-::: domanda The meaning of the limit
+::: domanda Meaning of the lower bound
 Someone announces a quantum algorithm that searches among $N$ cases, without any structure, in $\log N$ questions. What can you say?
 ( ) That a bigger machine will be needed to verify it. | The limit holds for every quantum machine.
 ( ) That it is plausible, because Simon obtains a similar result. | Simon exploits a very strong promise.
 (x) That it is wrong, or secretly uses a structure. | Without structure at least $\tfrac{\sqrt N}6$ questions are needed.
 :::
 
-::: domanda A hundred machines
+::: domanda Duration with a hundred machines
 A quantum search lasts $100$ days on one machine. How long does it last divided among $100$ equal machines?
 ( ) One day. | This holds for ordinary search.
 (x) Ten days. | The cases are divided by $100$, the steps by $\sqrt{100}$.
 ( ) A hundred days: the steps go in a row. | Each machine has fewer cases, and hence fewer steps.
 :::
 
-::: domanda The place of the search
+::: domanda Settings favourable to quantum search
 In which situation does Grover's search have the best chance of being useful?
 ( ) When the cases are a few thousand. | An ordinary machine finishes in an instant.
 (x) When checking a case is short, the cases are very many and no ordinary method reduces them. | In this way the box costs little and the gain weighs.
@@ -265,6 +265,6 @@ In which situation does Grover's search have the best chance of being useful?
 
 **Before this lesson**: [Construction of the oracle](unit:algoritmo-di-grover-3); [The Gottesman-Knill theorem and the cost of T](unit:universalita-e-compilazione-4).
 
-**After this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre.
+**After this lesson**: [Periodicity and the Fourier transform](unit:trasformata-di-fourier-quantistica-1), where structure returns to the centre; [Security levels and cost of the attacks](unit:standard-e-migrazione-post-quantum-2), for the cost of an attack with a deadline.
 
 **Further reading**: C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, “Strengths and weaknesses of quantum computing”, 1997; C. Zalka, “Grover's quantum searching algorithm is optimal”, 1999; G. Brassard, P. Høyer, M. Mosca, A. Tapp, “Quantum amplitude amplification and estimation”, 2002; R. Babbush and others, “Focus beyond quadratic speedups for error-corrected quantum advantage”, 2021.

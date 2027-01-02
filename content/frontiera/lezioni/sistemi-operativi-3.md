@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Più memoria, più attese
+::: problema Anomalia di Bélády
 Un tecnico aggiunge memoria a una macchina che ne ha poca, sicuro di accelerarla. Le pagine da caricare dal disco passano da nove a **dieci**. Rimisura: dieci. Il programma è lo stesso, le richieste sono le stesse, e lo spazio è aumentato di un terzo. Com'è possibile?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre posti
+::: previsione Sostituzione con tre quadri
 La memoria ha tre quadri vuoti. Arrivano le richieste $1,2,3,4,1,2,5,1,2,3,4,5$, ed esce sempre la pagina **entrata da più tempo**. Le pagine mancate sono nove. Con quattro quadri, quante saranno?
 ( ) $5$, una per ogni pagina diversa.
 ( ) $8$
@@ -77,7 +77,7 @@ Se la memoria risponde in $t$, una pagina dal disco costa $D$ e una frazione $p$
 
 Ogni programma in ogni fase usa un gruppo di pagine, il suo **insieme di lavoro**. Se ci sta tutto, le mancate sono rarissime. Se la somma degli insiemi di lavoro supera la memoria, ciascuno ruba quadri agli altri, tutti aspettano il disco, e la macchina sembra morta pur lavorando senza sosta. Il rimedio è fermarne qualcuno: con meno programmi si finisce prima.
 
-::: approfondimento Una sorpresa che nessuno cercava
+::: approfondimento László Bélády e la regola ottima
 László Bélády lavorava all'IBM negli anni Sessanta, quando far entrare un programma in memoria era un lavoro da specialisti. Nel 1966 pubblicò un confronto fra le regole di uscita, e dimostrò quanto fosse buona quella che conosce il futuro. Tre anni dopo, con Robert Nelson e Gerald Shedler, descrisse la successione che avete appena seguito. Fino a quel momento tutti davano per scontato che più memoria non potesse nuocere, e nessuno aveva pensato di dimostrarlo. In seguito si trovò la proprietà che mette al riparo: una regola è sicura se ciò che tiene in $k$ quadri è sempre contenuto in ciò che terrebbe in $k+1$. LRU ce l'ha, «la più vecchia» no.
 :::
 
@@ -91,7 +91,7 @@ Se $S$ manda via $f$, $S'$ manda via $e$, e le memorie tornano uguali. Se viene 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Seguire tre regole
+::: esempio Confronto fra tre regole
 Tre quadri, richieste $1,2,3,1,4,2,5,1,2,3$. Conta le mancate con la più vecchia, con LRU e con la regola ottima.
 
 **La più vecchia.** $1,2,3$ entrano. $1$ c'è. $4$ caccia $1$; $2$ c'è; $5$ caccia $2$; $1$ caccia $3$; $2$ caccia $4$; $3$ caccia $5$. Mancate: $8$.
@@ -101,7 +101,7 @@ Tre quadri, richieste $1,2,3,1,4,2,5,1,2,3$. Conta le mancate con la più vecchi
 **Ottima.** $4$ caccia $3$, che serve per ultima; $2$ c'è; $5$ caccia $4$; $1$ e $2$ ci sono; $3$ entra. Mancate: $6$.
 :::
 
-::: esempio Quando la macchina affonda
+::: esempio Paginazione eccessiva
 Un calcolo tocca in cerchio $1001$ pagine e i quadri sono $1000$, con LRU. Quante mancate ci sono per giro? E se i quadri fossero $1001$? Che cosa ne segue per il tempo, con cento accessi per pagina?
 
 **Un quadro in meno.** Esce sempre la pagina che servirà fra un momento: $1001$ mancate per giro.
@@ -164,21 +164,21 @@ Su questa successione anche l'orologio peggiora: qui ogni pagina ha sempre il se
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere «entrata da più tempo» con «usata da più tempo»
+::: errore Anzianità di caricamento e anzianità d'uso
 Una pagina caricata all'avvio e usata a ogni istante è la più vecchia e la più preziosa. FIFO la manda via, LRU la tiene. La differenza fra le due regole sta tutta qui.
 :::
 
-::: errore Leggere «memoria piena» come un problema
+::: errore Memoria piena interpretata come guasto
 Un sistema sano tiene la memoria quasi sempre piena: ciò che avanza ospita copie di file letti da poco, pronte a cedere il posto. Il sintomo da guardare è il numero di pagine che vanno e vengono dal disco.
 :::
 
-::: errore Aprire altri programmi mentre la macchina affonda
+::: errore Aumento del carico durante la paginazione eccessiva
 Quando gli insiemi di lavoro superano la memoria il processore risulta quasi fermo, e viene la tentazione di dargli altro da fare. Ogni programma in più toglie quadri agli altri e aumenta le mancate.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due regole a mano [base]
+::: esercizio FIFO e LRU con due quadri [base]
 Con due quadri e richieste $1,2,1,3,1,2$, conta le mancate con la più vecchia e con LRU.
 >>> soluzione
 **La più vecchia.** $1$, $2$ entrano; $1$ c'è; $3$ caccia $1$; $1$ caccia $2$; $2$ caccia $3$. Cinque.
@@ -186,7 +186,7 @@ Con due quadri e richieste $1,2,1,3,1,2$, conta le mancate con la più vecchia e
 **LRU.** $3$ caccia $2$, perché $1$ è più recente; $1$ c'è; $2$ caccia $3$. Quattro.
 :::
 
-::: esercizio Il prezzo di una mancata [base]
+::: esercizio Costo medio delle mancate [base]
 La memoria risponde in $80$ ns, il disco in $0{,}2$ ms. Quanto dura in media un accesso con una mancata ogni $100\,000$? E una ogni $1000$?
 >>> soluzione
 **Rara.** $80+200\,000/100\,000=82$ ns.
@@ -194,7 +194,7 @@ La memoria risponde in $80$ ns, il disco in $0{,}2$ ms. Quanto dura in media un 
 **Frequente.** $80+200=280$ ns: tre volte e mezzo più lento, con il $99{,}9\%$ di accessi riusciti.
 :::
 
-::: esercizio La lancetta [medio]
+::: esercizio Algoritmo dell'orologio [medio]
 Tre quadri, regola a orologio, richieste $1,2,3,2,4,2,5$. Una pagina entra con il segno acceso. Segui quadri, segni e lancetta. Quante mancate ci sono?
 >>> soluzione
 **Fino a $4$.** Entrano $1,2,3$, tutte con il segno; $2$ c'è. Arriva $4$: la lancetta cancella i segni di $1$, $2$, $3$, torna a $1$ e la caccia. Ora $4$ ha il segno, la lancetta è su $2$.
@@ -204,7 +204,7 @@ Tre quadri, regola a orologio, richieste $1,2,3,2,4,2,5$. Una pagina entra con i
 **Il conto.** Mancano $1,2,3,4,5$: cinque, il minimo possibile. «La più vecchia» avrebbe cacciato $2$.
 :::
 
-::: esercizio Quanti programmi tenere [medio]
+::: esercizio Grado di multiprogrammazione sostenibile [medio]
 Una macchina ha $16$ GiB. Il sistema ne usa $2$, e ogni programma ha un insieme di lavoro di $1{,}5$ GiB. Quanti se ne possono far girare insieme senza affondare? Se ne arrivano dodici uguali, da un'ora di lavoro ciascuno, conviene avviarli tutti?
 >>> soluzione
 **Il limite.** $14/1{,}5=9{,}3$: nove.
@@ -212,7 +212,7 @@ Una macchina ha $16$ GiB. Il sistema ne usa $2$, e ogni programma ha un insieme 
 **Dodici.** Servirebbero $18$ GiB: le mancate si moltiplicherebbero, e un accesso su mille basta a raddoppiare i tempi o peggio. Conviene avviarne nove e far partire gli altri man mano che finiscono.
 :::
 
-::: esercizio Quanto può sbagliare LRU [avanzato]
+::: esercizio Competitività di LRU [avanzato]
 Con $k$ quadri, si dividano le richieste in tratti: un tratto finisce appena prima che compaia la $(k+1)$-esima pagina diversa dal suo inizio. Dimostra che in ogni tratto LRU ha al più $k$ mancate, e che qualunque regola, anche quella ottima, ne ha almeno una per ogni passaggio da un tratto al successivo. Che cosa se ne conclude?
 >>> soluzione
 **LRU.** Un tratto contiene al più $k$ pagine diverse. Una pagina richiesta nel tratto resta fra le $k$ più recenti fino alla fine del tratto, quindi manca al più una volta: al più $k$ mancate.
@@ -224,21 +224,21 @@ Con $k$ quadri, si dividano le richieste in tratti: un tratto finisce appena pri
 
 ## Hai capito? {#domande}
 
-::: domanda La regola irraggiungibile
+::: domanda Funzione della regola ottima
 A che cosa serve la regola ottima, che nessuno può realizzare?
 ( ) A far girare i programmi molto importanti. | Anche per loro il futuro è ignoto.
 (x) A sapere quanto margine resta alle regole vere. | Se LRU ne è vicina, cercare di meglio è fatica sprecata.
 ( ) A nulla, è una curiosità. | Un minimo sicuro è un metro prezioso.
 :::
 
-::: domanda Un quadro in più
+::: domanda Regole soggette all'anomalia
 Con quale regola aggiungere un quadro può aumentare le mancate?
 ( ) Ottima | È il minimo per ogni numero di quadri, e con più quadri può sempre comportarsi come con meno.
 ( ) LRU | Ciò che tiene in $k$ quadri è contenuto in ciò che tiene in $k+1$.
 (x) La più vecchia | È l'anomalia di Bélády.
 :::
 
-::: domanda Disco che lavora, processore fermo
+::: domanda Diagnosi di una macchina lenta
 Il processore è usato al $5\%$, il disco lavora senza sosta e tutto è lentissimo. Che cosa conviene fare?
 (x) Chiudere qualche programma, o aggiungere memoria. | Gli insiemi di lavoro superano i quadri disponibili.
 ( ) Comprare un processore più veloce. | Aspetterebbe il disco ancora più a lungo, in proporzione.

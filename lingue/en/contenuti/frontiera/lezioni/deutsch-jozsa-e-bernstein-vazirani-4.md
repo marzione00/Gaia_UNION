@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Finding the pair
+::: problema Search for the period of a function
 A function $f$ takes $n$ bits and assigns a label to each input. The labels come in pairs: each value appears twice, and the two inputs of a pair always differ by the same string $a$. Find $a$.
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory $f$ has sixteen inputs, covered. Touching a cell asks for its value, and one can look for a pair. The button gives a quantum reading instead: the list on the right says which periods are still possible.
 
-::: previsione How much a reading says
+::: previsione Periods excluded by a reading
 The possible periods, leaving out the null string, are $15$. A first reading $y$ arrives, different from zero. How many are left?
 ( ) $14$: one is ruled out.
 (x) $7$: almost half.
@@ -82,7 +82,7 @@ The work is divided between two machines. The quantum one produces equations, th
 
 **The output can be left alone.** Reading the output served the argument. If nobody reads it, the probabilities on the inputs are the same, because what is done on one register leaves the statistics of the other intact.
 
-::: approfondimento How much the ordinary road costs
+::: approfondimento Cost of a classical algorithm
 After $k$ questions with all different labels, the pairs checked are $\tfrac{k(k-1)}2$, and each rules out one value of $a$. The values are $2^n-1$: to get halfway about $k\approx2^{n/2}$ questions are needed. It is the same birthday calculation that says how many people are needed for two to celebrate on the same day. The quantum advantage comes from the promise, which is a rigid structure. If the pairs were matched at random, without a common $a$, the gain would shrink to a power: from $2^{n/2}$ to about $2^{n/3}$.
 :::
 
@@ -100,7 +100,7 @@ The sum $1+\tfrac13+\tfrac17+\tfrac1{15}+\cdots$ is in fact about $1.607$. $\squ
 
 ## Worked examples {#esempi}
 
-::: esempio Three bits, two readings
+::: esempio Period from two independent readings
 With $n=3$ the readings $y=101$ and $y=111$ came out. What is the period?
 
 **The equations.** $a_2\oplus a_0=0$ and $a_2\oplus a_1\oplus a_0=0$.
@@ -110,7 +110,7 @@ With $n=3$ the readings $y=101$ and $y=111$ came out. What is the period?
 **The check.** It is the period of the figure: $f(000)=f(101)=A$.
 :::
 
-::: esempio One reading too many
+::: esempio Linearly dependent readings
 With $n=4$ the readings come out in the order $0110$, $1001$, $1111$, $0000$, $0010$. Which are useful? What is $a$?
 
 **The useful ones.** $0110$ and $1001$ are independent. $1111$ is their sum, $0000$ is always true: neither adds conditions. $0010$ is new.
@@ -120,7 +120,7 @@ With $n=4$ the readings come out in the order $0110$, $1001$, $1111$, $0000$, $0
 **The reading.** Five runs for three useful equations: a little more than the average, which for $n=4$ is $4.48$.
 :::
 
-::: esempio A hundred bits
+::: esempio Comparison for strings of $100$ bits
 With $n=100$ an ordinary machine asks a billion questions per second, a quantum one a thousand. How long do they take?
 
 **The ordinary one.** About $2^{50}\approx1.13\cdot10^{15}$ questions: $1.13\cdot10^6$ seconds, thirteen days.
@@ -179,21 +179,21 @@ The quantum machine is simulated using the law of the readings. Going from $8$ t
 
 ## Common mistakes {#errori}
 
-::: errore Taking a reading for the period
+::: errore Reading mistaken for the period
 A reading $y$ satisfies $a\cdot y=0$, and is usually different from $a$. It may even coincide with $a$, when $a$ has an even number of ones. The period comes out of the system.
 :::
 
-::: errore Mixing readings and pairs
+::: errore Confusion between readings and pairs
 After the box the register contains a pair $x_0$, $x_0\oplus a$. In every run the pair is different: adding the inputs read in two runs gives an arbitrary string.
 :::
 
-::: errore Stopping after n−1 runs
+::: errore Number of runs fixed in advance
 The runs may give repeated or null readings. What counts is the number of **independent** equations, and the probability that the first $n-1$ all are is close to $29\%$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Compatible or not [base]
+::: esercizio Orthogonality between readings and period [base]
 The period is $a=0110$. Which of these readings can come out: $1001$, $0100$, $1111$, $0111$?
 >>> soluzione
 **The products.** $1001$: no shared place, $0$. $0100$: one, $1$. $1111$: two, $0$. $0111$: two, $0$.
@@ -201,7 +201,7 @@ The period is $a=0110$. Which of these readings can come out: $1001$, $0100$, $1
 **The answer.** All except $0100$.
 :::
 
-::: esercizio Solving the system [base]
+::: esercizio Solution of the linear system [base]
 With $n=4$ the readings $1100$, $0110$, $0011$ came out. What is $a$?
 >>> soluzione
 **The equations.** $a_3=a_2$, $a_2=a_1$, $a_1=a_0$.
@@ -209,7 +209,7 @@ With $n=4$ the readings $1100$, $0110$, $0011$ came out. What is $a$?
 **The solution.** All equal and nonzero: $a=1111$.
 :::
 
-::: esercizio The first three readings [medio]
+::: esercizio Probability of three independent readings [medio]
 With $n=4$ the possible readings are $8$. What is the probability that the first three are independent, and therefore enough?
 >>> soluzione
 **One at a time.** The first must be nonzero: $\tfrac78$. The second must lie outside $\{0,y_1\}$: $\tfrac68$. The third outside the four strings generated: $\tfrac48$.
@@ -217,7 +217,7 @@ With $n=4$ the possible readings are $8$. What is the probability that the first
 **The product.** $\tfrac78\cdot\tfrac68\cdot\tfrac48=\tfrac{168}{512}\approx0.33$. As $n$ grows the product $\prod(1-2^{-i})$ falls towards $0.289$ and stops there.
 :::
 
-::: esercizio And if there is no period? [medio]
+::: esercizio Test for the existence of a period [medio]
 You are told that $f$ has a period $a\neq0$ or that all its labels are different. Which readings come out in the second case? How do you tell the two cases apart?
 >>> soluzione
 **All different labels.** After the box a single input is left, $\ket{x_0}$. The $H$ gates take it to all the $2^n$ strings with the same probability.
@@ -227,7 +227,7 @@ You are told that $f$ has a period $a\neq0$ or that all its labels are different
 **The risk.** If after $n+10$ readings the independent ones are still $n-1$, we solve the system and check $f(0)=f(a)$. Two questions remove every doubt.
 :::
 
-::: esercizio A cipher that falls [avanzato]
+::: esercizio Attack on the Even-Mansour cipher [avanzato]
 A test cipher uses two secret keys $k_1,k_2$ of $n$ bits and a known permutation $P$: it encrypts $x$ as $E(x)=P(x\oplus k_1)\oplus k_2$. Show that $f(x)=E(x)\oplus P(x)$ satisfies $f(x)=f(x\oplus k_1)$. What follows, for someone who can question $E$ in superposition?
 >>> soluzione
 **The calculation.** $f(x\oplus k_1)=P(x\oplus k_1\oplus k_1)\oplus k_2\oplus P(x\oplus k_1)=P(x)\oplus k_2\oplus P(x\oplus k_1)$.
@@ -239,21 +239,21 @@ A test cipher uses two secret keys $k_1,k_2$ of $n$ bits and a known permutation
 
 ## Did you get it? {#domande}
 
-::: domanda A repeated reading
+::: domanda Handling of a repeated reading
 The same $y$ comes out twice. What do you do?
 ( ) You conclude that $y$ is the period. | $y$ is tied to $a$ by $a\cdot y=0$, and is usually different.
 ( ) You start over, because the machine has erred. | Repetitions are expected: the readings are drawn at random.
 (x) You ignore it and do another run. | An equation already written does not narrow the possible periods.
 :::
 
-::: domanda Where the advantage comes from
+::: domanda Origin of the exponential advantage
 What makes Simon's problem so much easier for a quantum machine?
 (x) All the pairs have the same distance, and interference brings it out. | With pairs matched at random the gain would be much smaller.
 ( ) The machine reads all the labels together. | It can read one per run.
 ( ) Quantum gates are faster. | The count concerns the number of questions, whatever the speed.
 :::
 
-::: domanda The final check
+::: domanda Classical verification of the period
 You have solved the system and found $a$. How do you verify the result?
 (x) By asking $f(0)$ and $f(a)$, and checking that they are equal. | By the promise two equal labels are exactly $a$ apart.
 ( ) It cannot be done: the secret stays probable. | A pair with the same label is a proof.

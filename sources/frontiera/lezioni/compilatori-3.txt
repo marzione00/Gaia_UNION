@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un miliardo di somme in zero secondi ¦ A billion additions in zero seconds
+::: problema Eliminazione di un ciclo inutile ¦ Elimination of a useless loop
 Per sapere quanto è veloce il suo calcolatore, una studentessa scrive un ciclo che fa un miliardo di somme e misura il tempo. Il cronometro segna $0{,}000$ secondi. Riprova con dieci miliardi: $0{,}000$. Il calcolatore è buono, e nessuno è così buono. Aggiunge una riga che stampa la somma, e di colpo compare un tempo ragionevole. Che cosa è successo al suo ciclo?
 @ To find out how fast her computer is, a student writes a loop that does a billion additions and measures the time. The stopwatch says $0.000$ seconds. She tries again with ten billion: $0.000$. The computer is good, and none is that good. She adds a line that prints the sum, and suddenly a reasonable time appears. What happened to her loop?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ An author protects the sentences they care about. A compiler ignores intentions: if the result of a billion additions is read by nobody, to it those additions are noise.
 
 # esperimento
-::: previsione Sette righe, quante restano? ¦ Seven lines, how many are left?
+::: previsione Semplificazione di un tratto di codice ¦ Simplification of a code fragment
 Il tratto di codice è: `ora = 60 * 60`, `a = x * ora`, `b = ora * x`, `t = b * 2`, `c = t + 0`, `prova = a - b`, `y = a + c`. Dopo, serve soltanto `y`. Applicando tutti i miglioramenti possibili, quante operazioni restano?
 @ The stretch of code is: `hour = 60 * 60`, `a = x * hour`, `b = hour * x`, `t = b * 2`, `c = t + 0`, `trial = a - b`, `y = a + c`. Afterwards only `y` is needed. Applying all the possible improvements, how many operations are left?
 ( ) Sei: si toglie soltanto `prova`.
@@ -81,7 +81,7 @@ $$\parte{v}{V_{\text{⟦prima¦before⟧}}}=\big(V_{\text{⟦dopo¦after⟧}}\se
 @ To **reuse** a computation two conditions are needed: since the first time none of its inputs has been rewritten, and the result is still in its place. This is the trap of the third example: after `x = a` the same text `x * y` denotes another number.
 Nei **cicli** i miglioramenti rendono di più. Un calcolo che dà lo stesso valore a ogni giro si porta fuori, e passa da mille volte a una.
 @ In **loops** improvements pay more. A computation that gives the same value at every turn is taken outside, and goes from a thousand times to one.
-::: approfondimento Chi legge i dettagli ¦ Who reads the small print
+::: approfondimento Frances Allen e l'ottimizzazione ¦ Frances Allen and optimisation
 La teoria di queste passate nacque all'IBM negli anni Sessanta, in gran parte per merito di Frances Allen, che insieme a John Cocke descrisse un programma come un grafo di tratti senza salti, su cui le informazioni scorrono in avanti o all'indietro. Nel $2006$ fu la prima donna a ricevere il premio Turing. Il lato oscuro sta nelle regole dei linguaggi. In C sommare $1$ all'intero più grande è vietato, e il compilatore ha il diritto di supporre che sia impossibile. Un controllo scritto come `if (x + 1 > x)` può diventare «sempre vero» e sparire. Con i numeri in virgola $(a+b)+c$ e $a+(b+c)$ possono differire, e un compilatore onesto li lascia nell'ordine scritto, a meno che qualcuno gli chieda, con un'opzione, di preferire la velocità.
 @ The theory of these passes was born at IBM in the nineteen-sixties, largely thanks to Frances Allen, who together with John Cocke described a program as a graph of stretches without jumps, on which information flows forwards or backwards. In $2006$ she was the first woman to receive the Turing award. The dark side lies in the rules of the languages. In C adding $1$ to the largest integer is forbidden, and the compiler has the right to assume it does not happen: a check written as `if (x + 1 > x)` can become "always true" and vanish. With decimal-point numbers $(a+b)+c$ and $a+(b+c)$ may differ, and an honest compiler leaves them in the written order, unless someone asks it, with an option, to prefer speed.
 :::
@@ -95,7 +95,7 @@ La teoria di queste passate nacque all'IBM negli anni Sessanta, in gran parte pe
 @ **The perfect improvement is impossible.** A compiler that always produced the shortest equivalent program would turn every program that runs forever without showing anything into a single line, a jump to itself. Looking at the result we would know which programs halt, and [no program can know that](unit:indecidibilita-e-riduzioni-2). There will always be something left to improve. $\square$
 
 # esempi
-::: esempio Portare fuori da un ciclo ¦ Taking out of a loop
+::: esempio Spostamento di codice fuori da un ciclo ¦ Loop-invariant code motion
 Il ciclo, ripetuto $n=1000$ volte, contiene: `k = w * h`, `t = i * 4`, `s = s + k + t`. I nomi `w` e `h` non cambiano mai dentro il ciclo.
 @ The loop, repeated $n=1000$ times, contains: `k = w * h`, `t = i * 4`, `s = s + k + t`. The names `w` and `h` never change inside the loop.
 **Prima.** Quattro operazioni a giro, due prodotti e due somme: $4000$.
@@ -165,21 +165,21 @@ Di sei righe ne resta una. `t` valeva zero, e saperlo ha reso inutili due somme;
 @ Of six lines one remains. `t` was zero, and knowing it made two sums useless; `trial` was of no use to anyone; `hour` was a number dressed up as a name. The final print is a test on a hundred cases, and the proof above holds for all of them.
 
 # errori
-::: errore Migliorare a mano ciò che il compilatore sa già fare ¦ Improving by hand what the compiler can already do
+::: errore Ottimizzazione manuale superflua ¦ Superfluous manual optimisation
 Scrivere `x + x` al posto di `x * 2` rende il codice meno chiaro e il programma identico. Al compilatore sfuggono altre cose, come scegliere un [algoritmo](unit:costo-degli-algoritmi-1) migliore o sapere che un dato è già ordinato.
 @ Writing `x + x` in place of `x * 2` makes the code less clear and the program identical. The things a compiler cannot do are others: choosing a better [algorithm](unit:costo-degli-algoritmi-1), or knowing that some data are already sorted.
 :::
-::: errore Misurare un calcolo di cui nessuno usa il risultato ¦ Measuring a computation whose result nobody uses
+::: errore Misura di un risultato inutilizzato ¦ Measurement of an unused result
 È il ciclo da un miliardo di somme. Una misura onesta usa il risultato, per esempio stampandolo, e parte da dati che il compilatore non può conoscere in anticipo.
 @ It is the loop of a billion additions. An honest measurement uses the result, for example by printing it, and starts from data the compiler cannot know in advance.
 :::
-::: errore Riprendere un calcolo senza guardare che cosa è cambiato ¦ Reusing a computation without looking at what has changed
+::: errore Riuso di un'espressione modificata ¦ Reuse of a changed expression
 Due scritte uguali hanno lo stesso valore soltanto se fra l'una e l'altra i nomi sono rimasti fermi. Se in mezzo c'è una chiamata a una funzione sconosciuta, il compilatore deve supporre che abbia toccato tutto ciò che può raggiungere.
 @ Two equal texts have the same value only if between one and the other the names have stayed still. If in between there is a call to an unknown function, the compiler must suppose that it has touched everything it can reach.
 :::
 
 # esercizi
-::: esercizio I vivi, dal fondo ¦ The live names, from the bottom [base]
+::: esercizio Analisi di vitalità ¦ Liveness analysis [base]
 Righe: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. In fondo serve `y`. Calcola i nomi vivi prima di ogni riga e di' quale riga si può togliere.
 @ Lines: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. At the bottom `y` is needed. Compute the names live before every line and say which line can be removed.
 >>> soluzione
@@ -189,7 +189,7 @@ Righe: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. In fondo serve `y`. C
 **Le altre.** Prima di `b = a * x`: $\{a,x\}$. Prima di `a = x + 1`: $\{x\}$, l'unico ingresso.
 @ **The others.** Before `b = a * x`: $\{a,x\}$. Before `a = x + 1`: $\{x\}$, the only input.
 :::
-::: esercizio Che cosa resta ¦ What is left [base]
+::: esercizio Codice dopo cinque passate ¦ Code after five passes [base]
 Semplifica con le cinque passate: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a - b`, `y = d + n`, se dopo serve soltanto `y`.
 @ Simplify with the five passes: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a - b`, `y = d + n`, if afterwards only `y` is needed.
 >>> soluzione
@@ -199,7 +199,7 @@ Semplifica con le cinque passate: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a 
 **L'algebra.** `d = a - a` è $0$, `y = 0 + n` è `n`. Le altre righe sono morte: resta `y = n`, senza alcuna operazione.
 @ **The algebra.** `d = a - a` is $0$, `y = 0 + n` is `n`. The other lines are dead: `y = n` remains, without any operation.
 :::
-::: esercizio L'ordine delle passate ¦ The order of the passes [medio]
+::: esercizio Dipendenza dall'ordine delle passate ¦ Dependence on the order of the passes [medio]
 Righe: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) Se si toglie prima il codice morto, quante righe spariscono? (b) Trova un ordine in cui alla fine resta una riga sola. (c) Perché i compilatori ripetono le stesse passate più volte?
 @ Lines: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) If dead code is removed first, how many lines vanish? (b) Find an order in which a single line is left at the end. (c) Why do compilers repeat the same passes several times?
 >>> soluzione
@@ -212,7 +212,7 @@ Righe: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) Se si toglie prima il codice m
 **(c)** Ogni passata crea occasioni per le altre: l'algebra ha creato copie, le copie propagate hanno creato codice morto. Un ordine buono per tutti i programmi non si conosce, e si ripete finché conviene.
 @ **(c)** Every pass creates opportunities for the others: algebra created copies, the propagated copies created dead code. An order good for all programs is not known, and one repeats as long as it pays.
 :::
-::: esercizio Lecito o no ¦ Lawful or not [medio]
+::: esercizio Trasformazioni ammissibili ¦ Admissible transformations [medio]
 Il compilatore può sostituire: (a) `x / 5 * 5` con `x`, per interi; (b) `f(3) + f(3)` con `2 * f(3)`; (c) `(a + 0.1) - a` con `0.1`? Rispondi con un controesempio, o con la condizione che serve.
 @ May the compiler replace: (a) `x / 5 * 5` with `x`, for integers; (b) `f(3) + f(3)` with `2 * f(3)`; (c) `(a + 0.1) - a` with `0.1`? Answer with a counterexample, or with the condition needed.
 >>> soluzione
@@ -225,7 +225,7 @@ Il compilatore può sostituire: (a) `x / 5 * 5` con `x`, per interi; (b) `f(3) +
 **(c)** No. Con $a=10^{17}$ la somma si arrotonda ad $a$, e il risultato è $0$. Per i numeri della macchina le parentesi contano.
 @ **(c)** No. With $a=10^{17}$ the sum is rounded to $a$, and the result is $0$. For the machine's numbers the brackets matter.
 :::
-::: esercizio Vivi in un ciclo ¦ Live in a loop [avanzato]
+::: esercizio Vitalità in presenza di un ciclo ¦ Liveness in the presence of a loop [avanzato]
 Il ciclo è: `while i < n:` con dentro `t = s + i`, `s = t`, `i = i + 1`; dopo serve `s`. (a) Perché una sola passata dal fondo è insufficiente? (b) Calcola i vivi all'inizio del ciclo ripetendo finché niente cambia. (c) Dimostra che la ripetizione finisce sempre.
 @ The loop is: `while i < n:` with inside `t = s + i`, `s = t`, `i = i + 1`; afterwards `s` is needed. (a) Why is a single pass from the bottom insufficient? (b) Compute the live names at the start of the loop by repeating until nothing changes. (c) Prove that the repetition always ends.
 >>> soluzione
@@ -240,7 +240,7 @@ Il ciclo è: `while i < n:` con dentro `t = s + i`, `s = t`, `i = i + 1`; dopo s
 :::
 
 # domande
-::: domanda Dal fondo o dalla cima ¦ From the bottom or from the top
+::: domanda Verso dell'analisi di vitalità ¦ Direction of liveness analysis
 Perché i nomi vivi si calcolano dal fondo?
 @ Why are live names computed from the bottom?
 ( ) Perché così si eseguono meno righe. | Qui si legge il testo, senza eseguire niente.
@@ -250,7 +250,7 @@ Perché i nomi vivi si calcolano dal fondo?
 (x) Perché dipendono da chi li leggerà dopo. | L'informazione viene dal futuro del programma.
 @ Because they depend on who will read them later. | The information comes from the future of the program.
 :::
-::: domanda Il ciclo scomparso ¦ The vanished loop
+::: domanda Effetto osservabile di una stampa ¦ Observable effect of a print
 Perché aggiungere una stampa ha fatto ricomparire il tempo di calcolo?
 @ Why did adding a print make the computing time reappear?
 (x) Perché il risultato è diventato vivo. | Il compilatore non può più togliere chi lo calcola.
@@ -260,7 +260,7 @@ Perché aggiungere una stampa ha fatto ricomparire il tempo di calcolo?
 ( ) Perché stampare è molto lento. | Una riga sola costa pochi microsecondi.
 @ Because printing is very slow. | A single line costs a few microseconds.
 :::
-::: domanda Una riga identica ¦ An identical line
+::: domanda Condizione per il riuso di un'espressione ¦ Condition for reusing an expression
 `a = x * y` compare due volte, e in mezzo c'è `y = y + 1`. Si può riprendere il primo risultato?
 @ `a = x * y` appears twice, and in between there is `y = y + 1`. Can the first result be reused?
 ( ) Sì, il testo è identico. | Conta il valore, e `y` è cambiata.

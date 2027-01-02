@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una risposta che non vale più ¦ An answer that no longer holds
+::: problema Misure alternate lungo assi perpendicolari ¦ Alternating measurements along perpendicular axes
 Un fascio di atomi attraversa un magnete verticale. Tieni solo quelli andati in su: se li rimandi in un secondo magnete verticale, vanno tutti in su. Adesso fra i due ne metti uno orizzontale. Gli atomi si dividono a destra e a sinistra, come previsto. Al terzo magnete, verticale, metà va in giù. Erano tutti «su» un momento prima. Chi ha cancellato la risposta?
 @ A beam of atoms crosses a vertical magnet. You keep only those that went up: if you send them into a second vertical magnet, they all go up. Now between the two you put a horizontal one. The atoms split right and left, as expected. At the third magnet, vertical, half go down. They were all “up” a moment before. Who wiped out the answer?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Tre strumenti in fila: $A$, $B$, ancora $A$. L'asse di $B$ forma un angolo con quello di $A$, sulla sfera.
 @ Three instruments in a row: $A$, $B$, again $A$. The axis of $B$ forms an angle with that of $A$, on the sphere.
-::: previsione Un disturbo a sessanta gradi ¦ A disturbance at sixty degrees
+::: previsione Alterazione prodotta da un asse a 60 gradi ¦ Disturbance from an axis at 60 degrees
 Con $B$ a $90°$ da $A$ la terza risposta smentisce la prima metà delle volte. Con $B$ a $60°$?
 @ With $B$ at $90°$ from $A$ the third answer contradicts the first half of the time. With $B$ at $60°$?
 = ( ) $50\%$
@@ -93,7 +93,7 @@ Conviene tenere separate due affermazioni, che spesso si confondono.
 @ **Preparation.** No state makes the deviations of two incompatible quantities small together, measured on **different copies**. This is the relation above.
 - **Disturbo.** Misurare $B$ su una copia cambia la risposta che $A$ darebbe dopo, sulla **stessa** copia. È la fila di tre strumenti.
 @ **Disturbance.** Measuring $B$ on one copy changes the answer $A$ would give afterwards, on the **same** copy. This is the row of three instruments.
-::: approfondimento Perché gli atomi non crollano ¦ Why atoms do not collapse
+::: approfondimento Stabilità degli atomi ¦ Stability of atoms
 Un elettrone attratto dal nucleo dovrebbe cadergli addosso. Ma se lo si chiude in uno spazio piccolo, $\Delta x$ è piccolo, $\Delta p$ grande, e l'energia di movimento cresce come $\tfrac1{\Delta x^2}$. L'attrazione guadagna solo come $\tfrac1{\Delta x}$. C'è una dimensione in cui il conto totale è minimo, ed è quella dell'atomo di idrogeno. La solidità di un tavolo comincia da qui.
 @ An electron attracted by the nucleus should fall onto it. But if it is shut in a small space, $\Delta x$ is small, $\Delta p$ large, and the energy of motion grows as $\tfrac1{\Delta x^2}$. The attraction gains only as $\tfrac1{\Delta x}$. There is a size at which the total is smallest, and it is that of the hydrogen atom. The solidity of a table begins here.
 :::
@@ -107,7 +107,7 @@ Un elettrone attratto dal nucleo dovrebbe cadergli addosso. Ma se lo si chiude i
 @ **Common basis and commutator.** If $A$ and $B$ are diagonal in the same basis, so are their products, and $AB=BA$. Conversely, if $AB=BA$ and $A\ket b=a\ket b$, then $A(B\ket b)=aB\ket b$: $B$ sends every space of eigenvectors of $A$ into itself, and inside it can be diagonalized. $\square$
 
 # esempi
-::: esempio Un limite raggiunto e uno banale ¦ A limit reached and a trivial one
+::: esempio Saturazione della disuguaglianza di Robertson ¦ Saturation of the Robertson inequality
 Sullo stato $\ket0$ calcola $\Delta X$, $\Delta Y$, il loro prodotto e il limite. Fai lo stesso per $X$ e $Z$.
 @ On the state $\ket0$ compute $\Delta X$, $\Delta Y$, their product and the limit. Do the same for $X$ and $Z$.
 **$X$ e $Y$.** Entrambi gli assi sono perpendicolari allo stato: $\Delta X=\Delta Y=1$. Il limite è $|\langle Z\rangle|=1$. È raggiunto.
@@ -117,7 +117,7 @@ Sullo stato $\ket0$ calcola $\Delta X$, $\Delta Y$, il loro prodotto e il limite
 **La lettura.** Per i qubit dice di più la somma: $(\Delta X)^2+(\Delta Y)^2+(\Delta Z)^2=3-1=2$ per qualunque stato puro.
 @ **The reading.** For qubits the sum says more: $(\Delta X)^2+(\Delta Y)^2+(\Delta Z)^2=3-1=2$ for any pure state.
 :::
-::: esempio La fenditura che allarga il fascio ¦ The slit that widens the beam
+::: esempio Diffrazione e indeterminazione del momento ¦ Diffraction and momentum uncertainty
 Gli elettroni della prima lezione hanno $\lambda=50$ picometri e passano da una fenditura di $62$ nanometri. Quanto si allarga il fascio dopo $24$ centimetri, secondo Heisenberg?
 @ The electrons of the first lesson have $\lambda=50$ picometres and go through a slit of $62$ nanometres. How much does the beam widen after $24$ centimetres, according to Heisenberg?
 **La posizione.** Distribuita alla pari su $62$ nanometri ha deviazione $\tfrac{62}{\sqrt{12}}\approx 17{,}9$ nanometri.
@@ -127,7 +127,7 @@ Gli elettroni della prima lezione hanno $\lambda=50$ picometri e passano da una 
 **L'allargamento.** L'angolo è $2{,}2\cdot10^{-4}$ radianti, e dopo $0{,}24$ metri fa almeno $53$ micrometri: mille volte la fenditura. Una fenditura più stretta farebbe una macchia più larga.
 @ **The widening.** The angle is $2.2\cdot10^{-4}$ radians, and after $0.24$ metres it makes at least $53$ micrometres: a thousand times the slit. A narrower slit would make a wider patch.
 :::
-::: esempio Due domande in disaccordo, i loro prodotti d'accordo ¦ Two questions that disagree, their products that agree
+::: esempio Commutatività dei prodotti tensoriali ¦ Commutativity of tensor products
 $X$ e $Z$ non commutano. Che cosa si può dire di $X\otimes X$ e $Z\otimes Z$ su due qubit?
 @ $X$ and $Z$ do not commute. What can be said of $X\otimes X$ and $Z\otimes Z$ on two qubits?
 **Il conto.** $ZX=-XZ$. Quindi $(Z\otimes Z)(X\otimes X)=ZX\otimes ZX=(-XZ)\otimes(-XZ)=(X\otimes X)(Z\otimes Z)$.
@@ -170,21 +170,21 @@ Senza $B$ le smentite sono zero, come per qualunque domanda ripetuta. Con $B$ co
 @ Without $B$ the contradictions are zero, as for any repeated question. With $B$ they appear even if its answer is ignored: in the program it ends up in a variable that nobody reads.
 
 # errori
-::: errore Dare la colpa a strumenti maldestri ¦ Blaming clumsy instruments
+::: errore Indeterminazione attribuita agli strumenti ¦ Uncertainty attributed to the instruments
 Heisenberg illustrò la sua idea con un microscopio che urta l'elettrone. L'immagine è utile, e nasconde l'essenziale: anche misurando le due grandezze su copie diverse, senza che nessuna disturbi l'altra, le due deviazioni rispettano il limite. È lo stato a mancare di due valori precisi.
 @ Heisenberg illustrated his idea with a microscope that knocks the electron. The image is useful, and hides the essential point: even measuring the two quantities on different copies, with neither disturbing the other, the two deviations respect the limit. It is the state that lacks two precise values.
 :::
-::: errore «Tutto è incerto» ¦ “Everything is uncertain”
+::: errore Indeterminazione estesa a ogni grandezza ¦ Uncertainty extended to every quantity
 Una grandezza sola può essere nota con precisione assoluta: basta prepararne un autostato. E grandezze compatibili, come l'energia di un atomo e una componente del suo momento, si conoscono insieme.
 @ A single quantity can be known with absolute precision: it is enough to prepare an eigenstate of it. And compatible quantities, such as the energy of an atom and one component of its momentum, are known together.
 :::
-::: errore Confondere compatibili e indipendenti ¦ Confusing compatible and independent
+::: errore Confusione fra compatibilità e indipendenza ¦ Confusion between compatibility and independence
 Due domande compatibili possono dare risposte legate. Su $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ le grandezze $Z\otimes I$ e $I\otimes Z$ commutano, e danno sempre lo stesso numero.
 @ Two compatible questions may give linked answers. On $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ the quantities $Z\otimes I$ and $I\otimes Z$ commute, and always give the same number.
 :::
 
 # esercizi
-::: esercizio Quarantacinque gradi ¦ Forty-five degrees [base]
+::: esercizio Ripetizione dopo una misura a 45 gradi ¦ Repetition after a measurement at 45 degrees [base]
 Gli assi di $A$ e $B$ formano $45°$ sulla sfera. Quanto spesso, nella fila $A$, $B$, $A$, la terza risposta smentisce la prima? E se fra le due $A$ ci sono due strumenti $B$ uguali?
 @ The axes of $A$ and $B$ form $45°$ on the sphere. How often, in the row $A$, $B$, $A$, does the third answer contradict the first? And if between the two $A$ there are two equal instruments $B$?
 >>> soluzione
@@ -194,7 +194,7 @@ Gli assi di $A$ e $B$ formano $45°$ sulla sfera. Quanto spesso, nella fila $A$,
 **Due $B$.** La seconda ripete la prima e lascia lo stato com'è: ancora $\tfrac14$.
 @ **Two $B$.** The second repeats the first and leaves the state as it is: again $\tfrac14$.
 :::
-::: esercizio Chi va d'accordo con chi? ¦ Who gets along with whom? [base]
+::: esercizio Calcolo di commutatori ¦ Computation of commutators [base]
 Quali coppie commutano: $Z$ e $3Z+7I$; $X$ e $Z$; $Z\otimes I$ e $I\otimes Z$; $Z\otimes I$ e $X\otimes I$; $X\otimes I$ e $X\otimes Z$?
 @ Which pairs commute: $Z$ and $3Z+7I$; $X$ and $Z$; $Z\otimes I$ and $I\otimes Z$; $Z\otimes I$ and $X\otimes I$; $X\otimes I$ and $X\otimes Z$?
 >>> soluzione
@@ -204,7 +204,7 @@ Quali coppie commutano: $Z$ e $3Z+7I$; $X$ e $Z$; $Z\otimes I$ e $I\otimes Z$; $
 **Si disturbano** la seconda e la quarta, dove $X$ e $Z$ agiscono sullo stesso qubit.
 @ **Disturbing each other** are the second and the fourth, where $X$ and $Z$ act on the same qubit.
 :::
-::: esercizio La biglia incerta ¦ The uncertain marble [medio]
+::: esercizio Indeterminazione per un corpo macroscopico ¦ Uncertainty for a macroscopic body [medio]
 Una biglia di un grammo è localizzata entro un micrometro. Quale incertezza minima ha la sua velocità? Quanto tempo impiegherebbe, a quella velocità, a spostarsi di un atomo, $10^{-10}$ metri?
 @ A marble of one gram is located within one micrometre. What is the minimum uncertainty of its speed? How long would it take, at that speed, to move by one atom, $10^{-10}$ metres?
 >>> soluzione
@@ -214,7 +214,7 @@ Una biglia di un grammo è localizzata entro un micrometro. Quale incertezza min
 **Il tempo.** $\tfrac{10^{-10}}{5{,}3\cdot10^{-26}}\approx 1{,}9\cdot10^{15}$ secondi: sessanta milioni di anni.
 @ **The time.** $\tfrac{10^{-10}}{5.3\cdot10^{-26}}\approx 1.9\cdot10^{15}$ seconds: sixty million years.
 :::
-::: esercizio Il prezzo di stringere un elettrone ¦ The price of squeezing an electron [medio]
+::: esercizio Energia di confinamento di un elettrone ¦ Confinement energy of an electron [medio]
 Un elettrone sta in una regione con $\Delta x=5\cdot10^{-11}$ metri. Stima $\Delta p$ e l'energia di movimento $\tfrac{(\Delta p)^2}{2m}$, con $m=9{,}1\cdot10^{-31}\ \text{kg}$, in elettronvolt. Che cosa accade all'energia dimezzando $\Delta x$?
 @ An electron is in a region with $\Delta x=5\cdot10^{-11}$ metres. Estimate $\Delta p$ and the energy of motion $\tfrac{(\Delta p)^2}{2m}$, with $m=9.1\cdot10^{-31}\ \text{kg}$, in electronvolts. What happens to the energy on halving $\Delta x$?
 >>> soluzione
@@ -227,7 +227,7 @@ Un elettrone sta in una regione con $\Delta x=5\cdot10^{-11}$ metri. Stima $\Del
 **Dimezzando** $\Delta x$, $\Delta p$ raddoppia e l'energia diventa quattro volte più grande.
 @ **On halving** $\Delta x$, $\Delta p$ doubles and the energy becomes four times larger.
 :::
-::: esercizio Quattro stati per due domande ¦ Four states for two questions [avanzato]
+::: esercizio Autostati comuni a due grandezze ¦ Common eigenstates of two observables [avanzato]
 Trova i quattro stati di due qubit in cui sia $X\otimes X$ sia $Z\otimes Z$ hanno una risposta certa. Scrivi per ciascuno i due valori. Perché formano una base? Quanto è incerta $Z\otimes I$ in ognuno?
 @ Find the four states of two qubits in which both $X\otimes X$ and $Z\otimes Z$ have a certain answer. Write the two values for each. Why do they form a basis? How uncertain is $Z\otimes I$ in each?
 >>> soluzione
@@ -245,7 +245,7 @@ Trova i quattro stati di due qubit in cui sia $X\otimes X$ sia $Z\otimes Z$ hann
 :::
 
 # domande
-::: domanda Il magnete di mezzo ¦ The magnet in the middle
+::: domanda Rimozione del magnete intermedio ¦ Removal of the intermediate magnet
 Nella fila verticale, orizzontale, verticale, si toglie la lastra che registra le risposte del magnete orizzontale, lasciando che i due rami si ricombinino perfettamente. Che cosa succede al terzo?
 @ In the row vertical, horizontal, vertical, the plate recording the answers of the horizontal magnet is removed, letting the two branches recombine perfectly. What happens at the third?
 ( ) Escono tutti in giù. | Nulla ha capovolto lo stato.
@@ -255,7 +255,7 @@ Nella fila verticale, orizzontale, verticale, si toglie la lastra che registra l
 ( ) Metà esce ancora in giù. | Servirebbe una traccia del ramo percorso.
 @ Half still come out down. | A trace of the branch taken would be needed.
 :::
-::: domanda Precisione a volontà ¦ Precision at will
+::: domanda Limiti alla preparazione di uno stato ¦ Limits on state preparation
 È possibile preparare un elettrone con $\Delta x$ piccolo quanto si vuole?
 @ Is it possible to prepare an electron with $\Delta x$ as small as desired?
 ( ) No, il principio di indeterminazione lo vieta. | Vieta solo che siano piccoli tutti e due.
@@ -265,7 +265,7 @@ Nella fila verticale, orizzontale, verticale, si toglie la lastra che registra l
 (x) Sì, pagando con una $\Delta p$ grande. | Il limite riguarda il prodotto.
 @ Yes, paying with a large $\Delta p$. | The limit concerns the product.
 :::
-::: domanda Commutatore zero ¦ Zero commutator
+::: domanda Conseguenze di un commutatore nullo ¦ Consequences of a zero commutator
 Due grandezze commutano. Quale frase è vera?
 @ Two quantities commute. Which statement is true?
 (x) Esiste una base di stati in cui sono certe entrambe. | Gli autovettori comuni.

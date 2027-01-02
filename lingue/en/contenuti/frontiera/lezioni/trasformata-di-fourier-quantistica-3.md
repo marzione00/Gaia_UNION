@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A billion by a billion
+::: problema Reduction of the matrix to few gates
 The matrix of the transform on $30$ qubits has a billion rows and a billion columns, and no zeros. Written as a list of numbers it would take more memory than all the computers of a nation. How many gates are needed to run it?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the circuit acts on a number $x$ of four bits. On the right of each wire is its digit, which at some point becomes a hand. The second slider removes the rotations between distant qubits.
 
-::: previsione Which becomes a hand first
+::: previsione Order of treatment of the qubits
 The circuit starts from qubit $3$, the highest. Could it start from qubit $0$?
 ( ) Yes, the order of the qubits is irrelevant.
 ( ) No, because qubit $0$ has no $H$.
@@ -84,7 +84,7 @@ Keeping the rotations at distance smaller than $c$, the final state is at most $
 
 **If we read right after.** When the transform is the last thing before the measurement, the controlled gates disappear altogether. A control can be measured before, instead of after, without changing the probabilities. It is then enough to read a qubit, and use the bit obtained to decide **ordinarily** which rotations to apply to the next ones. What is left are single-qubit gates and decisions taken by an ordinary computer: it is the form that real machines use, and we shall use it to [read a phase](unit:stima-di-fase-2).
 
-::: approfondimento The kinship with the fast transform
+::: approfondimento Relation to the Cooley-Tukey algorithm
 The fast algorithm of Cooley and Tukey divides a list into even and odd, transforms the two halves and recombines them with $\tfrac N2$ multiplications. It does so $n$ times, for a total of about $\tfrac12Nn$ multiplications. The quantum circuit is the same recipe: each level corresponds to an $H$ with its rotations. The difference is that a gate on one qubit acts at one stroke on all the $\tfrac N2$ pairs of amplitudes, and so each level costs at most $n$ gates.
 :::
 
@@ -100,7 +100,7 @@ $$\sum_{d=c}^{n-1}(n-d)\frac\pi{2^d}\le n\pi\sum_{d=c}^\infty\frac1{2^d}=\frac{2
 
 ## Worked examples {#esempi}
 
-::: esempio Eleven, gate by gate
+::: esempio Execution of the circuit for $x=11$
 $x=11=1011_2$ on four qubits. Follow the hand of qubit $3$.
 
 **The H.** $x_3=1$: the hand goes to $\tfrac12$.
@@ -110,7 +110,7 @@ $x=11=1011_2$ on four qubits. Follow the hand of qubit $3$.
 **The result.** $\tfrac12+\tfrac18+\tfrac1{16}=\tfrac{11}{16}$, which is the hand of qubit $0$ in the product form. A swap takes it there.
 :::
 
-::: esempio How many gates are cut
+::: esempio Approximate transform on $4096$ qubits
 For a register of $4096$ qubits, how many controlled rotations does the exact transform have? And keeping the distances smaller than $25$?
 
 **The exact one.** $\tfrac{4096\cdot4095}2=8\,386\,560$.
@@ -120,7 +120,7 @@ For a register of $4096$ qubits, how many controlled rotations does the exact tr
 **The error.** At most $\tfrac{2\pi\cdot4096}{2^{25}}\approx7.7\cdot10^{-4}$. With one per cent of the gates the same state is obtained, within a thousandth.
 :::
 
-::: esempio A reading without two-qubit gates
+::: esempio Semiclassical transform
 Three qubits, inverse transform and then measurement. How are the controls avoided?
 
 **The first.** We start from the qubit whose hand is $0.x_0$: one $H$, one reading, and $x_0$ is known.
@@ -174,21 +174,21 @@ The error column gives the distance in the worst case, always below the bound of
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the swaps
+::: errore Final swaps omitted
 Without swaps the hands are right and the wires reversed: the reading comes out with the bits in reverse order. It is fine to omit them, provided the number read is reversed.
 :::
 
-::: errore Writing the angle in turns and using it in radians
+::: errore Turns and radians
 At distance $d$ the hand advances by $\tfrac1{2^{d+1}}$ of a **turn**, that is by $\tfrac\pi{2^d}$ radians. Whoever puts $\tfrac{2\pi}{2^d}$ uses twice the right angle: with two qubits the $S$ becomes a $Z$.
 :::
 
-::: errore Keeping the tiny rotations out of scruple
+::: errore Negligible rotations kept
 Every gate also brings its own error. A rotation of one millionth run with an error of one thousandth makes the result worse: cutting it is more precise than keeping it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The circuit on two qubits [base]
+::: esercizio Circuit on two qubits [base]
 Write the circuit for $n=2$ and apply it to $\ket{01}$. Compare with the column $x=1$ of the matrix.
 >>> soluzione
 **The gates.** $H$ on qubit $1$, $S$ controlled by $0$ on $1$, $H$ on qubit $0$, one swap.
@@ -198,7 +198,7 @@ Write the circuit for $n=2$ and apply it to $\ket{01}$. Compare with the column 
 **The comparison.** Expanding: $\tfrac12(1,i,-1,-i)$, which is the second column.
 :::
 
-::: esercizio Counting [base]
+::: esercizio Gate count [base]
 How many $H$, how many controlled rotations and how many swaps are needed for $n=10$? And for $n=100$?
 >>> soluzione
 **Ten.** $10$, $\tfrac{10\cdot9}2=45$, $5$.
@@ -206,7 +206,7 @@ How many $H$, how many controlled rotations and how many swaps are needed for $n
 **A hundred.** $100$, $\tfrac{100\cdot99}2=4950$, $50$. The matrix would have $2^{200}$ numbers.
 :::
 
-::: esercizio Where to cut [medio]
+::: esercizio Choice of the cut-off distance [medio]
 For $n=20$ you want an error below $0.01$. Which cut guarantees the result according to the law? How many rotations are left?
 >>> soluzione
 **The cut.** $\tfrac{2\pi\cdot20}{2^c}<0.01$ requires $2^c>12\,566$: $c=14$, because $2^{13}=8192$ and $2^{14}=16\,384$.
@@ -214,7 +214,7 @@ For $n=20$ you want an error below $0.01$. Which cut guarantees the result accor
 **The rotations.** Distances from $1$ to $13$: $\sum(20-d)=13\cdot20-91=169$ out of $190$. With few qubits the saving is small; it grows with $n$, because the cut only increases like the logarithm.
 :::
 
-::: esercizio What runs together [medio]
+::: esercizio Depth of the circuit [medio]
 In the circuit on four qubits the $H$ of qubit $2$ can start before the rotations of qubit $3$ are finished. When, exactly? Find the depth of the circuit on $n$ qubits, without swaps.
 >>> soluzione
 **When.** As soon as qubit $2$ has finished acting as control for qubit $3$, that is after the second gate.
@@ -224,7 +224,7 @@ In the circuit on four qubits the $H$ of qubit $2$ can start before the rotation
 **The depth.** The last to finish is qubit $0$: $2n-1$. The gates grow as $n^2$, the time only as $n$.
 :::
 
-::: esercizio Measuring first [avanzato]
+::: esercizio Early measurement of the controls [avanzato]
 Prove that measuring the control of a controlled $P(\varphi)$ before the gate, and applying $P(\varphi)$ only if $1$ came out, gives the same probabilities as running the gate and measuring the control afterwards.
 >>> soluzione
 **The state.** $\ket0\ket{\alpha}+\ket1\ket{\beta}$, with the control on the left and any two states on the right, with lengths whose squares add up to $1$.
@@ -236,21 +236,21 @@ Prove that measuring the control of a controlled $P(\varphi)$ before the gate, a
 
 ## Did you get it? {#domande}
 
-::: domanda The order of the circuit
+::: domanda Order of the rotations and Hadamard gates
 Why do the rotations on the highest qubit come before the $H$ on the others?
 ( ) Because the highest qubit is the most fragile. | The order depends on the content of the qubits, whatever their quality.
 (x) Because they need the digits of the other qubits, which an $H$ would erase. | Each digit is used before turning it into a hand.
 ( ) To reduce the depth. | The reverse order would give another transformation.
 :::
 
-::: domanda The price of the cut
+::: domanda Error introduced by the cut-off
 By removing the rotations at distance $20$ or more, what is lost?
 ( ) The lowest bits of the reading. | The readings are almost identical, in all the digits.
 (x) A precision smaller than the error of any real gate. | The angles removed are a few millionths of a radian.
 ( ) The possibility of transforming superpositions. | The circuit stays linear, and slightly different.
 :::
 
-::: domanda Transform and measurement
+::: domanda Simplifications before the measurement
 The transform is the last operation before reading. What allows the two-qubit gates to be removed?
 ( ) The fact that the qubits are independent. | In general the state to be transformed is entangled.
 ( ) The fact that after the reading the phases are useless. | The phases decide the probabilities of the later readings.

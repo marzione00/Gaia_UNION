@@ -87,7 +87,7 @@ Con $N$ esecuzioni la stima di $k$ ha deviazione standard $\sqrt{\tfrac{k(1-k)}N
 
 **Quando serve davvero una macchina quantistica.** Se la codifica produce stati prodotto, il kernel è un prodotto di $n$ numeri e si calcola a mano. Occorrono circuiti che intreccino i qubit in modo difficile da simulare, come quello proposto nel $2019$ da un gruppo di IBM, che alterna $H$ su ogni qubit e fasi $e^{i\varphi(\vect x)Z_aZ_b}$ sulle coppie. La difficoltà di calcolo è una condizione necessaria. La sufficienza dipende dai dati: un kernel difficile da calcolare e privo di legami con il problema classifica male.
 
-::: approfondimento Un vantaggio dimostrato
+::: approfondimento Vantaggio dimostrato di un kernel quantistico
 Nel $2021$ Yunchao Liu, Srinivasan Arunachalam e Kristan Temme hanno costruito un insieme di dati in cui il kernel quantistico vince con certezza matematica. Le classi dipendono dal [logaritmo discreto](unit:algoritmo-di-shor-4): un numero $x$ appartiene alla prima se il suo logaritmo sta in una metà dell'intervallo. Per chi non sa calcolare quel logaritmo le etichette sembrano tirate a sorte, mentre una codifica quantistica le rende ordinate. Il risultato prova che il vantaggio **può** esistere. I dati sono costruiti apposta, e nessuno ha ancora trovato un problema naturale con la stessa proprietà.
 :::
 

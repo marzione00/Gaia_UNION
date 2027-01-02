@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A gate that seems still
+::: problema Measurement of the phase of an eigenstate
 A laboratory has built a gate $U$. Applied to a certain state $\ket u$ it returns it identical, apart from a phase: $U\ket u=e^{2\pi i\varphi}\ket u$. The measurements before and after the gate give the same results, always. How do we find out the value of $\varphi$?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the gate has a phase $\varphi$, measured in turns. On the left the hand of the control, on the right the probability of reading $0$ for each possible phase. The dashed line shows all the phases that give the same probability.
 
-::: previsione Repeating the gate
+::: previsione Amplification of the phase by powers
 The phase is $0.2$. Instead of applying the gate once, you apply it four times between the two $H$. What is gained, and what is lost?
 ( ) The probability becomes four times larger.
 (x) A small difference in phase is seen better, and more different phases give the same probability.
@@ -83,7 +83,7 @@ the same for every $\varphi$. One more decimal digit costs a hundred times more 
 
 The solution is to combine: small powers to know where we are, large powers to see the details. It is the [next lesson](unit:stima-di-fase-2).
 
-::: approfondimento Real clocks
+::: approfondimento Atomic clocks
 A caesium clock works like this. A pulse puts each atom in a superposition of two levels, like an $H$. The atom flies free for about half a second, and the phase between the levels turns more than nine billion times per second. A second pulse compares that phase with the oscillator of the laboratory, and the fraction of atoms found in one level says whether the oscillator needs correcting. The longer the flight, the steeper the curve: it is the power $U^m$. The method is due to Norman Ramsey, and the definition of the second rests on this measurement.
 :::
 
@@ -99,7 +99,7 @@ because the last two terms are conjugates. With $S^\dagger$ before the last $H$ 
 
 ## Worked examples {#esempi}
 
-::: esempio The phase of a T
+::: esempio Probabilities for the $T$ gate
 The gate is $T$ and the eigenstate is $\ket1$. Which probabilities does the test give, with and without the quarter turn?
 
 **The phase.** $T\ket1=e^{i\pi/4}\ket1$: $\varphi=\tfrac18$.
@@ -109,7 +109,7 @@ The gate is $T$ and the eigenstate is $\ket1$. Which probabilities does the test
 **The reading.** The first, alone, is compatible with $\tfrac18$ and with $\tfrac78$. The second with $\tfrac18$ and with $\tfrac38$. Together $\tfrac18$ is left.
 :::
 
-::: esempio Three digits at a high price
+::: esempio Cost of a precision of one thousandth
 You want to know $\varphi$ with a typical error of a thousandth of a turn. How many runs are needed with a single gate? And with sixteen gates in a row?
 
 **One gate.** $\tfrac1{2\pi\sqrt n}=0.001$ gives $n=\bigl(\tfrac{1000}{2\pi}\bigr)^2\approx25\,300$.
@@ -119,7 +119,7 @@ You want to know $\varphi$ with a typical error of a thousandth of a turn. How m
 **The reading.** Sixteen times fewer gates. But sixteen possible intervals remain, and one must already know which one we are in.
 :::
 
-::: esempio An arbitrary state
+::: esempio Target in a superposition of eigenstates
 The gate is $Z$ and the target is $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$. What does the Hadamard test measure?
 
 **The mean value.** $\langle\psi|Z|\psi\rangle=\cos^2\tfrac\theta2-\sin^2\tfrac\theta2=\cos\theta$.
@@ -169,21 +169,21 @@ Each time the runs are multiplied by a hundred, one digit is gained. The last li
 
 ## Common mistakes {#errori}
 
-::: errore Looking for the phase by measuring the target
+::: errore Phase sought on the target
 The target comes out identical in every case. The phase has passed to the control, and that is what must be read.
 :::
 
-::: errore Forgetting the second possible phase
+::: errore Sign ambiguity of the phase
 $\varphi$ and $1-\varphi$ have the same cosine. The second test, with $S^\dagger$, is needed to know which way the hand turns.
 :::
 
-::: errore Neglecting the common phase of U
+::: errore Global phase under control
 Under control $U$ and $e^{i\alpha}U$ are different gates, and the test reads different phases. Before trusting the result one must know which of the two the circuit really runs.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the probability to the phase [base]
+::: esercizio Phases compatible with a probability [base]
 The test gives $P(0)=0.75$. Which phases are possible? With the quarter turn we find $P(0)\approx0.067$: which is left?
 >>> soluzione
 **The cosine.** $\cos2\pi\varphi=0.5$: $2\pi\varphi=60°$ or $300°$, that is $\varphi=\tfrac16$ or $\tfrac56$.
@@ -191,7 +191,7 @@ The test gives $P(0)=0.75$. Which phases are possible? With the quarter turn we 
 **The sine.** $\sin2\pi\varphi=2\cdot0.067-1\approx-0.866$: the hand is low, $\varphi=\tfrac56$.
 :::
 
-::: esercizio Three known gates [base]
+::: esercizio Phases of three known gates [base]
 Find the phase of the eigenstate $\ket1$ for $Z$, $S$ and $T^\dagger$, and the probability of reading $0$ in the simple test.
 >>> soluzione
 **The phases.** $\tfrac12$, $\tfrac14$, $-\tfrac18$ that is $\tfrac78$.
@@ -199,7 +199,7 @@ Find the phase of the eigenstate $\ket1$ for $Z$, $S$ and $T^\dagger$, and the p
 **The probabilities.** $0$, $\tfrac12$, $0.854$. $T$ and $T^\dagger$ give the same number.
 :::
 
-::: esercizio How many gates for a digit [medio]
+::: esercizio Gates needed for one more digit [medio]
 You want to go from an error of $0.01$ to one of $0.001$ turns. Starting from $n$ runs with one gate each, compare two ways: increasing $n$, or using $U^{10}$. How many more gates, in proportion?
 >>> soluzione
 **More runs.** The error falls as $\tfrac1{\sqrt n}$: $100n$ runs are needed, a hundred times the gates.
@@ -209,7 +209,7 @@ You want to go from an error of $0.01$ to one of $0.001$ turns. Starting from $n
 **The condition.** The circuit is ten times longer, and the machine must stay coherent for all that time.
 :::
 
-::: esercizio A control that loses its phase [medio]
+::: esercizio Effect of the loss of coherence [medio]
 During the test the control is disturbed, and with probability $q$ its phase becomes random. What is $P(0)$? With $q=0.2$ and $\varphi=0$, which phase would someone unaware of the fault deduce?
 >>> soluzione
 **The average.** With a random phase $P(0)=\tfrac12$. In all $P(0)=(1-q)\tfrac{1+\cos2\pi\varphi}2+\tfrac q2=\tfrac12\bigl(1+(1-q)\cos2\pi\varphi\bigr)$.
@@ -219,7 +219,7 @@ During the test the control is disturbed, and with probability $q$ its phase bec
 **The remedy.** Using sine and cosine together, the noise shortens the hand and leaves its direction right.
 :::
 
-::: esercizio The trace of a circuit [avanzato]
+::: esercizio Estimate of the trace of a circuit [avanzato]
 The target is a register of $n$ qubits in a randomly chosen configuration, different at each run. Prove that the Hadamard test gives on average $\tfrac12\bigl(1+\operatorname{Re}\tfrac{\operatorname{tr}U}{2^n}\bigr)$, where $\operatorname{tr}U$ is the sum of the numbers on the diagonal.
 >>> soluzione
 **One configuration.** With target $\ket x$ the probability is $\tfrac12\bigl(1+\operatorname{Re}U_{xx}\bigr)$, because $\langle x|U|x\rangle$ is the number on the diagonal at place $x$.
@@ -231,21 +231,21 @@ The target is a register of $n$ qubits in a randomly chosen configuration, diffe
 
 ## Did you get it? {#domande}
 
-::: domanda Why the control is needed
+::: domanda Need for the controlled gate
 Applying $U$ directly to $\ket u$, without control, the phase stays hidden. What changes with the control?
 ( ) The controlled gate turns by twice the angle. | The angle is the same, and it appears elsewhere.
 ( ) The control measures the target without disturbing it. | Nobody measures the target.
 (x) The gate acts in one branch only, and the phase becomes a difference between the two branches. | A difference of phase can be turned into a probability.
 :::
 
-::: domanda The quarter turn
+::: domanda Determination of the sign of the sine
 What is the purpose of repeating the test with an $S^\dagger$ before the last $H$?
 (x) To tell $\varphi$ from $1-\varphi$. | The second test reads the sine, which changes sign.
 ( ) To reduce the statistical error. | That falls by increasing the runs.
 ( ) To correct the phase of the gate. | The gate stays the same.
 :::
 
-::: domanda The gate repeated
+::: domanda Ambiguity introduced by the powers
 With $U^8$ the test says that $8\varphi$ has fractional part $0.4$. What is $\varphi$?
 ( ) $3.2$. | A phase lies between $0$ and $1$ turn.
 ( ) $0.05$. | It is one of the possibilities.

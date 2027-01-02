@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A billion additions in zero seconds
+::: problema Elimination of a useless loop
 To find out how fast her computer is, a student writes a loop that does a billion additions and measures the time. The stopwatch says $0.000$ seconds. She tries again with ten billion: $0.000$. The computer is good, and none is that good. She adds a line that prints the sum, and suddenly a reasonable time appears. What happened to her loop?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Seven lines, how many are left?
+::: previsione Simplification of a code fragment
 The stretch of code is: `hour = 60 * 60`, `a = x * hour`, `b = hour * x`, `t = b * 2`, `c = t + 0`, `trial = a - b`, `y = a + c`. Afterwards only `y` is needed. Applying all the possible improvements, how many operations are left?
 ( ) Six: only `trial` is removed.
 ( ) Five.
@@ -74,7 +74,7 @@ To **reuse** a computation two conditions are needed: since the first time none 
 
 In **loops** improvements pay more. A computation that gives the same value at every turn is taken outside, and goes from a thousand times to one.
 
-::: approfondimento Who reads the small print
+::: approfondimento Frances Allen and optimisation
 The theory of these passes was born at IBM in the nineteen-sixties, largely thanks to Frances Allen, who together with John Cocke described a program as a graph of stretches without jumps, on which information flows forwards or backwards. In $2006$ she was the first woman to receive the Turing award. The dark side lies in the rules of the languages. In C adding $1$ to the largest integer is forbidden, and the compiler has the right to assume it does not happen: a check written as `if (x + 1 > x)` can become "always true" and vanish. With decimal-point numbers $(a+b)+c$ and $a+(b+c)$ may differ, and an honest compiler leaves them in the written order, unless someone asks it, with an option, to prefer speed.
 :::
 
@@ -88,7 +88,7 @@ The theory of these passes was born at IBM in the nineteen-sixties, largely than
 
 ## Worked examples {#esempi}
 
-::: esempio Taking out of a loop
+::: esempio Loop-invariant code motion
 The loop, repeated $n=1000$ times, contains: `k = w * h`, `t = i * 4`, `s = s + k + t`. The names `w` and `h` never change inside the loop.
 
 **Before.** Four operations per turn, two products and two sums: $4000$.
@@ -159,21 +159,21 @@ Of six lines one remains. `t` was zero, and knowing it made two sums useless; `t
 
 ## Common mistakes {#errori}
 
-::: errore Improving by hand what the compiler can already do
+::: errore Superfluous manual optimisation
 Writing `x + x` in place of `x * 2` makes the code less clear and the program identical. The things a compiler cannot do are others: choosing a better [algorithm](unit:costo-degli-algoritmi-1), or knowing that some data are already sorted.
 :::
 
-::: errore Measuring a computation whose result nobody uses
+::: errore Measurement of an unused result
 It is the loop of a billion additions. An honest measurement uses the result, for example by printing it, and starts from data the compiler cannot know in advance.
 :::
 
-::: errore Reusing a computation without looking at what has changed
+::: errore Reuse of a changed expression
 Two equal texts have the same value only if between one and the other the names have stayed still. If in between there is a call to an unknown function, the compiler must suppose that it has touched everything it can reach.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The live names, from the bottom [base]
+::: esercizio Liveness analysis [base]
 Lines: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. At the bottom `y` is needed. Compute the names live before every line and say which line can be removed.
 >>> soluzione
 **From the bottom.** After the last: $\{y\}$. Before `y = b + 2`: $\{b\}$. The line of `c` writes a name that is dead there: it is removed, and the live names stay $\{b\}$.
@@ -181,7 +181,7 @@ Lines: `a = x + 1`, `b = a * x`, `c = a - 3`, `y = b + 2`. At the bottom `y` is 
 **The others.** Before `b = a * x`: $\{a,x\}$. Before `a = x + 1`: $\{x\}$, the only input.
 :::
 
-::: esercizio What is left [base]
+::: esercizio Code after five passes [base]
 Simplify with the five passes: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a - b`, `y = d + n`, if afterwards only `y` is needed.
 >>> soluzione
 **The numbers.** `k` is $8$, so `a = n * 8`, and `b` repeats the same computation: `b = a`.
@@ -189,7 +189,7 @@ Simplify with the five passes: `k = 4 * 2`, `a = n * k`, `b = n * 8`, `d = a - b
 **The algebra.** `d = a - a` is $0$, `y = 0 + n` is `n`. The other lines are dead: `y = n` remains, without any operation.
 :::
 
-::: esercizio The order of the passes [medio]
+::: esercizio Dependence on the order of the passes [medio]
 Lines: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) If dead code is removed first, how many lines vanish? (b) Find an order in which a single line is left at the end. (c) Why do compilers repeat the same passes several times?
 >>> soluzione
 **(a)** None: `a` is read by `c`, `c` by `y`. They are all live.
@@ -199,7 +199,7 @@ Lines: `a = b + 0`, `c = a * 1`, `y = c + c`. (a) If dead code is removed first,
 **(c)** Every pass creates opportunities for the others: algebra created copies, the propagated copies created dead code. An order good for all programs is not known, and one repeats as long as it pays.
 :::
 
-::: esercizio Lawful or not [medio]
+::: esercizio Admissible transformations [medio]
 May the compiler replace: (a) `x / 5 * 5` with `x`, for integers; (b) `f(3) + f(3)` with `2 * f(3)`; (c) `(a + 0.1) - a` with `0.1`? Answer with a counterexample, or with the condition needed.
 >>> soluzione
 **(a)** No: integer division throws away the remainder, and with $x=7$ we get $5$.
@@ -209,7 +209,7 @@ May the compiler replace: (a) `x / 5 * 5` with `x`, for integers; (b) `f(3) + f(
 **(c)** No. With $a=10^{17}$ the sum is rounded to $a$, and the result is $0$. For the machine's numbers the brackets matter.
 :::
 
-::: esercizio Live in a loop [avanzato]
+::: esercizio Liveness in the presence of a loop [avanzato]
 The loop is: `while i < n:` with inside `t = s + i`, `s = t`, `i = i + 1`; afterwards `s` is needed. (a) Why is a single pass from the bottom insufficient? (b) Compute the live names at the start of the loop by repeating until nothing changes. (c) Prove that the repetition always ends.
 >>> soluzione
 **(a)** After the last line of the body we go back to the condition: to know what is live at the bottom we need to know what is live at the top, which is computed later.
@@ -221,21 +221,21 @@ The loop is: `while i < n:` with inside `t = s + i`, `s = t`, `i = i + 1`; after
 
 ## Did you get it? {#domande}
 
-::: domanda From the bottom or from the top
+::: domanda Direction of liveness analysis
 Why are live names computed from the bottom?
 ( ) Because this way fewer lines are run. | Here the text is read, without running anything.
 ( ) Because the last lines are more important. | They all count the same.
 (x) Because they depend on who will read them later. | The information comes from the future of the program.
 :::
 
-::: domanda The vanished loop
+::: domanda Observable effect of a print
 Why did adding a print make the computing time reappear?
 (x) Because the result has become live. | The compiler can no longer remove those who compute it.
 ( ) Because printing switches the improvements off. | They all stay on, and find less to do.
 ( ) Because printing is very slow. | A single line costs a few microseconds.
 :::
 
-::: domanda An identical line
+::: domanda Condition for reusing an expression
 `a = x * y` appears twice, and in between there is `y = y + 1`. Can the first result be reused?
 ( ) Yes, the text is identical. | What counts is the value, and `y` has changed.
 (x) No: an input has been rewritten. | The same text now denotes another number.

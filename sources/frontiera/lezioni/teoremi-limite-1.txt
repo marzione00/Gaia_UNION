@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Mille voci per un paese ¦ A thousand voices for a country
+::: problema Margine d'errore di un sondaggio ¦ Margin of error of a poll
 Un sondaggio intervista mille persone e annuncia che il $52\%$ è favorevole a una proposta, con un errore di tre punti. Gli abitanti sono cinquanta milioni. Come può un campione di uno su cinquantamila dire qualcosa di serio? E da dove viene quel tre?
 @ A survey interviews a thousand people and announces that $52\%$ are in favour of a proposal, with an error of three points. The inhabitants are fifty million. How can a sample of one in fifty thousand say anything serious? And where does that three come from?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ One extremely powerful voice can cover a thousand others. If single observations can be enormous, the mean stays at the mercy of the largest.
 
 # esperimento
-::: previsione Dimezzare l'errore ¦ Halving the error
+::: previsione Numerosità per dimezzare l'errore ¦ Sample size to halve the error
 Con mille intervistati l'errore è di circa tre punti. Quante persone servono per scendere a un punto e mezzo?
 @ With a thousand people interviewed the error is about three points. How many people are needed to get down to one and a half?
 ( ) $1500$.
@@ -88,7 +88,7 @@ Ogni risposta è una variabile che vale uno per «favorevole» e zero altrimenti
 @ | $10\,000$ | $1$ point |
 Per una quota piccola, per esempio il $5\%$, la deviazione di una risposta scende a $\sqrt{0{,}05\cdot 0{,}95}\approx 0{,}22$ e l'errore assoluto è minore. In proporzione al valore cercato, però, l'errore è più grande: con mille persone un $5\%$ si conosce entro $1{,}4$ punti, cioè con un'incertezza di oltre un quarto.
 @ For a small share, for example $5\%$, the standard deviation of one answer drops to $\sqrt{0.05\cdot 0.95}\approx 0.22$ and the absolute error is smaller. In proportion to the value sought, however, the error is larger: with a thousand people a $5\%$ is known within $1.4$ points, that is with an uncertainty of over a quarter.
-::: approfondimento La moneta senza rimorsi ¦ The coin without remorse
+::: approfondimento Fallacia del giocatore ¦ Gambler's fallacy
 Dopo una serie di teste molti si aspettano più croci, perché «alla fine i conti devono tornare». I conti tornano nella proporzione, e la differenza fra teste e croci cresce. Dopo cento lanci lo scarto tipico è di dieci, dopo diecimila è di cento, dopo un milione è di mille. In percentuale però quegli scarti sono il dieci, l'uno, un decimo di punto. La moneta raggiunge la metà diluendo il vantaggio iniziale in un numero sempre più grande di lanci, senza mai restituirlo. John Kerrich, prigioniero in Danimarca durante la seconda guerra mondiale, lanciò una moneta diecimila volte per passare il tempo: ottenne $5067$ teste, $67$ più della metà, uno scarto del tutto ordinario.
 @ After a run of heads many people expect more tails, because “in the end the accounts must balance”. The accounts balance in the proportion, while the difference between heads and tails grows. After a hundred tosses the typical gap is ten, after ten thousand it is a hundred, after a million it is a thousand. As a percentage, however, those gaps are ten points, one point, a tenth of a point. The coin reaches one half by diluting the initial advantage in an ever larger number of tosses, without ever giving it back. John Kerrich, a prisoner in Denmark during the Second World War, tossed a coin ten thousand times to pass the time: he obtained $5067$ heads, $67$ more than half, an entirely ordinary gap.
 :::
@@ -100,7 +100,7 @@ Dopo una serie di teste molti si aspettano più croci, perché «alla fine i con
 @ **Why independence is needed.** If all the observations have pairwise correlation $\rho>0$, $\operatorname{Var}(\bar X_n)=\tfrac{\sigma^2}n+\tfrac{n-1}n\rho\sigma^2$. The second term stays about $\rho\sigma^2$ for any $n$: the common part of the error survives the averaging. $\square$
 
 # esempi
-::: esempio Un sondaggio in bilico ¦ A survey on the edge
+::: esempio Esito incerto di un sondaggio ¦ Uncertain outcome of a poll
 Su $1000$ persone $520$ sono favorevoli. Si può dire che la maggioranza del paese lo è?
 @ Out of $1000$ people $520$ are in favour. Can we say that the majority of the country is?
 **La deviazione.** Se il paese fosse esattamente diviso, la quota avrebbe deviazione $\tfrac{0{,}5}{\sqrt{1000}}\approx 0{,}0158$.
@@ -110,7 +110,7 @@ Su $1000$ persone $520$ sono favorevoli. Si può dire che la maggioranza del pae
 **La lettura.** In un paese diviso a metà un risultato di almeno $520$ capita circa una volta su dieci. È un indizio, ancora debole. Con $4000$ persone e la stessa percentuale la distanza sarebbe di $2{,}5$ deviazioni.
 @ **The reading.** In a country split in half a result of at least $520$ happens about one time in ten. It is a clue, still a weak one. With $4000$ people and the same percentage the distance would be $2.5$ standard deviations.
 :::
-::: esempio Cento pesate ¦ A hundred weighings
+::: esempio Precisione della media di cento pesate ¦ Precision of the mean of a hundred weighings
 Una bilancia ha un errore casuale di deviazione $5$ grammi. Quante pesate indipendenti servono perché la media abbia deviazione $0{,}5$? E se la bilancia fosse starata di due grammi?
 @ A scale has a random error of standard deviation $5$ grams. How many independent weighings are needed for the mean to have standard deviation $0.5$? And if the scale were out of calibration by two grams?
 **Le pesate.** $\tfrac5{\sqrt n}=0{,}5$ dà $n=100$.
@@ -120,7 +120,7 @@ Una bilancia ha un errore casuale di deviazione $5$ grammi. Quante pesate indipe
 **La distinzione.** L'errore casuale si riduce ripetendo, quello sistematico confrontando con un campione noto.
 @ **The distinction.** Random error is reduced by repeating, systematic error by comparing with a known standard.
 :::
-::: esempio Il casinò e il giocatore ¦ The casino and the player
+::: esempio Rischio del casinò e del giocatore ¦ Risk of the casino and of the player
 Alla roulette ogni euro sul rosso rende in media $-0{,}027$, con deviazione circa $1$. Confrontare cento puntate con un milione.
 @ At roulette every euro on red returns $-0.027$ on average, with standard deviation about $1$. Compare a hundred bets with a million.
 **Cento.** Media $-2{,}7$ euro, deviazione $10$: si finisce in guadagno circa due volte su cinque.
@@ -132,21 +132,21 @@ Alla roulette ogni euro sul rosso rende in media $-0{,}027$, con deviazione circ
 :::
 
 # errori
-::: errore Pensare che i piccoli campioni si comportino come i grandi ¦ Thinking that small samples behave like large ones
+::: errore Legge dei piccoli numeri ¦ Law of small numbers
 In un ospedale con dieci nascite al giorno i giorni con almeno sette maschi sono molti di più che in uno con cento nascite e almeno settanta maschi. Le percentuali estreme vengono quasi sempre dai gruppi piccoli.
 @ In a hospital with ten births a day the days with at least seven boys are far more numerous than in one with a hundred births and at least seventy boys. Extreme percentages almost always come from small groups.
 :::
-::: errore Aspettarsi una compensazione ¦ Expecting a compensation
+::: errore Compensazione attesa dagli esiti futuri ¦ Compensation expected from future outcomes
 Il caso futuro ignora quello passato. La media si ferma perché le osservazioni nuove sono tante, e le vecchie pesano sempre meno.
 @ Future chance ignores past chance. The mean settles because the new observations are many, and the old ones weigh less and less.
 :::
-::: errore Credere che un campione enorme corregga una scelta sbagliata ¦ Believing that a huge sample corrects a bad choice
+::: errore Campione grande e selezione distorta ¦ Large sample and biased selection
 La formula vale se ogni persona ha la stessa probabilità di essere scelta. Un milione di risposte volontarie su un sito descrive chi frequenta quel sito e ha voglia di rispondere.
 @ The formula holds if every person has the same probability of being chosen. A million voluntary answers on a website describe those who visit that site and feel like answering.
 :::
 
 # esercizi
-::: esercizio Quante persone ¦ How many people [base]
+::: esercizio Numerosità per un margine assegnato ¦ Sample size for a given margin [base]
 Quante persone bisogna intervistare per un errore di due punti, a due deviazioni standard, nel caso peggiore $p=\tfrac12$?
 @ How many people must be interviewed for an error of two points, at two standard deviations, in the worst case $p=\tfrac12$?
 >>> soluzione
@@ -156,7 +156,7 @@ Quante persone bisogna intervistare per un errore di due punti, a due deviazioni
 **Il numero.** $\sqrt n=50$, $n=2500$.
 @ **The number.** $\sqrt n=50$, $n=2500$.
 :::
-::: esercizio Trentasei dadi ¦ Thirty-six dice [base]
+::: esercizio Media di trentasei dadi ¦ Mean of thirty-six dice [base]
 Si lanciano $36$ dadi. Media e deviazione standard del punteggio medio? In quale intervallo cade circa il $95\%$ delle volte?
 @ Thirty-six dice are thrown. What are the mean and standard deviation of the average score? In what interval does it fall about $95\%$ of the time?
 >>> soluzione
@@ -169,7 +169,7 @@ Si lanciano $36$ dadi. Media e deviazione standard del punteggio medio? In quale
 **L'intervallo.** $3{,}5\pm 0{,}57$: fra $2{,}93$ e $4{,}07$.
 @ **The interval.** $3.5\pm 0.57$: between $2.93$ and $4.07$.
 :::
-::: esercizio I due ospedali ¦ The two hospitals [medio]
+::: esercizio Variabilità e numero di nascite ¦ Variability and number of births [medio]
 Un ospedale ha $15$ nascite al giorno, un altro $45$. In quale sono più frequenti i giorni con oltre il $60\%$ di maschi? Confronta le deviazioni standard delle quote.
 @ One hospital has $15$ births a day, another $45$. In which are days with more than $60\%$ boys more frequent? Compare the standard deviations of the shares.
 >>> soluzione
@@ -182,7 +182,7 @@ Un ospedale ha $15$ nascite al giorno, un altro $45$. In quale sono più frequen
 **La risposta.** Nel piccolo. Il quesito, di Kahneman e Tversky, inganna la maggior parte di chi lo legge per la prima volta.
 @ **The answer.** In the small one. The question, by Kahneman and Tversky, misleads most people who read it for the first time.
 :::
-::: esercizio Differenza e proporzione ¦ Difference and proportion [medio]
+::: esercizio Scarto assoluto e scarto relativo ¦ Absolute and relative deviation [medio]
 Dopo $n$ lanci di una moneta equa sia $D$ il numero di teste meno quello di croci. Trova la deviazione standard di $D$ e di $\tfrac Dn$, e calcolale per $n=10\,000$.
 @ After $n$ tosses of a fair coin let $D$ be the number of heads minus that of tails. Find the standard deviation of $D$ and of $\tfrac Dn$, and calculate them for $n=10\,000$.
 >>> soluzione
@@ -195,7 +195,7 @@ Dopo $n$ lanci di una moneta equa sia $D$ il numero di teste meno quello di croc
 **I numeri.** $100$ e $0{,}01$.
 @ **The numbers.** $100$ and $0.01$.
 :::
-::: esercizio Errori con una parte in comune ¦ Errors with a common part [avanzato]
+::: esercizio Errori con una componente comune ¦ Errors with a common component [avanzato]
 Cento osservatori stimano una quantità. Ogni errore è la somma di una parte comune, di deviazione $1$, e di una personale, di deviazione $3$, tutte indipendenti. Quanto vale la deviazione della media? A quale valore tende con infiniti osservatori?
 @ A hundred observers estimate a quantity. Every error is the sum of a common part, of standard deviation $1$, and a personal one, of standard deviation $3$, all independent. What is the standard deviation of the mean? What value does it tend to with infinitely many observers?
 >>> soluzione
@@ -213,7 +213,7 @@ Cento osservatori stimano una quantità. Ogni errore è la somma di una parte co
 :::
 
 # domande
-::: domanda Il paese più grande ¦ The larger country
+::: domanda Indipendenza dalla dimensione della popolazione ¦ Independence of the population size
 Lo stesso sondaggio su $1000$ persone si fa in un paese di un milione di abitanti e in uno di cento milioni. L'errore:
 @ The same survey of $1000$ people is made in a country of one million inhabitants and in one of a hundred million. The error:
 ( ) È cento volte più grande nel secondo. | La popolazione è assente dalla formula: conta il numero degli intervistati.
@@ -223,7 +223,7 @@ Lo stesso sondaggio su $1000$ persone si fa in un paese di un milione di abitant
 ( ) È dieci volte più grande nel secondo. | La radice riguarda la grandezza del campione.
 @ Is ten times larger in the second. | The square root concerns the size of the sample.
 :::
-::: domanda Nove volte i dati ¦ Nine times the data
+::: domanda Deviazione standard con nove volte i dati ¦ Standard deviation with nine times the data
 Si raccolgono nove volte più misure indipendenti. La deviazione della media:
 @ Nine times as many independent measurements are collected. The standard deviation of the mean:
 ( ) Si divide per nove. | Così accadrebbe se gli errori si annullassero perfettamente.
@@ -233,7 +233,7 @@ Si raccolgono nove volte più misure indipendenti. La deviazione della media:
 (x) Si divide per tre. | $\tfrac{\sigma}{\sqrt{9n}}=\tfrac13\cdot\tfrac{\sigma}{\sqrt n}$.
 @ Is divided by three. | $\tfrac{\sigma}{\sqrt{9n}}=\tfrac13\cdot\tfrac{\sigma}{\sqrt n}$.
 :::
-::: domanda La scuola migliore ¦ The best school
+::: domanda Classifiche di gruppi piccoli ¦ Rankings of small groups
 Le scuole con i risultati medi più alti di una regione sono quasi tutte piccole. Anche quelle con i più bassi. La spiegazione più semplice?
 @ The schools with the highest mean results in a region are almost all small. So are those with the lowest. The simplest explanation?
 (x) Nelle scuole piccole la media oscilla di più. | La deviazione della media è $\tfrac{\sigma}{\sqrt n}$: con pochi alunni gli estremi sono frequenti.

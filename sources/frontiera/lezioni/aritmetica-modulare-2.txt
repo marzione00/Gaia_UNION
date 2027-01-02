@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un litro con due recipienti ¦ One litre with two containers
+::: problema Problema dei recipienti e identità di Bézout ¦ Water-jug problem and Bézout's identity
 Si hanno un recipiente da $7$ litri e uno da $5$, senza tacche, e una fontana. Si può ottenere esattamente $1$ litro? E con recipienti da $6$ e da $4$?
 @ We have a $7$-litre container and a $5$-litre one, without marks, and a fountain. Can we obtain exactly $1$ litre? And with containers of $6$ and $4$?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ With arbitrary sides, for example $1$ and $\sqrt2$, the laying would go on forever. The algorithm terminates because it works with integers.
 
 # esperimento
-::: previsione Quanti passi ¦ How many steps
+::: previsione Numero di passi dell'algoritmo di Euclide ¦ Number of steps of Euclid's algorithm
 Due numeri di $20$ cifre. Quante divisioni servono, al massimo, per trovare il massimo comune divisore con il metodo di Euclide?
 @ Two numbers of $20$ digits. How many divisions are needed, at most, to find the greatest common divisor by Euclid's method?
 ( ) Circa $10^{10}$.
@@ -91,7 +91,7 @@ Quando $\operatorname{MCD}(a,n)=d>1$ l'equazione $ax\equiv b\pmod n$ ha due dest
 @ When $\gcd(a,n)=d>1$ the equation $ax\equiv b\pmod n$ has two destinies. If $d$ does not divide $b$ there are zero solutions. If $d$ divides $b$, divide everything by $d$, modulus included, and find $d$ solutions modulo $n$. For example $6x\equiv4\pmod{10}$ becomes $3x\equiv2\pmod5$, with solution $x\equiv4$: modulo $10$ they are $4$ and $9$.
 Se $n=p$ è primo, tutti i numeri da $1$ a $p-1$ sono invertibili. In $\mathbb Z_p$ si divide per qualunque elemento diverso da zero, come fra le frazioni. È un **campo**, e su di esso valgono i metodi dell'algebra lineare. In $\mathbb Z_{12}$ si dividono soltanto $1,5,7,11$.
 @ If $n=p$ is prime, all the numbers from $1$ to $p-1$ are invertible. In $\mathbb Z_p$ we can divide by any element other than zero, as among fractions. It is a **field**, and on it the methods of linear algebra hold. In $\mathbb Z_{12}$ we can divide only by $1,5,7,11$.
-::: approfondimento L'unicità della scomposizione ¦ The uniqueness of factorisation
+::: approfondimento Unicità della fattorizzazione ¦ Uniqueness of factorisation
 Che $60=2^2\cdot3\cdot5$ si possa scrivere in un modo soltanto sembra evidente, perché lo si è imparato presto. È invece un teorema, e la sua dimostrazione passa per l'identità di Bézout. Il punto è questo: se un primo $p$ divide un prodotto $ab$, divide $a$ oppure $b$. Per capire che serve una ragione basta un mondo in cui è falso. Si prendano soltanto i numeri pari, $2,4,6,8,\dots$, e si chiamino «primi» quelli che sono fuori dalla portata di un prodotto di due pari: $2,6,10,14,18,30,\dots$ Allora $180=6\cdot30=10\cdot18$, due scomposizioni in «primi» diversi. Fra i pari manca il numero $1$, manca Bézout, e con essi l'unicità. Nell'Ottocento la scoperta che l'unicità fallisce in certi sistemi di numeri fermò alcuni tentativi di dimostrare l'ultimo teorema di Fermat, e portò alla nascita dell'algebra moderna.
 @ That $60=2^2\cdot3\cdot5$ can be written in one way only seems evident, because we learnt it early. It is instead a theorem, and its proof passes through Bézout's identity. The point is this: if a prime $p$ divides a product $ab$, it divides $a$ or $b$. To understand that a reason is needed, a world where it is false is enough. Take only the even numbers, $2,4,6,8,\dots$, and call "prime" those out of reach of a product of two even numbers: $2,6,10,14,18,30,\dots$ Then $180=6\cdot30=10\cdot18$, two factorisations into different "primes". Among the even numbers $1$ is missing, Bézout is missing, and with them uniqueness. In the nineteenth century the discovery that uniqueness fails in certain number systems stopped some attempts to prove Fermat's last theorem, and led to the birth of modern algebra.
 :::
@@ -107,7 +107,7 @@ Che $60=2^2\cdot3\cdot5$ si possa scrivere in un modo soltanto sembra evidente, 
 @ **A prime dividing a product.** Let $p\mid ab$ and suppose $p$ does not divide $a$. Then $\gcd(a,p)=1$, and $ax+py=1$. Multiplying by $b$: $abx+pby=b$, and $p$ divides both terms, hence $b$. $\square$
 
 # esempi
-::: esempio Tutti i passi, per 240 e 46 ¦ All the steps, for 240 and 46
+::: esempio Algoritmo di Euclide esteso ¦ Extended Euclidean algorithm
 Trovare $d=\operatorname{MCD}(240,46)$ e scriverlo come combinazione.
 @ Find $d=\gcd(240,46)$ and write it as a combination.
 **Le divisioni.** $240=5\cdot46+10$; $46=4\cdot10+6$; $10=1\cdot6+4$; $6=1\cdot4+2$; $4=2\cdot2+0$. Quindi $d=2$.
@@ -117,7 +117,7 @@ Trovare $d=\operatorname{MCD}(240,46)$ e scriverlo come combinazione.
 **Si finisce.** $=2\cdot46-9(240-5\cdot46)=47\cdot46-9\cdot240$. Controllo: $2162-2160=2$.
 @ **The end.** $=2\cdot46-9(240-5\cdot46)=47\cdot46-9\cdot240$. Check: $2162-2160=2$.
 :::
-::: esempio Una congruenza da risolvere ¦ A congruence to solve
+::: esempio Soluzione di una congruenza lineare ¦ Solution of a linear congruence
 $17x\equiv10\pmod{43}$.
 @ $17x\equiv10\pmod{43}$.
 **L'inverso.** Dalla lettura, $17^{-1}\equiv38$. Controllo: $17\cdot38=646=15\cdot43+1$.
@@ -127,7 +127,7 @@ $17x\equiv10\pmod{43}$.
 **La verifica.** $17\cdot36=612=14\cdot43+10$.
 @ **The check.** $17\cdot36=612=14\cdot43+10$.
 :::
-::: esempio Monete da combinare ¦ Coins to combine
+::: esempio Importi ottenibili con due gettoni ¦ Amounts obtainable with two tokens
 Un distributore accetta soltanto gettoni da $15$ e da $21$, e dà il resto con gli stessi gettoni. Quali importi si possono pagare esattamente?
 @ A machine accepts only tokens of $15$ and $21$, and gives change with the same tokens. Which amounts can be paid exactly?
 **Il divisore.** $\operatorname{MCD}(15,21)=3$: ogni importo è un multiplo di $3$.
@@ -167,21 +167,21 @@ Da Python $3.8$ in poi `pow(a, -1, n)` dà l'inverso, e solleva un errore quando
 @ From Python $3.8$ on `pow(a, -1, n)` gives the inverse, and raises an error when it does not exist. Modulo $12$ every invertible element is its own inverse.
 
 # errori
-::: errore Dividere il numero e dimenticare il modulo ¦ Dividing the number and forgetting the modulus
+::: errore Divisione senza ridurre il modulo ¦ Division without reducing the modulus
 Da $6x\equiv4\pmod{10}$ si passa a $3x\equiv2\pmod5$. Scrivere $3x\equiv2\pmod{10}$ perde la soluzione $x=9$.
 @ From $6x\equiv4\pmod{10}$ we pass to $3x\equiv2\pmod5$. Writing $3x\equiv2\pmod{10}$ loses the solution $x=9$.
 :::
-::: errore Cercare l'inverso scomponendo in fattori ¦ Looking for the inverse by factoring
+::: errore Inverso cercato con la fattorizzazione ¦ Inverse sought by factorisation
 Il massimo comune divisore si trova anche dalle scomposizioni, e per numeri grandi è una strada chiusa: scomporre è difficile, Euclide è rapido. La crittografia vive di questa differenza.
 @ The greatest common divisor can also be found from the factorisations, and for large numbers it is a closed road: factoring is hard, Euclid is fast. Cryptography lives on this difference.
 :::
-::: errore Credere che la combinazione sia unica ¦ Believing that the combination is unique
+::: errore Unicità attribuita ai coefficienti di Bézout ¦ Uniqueness attributed to the Bézout coefficients
 $1=3\cdot5-2\cdot7$ e anche $1=-4\cdot5+3\cdot7$. Si può sempre aggiungere $7$ al primo coefficiente e togliere $5$ dal secondo. Unico è l'inverso modulo $7$: $3\equiv-4$.
 @ $1=3\cdot5-2\cdot7$ and also $1=-4\cdot5+3\cdot7$. We can always add $7$ to the first coefficient and take $5$ from the second. What is unique is the inverse modulo $7$: $3\equiv-4$.
 :::
 
 # esercizi
-::: esercizio Divisori comuni ¦ Common divisors [base]
+::: esercizio Massimo comune divisore e coefficienti ¦ Greatest common divisor and coefficients [base]
 Con l'algoritmo di Euclide trova $\operatorname{MCD}(1071,462)$ e $\operatorname{MCD}(97,35)$.
 @ With Euclid's algorithm find $\gcd(1071,462)$ and $\gcd(97,35)$.
 >>> soluzione
@@ -191,7 +191,7 @@ Con l'algoritmo di Euclide trova $\operatorname{MCD}(1071,462)$ e $\operatorname
 **Il secondo.** Resti $27,8,3,2,1$: sono primi fra loro.
 @ **The second.** Remainders $27,8,3,2,1$: they are coprime.
 :::
-::: esercizio Tabella degli inversi ¦ Table of inverses [base]
+::: esercizio Inversi modulo sette e modulo otto ¦ Inverses modulo seven and modulo eight [base]
 Trova l'inverso di ogni elemento diverso da zero modulo $7$. Poi risolvi $3x\equiv5\pmod7$.
 @ Find the inverse of every non-zero element modulo $7$. Then solve $3x\equiv5\pmod7$.
 >>> soluzione
@@ -201,7 +201,7 @@ Trova l'inverso di ogni elemento diverso da zero modulo $7$. Poi risolvi $3x\equ
 **L'equazione.** $x\equiv5\cdot5=25\equiv4$. Controllo: $3\cdot4=12\equiv5$.
 @ **The equation.** $x\equiv5\cdot5=25\equiv4$. Check: $3\cdot4=12\equiv5$.
 :::
-::: esercizio Con e senza soluzioni ¦ With and without solutions [medio]
+::: esercizio Numero di soluzioni di una congruenza ¦ Number of solutions of a congruence [medio]
 Quante soluzioni hanno, modulo il numero indicato: $4x\equiv6\pmod{14}$; $4x\equiv5\pmod{14}$; $15x\equiv9\pmod{24}$?
 @ How many solutions do these have, modulo the number indicated: $4x\equiv6\pmod{14}$; $4x\equiv5\pmod{14}$; $15x\equiv9\pmod{24}$?
 >>> soluzione
@@ -214,7 +214,7 @@ Quante soluzioni hanno, modulo il numero indicato: $4x\equiv6\pmod{14}$; $4x\equ
 **La terza.** $d=3$: $5x\equiv3\pmod8$, inverso di $5$ è $5$, $x\equiv15\equiv7$. Tre soluzioni: $7,15,23$.
 @ **The third.** $d=3$: $5x\equiv3\pmod8$, the inverse of $5$ is $5$, $x\equiv15\equiv7$. Three solutions: $7,15,23$.
 :::
-::: esercizio Una cassa di arance ¦ A crate of oranges [medio]
+::: esercizio Equazione diofantea con soluzioni positive ¦ Diophantine equation with positive solutions [medio]
 Si vendono arance in sacchi da $12$ e da $17$. Un negozio ne ha ordinate $200$ in tutto. Quanti sacchi di ciascun tipo?
 @ Oranges are sold in bags of $12$ and of $17$. A shop has ordered $200$ in all. How many bags of each type?
 >>> soluzione
@@ -227,7 +227,7 @@ Si vendono arance in sacchi da $12$ e da $17$. Un negozio ne ha ordinate $200$ i
 **I sacchi.** $y=4$ dà $12x=132$, $x=11$. Con $y=16$ le arance sarebbero già $272$: soluzione unica.
 @ **The bags.** $y=4$ gives $12x=132$, $x=11$. With $y=16$ the oranges would already be $272$: unique solution.
 :::
-::: esercizio Il caso peggiore ¦ The worst case [avanzato]
+::: esercizio Teorema di Lamé ¦ Lamé's theorem [avanzato]
 Dimostra che se Euclide, partendo da $a>b$, fa $k$ divisioni, allora $b\ge F_{k+1}$, dove $F_1=F_2=1$ sono i numeri di Fibonacci. Che cosa ne segue per il numero di passi?
 @ Prove that if Euclid, starting from $a>b$, makes $k$ divisions, then $b\ge F_{k+1}$, where $F_1=F_2=1$ are the Fibonacci numbers. What follows for the number of steps?
 >>> soluzione
@@ -245,7 +245,7 @@ Dimostra che se Euclide, partendo da $a>b$, fa $k$ divisioni, allora $b\ge F_{k+
 :::
 
 # domande
-::: domanda Chi ha un inverso ¦ Who has an inverse
+::: domanda Elementi invertibili modulo $30$ ¦ Invertible elements modulo $30$
 Quale di questi numeri ha un inverso modulo $30$?
 @ Which of these numbers has an inverse modulo $30$?
 ( ) $9$ | Ha in comune con $30$ il fattore $3$.
@@ -255,7 +255,7 @@ Quale di questi numeri ha un inverso modulo $30$?
 ( ) $25$ | Ha in comune il fattore $5$.
 @ $25$ | It shares the factor $5$.
 :::
-::: domanda Leggere Bézout ¦ Reading Bézout
+::: domanda Inverso dall'identità di Bézout ¦ Inverse from Bézout's identity
 Si sa che $4\cdot25-9\cdot11=1$. Qual è l'inverso di $11$ modulo $25$?
 @ We know that $4\cdot25-9\cdot11=1$. What is the inverse of $11$ modulo $25$?
 ( ) $9$ | Il segno conta: $11\cdot9=99\equiv-1$.
@@ -265,7 +265,7 @@ Si sa che $4\cdot25-9\cdot11=1$. Qual è l'inverso di $11$ modulo $25$?
 (x) $16$ | $-9\equiv16$, e $11\cdot16=176=7\cdot25+1$.
 @ $16$ | $-9\equiv16$, and $11\cdot16=176=7\cdot25+1$.
 :::
-::: domanda Semplificare ¦ Cancelling
+::: domanda Cancellazione di un fattore coprimo ¦ Cancellation of a coprime factor
 Da $5x\equiv5y\pmod{12}$ si può concludere $x\equiv y\pmod{12}$?
 @ From $5x\equiv5y\pmod{12}$ can we conclude $x\equiv y\pmod{12}$?
 (x) Sì, perché $5$ e $12$ sono primi fra loro. | Si moltiplica per l'inverso di $5$, che è $5$.

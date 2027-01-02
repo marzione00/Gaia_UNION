@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un allievo mediocre, cento volte ¦ A mediocre pupil, a hundred times
+::: problema Combinazione di modelli deboli ¦ Combination of weak models
 Un albero con una domanda sola sa fare pochissimo: divide i dati in due e risponde con due numeri. Una foresta di alberi così resta debole, perché la media di risposte rozze è rozza. Si può costruire un modello eccellente usando soltanto pezzi mediocri?
 @ A tree with a single question can do very little: it divides the data into two and answers with two numbers. A forest of such trees stays weak, because the mean of rough answers is rough. Can we build an excellent model using only mediocre pieces?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The marble removed is lost. A tree, instead, may correct the previous ones in the opposite direction.
 
 # esperimento
-::: previsione Continuare all'infinito ¦ Going on forever
+::: previsione Sovradattamento nel boosting ¦ Overfitting in boosting
 Si sommano alberelli con una domanda, ognuno corretto di tre decimi. L'errore sui punti visti scende sempre. Che cosa fa quello sui trecento punti nuovi?
 @ We add small trees with one question, each taken at three tenths. The error on the points seen always falls. What does the one on the three hundred new points do?
 ( ) Scende sempre anche lui, come in una foresta.
@@ -95,7 +95,7 @@ Per una perdita $L(y,F)$ si adatta ogni albero a $-\tfrac{\partial L}{\partial F
 @ | too many trees | no harm | the noise is learned |
 | si calcola | in parallelo | un passo dopo l'altro |
 @ | calculated | in parallel | one step after another |
-::: approfondimento Una domanda di teoria, e i volti nelle fotocamere ¦ A question of theory, and faces in cameras
+::: approfondimento Dalla teoria di Kearns e Valiant ad AdaBoost ¦ From Kearns and Valiant's theory to AdaBoost
 Alla fine degli anni ottanta Michael Kearns e Leslie Valiant chiesero se un metodo appena migliore di una moneta si potesse trasformare in uno quanto si vuole preciso. Robert Schapire rispose di sì nel $1990$, con una costruzione che nessuno avrebbe usato in pratica. Con Yoav Freund, qualche anno dopo, ne trasse AdaBoost, che si scrive in dieci righe. Nel $2001$ Paul Viola e Michael Jones lo usarono per trovare i volti in un'immagine in tempo reale: è il riquadro che per anni è comparso sugli schermi delle fotocamere. Lo stesso anno Jerome Friedman lo rilesse come una discesa del gradiente.
 @ At the end of the eighties Michael Kearns and Leslie Valiant asked whether a method slightly better than a coin could be turned into one as precise as we like. Robert Schapire answered yes in $1990$, with a construction nobody would have used in practice. With Yoav Freund, a few years later, he drew AdaBoost from it, which can be written in ten lines. In $2001$ Paul Viola and Michael Jones used it to find faces in an image in real time: it is the frame that for years appeared on the screens of cameras. In the same year Jerome Friedman reread it as a gradient descent.
 :::
@@ -112,7 +112,7 @@ minore di $\lVert r\rVert^2$ per $0<\nu<2$, finché $h\ne0$. $\square$
 @ **AdaBoost evens out the wrongs.** After the update the total weight of the wrong data is $\varepsilon e^{\alpha}=\sqrt{\varepsilon(1-\varepsilon)}$, that of the right ones $(1-\varepsilon)e^{-\alpha}=\sqrt{\varepsilon(1-\varepsilon)}$. They are equal: for the next step the classifier just used is worth a coin. $\square$
 
 # esempi
-::: esempio Due passi a mano ¦ Two steps by hand
+::: esempio Due passi di boosting ¦ Two boosting steps
 Dati: $x=1,2,3,4$ e $y=1,2,6,7$. Si usa un alberello con una domanda. Che cosa resta dopo un passo con $\nu=1$? E con $\nu=0{,}5$?
 @ Data: $x=1,2,3,4$ and $y=1,2,6,7$. We use a small tree with one question. What is left after one step with $\nu=1$? And with $\nu=0.5$?
 **L'inizio.** $F_0=4$, residui $-3,-2,2,3$. Il taglio migliore è a $2{,}5$, con risposte $-2{,}5$ e $2{,}5$.
@@ -124,7 +124,7 @@ Dati: $x=1,2,3,4$ e $y=1,2,6,7$. Si usa un alberello con una domanda. Che cosa r
 **La lettura.** La formula della dimostrazione torna, con $\lVert h\rVert^2=25$.
 @ **The reading.** The formula of the proof works out, with $\lVert h\rVert^2=25$.
 :::
-::: esempio Pesi che si spostano ¦ Weights that shift
+::: esempio Aggiornamento dei pesi in AdaBoost ¦ Weight update in AdaBoost
 Dieci dati di peso $0{,}1$. Un classificatore ne sbaglia tre. Quanto vale il suo voto, e quali sono i pesi nuovi?
 @ Ten data of weight $0.1$. A classifier gets three wrong. What is its vote worth, and what are the new weights?
 **Il voto.** $\varepsilon=0{,}3$, $\alpha=\tfrac12\ln\tfrac{0{,}7}{0{,}3}\approx 0{,}424$.
@@ -134,7 +134,7 @@ Dieci dati di peso $0{,}1$. Un classificatore ne sbaglia tre. Quanto vale il suo
 **La lettura.** Tre dati su dieci ora valgono metà del totale.
 @ **The reading.** Three data out of ten are now worth half the total.
 :::
-::: esempio Foresta o spinta? ¦ Forest or boosting?
+::: esempio Scelta fra foresta e boosting ¦ Choice between forest and boosting
 Hai $500$ casi, molte misure inutili, poco tempo per provare impostazioni. Un collega ne ha $200\,000$ e una settimana di calcolo. Che cosa conviene a ciascuno?
 @ You have $500$ cases, many useless measurements, little time to try settings. A colleague has $200\,000$ and a week of computing. What suits each of you?
 **A te** una foresta: va bene quasi senza regolazioni e dà la prova gratuita dei casi fuori dal sacco.
@@ -185,21 +185,21 @@ La prima colonna di errori scende sempre, come dice la dimostrazione. La seconda
 @ The first column of errors always falls, as the proof says. The second has a minimum.
 
 # errori
-::: errore Aggiungere alberi per sicurezza ¦ Adding trees to be on the safe side
+::: errore Alberi aggiunti senza controllo ¦ Trees added without control
 In una foresta è innocuo. Nella spinta ogni albero in più lavora sui residui rimasti, che alla fine sono soltanto rumore. Ci si ferma quando l'errore sui dati di scelta smette di calare.
 @ In a forest it is harmless. In boosting every extra tree works on the residuals left, which in the end are only noise. We stop when the error on the choosing data stops falling.
 :::
-::: errore Alzare la quota per fare prima ¦ Raising the share to be quicker
+::: errore Tasso di apprendimento elevato ¦ High learning rate
 Con $\nu=1$ bastano pochi passi, e il risultato è di solito peggiore: ogni alberello decide da solo una parte troppo grande del modello.
 @ With $\nu=1$ a few steps are enough, and the result is usually worse: every small tree decides alone too large a part of the model.
 :::
-::: errore Ignorare le etichette sbagliate ¦ Ignoring the wrong labels
+::: errore Etichette errate ¦ Wrong labels
 Un dato con la classe scritta male resta sbagliato a ogni passo, e il suo peso cresce. Dopo molti passi il modello si dedica soprattutto a lui. Conviene guardare i dati più pesanti: spesso sono errori di trascrizione.
 @ A datum with its class written wrongly stays wrong at every step, and its weight grows. After many steps the model devotes itself mostly to it. It pays to look at the heaviest data: often they are transcription errors.
 :::
 
 # esercizi
-::: esercizio Un passo a mano ¦ One step by hand [base]
+::: esercizio Passo di boosting con tasso $0{,}5$ ¦ Boosting step with rate $0.5$ [base]
 Con $x=1,2,3,4$ e $y=2,4,9,13$, fai un passo con $\nu=0{,}5$ e un alberello. Quali sono le nuove previsioni?
 @ With $x=1,2,3,4$ and $y=2,4,9,13$, take one step with $\nu=0.5$ and a small tree. What are the new predictions?
 >>> soluzione
@@ -212,7 +212,7 @@ Con $x=1,2,3,4$ e $y=2,4,9,13$, fai un passo con $\nu=0{,}5$ e un alberello. Qua
 **Le previsioni.** $7\mp0{,}5\cdot4$: $5,5,9,9$.
 @ **The predictions.** $7\mp0.5\cdot4$: $5,5,9,9$.
 :::
-::: esercizio Quanti colpi ¦ How many blows [base]
+::: esercizio Passi per ridurre un residuo ¦ Steps to reduce a residual [base]
 Un dato è solo nella sua foglia a ogni passo e ha residuo $8$. Dopo quanti passi il residuo scende sotto $1$, con $\nu=0{,}1$? E con $\nu=0{,}3$?
 @ A datum is alone in its leaf at every step and has residual $8$. After how many steps does the residual fall below $1$, with $\nu=0.1$? And with $\nu=0.3$?
 >>> soluzione
@@ -222,7 +222,7 @@ Un dato è solo nella sua foglia a ogni passo e ha residuo $8$. Dopo quanti pass
 **I passi.** $8\cdot0{,}9^k<1$ per $k\ge20$; $8\cdot0{,}7^k<1$ per $k\ge6$.
 @ **The steps.** $8\cdot0.9^k<1$ for $k\ge20$; $8\cdot0.7^k<1$ for $k\ge6$.
 :::
-::: esercizio La quota più veloce ¦ The fastest share [medio]
+::: esercizio Tasso ottimale per un singolo passo ¦ Optimal rate for a single step [medio]
 Dalla formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ trova la quota che fa scendere di più l'errore in un passo. Che cosa accade con $\nu=2$, e con $\nu=2{,}5$? Perché allora si usa $0{,}1$?
 @ From the formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ find the share that lowers the error most in one step. What happens with $\nu=2$, and with $\nu=2.5$? Why then do we use $0.1$?
 >>> soluzione
@@ -235,7 +235,7 @@ Dalla formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ trova la quota che f
 **Il motivo.** La formula parla dei dati visti. Passi piccoli fanno partecipare molti alberi diversi, e la loro somma è più liscia sui dati nuovi.
 @ **The reason.** The formula speaks of the data seen. Small steps let many different trees take part, and their sum is smoother on new data.
 :::
-::: esercizio Altre perdite ¦ Other losses [medio]
+::: esercizio Gradiente di altre funzioni di perdita ¦ Gradient of other loss functions [medio]
 Trova ciò che ogni albero deve imparare con $L=|y-F|$, e con la sorpresa della logistica per $(y=1,p=0{,}9)$ e $(y=0,p=0{,}9)$. Quale perdita resiste meglio a un dato assurdo?
 @ Find what every tree must learn with $L=|y-F|$, and with the surprise of the logistic for $(y=1,p=0.9)$ and $(y=0,p=0.9)$. Which loss best resists an absurd datum?
 >>> soluzione
@@ -248,7 +248,7 @@ Trova ciò che ogni albero deve imparare con $L=|y-F|$, e con la sorpresa della 
 **L'assurdo.** Con i quadrati un dato lontanissimo dà un residuo enorme. Con il valore assoluto pesa quanto gli altri.
 @ **The absurd.** With squares a very distant datum gives an enormous residual. With the absolute value it weighs as much as the others.
 :::
-::: esercizio Quanto in fretta impara AdaBoost ¦ How fast AdaBoost learns [avanzato]
+::: esercizio Convergenza di AdaBoost ¦ Convergence of AdaBoost [avanzato]
 Ogni classificatore debole ha errore pesato $\varepsilon_t$. Si dimostra che l'errore finale sui dati visti è al massimo $\prod_t2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. Con $\varepsilon_t=0{,}3$ sempre e cento dati, dopo quanti passi l'errore è certamente zero? Spiega da dove viene il prodotto.
 @ Every weak classifier has weighted error $\varepsilon_t$. It can be shown that the final error on the data seen is at most $\prod_t2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. With $\varepsilon_t=0.3$ always and a hundred data, after how many steps is the error certainly zero? Explain where the product comes from.
 >>> soluzione
@@ -263,7 +263,7 @@ Ogni classificatore debole ha errore pesato $\varepsilon_t$. Si dimostra che l'e
 :::
 
 # domande
-::: domanda Dividere il lavoro ¦ Sharing out the work
+::: domanda Parallelismo di foreste e boosting ¦ Parallelism of forests and boosting
 Hai cento processori. Quale metodo si presta di più a usarli tutti, un albero ciascuno?
 @ You have a hundred processors. Which method lends itself best to using them all, one tree each?
 ( ) È uguale, il numero di alberi è lo stesso. | Conta l'ordine in cui servono, che nella spinta è obbligato.
@@ -273,7 +273,7 @@ Hai cento processori. Quale metodo si presta di più a usarli tutti, un albero c
 ( ) La spinta. | L'albero $t$ ha bisogno dei residui lasciati dall'albero $t-1$.
 @ Boosting. | Tree $t$ needs the residuals left by tree $t-1$.
 :::
-::: domanda Alberelli con una domanda ¦ Trees with one question
+::: domanda Limiti degli alberi con una suddivisione ¦ Limits of single-split trees
 Una spinta usa soltanto alberi con una domanda. Che cosa non può mai imparare?
 @ A boosting uses only trees with one question. What can it never learn?
 ( ) Una curva liscia. | Con molti gradini piccoli ci si avvicina quanto si vuole.
@@ -283,7 +283,7 @@ Una spinta usa soltanto alberi con una domanda. Che cosa non può mai imparare?
 (x) Una scacchiera, dove conta la combinazione di due misure. | La somma di funzioni di una misura alla volta la vede piatta.
 @ A chessboard, where the combination of two measurements counts. | A sum of functions of one measurement at a time sees it as flat.
 :::
-::: domanda Residui che sembrano rumore ¦ Residuals that look like noise
+::: domanda Residui privi di struttura ¦ Residuals without structure
 Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore sui dati di scelta è fermo da trenta passi. Che cosa fai?
 @ After eighty trees the residuals on the data seen look like pure noise, and the error on the choosing data has been still for thirty steps. What do you do?
 ( ) Continui fino a residui nulli. | Resterebbe da imparare il rumore, che nei dati nuovi sarà diverso.

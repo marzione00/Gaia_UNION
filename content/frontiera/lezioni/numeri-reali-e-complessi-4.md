@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un conto che sorprende
+::: problema Errore di arrotondamento in una somma
 In quasi tutti i linguaggi di programmazione `0.1 + 0.2 == 0.3` risponde «falso». Il calcolatore sbaglia? E se un conto così semplice dà un errore, come ci si può fidare di una previsione del tempo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Aggiungere uno a un numero enorme
+::: previsione Assorbimento di un addendo piccolo
 Con la doppia precisione usata da quasi tutti i programmi, quanto fa $(10^{16}+1)-10^{16}$?
 ( ) $1$
 (x) $0$
@@ -79,7 +79,7 @@ $$\parte{a}{3}+\parte{b}{4\,e^{i\pi/3}}=\parte{c}{6{,}08\,e^{i\,34{,}7°}}$$
 
 Derivare rispetto al tempo significa moltiplicare per $i\omega$, cioè girare di un quarto e allungare. Le equazioni di un circuito diventano così divisioni fra numeri complessi.
 
-::: approfondimento Un decimo di secondo
+::: approfondimento Accumulo di errori nel caso di Dhahran
 Nel febbraio 1991 una batteria antimissile a Dhahran mancò il bersaglio, e ventotto persone morirono. L'orologio del sistema contava decimi di secondo e li moltiplicava per $\tfrac1{10}$, tagliato a ventitré cifre binarie dopo la virgola. L'errore su ogni decimo era di $9{,}5\cdot 10^{-8}$ secondi. Dopo cento ore di funzionamento, tre milioni e seicentomila decimi, il ritardo era di $0{,}34$ secondi, e in quel tempo un missile percorre più di mezzo chilometro. L'inchiesta indicò anche l'altra metà della causa: una parte del programma era stata corretta e un'altra no, così i due errori avevano smesso di compensarsi. Nel conto finale un arrotondamento minuscolo, ripetuto senza che nessuno ne seguisse la somma, era diventato una distanza.
 :::
 
@@ -93,7 +93,7 @@ Nel febbraio 1991 una batteria antimissile a Dhahran mancò il bersaglio, e vent
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una radice che perde le cifre
+::: esempio Cancellazione numerica in un'equazione di secondo grado
 Risolvere $x^2-10^8x+1=0$ in doppia precisione.
 
 **La formula solita.** Le radici sono $\tfrac{10^8\pm\sqrt{10^{16}-4}}2$. La grande esce giusta, $10^8$. La piccola esce $7{,}45\cdot 10^{-9}$.
@@ -103,7 +103,7 @@ Risolvere $x^2-10^8x+1=0$ in doppia precisione.
 **Il rimedio.** Si calcola prima la radice grande, poi la piccola come $\tfrac1{x_1}$. Tutte le cifre sono giuste.
 :::
 
-::: esempio Due altoparlanti fuori passo
+::: esempio Somma di onde con i fasori
 Due onde della stessa frequenza hanno ampiezze $3$ e $4$, e la seconda è in anticipo di $60°$. Che cosa si sente?
 
 **I fasori.** $3+4\left(\tfrac12+i\tfrac{\sqrt3}2\right)=5+2\sqrt3\,i$.
@@ -113,7 +113,7 @@ Due onde della stessa frequenza hanno ampiezze $3$ e $4$, e la seconda è in ant
 **La fase.** $\arctan\tfrac{2\sqrt3}5\approx 34{,}7°$. Senza i complessi servono tre formule di addizione e un sistema.
 :::
 
-::: esempio Un filtro
+::: esempio Risposta di un filtro
 Un segnale di pulsazione $\omega$ attraversa un filtro che lo moltiplica per $\tfrac1{1+i\omega\tau}$, con $\tau=1$ ms. Che cosa accade a $\omega=1000$ e a $\omega=10\,000$ radianti al secondo?
 
 **La prima.** $\omega\tau=1$: $\tfrac1{1+i}$ ha modulo $\tfrac1{\sqrt2}\approx 0{,}71$ e angolo $-45°$.
@@ -150,21 +150,21 @@ x = 1e15  cifre giuste: fragile  0, stabile 16
 
 ## Gli errori tipici {#errori}
 
-::: errore Confrontare due numeri di macchina con l'uguale
+::: errore Uguaglianza esatta fra numeri di macchina
 Si chiede se sono vicini: `abs(a - b) <= 1e-9 * max(abs(a), abs(b))`. In Python c'è `math.isclose`. L'uguaglianza esatta va bene per gli interi.
 :::
 
-::: errore Tenere il denaro in virgola mobile
+::: errore Importi monetari in virgola mobile
 Dieci centesimi hanno infinite cifre in base due. Un milione di addebiti da $0{,}10$ euro, sommati in macchina, danno $100\,000{,}0000013$. I programmi contabili usano numeri interi di centesimi o numeri decimali.
 :::
 
-::: errore Sommare le ampiezze delle onde
+::: errore Somma diretta delle ampiezze
 Due onde di ampiezza $3$ e $4$ possono dare qualunque ampiezza fra $1$ e $7$. Si sommano le frecce, e la lunghezza dipende dall'angolo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quante cifre [base]
+::: esercizio Cifre decimali significative [base]
 Quante cifre decimali significative corrispondono a $53$ cifre binarie? E qual è il più grande $N$ per cui tutti gli interi fino a $N$ sono rappresentati esattamente?
 >>> soluzione
 **Le cifre.** $53\log_{10}2\approx 15{,}95$: quasi sedici.
@@ -172,7 +172,7 @@ Quante cifre decimali significative corrispondono a $53$ cifre binarie? E qual �
 **Gli interi.** $2^{53}=9\,007\,199\,254\,740\,992$. Il successivo cade fra due tacche.
 :::
 
-::: esercizio Tre fasori [base]
+::: esercizio Sistema trifase [base]
 Tre tensioni di ampiezza uguale hanno fasi $0°$, $120°$ e $240°$. Quanto vale la loro somma in ogni istante?
 >>> soluzione
 **I fasori.** Sono le tre radici cubiche dell'unità, moltiplicate per l'ampiezza: la somma è zero.
@@ -180,7 +180,7 @@ Tre tensioni di ampiezza uguale hanno fasi $0°$, $120°$ e $240°$. Quanto vale
 **L'uso.** È il motivo per cui una linea elettrica trifase equilibrata può fare a meno del filo di ritorno.
 :::
 
-::: esercizio Riscrivere per salvare le cifre [medio]
+::: esercizio Riformulazione contro la cancellazione [medio]
 Per $x=10^{-8}$ la formula $\tfrac{1-\cos x}{x^2}$ in doppia precisione dà $0$. Quanto vale davvero? Trova una forma stabile.
 >>> soluzione
 **Perché zero.** $\cos x=1-5\cdot 10^{-17}$, e la tacca più vicina sotto $1$ dista $1{,}1\cdot 10^{-16}$: il risultato viene arrotondato a $1$.
@@ -190,7 +190,7 @@ Per $x=10^{-8}$ la formula $\tfrac{1-\cos x}{x^2}$ in doppia precisione dà $0$.
 **Il valore.** Praticamente $\tfrac12$.
 :::
 
-::: esercizio Il passo migliore [medio]
+::: esercizio Passo ottimale per una derivata numerica [medio]
 Per stimare una derivata si usa $\tfrac{f(x+h)-f(x)}h$. L'errore della formula è circa $h$, quello di arrotondamento circa $\tfrac uh$ con $u=10^{-16}$. Quale $h$ conviene, e quante cifre si ottengono?
 >>> soluzione
 **L'equilibrio.** $h+\tfrac uh$ è minimo per $h=\sqrt u=10^{-8}$.
@@ -200,7 +200,7 @@ Per stimare una derivata si usa $\tfrac{f(x+h)-f(x)}h$. L'errore della formula �
 **La sorpresa.** Con $h=10^{-13}$ l'errore risale a un millesimo: un passo più piccolo peggiora il risultato.
 :::
 
-::: esercizio L'ordine di una somma [avanzato]
+::: esercizio Ordine degli addendi ed errore [avanzato]
 Si sommano $n$ numeri positivi in macchina. Dimostra che, a parità di numeri, conviene partire dai più piccoli, e spiega il ruolo della somma a coppie.
 >>> soluzione
 **L'errore di un passo.** Ogni somma parziale $s_k$ viene arrotondata con errore al più $u\,s_k$. In totale, trascurando i termini in $u^2$, al più $u(s_2+s_3+\dots+s_n)$.
@@ -212,21 +212,21 @@ Si sommano $n$ numeri positivi in macchina. Dimostra che, a parità di numeri, c
 
 ## Hai capito? {#domande}
 
-::: domanda Perché un decimo è scomodo
+::: domanda Frazioni rappresentabili in base due
 Perché $0{,}1$ è arrotondato in macchina e $0{,}375$ no?
 ( ) Perché $0{,}375$ ha più cifre. | Contano le cifre in base due.
 (x) Perché $0{,}375=\tfrac38$ ha per denominatore una potenza di due. | $0{,}1=\tfrac1{10}$ in base due è periodico.
 ( ) Perché $0{,}1$ è troppo piccolo. | Numeri molto più piccoli, come $2^{-100}$, sono esatti.
 :::
 
-::: domanda Dove si perdono le cifre
+::: domanda Operazioni a rischio di cancellazione
 Quale operazione può distruggere quasi tutte le cifre giuste in un colpo?
 ( ) Moltiplicare due numeri molto grandi. | L'errore relativo di un prodotto è circa la somma dei due: resta piccolo.
 ( ) Dividere per un numero molto piccolo. | Anche in un quoziente gli errori relativi si sommano soltanto.
 (x) Sottrarre due numeri quasi uguali. | Le cifre comuni spariscono, e l'errore resta della grandezza di prima.
 :::
 
-::: domanda La derivata di un'onda
+::: domanda Derivata di un fasore
 Un'onda ha fasore $Z$. Il fasore della sua derivata è:
 (x) $i\omega Z$ | Derivando $e^{i\omega t}$ esce il fattore $i\omega$: un quarto di giro in anticipo, ampiezza per $\omega$.
 ( ) $\omega Z$ | Manca il cambio di fase: il coseno diventa meno seno.

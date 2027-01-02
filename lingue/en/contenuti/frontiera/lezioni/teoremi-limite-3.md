@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three hundred trials without a failure
+::: problema Tests without failures
 A part has passed three hundred tests out of three hundred. The maker writes “probability of failure: zero”. Which statement would be correct? And how many tests are needed to declare one failure in ten thousand?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Zero out of three hundred
+::: previsione Rule of three
 Three hundred tests, no failures. What probability of failure is still compatible with this result, if we accept being wrong at most one time in twenty?
 ( ) Only zero.
 ( ) Up to $\tfrac1{300}$.
@@ -79,7 +79,7 @@ For counts there is a useful adjustment. A variable that takes whole values has 
 
 Before collecting the data it is therefore best to take three steps. We establish what error is acceptable for the decision to be made. We estimate $\sigma$, with a small trial or with the worst case. We calculate $n$, and ask whether it can be reached. If it is too large, it is better to know at once: we can accept a larger error, reduce the variability of the measurements, or give up without wasting time.
 
-::: approfondimento What ninety-five per cent means
+::: approfondimento Interpretation of confidence
 A calculated interval, for example between $0.49$ and $0.55$, either contains the true value or does not. The $95\%$ describes the procedure: applied to many samples, it hits nineteen times out of twenty. Saying “there is a $95\%$ probability that the value lies here” requires one more step, assigning a probability to the possible values before seeing the data, as in the station on Bayes' theorem. With many data and no strong initial opinion the two readings give almost equal numbers. With few data they can part a great deal, and it is best to declare which one is being used.
 :::
 
@@ -93,7 +93,7 @@ A calculated interval, for example between $0.49$ and $0.55$, either contains th
 
 ## Worked examples {#esempi}
 
-::: esempio Sixty heads out of a hundred
+::: esempio Continuity correction
 With a fair coin, how likely is it to get at least $60$ heads in $100$ tosses?
 
 **The simple bell.** Mean $50$, standard deviation $5$: $z=2$, and $1-\Phi(2)\approx 0.0228$.
@@ -103,7 +103,7 @@ With a fair coin, how likely is it to get at least $60$ heads in $100$ tosses?
 **The exact value.** $0.0284$, adding up the binomial. Half a point of care has reduced the error twentyfold.
 :::
 
-::: esempio Two versions of a page
+::: esempio Comparison of two proportions
 Version A of a page is seen by $10\,000$ people and $300$ buy; B by another $10\,000$ and $340$ buy. Is B better?
 
 **The difference.** $0.034-0.030=0.004$.
@@ -115,7 +115,7 @@ Version A of a page is seen by $10\,000$ people and $300$ buy; B by another $10\
 **How many were needed.** To bring that difference to $1.96$ standard deviations, about $15\,000$ visits per version. This calculation should have been made beforehand.
 :::
 
-::: esempio Twelve days of traffic
+::: esempio Interval for a mean time
 In $144$ intervals the mean response time is $20$ ms, with standard deviation $6$ ms. Confidence interval at $95\%$ and at $99\%$?
 
 **The standard deviation of the mean.** $\tfrac6{12}=0.5$ ms.
@@ -152,21 +152,21 @@ With $p=0.02$ and a hundred trials the net claims $95$ and catches $87$: the exp
 
 ## Common mistakes {#errori}
 
-::: errore Reading the interval as the spread of the data
+::: errore Interval confused with the spread of the data
 $20\pm 0.98$ ms concerns the mean. The single times, with standard deviation $6$, go from about $8$ to $32$ ms.
 :::
 
-::: errore Stopping when the result pleases
+::: errore Early stopping of a trial
 Looking at the data every day and ending the trial as soon as the difference exceeds two standard deviations leads to false discoveries much more often than $5\%$. The number of observations is fixed beforehand, or we use methods designed for repeated checks.
 :::
 
-::: errore Using the bell with two or three events
+::: errore Normal approximation with few events
 If the events observed are few we use the binomial or Poisson directly. The computer adds up a hundred terms in an instant.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Fifteen hundred flights [base]
+::: esercizio Upper limit for a risk [base]
 A drone has completed $1500$ flights without accidents. What probability of an accident per flight can be excluded, with $95\%$ confidence?
 >>> soluzione
 **The rule.** $\tfrac3{1500}=0.002$.
@@ -174,7 +174,7 @@ A drone has completed $1500$ flights without accidents. What probability of an a
 **The reading.** Probabilities above two in a thousand are excluded. Daily use requires much more.
 :::
 
-::: esercizio The mean diameter [base]
+::: esercizio Sample size for a mean [base]
 The standard deviation of a process is $0.08$ mm. How many parts must be measured to estimate the mean diameter within $0.01$ mm at $95\%$? And at $99\%$?
 >>> soluzione
 **At 95%.** $\left(\tfrac{1.96\cdot 0.08}{0.01}\right)^2=15.68^2\approx 246$.
@@ -182,7 +182,7 @@ The standard deviation of a process is $0.08$ mm. How many parts must be measure
 **At 99%.** $\left(2.58\cdot 8\right)^2\approx 426$.
 :::
 
-::: esercizio Between forty-five and fifty-five [medio]
+::: esercizio Binomial approximated with and without correction [medio]
 With the bell, with and without the correction, calculate the probability of getting between $45$ and $55$ heads, ends included, in $100$ tosses. The exact value is $0.7287$.
 >>> soluzione
 **Without.** $z=\pm1$: $0.683$.
@@ -192,7 +192,7 @@ With the bell, with and without the correction, calculate the probability of get
 **The reason.** The two half bars at the ends are worth almost five hundredths.
 :::
 
-::: esercizio Before or after [medio]
+::: esercizio Sample size for comparing two treatments [medio]
 We want to find out whether a drug raises recovery from $50\%$ to $60\%$. With two groups of $n$ people, what $n$ makes the difference equal to $2.8$ standard deviations, the value generally used to have an $80\%$ probability of noticing it?
 >>> soluzione
 **The variance of the difference.** $\tfrac{0.25+0.24}n=\tfrac{0.49}n$.
@@ -202,7 +202,7 @@ We want to find out whether a drug raises recovery from $50\%$ to $60\%$. With t
 **The number.** $n\approx 385$ per group. For a difference of five points about four times as many would be needed.
 :::
 
-::: esercizio A thousand questions at once [avanzato]
+::: esercizio Simultaneous confidence [avanzato]
 A thousand proportions are estimated on the same $n$ data, and we want all of them to have an error below $0.05$ with probability at least $95\%$. With Hoeffding what must $n$ be? And for a single proportion?
 >>> soluzione
 **A single one.** $2e^{-2n\cdot 0.0025}\le 0.05$: $n\ge\tfrac{\ln 40}{0.005}\approx 738$.
@@ -214,21 +214,21 @@ A thousand proportions are estimated on the same $n$ data, and we want all of th
 
 ## Did you get it? {#domande}
 
-::: domanda Surer, same data
+::: domanda Width and confidence level
 With the same data we go from $95\%$ to $99\%$. The interval:
 (x) Widens. | $z$ goes from $1.96$ to $2.58$: certainty is paid for in precision.
 ( ) Narrows. | A narrower net would miss the target more often.
 ( ) Stays the same. | What stays the same is the centre.
 :::
 
-::: domanda The meaning of the net
+::: domanda Correct reading of an interval
 A $95\%$ interval is $[0.49,\,0.55]$. Which reading is correct?
 ( ) $95\%$ of the data lie between $0.49$ and $0.55$. | The interval concerns the mean; the data are much more spread out.
 ( ) The next sample will give a mean in that interval in $95\%$ of cases. | The next sample fluctuates too, around the true value and away from this centre.
 (x) The procedure used contains the true value in about $95$ samples out of $100$. | The percentage describes the reliability of the method.
 :::
 
-::: domanda Few events
+::: domanda Choice of the distribution for rare events
 Out of $50\,000$ people $4$ cases of a disease are observed. Why is the formula with the bell unreliable?
 ( ) The sample is too small. | The sample is huge; it is the events that are few.
 (x) The events are too few. | With four cases the distribution is asymmetric: Poisson is better.

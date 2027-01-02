@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro miliardi di indirizzi, una tabella piccola
+::: problema Aggregazione degli indirizzi
 Un router riceve un pacchetto diretto a `10.1.37.5` e ha pochi nanosecondi per decidere su quale delle sue linee spedirlo. Gli indirizzi possibili sono più di quattro miliardi. Una tabella con una riga per ciascuno sarebbe enorme, e andrebbe aggiornata ogni volta che qualcuno accende un telefono. Come se la cava con poche righe? E che cosa accade quando due di loro si contraddicono?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quale riga vince
+::: previsione Prefisso più lungo
 Una tabella ha quattro righe. `0.0.0.0/0` esce verso Internet, `10.0.0.0/8` verso la sede, `10.1.0.0/16` verso i laboratori, `10.1.32.0/20` verso le aule. Il numero dopo la barra dice quanti bit iniziali sono fissati. Dove va `10.1.200.9`?
 ( ) Verso Internet, che è la prima riga.
 ( ) Verso la sede.
@@ -81,7 +81,7 @@ Sia $c(x,v)$ il costo della linea fra $x$ e il vicino $v$, e $D_v(y)$ la distanz
 
 **Gli indirizzi sono finiti.** $2^{32}\approx4{,}3$ miliardi sono meno degli apparecchi collegati. Le case e gli uffici usano indirizzi privati, uguali in tutto il mondo, come `192.168.1.7`. Il router di casa li sostituisce in uscita con il proprio indirizzo pubblico, e ricorda in una tabella a chi restituire le risposte. La soluzione vera è **IPv6**, con $128$ bit.
 
-::: approfondimento Due ore senza YouTube
+::: approfondimento Interruzione di YouTube del 2008
 Fra organizzazioni diverse le reti si annunciano a vicenda: «chi cerca questi indirizzi passi da me». Il 24 febbraio 2008 un operatore pakistano ricevette l'ordine di oscurare YouTube nel paese. Annunciò ai propri router di possedere `208.65.153.0/24`, un pezzo degli indirizzi di YouTube, per farli finire nel nulla. L'annuncio sfuggì al suo fornitore, e da lì al resto del mondo. YouTube annunciava `208.65.152.0/22`, dieci bit liberi. La riga nuova ne fissava due di più, e la regola del prefisso più lungo fece il resto: in pochi minuti gran parte di Internet mandò in Pakistan chi cercava i filmati. I tecnici risposero con annunci ancora più precisi, `/25`, che vinsero a loro volta. Oggi molti annunci sono firmati, e chi li riceve può controllare se chi parla ha titolo per farlo.
 :::
 
@@ -93,7 +93,7 @@ Fra organizzazioni diverse le reti si annunciano a vicenda: «chi cerca questi i
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dividere una rete
+::: esempio Suddivisione di una rete
 Una scuola riceve `192.168.4.0/22`. Vuole quattro zone uguali: uffici, aule, laboratori, ospiti. Quali prefissi usa? Quanti indirizzi ha ciascuna?
 
 **Quanti bit in più.** Quattro zone si distinguono con due bit: $22+2=24$.
@@ -103,7 +103,7 @@ Una scuola riceve `192.168.4.0/22`. Vuole quattro zone uguali: uffici, aule, lab
 **Quanti.** $2^8=256$ ciascuna. Il primo indica la rete e l'ultimo serve per parlare a tutti insieme: agli apparecchi ne restano $254$. All'esterno la scuola continua ad apparire con la sola riga `/22`.
 :::
 
-::: esempio Tre router che si parlano
+::: esempio Algoritmo a vettore di distanze
 $A$ e $B$ sono uniti da una linea di costo $1$, $B$ e $C$ da una di costo $2$, $A$ e $C$ da una di costo $7$. Segui gli scambi e trova la tabella di $A$.
 
 **All'inizio.** $A$ conosce i suoi vicini: $D_A(B)=1$, $D_A(C)=7$.
@@ -154,21 +154,21 @@ Nella seconda riga si rivede la storia: prima YouTube, poi il Pakistan con un `/
 
 ## Gli errori tipici {#errori}
 
-::: errore Dare la precedenza alla prima riga
+::: errore Precedenza attribuita alla prima riga
 In molti elenchi di regole vince la prima che si applica. Nelle tabelle di instradamento vince la più precisa, ovunque si trovi. Spostare le righe lascia tutto uguale.
 :::
 
-::: errore Leggere i confini in base dieci
+::: errore Confini di rete letti in base dieci
 `10.1.32.0/20` finisce a `10.1.47.255`, e i numeri tondi ingannano. Conviene scrivere in base due il numero in cui cade il confine: $32=0010\,0000$, quattro bit fissati e quattro liberi, da $32$ a $47$.
 :::
 
-::: errore Pensare che andata e ritorno facciano la stessa strada
+::: errore Simmetria attribuita ai percorsi
 Ogni router sceglie per conto suo, in base alla destinazione. La risposta parte verso un'altra destinazione, e può attraversare paesi diversi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare gli indirizzi [base]
+::: esercizio Ampiezza di un blocco di indirizzi [base]
 Quanti indirizzi contiene `172.16.0.0/12`? Qual è l'ultimo? E a quale rete `/26` appartiene `192.168.1.77`?
 >>> soluzione
 **Il primo.** $2^{20}=1\,048\,576$. I bit liberi sono gli ultimi quattro del secondo numero e tutti i seguenti: si arriva a `172.31.255.255`.
@@ -176,7 +176,7 @@ Quanti indirizzi contiene `172.16.0.0/12`? Qual è l'ultimo? E a quale rete `/26
 **Il secondo.** Un `/26` ha $64$ indirizzi. $77=64+13$: la rete è `192.168.1.64/26`.
 :::
 
-::: esercizio Seguire una tabella [base]
+::: esercizio Scelta della riga di instradamento [base]
 Righe: `0.0.0.0/0` → uscita $1$; `130.192.0.0/16` → $2$; `130.192.16.0/20` → $3$; `130.192.17.0/24` → $4$. Dove vanno `130.192.17.200`, `130.192.30.1`, `130.192.32.1`, `131.0.0.1`?
 >>> soluzione
 **La zona `/20`.** Va da `130.192.16.0` a `130.192.31.255`.
@@ -184,7 +184,7 @@ Righe: `0.0.0.0/0` → uscita $1$; `130.192.0.0/16` → $2$; `130.192.16.0/20` �
 **Le uscite.** $4$; $3$; $2$, perché $32$ è fuori dalla zona; $1$.
 :::
 
-::: esercizio Riassumere quattro reti [medio]
+::: esercizio Riassunto di quattro reti [medio]
 Un router raggiunge dalla stessa uscita `10.4.8.0/24`, `10.4.9.0/24`, `10.4.10.0/24`, `10.4.11.0/24`. Con quale riga sola le annuncia? E se le reti fossero $9$, $10$, $11$ e $12$?
 >>> soluzione
 **In base due.** $8,9,10,11=000010xx$: gli ultimi due bit prendono tutti i valori. La riga è `10.4.8.0/22`.
@@ -192,7 +192,7 @@ Un router raggiunge dalla stessa uscita `10.4.8.0/24`, `10.4.9.0/24`, `10.4.10.0
 **L'altro caso.** $9=00001001$, $10$ e $11=0000101x$, $12=00001100$. Un prefisso che le contenga tutte è `10.4.8.0/21`, da $8$ a $15$, e prometterebbe anche reti altrui. Con precisione servono tre righe: `10.4.9.0/24`, `10.4.10.0/23`, `10.4.12.0/24`.
 :::
 
-::: esercizio Una sola casa per molti [medio]
+::: esercizio Traduzione degli indirizzi di rete [medio]
 Il router di casa ha un indirizzo pubblico solo. Due computer, `192.168.1.5` e `192.168.1.6`, aprono la stessa pagina, tutti e due dalla porta $50\,000$. Come fa il router a distinguere le risposte? Quante connessioni può reggere verso lo stesso server? Perché da fuori è difficile raggiungere un computer di casa?
 >>> soluzione
 **La tabella.** Assegna a ciascuna connessione una porta diversa del proprio indirizzo, e annota la corrispondenza. La risposta arriva a quella porta, e il router la traduce all'indietro.
@@ -202,7 +202,7 @@ Il router di casa ha un indirizzo pubblico solo. Due computer, `192.168.1.5` e `
 **Da fuori.** Un pacchetto che arriva senza essere una risposta è privo di riga corrispondente, e il router lo scarta.
 :::
 
-::: esercizio Le cattive notizie viaggiano piano [avanzato]
+::: esercizio Conteggio all'infinito [avanzato]
 $A$, $B$, $C$ stanno in fila, con linee di costo $1$. $D_B(A)=1$ e $D_C(A)=2$. La linea fra $A$ e $B$ si rompe. Segui gli scambi: che cosa calcola $B$? Perché le distanze crescono di uno alla volta? Proponi un rimedio.
 >>> soluzione
 **Il primo passo.** $B$ perde $A$ e ascolta $C$, che dichiara $2$: calcola $D_B(A)=1+2=3$. Ignora che la strada di $C$ passava da $B$ stesso.
@@ -214,21 +214,21 @@ $A$, $B$, $C$ stanno in fila, con linee di costo $1$. $D_B(A)=1$ e $D_C(A)=2$. L
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa sa un router
+::: domanda Contenuto di una tabella di instradamento
 Che cosa contiene la riga della tabella che un router usa per spedire un pacchetto?
 (x) Un prefisso e la linea su cui uscire. | Il resto lo deciderà il router seguente.
 ( ) L'elenco dei router fino alla meta. | Quel percorso nessuno lo scrive: ognuno decide un passo.
 ( ) L'indirizzo esatto di ogni computer raggiungibile. | Sarebbero miliardi; bastano le zone.
 :::
 
-::: domanda Due righe adatte
+::: domanda Scelta fra due prefissi
 Un indirizzo è contenuto in un `/8` e in un `/24`. Quale riga si usa?
 (x) Il `/24`. | Fissa più bit, quindi descrive una zona più piccola.
 ( ) Quella aggiunta per ultima. | L'ordine è indifferente.
 ( ) Il `/8`, che copre più indirizzi. | È la regola generale, valida quando manca un'eccezione.
 :::
 
-::: domanda A che serve il contatore
+::: domanda Funzione del tempo di vita
 Ogni router toglie uno a un contatore nella busta, e a zero butta il pacchetto. Che cosa si vuole evitare?
 ( ) Che i pacchetti facciano strade troppo costose. | I costi si gestiscono nelle tabelle.
 (x) Che un pacchetto giri per sempre in un anello. | Durante un guasto due tabelle possono rimandarselo.

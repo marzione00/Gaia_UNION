@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quattro tipi di clienti ¦ Four types of customers
+::: problema Verifica di una segmentazione di clienti ¦ Checking a customer segmentation
 Un consulente presenta quattro tipi di clienti, ognuno con un nome e un colore. I dati erano una nuvola sola, senza alcuna divisione. Il metodo gliene ha dati quattro perché quattro ne aveva chiesti. Come si poteva accorgersene prima della riunione?
 @ A consultant presents four types of customers, each with a name and a colour. The data were a single cloud, without any division. The method gave four because four had been asked for. How could this have been noticed before the meeting?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The Pleiades have a physical explanation: they were born together. That, in the end, is what convinces.
 
 # esperimento
-::: previsione Lasciare decidere all'inerzia ¦ Letting the inertia decide
+::: previsione Inerzia e numero di gruppi ¦ Inertia and number of clusters
 Su una nuvola di ottanta punti provi da uno a ottanta gruppi e tieni il numero con l'inerzia più bassa. Quale vince?
 @ On a cloud of eighty points you try from one to eighty groups and keep the number with the lowest inertia. Which wins?
 ( ) Il numero vero.
@@ -86,7 +86,7 @@ Sulle tre nuvole i due metodi concordano. Su quella unica lo scarto risponde **u
 @ **With the bells** there is one more road. The likelihood rises with the number of bells, and every parameter is paid for: the criterion $\mathrm{BIC}=p\ln n-2\ln L$, with $p$ parameters, is to be made as small as possible.
 **L'accordo fra due divisioni.** Si contano le coppie di punti su cui sono d'accordo, insieme in entrambe o separati in entrambe, e si toglie ciò che farebbe la sorte. L'indice vale $1$ se coincidono e in media $0$ se una è casuale. Serve in due modi: per confrontare i gruppi con etichette note, e per misurare la **stabilità**, rifacendo il raggruppamento su sottocampioni.
 @ **The agreement between two divisions.** We count the pairs of points on which they agree, together in both or apart in both, and take away what chance would do. The index is $1$ if they coincide and on average $0$ if one is random. It is useful in two ways: to compare the groups with known labels, and to measure **stability**, by redoing the clustering on subsamples.
-::: approfondimento Quanti tipi di cellule in un corpo ¦ How many kinds of cells in a body
+::: approfondimento Tipi cellulari e raggruppamento ¦ Cell types and clustering
 Oggi si può leggere quali geni sono accesi in ogni singola cella, per centinaia di migliaia di cellule. Raggruppandole si scoprono tipi cellulari mai descritti. Nel $2018$ due gruppi di ricerca trovarono così, nelle vie respiratorie, una cellula rara: meno di una su cento, ricchissima del gene che si guasta nella fibrosi cistica. Cambiando il numero di gruppi sarebbe rimasta nascosta dentro un tipo più comune. Per crederci servirono altre prove: colorarla al microscopio, trovarla in laboratori diversi, vedere che cosa succede quando manca.
 @ Today we can read which genes are switched on in every single cell, for hundreds of thousands of cells. By clustering them cell types never described before are discovered. In $2018$ two research groups found in this way, in the airways, a rare cell: less than one in a hundred, very rich in the gene that fails in cystic fibrosis. With a different number of groups it would have stayed hidden inside a commoner type. To believe it other evidence was needed: staining it under the microscope, finding it in different laboratories, seeing what happens when it is missing.
 :::
@@ -103,7 +103,7 @@ che vale $1$ se $I=A=B$ e zero quando $I$ è quello atteso dalla sorte. $\square
 @ which is $1$ if $I=A=B$ and zero when $I$ is what chance expects. $\square$
 
 # esempi
-::: esempio Una sagoma a mano ¦ A silhouette by hand
+::: esempio Calcolo della silhouette ¦ Computation of the silhouette
 Gruppi $\{1,2,3\}$ e $\{8,10\}$. Trova la sagoma di $3$ e quella di $8$.
 @ Groups $\{1,2,3\}$ and $\{8,10\}$. Find the silhouette of $3$ and that of $8$.
 **Il $3$.** $a=\tfrac{2+1}2=1{,}5$, $b=\tfrac{5+7}2=6$: $s=\tfrac{4{,}5}6=0{,}75$.
@@ -113,7 +113,7 @@ Gruppi $\{1,2,3\}$ e $\{8,10\}$. Trova la sagoma di $3$ e quella di $8$.
 **La lettura.** Entrambi stanno bene dove sono. Un valore di $0{,}2$ li direbbe di confine.
 @ **The reading.** Both are well where they are. A value of $0.2$ would call them borderline.
 :::
-::: esempio Quante specie di petali ¦ How many species of petals
+::: esempio Scelta con il criterio BIC ¦ Choice by the BIC criterion
 Alle cento larghezze senza nome si adattano una, due, tre campane. Le verosimiglianze, in logaritmo, sono $-55{,}77$, $-47{,}97$, $-45{,}08$. Quante ne consiglia il BIC?
 @ To the hundred widths without a name we fit one, two, three bells. The likelihoods, in logarithm, are $-55.77$, $-47.97$, $-45.08$. How many does the BIC advise?
 **I parametri.** $2$, $5$, $8$: due per campana, più le quote.
@@ -123,7 +123,7 @@ Alle cento larghezze senza nome si adattano una, due, tre campane. Le verosimigl
 **La lettura.** Vince due, che è la verità, e vince di poco. Con cinquanta fiori invece di cento la risposta potrebbe essere una.
 @ **The reading.** Two wins, which is the truth, and it wins narrowly. With fifty flowers instead of a hundred the answer could be one.
 :::
-::: esempio Quando sbagliano tutti ¦ When they are all wrong
+::: esempio Errore comune a più criteri ¦ Error common to several criteria
 Una nuvola larga di novanta punti ha accanto due nuvolette fitte di quattordici. La sagoma consiglia $2$ gruppi, lo scarto dal caso $7$. Perché?
 @ A wide cloud of ninety points has beside it two dense little clouds of fourteen. The silhouette advises $2$ groups, the gap from chance $7$. Why?
 **La causa comune.** Entrambi giudicano divisioni fatte con le $k$ medie, che tagliano la nuvola larga e non trovano mai la terna giusta.
@@ -169,21 +169,21 @@ Le colonne vanno da uno a cinque gruppi. Nella prima riga il salto è al tre. Ne
 @ The columns go from one to five groups. In the first row the jump is at three. In the second no number leaves the first behind: the cloud is one.
 
 # errori
-::: errore Provare criteri finché uno dà ragione ¦ Trying criteria until one agrees
+::: errore Criterio scelto in base al risultato ¦ Criterion chosen according to the result
 Ne esistono decine, e su dati dubbi consigliano numeri diversi. Si sceglie prima quale usare, e si racconta anche il disaccordo.
 @ There are dozens, and on doubtful data they advise different numbers. We choose beforehand which to use, and report the disagreement too.
 :::
-::: errore Prendere la stabilità per una prova ¦ Taking stability as proof
+::: errore Stabilità scambiata per prova ¦ Stability mistaken for proof
 Tagliare una nuvola allungata a metà è un risultato stabilissimo, e i gruppi restano inventati. Un risultato instabile va scartato; uno stabile va ancora difeso.
 @ Cutting an elongated cloud in half is a very stable result, and the groups are still invented. An unstable result must be discarded; a stable one still has to be defended.
 :::
-::: errore Cercare il numero vero quando ne serve uno utile ¦ Looking for the true number when a useful one is needed
+::: errore Numero vero e numero utile di gruppi ¦ True number and useful number of clusters
 Per ridurre i colori di un'immagine, o dividere la città in zone di consegna, conta il costo. Con otto furgoni i gruppi sono otto.
 @ To reduce the colours of an image, or divide the city into delivery zones, what counts is the cost. With eight vans the groups are eight.
 :::
 
 # esercizi
-::: esercizio Leggere una curva ¦ Reading a curve [base]
+::: esercizio Interpretazione della curva delle inerzie ¦ Interpretation of the inertia curve [base]
 Le inerzie da uno a sei gruppi sono $900$, $420$, $130$, $112$, $98$, $87$. Dove sta il gomito? Quanto scende in proporzione a ogni passo?
 @ The inertias from one to six groups are $900$, $420$, $130$, $112$, $98$, $87$. Where is the elbow? How much does it fall in proportion at every step?
 >>> soluzione
@@ -193,7 +193,7 @@ Le inerzie da uno a sei gruppi sono $900$, $420$, $130$, $112$, $98$, $87$. Dove
 **Il gomito** è a tre: fin lì ogni gruppo in più dimezza l'inerzia o fa meglio, poi ne toglie poco più di un decimo.
 @ **The elbow** is at three: up to there every extra group halves the inertia or does better, then it takes away little more than a tenth.
 :::
-::: esercizio Una sagoma negativa ¦ A negative silhouette [base]
+::: esercizio Silhouette negativa ¦ Negative silhouette [base]
 Gruppi $\{0,1,6\}$ e $\{7,8\}$. Trova la sagoma di $6$. Che cosa suggerisce?
 @ Groups $\{0,1,6\}$ and $\{7,8\}$. Find the silhouette of $6$. What does it suggest?
 >>> soluzione
@@ -203,7 +203,7 @@ Gruppi $\{0,1,6\}$ e $\{7,8\}$. Trova la sagoma di $6$. Che cosa suggerisce?
 **Il suggerimento.** Il $6$ starebbe molto meglio con $7$ e $8$.
 @ **The suggestion.** The $6$ would be much better with $7$ and $8$.
 :::
-::: esercizio L'accordo, corretto ¦ The agreement, corrected [medio]
+::: esercizio Indice di Rand corretto ¦ Adjusted Rand index [medio]
 Sei punti: la prima divisione è $(a,a,a,b,b,b)$, la seconda $(c,c,d,d,d,d)$. Conta le coppie insieme in entrambe, e calcola l'indice corretto per la sorte.
 @ Six points: the first division is $(a,a,a,b,b,b)$, the second $(c,c,d,d,d,d)$. Count the pairs together in both, and calculate the index corrected for chance.
 >>> soluzione
@@ -216,7 +216,7 @@ Sei punti: la prima divisione è $(a,a,a,b,b,b)$, la seconda $(c,c,d,d,d,d)$. Co
 **La lettura.** Un punto solo cambia posto, e con sei punti l'accordo scende molto.
 @ **The reading.** A single point changes place, and with six points the agreement falls a lot.
 :::
-::: esercizio La discesa del caso ¦ The fall of chance [medio]
+::: esercizio Statistica gap su dati uniformi ¦ Gap statistic on uniform data [medio]
 Punti uniformi in un quadrato: di quanto cala $\ln W_k$ passando da $k$ a $2k$? E con dieci misure indipendenti? Perché il gomito si vede peggio con molte misure?
 @ Uniform points in a square: how much does $\ln W_k$ fall going from $k$ to $2k$? And with ten independent measurements? Why is the elbow harder to see with many measurements?
 >>> soluzione
@@ -229,7 +229,7 @@ Punti uniformi in un quadrato: di quanto cala $\ln W_k$ passando da $k$ a $2k$? 
 **Il gomito.** In molte dimensioni la curva è quasi piatta e i punti sono tutti quasi equidistanti: una divisione vera sposta poco l'inerzia.
 @ **The elbow.** In many dimensions the curve is almost flat and the points are all almost equidistant: a real division moves the inertia little.
 :::
-::: esercizio Quando conviene una campana in più ¦ When one more bell pays [avanzato]
+::: esercizio Costo di una componente aggiuntiva ¦ Cost of an additional component [avanzato]
 Aggiungere una campana su una retta costa tre parametri. Con il BIC, di quanto deve crescere $\ln L$ perché convenga, con $n=100$ e con $n=10\,000$? Se due campane vere danno un guadagno di $0{,}078$ per dato, da quale $n$ in poi il criterio le vede?
 @ Adding one bell on a line costs three parameters. With the BIC, by how much must $\ln L$ grow for it to pay, with $n=100$ and with $n=10\,000$? If two real bells give a gain of $0.078$ per datum, from which $n$ onwards does the criterion see them?
 >>> soluzione
@@ -244,7 +244,7 @@ Aggiungere una campana su una retta costa tre parametri. Con il BIC, di quanto d
 :::
 
 # domande
-::: domanda La sagoma e il numero uno ¦ The silhouette and the number one
+::: domanda Interpretazione di una silhouette bassa ¦ Interpretation of a low silhouette
 La sagoma media è massima per $k=5$ e vale $0{,}28$. Che cosa ne pensi?
 @ The mean silhouette is largest for $k=5$ and is $0.28$. What do you think?
 (x) Forse gruppi veri mancano: serve il confronto con il caso. | Valori intorno a $0{,}3$ compaiono anche dove la nuvola è una.
@@ -254,7 +254,7 @@ La sagoma media è massima per $k=5$ e vale $0{,}28$. Che cosa ne pensi?
 ( ) Bisogna provare con $k$ più grande. | Più gruppi dividono di più, senza rendere la struttura più vera.
 @ We should try with a larger $k$. | More groups divide more, without making the structure more real.
 :::
-::: domanda Rifare con altri dati ¦ Redoing it with other data
+::: domanda Replicabilità su dati divisi ¦ Replicability on split data
 Dividi i dati a metà, raggruppi ogni metà, e confronti come assegnano gli stessi punti. L'accordo è $0{,}15$. Che cosa fai?
 @ You split the data in half, cluster each half, and compare how they assign the same points. The agreement is $0.15$. What do you do?
 ( ) Tieni la metà con l'inerzia più bassa. | Il problema è che le due metà raccontano storie diverse.
@@ -264,7 +264,7 @@ Dividi i dati a metà, raggruppi ogni metà, e confronti come assegnano gli stes
 ( ) Fai la media dei centri. | Centri di gruppi diversi hanno una media priva di senso.
 @ You average the centres. | Centres of different groups have a meaningless mean.
 :::
-::: domanda Chi ha l'ultima parola ¦ Who has the last word
+::: domanda Convalida esterna dei gruppi ¦ External validation of the clusters
 Tre criteri consigliano quattro gruppi. Che cosa manca per sostenere che i gruppi esistono?
 @ Three criteria advise four groups. What is missing to maintain that the groups exist?
 (x) Una differenza fra i gruppi in qualcosa che il metodo non ha usato. | Un'altra misura, un'altra raccolta, una causa: come per i lampi gamma.

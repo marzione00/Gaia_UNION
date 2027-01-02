@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A machine with two knobs
+::: problema Generic rotations from two axes
 A machine can turn the sphere about two axes only, $z$ and $y$, by angles of your choice. You are asked for the gate $H$, which turns about an oblique direction, and then for an arbitrary gate, never seen before. Can it be done? And how many moves are needed?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the two empty circles say where the wanted gate sends $\ket0$ and $\ket+$. The filled dots say where the three knobs send them.
 
-::: previsione Which knob sets the pole?
+::: previsione Ineffective rotation on the pole
 We want to bring $\ket0$ into its circle. Which knob is useless for this purpose?
 (x) The first, about $z$.
 ( ) The second, about $y$.
@@ -97,7 +97,7 @@ $$U(\theta,\varphi,\lambda)=R_z(\varphi+\pi)\;\sqrt X\;R_z(\theta+\pi)\;\sqrt X\
 
 Every one-qubit gate thus costs two pulses at most. The angle $\theta$, which in the recipe was a tilt, has become a phase delay between two pulses that are always the same. A machine that has to calibrate one pulse only is easier to keep precise than one that has to calibrate infinitely many.
 
-::: approfondimento When two turns are not enough
+::: approfondimento Insufficiency of two rotations
 Two knobs give two numbers, and a gate asks for three. With $R_y(\theta)R_z(\lambda)$, for example, the state $\ket0$ always ends on the circle through $\ket0$, $\ket+$, $\ket1$ and $\ket-$. The gates that send it elsewhere stay out. To prepare a **state** starting from $\ket0$, instead, two turns are enough: a state is a point, and asks for two numbers.
 :::
 
@@ -113,7 +113,7 @@ where the dots contain $\Sigma_a$ and $\Sigma_b$, which have zero trace. The tra
 
 ## Worked examples {#esempi}
 
-::: esempio The angles of H
+::: esempio Euler angles of $H$
 Find $\theta$, $\varphi$ and $\lambda$ for $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
 
 **The first step.** $\cos\tfrac\theta2=\tfrac1{\sqrt2}$, so $\theta=90°$.
@@ -125,7 +125,7 @@ Find $\theta$, $\varphi$ and $\lambda$ for $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\
 **The check.** $H=R_y(90°)\,Z$: first $Z$, then a quarter turn about $y$. $\ket0$ stays put and then goes down to $\ket+$. $\ket+$ becomes $\ket-$ and then goes up to $\ket0$.
 :::
 
-::: esempio The angles of the square root of X
+::: esempio Euler angles of $\sqrt X$
 Do the same with $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$, which has a phase in the first number too.
 
 **The modulus.** $|u_{00}|=\tfrac1{\sqrt2}$, so $\theta=90°$.
@@ -137,7 +137,7 @@ Do the same with $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$,
 **The reading.** $\sqrt X=R_z(-90°)R_y(90°)R_z(90°)$: we turn the sphere so that $x$ takes the place of $y$, make the quarter turn about $y$, and put it back. It is the general way to change the axis of a turn.
 :::
 
-::: esempio Two different quarter turns
+::: esempio Composition of two quarter turns
 We make a quarter turn about $x$ and then one about $z$. By how much does the result turn?
 
 **The formula.** The axes are perpendicular: $\cos\tfrac\gamma2=\cos45°\cos45°=\tfrac12$, so $\gamma=120°$.
@@ -190,11 +190,11 @@ The three columns are $\theta$, $\varphi$ and $\lambda$ in degrees, between $0$ 
 
 ## Common mistakes {#errori}
 
-::: errore Reading the product from the left
+::: errore Matrix product read from the left
 In $R_z(\varphi)R_y(\theta)R_z(\lambda)$ the first to act is $R_z(\lambda)$, which is written last. In the drawing of a circuit the opposite happens: the first gate is on the left. Whoever copies a formula into a circuit must reverse the order.
 :::
 
-::: errore Adding angles of different axes
+::: errore Sum of angles about different axes
 $R_x(30°)$ and then $R_y(30°)$ make a turn of about $42°$, about an oblique axis. The sum holds for turns about the same axis; with very small angles turns compose almost like vectors.
 :::
 
@@ -204,7 +204,7 @@ A circuit with ten gates about $z$ and one $\sqrt X$ lasts as long as one $\sqrt
 
 ## Exercises {#esercizi}
 
-::: esercizio Preparing a state [base]
+::: esercizio Preparation of an equatorial state [base]
 Starting from $\ket0$ you want to reach $\ket i$, which is on the equator at $90°$ from $\ket+$. Which turns about $y$ and $z$ do you use, and in which order?
 >>> soluzione
 **The tilt.** $R_y(90°)$ takes $\ket0$ to $\ket+$.
@@ -212,7 +212,7 @@ Starting from $\ket0$ you want to reach $\ket i$, which is on the equator at $90
 **The longitude.** $R_z(90°)$, that is $S$, takes $\ket+$ to $\ket i$. In the reverse order the turn about $z$ would be wasted, because $\ket0$ is on the axis.
 :::
 
-::: esercizio Three angles for X [base]
+::: esercizio Euler angles of $X$ [base]
 Find $\theta$, $\varphi$ and $\lambda$ for $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The first number is zero: which phase do you give it?
 >>> soluzione
 **The tilt.** $\cos\tfrac\theta2=0$, so $\theta=180°$.
@@ -222,7 +222,7 @@ Find $\theta$, $\varphi$ and $\lambda$ for $X=\begin{pmatrix}0&1\\1&0\end{pmatri
 **The remark.** When $\theta=180°$ only the difference $\varphi-\lambda$ matters: $\varphi=90°$, $\lambda=-90°$ works too.
 :::
 
-::: esercizio Changing axis [medio]
+::: esercizio Rotation about $x$ with $H$ and $R_z$ [medio]
 The machine turns only about $z$ and can do the gate $H$. Write a circuit for a turn of $40°$ about $x$, and one for the same turn about $y$ if you also have $S$ and $S^\dagger$.
 >>> soluzione
 **About x.** $H$ swaps $z$ and $x$: $R_x(40°)=H\,R_z(40°)\,H$.
@@ -230,7 +230,7 @@ The machine turns only about $z$ and can do the gate $H$. Write a circuit for a 
 **About y.** $S$ takes the $x$ axis to the $y$ axis: $R_y(40°)=S\,R_x(40°)\,S^\dagger=S\,H\,R_z(40°)\,H\,S^\dagger$. In the circuit we start from $S^\dagger$.
 :::
 
-::: esercizio How long does it take? [medio]
+::: esercizio Duration of a pulse sequence [medio]
 On a machine $\sqrt X$ lasts $30$ nanoseconds and a turn about $z$ takes no time. How long does an arbitrary one-qubit gate take at most? And $T$? And $H$? Hint: with $\theta=90°$ one pulse is enough, because $R_y(90°)=R_z(90°)\sqrt X R_z(-90°)$.
 >>> soluzione
 **The maximum.** Two pulses: $60$ nanoseconds.
@@ -240,7 +240,7 @@ On a machine $\sqrt X$ lasts $30$ nanoseconds and a turn about $z$ takes no time
 **H.** $H=R_y(90°)Z$, and $R_y(90°)$ needs a single pulse: $30$ nanoseconds. For the same reason every gate that sends $\ket0$ to the equator costs one pulse.
 :::
 
-::: esercizio With oblique axes [avanzato]
+::: esercizio Decomposition with oblique axes [avanzato]
 A machine turns about two axes that form an angle of $30°$. With three turns can $\ket0$, which lies on the first axis, still be taken to any point? If not, what is the remedy?
 >>> soluzione
 **How far it tilts.** The first turn leaves $\ket0$ still. The second, about an axis at $30°$, makes it run on a circle that gets at most $60°$ away from the pole. The third changes the longitude.
@@ -252,21 +252,21 @@ A machine turns about two axes that form an angle of $30°$. With three turns ca
 
 ## Did you get it? {#domande}
 
-::: domanda The order that matters
+::: domanda Pairs of commuting gates
 Which pair of gates gives the same transformation of the sphere in both orders?
 (x) $S$ and $T$. | Both turn about $z$, and the angles add in either order.
 ( ) $\sqrt X$ and $S$. | Two quarter turns about perpendicular axes: the axis of the result changes.
 ( ) $H$ and $T$. | The axes are different, and one angle differs from half a turn.
 :::
 
-::: domanda The knob that does not show
+::: domanda Last rotation and reading probabilities
 A circuit starts from $\ket0$, applies $R_z(\varphi)R_y(\theta)R_z(\lambda)$ and measures at once, in the basis $\ket0$, $\ket1$. Which angles affect the probabilities?
 ( ) All three. | Two act about the axis of the measurement or of the preparation.
 (x) Only $\theta$. | $\lambda$ acts when the state is on the axis, $\varphi$ just before a measurement along $z$.
 ( ) $\theta$ and $\varphi$. | $\varphi$ changes the longitude, which this measurement ignores.
 :::
 
-::: domanda Why two equal pulses
+::: domanda Role of the two equal pulses
 In the recipe with $\sqrt X$ the angle $\theta$ can be anything, yet the pulses are always two and always equal. Where is $\theta$?
 (x) In the phase difference between the two pulses. | The turn about $z$ placed in between decides how much the second pulse adds to or takes from the first.
 ( ) In the height of the pulses. | The height too is calibrated once and for all.

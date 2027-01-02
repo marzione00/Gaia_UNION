@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Misurare un lago con i sassi
+::: problema Stima di un'area con punti casuali
 Un lago dalla forma irregolare sta dentro un campo quadrato di area nota. Hai soltanto dei sassi e un elicottero. Come puoi stimarne la superficie? E con quale precisione?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una cifra in più
+::: previsione Costo di una cifra di precisione
 Si stima $\pi$ lanciando punti a caso in un quadrato e contando quelli dentro il cerchio. Con diecimila punti si ottengono circa due cifre giuste. Quanti ne servono per una cifra in più?
 ( ) Ventimila.
 ( ) Centomila.
@@ -78,7 +78,7 @@ Per un sondaggio i punti sono le persone, e la difficoltà sta nell'estrarle dav
 | come $x^{-\alpha}$, $1<\alpha\le 2$ | finita | infinita | dimensioni di file, città |
 | come $x^{-\alpha}$, $\alpha\le 1$ | infinita | infinita | energia di alcuni terremoti |
 
-::: approfondimento Due milioni di risposte sbagliate
+::: approfondimento Sondaggio del Literary Digest
 Nel 1936 la rivista americana *Literary Digest* spedì dieci milioni di schede e ne ricevette indietro più di due milioni. Previde che Roosevelt avrebbe perso le elezioni con il $43\%$ dei voti. Ne prese il $61\%$. George Gallup, con un campione di circa cinquantamila persone, aveva previsto la vittoria. Gli indirizzi della rivista venivano da elenchi telefonici e registri di automobilisti, cioè dalle famiglie più agiate, e a rispondere erano stati i più scontenti. L'errore casuale, con due milioni di risposte, era di tre centesimi di punto; la distorsione, di diciotto punti. La rivista chiuse poco dopo. La domanda «quanti sono?» viene sempre dopo la domanda «come sono arrivati fin qui?».
 :::
 
@@ -92,7 +92,7 @@ Nel 1936 la rivista americana *Literary Digest* spedì dieci milioni di schede e
 
 ## Esempi svolti {#esempi}
 
-::: esempio La stessa area con meno punti
+::: esempio Confronto fra stime Monte Carlo
 $\pi$ si può scrivere anche come $\int_0^1 4\sqrt{1-x^2}\,dx$. Confrontare la stima per media di $4\sqrt{1-U^2}$ con il conteggio dei punti.
 
 **La varianza della media.** $E(16(1-U^2))-\pi^2=16\cdot\tfrac23-\pi^2\approx 0{,}797$.
@@ -102,7 +102,7 @@ $\pi$ si può scrivere anche come $\int_0^1 4\sqrt{1-x^2}\,dx$. Confrontare la s
 **La ragione.** Il secondo metodo usa l'altezza esatta della curva invece di estrarla a caso: ogni parte che si sa calcolare va tolta al caso.
 :::
 
-::: esempio Quanto mettere da parte
+::: esempio Riserva di una compagnia assicurativa
 Una compagnia ha $10\,000$ polizze indipendenti; ciascuna, con probabilità $0{,}01$, costa $10\,000$ euro. Quanto capitale copre le perdite nel $99\%$ degli anni? E una compagnia con $100$ polizze?
 
 **La grande.** Sinistri: media $100$, deviazione $\sqrt{99}\approx 9{,}95$. Al $99\%$: $100+2{,}33\cdot 9{,}95\approx 123$, cioè $1{,}23$ milioni, $123$ euro per polizza.
@@ -112,7 +112,7 @@ Una compagnia ha $10\,000$ polizze indipendenti; ciascuna, con probabilità $0{,
 **La lettura.** Il rischio condiviso fra molti costa quasi quanto la perdita media. L'ipotesi delicata è l'indipendenza: un'alluvione colpisce mille case insieme.
 :::
 
-::: esempio Dove sta la massa
+::: esempio Concentrazione in una legge di potenza
 Le dimensioni dei file di un server hanno $P(X>x)=x^{-1{,}2}$ per $x\ge 1$, in megabyte. Quanto pesa in media un file? Quale parte dello spazio occupano i file oltre i cento megabyte?
 
 **La media.** La densità è $1{,}2\,x^{-2{,}2}$, e $\int_1^\infty 1{,}2\,x^{-1{,}2}dx=\tfrac{1{,}2}{0{,}2}=6$ megabyte.
@@ -155,21 +155,21 @@ A ogni passo i punti si moltiplicano per cento e l'errore si divide per dieci, i
 
 ## Gli errori tipici {#errori}
 
-::: errore Dare la stima senza l'errore
+::: errore Stima priva di incertezza
 $\hat\pi=3{,}16$ da solo è inutilizzabile. $3{,}16\pm 0{,}02$ dice che il valore vero sta ragionevolmente vicino. L'errore standard costa una riga di programma.
 :::
 
-::: errore Aumentare $n$ quando il problema è la distorsione
+::: errore Distorsione e numerosità
 Dieci volte più risposte dallo stesso elenco sbagliato stringono la rete attorno al numero sbagliato.
 :::
 
-::: errore Stimare un evento raro senza averlo mai visto
+::: errore Evento raro mai osservato
 Per una probabilità di un milionesimo, un milione di simulazioni ne produce in media una. Per un errore del $10\%$ ne servono cento milioni, oppure un metodo che forzi l'evento e corregga i pesi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quanti punti per pi greco [base]
+::: esercizio Numero di punti per stimare $\pi$ [base]
 Con il metodo dei punti, quanti ne servono perché due errori standard valgano $0{,}001$?
 >>> soluzione
 **La condizione.** $\tfrac{2\cdot 1{,}64}{\sqrt n}=0{,}001$, $\sqrt n=3280$.
@@ -177,7 +177,7 @@ Con il metodo dei punti, quanti ne servono perché due errori standard valgano $
 **Il numero.** Circa $1{,}1\cdot 10^7$.
 :::
 
-::: esercizio Il lago [base]
+::: esercizio Area di un lago [base]
 Il campo misura $4$ km²; su $400$ sassi $130$ finiscono in acqua. Stima l'area del lago e il suo errore standard.
 >>> soluzione
 **La stima.** $\hat p=0{,}325$; area $1{,}30$ km².
@@ -185,7 +185,7 @@ Il campo misura $4$ km²; su $400$ sassi $130$ finiscono in acqua. Stima l'area 
 **L'errore.** $4\sqrt{\tfrac{0{,}325\cdot 0{,}675}{400}}\approx 0{,}094$ km².
 :::
 
-::: esercizio Distorsione e numero [medio]
+::: esercizio Compromesso fra distorsione e varianza [medio]
 Un metodo A ha distorsione $0{,}03$ e deviazione per osservazione $0{,}5$; un metodo B è senza distorsione, con deviazione $1$. Con $n=100$ quale ha l'errore quadratico medio minore? E con $n=2500$?
 >>> soluzione
 **Con cento.** A: $0{,}0025+0{,}0009=0{,}0034$. B: $0{,}01$. Conviene A.
@@ -195,7 +195,7 @@ Un metodo A ha distorsione $0{,}03$ e deviazione per osservazione $0{,}5$; un me
 **La lettura.** Una piccola distorsione può valere la pena con pochi dati, e domina quando i dati sono molti.
 :::
 
-::: esercizio Media e varianza di una coda [medio]
+::: esercizio Momenti di una legge di potenza [medio]
 $P(X>x)=x^{-\alpha}$ per $x\ge 1$. Per quali $\alpha$ esiste la media, e quanto vale? Per quali esiste la varianza? Calcola la media per $\alpha=1{,}5$ e $\alpha=3$.
 >>> soluzione
 **La media.** $\int_1^\infty\alpha x^{-\alpha}dx=\tfrac{\alpha}{\alpha-1}$ se $\alpha>1$: $3$ e $1{,}5$.
@@ -205,7 +205,7 @@ $P(X>x)=x^{-\alpha}$ per $x\ge 1$. Per quali $\alpha$ esiste la media, e quanto 
 **La lettura.** Con $\alpha=1{,}5$ la media esiste e i campioni la raggiungono lentissimamente.
 :::
 
-::: esercizio Forzare un evento raro [avanzato]
+::: esercizio Campionamento per importanza [avanzato]
 Si vuole stimare $p=P(X>10)$ per $X$ esponenziale di media $1$, cioè $e^{-10}\approx 4{,}5\cdot 10^{-5}$. Invece di estrarre $X$, si estrae $Y$ esponenziale di media $10$ e si fa la media di $w(Y)=\dfrac{e^{-Y}}{\frac1{10}e^{-Y/10}}$ quando $Y>10$, zero altrimenti. Perché il valore atteso è $p$? Quante estrazioni utili si hanno su mille?
 >>> soluzione
 **Il valore atteso.** $\int_{10}^\infty w(y)\,\tfrac1{10}e^{-y/10}dy=\int_{10}^\infty e^{-y}dy=p$: il peso corregge la densità sbagliata.
@@ -219,21 +219,21 @@ Si vuole stimare $p=P(X>10)$ per $X$ esponenziale di media $1$, cioè $e^{-10}\a
 
 ## Hai capito? {#domande}
 
-::: domanda Venti dimensioni
+::: domanda Monte Carlo in dimensione elevata
 Perché in venti dimensioni il metodo Monte Carlo batte una griglia regolare?
 ( ) Il suo errore diminuisce più in fretta con $n$. | Va sempre come $\tfrac1{\sqrt n}$, che in una dimensione è lento.
 (x) Il suo errore ignora la dimensione, mentre i punti di una griglia crescono come $10^{20}$. | La varianza dipende da $g$, senza riguardo al numero di variabili.
 ( ) È sempre esatto. | Dà una stima con un errore casuale.
 :::
 
-::: domanda Un sondaggio enorme
+::: domanda Campione volontario numeroso
 Un sito raccoglie tre milioni di risposte volontarie. Il risultato è affidabile?
 ( ) Sì: con tre milioni l'errore è minuscolo. | È minuscolo l'errore casuale; la distorsione resta intera.
 ( ) Sì, se il sito è serio. | La serietà del sito lascia intatta la selezione di chi risponde.
 (x) Descrive chi visita il sito e sceglie di rispondere. | Per il paese intero serve un campione estratto a caso.
 :::
 
-::: domanda Una media che si muove
+::: domanda Media instabile e code pesanti
 Dopo mille osservazioni la media delle perdite è stabile; la millesima e una la raddoppia. Che cosa suggerisce?
 (x) Una coda pesante: la media è dominata da pochi casi enormi. | La singola osservazione vale quanto le altre mille insieme.
 ( ) Un errore di trascrizione, da eliminare. | Va controllato, e in questi fenomeni valori così sono attesi.

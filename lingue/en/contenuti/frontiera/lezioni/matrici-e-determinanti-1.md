@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema First turn, then reflect
+::: problema Order of rotation and reflection
 A figure drawn on a transparent sheet is rotated by $90°$ and then flipped about the horizontal line. A friend, with an identical sheet, does the same two things in the opposite order. Do the two sheets coincide? And can we know the result without carrying out the movements?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where the letter F ends up
+::: previsione Image of a figure under two transformations
 The lab applies two transformations in a row to the letter F, in the two possible orders. With the rotation by $90°$ and the reflection about the $x$ axis, what will we see?
 ( ) Two identical figures, because the two actions are the same.
 (x) Two different figures, one opposite to the other through the origin.
@@ -75,7 +75,7 @@ $$SR=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=
 
 Besides where the arrows go, there is a second piece of information to read in a matrix: by how much areas change. The square with sides $\vect{e}_1$ and $\vect{e}_2$, which has area $1$, becomes the parallelogram whose sides are the two columns.
 
-::: approfondimento What matrices leave out
+::: approfondimento Translations and homogeneous coordinates
 A matrix always leaves the origin where it is, because the combination of the columns with zero coefficients is the zero vector. Moving a figure three units to the right is therefore beyond the reach of a $2\times 2$ matrix, although it is the simplest movement of all. Computer graphics gets around the obstacle by adding a coordinate, as the lesson on [linear maps](unit:applicazioni-lineari-4) tells. Deformations that bend lines, such as a lens or a wave, are left out too: far from a point a matrix describes them badly, while near a point it is their best approximation, and this is how derivatives in several variables become matrices.
 :::
 
@@ -123,7 +123,7 @@ For $2\times 2$ matrices, $\det(BA)=\det B\,\det A$.
 
 ## Worked examples {#esempi}
 
-::: esempio The two sheets
+::: esempio Comparison of the two orders
 Where does the point $(2,1)$ end up with “first rotation, then reflection”? And with the opposite order?
 
 **One step at a time.** The rotation sends $(2,1)$ to $2(0,1)+1(-1,0)=(-1,2)$. The reflection changes the sign of the second coordinate: $(-1,-2)$.
@@ -133,7 +133,7 @@ Where does the point $(2,1)$ end up with “first rotation, then reflection”? 
 **The other order.** $RS\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. The two results are opposite, like the two Fs of the lab.
 :::
 
-::: esempio A product, row by column
+::: esempio Row-by-column product
 Calculate $BA$ with $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ and $A=\begin{pmatrix}1&4\\2&-1\end{pmatrix}$, and check the determinant.
 
 **First column.** $B$ applied to $(1,2)$: $1(2,0)+2(1,3)=(4,6)$.
@@ -143,7 +143,7 @@ Calculate $BA$ with $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ and $A=\begin{pmatr
 **The check.** $\det B=6$, $\det A=-1-8=-9$, and the product is $-54$. Directly: $4\cdot(-3)-7\cdot 6=-12-42=-54$.
 :::
 
-::: esempio Undoing an action
+::: esempio Inverse of a shear
 The shear $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ moves every point to the right by twice its height. Which matrix undoes it?
 
 **In words.** To go back, every point is moved to the left by the same amount. The height of the points has not changed, so the amount can still be read: $B=\begin{pmatrix}1&-2\\0&1\end{pmatrix}$.
@@ -155,21 +155,21 @@ The shear $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ moves every point to the righ
 
 ## Common mistakes {#errori}
 
-::: errore Multiplying place by place
+::: errore Element-wise product
 Matrices are added element by element, and it comes naturally to multiply in the same way. For $R$ and $S$ we would get the zero matrix, which sends everything to the origin: clearly a rotation followed by a mirror does something else. We multiply row by column.
 :::
 
-::: errore Writing the actions in the order they are told
+::: errore Order of writing compositions
 “First $A$, then $B$” is written $BA$. Whoever writes $AB$ computes the opposite sequence. A simple remedy is to imagine the vector on the right and ask which matrix touches it first.
 :::
 
-::: errore Thinking that the determinant adds up
+::: errore Determinant of a sum
 We have $\det(BA)=\det B\,\det A$, and there is no similar rule for the sum. With $A=B=I$ we get $\det(A+B)=\det(2I)=4$, while $\det A+\det B=2$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading a matrix [base]
+::: esercizio Geometric interpretation of a matrix [base]
 What does $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ do to the two arrows and to areas?
 >>> soluzione
 **The arrows.** $(1,0)$ becomes $(3,0)$, three times longer; $(0,1)$ becomes $(0,\tfrac13)$, three times shorter.
@@ -177,7 +177,7 @@ What does $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ do to the two arrows and
 **The areas.** The determinant is $3\cdot\tfrac13=1$: every area stays the same, even though the figure changes shape.
 :::
 
-::: esercizio Two orders compared [base]
+::: esercizio Products of two shears [base]
 Calculate $AB$ and $BA$ with $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
 >>> soluzione
 **$AB$.** The columns of $B$ are $(2,0)$ and $(0,1)$: $A$ sends them to $(2,0)$ and $(1,1)$, so $AB=\begin{pmatrix}2&1\\0&1\end{pmatrix}$.
@@ -187,7 +187,7 @@ Calculate $AB$ and $BA$ with $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $B=\be
 **The comparison.** The two matrices are different. They have the same determinant, $2$, as is inevitable.
 :::
 
-::: esercizio Four quarter turns [medio]
+::: esercizio Powers of a 90-degree rotation [medio]
 With $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calculate $R^2$ and $R^4$. What is $R^{2026}$?
 >>> soluzione
 **$R^2$.** Two quarter turns make a half turn: $R^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$. The row by column calculation confirms it.
@@ -197,7 +197,7 @@ With $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calculate $R^2$ and $R^4$. What i
 **The large power.** $2026=4\cdot 506+2$, so $R^{2026}=(R^4)^{506}R^2=-I$.
 :::
 
-::: esercizio Matrices that cancel out [medio]
+::: esercizio Zero divisors [medio]
 Find two non-zero $2\times 2$ matrices whose product is the zero matrix. Why is it impossible with numbers?
 >>> soluzione
 **The idea.** We need a first action that carries everything into a line and a second that flattens precisely that line.
@@ -207,7 +207,7 @@ Find two non-zero $2\times 2$ matrices whose product is the zero matrix. Why is 
 **Numbers.** A non-zero number always has an inverse, which allows cancelling. These matrices have zero determinant and have no inverse.
 :::
 
-::: esercizio What commutes with everything [avanzato]
+::: esercizio Centre of the matrix algebra [avanzato]
 Which matrices $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ satisfy $CA=AC$ for every matrix $A$?
 >>> soluzione
 **First test.** With $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ we have $CA=\begin{pmatrix}p&0\\r&0\end{pmatrix}$ and $AC=\begin{pmatrix}p&q\\0&0\end{pmatrix}$. They must coincide, so $q=r=0$.
@@ -219,21 +219,21 @@ Which matrices $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ satisfy $CA=AC$ for ever
 
 ## Did you get it? {#domande}
 
-::: domanda The order of the actions
+::: domanda Composition in the required order
 We want first to double horizontal lengths with $D$ and then to rotate with $R$. Which product describes the sequence?
 (x) $RD$ | The matrix in contact with the vector acts first: in $RD\vect{x}$ it is $D$.
 ( ) $DR$ | This rotates first, and the horizontal stretch hits the figure once it has turned.
 ( ) It makes no difference, because the determinant is the same. | The determinants of the two products coincide, the matrices do not: the final figure is different.
 :::
 
-::: domanda Zero determinant
+::: domanda Meaning of a zero determinant
 A $2\times 2$ matrix has zero determinant. Which statement is true?
 ( ) It is the zero matrix. | The projection $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ has zero determinant and leaves all the points of the $x$ axis still.
 (x) Its columns lie on the same line. | The parallelogram has zero area when its two sides have the same direction, or when one of them is zero.
 ( ) It leaves every area unchanged. | To preserve areas we need $\lvert\det A\rvert=1$.
 :::
 
-::: domanda Two mirrors
+::: domanda Composition of two reflections
 Two reflections are applied one after the other. What can be said of the result?
 ( ) It is again a reflection. | A reflection has determinant $-1$, while here the determinant is $(-1)(-1)=1$.
 ( ) It is always the identity. | It is when the two mirrors coincide. With different mirrors we get a rotation.

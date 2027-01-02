@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The sickest town in Italy
+::: problema Extreme rates in small municipalities
 A newspaper publishes the ranking of the towns with the highest frequency of a rare disease. At the top there are ten tiny mountain villages, and the article wonders what is in their water. A reader scrolls the ranking backwards: the ten healthiest towns are tiny mountain villages too. The numbers are all correct. What is the ranking really showing?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Four groups, same numbers
+::: previsione Anscombe's quartet
 Four groups of eleven pairs $(x,y)$ have the same mean of $x$ and of $y$, the same standard deviations, the same correlation and the same least squares line, up to the second digit. How much do the four drawings resemble one another?
 ( ) They are almost identical.
 ( ) They differ by a few points moved slightly.
@@ -86,7 +86,7 @@ The rates of small populations fluctuate a lot. With probability $p$ and $n$ inh
 | Why does it start in that year? | a starting point chosen with care |
 | What is missing? | the groups that tell the opposite |
 
-::: approfondimento Florence Nightingale's rose
+::: approfondimento Florence Nightingale's diagram
 During the Crimean War Florence Nightingale collected the causes of death in the British military hospitals. In $1858$ she published them in a diagram of wedges, one per month, with area proportional to the deaths. The wedge of preventable diseases covered almost everything; that of wounds was a strip. The drawing, sent to ministers and generals, supported a sanitary reform, and the reform came. In the same year Nightingale was the first woman admitted to the statistical society of London. An honest chart can also be a powerful argument.
 :::
 
@@ -102,7 +102,7 @@ Every family with different expenditure shares therefore has a different inflati
 
 ## Worked examples {#esempi}
 
-::: esempio Two cities and a denominator
+::: esempio Counts and rates
 City A had $900$ thefts with $600\,000$ inhabitants, city B $200$ with $80\,000$. Where is there more theft?
 
 **The counts.** A has more than four times as many.
@@ -112,7 +112,7 @@ City A had $900$ thefts with $600\,000$ inhabitants, city B $200$ with $80\,000$
 **The reading.** The denominator reverses the comparison. It remains to ask whether it is the right one: a tourist city has many more people than its inhabitants.
 :::
 
-::: esempio A basket of three goods
+::: esempio Price index of a basket
 A family spends $600$ euros on rent, $300$ on food and $100$ on transport. In a year rent rises by $2\%$, food by $10\%$, transport by $5\%$. What is its inflation? And for someone who owns their home, with the other two items unchanged?
 
 **With rent.** $0.6\cdot 2+0.3\cdot 10+0.1\cdot 5=4.7\%$.
@@ -147,21 +147,21 @@ The columns are the lowest and highest rate of the group, per thousand inhabitan
 
 ## Common mistakes {#errori}
 
-::: errore Two vertical axes to suggest a link
+::: errore Double vertical axis
 With two scales chosen at will, any two curves can be made to overlap. To compare trends we start both from $100$ in the same year, or we draw them in two panels.
 :::
 
-::: errore Confusing percentage points and percentages
+::: errore Percentage points confused with percentages
 A rate that goes from $4\%$ to $5\%$ grows by one percentage point and by $25\%$. Both sentences are correct, and whoever chooses one also chooses the effect.
 :::
 
-::: errore Giving a relative risk without the starting one
+::: errore Relative risk without a baseline
 “Doubles the risk” can mean from one to two in a million, or from one to two in ten. Beside every ratio both values are needed.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Measuring the exaggeration [base]
+::: esercizio Lie factor of a chart [base]
 Two bars represent $48$ and $52$, with the axis starting from $44$. What is the exaggeration?
 >>> soluzione
 **In the data.** $\tfrac{52-48}{48}\approx 8.3\%$.
@@ -171,7 +171,7 @@ Two bars represent $48$ and $52$, with the axis starting from $44$. What is the 
 **The ratio.** $12$, as the formula $\tfrac a{a-t}=\tfrac{48}4$ says.
 :::
 
-::: esercizio Drawn coins [base]
+::: esercizio Areas and volumes in an infographic [base]
 An infographic represents a tripled consumption with a coin of triple diameter. By how much does the area grow? Which diameter would be correct?
 >>> soluzione
 **The area.** $3^2=9$ times.
@@ -179,7 +179,7 @@ An infographic represents a tripled consumption with a coin of triple diameter. 
 **The right diameter.** $\sqrt3\approx 1.73$ times the starting one.
 :::
 
-::: esercizio Which means of transport is safer [medio]
+::: esercizio Choice of the denominator of a risk [medio]
 A means X has $2$ serious accidents per billion kilometres and travels on average $1000$ kilometres per trip. A means Y has $6$ per billion kilometres and travels $10$ kilometres per trip. Compare the risk per kilometre and per trip.
 >>> soluzione
 **Per kilometre.** X is three times safer.
@@ -189,7 +189,7 @@ A means X has $2$ serious accidents per billion kilometres and travels on averag
 **The choice.** For the same journey the kilometre matters. To decide how many times to leave the house the trip matters. The denominator depends on the question.
 :::
 
-::: esercizio An index that changes base [medio]
+::: esercizio Dependence of the index on the base [medio]
 The prices of two products are $P=(10,20)$ in the first year and $(20,20)$ in the second. Calculate the simple mean of the indices with the first year as base, then with the second as base. Which paradox appears?
 >>> soluzione
 **First year as base.** The indices of the second are $200$ and $100$, mean $150$: prices would have risen by $50\%$.
@@ -199,7 +199,7 @@ The prices of two products are $P=(10,20)$ in the first year and $(20,20)$ in th
 **The reason.** The arithmetic mean of ratios depends on the base. The geometric one gives $\sqrt2$ in one direction and $\tfrac1{\sqrt2}$ in the other, consistent with each other.
 :::
 
-::: esercizio A map that allows for the small ones [avanzato]
+::: esercizio Correction of rates in small municipalities [avanzato]
 A town of $n=500$ inhabitants has $10$ cases of a disease that in the country affects $1\%$. How many standard deviations is it from the expected value? With four hundred equal towns, how many do you expect that far by chance, using the Poisson law, for which $P(X\ge 10)\approx 0.032$ with mean $5$?
 >>> soluzione
 **The distance.** Expected $5$, standard deviation $\sqrt{500\cdot 0.01\cdot 0.99}\approx 2.22$: $z\approx 2.25$.
@@ -213,21 +213,21 @@ A town of $n=500$ inhabitants has $10$ cases of a disease that in the country af
 
 ## Did you get it? {#domande}
 
-::: domanda Bars that start at ninety
+::: domanda Truncated axis in a bar chart
 A bar chart compares two departments with $92$ and $96$ good pieces out of a hundred, with the axis from $90$ to $100$. What does a hurried viewer see?
 ( ) A difference of about four per cent. | It is the true difference, which the cut in the axis hides.
 ( ) Two equal departments. | The cut in the axis enlarges the difference.
 (x) One department that produces three times as much as the other. | The bars are $2$ and $6$ high, and the eye compares heights.
 :::
 
-::: domanda The best schools
+::: domanda Rankings and group sizes
 In a ranking of a thousand schools by average mark, the top twenty are almost all small. Which explanation should be checked first?
 ( ) Large schools have weaker students. | The large ones lie in the middle of the ranking, in both directions.
 (x) The averages of few students fluctuate more. | Then small ones abound at the bottom of the ranking too.
 ( ) Small schools teach better. | If so, there would be few of them among the last twenty: this must be checked.
 :::
 
-::: domanda Which number is missing
+::: domanda Missing absolute risk
 “With the new drug heart attacks fall by $30\%$.” What is needed to understand how much it matters?
 ( ) A chart with the axis starting from zero. | It helps to see the comparison, provided we already have the two values.
 ( ) The name of the company. | It may suggest caution, and leaves the size of the effect unknown.

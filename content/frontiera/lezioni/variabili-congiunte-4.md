@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La cura che perde vincendo
+::: problema Confronto fra due cure per i calcoli renali
 Due cure per i calcoli renali furono confrontate su settecento pazienti. La cura A riusciva di più nei calcoli piccoli, e anche in quelli grandi. Nel totale riusciva di più la cura B. Le cifre erano corrette. Quale cura scegliere?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Vincere due volte e perdere
+::: previsione Paradosso di Simpson
 La cura A riesce nel $93\%$ dei calcoli piccoli e nel $73\%$ dei grandi; la cura B nell'$87\%$ e nel $69\%$. Può B avere un totale migliore?
 ( ) No, è aritmeticamente impossibile.
 (x) Sì, se B è stata usata soprattutto nei casi facili.
@@ -82,7 +82,7 @@ Il modo migliore di eliminare i confondenti, noti e ignoti, è l'assegnazione a 
 Se si osserva $X'=X+\varepsilon$, con rumore indipendente di varianza $\sigma_\varepsilon^2$, allora $\rho(X',Y)=\rho(X,Y)\,\sqrt{\dfrac{\sigma_X^2}{\sigma_X^2+\sigma_\varepsilon^2}}$.
 :::
 
-::: approfondimento Legami creati dalla porta d'ingresso
+::: approfondimento Paradosso di Berkson
 Nel 1946 Joseph Berkson notò che fra i ricoverati di un ospedale due malattie indipendenti possono apparire legate. Per essere ricoverati basta averne una: chi è in ospedale senza la prima ha quasi certamente la seconda, e ne nasce una correlazione negativa. La porta d'ingresso seleziona, e la selezione produce il legame. Lo stesso accade fra talento e fortuna in chi ha avuto successo, fra bellezza e bravura degli attori famosi, fra velocità e precisione dei programmi che si continuano a usare. Fuori dalla porta il legame svanisce. Prima di interpretare una correlazione conviene chiedersi come quei dati sono arrivati sul tavolo.
 :::
 
@@ -96,7 +96,7 @@ Nel 1946 Joseph Berkson notò che fra i ricoverati di un ospedale due malattie i
 
 ## Esempi svolti {#esempi}
 
-::: esempio I due ospedali
+::: esempio Mortalità e gravità dei pazienti
 Un ospedale grande ha una mortalità del $3\%$, uno piccolo del $2\%$. Nel grande $600$ pazienti su mille sono gravi, con mortalità $4{,}5\%$, e gli altri hanno mortalità $0{,}75\%$; nel piccolo i gravi sono $100$ su mille, con mortalità $6{,}5\%$, e gli altri hanno mortalità $1{,}5\%$. Quale è più sicuro?
 
 **I totali.** Grande: $27+3=30$ su mille. Piccolo: $6{,}5+13{,}5=20$ su mille.
@@ -106,7 +106,7 @@ Un ospedale grande ha una mortalità del $3\%$, uno piccolo del $2\%$. Nel grand
 **La lettura.** Una classifica fatta sui totali premierebbe chi cura casi facili, e spingerebbe gli ospedali a evitare quelli gravi.
 :::
 
-::: esempio Quanto nasconde il rumore
+::: esempio Attenuazione dovuta al rumore di misura
 Le ore di sonno e la prontezza dei riflessi hanno correlazione $0{,}6$. Il sonno viene misurato con un questionario impreciso: l'errore ha la stessa varianza della grandezza. Quale correlazione si osserva?
 
 **Il fattore.** $\sqrt{\tfrac{1}{1+1}}\approx 0{,}707$.
@@ -116,7 +116,7 @@ Le ore di sonno e la prontezza dei riflessi hanno correlazione $0{,}6$. Il sonno
 **Il rimedio.** Con la media di quattro misure indipendenti la varianza dell'errore scende a un quarto, e la correlazione osservata risale a $0{,}6\sqrt{0{,}8}\approx 0{,}54$.
 :::
 
-::: esempio Cercare in mille coppie
+::: esempio Correlazioni spurie in confronti multipli
 Si confrontano mille coppie di grandezze che nella realtà si ignorano, e si chiama «interessante» ogni coppia con un legame così forte che per caso capiterebbe una volta su cento. Quante ne risultano?
 
 **La media.** $1000\cdot 0{,}01=10$ scoperte, tutte false.
@@ -154,21 +154,21 @@ Nella popolazione il legame è nullo. Fra i famosi chi ha poco talento ha avuto 
 
 ## Gli errori tipici {#errori}
 
-::: errore Dividere sempre in gruppi
+::: errore Stratificazione per una conseguenza
 Separare per $Z$ aiuta se $Z$ è una causa comune. Se $Z$ è una conseguenza di $X$ e di $Y$, come il ricovero, separare crea il legame che si voleva evitare. La scelta dipende da come funziona il fenomeno, e i soli numeri la lasciano aperta.
 :::
 
-::: errore Prendere $\rho$ per la grandezza di un effetto
+::: errore Correlazione confusa con grandezza dell'effetto
 Una correlazione di $0{,}95$ può accompagnare un effetto minuscolo, misurato con grande precisione. La grandezza sta nella pendenza della retta.
 :::
 
-::: errore Concludere che una correlazione debole escluda una causa
+::: errore Assenza di causa dedotta da una correlazione debole
 Il rumore di misura la abbassa, e un effetto forte in pochi casi si diluisce nella media.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare il burattinaio [base]
+::: esercizio Individuazione di una causa comune [base]
 Proponi una causa comune plausibile per ciascuna coppia. (a) Numero di pompieri accorsi e danni dell'incendio. (b) Misura delle scarpe dei bambini e bravura nella lettura. (c) Numero di cicogne e di nascite nelle regioni d'Europa.
 >>> soluzione
 **(a)** La grandezza dell'incendio.
@@ -178,7 +178,7 @@ Proponi una causa comune plausibile per ciascuna coppia. (a) Numero di pompieri 
 **(c)** L'estensione della regione, e la vita in campagna: territori grandi hanno più di tutto.
 :::
 
-::: esercizio Rifare la media [base]
+::: esercizio Standardizzazione di un confronto [base]
 Il metodo A riesce in $18$ casi facili su $20$ e in $40$ difficili su $80$; B in $64$ facili su $80$ e in $8$ difficili su $20$. Confronta i totali e i singoli gruppi, poi ricalcola con pesi uguali per facili e difficili.
 >>> soluzione
 **I totali.** A: $58\%$. B: $72\%$.
@@ -188,7 +188,7 @@ Il metodo A riesce in $18$ casi facili su $20$ e in $40$ difficili su $80$; B in
 **Con pesi uguali.** A $70\%$, B $60\%$.
 :::
 
-::: esercizio Correlazione da un confondente [medio]
+::: esercizio Correlazione prodotta da un confondente [medio]
 $Z$, $\varepsilon_1$, $\varepsilon_2$ sono indipendenti con varianza $1$; $X=Z+\varepsilon_1$ e $Y=Z+\varepsilon_2$. Quanto vale la correlazione fra $X$ e $Y$? E con $X=2Z+\varepsilon_1$?
 >>> soluzione
 **Il primo caso.** Covarianza $1$, varianze $2$ e $2$: $\rho=\tfrac12$.
@@ -198,7 +198,7 @@ $Z$, $\varepsilon_1$, $\varepsilon_2$ sono indipendenti con varianza $1$; $X=Z+\
 **La lettura.** Una correlazione notevole, e nessuna delle due agisce sull'altra.
 :::
 
-::: esercizio Due malattie in corsia [medio]
+::: esercizio Correlazione indotta dalla selezione [medio]
 Due malattie indipendenti colpiscono ciascuna il $10\%$ delle persone. È ricoverato chi ne ha almeno una. Fra i ricoverati, quanto è probabile avere la seconda per chi ha la prima? E per chi è senza la prima?
 >>> soluzione
 **Chi ha la prima.** È ricoverato comunque: la seconda ha probabilità $10\%$.
@@ -208,7 +208,7 @@ Due malattie indipendenti colpiscono ciascuna il $10\%$ delle persone. È ricove
 **La conclusione.** Dentro l'ospedale la prima malattia sembra proteggere dalla seconda. Fuori sono indipendenti.
 :::
 
-::: esercizio Rovesciare un totale [avanzato]
+::: esercizio Costruzione di un'inversione di Simpson [avanzato]
 Nei casi facili A riesce con probabilità $0{,}9$ e B con $0{,}8$; nei difficili $0{,}5$ e $0{,}4$. Sia $f$ la quota di casi facili trattati con A e $g$ quella con B. Per quali $f$ e $g$ il totale di B supera quello di A?
 >>> soluzione
 **I totali.** A: $0{,}5+0{,}4f$. B: $0{,}4+0{,}4g$.
@@ -222,21 +222,21 @@ Nei casi facili A riesce con probabilità $0{,}9$ e B con $0{,}8$; nei difficili
 
 ## Hai capito? {#domande}
 
-::: domanda A che serve la moneta
+::: domanda Funzione dell'assegnazione casuale
 In uno studio la cura viene assegnata lanciando una moneta. Perché?
 ( ) Per avere due gruppi della stessa grandezza. | La grandezza uguale si può ottenere anche scegliendo; il caso serve a qualcos'altro.
 (x) Per rendere simile la composizione dei gruppi, anche per ciò che nessuno ha misurato. | Il caso ignora ogni caratteristica dei pazienti, e così spezza i legami con i confondenti.
 ( ) Per escludere che il risultato sia dovuto al caso. | Le oscillazioni casuali restano, e si valutano con la statistica.
 :::
 
-::: domanda Fra i laureati di un corso difficile
+::: domanda Condizionamento su un effetto comune
 Fra i laureati di un corso molto selettivo chi ha studiato meno risulta più dotato. Nella popolazione i due tratti sono indipendenti. La spiegazione?
 ( ) Studiare riduce il talento. | Il legame nasce dalla selezione, e fuori dal corso manca.
 ( ) Il talento fa passare la voglia di studiare. | È possibile, e i dati si spiegano anche senza.
 (x) Si laurea chi ha abbastanza dell'uno o dell'altro. | Fra i selezionati, poco studio rivela molto talento.
 :::
 
-::: domanda Misure imprecise
+::: domanda Effetto del rumore sulla correlazione
 Uno strumento rumoroso misura $X$. Rispetto alla correlazione vera, in media quella osservata è:
 (x) Più vicina a zero. | Il rumore aumenta la varianza di $X$ e lascia uguale la covarianza.
 ( ) Più grande. | Un rumore indipendente da $Y$ aggiunge soltanto dispersione.

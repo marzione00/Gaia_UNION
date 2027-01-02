@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il prossimo paziente
+::: problema Coda con priorità in un pronto soccorso
 In un pronto soccorso arrivano persone con urgenze diverse. In ogni momento serve sapere chi è il **più urgente**, e soltanto quello: l'ordine degli altri cambierà ancora. Un elenco ordinato farebbe troppo lavoro, un elenco qualunque troppo poco. C'è una struttura che tiene in ordine quel tanto che basta?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove può stare il massimo
+::: previsione Posizione del massimo in un mucchio
 In un mucchio con il **minimo** in cima ci sono $15$ numeri diversi, su quattro piani pieni. In quanti posti può trovarsi il numero più grande?
 ( ) In uno solo, l'ultimo.
 ( ) In quattordici: ovunque tranne in cima.
@@ -90,7 +90,7 @@ Le quattro domande e le loro strutture:
 | chi non si usa da più tempo? | tabella hash e lista doppia | $1$ in media |
 | quali parole cominciano così? | albero di prefissi | la lunghezza del prefisso |
 
-::: approfondimento Una funzione che cresce quasi mai
+::: approfondimento Funzione inversa di Ackermann
 L'idea dei gruppi collegati alla radice è del $1964$, di Bernard Galler e Michael Fischer. I programmatori aggiunsero presto i due accorgimenti, perché funzionavano benissimo, senza sapere quanto. Ci vollero undici anni. Nel $1975$ Robert Tarjan dimostrò che il costo medio di un'operazione cresce come l'inversa della funzione di Ackermann: una funzione che vale al più $4$ per qualunque numero di oggetti si possa mai mettere in un calcolatore, e che eppure tende all'infinito. Sembrava un difetto della dimostrazione, e qualcuno cercò di abbassarla fino a una costante. Nel $1989$ si provò che è impossibile: nessuna struttura può fare meglio. Un programma di dieci righe nasconde una delle funzioni più lente della matematica.
 :::
 
@@ -104,7 +104,7 @@ L'idea dei gruppi collegati alla radice è del $1964$, di Bernard Galler e Micha
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le ultime cento pagine
+::: esempio Memoria LRU con tempo costante
 Un programma tiene in memoria le ultime $100$ pagine viste. Quando ne serve una nuova e il posto è finito, si butta quella che **non si usa da più tempo**. Come si fa in un numero fisso di passi?
 
 **La lista.** Le pagine stanno in una lista con le frecce nei due sensi: in testa l'ultima usata, in coda la più vecchia. Togliere un nodo di cui si ha l'indirizzo cambia due frecce, e così rimetterlo in testa.
@@ -114,7 +114,7 @@ Un programma tiene in memoria le ultime $100$ pagine viste. Quando ne serve una 
 **Insieme.** La lista da sola saprebbe chi buttare e perderebbe tempo a cercare; la tabella da sola il contrario. Unite, fanno entrambe le cose. Quasi tutte le strutture su misura sono due strutture semplici che si coprono i difetti.
 :::
 
-::: esempio Completare mentre si scrive
+::: esempio Albero dei prefissi
 Un telefono deve proporre le parole che cominciano con «ma» fra duecentomila. Che cosa cambia mettendo le parole in un albero in cui ogni freccia è una lettera?
 
 **La discesa.** Dalla radice si segue `m`, poi `a`: due passi. Tutte le parole cercate sono sotto quel nodo.
@@ -187,21 +187,21 @@ Novanta stanze, ottantanove muri abbattuti: il labirinto è un albero, e fra due
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere un mucchio come un elenco ordinato
+::: errore Mucchio letto come elenco ordinato
 $[1,5,2,9,6,3]$ è un mucchio, e il terzo elemento è più piccolo del secondo. È garantito soltanto il primo posto. Per avere tutto in ordine bisogna togliere il minimo $n$ volte.
 :::
 
-::: errore Usare il mucchio sbagliato per il podio
+::: errore Mucchio errato per i valori più grandi
 Per tenere i dieci **più grandi** serve un mucchio con il **minimo** in cima: è il decimo del podio, quello da battere e da mandare via.
 :::
 
-::: errore Voler dividere i gruppi
+::: errore Separazione di gruppi con unisci e trova
 Unisci e trova sa soltanto unire. Se i legami si possono anche rompere serve un'altra struttura, molto più complicata. Prima di sceglierla si controlla se basta leggere gli eventi al contrario: una rottura vista all'indietro è un'unione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Mucchio o no [base]
+::: esercizio Riconoscimento di un mucchio [base]
 Quali di queste file sono mucchi con il minimo in cima: $[2,4,3,7,5,9]$; $[2,6,3,7,5,9]$; $[1,1,1]$? Dove sono i figli del posto $2$ nella prima?
 >>> soluzione
 **La prima.** $2\le4,3$; $4\le7,5$; $3\le9$: sì.
@@ -211,7 +211,7 @@ Quali di queste file sono mucchi con il minimo in cima: $[2,4,3,7,5,9]$; $[2,6,3
 **I figli.** Posti $5$ e $6$: c'è soltanto il primo, con $9$.
 :::
 
-::: esercizio Quanti gruppi [base]
+::: esercizio Componenti di una rete di legami [base]
 Otto persone, e i legami $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. Quanti gruppi restano? Quale legame era inutile? Quanti altri ne servono, al minimo, per unire tutti?
 >>> soluzione
 **I gruppi.** $\{A,B,C,D\}$, $\{E,F,G\}$, $\{H\}$: tre.
@@ -221,7 +221,7 @@ Otto persone, e i legami $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. Quanti gruppi resta
 **Ne servono.** Due: ogni unione toglie un gruppo.
 :::
 
-::: esercizio Tre posti in memoria [medio]
+::: esercizio Politica LRU con tre posti [medio]
 Una memoria tiene $3$ pagine e butta quella non usata da più tempo. Arrivano le richieste $A,B,C,A,D,B,A,C$. Quante pagine vanno ricaricate? E con quattro posti?
 >>> soluzione
 **Con tre.** $A,B,C$ caricate: $3$. $A$ presente. $D$ caccia $B$: $4$. $B$ caccia $C$: $5$. $A$ presente. $C$ caccia $D$: $6$. Sei caricamenti.
@@ -231,7 +231,7 @@ Una memoria tiene $3$ pagine e butta quella non usata da più tempo. Arrivano le
 **Osservazione.** Con questa regola un posto in più non peggiora mai le cose. Le tre pagine più recenti sono sempre fra le quattro più recenti.
 :::
 
-::: esercizio La mediana di un flusso [medio]
+::: esercizio Mediana di un flusso di dati [medio]
 I numeri arrivano uno alla volta e a ogni arrivo si vuole la mediana. Descrivi un metodo con due mucchi, uno con il massimo in cima e uno con il minimo. Seguilo su $5,2,9,4,7$.
 >>> soluzione
 **L'idea.** La metà bassa in un mucchio con il massimo in cima, la metà alta in uno con il minimo. Le grandezze differiscono al più di uno: se si squilibrano, la cima del più grande passa all'altro.
@@ -241,7 +241,7 @@ I numeri arrivano uno alla volta e a ogni arrivo si vuole la mediana. Descrivi u
 **Il costo.** Al più un numero fisso di operazioni sui mucchi per ogni arrivo, circa $\log_2n$ ciascuna; leggere la mediana è immediato.
 :::
 
-::: esercizio Un mucchio in tempo lineare [avanzato]
+::: esercizio Costruzione di un mucchio in tempo lineare [avanzato]
 Si parte da un array qualunque di $n$ elementi e, dal posto $\lfloor\tfrac n2\rfloor-1$ fino a $0$, si fa **scendere** ogni elemento. Perché alla fine è un mucchio? Dimostra che gli scambi sono meno di $n$. Quanti possono essere, invece, inserendo gli elementi uno alla volta?
 >>> soluzione
 **È un mucchio.** Invariante: dopo aver trattato il posto $k$, ogni posto $\ge k$ rispetta la regola con i suoi figli. I posti dalla metà in poi sono senza figli. Quando si tratta $k$ i due rami sotto sono già mucchi, e la discesa ripara l'unica relazione mancante.
@@ -257,21 +257,21 @@ Quasi tutti i nodi sono in basso, e scendono poco. Per $n$ qualunque la somma de
 
 ## Hai capito? {#domande}
 
-::: domanda Il secondo più piccolo
+::: domanda Posizione del secondo minimo
 In un mucchio con il minimo in cima e numeri diversi, dove si trova il secondo più piccolo?
 (x) Al posto $1$ o al posto $2$. | Il suo genitore è più piccolo di lui, e di più piccoli c'è solo la cima.
 ( ) Al posto $1$, sempre. | Può essere anche l'altro figlio della cima.
 ( ) Ovunque tranne in cima. | Più in basso avrebbe almeno due antenati più piccoli.
 :::
 
-::: domanda Amici di amici
+::: domanda Scelta della struttura per i legami
 Si leggono milioni di amicizie, una alla volta, e a volte si chiede se due persone sono collegate da una catena. Quale struttura conviene?
 ( ) Un mucchio con le persone in ordine di arrivo. | L'ordine di arrivo è estraneo alla domanda.
 (x) Unisci e trova. | Ogni amicizia unisce, ogni domanda confronta due radici.
 ( ) Una visita del grafo a ogni domanda. | Funziona, e rilegge ogni volta gran parte del grafo.
 :::
 
-::: domanda Perché due strutture insieme
+::: domanda Combinazione di tabella e lista
 Nella memoria delle ultime pagine, che cosa succede togliendo la tabella hash e tenendo la lista?
 ( ) Si perde l'ordine di uso. | L'ordine è proprio ciò che la lista conserva.
 (x) Per sapere se una pagina è presente si scorre la lista. | La regola resta giusta, il tempo cresce con il numero di pagine.

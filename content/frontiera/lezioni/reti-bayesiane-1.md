@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'erba è bagnata
+::: problema Cause alternative di un effetto
 Esci e trovi l'erba bagnata. Ha piovuto, o si è acceso l'irrigatore? Poi noti che anche la strada è bagnata, e la pioggia diventa quasi certa. E dell'irrigatore, che cosa pensi ora? Nessuno te ne ha parlato, eppure la tua opinione su di lui è cambiata.
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Trovare il colpevole
+::: previsione Spiegazione per esclusione
 L'erba è bagnata: la probabilità che abbia piovuto è salita dal $34\%$ al $58\%$. Ora qualcuno ti dice che l'irrigatore era acceso. La probabilità della pioggia…
 ( ) resta al $58\%$: irrigatore e pioggia non si toccano.
 ( ) sale ancora.
@@ -88,7 +88,7 @@ Sono le frecce **assenti** a contenere l'informazione. Fra nuvole e strada manca
 
 **Da dove vengono le frecce e i numeri.** Le frecce si chiedono di solito a chi conosce il campo, partendo dalle cause e scendendo agli effetti. I numeri si stimano dai dati contando: fra i giorni con le nuvole, in quanti è piovuto. Se una combinazione non si è mai vista si aggiunge un caso immaginario per ogni risposta, così nessuna casella resta a zero. Esistono anche metodi che cercano le frecce nei dati, e trovano al più una famiglia di mappe equivalenti.
 
-::: approfondimento Porcellini d'India e diagnosi
+::: approfondimento Sewall Wright e Judea Pearl
 Nel $1920$ il genetista Sewall Wright disegnò frecce fra le cause delle macchie nel pelo dei porcellini d'India, e calcolò quanto passava lungo ciascuna. Gli statistici diffidarono delle frecce per mezzo secolo. Negli anni ottanta Judea Pearl cercava un modo di far ragionare i computer con fatti incerti: i programmi di allora usavano regole con «fattori di certezza» sommati a mano, che contavano due volte lo stesso indizio. Le sue reti, chiamate bayesiane nel $1985$, risolvevano il problema con la sola probabilità. Uno dei primi usi fu la diagnosi delle malattie dei linfonodi, al livello degli specialisti.
 :::
 
@@ -100,7 +100,7 @@ Nel $1920$ il genetista Sewall Wright disegnò frecce fra le cause delle macchie
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una giornata precisa
+::: esempio Probabilità congiunta di una configurazione
 Quanto è probabile: nuvole, irrigatore spento, pioggia, erba bagnata, strada bagnata?
 
 **Il prodotto.** $0{,}40\cdot0{,}90\cdot0{,}70\cdot0{,}90\cdot0{,}92\approx 0{,}209$.
@@ -108,7 +108,7 @@ Quanto è probabile: nuvole, irrigatore spento, pioggia, erba bagnata, strada ba
 **La lettura.** Una riga su $32$ prende un quinto della probabilità. Ogni fattore viene da una tabella diversa, e si può discutere da solo.
 :::
 
-::: esempio Un ladro o un temporale
+::: esempio Allarme con due cause
 Un allarme suona con probabilità $0{,}95$ se c'è un intruso, $0{,}20$ se c'è un temporale, $0{,}97$ con entrambi, $0{,}002$ senza. Intrusi: $2\%$ delle notti. Temporali: $10\%$. L'allarme suona. Quanto è probabile l'intruso? E se senti tuonare?
 
 **Le quattro notti con l'allarme.** Entrambi: $0{,}02\cdot0{,}1\cdot0{,}97=0{,}00194$. Solo intruso: $0{,}01710$. Solo temporale: $0{,}01960$. Nessuno: $0{,}00176$. Totale $0{,}0404$.
@@ -118,7 +118,7 @@ Un allarme suona con probabilità $0{,}95$ se c'è un intruso, $0{,}20$ se c'è 
 **Con il tuono.** $\tfrac{0{,}00194}{0{,}00194+0{,}0196}\approx 9\%$. Il temporale ha spiegato l'allarme.
 :::
 
-::: esempio Frecce girate
+::: esempio Orientazione delle frecce e numero di parametri
 La stessa storia dell'allarme, con le due telefonate dei vicini, si può disegnare partendo dagli effetti: prima le telefonate, poi l'allarme, poi intruso e temporale. Quanti numeri servono?
 
 **Dalle cause.** Intruso $1$, temporale $1$, allarme $4$, due telefonate $2+2$: dieci.
@@ -170,21 +170,21 @@ Ogni domanda si risponde sommando le righe della tabella completa. Funziona con 
 
 ## Gli errori tipici {#errori}
 
-::: errore Moltiplicare probabilità come se fossero indipendenti
+::: errore Indizi dipendenti moltiplicati
 Erba e strada bagnate sono due indizi della stessa pioggia. Trattarli come estranei darebbe $0{,}54\cdot0{,}35\approx 0{,}19$ invece di $0{,}30$: insieme capitano molto più spesso.
 :::
 
-::: errore Leggere le frecce come sicure cause
+::: errore Frecce lette come cause
 Una rete ricavata dai dati descrive dipendenze. Girando una freccia le risposte possono restare identiche. Per dire che cosa accadrebbe **intervenendo** serve sapere che le frecce sono cause.
 :::
 
-::: errore Scrivere zero in una tabella
+::: errore Probabilità nulla in una tabella
 Un $0$ dice «impossibile», e nessun indizio potrà mai farlo risalire. Se l'evento è soltanto molto raro si scrive un numero piccolo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i numeri [base]
+::: esercizio Numero di parametri di una rete [base]
 Una rete ha otto variabili a due valori: due senza genitori, quattro con un genitore, due con tre genitori. Quanti numeri servono? E per una tabella unica?
 >>> soluzione
 **La rete.** $2\cdot1+4\cdot2+2\cdot8=26$.
@@ -192,7 +192,7 @@ Una rete ha otto variabili a due valori: due senza genitori, quattro con un geni
 **La tabella unica.** $2^8-1=255$.
 :::
 
-::: esercizio Il cielo e l'irrigatore [base]
+::: esercizio Inferenza dalle tabelle [base]
 Dalle tabelle del giardino calcola $P(I)$, $P(P)$ e $P(N\mid P)$.
 >>> soluzione
 **Le prime due.** $0{,}6\cdot0{,}45+0{,}4\cdot0{,}1=0{,}31$; $0{,}6\cdot0{,}1+0{,}4\cdot0{,}7=0{,}34$.
@@ -200,7 +200,7 @@ Dalle tabelle del giardino calcola $P(I)$, $P(P)$ e $P(N\mid P)$.
 **La terza.** $\tfrac{0{,}28}{0{,}34}\approx 0{,}82$.
 :::
 
-::: esercizio Dalla strada al cielo [medio]
+::: esercizio Inferenza dall'effetto alla causa [medio]
 La strada è bagnata. Calcola $P(P\mid S)$ e poi $P(N\mid S)$, usando il fatto che la strada dipende soltanto dalla pioggia.
 >>> soluzione
 **La pioggia.** $P(S)=0{,}34\cdot0{,}92+0{,}66\cdot0{,}05=0{,}3458$, quindi $\tfrac{0{,}3128}{0{,}3458}\approx 0{,}905$.
@@ -208,7 +208,7 @@ La strada è bagnata. Calcola $P(P\mid S)$ e poi $P(N\mid S)$, usando il fatto c
 **Il cielo.** Dato se ha piovuto, la strada diventa superflua: $0{,}905\cdot0{,}824+0{,}095\cdot P(N\mid\bar P)$, con $P(N\mid\bar P)=\tfrac{0{,}12}{0{,}66}\approx 0{,}182$. In tutto $0{,}762$.
 :::
 
-::: esercizio Due monete e un campanello [medio]
+::: esercizio Dipendenza indotta da un effetto comune [medio]
 Lanci due monete oneste. Un campanello suona se sono uguali. Disegna la rete, con le sue tabelle. Che cosa sai della prima moneta se senti il campanello? E se poi vedi la seconda?
 >>> soluzione
 **La rete.** Due nodi senza genitori, con $\tfrac12$, e il campanello con entrambi come genitori: suona con probabilità $1$ se uguali, $0$ altrimenti.
@@ -218,7 +218,7 @@ Lanci due monete oneste. Un campanello suona se sono uguali. Disegna la rete, co
 **Con la seconda** la prima è determinata. Due cause indipendenti diventano legate quando si conosce il loro effetto.
 :::
 
-::: esercizio Spiegare via, sempre? [avanzato]
+::: esercizio Condizioni per la spiegazione per esclusione [avanzato]
 Due cause indipendenti $A$ e $B$, con probabilità $a$ e $b$, e un effetto certo se almeno una è presente, impossibile altrimenti. Mostra che, osservato l'effetto, sapere $B$ riporta $A$ alla sua probabilità iniziale. Che cosa accade invece se l'effetto richiede entrambe?
 >>> soluzione
 **Osservato l'effetto.** $P(A\mid E)=\tfrac{a}{a+b-ab}>a$.
@@ -230,21 +230,21 @@ Due cause indipendenti $A$ e $B$, con probabilità $a$ e $b$, e un effetto certo
 
 ## Hai capito? {#domande}
 
-::: domanda Una freccia che manca
+::: domanda Significato di una freccia assente
 Nella mappa del giardino manca una freccia da «irrigatore» a «strada bagnata». Che cosa afferma chi l'ha disegnata?
 ( ) Che irrigatore e strada sono indipendenti. | Sono legati attraverso le nuvole: chi annaffia lo fa quando è sereno.
 ( ) Che nessuno ha ancora misurato il legame. | Un'assenza nella mappa è un'affermazione, e si può smentire con i dati.
 (x) Che, sapendo se ha piovuto, l'irrigatore non dice nulla di nuovo sulla strada. | È la promessa: dati i genitori, il resto che non discende diventa superfluo.
 :::
 
-::: domanda Due sintomi, una malattia
+::: domanda Indipendenza condizionata di due sintomi
 Febbre e tosse sono entrambe effetti dell'influenza, e nient'altro le lega. Sai già che il paziente ha l'influenza. Scopri che ha la febbre. La tosse diventa più probabile?
 ( ) Sì, i sintomi vanno insieme. | Vanno insieme finché la malattia è ignota.
 ( ) Sì, ma di poco. | In questa mappa di nulla.
 (x) No: la febbre parlava della tosse soltanto attraverso l'influenza. | Conoscendo la causa comune, il legame si interrompe.
 :::
 
-::: domanda Il motivo del risparmio
+::: domanda Origine del risparmio di parametri
 Perché una rete può descrivere quaranta variabili con poche centinaia di numeri?
 ( ) Perché le combinazioni improbabili si buttano via. | Tutte le combinazioni hanno la loro probabilità, calcolata dal prodotto.
 (x) Perché ognuna dipende direttamente da poche altre. | Se ognuna dipendesse da tutte, la tabella dell'ultima avrebbe $2^{39}$ righe.

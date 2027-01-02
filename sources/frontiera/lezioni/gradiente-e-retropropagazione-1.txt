@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La luce delle scale ¦ The light on the stairs
+::: problema Funzione XOR e separabilità lineare ¦ XOR function and linear separability
 Una lampada ha due interruttori, uno in basso e uno in alto. È accesa quando gli interruttori sono in posizioni diverse, spenta quando sono uguali. Disegna i quattro casi come i quattro angoli di un quadrato. Riesci a dividere con una retta gli angoli accesi da quelli spenti?
 @ A lamp has two switches, one at the bottom and one at the top. It is on when the switches are in different positions, off when they are equal. Draw the four cases as the four corners of a square. Can you separate the lit corners from the dark ones with a line?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The name comes from the brain. Real nerve cells work in time, with pulses and chemistry: here only a sketch of them remains.
 
 # esperimento
-::: previsione Quante rette per un cerchio ¦ How many lines for a circle
+::: previsione Neuroni nascosti per una frontiera chiusa ¦ Hidden neurons for a closed boundary
 Un gruppo di punti sta al centro, l'altro lo circonda come un anello. Quanti neuroni nascosti servono, come minimo, per chiudere il gruppo di mezzo in una figura limitata?
 @ One group of points sits at the centre, the other surrounds it like a ring. How many hidden neurons are needed, at least, to close the middle group inside a bounded figure?
 ( ) Uno.
@@ -97,7 +97,7 @@ Sia $f$ una funzione continua su un insieme chiuso e limitato. Se l'attivazione 
 :::
 Il teorema dice che la rete **esiste**. Tace su quanti neuroni servono, che possono essere moltissimi, e su come trovare i pesi. Con più strati la stessa funzione può costare molto meno: ogni strato piega ciò che il precedente ha già piegato.
 @ The theorem says that the network **exists**. It is silent on how many neurons are needed, which may be a huge number, and on how to find the weights. With more layers the same function can cost much less: every layer folds what the previous one has already folded.
-::: approfondimento Un entusiasmo, una delusione, un ritorno ¦ An enthusiasm, a disappointment, a return
+::: approfondimento Storia del percettrone ¦ History of the perceptron
 Nel $1943$ Warren McCulloch e Walter Pitts descrissero un neurone come un piccolo calcolo logico. Nel $1958$ Frank Rosenblatt presentò il *perceptron*, un solo strato che imparava dagli errori, e i giornali parlarono di macchine pensanti. Nel $1969$ Marvin Minsky e Seymour Papert mostrarono con precisione che cosa uno strato solo non può calcolare, e la lampada con due interruttori divenne l'esempio più citato. Che più strati bastassero era noto. Mancava un modo pratico di trovarne i pesi: è l'argomento della prossima lezione.
 @ In $1943$ Warren McCulloch and Walter Pitts described a neuron as a small logical calculation. In $1958$ Frank Rosenblatt presented the *perceptron*, a single layer that learned from its errors, and the newspapers spoke of thinking machines. In $1969$ Marvin Minsky and Seymour Papert showed precisely what a single layer cannot compute, and the lamp with two switches became the most quoted example. That more layers were enough was known. What was missing was a practical way of finding their weights: it is the subject of the next lesson.
 :::
@@ -127,7 +127,7 @@ Bastano $2k$ rampe disposte in $k$ strati. Un solo strato, per lo stesso disegno
 @ It takes only $2k$ ramps arranged in $k$ layers. A single layer, for the same drawing, needs at least $2^k-1$. $\square$
 
 # esempi
-::: esempio La lampada con due rampe ¦ The lamp with two ramps
+::: esempio Rete a rampe per la funzione XOR ¦ ReLU network for the XOR function
 Trova una rete con due neuroni nascosti che dia $1$ quando gli interruttori sono diversi e $0$ quando sono uguali.
 @ Find a network with two hidden neurons that gives $1$ when the switches differ and $0$ when they are equal.
 **Le due rampe.** $h_1=\max(0,x_1+x_2)$ conta quanti sono alzati. $h_2=\max(0,x_1+x_2-1)$ si accende soltanto se lo sono entrambi.
@@ -137,7 +137,7 @@ Trova una rete con due neuroni nascosti che dia $1$ quando gli interruttori sono
 **La lettura.** Le due rampe hanno la stessa direzione e soglie diverse: fra le due rette resta una striscia, e la striscia contiene gli angoli accesi.
 @ **The reading.** The two ramps have the same direction and different thresholds: between the two lines a strip remains, and the strip contains the lit corners.
 :::
-::: esempio Una collinetta con tre rampe ¦ A small hill with three ramps
+::: esempio Funzione a tenda con tre rampe ¦ Tent function with three ReLUs
 Costruisci con le rampe una funzione che sia zero fuori dall'intervallo da $0$ a $2$ e valga $1$ in $x=1$.
 @ Build with ramps a function that is zero outside the interval from $0$ to $2$ and equals $1$ at $x=1$.
 **Le pendenze.** Serve pendenza $1$ fra $0$ e $1$, poi $-1$ fra $1$ e $2$, poi $0$. Le variazioni sono $+1$, $-2$, $+1$.
@@ -147,7 +147,7 @@ Costruisci con le rampe una funzione che sia zero fuori dall'intervallo da $0$ a
 **La lettura.** Affiancando molte collinette di altezze diverse si segue qualunque curva continua: è l'idea dietro il teorema di approssimazione, in una dimensione.
 @ **The reading.** By placing many small hills of different heights side by side we follow any continuous curve: it is the idea behind the approximation theorem, in one dimension.
 :::
-::: esempio I pesi di una rete per le cifre ¦ The weights of a network for the digits
+::: esempio Numero di parametri di una rete per le cifre ¦ Number of parameters of a digit network
 Una rete legge $64$ quadretti, ha $32$ neuroni nascosti e dieci uscite. Quanti pesi ha? Quanti ne avrebbe con $1000$ neuroni nascosti?
 @ A network reads $64$ squares, has $32$ hidden neurons and ten outputs. How many weights does it have? How many would it have with $1000$ hidden neurons?
 **Il conto.** $32\cdot65+10\cdot33=2080+330=2410$.
@@ -197,21 +197,21 @@ La seconda riga di numeri conta i tratti della tenda applicata da una a sei volt
 @ The second line of numbers counts the pieces of the tent applied one to six times: they double with every layer, with two more ramps each time.
 
 # errori
-::: errore Pensare che più strati bastino a rendere curvo un confine ¦ Thinking that more layers are enough to curve a boundary
+::: errore Strati lineari senza attivazione ¦ Linear layers without activation
 Cento strati senza attivazione equivalgono a uno. È la curva fra uno strato e l'altro a dare qualcosa di nuovo, e basta una piega sola come quella della rampa.
 @ A hundred layers without an activation are equivalent to one. It is the curve between one layer and the next that brings something new, and a single fold like that of the ramp is enough.
 :::
-::: errore Leggere il teorema come una promessa ¦ Reading the theorem as a promise
+::: errore Teorema di esistenza inteso come garanzia ¦ Existence theorem taken as a guarantee
 Che una rete adatta esista è vero anche per una tabella con un miliardo di righe. Il teorema tace su quanti dati servono, su quanto tempo occorre e su come la rete si comporta lontano dagli esempi.
 @ That a suitable network exists is also true of a table with a billion rows. The theorem is silent on how much data is needed, on how much time it takes and on how the network behaves far from the examples.
 :::
-::: errore Dimenticare la soglia ¦ Forgetting the threshold
+::: errore Termine costante omesso ¦ Omitted bias term
 Senza $b$ ogni retta passa per l'origine, e un neurone a rampa con tutti gli ingressi nulli risponde sempre zero. La soglia costa un peso per neurone e libera la retta.
 @ Without $b$ every line passes through the origin, and a ramp neuron with all its inputs at zero always answers zero. The threshold costs one weight per neuron and frees the line.
 :::
 
 # esercizi
-::: esercizio Un neurone a mano ¦ One neuron by hand [base]
+::: esercizio Uscita di un neurone ¦ Output of a neuron [base]
 Un neurone ha pesi $2$ e $-1$, soglia $-1$ e attivazione a rampa. Quanto vale l'uscita in $(1,0)$, in $(1,3)$ e in $(2,1)$? Qual è l'equazione della sua retta?
 @ A neuron has weights $2$ and $-1$, threshold $-1$ and a ramp activation. What is the output at $(1,0)$, at $(1,3)$ and at $(2,1)$? What is the equation of its line?
 >>> soluzione
@@ -221,7 +221,7 @@ Un neurone ha pesi $2$ e $-1$, soglia $-1$ e attivazione a rampa. Quanto vale l'
 **Le uscite.** $1$, $0$ e $2$. **La retta** è $2x_1-x_2=1$: da un lato il neurone tace.
 @ **The outputs.** $1$, $0$ and $2$. **The line** is $2x_1-x_2=1$: on one side the neuron is silent.
 :::
-::: esercizio Contare i pesi ¦ Counting the weights [base]
+::: esercizio Conteggio dei parametri ¦ Parameter count [base]
 Una rete ha strati di $10$, $20$, $20$ e $3$ neuroni. Quanti pesi ha, soglie comprese? Quale strato ne ha di più?
 @ A network has layers of $10$, $20$, $20$ and $3$ neurons. How many weights does it have, thresholds included? Which layer has the most?
 >>> soluzione
@@ -231,7 +231,7 @@ Una rete ha strati di $10$, $20$, $20$ e $3$ neuroni. Quanti pesi ha, soglie com
 **In tutto** $703$, e più della metà sta fra i due strati nascosti.
 @ **In all** $703$, and more than half sits between the two hidden layers.
 :::
-::: esercizio Uguali e diversi ¦ Equal and different [medio]
+::: esercizio Funzione di uguaglianza con due rampe ¦ Equality function with two ReLUs [medio]
 Con due rampe e una somma costruisci la funzione che vale $1$ quando i due interruttori sono **uguali** e $0$ quando sono diversi. Puoi usare una soglia anche nell'uscita. Poi spiega perché con un neurone solo resta impossibile.
 @ With two ramps and a sum build the function that is $1$ when the two switches are **equal** and $0$ when they are different. You may use a threshold in the output too. Then explain why with a single neuron it remains impossible.
 >>> soluzione
@@ -241,7 +241,7 @@ Con due rampe e una somma costruisci la funzione che vale $1$ quando i due inter
 **Un neurone solo** divide il piano con una retta. Se separasse gli uguali dai diversi, cambiando segno ai suoi pesi separerebbe i diversi dagli uguali, e abbiamo dimostrato che è impossibile.
 @ **A single neuron** divides the plane with a line. If it separated the equal from the different, changing the sign of its weights would separate the different from the equal, and we have proved that this is impossible.
 :::
-::: esercizio Il valore assoluto ¦ The absolute value [medio]
+::: esercizio Valore assoluto e massimo come somme di rampe ¦ Absolute value and maximum as sums of ReLUs [medio]
 Scrivi $|x|$ e $\max(x,y)$ come somme pesate di rampe. Che cosa insegna sulle reti che cercano il più grande fra molti numeri?
 @ Write $|x|$ and $\max(x,y)$ as weighted sums of ramps. What does it teach about networks that look for the largest among many numbers?
 >>> soluzione
@@ -254,7 +254,7 @@ Scrivi $|x|$ e $\max(x,y)$ come somme pesate di rampe. Che cosa insegna sulle re
 **Molti numeri.** Con un torneo a coppie il massimo di $2^k$ numeri si trova in $k$ strati: la profondità cresce come il logaritmo.
 @ **Many numbers.** With a tournament in pairs the maximum of $2^k$ numbers is found in $k$ layers: depth grows like the logarithm.
 :::
-::: esercizio Neuroni scambiabili ¦ Interchangeable neurons [avanzato]
+::: esercizio Simmetrie dei pesi ¦ Symmetries of the weights [avanzato]
 Uno strato nascosto ha $n$ neuroni con attivazione $\tanh$. Mostra che esistono almeno $n!\cdot2^n$ scelte diverse dei pesi che calcolano la stessa funzione. Con le rampe, quali altre trasformazioni la lasciano uguale? Che cosa ne segue per chi confronta i pesi di due reti addestrate?
 @ A hidden layer has $n$ neurons with $\tanh$ activation. Show that there are at least $n!\cdot2^n$ different choices of the weights that compute the same function. With ramps, which other transformations leave it the same? What follows for anyone comparing the weights of two trained networks?
 >>> soluzione
@@ -272,7 +272,7 @@ Uno strato nascosto ha $n$ neuroni con attivazione $\tanh$. Mostra che esistono 
 :::
 
 # domande
-::: domanda Che cosa rende curvo il confine ¦ What makes the boundary curved
+::: domanda Causa di una frontiera rettilinea ¦ Cause of a straight boundary
 Una rete con tre strati nascosti separa due classi con una retta, qualunque sia l'addestramento. Qual è la spiegazione più probabile?
 @ A network with three hidden layers separates two classes with a line, whatever the training. What is the most likely explanation?
 (x) Manca l'attivazione fra gli strati. | Senza una curva in mezzo gli strati si fondono in una matrice sola.
@@ -282,7 +282,7 @@ Una rete con tre strati nascosti separa due classi con una retta, qualunque sia 
 ( ) I dati sono pochi. | Con pochi dati il confine può essere sbagliato, e di solito è comunque curvo.
 @ The data are few. | With few data the boundary may be wrong, and it is usually curved all the same.
 :::
-::: domanda Un solo strato, quanti neuroni ¦ One layer, how many neurons
+::: domanda Portata del teorema di approssimazione ¦ Scope of the approximation theorem
 Il teorema di approssimazione garantisce che uno strato nascosto basta. Perché allora si usano reti con molti strati?
 @ The approximation theorem guarantees that one hidden layer is enough. Why then do we use networks with many layers?
 ( ) Perché con molti strati il teorema dà anche i pesi. | Il teorema parla di esistenza in ogni caso; i pesi si cercano con l'addestramento.
@@ -292,7 +292,7 @@ Il teorema di approssimazione garantisce che uno strato nascosto basta. Perché 
 (x) Perché in uno strato solo i neuroni necessari possono essere troppi. | La tenda ripetuta $k$ volte ne chiede almeno $2^k-1$ in uno strato e $2k$ in $k$ strati.
 @ Because in a single layer the neurons needed may be too many. | The tent repeated $k$ times asks for at least $2^k-1$ in one layer and $2k$ in $k$ layers.
 :::
-::: domanda Una rampa che tace ¦ A silent ramp
+::: domanda Neurone inattivo ¦ Inactive neuron
 Un neurone a rampa ha pesi negativi e soglia negativa, e tutti i suoi ingressi sono positivi. Che cosa trasmette?
 @ A ramp neuron has negative weights and a negative threshold, and all its inputs are positive. What does it pass on?
 ( ) Dipende da quanto sono grandi gli ingressi. | Ingressi più grandi rendono la somma ancora più negativa.

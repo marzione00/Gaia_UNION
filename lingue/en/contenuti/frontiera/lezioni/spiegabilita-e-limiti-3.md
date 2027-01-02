@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two stickers on a sign
+::: problema Perturbation of a road sign
 A stop sign has two strips of tape on it. You recognise it without thinking. A car's system reads a speed limit. And yet on the test photos its accuracy was very high. What did that accuracy measure, and what did it forget?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 A network recognises $192$ digits out of $200$ never seen. Every digit has $64$ squares with a tone between $0$ and $1$.
 
-::: previsione The same retouch, two ways
+::: previsione Random noise and adversarial perturbation
 We change every square by $0.1$, up or down. How many of the $200$ digits are still recognised if the sign is chosen at random, and how many if it is chosen in the worst direction?
 ( ) About $190$ in both cases.
 ( ) About $100$ in both cases.
@@ -87,7 +87,7 @@ For a linear answer $w\cdot x$ with $n$ inputs, a retouch of size $\varepsilon$ 
 - **Hidden instructions.** A writing model reads a page in which someone has hidden an order, and may mistake it for a request from the user. The text read must be treated as data, and important actions confirmed by a person.
 - **Remembered secrets.** A network fitted too closely betrays who was among its examples, because it is more confident on those.
 
-::: approfondimento The panda that became a gibbon
+::: approfondimento Discovery of adversarial examples
 The discovery dates from $2013$: those who made it were trying to understand what networks see, and found that invisible retouches were enough to reverse their answer. The year after, an article showed the photo of a panda, recognised with $58\%$ confidence. After adding a disturbance nobody could notice, the network said “gibbon”, $99\%$ confident. The explanation proposed was that of this lesson: almost linear networks, with thousands of inputs. Later came printed glasses that confuse face recognition, and solid objects mistaken for others from every angle.
 :::
 
@@ -101,7 +101,7 @@ The discovery dates from $2013$: those who made it were trying to understand wha
 
 ## Worked examples {#esempi}
 
-::: esempio A hundred pushes of a hundredth
+::: esempio Sum of many minimal perturbations
 A linear classifier has $100$ weights, half $+0.5$ and half $-0.5$, and answers “yes” when $w\cdot x>0$. For one case $w\cdot x=1.2$. Which $\varepsilon$ is enough to reverse the answer? What effect does the same retouch have with random signs?
 
 **The worst case.** $\varepsilon\cdot100\cdot0.5=1.2$, so $\varepsilon=0.024$.
@@ -111,7 +111,7 @@ A linear classifier has $100$ weights, half $+0.5$ and half $-0.5$, and answers 
 **The reading.** Every input changes by two and a half hundredths. None, on its own, would have made anyone suspicious.
 :::
 
-::: esempio A test against random tests
+::: esempio Robustness checked with random tests
 A company tests its classifier with a million random retouches and none deceives it. In $100$ dimensions the worst case is $10$ deviations away from the random ones. What has the test proved?
 
 **The probability** of reaching $10$ deviations by chance is less than $e^{-50}\approx 2\cdot10^{-22}$.
@@ -121,7 +121,7 @@ A company tests its classifier with a million random retouches and none deceives
 **The reading.** The test has ruled out random faults, and whoever looks for the weak spot finds it at the first attempt. Security is tested by putting oneself in the attacker's place.
 :::
 
-::: esempio The price of defence
+::: esempio Accuracy and robustness
 A normal network guesses $96\%$ of the clean cases and $4\%$ of the retouched ones; one trained on the worst case $87\%$ and $55\%$. If a share $q$ of the cases is retouched, from which $q$ does the second pay?
 
 **The equality.** $0.96-0.92q=0.87-0.32q$, so $q=\tfrac{0.09}{0.6}=15\%$.
@@ -176,21 +176,21 @@ For every training: how many right out of a thousand clean cases, retouched at r
 
 ## Common mistakes {#errori}
 
-::: errore Testing a defence against yesterday's attack
+::: errore Defence tested on known attacks
 Many published defences fell within a few weeks, because they had been tested against attacks that ignored them. A defence is judged against someone who knows it in detail and tries to get round it.
 :::
 
-::: errore Reading confidence as proof
+::: errore Declared confidence taken as proof
 An answer at $99\%$ may be wrong, and the worst retouch often produces answers **more** confident than the true ones. The number measures the distance from a boundary, and the right direction for crossing it may be very close.
 :::
 
-::: errore Trying attacks on other people's systems
+::: errore Tests on other people's systems
 Looking for the weak spot is a useful trade, and it is practised on one's own models or with written permission. Whoever finds a flaw in a system in use tells those who run it, and gives them time to repair it before talking about it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A retouch by hand [base]
+::: esercizio Perturbation of a linear model [base]
 $w=(2;-1;0.5)$ and $x=(0.3;0.2;0.4)$: the answer is “yes” if $w\cdot x>0$. Find $w\cdot x$, the worst retouch with $\varepsilon=0.2$ and the new answer. What is the smallest $\varepsilon$ that deceives?
 >>> soluzione
 **The score.** $0.6-0.2+0.2=0.6$: yes.
@@ -200,7 +200,7 @@ $w=(2;-1;0.5)$ and $x=(0.3;0.2;0.4)$: the answer is “yes” if $w\cdot x>0$. F
 **The smallest.** $\tfrac{0.6}{3.5}\approx 0.171$.
 :::
 
-::: esercizio How many inputs [base]
+::: esercizio Adversarial effect and dimension [base]
 All the weights are $\pm1$. What is the ratio between the worst effect and the typical random effect with $16$, $784$ and $150\,528$ inputs? The last is a $224\times224$ photo in three colours.
 >>> soluzione
 **In general.** $\tfrac{\varepsilon n}{\varepsilon\sqrt n}=\sqrt n$.
@@ -208,7 +208,7 @@ All the weights are $\pm1$. What is the ratio between the worst effect and the t
 **The numbers.** $4$, $28$ and about $388$: the more details come in, the more dangerous directions the space offers.
 :::
 
-::: esercizio Another measure of the retouch [medio]
+::: esercizio Perturbation bounded in Euclidean norm [medio]
 Suppose the constraint concerns the total length, $\lVert\delta\rVert\le\rho$, instead of every input. What is the worst retouch for $w\cdot x$? And if at most $k$ inputs can be changed, each by any amount between $-1$ and $1$? Which of the three best describes a sticker?
 >>> soluzione
 **Total length.** By Cauchy and Schwarz the best is $\delta=\rho\,\tfrac w{\lVert w\rVert}$, with effect $\rho\lVert w\rVert$.
@@ -218,7 +218,7 @@ Suppose the constraint concerns the total length, $\lVert\delta\rVert\le\rho$, i
 **The sticker** changes few dots, near one another, by a lot: it resembles the third.
 :::
 
-::: esercizio Who was on the list [medio]
+::: esercizio Membership inference [medio]
 A network gives confidence above $0.95$ to $90\%$ of the examples seen in training and to $30\%$ of the new ones. A snooper tries the file of a person, who with probability $0.5$ was among the examples, and gets $0.98$. What probability do they assign now? Why is it a problem, if the network concerns a disease? How is it reduced?
 >>> soluzione
 **Bayes.** $\tfrac{0.5\cdot0.9}{0.5\cdot0.9+0.5\cdot0.3}=75\%$.
@@ -228,7 +228,7 @@ A network gives confidence above $0.95$ to $90\%$ of the examples seen in traini
 **The remedies.** Reducing overfitting, adding calibrated noise during training, giving the answer without the exact confidence.
 :::
 
-::: esercizio Training on the worst, in a formula [avanzato]
+::: esercizio Adversarial training of a linear model [avanzato]
 For a linear classifier with loss $\ln(1+e^{-m})$, where $m=y\,(w\cdot x)$, show that training on the worst case within $\varepsilon$ is equivalent to using $m-\varepsilon\sum_i|w_i|$. Which brake on the weights does it resemble? How is it different? What happens to the small weights?
 >>> soluzione
 **The substitution.** The loss falls with $m$, so the worst is to make $m$ smallest: $\min_\delta y\,w\cdot(x+\delta)=m-\varepsilon\sum_i|w_i|$.
@@ -240,21 +240,21 @@ For a linear classifier with loss $\ln(1+e^{-m})$, where $m=y\,(w\cdot x)$, show
 
 ## Did you get it? {#domande}
 
-::: domanda What is differentiated
+::: domanda Differentiation variable in the attack
 In computing the worst retouch the loss is differentiated with respect to…
 ( ) the weights, as in training. | The weights stay fixed here.
 (x) the input image, with the weights fixed. | We ask which dot it pays to lighten or darken.
 ( ) the right answer. | The label is given, the same throughout the calculation.
 :::
 
-::: domanda A generous test
+::: domanda Limit of random tests
 A system passes $10\,000$ tests with blurred, crooked and noisy images. What can be stated?
 ( ) It is safe against those who want to deceive it. | None of those images was looking for the weak spot.
 (x) It copes well with those disturbances, if they happen by chance. | It is already useful, and is another question from an attack.
 ( ) Nothing: millions of tests are needed. | Even millions of random tests would miss the worst direction.
 :::
 
-::: domanda Secret weights
+::: domanda Secrecy of the weights and security
 A company keeps the weights of its network secret, and feels protected. Why is it a weak protection?
 ( ) Because the weights are easily guessed. | They are millions of numbers, and guessing them is impossible.
 ( ) Because the network errs sometimes anyway. | It is true of every network, and the problem here is another.

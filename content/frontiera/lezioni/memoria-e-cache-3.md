@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre righe da scambiare
+::: problema Ordine dei cicli in un prodotto di matrici
 Il prodotto di due matrici si scrive con tre cicli, uno dentro l'altro. Con matrici $1024\times1024$ la versione dei libri impiega $7{,}15$ secondi su una macchina di prova. Scambiando le ultime due righe `for`, e null'altro, ne impiega $0{,}50$. Le moltiplicazioni sono le stesse, un miliardo abbondante. Come si trova l'ordine buono senza provarli tutti e sei?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il ciclo più interno
+::: previsione Passi in memoria del ciclo interno
 Nel prodotto $c_{ij}=\sum_k a_{ik}b_{kj}$ il ciclo più interno scorre $k$. Le matrici sono scritte riga dopo riga. Quale delle tre viene letta nel modo peggiore?
 ( ) $c$, perché viene scritta.
 ( ) $a$, perché $k$ è il suo secondo indice.
@@ -85,7 +85,7 @@ Rispetto all'ordine $i,k,j$ si guadagna un fattore vicino a $q$. Le librerie di 
 
 **Disporre i dati.** L'altra metà del lavoro è scegliere che cosa mettere vicino a che cosa. Un elenco di particelle si può scrivere una particella dopo l'altra, con posizione, velocità, massa e nome, oppure con tutte le posizioni di fila, poi tutte le velocità. Se un calcolo usa soltanto le posizioni, la seconda disposizione riempie i blocchi di dati utili.
 
-::: approfondimento Andar bene senza conoscere la cache
+::: approfondimento Algoritmi indipendenti dalla cache
 Scegliere $q$ richiede di sapere quanto è grande la cache, e i piani sono tre. Un'idea di fine anni Novanta aggira il problema. Si divide la matrice in quattro parti, e per ciascuna si ripete, finché i pezzi sono minuscoli. A un certo punto della discesa i pezzi stanno in L3, più giù in L2, più giù ancora in L1: a ogni piano tocca il suo quadretto, e il programma ignora quale sia. Il numero di mancati è dello stesso ordine di quello ottenuto con il $q$ migliore, su **ogni** cache. Questi algoritmi si dicono ignari della cache, e la ricorsione, che di solito si studia per la sua eleganza, qui vince per ragioni pratiche.
 :::
 
@@ -97,7 +97,7 @@ Scegliere $q$ richiede di sapere quanto è grande la cache, e i piani sono tre. 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trasporre una matrice
+::: esempio Trasposizione a blocchi
 Si copia $a_{ij}$ in $b_{ji}$ per una matrice $32\times32$. Un blocco tiene $8$ elementi e la cache $16$ blocchi. Quanti mancati ci sono?
 
 **In modo diretto.** $a$ si legge in fila: $1024/8=128$ mancati. $b$ si scrive a salti: scendere una sua colonna tocca $32$ blocchi, troppi, e tutte le $1024$ scritture mancano. In tutto $1152$. Scambiare i cicli sposta il guaio da $b$ ad $a$.
@@ -105,7 +105,7 @@ Si copia $a_{ij}$ in $b_{ji}$ per una matrice $32\times32$. Un blocco tiene $8$ 
 **A quadretti $8\times8$.** Servono insieme $8$ blocchi di $a$ e $8$ di $b$: sedici, ci stanno. Ogni blocco si carica una volta: $128+128=256$ mancati, quattro volte e mezzo di meno.
 :::
 
-::: esempio Particelle in fila o a colonne
+::: esempio Strutture di vettori e vettori di strutture
 Una particella occupa $64$ byte: tre coordinate, tre velocità, massa e un codice, da $8$ byte ciascuno. Si somma la prima coordinata di un milione di particelle.
 
 **Una dopo l'altra.** Ogni particella riempie un blocco, e se ne usano $8$ byte su $64$: un milione di mancati.
@@ -156,21 +156,21 @@ Le formule trovano conferma: $n^3=32\,768$, e i tre ordini stanno vicino a $1$, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Migliorare ciò che sta già in cache
+::: errore Ottimizzazione di dati già in cache
 Con matrici $30\times30$ tutto sta in L1 e l'ordine dei cicli è quasi indifferente. I quadretti aggiungono soltanto complicazioni. Prima si confronta la grandezza dei dati con quella della cache.
 :::
 
-::: errore Scambiare cicli che si aspettano
+::: errore Scambio di cicli dipendenti
 In `a[i][j] = a[i-1][j+1] + 1` il giro $(i,j)$ usa un valore scritto dal giro $(i-1,j+1)$. Con $i$ all'esterno quel giro viene prima. Con $j$ all'esterno verrebbe dopo, e il risultato cambierebbe. Lo scambio è vietato.
 :::
 
-::: errore Scegliere il quadretto più grande che ci sta
+::: errore Blocco grande quanto la cache
 Riempire la cache fino all'orlo lascia fuori tutto il resto: variabili, istruzioni di altri programmi, blocchi mandati nello stesso insieme. In pratica si sceglie un quadretto più piccolo del limite e si misura.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Raddrizzare un ciclo [base]
+::: esercizio Riordino di un ciclo su una tabella [base]
 Una tabella `t[1000][500]` di numeri da $8$ byte è sommata con `for (j…) for (i…) s += t[i][j]`. Che cosa va cambiato? Da quanti mancati a quanti si passa, con blocchi da $64$ byte e una cache da $512$ blocchi?
 >>> soluzione
 **Il cambio.** Si scambiano i cicli, con $i$ all'esterno. È una somma, quindi è lecito.
@@ -180,7 +180,7 @@ Una tabella `t[1000][500]` di numeri da $8$ byte è sommata con `for (j…) for 
 **Dopo.** Otto numeri per blocco: $62\,500$.
 :::
 
-::: esercizio Posti vuoti [base]
+::: esercizio Allineamento e spazio inutilizzato [base]
 In C un campo da $8$ byte deve cominciare a un indirizzo multiplo di $8$, e la struttura intera ha lunghezza multipla di $8$. Quanto occupa una struttura con i campi, nell'ordine, `char`, `long`, `char`? E mettendo prima `long`? Quante ne entrano in un blocco da $64$ byte nei due casi?
 >>> soluzione
 **Il primo ordine.** $1$ byte e $7$ vuoti, poi $8$, poi $1$ e $7$ vuoti: $24$ byte.
@@ -190,7 +190,7 @@ In C un campo da $8$ byte deve cominciare a un indirizzo multiplo di $8$, e la s
 **In un blocco.** $2$ intere nel primo caso, $4$ nel secondo.
 :::
 
-::: esercizio Due passate o una [medio]
+::: esercizio Fusione di due cicli [medio]
 Un programma scorre un vettore di $10^7$ numeri da $8$ byte per trovarne il massimo, poi lo riscorre per trovarne il minimo. La cache tiene un megabyte. Quanti mancati risparmia una passata sola? E se il secondo calcolo avesse bisogno del massimo già trovato?
 >>> soluzione
 **Il conto.** Il vettore è di $80$ MB: alla seconda passata l'inizio è già uscito. Ogni passata costa $80\cdot10^6/64=1{,}25\cdot10^6$ mancati, e unendole se ne risparmia la metà.
@@ -198,7 +198,7 @@ Un programma scorre un vettore di $10^7$ numeri da $8$ byte per trovarne il mass
 **Con la dipendenza.** Il massimo si conosce soltanto alla fine della prima passata: per esempio, sottrarlo a ogni elemento ne richiede una seconda.
 :::
 
-::: esercizio Vicini su una griglia [medio]
+::: esercizio Aggiornamento di una griglia [medio]
 Una simulazione aggiorna ogni punto di una griglia $n\times n$ con la media dei quattro vicini, leggendo da una griglia vecchia e scrivendo in una nuova, per righe. Quante righe della vecchia devono stare in cache perché ogni blocco si carichi una volta sola? Quanti mancati ci sono allora per punto?
 >>> soluzione
 **Le righe.** Il punto $(i,j)$ usa le righe $i-1$, $i$, $i+1$. Una riga serve per tre valori consecutivi di $i$: ne devono restare tre, più quella che si sta scrivendo.
@@ -208,7 +208,7 @@ Una simulazione aggiorna ogni punto di una griglia $n\times n$ con la media dei 
 **Se le righe sono troppo lunghe.** Si lavora a strisce verticali, larghe quanto basta perché tre pezzi di riga ci stiano.
 :::
 
-::: esercizio Il quadretto migliore [avanzato]
+::: esercizio Dimensione ottimale del blocco [avanzato]
 Con una cache da $Z$ elementi, scegli $q$ per rendere minima la stima $\tfrac{3n^3}{qB}$. Quanti mancati risultano? Se la cache quadruplica, di quanto calano? Confronta con ciò che accade all'ordine $i,k,j$.
 >>> soluzione
 **La scelta.** La stima cala al crescere di $q$, e il vincolo è $3q^2\le Z$: conviene $q=\sqrt{Z/3}$.
@@ -220,21 +220,21 @@ Con una cache da $Z$ elementi, scegli $q$ per rendere minima la stima $\tfrac{3n
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa cambia lo scambio
+::: domanda Invarianti dello scambio di cicli
 Scambiando due cicli di un prodotto di matrici, quale di queste quantità cambia?
 ( ) Il valore di $c_{ij}$ con numeri interi. | Una somma di interi è indifferente all'ordine.
 (x) Il numero di blocchi caricati dalla memoria. | Dipende da come si muovono gli indirizzi.
 ( ) Il numero di moltiplicazioni. | Resta $n^3$ in ogni ordine.
 :::
 
-::: domanda Un quadretto troppo grande
+::: domanda Blocco superiore alla cache
 Raddoppiando il lato del quadretto, tre quadretti escono dalla cache. Che cosa ci si aspetta?
 ( ) Nulla cambia. | Il vantaggio viene proprio dal riuso dentro la cache.
 ( ) I mancati si dimezzano, come dice la formula. | La formula vale soltanto se i tre quadretti ci stanno.
 (x) I mancati aumentano molto. | I blocchi escono prima di essere riusati.
 :::
 
-::: domanda Come disporre un elenco di clienti
+::: domanda Disposizione di un archivio di clienti
 Un programma apre un cliente alla volta, scelto dall'utente, e ne mostra tutti i dati. Quale disposizione conviene?
 ( ) Un elenco per ogni campo. | Aiuta quando un calcolo usa un campo solo di tutti i clienti.
 ( ) È indifferente. | Cambia il numero di blocchi da caricare a ogni richiesta.

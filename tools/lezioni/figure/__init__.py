@@ -9,6 +9,7 @@ from . import (  # noqa: F401
     applicazioni,
     apprendimento,
     circuiti,
+    comunicazione,
     discreta,
     neurali,
     oracoli,

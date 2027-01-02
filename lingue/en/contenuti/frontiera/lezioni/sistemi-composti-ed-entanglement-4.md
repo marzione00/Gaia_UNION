@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A quiz for two accomplices
+::: problema CHSH game
 Ada and Bruno take part in a quiz. Beforehand they can agree as much as they like; then they are shut in two distant studios. To each comes a question, $0$ or $1$, chosen with a coin, and each answers $0$ or $1$ knowing nothing about the other. They win if the answers are **equal**, except when the questions are $1$ and $1$: then they must be **different**. What is the best strategy?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The best of an agreement
+::: previsione Maximum with classical strategies
 With an agreement made beforehand, even drawing lots among many strategies, what is the largest share of wins?
 ( ) $100\%$
 ( ) $85.4\%$
@@ -90,7 +90,7 @@ Decide six colours, one for each instrument and each switch, so that all four ru
 
 Six colours written beforehand satisfy at most three runs. With the qubits all are satisfied, at every attempt. A single failed run would be enough to refute the theory, a single successful series refutes the agreements.
 
-::: approfondimento The loopholes, closed one by one
+::: approfondimento Closing of the experimental loopholes
 Stuart Freedman and John Clauser did the first experiment in $1972$; Alain Aspect, in $1982$, changed the instruments while the photons were in flight. Two objections remained: the detectors missed many of them, and perhaps those missed were special; or the instruments were too close, and a signal could pass. In $2015$ a group in Delft closed both together, with two electrons in two buildings $1.3$ kilometres apart. In $2022$ Aspect, Clauser and Zeilinger received the Nobel prize.
 :::
 
@@ -106,7 +106,7 @@ Stuart Freedman and John Clauser did the first experiment in $1972$; Alain Aspec
 
 ## Worked examples {#esempi}
 
-::: esempio The score of Delft
+::: esempio Significance of the Delft experiment
 In $2015$ the Delft group played $245$ rounds and found $S=2.42$. To what share of wins does it correspond? How many wins are they, and how many would be expected at most from an agreement?
 
 **The share.** $P=\tfrac{4+2.42}8\approx 80.3\%$, that is about $197$ wins.
@@ -116,7 +116,7 @@ In $2015$ the Delft group played $245$ rounds and found $S=2.42$. To what share 
 **The reading.** Almost two typical errors: the authors computed a probability of $3.9\%$ of a stroke of luck. Each round took almost an hour, and it was worth playing so few because, for the first time, no loophole was left open. Other experiments, with photons and millions of rounds, removed all doubt a few months later.
 :::
 
-::: esempio An imperfect source
+::: esempio Minimum visibility of the source
 A source emits the right pair with probability $w$, and otherwise two random qubits. For what $w$ is every agreement beaten?
 
 **The score.** The correlations are multiplied by $w$: $S=2\sqrt2\,w$.
@@ -126,7 +126,7 @@ A source emits the right pair with probability $w$, and otherwise two random qub
 **The reading.** The game measures the quality of a pair. Builders of quantum networks use it like this: if the score exceeds $75\%$, the pair is entangled, whatever the maker of the device says.
 :::
 
-::: esempio The three lights with real detectors
+::: esempio GHZ state with real detectors
 In $2000$ a group in Vienna found that the three photons satisfied each of the four rules in $85\%$ of cases. Six colours written beforehand, choosing the run at random, how often do they satisfy them at most?
 
 **The limit.** Three runs out of four: $75\%$.
@@ -173,21 +173,21 @@ Sixteen agreements for the game, sixty-four for the three lights: the complete l
 
 ## Common mistakes {#errori}
 
-::: errore “So Einstein was wrong about everything”
+::: errore Einstein's contribution misunderstood
 Einstein was the first to see that the theory had this consequence, and took it seriously when others ignored it. What proved wrong is the conclusion he drew from it. Without that article quantum cryptography and teleportation would be missing today.
 :::
 
-::: errore Winning 85% means communicating
+::: errore Frequent winning mistaken for communication
 Ada learns nothing about Bruno's question from her own answer: alone she always sees a coin. The advantage lies in the comparison, which is made afterwards, by ordinary means.
 :::
 
-::: errore Choosing the questions beforehand
+::: errore Questions fixed in advance
 If the questions are known, or predictable, an agreement always wins. The experiment has value only if the choice is unpredictable and is made when the two can no longer talk.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An arbitrary strategy [base]
+::: esercizio Score of a deterministic strategy [base]
 Ada always answers $0$; Bruno answers the same as the question he receives. In which cases do they win? What is $S$?
 >>> soluzione
 **The cases.** With $(0,0)$ and $(1,0)$ the answers are $0$ and $0$: won. With $(0,1)$ they are $0$ and $1$: lost. With $(1,1)$ they are $0$ and $1$, different: won.
@@ -195,7 +195,7 @@ Ada always answers $0$; Bruno answers the same as the question he receives. In w
 **The score.** $P=\tfrac34$ and $S=8\cdot\tfrac34-4=2$.
 :::
 
-::: esercizio Wrong angles [base]
+::: esercizio Non-optimal angles [base]
 With the pair of the lesson Ada uses $0°$ and $90°$, Bruno $0°$ and $90°$. Compute the probability of winning for each pair of questions, and the mean.
 >>> soluzione
 **The four.** $(0,0)$: parallel instruments, $100\%$. $(0,1)$ and $(1,0)$: at $90°$, $50\%$. $(1,1)$: parallel, equal answers, $0\%$.
@@ -203,7 +203,7 @@ With the pair of the lesson Ada uses $0°$ and $90°$, Bruno $0°$ and $90°$. C
 **The mean.** $50\%$. Entanglement alone is useless, without the right angles.
 :::
 
-::: esercizio How many rounds to be convinced? [medio]
+::: esercizio Number of rounds for a significant violation [medio]
 With the ideal pair how many rounds are needed for the expected share of wins to exceed $75\%$ by three typical errors? With a pair that wins $80\%$?
 >>> soluzione
 **The ideal pair.** The error is $\sqrt{\tfrac{0.854\cdot0.146}n}$. We need $0.104>3\cdot\tfrac{0.353}{\sqrt n}$, that is $n>\left(\tfrac{1.06}{0.104}\right)^2\approx 104$.
@@ -211,7 +211,7 @@ With the ideal pair how many rounds are needed for the expected share of wins to
 **With $80\%$.** $0.05>3\cdot\tfrac{0.4}{\sqrt n}$ gives $n>576$.
 :::
 
-::: esercizio The case of the three lights [medio]
+::: esercizio Assignment of colours to three switches [medio]
 Write six colours that satisfy the three runs with two switches on $2$. What do they predict for the run with all on $1$? How many of the sixty-four ways satisfy those three?
 >>> soluzione
 **An example.** Switch $2$ always green, switch $1$ always red: every run with two $2$s has one red light, odd.
@@ -221,7 +221,7 @@ Write six colours that satisfy the three runs with two switches on $2$. What do 
 **How many.** The three colours of switch $2$ are chosen freely, and each of the three runs fixes one colour of switch $1$: $8$ ways, all with the fourth wrong.
 :::
 
-::: esercizio The game with an unbalanced pair [avanzato]
+::: esercizio CHSH maximum with partial entanglement [avanzato]
 With $\cos\gamma\ket{00}+\sin\gamma\ket{11}$ the correlations in the plane are $E=\cos\alpha\cos\beta+C\sin\alpha\sin\beta$, with $C=\sin2\gamma$. Ada uses $0°$ and $90°$, Bruno $\beta$ and $-\beta$. Write $S$, find the best $\beta$ and show that every pure entangled pair beats the limit of agreements.
 >>> soluzione
 **The correlations.** With $\alpha=0°$: $\cos\beta$ for both of Bruno's questions. With $\alpha=90°$: $C\sin\beta$ and $-C\sin\beta$.
@@ -233,21 +233,21 @@ With $\cos\gamma\ket{00}+\sin\gamma\ket{11}$ the correlations in the plane are $
 
 ## Did you get it? {#domande}
 
-::: domanda One more accomplice
+::: domanda Mixed strategies with shared randomness
 Ada and Bruno, before the game, draw lots at every round among a thousand different strategies, in agreement with each other. Can they exceed $75\%$?
 (x) No: an average of strategies that win at most three times out of four stays below that value. | Shared chance does not help.
 ( ) Yes, if the draw is truly random. | The limit holds for any draw made beforehand.
 ( ) Yes, with enough strategies. | Their number does not matter.
 :::
 
-::: domanda Impossible scores
+::: domanda Scores above the Tsirelson bound
 A company sells two boxes that, it claims, win the game in $95\%$ of cases, at any distance. What do you conclude?
 ( ) That they use a very clever agreement. | An agreement stops at $75\%$.
 (x) That the boxes communicate, or know the questions beforehand. | No other known mechanism gets beyond $85.4\%$.
 ( ) That they contain excellent entangled pairs. | The maximum for pairs is $85.4\%$.
 :::
 
-::: domanda The strength of the three lights
+::: domanda Comparison between GHZ and CHSH
 What does the experiment with three qubits add to the game with two?
 ( ) A higher score in the same game. | It is a different experiment, with its own rules.
 (x) A contradiction between certainties: agreements predict odd where even is always observed. | In the ideal case no statistics are needed.
@@ -266,6 +266,6 @@ What does the experiment with three qubits add to the game with two?
 
 **Before this lesson**: [Correlations at a distance and Bell's inequality](unit:sistemi-composti-ed-entanglement-3); [Commutators and uncertainty](unit:osservabili-e-autovalori-3).
 
-**After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1), to build the circuits that entangle; [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4), where the game is played on a machine with its faults; [The null hypothesis and the p-value](unit:test-di-ipotesi-1).
+**After this lesson**: [The CNOT gate](unit:porte-a-piu-qubit-1), to build the circuits that entangle; [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4), where the game is played on a machine with its faults; [The null hypothesis and the p-value](unit:test-di-ipotesi-1); [Weak pulses, losses and decoy states](unit:distribuzione-di-chiavi-bb84-4), where the violation of the inequality guarantees a key.
 
 **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 6; N. D. Mermin, “Quantum mysteries revisited”, 1990; J. F. Clauser and others, “Proposed Experiment to Test Local Hidden-Variable Theories”, 1969; B. Hensen and others, “Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres”, 2015.

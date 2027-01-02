@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Trovare senza cercare
+::: problema Individuazione di un blocco nella cache
 Una cache contiene $768$ blocchi presi qua e là da una memoria di miliardi di byte. Il processore chiede l'indirizzo $68$. Il blocco che lo contiene c'è, oppure no? E se c'è, in quale dei $768$ posti? La risposta deve arrivare in un nanosecondo, per ogni lettura, quattro miliardi di volte al secondo.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due indirizzi che si scacciano
+::: previsione Conflitto fra due indirizzi
 Una cache ha quattro posti da $16$ byte, numerati da $0$ a $3$; il blocco numero $k$ va nel posto $k\bmod4$. Un programma legge in alternanza gli indirizzi $0$, $64$, $0$, $64$, $0$, $64$. Quante letture vanno a segno?
 ( ) $4$, tutte tranne le prime due.
 ( ) $3$
@@ -81,7 +81,7 @@ Distinguerle serve a scegliere il rimedio: blocchi più grandi o letture in anti
 
 **Scrivere.** Quando si modifica un dato in cache, l'originale diventa vecchio. Quasi tutte le cache rimandano: segnano il blocco come **modificato** e lo riportano in memoria soltanto quando esce. Mille scritture sullo stesso blocco costano così un viaggio solo.
 
-::: approfondimento Due copie che devono andare d'accordo
+::: approfondimento Coerenza fra le cache
 Un processore di oggi contiene più unità di calcolo, ciascuna con la propria L1. Se due di loro tengono una copia dello stesso blocco e una scrive, l'altra ha in mano un valore vecchio. Un protocollo lo impedisce. Prima di scrivere, un'unità annuncia il blocco alle altre, che buttano la loro copia; alla lettura seguente dovranno richiederlo. La correttezza è garantita, e il prezzo è nascosto. Se due programmi paralleli modificano due variabili **diverse** che per caso abitano nello stesso blocco di $64$ byte, il blocco rimbalza da un'unità all'altra a ogni scrittura, e aggiungere unità di calcolo rallenta tutto. Il rimedio è bizzarro e semplice: lasciare del posto vuoto fra le due variabili.
 :::
 
@@ -97,7 +97,7 @@ Sembra ovvio, e per altre regole è falso: con «esce il più vecchio» una memo
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dieci letture
+::: esempio Dieci letture in una cache diretta
 Cache con quattro insiemi, una via, blocchi da $16$ byte. Si leggono $0,4,8,12,16,64,0,68,4,128$. Che cosa succede?
 
 **I blocchi.** I numeri sono $0,0,0,0,1,4,0,4,0,8$, e gli insiemi $0,0,0,0,1,0,0,0,0,0$.
@@ -109,7 +109,7 @@ Cache con quattro insiemi, una via, blocchi da $16$ byte. Si leggono $0,4,8,12,1
 **Il bilancio.** Tre a segno, sette mancate: quattro prime visite e tre contese. Con due insiemi da due vie le contese spariscono, e le letture a segno sono sei.
 :::
 
-::: esempio Il passo sfortunato
+::: esempio Passo in memoria e conflitti
 La tabella della lezione precedente ha righe da $4096$ numeri di $4$ byte. Scendendo per colonne in una L1 con $64$ insiemi, $12$ vie e blocchi da $64$ byte, quanti insiemi si usano?
 
 **Il passo.** Fra una riga e la seguente ci sono $16\,384$ byte, cioè $256$ blocchi. $256$ è multiplo di $64$: tutti i blocchi della colonna cadono nello **stesso** insieme.
@@ -163,21 +163,21 @@ I quattro numeri sono, in ordine: a segno, prima visita, poco spazio, posto cont
 
 ## Gli errori tipici {#errori}
 
-::: errore Scegliere l'insieme con i primi bit
+::: errore Insieme scelto con i bit più significativi
 Se l'insieme fosse dato dai bit più a sinistra, un vettore intero cadrebbe in un insieme solo, perché indirizzi vicini hanno gli stessi primi bit. Con i bit centrali i blocchi vicini si distribuiscono su insiemi diversi.
 :::
 
-::: errore Dare a tutti i mancati la stessa cura
+::: errore Rimedio unico per ogni tipo di mancato
 Raddoppiare la cache lascia intatte le prime visite, e raddoppiare le vie è inutile quando manca lo spazio. Prima di cambiare qualcosa si contano le tre specie, con un simulatore o con i contatori del processore.
 :::
 
-::: errore Usare le potenze di due per abitudine
+::: errore Dimensioni a potenza di due
 Tabelle larghe $1024$ o $4096$ elementi sembrano naturali, e sono proprio quelle che mandano ogni colonna allo stesso insieme. Se le colonne contano, una larghezza un po' diversa può cambiare i tempi di dieci volte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dividere un indirizzo [base]
+::: esercizio Scomposizione di un indirizzo [base]
 Con indirizzi di $8$ bit, blocchi da $16$ byte e quattro insiemi, trova etichetta, insieme e posto per $108$ e per $44$. Possono stare in cache insieme, con una via?
 >>> soluzione
 **Il primo.** $108=01\,10\,1100$: etichetta $1$, insieme $2$, posto $12$.
@@ -187,7 +187,7 @@ Con indirizzi di $8$ bit, blocchi da $16$ byte e quattro insiemi, trova etichett
 **Insieme.** Stesso insieme, etichette diverse: con una via sola si scacciano.
 :::
 
-::: esercizio Le misure di una cache [base]
+::: esercizio Parametri di una cache [base]
 Una cache da $32$ KiB ha blocchi da $64$ byte e $8$ vie. Quanti blocchi contiene? Quanti insiemi ha? Con indirizzi di $48$ bit, quanti bit ha l'etichetta?
 >>> soluzione
 **I blocchi.** $32\,768/64=512$.
@@ -197,7 +197,7 @@ Una cache da $32$ KiB ha blocchi da $64$ byte e $8$ vie. Quanti blocchi contiene
 **L'etichetta.** $48-6-6=36$ bit.
 :::
 
-::: esercizio Più vie, più mancati [medio]
+::: esercizio Associatività e numero di mancati [medio]
 Si leggono $12,44,13,108,40,15$, con blocchi da $16$ byte e quattro posti in tutto. Segui gli accessi con quattro insiemi da una via, poi con due insiemi da due vie e regola LRU. Quale dei due manca di meno?
 >>> soluzione
 **I blocchi.** $0,2,0,6,2,0$.
@@ -207,7 +207,7 @@ Si leggono $12,44,13,108,40,15$, con blocchi da $16$ byte e quattro posti in tut
 **Due insiemi.** Sono tutti pari, quindi nell'insieme $0$. Entrano $0$ e $2$; $0$ va a segno; $6$ fa uscire $2$; $2$ fa uscire $0$; $0$ manca. Cinque mancati. Più libertà aiuta di solito, e qui no.
 :::
 
-::: esercizio Tre vettori sovrapposti [medio]
+::: esercizio Conflitti fra tre vettori [medio]
 Il ciclo `c[i] = a[i] + b[i]` lavora su tre vettori di numeri da $8$ byte, ciascuno all'inizio di un blocco e a distanza di esattamente $32$ KiB dal precedente. La cache ha $32$ KiB, blocchi da $64$ byte, e due vie. Quanti mancati ci sono per ogni otto elementi? E con quattro vie?
 >>> soluzione
 **L'insieme.** $32$ KiB è un multiplo di $S\cdot B=16$ KiB: `a[i]`, `b[i]`, `c[i]` cadono nello stesso insieme.
@@ -217,7 +217,7 @@ Il ciclo `c[i] = a[i] + b[i]` lavora su tre vettori di numeri da $8$ byte, ciasc
 **Quattro vie.** I tre blocchi convivono: tre mancati ogni otto elementi, uno per vettore.
 :::
 
-::: esercizio Misurare una cache da fuori [avanzato]
+::: esercizio Stima dei parametri dai tempi di accesso [avanzato]
 Un programma legge molte volte in cerchio $n$ indirizzi distanti $d$ byte e misura il tempo medio. Con quale esperimento si scopre la grandezza di un blocco? E il numero di vie, sapendo che la cache ha $S\cdot B\le4096$? Spiega perché funzionano.
 >>> soluzione
 **Il blocco.** Si legge una zona molto più grande della cache, con passo $d=8,16,32,\dots$ Finché $d<B$ più letture cadono nello stesso blocco e la frazione di mancati è $d/B$: il tempo cresce con $d$. Quando $d\ge B$ ogni lettura manca e il tempo si ferma: il ginocchio è a $d=B$.
@@ -229,21 +229,21 @@ Un programma legge molte volte in cerchio $n$ indirizzi distanti $d$ byte e misu
 
 ## Hai capito? {#domande}
 
-::: domanda A che cosa serve l'etichetta
+::: domanda Funzione dell'etichetta
 In un insieme il posto è occupato. Che cosa dice l'etichetta?
 (x) Quale dei tanti blocchi che possono stare lì è presente. | Insieme al numero dell'insieme individua il blocco.
 ( ) Se il blocco è stato modificato. | Lo dice un altro bit, conservato accanto.
 ( ) Quale byte del blocco serve. | Lo dicono gli ultimi bit dell'indirizzo.
 :::
 
-::: domanda Una cura sbagliata
+::: domanda Associatività e prime visite
 In un programma quasi tutti i mancati sono prime visite. Si passa a una cache quattro volte più grande. Che cosa cambia?
 ( ) I mancati diventano un quarto. | Succede quando la ragione è lo spazio.
 (x) Quasi niente. | Un blocco mai visto manca in qualunque cache.
 ( ) I mancati aumentano, perché ci sono più insiemi. | Gli insiemi in più lasciano le prime visite come sono.
 :::
 
-::: domanda Dove va un blocco
+::: domanda Insieme di un blocco
 Una cache ha $128$ insiemi. In quale va il blocco numero $1000$?
 ( ) $7$ | È il quoziente, cioè l'etichetta.
 ( ) $1000$ | Gli insiemi sono numerati da $0$ a $127$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il cammino inverso
+::: problema Diffusione e inversione del tempo
 Versa una goccia d'inchiostro in un bicchiere d'acqua. In un minuto la goccia diventa un filo, poi una nuvola, poi un grigio uniforme. Rovinare la forma è facile e succede da solo. E se qualcuno filmasse migliaia di gocce mentre si sciolgono, potrebbe imparare a proiettare il film al contrario?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Lo scultore perfetto
+::: previsione Ricostruzione ottima e memorizzazione
 Diamo allo scultore gli ottanta esempi veri e lasciamogli calcolare la stima **esatta** del punto pulito, senza errori. Partendo da $140$ rumori diversi, che cosa produce?
 ( ) Punti nuovi, sparsi lungo la forma.
 (x) Gli esempi di partenza, uno sopra l'altro.
@@ -84,7 +84,7 @@ Sono gli stessi pesi dell'attenzione: il punto rumoroso è la domanda, gli esemp
 
 **Da dove viene la novità.** Lo scultore perfetto ricopia. Una rete vera sbaglia un poco: ha meno pesi di quanti ne servirebbero per ricordare tutto, e le sue stime **raccordano** esempi vicini. Quell'imprecisione regolare, simile all'alone del laboratorio, è ciò che chiamiamo generalizzare.
 
-::: approfondimento Dalla termodinamica alle immagini
+::: approfondimento Origine termodinamica del metodo
 L'idea è di Jascha Sohl-Dickstein e colleghi, nel $2015$, ispirata alla fisica dei sistemi lontani dall'equilibrio: rovinare lentamente e invertire. Nel $2019$ Yang Song e Stefano Ermon impararono una quantità parente, la direzione in cui la probabilità cresce. Nel $2020$ Jonathan Ho, Ajay Jain e Pieter Abbeel mostrarono che prevedere il rumore con un semplice errore quadratico dà immagini di grande qualità. Due anni dopo il metodo era dentro i programmi che trasformano una frase in un'immagine.
 :::
 
@@ -104,7 +104,7 @@ I due rumori sono indipendenti, e la loro somma è una campana di varianza $b-ab
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sporcare e ripulire
+::: esempio Aggiunta del rumore e ricostruzione
 Un quadretto vale $x_0=2$. Con $\alpha_t=0{,}64$ e rumore $\epsilon=-0{,}5$, quanto vale $x_t$? Se la rete stima $\hat\epsilon=-0{,}4$, quale valore pulito ricostruisce?
 
 **Lo sporco.** $0{,}8\cdot2+0{,}6\cdot(-0{,}5)=1{,}3$.
@@ -114,7 +114,7 @@ Un quadretto vale $x_0=2$. Con $\alpha_t=0{,}64$ e rumore $\epsilon=-0{,}5$, qua
 **La lettura.** Un errore di $0{,}1$ sul rumore diventa $0{,}075$ sul valore. Con $\alpha_t=0{,}01$ lo stesso errore sarebbe diventato quasi $1$: all'inizio le stime sono incerte, e si fanno passi piccoli.
 :::
 
-::: esempio Due soli esempi
+::: esempio Stima ottima con due esempi
 Gli unici esempi possibili sono $-1$ e $1$. Si vede $x_t=0{,}5$. Qual è la stima migliore con $\alpha_t=0{,}5$? E con $\alpha_t=0{,}95$?
 
 **I pesi.** Il loro rapporto è $e^{2x_t\sqrt{\alpha_t}/(1-\alpha_t)}$, quindi $\hat x_0=\tanh\tfrac{x_t\sqrt{\alpha_t}}{1-\alpha_t}$.
@@ -124,7 +124,7 @@ Gli unici esempi possibili sono $-1$ e $1$. Si vede $x_t=0{,}5$. Qual è la stim
 **La lettura.** A metà rumore la stima è un valore che **nessun** esempio ha, una media fra le due possibilità. Quando il rumore cala, la scelta è fatta.
 :::
 
-::: esempio Quanto costa un'immagine
+::: esempio Tempo di generazione di un'immagine
 Una rete impiega $0{,}05$ secondi per una stima. Quanto ci vuole per un'immagine con $1000$ passi? E con $25$? Una rete addestrata con la gara, che impiega lo stesso tempo, quante ne produce intanto?
 
 **I tempi.** $50$ secondi e $1{,}25$ secondi.
@@ -167,21 +167,21 @@ Gli stessi otto rumori, due scultori. Con alone nullo ogni numero è uno dei cin
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che la rete tolga il rumore in un colpo
+::: errore Eliminazione del rumore in un solo passo
 La prima stima, da rumore puro, è una macchia: la media di tutte le immagini. L'immagine nasce perché la stima si corregge a ogni passo, su un punto sempre meno sporco.
 :::
 
-::: errore Pensare che un errore più piccolo sia sempre meglio
+::: errore Errore minimo e copia degli esempi
 Sugli esempi di addestramento l'errore minimo possibile è quello di chi ricopia. Una rete che ci arriva ha smesso di inventare. Si controlla l'errore su esempi tenuti da parte, e la distanza delle immagini prodotte da quelle viste.
 :::
 
-::: errore Dimenticare di dire a che punto si è
+::: errore Livello di rumore non comunicato
 La rete deve sapere quanto rumore aspettarsi: lo stesso punto grigio va trattato in modo diverso al passo $3$ e al passo $900$. Il tempo $t$ entra come ingresso, di solito con un segno a onde come quello dei posti in un testo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quanto resta del segno [base]
+::: esercizio Ampiezza del segnale e del rumore [base]
 Con $\alpha_t=0{,}36$, per quanto si moltiplicano l'immagine e il rumore? Quale $\alpha_t$ dà pesi uguali?
 >>> soluzione
 **I fattori.** $0{,}6$ e $\sqrt{0{,}64}=0{,}8$.
@@ -189,7 +189,7 @@ Con $\alpha_t=0{,}36$, per quanto si moltiplicano l'immagine e il rumore? Quale 
 **Uguali** per $\alpha_t=0{,}5$, con $0{,}707$ ciascuno.
 :::
 
-::: esercizio Comporre due passi [base]
+::: esercizio Composizione di due passi di rumore [base]
 Un passo conserva $a=0{,}9$, il seguente $b=0{,}8$. A quale passo unico equivalgono? Quanti passi con $a=0{,}98$ servono per scendere sotto $0{,}01$?
 >>> soluzione
 **Il prodotto.** $0{,}72$.
@@ -197,7 +197,7 @@ Un passo conserva $a=0{,}9$, il seguente $b=0{,}8$. A quale passo unico equivalg
 **Quanti.** $\tfrac{\ln0{,}01}{\ln0{,}98}\approx 227{,}9$: servono $228$ passi.
 :::
 
-::: esercizio Tre esempi, molto rumore [medio]
+::: esercizio Stima ottima con tre esempi [medio]
 Gli esempi sono $0$, $3$ e $6$, e si vede $x_t=1$ con $\alpha_t=0{,}04$. Calcola i pesi e la stima. Perché somiglia alla media, anche se $x_t=1$ sembra indicare un esempio preciso?
 >>> soluzione
 **Le distanze.** I centri sono $0{,}2\cdot(0,3,6)=(0;0{,}6;1{,}2)$, la varianza $0{,}96$. Esponenti: $\tfrac{1}{1{,}92}=0{,}521$; $\tfrac{0{,}16}{1{,}92}=0{,}083$; $\tfrac{0{,}04}{1{,}92}=0{,}021$.
@@ -207,7 +207,7 @@ Gli esempi sono $0$, $3$ e $6$, e si vede $x_t=1$ con $\alpha_t=0{,}04$. Calcola
 **Il motivo.** Il segno è schiacciato di cinque volte e il rumore copre le differenze: i tre esempi restano quasi alla pari, e la loro media è $3$.
 :::
 
-::: esercizio Completare un'immagine [medio]
+::: esercizio Completamento di un'immagine [medio]
 Hai un generatore dal rumore e una foto con un angolo strappato. Come useresti i passi per riempire l'angolo in modo coerente con il resto, senza riaddestrare nulla? Perché il risultato cambia ogni volta?
 >>> soluzione
 **Il metodo.** Si parte da rumore. A ogni passo si sostituisce la parte conosciuta con la foto vera, **sporcata** alla quantità di rumore di quel passo, e si lascia che la rete pulisca tutto insieme.
@@ -217,7 +217,7 @@ Hai un generatore dal rumore e una foto con un angolo strappato. Come useresti i
 **La varietà** viene dal rumore di partenza: più di un angolo è compatibile con la stessa foto, e ognuno è un'invenzione plausibile. Il vero contenuto dell'angolo resta sconosciuto.
 :::
 
-::: esercizio Rumore e direzione di salita [avanzato]
+::: esercizio Formula di Tweedie [avanzato]
 Sia $p_t$ la distribuzione di $x_t$. Mostra che $\nabla\ln p_t(x)=-\tfrac{\mathbb E[\epsilon\mid x_t=x]}{\sqrt{1-\alpha_t}}$. Che cosa significa per una rete che prevede il rumore?
 >>> soluzione
 **La distribuzione.** $p_t(x)=\mathbb E_{x_0}\big[c\,e^{-\lVert x-\sqrt{\alpha_t}x_0\rVert^2/2(1-\alpha_t)}\big]$.
@@ -229,21 +229,21 @@ Sia $p_t$ la distribuzione di $x_t$. Mostra che $\nabla\ln p_t(x)=-\tfrac{\mathb
 
 ## Hai capito? {#domande}
 
-::: domanda Perché tanti passi
+::: domanda Necessità di molti passi
 Perché non si passa dal rumore puro all'immagine con una sola stima?
 ( ) Perché la rete è troppo lenta. | Un passo solo sarebbe il modo più veloce.
 ( ) Perché ogni passo aggiunge un oggetto. | I passi rendono più nitido tutto insieme, dalle forme grandi ai dettagli.
 (x) Perché la prima stima è la media di tutte le possibilità. | Con tanto rumore ogni immagine è compatibile; la scelta si fa un poco alla volta.
 :::
 
-::: domanda L'errore minimo
+::: domanda Errore di addestramento minimo teorico
 Una rete enorme raggiunge sugli esempi di addestramento lo stesso errore dello scultore perfetto. Che cosa ti aspetti dalle sue immagini?
 ( ) Rumore. | L'errore è minimo: il rumore sa toglierlo benissimo.
 ( ) Le migliori immagini nuove possibili. | Le immagini nuove nascono dalle stime che raccordano esempi vicini.
 (x) Copie degli esempi visti. | Quell'errore si raggiunge soltanto sapendo quali sono gli esempi, uno per uno.
 :::
 
-::: domanda Stesso rumore, stesso disegno
+::: domanda Generazione deterministica
 Usi la versione senza caso aggiunto e parti due volte dallo stesso rumore. Che cosa ottieni?
 ( ) La stessa immagine, con dettagli diversi. | Ogni passo è un calcolo determinato: coincidono anche i dettagli.
 (x) La stessa immagine. | Il rumore iniziale fa da indirizzo dell'immagine.

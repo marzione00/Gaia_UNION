@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una tavola strappata
+::: problema Tavola della varianza incompleta
 In un vecchio rapporto trovi questa tavola, con alcune caselle macchiate: «fra le varietà di grano: somma $180$, gradi $3$; dentro: somma illeggibile, gradi illeggibili; totale: somma $420$, gradi $23$». Il testo conclude che le varietà sono diverse. Puoi ricostruire il resto e verificare?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La soglia
+::: previsione Soglia critica e numerosità
 Con tre gruppi di cinque dati la soglia al $5\%$ per $F$ è $3{,}9$. Con tre gruppi di quaranta dati sarà
 ( ) otto volte più grande
 ( ) circa la stessa, perché i gruppi sono sempre tre
@@ -75,7 +75,7 @@ Il test guarda una coda sola, la destra: gruppi diversi possono soltanto ingrand
 
 **Quando le varianze sono diverse.** Con gruppi della stessa grandezza il test resiste bene. Con gruppi molto diversi in numero e in dispersione può sbagliare in entrambi i versi: se il gruppo piccolo è il più disperso, i falsi allarmi superano di molto il $5\%$. In quel caso si usa la versione di Welch.
 
-::: approfondimento Una lettera in omaggio
+::: approfondimento Origine della lettera $F$
 Fisher non chiamò mai $F$ il rapporto. Pubblicò le tavole di $z=\tfrac12\ln F$, comodo perché la sua legge è quasi simmetrica. Fu l'americano George Snedecor, nel $1934$, a preparare tavole del rapporto stesso, più facili da usare senza logaritmi, e a scegliere la lettera in onore di Fisher. Snedecor dirigeva a Ames, nell'Iowa, uno dei primi istituti universitari di statistica, nato per aiutare chi studiava mais e maiali. Fisher, si racconta, avrebbe preferito che si continuasse a usare il suo $z$. La lettera ha vinto, come vincono di solito le notazioni comode.
 :::
 
@@ -89,7 +89,7 @@ Per dati normali di uguale varianza le coordinate in assi perpendicolari qualsia
 
 ## Esempi svolti {#esempi}
 
-::: esempio Riparare la tavola
+::: esempio Ricostruzione di una tavola
 Completare la tavola strappata e verificare la conclusione, sapendo che la soglia al $5\%$ con $3$ e $20$ gradi è $3{,}10$.
 
 **Le differenze.** Dentro: $420-180=240$, gradi $23-3=20$.
@@ -99,7 +99,7 @@ Completare la tavola strappata e verificare la conclusione, sapendo che la sogli
 **Il rapporto.** $F=5$, oltre $3{,}10$: la conclusione regge. C'erano quattro varietà, e se i gruppi erano uguali ognuna aveva sei parcelle.
 :::
 
-::: esempio Un esperimento da progettare
+::: esempio Numerosità per un effetto assegnato
 Si prevedono tre medie $10$, $10$, $12$ con $\sigma=3$. Quanti dati per gruppo servono perché $F$ si aggiri su $5$?
 
 **Le medie.** Quella generale è $10{,}67$, la somma degli scarti al quadrato $0{,}44+0{,}44+1{,}78=2{,}67$.
@@ -144,21 +144,21 @@ In tutti e tre i casi i gruppi hanno la stessa media, e ogni allarme è falso. I
 
 ## Gli errori tipici {#errori}
 
-::: errore Confrontare somme invece di quadrati medi
+::: errore Somme di quadrati al posto dei quadrati medi
 Una somma di quadrati cresce con il numero delle voci che contiene. Fra i gruppi $20$ e dentro $80$ può essere un effetto enorme, se dentro ci sono $80$ gradi.
 :::
 
-::: errore Sbagliare i gradi
+::: errore Gradi di libertà errati
 I gradi dentro i gruppi sono $N-k$, uno perso per ogni media stimata. Scrivere $N-1$ mescola la voce «dentro» con il totale. Il controllo è immediato: i gradi devono sommarsi.
 :::
 
-::: errore Pubblicare soltanto F e p
+::: errore Risultato ridotto a $F$ e $p$
 Chi legge vuole sapere quali medie, quanto diverse, con quale incertezza. Una tavola senza le medie è un verdetto senza la notizia.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un'altra tavola [base]
+::: esercizio Tavola per cinque diete [base]
 Cinque diete, otto topi per dieta. $SQ_f=48$, $SQ_d=105$. Completa la tavola e confronta $F$ con la soglia $2{,}64$.
 >>> soluzione
 **I gradi.** $4$, $35$ e $39$.
@@ -168,7 +168,7 @@ Cinque diete, otto topi per dieta. $SQ_f=48$, $SQ_d=105$. Completa la tavola e c
 **Il rapporto.** $F=4$, oltre la soglia. La quota spiegata è $\tfrac{48}{153}\approx 0{,}31$.
 :::
 
-::: esercizio Intervalli con la varianza comune [base]
+::: esercizio Intervalli con varianza comune [base]
 Nell'esempio delle piante $QM_d=0{,}389$ con $27$ gradi e $t_{27}=2{,}05$. Scrivi l'intervallo al $95\%$ per la media del trattamento $2$, $5{,}53$, con dieci piante.
 >>> soluzione
 **L'errore.** $\sqrt{0{,}0389}\approx 0{,}197$.
@@ -176,7 +176,7 @@ Nell'esempio delle piante $QM_d=0{,}389$ con $27$ gradi e $t_{27}=2{,}05$. Scriv
 **L'intervallo.** $5{,}53\pm 0{,}40$: da $5{,}12$ a $5{,}93$. Usare tutti e tre i gruppi per la varianza ha portato i gradi da $9$ a $27$.
 :::
 
-::: esercizio Cambiare unità [medio]
+::: esercizio Invarianza di $F$ per trasformazioni lineari [medio]
 Si passa da grammi a milligrammi, poi si aggiunge a ogni peso la tara di $20$ milligrammi. Che cosa cambia nella tavola e che cosa resta? Perché?
 >>> soluzione
 **La tara.** Sposta tutte le medie della stessa quantità: gli scarti, e quindi la tavola, restano identici.
@@ -186,7 +186,7 @@ Si passa da grammi a milligrammi, poi si aggiunge a ogni peso la tara di $20$ mi
 **Il rapporto.** $F$ è un rapporto di quantità con la stessa unità e resta uguale, come $p$ e $\eta^2$.
 :::
 
-::: esercizio Dai riassunti alla tavola [medio]
+::: esercizio Tavola da medie e deviazioni [medio]
 Un articolo riporta soltanto medie e deviazioni di tre gruppi da $12$: $20\pm4$, $23\pm5$, $26\pm4$. Ricostruisci $F$.
 >>> soluzione
 **Dentro.** Con gruppi uguali $QM_d$ è la media delle varianze: $\tfrac{16+25+16}3=19$, con $33$ gradi.
@@ -196,7 +196,7 @@ Un articolo riporta soltanto medie e deviazioni di tre gruppi da $12$: $20\pm4$,
 **Il rapporto.** $F\approx 5{,}7$, oltre la soglia $3{,}28$. Bastano medie, deviazioni e numeri per rifare i conti di un altro.
 :::
 
-::: esercizio Molti gradi al denominatore [avanzato]
+::: esercizio Limite chi quadro della legge $F$ [avanzato]
 Mostra che per $b\to\infty$ la legge $F_{a,b}$ si avvicina a quella di $\tfrac{\chi^2_a}a$. Verifica con la soglia al $5\%$ di una chi quadro con due gradi, che si trova esattamente da $P(\chi^2_2>x)=e^{-x/2}$.
 >>> soluzione
 **Il denominatore.** $\tfrac Vb$ è la media di $b$ quadrati di normali standard: per la legge dei grandi numeri tende a $1$.
@@ -208,21 +208,21 @@ Mostra che per $b\to\infty$ la legge $F_{a,b}$ si avvicina a quella di $\tfrac{\
 
 ## Hai capito? {#domande}
 
-::: domanda Una coda sola
+::: domanda Coda destra del test $F$
 Perché il test $F$ guarda soltanto la coda destra, anche se le medie possono differire in ogni direzione?
 ( ) Perché la legge $F$ ha solo valori positivi. | È vero, e da solo non spiegherebbe quale coda guardare.
 (x) Qualunque differenza fra le medie entra al quadrato e può soltanto ingrandire il numeratore. | Il verso si perde, la distanza resta.
 ( ) Per avere più potenza, a scelta di chi analizza. | Manca una scelta: la coda sinistra raccoglie medie troppo simili.
 :::
 
-::: domanda Due esperimenti con lo stesso F
+::: domanda Stesso $F$ con numerosità diverse
 Due esperimenti danno $F=4$, il primo con $N=15$ e il secondo con $N=1500$, tre gruppi ciascuno. Dove la quota spiegata è più grande?
 ( ) È uguale, perché $F$ è uguale. | La quota dipende anche dai gradi di libertà.
 (x) Nel primo: circa $0{,}40$ contro $0{,}005$. | Con pochi dati serve un effetto grande per arrivare allo stesso rapporto.
 ( ) Nel secondo, perché i dati sono di più. | Con molti dati anche un effetto minuscolo raggiunge $F=4$.
 :::
 
-::: domanda Il gruppo piccolo
+::: domanda Varianze diverse e numerosità sbilanciate
 Un gruppo di quattro osservazioni è molto più disperso degli altri due, da trenta. Che cosa conviene?
 ( ) Usare la tavola consueta: il test $F$ è robusto. | Lo è con gruppi di grandezza simile.
 ( ) Togliere le quattro osservazioni. | Si butterebbe l'informazione su quel trattamento.

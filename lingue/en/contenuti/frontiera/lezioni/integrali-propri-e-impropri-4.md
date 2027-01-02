@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The price of infinity
+::: problema Work over an infinite distance
 A rocket must move away from the Earth and never return. Gravity always pulls it, at any distance, and the road is infinite: the work to be done is a sum of infinitely many positive contributions. And yet at departure a speed of $11.2$ kilometres per second is enough. How can an expense that goes on for ever have a finite total?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A million steps
+::: previsione Logarithmic divergence
 The area under $\tfrac1x$ from $1$ to $1\,000\,000$ is about:
 ( ) $1$
 (x) $14$
@@ -81,7 +81,7 @@ An integral with several difficulties is divided into pieces with one difficulty
 
 The same comparison links integrals and series. If $f$ is positive and decreasing, $\sum f(n)$ and $\int_1^\infty f(x)\,dx$ converge together or diverge together: the strips of width one on the right lie below the curve, those on the left above. This is why $\sum\tfrac1n$ diverges like the logarithm and $\sum\tfrac1{n^2}$ converges.
 
-::: approfondimento Torricelli's trumpet
+::: approfondimento Torricelli's solid
 Rotating $y=\tfrac1x$, for $x\ge1$, around the axis gives an infinitely long trumpet. Its volume is $\int_1^\infty\tfrac\pi{x^2}dx=\pi$; its surface exceeds $2\pi\int_1^\infty\tfrac{dx}x$, which is infinite. It can be filled with paint and there is too little paint to cover it. Evangelista Torricelli discovered the result in 1641, and philosophers were troubled by it: Hobbes wrote that to understand it one had to be mad, rather than a logician or a geometer. The paradox dissolves by looking at the units: volume is measured in cubic metres, surface in square metres, and painting uses a layer of constant thickness, which beyond a certain point is wider than the trumpet itself.
 :::
 
@@ -95,7 +95,7 @@ Rotating $y=\tfrac1x$, for $x\ge1$, around the axis gives an infinitely long tru
 
 ## Worked examples {#esempi}
 
-::: esempio The escape velocity
+::: esempio Escape velocity
 How much work is needed to take a mass $m$ from the surface of the Earth, of radius $R=6371$ km, infinitely far away?
 
 **The integral.** The force at distance $r$ is $mg\tfrac{R^2}{r^2}$, with $g=9.81$ m/s². $W=\int_R^\infty mg\tfrac{R^2}{r^2}\,dr=mgR^2\left[-\tfrac1r\right]_R^\infty=mgR$.
@@ -105,7 +105,7 @@ How much work is needed to take a mass $m$ from the surface of the Earth, of rad
 **The speed.** $\tfrac12mv^2=mgR$ gives $v=\sqrt{2gR}=11.2$ km/s, the same for a stone and for a spaceship. The calculation neglects the air, which for a real launch adds a considerable expense in the first kilometres.
 :::
 
-::: esempio How long an atom lives on average
+::: esempio Mean lifetime of a radioactive nucleus
 A carbon-14 nucleus decays with probability density $\lambda e^{-\lambda t}$, and half of the nuclei decay in $5730$ years. What is the mean life?
 
 **The total.** $\int_0^\infty\lambda e^{-\lambda t}dt=\big[-e^{-\lambda t}\big]_0^\infty=1$: sooner or later every nucleus decays.
@@ -115,7 +115,7 @@ A carbon-14 nucleus decays with probability density $\lambda e^{-\lambda t}$, an
 **The number.** From $e^{-5730\lambda}=\tfrac12$ we have $\tfrac1\lambda=\tfrac{5730}{\ln2}=8267$ years, more than the half-life: the few long-lived nuclei raise the mean.
 :::
 
-::: esempio A well-chosen comparison
+::: esempio Comparison test
 Does $\int_1^\infty\tfrac{\sqrt x+3}{x^2+\sin x}\,dx$ converge? And how much does the tail after $x=10\,000$ weigh?
 
 **The dominant term.** Far away the numerator behaves like $\sqrt x$, the denominator like $x^2$: the ratio with $x^{-3/2}$ tends to $1$. Since $\tfrac32>1$, it converges.
@@ -149,21 +149,21 @@ With $L=4$ the seven digits printed are already all correct. The value $\tfrac{\
 
 ## Common mistakes {#errori}
 
-::: errore “It tends to zero, so the area is finite”
+::: errore Vanishing integrand and convergence
 $\tfrac1x$ tends to zero and its area is infinite. Going to zero is necessary in ordinary cases and remains insufficient: the speed matters.
 :::
 
-::: errore Balancing two infinities
+::: errore Compensation of two infinities
 $\int_{-\infty}^\infty x\,dx$ looks like zero by symmetry. The definition asks that the two halves converge each on its own, and here both diverge: the integral does not exist.
 :::
 
-::: errore Missing a bad point in the middle
+::: errore Neglected interior singularity
 $\int_0^3\tfrac{dx}{(x-1)^2}$ is improper at $x=1$, inside the interval. We split there, and each piece diverges. The end points are only the first place to look.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two direct calculations [base]
+::: esercizio Computation of two improper integrals [base]
 Calculate $\int_0^\infty e^{-3x}dx$ and $\int_0^1\tfrac{dx}{\sqrt x}$.
 >>> soluzione
 **The first.** $\left[-\tfrac13e^{-3x}\right]_0^b=\tfrac13(1-e^{-3b})\to\tfrac13$.
@@ -171,7 +171,7 @@ Calculate $\int_0^\infty e^{-3x}dx$ and $\int_0^1\tfrac{dx}{\sqrt x}$.
 **The second.** $\big[2\sqrt x\big]_c^1=2-2\sqrt c\to2$ for $c\to0^+$.
 :::
 
-::: esercizio Converges or diverges [base]
+::: esercizio Study of convergence [base]
 Decide without calculating: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\infty\tfrac{x}{x^2+5}\,dx$, $\int_0^1\tfrac{\cos x}{x^{1/3}}\,dx$.
 >>> soluzione
 **The first.** It lies below $\tfrac1{x^2}$: it converges.
@@ -181,7 +181,7 @@ Decide without calculating: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\inf
 **The third.** Near zero it is like $x^{-1/3}$, with $p=\tfrac13<1$: it converges.
 :::
 
-::: esercizio The energy of a capacitor [medio]
+::: esercizio Energy dissipated by a capacitor [medio]
 A capacitor of capacitance $C$, charged to voltage $V$, discharges through a resistance $R$. The dissipated power is $P(t)=\tfrac{V^2}Re^{-2t/RC}$. Find the total energy. What is the role of $R$?
 >>> soluzione
 **The integral.** $\int_0^\infty\tfrac{V^2}Re^{-2t/RC}dt=\tfrac{V^2}R\cdot\tfrac{RC}2=\tfrac12CV^2$.
@@ -189,7 +189,7 @@ A capacitor of capacitance $C$, charged to voltage $V$, discharges through a res
 **The reading.** $R$ cancels: it decides how long the energy takes to leave, while the total was already written in the initial charge.
 :::
 
-::: esercizio The factorial as an integral [medio]
+::: esercizio Gamma function and factorial [medio]
 Show that $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ satisfies $\Gamma_n=n\,\Gamma_{n-1}$ and deduce $\Gamma_n=n!$.
 >>> soluzione
 **The parts.** $\big[-x^ne^{-x}\big]_0^\infty+n\int_0^\infty x^{n-1}e^{-x}dx$, and the first term is zero because the exponential beats every power.
@@ -199,7 +199,7 @@ Show that $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ satisfies $\Gamma_n=n\,\Gamma_{n-
 **The gain.** The integral makes sense for $n=\tfrac12$ too: the factorial extends to the numbers between the integers, and $\Gamma_{1/2}=\tfrac{\sqrt\pi}2$.
 :::
 
-::: esercizio Converging thanks to the signs [avanzato]
+::: esercizio Dirichlet integral [avanzato]
 Prove by parts that $\int_1^\infty\tfrac{\sin x}x\,dx$ converges. Why does the comparison with $\tfrac1x$ alone leave the question open?
 >>> soluzione
 **The parts.** $\int_1^b\tfrac{\sin x}x\,dx=\left[-\tfrac{\cos x}x\right]_1^b-\int_1^b\tfrac{\cos x}{x^2}\,dx$.
@@ -211,21 +211,21 @@ Prove by parts that $\int_1^\infty\tfrac{\sin x}x\,dx$ converges. Why does the c
 
 ## Did you get it? {#domande}
 
-::: domanda A finite ceiling
+::: domanda Upper bound and value of the integral
 $0\le f(x)\le\tfrac5{x^3}$ for $x\ge1$, with $f$ continuous. What do we know about $\int_1^\infty f(x)\,dx$?
 ( ) It is $\tfrac52$. | That is the value of the ceiling, and the integral of $f$ can be smaller.
 (x) It converges, to a value between $0$ and $\tfrac52$. | The comparison gives convergence and a ceiling: $5\cdot\tfrac12$.
 ( ) Nothing, as long as there is no antiderivative. | The comparison serves precisely to do without one.
 :::
 
-::: domanda Near zero
+::: domanda Divergence near zero
 Which of these integrals between $0$ and $1$ diverges?
 ( ) $\int_0^1x^{-0.9}dx$ | $p=0.9<1$: it converges to $10$.
 (x) $\int_0^1x^{-1.1}dx$ | $p=1.1>1$: near zero it rises too fast.
 ( ) $\int_0^1\ln x\,dx$ | The logarithm grows more slowly than any power: it is $-1$.
 :::
 
-::: domanda The sum and the area
+::: domanda Integral test
 Knowing that $\int_2^\infty\tfrac{dx}{x\ln x}$ diverges, what do we conclude about $\sum_{n\ge2}\tfrac1{n\ln n}$?
 (x) The series diverges too. | The function is positive and decreasing: integral and series share the same fate.
 ( ) The series converges, because it adds only isolated points. | Every term is worth a strip of width one.

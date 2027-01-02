@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A growing list
+::: problema Cost of a dynamic list
 A list in memory takes up a fixed space. When it is full, we must take a larger one and copy everything into it. Adding a million elements one at a time, how many copies are made if each time a single place is added? And if each time the space is doubled?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A discounted reward
+::: previsione Discounted sum of rewards
 A program learning to play receives one point at every move, and gives every future point a weight reduced by $1\%$ for each move of waiting. What is playing forever worth to it?
 ( ) Infinite
 ( ) $99$ points
@@ -82,7 +82,7 @@ If $f$ is a contraction of $\mathbb R$, or of a closed interval into itself, it 
 
 The theorem also guarantees robustness: an error made at one step is reduced by the following steps. The calculation corrects itself.
 
-::: approfondimento The importance of a page
+::: approfondimento PageRank algorithm
 Google's first search engine ranked pages with a circular definition: a page is important if important pages link to it. The circle is broken with a fixed point. We imagine a visitor who with probability $0.85$ follows a link at random, and otherwise jumps to any page. The importance is the probability of finding the visitor there in the long run. The rule that updates the probabilities is a contraction with $q=0.85$ in the distance that adds the absolute values of the differences, hence the fixed point exists, is unique, and is reached from any start. The error after $k$ steps is at most $2\cdot0.85^k$: for one millionth $90$ steps are enough, for a billion pages as for ten. The random jump is there precisely to guarantee that factor less than one.
 :::
 
@@ -94,7 +94,7 @@ Google's first search engine ranked pages with a circular definition: a page is 
 
 ## Worked examples {#esempi}
 
-::: esempio The list that doubles
+::: esempio Amortised cost of doubling
 What does adding an element cost on average, if the space doubles every time it is full?
 
 **The copies.** They happen when the elements are $1,2,4,8,\dots$ and cost as many: $1+2+4+\dots+2^k<2\cdot2^k$.
@@ -104,7 +104,7 @@ What does adding an element cost on average, if the space doubles every time it 
 **One place at a time.** $1+2+\dots+999\,999\approx 5\cdot 10^{11}$. One more place or a thousand more places give the same quadratic trend; a factor is needed, even $1.1$.
 :::
 
-::: esempio A mortgage
+::: esempio Instalment of a mortgage
 $150\,000$ euros at $3\%$ a year, monthly instalments for twenty years. What is the instalment? How much interest is paid?
 
 **The monthly rate.** $r=0.0025$, $n=240$.
@@ -114,7 +114,7 @@ $150\,000$ euros at $3\%$ a year, monthly instalments for twenty years. What is 
 **The interest.** $240\cdot831.90-150\,000\approx49\,655$ euros, a third of the debt. In the first month $375$ euros of the instalment are interest, in the last month about $2$.
 :::
 
-::: esempio The cosine key
+::: esempio Fixed point of the cosine
 Pressing repeatedly the $\cos$ key of a calculator in radians, the number settles at $0.739085$. Why?
 
 **The contraction.** After the first step we stay between $\cos1\approx0.54$ and $1$, and there the cosine brings two points closer by a factor of at most $\sin1\approx0.84$.
@@ -148,21 +148,21 @@ The guarantee is cautious, about thirteen times the true error, and is calculate
 
 ## Common mistakes {#errori}
 
-::: errore Stopping when the step is small
+::: errore Stopping based on the step size
 With $q=0.99$ the error can be $99$ times the last step. The factor $\tfrac q{1-q}$ must always be taken into account.
 :::
 
-::: errore Adding money from different years
+::: errore Sum of amounts at different dates
 A thousand euros in ten years' time and a thousand euros today can be compared only after discounting them to the same instant.
 :::
 
-::: errore Counting the levels and forgetting their weight
+::: errore Cost inferred from the depth alone
 A tree of depth $\log_2n$ can cost $2n$, $n\log_2n$ or $2n^2$. What decides is the ratio between the cost of one level and that of the previous one.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An endless income [base]
+::: esercizio Present value of a perpetuity [base]
 What is an income of $1000$ euros a year, forever, worth today, with a rate of $4\%$ and first payment in one year? What part of the value comes from the first fifty years?
 >>> soluzione
 **The series.** $\dfrac{1000}{1.04}+\dfrac{1000}{1.04^2}+\dots=\dfrac{1000}{0.04}=25\,000$ euros.
@@ -170,7 +170,7 @@ What is an income of $1000$ euros a year, forever, worth today, with a rate of $
 **The first fifty.** $25\,000\,(1-1.04^{-50})\approx21\,482$: $86\%$. The remaining eternity is worth $14\%$.
 :::
 
-::: esercizio How many comparisons [base]
+::: esercizio Number of comparisons in merge sort [base]
 To sort we divide the list into two halves, sort them, and merge them with at most $n$ comparisons. How many comparisons for $n=1024$? How many would a method that compares all pairs make?
 >>> soluzione
 **The levels.** $\log_21024=10$ levels, each at most $1024$ comparisons: $10\,240$.
@@ -178,7 +178,7 @@ To sort we divide the list into two halves, sort them, and merge them with at mo
 **All the pairs.** $\tfrac{1024\cdot1023}2=523\,776$, fifty times as many.
 :::
 
-::: esercizio Finding the median [medio]
+::: esercizio Linear cost of selection [medio]
 An algorithm for the median examines $n$ elements, discards a quarter of them on average and starts again on the rest. How many elements does it examine in all, on average?
 >>> soluzione
 **The series.** $n+\tfrac34n+\left(\tfrac34\right)^2n+\dots$
@@ -188,7 +188,7 @@ An algorithm for the median examines $n$ elements, discards a quarter of them on
 **If it discarded one hundredth.** $100n$: still linear, with an awkward constant.
 :::
 
-::: esercizio An iteration to be corrected [medio]
+::: esercizio Iteration without contraction [medio]
 To solve $x^2=5$ someone proposes $x_{n+1}=\tfrac5{x_n}$. Why does it fail? How can it be repaired with a mean?
 >>> soluzione
 **The fault.** From $x_0=2$: $2.5$, then $2$, then $2.5$. Applied twice the function returns the starting point: no contraction.
@@ -198,7 +198,7 @@ To solve $x^2=5$ someone proposes $x_{n+1}=\tfrac5{x_n}$. Why does it fail? How 
 **Why it is so fast.** The new error is proportional to the square of the previous one. The correct digits double at every step.
 :::
 
-::: esercizio The growth factor [avanzato]
+::: esercizio Choice of the growth factor [avanzato]
 A full list goes from $m$ to $gm$ places, with $g>1$. How many copies per element are made at most, in the long run? And how much memory can stay empty? What do we choose?
 >>> soluzione
 **The copies.** If the last copy moved $m$ elements, the previous ones moved $\tfrac mg,\tfrac m{g^2},\dots$: in all $\dfrac m{1-1/g}=\dfrac{g}{g-1}m$. The elements are at least $m$, hence at most $\tfrac g{g-1}$ copies each.
@@ -210,21 +210,21 @@ A full list goes from $m$ to $gm$ places, with $g>1$. How many copies per elemen
 
 ## Did you get it? {#domande}
 
-::: domanda The term in command
+::: domanda Dominant term of a geometric sum
 $1+3+9+\dots+3^{20}$ is about:
 (x) One and a half times $3^{20}$. | $\tfrac{3^{21}-1}2\approx1.5\cdot3^{20}$.
 ( ) Twenty times $3^{20}$. | It would be so if the terms were all as large as the last.
 ( ) $3^{210}$ | That is the product of the terms, because the exponents add up.
 :::
 
-::: domanda A wrong start
+::: domanda Independence of the initial value
 A method based on a contraction starts from a value very far from the solution. What happens?
 ( ) It may arrive at a different solution. | The fixed point of a contraction is unique.
 ( ) It may diverge. | The distance from the fixed point shrinks at every step.
 (x) It arrives at the same solution, with a few more steps. | The additional steps grow like the logarithm of the initial distance.
 :::
 
-::: domanda Doubling or adding a thousand
+::: domanda Geometric growth and arithmetic growth
 A list grows by a thousand places every time it is full. For a million elements the copies are about:
 ( ) One million | Growth by a fixed factor would be needed.
 (x) Five hundred million | $1000+2000+\dots+999\,000=1000\cdot\tfrac{999\cdot1000}2$: it improves a thousandfold, and stays quadratic.

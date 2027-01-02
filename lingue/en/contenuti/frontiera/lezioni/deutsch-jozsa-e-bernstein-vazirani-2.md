@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How many questions to be sure?
+::: problema Certainty about the type of a function
 A function $f$ takes $20$ bits and returns $0$ or $1$. You are guaranteed that it belongs to one of two types: it is the same for all inputs, or it is $0$ for exactly half and $1$ for the other half. You ask for the value at $500\,000$ inputs, and always find $0$. Can you conclude that it is constant?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The laboratory has three input qubits and hence eight values of $f$. At the top the values are chosen by touching the cells, below we see what is read at the end, with its probability.
 
-::: previsione A single one
+::: previsione Function with a single value of one
 This $f$ is $1$ at only one of the eight inputs, so it does not keep the promise. With what probability do we read $000$?
 ( ) Zero, because $f$ differs from a constant.
 ( ) $\tfrac78$, that is the share of zeros.
@@ -83,7 +83,7 @@ $$\widehat f(y)=\frac1{2^n}\sum_x(-1)^{f(x)\oplus x\cdot y},\qquad P(y)=\widehat
 
 The number $\widehat f(y)$ measures how much $f$ resembles the parity $x\cdot y$: it is $\pm1$ if they always or never coincide, $0$ if they coincide half of the time. The set of these $2^n$ numbers is the **Walsh transform** of $f$, used for decades in coding theory and in ciphers.
 
-::: approfondimento An advantage that vanishes with a coin
+::: approfondimento Randomised algorithms and the real advantage
 The comparison between $1$ and $2^{n-1}+1$ concerns those who demand certainty. Accepting a small risk, an ordinary machine chooses random inputs. If $f$ is split in half, after $k$ questions the answers are all equal with probability about $2^{1-k}$: with $k=21$ the risk is one in a million, whatever $n$ is. Twenty questions against one are a modest gain. The result of Deutsch and Jozsa separates quantum machines from those that never err; to separate them from those that can toss coins we need Simon's problem, [two lessons ahead](unit:deutsch-jozsa-e-bernstein-vazirani-4).
 :::
 
@@ -101,7 +101,7 @@ For $y=0\cdots0$ the product $x\cdot y$ is always $0$ and the sum of the signs i
 
 ## Worked examples {#esempi}
 
-::: esempio Four inputs, by hand
+::: esempio Two-bit function split in half
 $f$ has two bits and values $f=(0,1,1,0)$ for $x=00,01,10,11$. Which pair is read?
 
 **The signs.** $+,-,-,+$.
@@ -111,7 +111,7 @@ $f$ has two bits and values $f=(0,1,1,0)$ for $x=00,01,10,11$. Which pair is rea
 **The reading.** We always read $11$. The function is in fact $x_1\oplus x_0=x\cdot11$, and the reading names it.
 :::
 
-::: esempio A quality check
+::: esempio Detection of a fault
 A circuit should always give $0$ on $30$ bits. The fault we fear makes it wrong on exactly half of the inputs. With how many random tests, on an ordinary machine, does the risk of not noticing fall below one in a billion?
 
 **One test.** A random input reveals the fault half of the time.
@@ -121,7 +121,7 @@ A circuit should always give $0$ on $30$ bits. The fault we fear makes it wrong 
 **The reading.** Thirty tests of an ordinary box are little work. In practice nobody would choose a quantum machine here.
 :::
 
-::: esempio Outside the promise
+::: esempio Probabilities outside the promise
 On $n$ bits, $f$ is $1$ at $m$ inputs. What probability does the reading $0\cdots0$ have? What do we know if we read it, with no promise?
 
 **The sum.** $(2^n-m)-m=2^n-2m$, so $P=\Bigl(1-\dfrac{2m}{2^n}\Bigr)^2$.
@@ -168,21 +168,21 @@ The first column is the probability of reading $000$: one for the constant, zero
 
 ## Common mistakes {#errori}
 
-::: errore Saying that it is exponentially faster than any ordinary machine
+::: errore Advantage extended to randomised algorithms
 It is, compared with machines that are forbidden to err. An ordinary machine that chooses random inputs answers with twenty questions and a negligible risk.
 :::
 
-::: errore Reading only one qubit
+::: errore Reading a single qubit
 The answer “constant” requires **all** the $n$ qubits to be at zero. A function split in half may leave many of them at zero, like $f(x)=x_0$, which always gives $0\cdots01$.
 :::
 
-::: errore Using the algorithm without the promise
+::: errore Application without the promise
 If $f$ can be anything, reading $0\cdots0$ says little: it often happens with almost constant functions. A different reading, on the other hand, always proves that $f$ varies.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The signs of a state [base]
+::: esercizio Signs of a Hadamard transform [base]
 Write $H^{\otimes3}\ket{101}$. Which configurations have the minus sign?
 >>> soluzione
 **The rule.** The sign is $(-1)^{101\cdot y}=(-1)^{y_2+y_0}$: it only matters whether the first and the last bit of $y$ differ.
@@ -190,7 +190,7 @@ Write $H^{\otimes3}\ket{101}$. Which configurations have the minus sign?
 **The list.** Minus for $001$, $011$, $100$, $110$; plus for $000$, $010$, $101$, $111$. Each term has modulus $\tfrac1{\sqrt8}$.
 :::
 
-::: esercizio Three ones out of eight [base]
+::: esercizio Function with three values of one [base]
 $f$ on three bits is $1$ at three inputs. With what probability do we read $000$? And if the ones are five?
 >>> soluzione
 **Three.** The average of the signs is $\tfrac{5-3}8=\tfrac14$: probability $\tfrac1{16}$.
@@ -198,7 +198,7 @@ $f$ on three bits is $1$ at three inputs. With what probability do we read $000$
 **Five.** The average is $\tfrac{3-5}8=-\tfrac14$: the probability is the same. Swapping the $0$ with the $1$ changes a common sign.
 :::
 
-::: esercizio The product of two bits [medio]
+::: esercizio Spectrum of the product of two bits [medio]
 Let $f(x_1,x_0)=x_1x_0$. Compute the probability of the four readings. Which parity does this function resemble most?
 >>> soluzione
 **The signs.** $+,+,+,-$.
@@ -208,7 +208,7 @@ Let $f(x_1,x_0)=x_1x_0$. Compute the probability of the four readings. Which par
 **The answer.** Each reading has probability $\tfrac14$: $f$ is at the same distance from all the parities. Functions of this kind are precious in ciphers, because no linear rule approximates them well.
 :::
 
-::: esercizio Risk and questions [medio]
+::: esercizio Risk of a randomised algorithm [medio]
 An ordinary machine asks $k$ random questions to a function split in half and declares “constant” if the answers are all equal. Prove that it errs with probability $2^{1-k}$, if inputs may repeat. With how many questions does the risk fall below $1\%$?
 >>> soluzione
 **The calculation.** The first answer is anything. Each of the other $k-1$ equals it with probability $\tfrac12$: in all $\left(\tfrac12\right)^{k-1}=2^{1-k}$.
@@ -216,7 +216,7 @@ An ordinary machine asks $k$ random questions to a function split in half and de
 **One per cent.** $2^{1-k}<0.01$ requires $2^{k-1}>100$, that is $k-1\ge7$: $8$ questions are enough, with risk $\tfrac1{128}\approx0.8\%$.
 :::
 
-::: esercizio Certain readings [avanzato]
+::: esercizio Parseval's identity and certain readings [avanzato]
 Prove that the sum of all the $\widehat f(y)^2$ is $1$. Then show that if a string $y$ comes out with certainty, then $f(x)=x\cdot y$ for all $x$, or $f(x)=x\cdot y\oplus1$ for all $x$.
 >>> soluzione
 **The sum.** $\widehat f(y)$ are the final amplitudes, and gates preserve the length of the state: the sum of the squares is $1$.
@@ -228,21 +228,21 @@ Prove that the sum of all the $\widehat f(y)^2$ is $1$. Then show that if a stri
 
 ## Did you get it? {#domande}
 
-::: domanda After the reading
+::: domanda Conclusion from a non-zero reading
 You know that $f$ is constant or split in half, and you read $0100$. What do you conclude?
 (x) That $f$ is split in half, with certainty. | A constant always gives $0000$.
 ( ) That $f$ is $1$ at the input $0100$. | The string is born from the last $H$, and nobody chose it as an input.
 ( ) That $f$ is probably split in half. | A constant gives $0100$ with probability zero, and the conclusion is certain.
 :::
 
-::: domanda An honest comparison
+::: domanda Correct formulation of the advantage
 What is the correct way to describe the advantage?
 (x) One question against $2^{n-1}+1$ for certainty, a few dozen if a small risk is accepted. | The two comparisons answer different demands.
 ( ) No advantage, because ordinary machines can toss coins. | Certainty with a single question remains.
 ( ) One question against $2^{n-1}+1$, for any ordinary machine. | With random choices a few dozen are enough.
 :::
 
-::: domanda What the cell 000 feels
+::: domanda Amplitude of the zero configuration
 Two functions on three bits are $1$ at four inputs, but in different places. What do their readings have in common?
 ( ) Nothing, because each function has its own readings. | The cell $000$ depends only on how many ones there are.
 (x) $000$ comes out for neither. | The sum of the signs is zero in both cases.

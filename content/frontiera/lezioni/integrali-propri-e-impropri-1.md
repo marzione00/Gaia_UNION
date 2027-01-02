@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'acqua di una piena
+::: problema Volume da misure di portata
 Durante una piena una stazione misura ogni ora la portata di un fiume, in metri cubi al secondo: $40$, $65$, $120$, $210$, $260$, $230$, $170$, $110$, $70$. Quanta acqua è passata in otto ore? La portata cambia di continuo, e la moltiplicazione «portata per tempo» vale soltanto quando la portata resta ferma.
 :::
 
@@ -31,7 +31,7 @@ L'analogia dei pixel ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il doppio delle strisce
+::: previsione Errore in funzione del numero di strisce
 L'area sotto $x^2$ fra $0$ e $1$ è $\tfrac13$. Con quattro strisce, alte quanto la curva nel loro punto medio, la somma sbaglia di $0{,}0052$. Con otto strisce sbaglia circa di:
 ( ) $0{,}0052$, lo stesso
 ( ) $0{,}0026$, la metà
@@ -82,7 +82,7 @@ Il **valore medio** di $f$ su $[a,b]$ è $\tfrac1{b-a}\int_a^bf(x)\,dx$: l'altez
 
 Quanto si sbaglia fermandosi a $n$ strisce? Se $|f'|\le M_1$, con l'altezza a sinistra o a destra l'errore è al massimo $\tfrac{M_1(b-a)^2}{2n}$. Se $|f''|\le M_2$, con i trapezi è al massimo $\tfrac{M_2(b-a)^3}{12n^2}$, e con l'altezza al centro la metà. È la stessa differenza di ordine incontrata con le derivate numeriche.
 
-::: approfondimento Il Metodo ritrovato
+::: approfondimento Metodo di Archimede
 Archimede sapeva che il segmento di parabola è quattro terzi del triangolo inscritto, e lo dimostrò con una costruzione rigorosa che non svela da dove venga l'idea. L'idea stava in un'altra opera, il *Metodo*, dove confessa di tagliare le figure in fette sottilissime e di pesarle idealmente su una bilancia. Quel testo si credeva perduto. Nel 1906 il filologo danese Johan Ludvig Heiberg lo riconobbe a Costantinopoli, sotto le righe di un libro di preghiere: nel tredicesimo secolo un copista aveva raschiato la pergamena per riusarla. Il codice scomparve di nuovo, riapparve a un'asta nel 1998 e fu studiato con luce ultravioletta e raggi X. Diciannove secoli prima di Newton qualcuno sommava già strisce.
 :::
 
@@ -98,7 +98,7 @@ perché nella somma tutti i valori intermedi si cancellano. Ogni somma inferiore
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il volume della piena
+::: esempio Stima con la regola dei trapezi
 Stimare l'acqua passata in otto ore con le misure del problema iniziale.
 
 **Le strisce.** Otto strisce larghe un'ora, cioè $3600$ secondi. Con l'altezza a sinistra la somma delle portate è $1205$, a destra $1235$.
@@ -108,7 +108,7 @@ Stimare l'acqua passata in otto ore con le misure del problema iniziale.
 **La portata media.** $\tfrac{1220}8=152{,}5$ metri cubi al secondo. L'errore vero resta ignoto: fra due misure il fiume può avere fatto qualunque cosa, e per saperlo servono misure più fitte.
 :::
 
-::: esempio Quante strisce per quattro decimali
+::: esempio Numero di strisce per una precisione assegnata
 Quante strisce a trapezio garantiscono $\int_0^1e^{-x^2}\,dx$ con errore sotto $10^{-4}$?
 
 **Il tetto.** $f''(x)=(4x^2-2)e^{-x^2}$, che su $[0,1]$ in valore assoluto è al massimo $2$.
@@ -148,21 +148,21 @@ A ogni raddoppio trapezi e centro dividono l'errore per quattro, con segni oppos
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire «area» quando la funzione cambia segno
+::: errore Integrale di una funzione di segno variabile
 $\int_0^{2\pi}\sin x\,dx=0$, e la figura fra la curva e l'asse ha area $4$. Per avere l'area geometrica si integra $|f|$, dividendo dove la funzione si annulla.
 :::
 
-::: errore Trattare dx come un ornamento
+::: errore Significato del simbolo $dx$
 $dx$ ricorda la base delle strisce e dice quale variabile scorre. In $\int_0^1xt^2\,dt$ scorre $t$, e $x$ è un numero fermo: il risultato è $\tfrac x3$.
 :::
 
-::: errore Fidarsi di poche strisce su una funzione che oscilla
+::: errore Campionamento insufficiente di una funzione oscillante
 Con quattro strisce $\sin^2(4\pi x)$ su $[0,1]$ risulta zero, perché tutte le misure cadono dove la funzione si annulla. Il valore vero è $\tfrac12$. Le strisce devono essere più sottili dei dettagli.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il logaritmo di due [base]
+::: esercizio Stima numerica di $\ln2$ [base]
 Stima $\int_1^2\tfrac1x\,dx$ con quattro strisce e l'altezza al centro. Il valore vero è $\ln2=0{,}69315$.
 >>> soluzione
 **I centri.** $1{,}125$, $1{,}375$, $1{,}625$, $1{,}875$, con altezze $0{,}8889$, $0{,}7273$, $0{,}6154$, $0{,}5333$.
@@ -170,7 +170,7 @@ Stima $\int_1^2\tfrac1x\,dx$ con quattro strisce e l'altezza al centro. Il valor
 **La somma.** $0{,}25\cdot2{,}7649=0{,}6912$: manca $0{,}0019$.
 :::
 
-::: esercizio Lo scatto [base]
+::: esercizio Distanza da misure di velocità [base]
 Un ciclista parte da fermo; ogni $10$ secondi la sua velocità in m/s è $0$, $6$, $11$, $15$, $18$, $20$. Fra quali valori sta lo spazio percorso in $50$ secondi? Qual è la stima migliore?
 >>> soluzione
 **I due estremi.** La velocità cresce: a sinistra $10\cdot50=500$ m, a destra $10\cdot70=700$ m.
@@ -178,7 +178,7 @@ Un ciclista parte da fermo; ogni $10$ secondi la sua velocità in m/s è $0$, $6
 **La stima.** I trapezi danno $600$ m, cioè una velocità media di $12$ m/s.
 :::
 
-::: esercizio Il volume di una sfera [medio]
+::: esercizio Volume della sfera [medio]
 Taglia una sfera di raggio $R$ in dischi sottili e trova il volume, sapendo che $\int_0^Rx^2\,dx=\tfrac{R^3}3$.
 >>> soluzione
 **Un disco.** A distanza $x$ dal centro il raggio è $\sqrt{R^2-x^2}$, e il volume è $\pi(R^2-x^2)\,\Delta x$.
@@ -186,7 +186,7 @@ Taglia una sfera di raggio $R$ in dischi sottili e trova il volume, sapendo che 
 **La somma.** $2\int_0^R\pi(R^2-x^2)\,dx=2\pi\left(R^3-\tfrac{R^3}3\right)=\tfrac43\pi R^3$. È lo stesso ragionamento a fette di Archimede.
 :::
 
-::: esercizio Una somma che è un integrale [medio]
+::: esercizio Limite di somme come integrale [medio]
 Riconosci un integrale in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\frac1n}+\frac1{1+\frac2n}+\dots+\frac1{1+\frac nn}\right)$ e scrivi il limite.
 >>> soluzione
 **La lettura.** $\tfrac1n$ è la base, $x_k=\tfrac kn$ i punti a destra, $f(x)=\tfrac1{1+x}$ l'altezza su $[0,1]$.
@@ -194,7 +194,7 @@ Riconosci un integrale in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\
 **Il limite.** $\int_0^1\tfrac{dx}{1+x}=\ln2$. Semplificando, la somma è $\tfrac1{n+1}+\tfrac1{n+2}+\dots+\tfrac1{2n}$, che con $n=3$ vale già $0{,}617$.
 :::
 
-::: esercizio Una funzione che sfugge alle strisce [avanzato]
+::: esercizio Funzione di Dirichlet [avanzato]
 $D(x)$ vale $1$ se $x$ è razionale e $0$ se è irrazionale. Mostra che su $[0,1]$ è priva di integrale nel senso di Riemann.
 >>> soluzione
 **Punti razionali.** Ogni striscia, per quanto sottile, contiene un razionale. Scegliendo quelli, ogni somma vale $\sum1\cdot\Delta x=1$.
@@ -206,21 +206,21 @@ $D(x)$ vale $1$ se $x$ è razionale e $0$ se è irrazionale. Mostra che su $[0,1
 
 ## Hai capito? {#domande}
 
-::: domanda Quale unità di misura
+::: domanda Unità di misura di un integrale
 La potenza assorbita da una casa, in kilowatt, è riportata in funzione del tempo in ore. L'area sotto la curva in un giorno è:
 ( ) La potenza media, in kilowatt. | Per quella si divide l'area per $24$ ore.
 (x) L'energia consumata, in kilowattora. | L'altezza si moltiplica per la base, e con essa le unità.
 ( ) Un numero senza unità. | Le somme di Riemann sono prodotti di grandezze con le loro unità.
 :::
 
-::: domanda Stima per difetto
+::: domanda Stima per difetto di una funzione decrescente
 $f$ è positiva e decrescente su $[a,b]$. Quale regola dà sicuramente una somma più piccola dell'integrale?
 ( ) L'altezza a sinistra. | A sinistra c'è il valore più grande di ogni striscia: la somma è per eccesso.
 (x) L'altezza a destra. | Se la funzione scende, a destra c'è il valore più piccolo di ogni striscia.
 ( ) I trapezi. | Dipende dalla concavità: per una curva concava verso l'alto stimano per eccesso.
 :::
 
-::: domanda Un integrale nullo
+::: domanda Conclusioni da un integrale nullo
 $\int_{-1}^1f(x)\,dx=0$. Che cosa si può concludere con certezza?
 ( ) $f$ è zero ovunque. | $f(x)=x$ ha integrale zero e si annulla in un solo punto.
 ( ) $f$ è dispari. | Anche $f(x)=3x^2-1$ ha integrale zero, ed è pari.

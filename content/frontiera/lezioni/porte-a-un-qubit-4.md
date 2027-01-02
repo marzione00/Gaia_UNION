@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una manopola tarata male
+::: problema Errore sistematico di calibrazione
 La tua macchina fa la porta $X$ con un impulso che dovrebbe girare di $180°$. L'altezza dell'impulso è troppo alta del $5\%$, e nessuno te lo ha detto. Una sola porta sbaglia sei volte su mille: quasi non si nota. Il tuo programma ne contiene venti di seguito, che dovrebbero annullarsi a coppie. Che cosa leggi alla fine?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio un cursore cambia l'errore della spinta. La strada blu è il mezzo giro in un colpo, quella arancione lo stesso mezzo giro in tre colpi: un quarto di giro attorno a $x$, mezzo giro attorno a $y$, un altro quarto attorno a $x$. L'errore è lo stesso per tutti gli impulsi.
 
-::: previsione Più impulsi, più errori?
+::: previsione Accumulo degli errori in un impulso composto
 Ogni impulso gira il $10\%$ di troppo. Un mezzo giro in un colpo fallisce il $2{,}4\%$ delle volte. E quello in tre colpi?
 ( ) Circa il triplo: tre impulsi, tre errori.
 ( ) Circa il doppio, perché l'angolo totale è doppio.
@@ -82,7 +82,7 @@ $$R_z(\varphi)\,X\,R_z(\varphi)=X.$$
 
 L'angolo $\varphi$ è sparito, qualunque fosse. Erwin Hahn scoprì l'effetto nel $1950$, sempre con la risonanza magnetica: dopo il segnale iniziale, ormai spento, ne compariva un secondo dal nulla. Per questo lo chiamò eco.
 
-::: approfondimento Come si misura un errore che non si vede
+::: approfondimento Amplificazione e misura di un errore coerente
 Un eccesso dello $0{,}1\%$ su una porta sola cambia le probabilità di circa due milionesimi, e servirebbero centinaia di migliaia di prove per accorgersene. Si fanno allora lunghe file: dopo cento $X$ l'eccesso è di $18°$, e la probabilità cambia del $2{,}4\%$. Lo stesso accumulo che rovina i programmi rende precisa la taratura.
 
 Per avere un solo numero che riassuma tutti gli errori si eseguono file di porte scelte a sorte, che in teoria riportano a $\ket0$, e si guarda quanto spesso ci riescono al crescere della lunghezza. Le direzioni casuali mescolano gli errori coerenti, e la discesa diventa regolare.
@@ -110,7 +110,7 @@ $$R_z(\varphi)\,X\,R_z(\varphi)=R_z(\varphi)\,R_z(-\varphi)\,X=X.\quad\square$$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le venti porte del problema
+::: esempio Errore coerente dopo venti porte
 Ogni $X$ gira di $189°$ invece di $180°$. Dopo venti porte su $\ket0$, che cosa si legge? E se gli eccessi avessero segni a caso?
 
 **L'eccesso.** $20\cdot9°=180°$: mezzo giro intero di troppo. Venti mezzi giri giusti riporterebbero a $\ket0$, l'eccesso porta in $\ket1$.
@@ -120,7 +120,7 @@ Ogni $X$ gira di $189°$ invece di $180°$. Dopo venti porte su $\ket0$, che cos
 **La lettura.** La stessa porta, con lo stesso errore, può dare il $12\%$ o il $100\%$ di sbagli. Oltre a quanto sbaglia una porta sola, bisogna dire se gli errori vanno d'accordo fra loro.
 :::
 
-::: esempio Alternare i versi
+::: esempio Cancellazione con versi alternati
 Il programmatore può scegliere se fare $X$ girando in avanti o all'indietro, cioè $R_x(180°)$ o $R_x(-180°)$. Che cosa succede alternandoli?
 
 **Una coppia.** $+189°$ e poi $-189°$: zero, con qualunque eccesso.
@@ -130,7 +130,7 @@ Il programmatore può scegliere se fare $X$ girando in avanti o all'indietro, ci
 **La lettura.** Sulla sfera i due mezzi giri sono la stessa porta. La scelta fra i due è gratuita, e vale la differenza fra il $100\%$ e lo $0\%$ di errore.
 :::
 
-::: esempio Un'eco con cinque atomi
+::: esempio Eco di spin su cinque atomi
 Cinque atomi partono da $\ket+$ e derivano di $-70°$, $-30°$, $10°$, $40°$ e $80°$ in un certo tempo. Quanto vale la media di $x$, cioè il segnale, dopo due di questi tempi? E con un'eco a metà?
 
 **Senza eco.** Gli angoli raddoppiano, e la media dei coseni è $\tfrac15(-0{,}766+0{,}5+0{,}940+0{,}174-0{,}940)\approx-0{,}02$: il segnale è scomparso.
@@ -174,21 +174,21 @@ La terza colonna è il quadrato della seconda. L'ultima dice quanto spesso venti
 
 ## Gli errori tipici {#errori}
 
-::: errore Moltiplicare l'errore per il numero di porte
+::: errore Crescita lineare attribuita a errori coerenti
 La stima «$0{,}6\%$ per venti fa $12\%$» vale per errori a caso. Con errori coerenti la crescita iniziale è quadratica, e la stima sbaglia di molto. Un preventivo prudente somma gli angoli, poi eleva al quadrato.
 :::
 
-::: errore Credere che più impulsi facciano sempre peggio
+::: errore Numero di impulsi ed errore complessivo
 Vale per gli errori a caso, che ogni impulso aggiunge ai precedenti. Per gli errori coerenti conta la strada. Le macchine hanno entrambi i tipi, e la fila migliore è un compromesso: abbastanza lunga da correggere, abbastanza corta da finire in tempo.
 :::
 
-::: errore Aspettarsi che l'eco ripari tutto
+::: errore Eco applicata a disturbi casuali
 L'eco cancella una deriva costante. Un salto casuale avvenuto dopo l'impulso centrale resta, e così l'energia che il qubit ha ceduto all'ambiente. Per questi errori serve un'altra idea, la [correzione](unit:misura-e-regola-di-born-4) con più qubit, che deve fare i conti con il divieto di copiare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un impulso troppo corto [base]
+::: esercizio Errore di un impulso corto [base]
 Un mezzo giro è più corto del dovuto del $4\%$. Con quale probabilità il qubit resta in $\ket0$, in un colpo solo? E con i tre colpi?
 >>> soluzione
 **Un colpo.** $\eta=90°\cdot0{,}04=3{,}6°$, e $\sin^23{,}6°\approx0{,}0039=0{,}39\%$. Il segno dell'errore non conta.
@@ -196,7 +196,7 @@ Un mezzo giro è più corto del dovuto del $4\%$. Con quale probabilità il qubi
 **Tre colpi.** Il quadrato: $0{,}0016\%$, circa una volta su sessantaquattromila.
 :::
 
-::: esercizio Trovare l'errore con una fila [base]
+::: esercizio Stima dell'errore da una sequenza di porte [base]
 Dopo $50$ porte $X$ uguali su $\ket0$ si legge $1$ nel $25\%$ dei casi. Di quanto gira in più ogni porta, se l'eccesso è piccolo?
 >>> soluzione
 **L'eccesso totale.** $\sin^2\tfrac\Delta2=\tfrac14$ dà $\Delta=60°$.
@@ -204,7 +204,7 @@ Dopo $50$ porte $X$ uguali su $\ket0$ si legge $1$ nel $25\%$ dei casi. Di quant
 **Per porta.** $\tfrac{60°}{50}=1{,}2°$, cioè lo $0{,}67\%$ di $180°$. Potrebbe essere anche un difetto: da questa sola misura il segno resta ignoto.
 :::
 
-::: esercizio Scoprire il segno [medio]
+::: esercizio Determinazione del segno dell'errore [medio]
 Come si modifica la fila dell'esercizio precedente per sapere se l'angolo è in eccesso o in difetto?
 >>> soluzione
 **L'idea.** La curva $\sin^2\tfrac\Delta2$ è simmetrica attorno a zero. Bisogna spostarsi in un punto dove sale da una parte e scende dall'altra.
@@ -214,7 +214,7 @@ Come si modifica la fila dell'esercizio precedente per sapere se l'angolo è in 
 **Con i numeri.** Per $\Delta=60°$ si legge $1$ nel $93{,}3\%$ dei casi, per $\Delta=-60°$ nel $6{,}7\%$.
 :::
 
-::: esercizio Quanto conviene? [medio]
+::: esercizio Compromesso fra errori coerenti e casuali [medio]
 Ogni impulso, oltre all'errore coerente $\epsilon$, porta una probabilità di errore casuale proporzionale alla durata: $0{,}02\%$ per ogni mezzo giro. Per quali $\epsilon$ i tre colpi sono migliori di uno?
 >>> soluzione
 **Il conto.** Un colpo: $P+0{,}02\%$, con $P=\sin^2\tfrac{\pi\epsilon}2$. Tre colpi durano due mezzi giri: $P^2+0{,}04\%$.
@@ -224,7 +224,7 @@ Ogni impulso, oltre all'errore coerente $\epsilon$, porta una probabilità di er
 **La soglia.** $\sin\tfrac{\pi\epsilon}2>0{,}0141$, cioè $\epsilon>0{,}9\%$. Con una taratura migliore dell'uno per cento conviene il colpo singolo.
 :::
 
-::: esercizio Un'eco per la spinta [avanzato]
+::: esercizio Porta di fase protetta da un'eco [avanzato]
 Si vuole un giro di $\theta$ attorno a $z$ ottenuto dalla deriva, e intanto cancellare una deriva parassita $\varphi$, sconosciuta e costante, attorno allo stesso asse. L'eco semplice cancella entrambe. Come si salva il giro voluto, se il verso della spinta voluta si può scegliere?
 >>> soluzione
 **L'idea.** $X$ rovescia l'effetto di ciò che segue. Se dopo $X$ si inverte anche la spinta voluta, le due inversioni si compensano.
@@ -236,21 +236,21 @@ Si vuole un giro di $\theta$ attorno a $z$ ottenuto dalla deriva, e intanto canc
 
 ## Hai capito? {#domande}
 
-::: domanda Dieci volte più porte
+::: domanda Crescita quadratica di un errore coerente
 Un errore coerente, piccolo e sempre uguale, dà lo $0{,}01\%$ di sbagli su una porta. Quanti ne dà su dieci porte uguali in fila?
 ( ) Circa lo $0{,}1\%$. | È la risposta per errori a caso.
 ( ) Circa il $10\%$. | Sarebbe una crescita con il cubo del numero di porte.
 (x) Circa l'$1\%$. | L'angolo è dieci volte più grande, e la probabilità cresce con il suo quadrato.
 :::
 
-::: domanda Che cosa serve sapere
+::: domanda Informazioni richieste da un impulso composto
 Per usare i tre colpi, che cosa bisogna conoscere dell'errore?
 (x) Soltanto che è lo stesso per i tre impulsi. | La fila funziona per ogni valore piccolo, di qualunque segno.
 ( ) Il suo segno. | La probabilità $\sin^4\tfrac{\pi\epsilon}2$ è uguale per $\epsilon$ e $-\epsilon$.
 ( ) Il suo valore esatto. | Con il valore esatto basterebbe correggere l'impulso.
 :::
 
-::: domanda Quando l'eco fallisce
+::: domanda Eco con deriva variabile
 Un qubit deriva con velocità costante per la prima metà dell'attesa; durante l'impulso centrale la velocità raddoppia e resta doppia. Che cosa trova l'eco?
 ( ) Lo stato di partenza: l'eco cancella ogni deriva. | Cancella solo derive uguali nelle due metà.
 (x) Lo stato di partenza girato di un angolo pari alla prima deriva. | La seconda metà vale il doppio: tolta la prima, ne resta una.

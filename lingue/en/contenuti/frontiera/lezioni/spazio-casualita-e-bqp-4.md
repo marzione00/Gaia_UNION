@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A thousand billion roads at once
+::: problema Misunderstood quantum parallelism
 A newspaper article explains: "a quantum computer with forty qubits tries a thousand billion solutions **at the same time**". If this were so, it would be enough to write all the possible certificates, check them together and read the good one: every problem of NP would be solved. And yet those who design them say the opposite. Where is the mistake?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Four equal moves
+::: previsione Sum over paths of four gates
 Starting from $\ket0$ we apply $H$ four times. The paths are $16$, and eight arrive at $1$. With what probability is $1$ measured?
 ( ) $\tfrac12$, eight paths out of sixteen.
 (x) $0$.
@@ -78,7 +78,7 @@ The last inclusion has an important consequence: what is [undecidable](unit:inde
 | Finding one object among $N$ in no order | about $\sqrt N$ questions (Grover, $1996$), and this is proved to be the best possible |
 | NP-complete problems | unknown; thought to stay outside BQP |
 
-::: approfondimento A question of Feynman's
+::: approfondimento Feynman's proposal
 In $1981$ Richard Feynman pointed out that simulating nature on an ordinary computer seems to cost exponential time, because the amplitudes to follow double with every particle. He proposed turning the problem around: building computers made of quantum matter. In $1993$ Ethan Bernstein and Umesh Vazirani gave the class BQP its definition, and the year after Peter Shor showed what could be done with it. Many clues suggest that BQP is larger than BPP, and a proof is missing: it would also prove that P differs from PSPACE. The stations of [Quantumbra](unit:qubit-1) tell the story of the algorithms, one by one.
 :::
 
@@ -92,7 +92,7 @@ In $1981$ Richard Feynman pointed out that simulating nature on an ordinary comp
 
 ## Worked examples {#esempi}
 
-::: esempio Why reading is not enough
+::: esempio Information extractable from forty qubits
 **The attempt.** With $H$ on each of the forty qubits we obtain all the strings of forty bits, each with amplitude $2^{-20}$. A circuit computes next to each whether it is a valid certificate.
 
 **The measurement.** **One** string comes out, with probability $2^{-40}$ each. If there is a single good certificate, we see it one time in a thousand billion: like tossing forty coins.
@@ -146,21 +146,21 @@ The second method keeps a single path in memory: at most thirty states. It pays 
 
 ## Common mistakes {#errori}
 
-::: errore It tries all the solutions at once and picks the right one
+::: errore Simultaneous search among all solutions
 Measurement chooses at random according to the amplitudes. Without an interference that switches off the wrong results, the quantum computer is worth as much as a handful of coins.
 :::
 
-::: errore Believing that it solves NP-complete problems
+::: errore Solution attributed to NP-complete problems
 No fast quantum algorithm is known for them. For blind search it is proved that the gain stops at the square root: with keys of $256$ bits there remain $2^{128}$ attempts.
 :::
 
-::: errore Counting all the amplitudes as information
+::: errore Amplitudes counted as information
 Describing $n$ qubits takes $2^n$ numbers; measuring them returns $n$ bits. The amplitudes work during the computation, and none can be read directly.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four paths [base]
+::: esercizio Paths of a three-gate sequence [base]
 The gate $X$ swaps $0$ and $1$. List the paths of $H,X,H$ starting from $\ket0$, with their weights, and find the probabilities.
 >>> soluzione
 **Towards $0$.** $0\to0\to1\to0$ and $0\to1\to0\to0$: weights $\tfrac12$ and $\tfrac12$, sum $1$.
@@ -170,7 +170,7 @@ The gate $X$ swaps $0$ and $1$. List the paths of $H,X,H$ starting from $\ket0$,
 **The result.** We always measure $0$. Swapping two equal amplitudes leaves them equal.
 :::
 
-::: esercizio Counting the paths [base]
+::: esercizio Number of paths on thirty qubits [base]
 On $30$ qubits we apply $H$ to each, then some $Z$ gates, then $H$ to each again. How many paths are there? What is the modulus of the weight of each? How many arrive at the same result?
 >>> soluzione
 **The paths.** Every $H$ doubles: $60$ $H$ gates, hence $2^{60}$.
@@ -180,7 +180,7 @@ On $30$ qubits we apply $H$ to each, then some $Z$ gates, then $H$ to each again
 **Per result.** The results are $2^{30}$, and at each $2^{30}$ arrive. If they all have the same sign the amplitude is $1$.
 :::
 
-::: esercizio What a square root is worth [medio]
+::: esercizio Quantum search for a key [medio]
 A key has $128$ bits. At a billion attempts per second, how long does a quantum search of $2^{64}$ rounds last? And the ordinary one, $2^{127}$ on average? How can whoever creates the key defend themselves?
 >>> soluzione
 **Quantum.** $2^{64}\approx1.8\cdot10^{19}$, that is $1.8\cdot10^{10}$ seconds: about $585$ years.
@@ -190,7 +190,7 @@ A key has $128$ bits. At a billion attempts per second, how long does a quantum 
 **The defence.** Doubling the bits: with $256$ the quantum search goes back to $2^{128}$ rounds.
 :::
 
-::: esercizio Whoever leaves traces stops interfering [medio]
+::: esercizio Traces and loss of interference [medio]
 Two qubits start from $00$. To the right bit we apply $H$; then its value is copied into the left bit with a controlled NOT; then $H$ to the right one again. List the paths and find the probability that the right bit is $1$. Compare with $H,H$ without the copy.
 >>> soluzione
 **The paths.** $00\to00\to00\to\{00,01\}$ with weights $\tfrac12,\tfrac12$; $00\to01\to11\to\{10,11\}$ with weights $\tfrac12,-\tfrac12$.
@@ -200,7 +200,7 @@ Two qubits start from $00$. To the right bit we apply $H$; then its value is cop
 **The comparison.** Without the copy the probability is $0$. Paths interfere only if they arrive at the same state of **all** the qubits: this is why quantum algorithms carefully erase the intermediate calculations.
 :::
 
-::: esercizio Without the minus no quantum [avanzato]
+::: esercizio Real gates with non-negative entries [avanzato]
 A real gate $U$ has columns of length $1$ perpendicular to one another. Suppose that all its numbers are greater than or equal to zero. Prove that $U$ merely permutes the basis states.
 >>> soluzione
 **One row.** Two perpendicular columns have $\sum_x U_{xy}U_{xz}=0$. The terms are all greater than or equal to zero, so they are all null: in every row **at most one** column has a number different from zero.
@@ -212,21 +212,21 @@ A real gate $U$ has columns of length $1$ perpendicular to one another. Suppose 
 
 ## Did you get it? {#domande}
 
-::: domanda What makes a quantum algorithm useful
+::: domanda Role of interference in an algorithm
 After creating a superposition of all the possible answers, what is still needed?
 (x) To make the paths interfere, so that the wrong ones cancel. | It is the hard part, and depends on the structure of the problem.
 ( ) To read all the amplitudes and take the largest. | The amplitudes are inaccessible.
 ( ) Only to measure. | The measurement would give a random answer.
 :::
 
-::: domanda What BQP inside PSPACE says
+::: domanda Consequences of the inclusion in PSPACE
 From the inclusion $BQP\subseteq PSPACE$ it follows that
 (x) halting stays undecidable for a quantum computer too. | Everything it does can be simulated with an ordinary computer.
 ( ) an ordinary computer is as fast as a quantum one. | The simulation uses little memory and exponential time.
 ( ) NP-complete problems are in BQP. | The relation between NP and BQP is unknown.
 :::
 
-::: domanda The minus sign
+::: domanda Absence of interference in probabilities
 Why do the probabilities of a coin never give destructive interference?
 ( ) Because a coin has only two faces. | A qubit too has only two results.
 ( ) Because the paths of a coin are fewer. | They can be just as many.

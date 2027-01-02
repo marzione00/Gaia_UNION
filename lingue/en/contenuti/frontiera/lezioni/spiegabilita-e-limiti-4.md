@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Both of them are right
+::: problema Incompatible definitions of fairness
 A program helps judges to estimate who will commit another crime. A newspaper accuses it: among those who did **not**, one group had been flagged almost twice as often as the other. The company replies: among those flagged, the share of those who did is equal in the two groups. You check the numbers, and both are exact. Is the program fair or unfair?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Two groups of people. In group A the event to be predicted concerns $25\%$, in group B $43\%$. The score is perfect: among all the people to whom it gives $0.4$, in **both** groups, the event really happens $40$ times out of $100$. We choose those above $0.4$.
 
-::: previsione Same score, same threshold
+::: previsione Different base rates and false positives
 Among the people in whom the event will **not** happen, how many are chosen by mistake in the two groups?
 ( ) The same share: the score is perfect and the threshold is one.
 ( ) None.
@@ -84,7 +84,7 @@ Which of the three counts most is a question for those who undergo the decision,
 - **Who can challenge it, and who answers for it?**
 - **And afterwards?** The world changes: performance must be measured every month, on new cases.
 
-::: approfondimento The case of $2016$
+::: approfondimento Debate on the COMPAS program
 The program at the start really existed. In $2016$ a newsroom collected the scores of thousands of defendants in a county of Florida, and found that among those not arrested again Black defendants had been flagged almost twice as often as white ones. The company showed that for the same score the share of new arrests was similar. In the following months several groups of scholars proved, each independently, that the two properties are incompatible when the starting frequencies differ. And the frequencies, in turn, counted arrests, which also depend on where the police go to look. In the European Union a law of $2024$ divides the uses of these systems by risk: some are forbidden, others allowed with precise obligations.
 :::
 
@@ -98,7 +98,7 @@ The program at the start really existed. In $2016$ a newsroom collected the scor
 
 ## Worked examples {#esempi}
 
-::: esempio The two accounts of the trial
+::: esempio False positives at equal precision
 A system has precision $0.6$ and finds $60\%$ of the events in both groups. The event concerns $25\%$ in A and $43\%$ in B. How many false alarms are there?
 
 **In A.** $\tfrac{0.25}{0.75}\cdot\tfrac{0.4}{0.6}\cdot0.6\approx 0.133$.
@@ -108,7 +108,7 @@ A system has precision $0.6$ and finds $60\%$ of the events in both groups. The 
 **The reading.** Two and a quarter times as many, with nobody having rigged anything. The company quotes the $60\%$, the newspaper the $13\%$ against the $30\%$.
 :::
 
-::: esempio Knowing how to abstain
+::: esempio Prediction with abstention
 A model is confident on $800$ cases out of $1000$, and there it guesses $99\%$. On the other $200$ it guesses $70\%$. A person, with time, would guess $95\%$ of them. How much is gained by passing them the uncertain cases?
 
 **The model alone.** $0.8\cdot0.99+0.2\cdot0.70=93.2\%$.
@@ -118,7 +118,7 @@ A model is confident on $800$ cases out of $1000$, and there it guesses $99\%$. 
 **The reading.** Better than both, provided the person really looks. With the model's answer already on the screen and ten seconds per case, many simply confirm it.
 :::
 
-::: esempio Noise among the documents
+::: esempio Extraneous images and documents
 In an office $5\%$ of the images reaching the digit reader are noise: stains, edges of sheets. The network exceeds $0.9$ confidence on $86\%$ of the true digits and on $53\%$ of the noise. Among the accepted answers, how many are noise? Is raising the threshold enough?
 
 **The sum.** $\tfrac{0.05\cdot0.53}{0.05\cdot0.53+0.95\cdot0.86}\approx 3.1\%$.
@@ -158,21 +158,21 @@ Two identical districts, with one visible crime every ten visits. For every rule
 
 ## Common mistakes {#errori}
 
-::: errore Removing the column and feeling fine
+::: errore Exclusion of the sensitive variable
 Deleting sex or origin from the data leaves the other measurements that reveal them: district, school, name, hours. And without that column nobody can check any longer whether the groups are treated differently.
 :::
 
-::: errore “In the end a person decides”
+::: errore Merely formal human oversight
 It holds if that person has time, information different from the model's and the power to say no. If they must justify themselves only when they contradict it, the decision already belongs to the model.
 :::
 
-::: errore Comparing with perfection
+::: errore Comparison with an unattainable ideal
 A model with defects may be worse or better than what it replaces: tired judges, antiquated rules, chance. The useful question is compared with what, for whom, and with what remedy when it errs.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Does the number keep its word? [base]
+::: esercizio Calibration check in one band [base]
 A model gives a risk between $0.6$ and $0.8$ to $250$ people, and the event happens to $130$. Between $0.1$ and $0.3$ there are $400$ people, and it happens to $84$. Is it calibrated in the two bands? What does whoever trusts the first number risk?
 >>> soluzione
 **The high band.** $\tfrac{130}{250}=52\%$, against the $70\%$ promised: too alarmist.
@@ -182,7 +182,7 @@ A model gives a risk between $0.6$ and $0.8$ to $250$ people, and the event happ
 **The risk** is intervening on people for whom half the alarms are unjustified.
 :::
 
-::: esercizio The price of false alarms [base]
+::: esercizio False positives in two schools [base]
 In two schools a system flags those at risk of dropping out. Precision $0.5$ and share found $0.8$ in both. In the first $10\%$ drop out, in the second $30\%$. How many students who would not have dropped out are flagged, as a percentage? If the flag brings help, is it a harm?
 >>> soluzione
 **The first.** $\tfrac{0.1}{0.9}\cdot1\cdot0.8\approx 8.9\%$. **The second.** $\tfrac{0.3}{0.7}\cdot0.8\approx 34.3\%$.
@@ -190,7 +190,7 @@ In two schools a system flags those at risk of dropping out. Precision $0.5$ and
 **It depends on what follows.** An extra interview is a false alarm that costs little. A label that lowers the teachers' expectations costs a lot. Errors must be compared by their consequences.
 :::
 
-::: esercizio A year later [medio]
+::: esercizio Yearly degradation of a model [medio]
 A model guesses $92\%$ of the cases. Every month $2\%$ of the cases change nature, and on those it guesses $50\%$. After how many months does it fall below $85\%$, if nobody intervenes? How many new labelled cases a month are needed to notice a fall of $5$ points?
 >>> soluzione
 **The fall.** After $m$ months the changed cases are $1-0.98^m$ and the accuracy $0.92-0.42(1-0.98^m)$. It falls below $0.85$ when $1-0.98^m>\tfrac{0.07}{0.42}=\tfrac16$, that is $m>\tfrac{\ln(5/6)}{\ln0.98}\approx 9.02$: in the tenth month.
@@ -198,7 +198,7 @@ A model guesses $92\%$ of the cases. Every month $2\%$ of the cases change natur
 **The cases.** The error of a share is about $\sqrt{\tfrac{0.92\cdot0.08}n}$. For $5$ points to be two errors we need $n\approx\tfrac{0.0736}{0.025^2}\approx 118$.
 :::
 
-::: esercizio The district that confirms itself [medio]
+::: esercizio Feedback between prediction and data [medio]
 Two districts have the same rate of visible crimes per visit. The register contains $60$ and $40$, and the next day the visits are divided in proportion to the register. How many crimes do we expect to add to each with $1000$ visits and one crime in ten? What does the proportion become? What must be recorded to get out of it?
 >>> soluzione
 **Added.** $600$ visits and $60$ crimes, $400$ visits and $40$ crimes. The register becomes $120$ and $80$.
@@ -208,7 +208,7 @@ Two districts have the same rate of visible crimes per visit. The register conta
 **To get out of it** we record the visits, and compare the number of crimes **per visit**: $0.1$ and $0.1$.
 :::
 
-::: esercizio What can be levelled [avanzato]
+::: esercizio Compatible and incompatible criteria [avanzato]
 With frequencies $p_A\ne p_B$, suppose we choose a rule with the same shares found $T$ and false alarms $F$ in the two groups. Write the precision as a function of $p$ and show that it grows with $p$. Compute it for $T=0.7$, $F=0.2$, $p_A=0.25$, $p_B=0.43$. What does it mean for a person chosen in group A?
 >>> soluzione
 **The precision.** $V=\tfrac{pT}{pT+(1-p)F}=\tfrac1{1+\frac{1-p}p\cdot\frac FT}$. As $p$ grows the term $\tfrac{1-p}p$ falls, so $V$ grows.
@@ -220,21 +220,21 @@ With frequencies $p_A\ne p_B$, suppose we choose a rule with the same shares fou
 
 ## Did you get it? {#domande}
 
-::: domanda The sum that never works out
+::: domanda Impossibility of three simultaneous guarantees
 Two groups have different frequencies of the event. A supplier promises the same precision, the same false alarms and the same share found. What do you think?
 ( ) That more data are needed. | More data improve the model, and the identity remains.
 (x) That the promise is impossible, short of a system that never errs. | With different frequencies at least one of the three must change.
 ( ) That they have a very advanced model. | The formula holds for any model.
 :::
 
-::: domanda An X-ray of a cat
+::: domanda Input outside the domain
 A model trained on human chests receives by mistake the X-ray of a cat, and answers “pneumonia, $97\%$”. What does that $97\%$ indicate?
 ( ) That the cat is almost certainly ill. | The model has never seen a cat.
 ( ) That the model is poorly calibrated on patients. | It could be very well calibrated on them.
 (x) That, having to choose among its entries, that one wins by far. | The number compares the entries with one another, and is silent about the case being alien.
 :::
 
-::: domanda The datum that produces itself
+::: domanda Data selected by past decisions
 A bank trains the model only on the customers to whom it has already granted a loan. What problem arises?
 (x) It knows nothing of those refused, and will go on not knowing whether the refusal was right. | Yesterday's choice decides which data will exist tomorrow.
 ( ) None: they are the most reliable data. | They are reliable about those who were accepted.

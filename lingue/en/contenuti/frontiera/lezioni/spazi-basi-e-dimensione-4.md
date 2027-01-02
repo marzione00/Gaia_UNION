@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A scratch on the disc
+::: problema Correction of transmission errors
 A distant probe sends a photograph as a long row of $0$s and $1$s. Along the way some digits flip. The probe cannot repeat, and yet on the ground the image arrives perfect. The same happens to a disc with a scratch and to a square code with a torn corner. How can an error be corrected without knowing the original?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three check digits
+::: previsione Capability of the check digits
 A message of four binary digits is lengthened to seven, by adding three check digits. How many seven-digit words are allowed, out of $128$ possible ones?
 ( ) $7$, one per position.
 (x) $16$, one for each message.
@@ -87,7 +87,7 @@ A code with distance $d$ recognises up to $d-1$ errors and corrects up to $\lflo
 | signals of $n$ samples | seeing the wave: one sample at a time | hearing the notes: waves of different frequency |
 | $\mathbb{F}_2^n$ | reading the bits: $\vect{e}_1,\dots,\vect{e}_n$ | encoding: a basis of $C$, completed |
 
-::: approfondimento Sharing a secret
+::: approfondimento Secret sharing
 The basis of the values allows a useful game. A numerical secret $s$ becomes the constant term of a polynomial of degree $2$ whose other coefficients are chosen at random, and five people each receive a value: $p(1),p(2),\dots,p(5)$. Any three people have enough coordinates to reconstruct $p$, and hence $s=p(0)$. Two alone remain in complete uncertainty: for every guess about $s$ there is a parabola passing through their two points. It is Shamir's scheme, of 1979, and in practice it is used with the remainders of a division, so that every value is truly equally likely.
 :::
 
@@ -101,7 +101,7 @@ The basis of the values allows a useful game. A numerical secret $s$ becomes the
 
 ## Worked examples {#esempi}
 
-::: esempio A parabola from its values
+::: esempio Lagrange interpolation
 Write the polynomial that takes the values $2$, $3$, $8$ at $x=0,1,2$ without solving systems.
 
 **The basis.** $\ell_0=\tfrac{(x-1)(x-2)}{2}$, $\ell_1=-x(x-2)$, $\ell_2=\tfrac{x(x-1)}{2}$.
@@ -111,7 +111,7 @@ Write the polynomial that takes the values $2$, $3$, $8$ at $x=0,1,2$ without so
 **The reading.** It is the same parabola found in the laboratory. There we solved a system, here the values are already the coordinates, and the work lies in building the basis.
 :::
 
-::: esempio Correcting a word
+::: esempio Syndrome decoding
 We receive $\vect{r}=0110111$. Is there an error? Where?
 
 **The syndrome.** The $1$s are in positions $2,3,5,6,7$. We add the corresponding columns: $010+011+101+110+111$. For the first digit $0+0+1+1+1=1$; for the second $1+1+0+1+1=0$; for the third $0+1+1+0+1=1$.
@@ -121,7 +121,7 @@ We receive $\vect{r}=0110111$. Is there an error? Where?
 **The check.** Now the $1$s are in $2,3,6,7$: $010+011+110+111=000$. The word is allowed.
 :::
 
-::: esempio A signal in two bases
+::: esempio Decomposition of a four-sample signal
 Four samples of a signal: $(5,1,5,1)$. The waves $\vect{w}_0=(1,1,1,1)$ and $\vect{w}_2=(1,-1,1,-1)$ are the constant note and the fastest possible one. How is the signal written?
 
 **The coordinates.** $a+b=5$ and $a-b=1$: $a=3$, $b=2$. Hence $(5,1,5,1)=3\vect{w}_0+2\vect{w}_2$.
@@ -158,21 +158,21 @@ print(corrected, "out of", 7 * len(code))
 
 ## Common mistakes {#errori}
 
-::: errore Trusting the polynomial outside the points
+::: errore Extrapolation of an interpolating polynomial
 A polynomial always passes through $n+1$ points, and between one point and the next it may oscillate a great deal, especially when the degree is high. Passing through the data is a different matter from describing the phenomenon that produced them.
 :::
 
-::: errore Correcting two errors with a code that corrects one
+::: errore Errors beyond the capability of the code
 With two flipped bits the syndrome of the Hamming code points to a third, innocent bit, and the correction makes the word worse. This is why a parity bit is often added, which distinguishes one error from two.
 :::
 
-::: errore Using $1+1=2$ with bits
+::: errore Ordinary arithmetic applied to bits
 In $\mathbb{F}_2$ we have $1+1=0$, so every word is its own opposite, and subtracting is the same as adding. Two different non-zero vectors are always independent, because the only multiples of $\vect{v}$ are $\vect{0}$ and $\vect{v}$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A line with Lagrange [base]
+::: esercizio Line by Lagrange polynomials [base]
 Write the line through $(1,4)$ and $(3,10)$ with the Lagrange polynomials.
 >>> soluzione
 **The basis.** $\ell_0=\tfrac{x-3}{1-3}=\tfrac{3-x}{2}$ and $\ell_1=\tfrac{x-1}{2}$.
@@ -180,7 +180,7 @@ Write the line through $(1,4)$ and $(3,10)$ with the Lagrange polynomials.
 **The combination.** $4\ell_0+10\ell_1=6-2x+5x-5=3x+1$.
 :::
 
-::: esercizio A received word [base]
+::: esercizio Correction of a received word [base]
 With the Hamming code $(7,4)$ we receive $1010101$. Is it allowed? And $1010100$?
 >>> soluzione
 **The first.** The $1$s are in $1,3,5,7$: $001+011+101+111=000$. It is allowed.
@@ -188,7 +188,7 @@ With the Hamming code $(7,4)$ we receive $1010101$. Is it allowed? And $1010100$
 **The second.** Positions $1,3,5$: $001+011+101=111$, that is $7$. The error is in the last bit, and correcting it we return to the first word.
 :::
 
-::: esercizio A signal of three samples [medio]
+::: esercizio Decomposition of a three-sample signal [medio]
 Write $(4,1,1)$ in the basis $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 >>> soluzione
 **The system.** $a+b+c=4$, $a-b+c=1$, $a-2c=1$.
@@ -198,7 +198,7 @@ Write $(4,1,1)$ in the basis $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 **The reading.** $a=2$ is the mean of the three samples; the other two coefficients describe the differences.
 :::
 
-::: esercizio Encoding a message [medio]
+::: esercizio Encoding in the Hamming code [medio]
 In the Hamming code positions $3,5,6,7$ carry the message and positions $1,2,4$ the check. Encode $1011$.
 >>> soluzione
 **The bits of the message.** Position $3$: $1$; position $5$: $0$; position $6$: $1$; position $7$: $1$.
@@ -210,7 +210,7 @@ In the Hamming code positions $3,5,6,7$ carry the message and positions $1,2,4$ 
 **The word.** $0110011$, the same as in the example.
 :::
 
-::: esercizio The perfect code [avanzato]
+::: esercizio Perfection of the Hamming code [avanzato]
 Show that every seven-bit word is allowed or lies at distance exactly one from a single allowed word.
 >>> soluzione
 **The spheres.** To each allowed word we associate itself and the seven words that differ from it in one bit: eight in all.
@@ -222,21 +222,21 @@ Show that every seven-bit word is allowed or lies at distance exactly one from a
 
 ## Did you get it? {#domande}
 
-::: domanda Four values of a line
+::: domanda Coordinates and check of a linear model
 A quantity that should be described by a line is measured at four points. How many of the measurements are superfluous, if all are exact?
 ( ) None, because every measurement adds information. | Two values already identify the line; the others can be predicted.
 ( ) Three. | With a single value the slope remains unknown.
 (x) Two, and they serve as a check. | $\mathcal P_1$ has dimension $2$. The extra measurements reveal an error.
 :::
 
-::: domanda Zero syndrome
+::: domanda Interpretation of a zero syndrome
 The syndrome of a received word is $000$. What can we conclude?
 ( ) That no bit has changed during the journey. | Three errors in positions $1,2,3$ have zero syndrome and go unnoticed.
 (x) That the word belongs to the code. | The syndrome checks membership of the subspace, and with few errors the conclusion “it is the right one” is very likely.
 ( ) That the word is $0000000$. | All $16$ allowed words have zero syndrome.
 :::
 
-::: domanda The right basis
+::: domanda Choice of the basis for a signal
 A signal is the sum of two pure notes. In which basis does it have the fewest non-zero coordinates?
 ( ) In the basis of the samples. | A wave is non-zero at almost all instants, so almost all the coordinates are.
 (x) In the basis of waves of different frequency. | The coordinates of the two notes are enough.

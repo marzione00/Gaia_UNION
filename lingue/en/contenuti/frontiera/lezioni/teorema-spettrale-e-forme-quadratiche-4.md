@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Summing up two marks in one
+::: problema Reduction of two variables to one
 Four students got the marks $(9,9)$, $(3,3)$, $(7,5)$, $(5,7)$ in mathematics and physics. We want to describe each with a single number, losing as little as possible of the differences between them. We can choose the mathematics mark, the physics mark, the mean, the difference. Which combination keeps the most?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Together or in opposition
+::: previsione Symmetric and antisymmetric modes
 Two equal masses stand in a row between two walls, connected by three equal springs. In which movement do they oscillate more slowly?
 (x) When they move together, in the same direction.
 ( ) When they move in opposite directions.
@@ -84,7 +84,7 @@ If $K$ is positive definite with eigenvectors $\vect{q}_i$ and eigenvalues $\lam
 | rigid bodies | inertia $J$ | principal axes | moments of inertia |
 | stationary points | Hessian $H$ | directions of greatest and least curvature | curvatures |
 
-::: approfondimento The racket that flips
+::: approfondimento Tennis racket theorem
 Throwing a tennis racket in the air and spinning it about its handle, it turns regularly. The same happens when it spins like a wheel, about the axis perpendicular to the face. Spinning it about the third axis, the one that crosses the face sideways, it always also makes an unexpected half turn. The three principal axes have different moments of inertia, and a calculation on small perturbations shows that about the largest and the smallest the motion is stable, about the intermediate one it is unstable. It is again the difference between a valley and a saddle, this time in the space of rotations.
 :::
 
@@ -102,7 +102,7 @@ The maximum on the sphere $\lVert\vect{u}\rVert=1$ is the largest eigenvalue, by
 
 ## Worked examples {#esempi}
 
-::: esempio The marks of the four students
+::: esempio First principal component of four data points
 Find the combination that keeps the most differences.
 
 **The covariance.** The mean is $(6,6)$, the deviations $(3,3)$, $(-3,-3)$, $(1,-1)$, $(-1,1)$. The sums are $20$ for both variables and $9+9-1-1=16$ for the product: $C=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
@@ -112,7 +112,7 @@ Find the combination that keeps the most differences.
 **The reading.** The first component is proportional to the sum of the marks and keeps $\tfrac9{10}$ of the total variance. Keeping only the mathematics mark would keep half of it. The second component, the difference, tells the preference for one subject, and here it weighs one tenth.
 :::
 
-::: esempio Two masses and three springs
+::: esempio Natural frequencies of two coupled masses
 The masses are $1$ kg and the springs have constant $100$ N/m. Find the frequencies and the motion if the first mass starts from $2$ cm and the second from $0$, both at rest.
 
 **The frequencies.** $K=100\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, eigenvalues $100$ and $300$: $\omega_1=10$ and $\omega_2\approx 17.3$ radians per second.
@@ -122,7 +122,7 @@ The masses are $1$ kg and the springs have constant $100$ N/m. Find the frequenc
 **The motion, in centimetres.** $x(t)=\cos10t+\cos17.3t$ and $y(t)=\cos10t-\cos17.3t$. Each mass performs a movement of irregular appearance, the sum of two perfectly regular oscillations.
 :::
 
-::: esempio The axes of four masses
+::: esempio Principal axes of inertia
 Four masses of $1$ kg are welded to a light cross at the points $(1,2)$, $(2,1)$, $(-1,-2)$, $(-2,-1)$, in metres. About which line of the plane does rotation cost least?
 
 **The resistance.** About the direction $\vect{u}$ the moment of inertia is the sum of the squared distances: $\sum\left(\lVert\vect{x}_i\rVert^2-(\vect{u}\cdot\vect{x}_i)^2\right)=20-\vect{u}^{\mathsf T}S\vect{u}$, with $S=\begin{pmatrix}10&8\\8&10\end{pmatrix}$.
@@ -163,21 +163,21 @@ The first axis brings together mathematics and physics, with almost equal weight
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting to remove the mean
+::: errore Data not centred
 If the data are far from the origin and we calculate $\tfrac1N\sum\vect{x}_i\vect{x}_i^{\mathsf T}$, the first axis points towards the mean and tells where the cloud is, saying nothing about its shape.
 :::
 
-::: errore Mixing different units of measurement
+::: errore Inhomogeneous units of measurement
 With height in millimetres and mass in kilograms the variance of the height dominates, and the first component is almost the height itself. When the quantities have different units we divide each by its own standard deviation, and work with the correlations.
 :::
 
-::: errore Confusing the principal component with the regression line
+::: errore Principal component and regression line
 Regression minimises the vertical deviations, the principal component the perpendicular distances. For the four students the first has slope $\tfrac45$, the second $1$. Regression predicts one variable from the other, the principal component sums up both.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Variance in a direction [base]
+::: esercizio Variance along a direction [base]
 With $C=\begin{pmatrix}5&4\\4&5\end{pmatrix}$ calculate the variance along $(1,0)$ and along $\left(\tfrac35,\tfrac45\right)$.
 >>> soluzione
 **The first.** $5$, the top left element.
@@ -187,7 +187,7 @@ With $C=\begin{pmatrix}5&4\\4&5\end{pmatrix}$ calculate the variance along $(1,0
 **The comparison.** It is close to the maximum, $9$: the direction $\left(\tfrac35,\tfrac45\right)$ is only $8°$ from the diagonal.
 :::
 
-::: esercizio Frequencies of a system [base]
+::: esercizio Natural frequencies from the stiffness matrix [base]
 Two masses of $2$ kg have $K=\begin{pmatrix}50&-18\\-18&50\end{pmatrix}$ N/m. Find the two angular frequencies.
 >>> soluzione
 **The eigenvalues.** With equal elements on the diagonal: $50-18=32$ along $(1,1)$ and $50+18=68$ along $(1,-1)$.
@@ -195,7 +195,7 @@ Two masses of $2$ kg have $K=\begin{pmatrix}50&-18\\-18&50\end{pmatrix}$ N/m. Fi
 **The angular frequencies.** $\sqrt{32/2}=4$ and $\sqrt{68/2}=\sqrt{34}\approx 5.83$ radians per second.
 :::
 
-::: esercizio A tilted cloud [medio]
+::: esercizio Direction and share of the variance [medio]
 A covariance is $C=\begin{pmatrix}6&2\\2&3\end{pmatrix}$. Find the principal components and the share of variance of the first.
 >>> soluzione
 **The eigenvalues.** $\lambda^2-9\lambda+14=0$: $7$ and $2$.
@@ -205,7 +205,7 @@ A covariance is $C=\begin{pmatrix}6&2\\2&3\end{pmatrix}$. Find the principal com
 **The share.** $\tfrac79\approx 78\%$.
 :::
 
-::: esercizio Two uncorrelated variables [medio]
+::: esercizio Zero correlation between components [medio]
 Show that the coordinates of the data along two different principal components have zero covariance.
 >>> soluzione
 **The coordinates.** $y_i=\vect{q}_1\cdot\vect{d}_i$ and $z_i=\vect{q}_2\cdot\vect{d}_i$, both with zero mean.
@@ -215,7 +215,7 @@ Show that the coordinates of the data along two different principal components h
 **The meaning.** The change of basis has removed the linear links between the variables. Other, curved links may remain.
 :::
 
-::: esercizio Three masses in a row [avanzato]
+::: esercizio Normal modes of three masses [avanzato]
 Three equal masses between two walls, with four equal springs, have $K=k\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$. Verify that $(1,\sqrt2,1)$, $(1,0,-1)$, $(1,-\sqrt2,1)$ are the modes and order the frequencies.
 >>> soluzione
 **The first.** $K(1,\sqrt2,1)=k(2-\sqrt2,\;2\sqrt2-2,\;2-\sqrt2)=k(2-\sqrt2)(1,\sqrt2,1)$.
@@ -229,21 +229,21 @@ Three equal masses between two walls, with four equal springs, have $K=k\begin{p
 
 ## Did you get it? {#domande}
 
-::: domanda A round cloud
+::: domanda Nearly isotropic covariance
 The two eigenvalues of the covariance are almost equal. What can we say about the first principal component?
 ( ) It sums up the data very well. | It explains about half of the variance, as much as any direction.
 (x) Its direction is unreliable. | The cloud is almost round, and a few more data can turn the axis a great deal.
 ( ) It coincides with the $x$ axis. | No direction is favoured, not even that one.
 :::
 
-::: domanda A still mass
+::: domanda Evolution along a single mode
 A system with symmetric $K$ is started exactly along an eigenvector, from rest. What do we observe?
 ( ) All the modes switch on little by little. | The equations of the modes are separate: those that are off stay off.
 (x) All the masses oscillate with the same frequency, and the ratios between the displacements stay fixed. | $\vect{x}(t)=\cos(\omega t)\,\vect{q}$: the common amplitude changes, the shape does not.
 ( ) Each mass oscillates with its own frequency. | The masses are linked; it is the modes that have their own frequencies.
 :::
 
-::: domanda Share of variance
+::: domanda Share of explained variance
 The eigenvalues of a $4\times 4$ covariance are $12,\,6,\,1.5,\,0.5$. How much variance do the first two components keep?
 ( ) Half, because they are two out of four. | What counts is the eigenvalues, and the first two are the largest.
 (x) $90\%$. | $\tfrac{12+6}{20}=0.9$.

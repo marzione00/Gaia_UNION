@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three boxes
+::: problema Identification of three sources
 Three boxes emit a qubit every time a button is pressed. The first always emits $\ket{+}$, the second always $\ket{-}$. The third tosses a coin and emits $\ket{0}$ or $\ket{1}$. Anyone who measures in the computational basis obtains from all three half $0$ and half $1$. The labels have come off: how can the boxes be recognised?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 The initial state of the lab has $\theta=60°$ and $\varphi=0°$. A measurement along $z$ would give $\ket{0}$ with probability $75\%$.
 
-::: previsione Two measurements in a row
+::: previsione Successive measurements along different axes
 We measure first along $x$, then along $z$. With what probability does the second measurement give $\ket{0}$?
 ( ) $75\%$, as if the first measurement had not taken place.
 ( ) $93.3\%$
@@ -118,13 +118,13 @@ The sum is $\tfrac12\left[1+\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\var
 
 Along $z$ we have $\theta'=0$, and we find $\tfrac{1+\cos\theta}{2}=\cos^2\tfrac{\theta}{2}=|\alpha|^2$ again.
 
-::: approfondimento The link with eigenvalues
+::: approfondimento Measurement and eigenvalues
 The measurement along $z$ is represented by the matrix $Z$, which has eigenvectors $\ket{0}$ and $\ket{1}$ with eigenvalues $+1$ and $-1$. The eigenvectors are the states with a certain answer, the eigenvalues are the numbers written on the instrument. The mean value of the readings is $\bra{\psi}Z\ket{\psi}=p_+-p_-$, that is, the coordinate $z$ of the point. The same holds for $X$ and $Y$ with the other two coordinates. The geometric meaning of eigenvectors is in the lesson [Eigenvectors and eigenvalues](unit:autovalori-1).
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio Recognising the boxes
+::: esempio Choice of axis to tell the sources apart
 Apply the method to the initial problem.
 
 **The choice of the axis.** The first two boxes emit opposite states along $x$: we measure along $x$.
@@ -136,7 +136,7 @@ Apply the method to the initial problem.
 **The lesson learnt.** A state in superposition is quite different from a random mixture. For the first there is always a measurement with a certain answer. For the mixture of the third box every axis gives half and half.
 :::
 
-::: esempio Following a circuit
+::: esempio Evolution along a circuit
 Compute the probability of obtaining $0$ after $H$, $T$, $H$, starting from $\ket{0}$.
 
 | Step | Point |
@@ -151,7 +151,7 @@ Compute the probability of obtaining $0$ after $H$, $T$, $H$, starting from $\ke
 **The comparison.** It is the formula $\tfrac{1+\cos\varphi}{2}$ of the first lesson, with $\varphi=45°$. Here it has been obtained without writing any complex amplitude.
 :::
 
-::: esempio Matrices and rotations compared
+::: esempio Comparison between matrices and rotations
 The program takes a thousand random states, applies each gate with its matrix and checks that the point moves as the table says.
 
 ```python Every gate is a rotation
@@ -189,21 +189,21 @@ print({name: s < 1e-12 for name, s in gap.items()})
 
 ## Common mistakes {#errori}
 
-::: errore Reading the gates in the wrong order
+::: errore Reverse order of gates in the formulas
 In the drawing of a circuit time flows from left to right. In formulas the first gate applied is the one closest to the ket, that is, the rightmost: the circuit “$H$, then $T$” is written $TH\ket{\psi}$. The two orders usually give different results: from $\ket{0}$, $H$ then $T$ leads to the equator at $45°$, while $T$ then $H$ leads to $\ket{+}$.
 :::
 
-::: errore Believing that H introduces chance
+::: errore Randomness attributed to the Hadamard gate
 The $H$ gate is a precise and reversible rotation: applied twice it leads back to the starting point. Chance enters only with the measurement. After $H\ket{0}$ the state is completely known.
 :::
 
-::: errore Thinking that the measurement reveals a value already present
+::: errore Value existing before the measurement
 With the measurements $z$, $x$, $z$ in a row the third can contradict the first, although between the two the qubit has remained isolated. The measurement along $x$ has created a new situation. The answers along perpendicular axes are not hidden values that are read one after the other.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two axes for the same state [base]
+::: esercizio Probabilities along two axes [base]
 A state has $\theta=120°$ and $\varphi=0°$. Compute the probability of “plus” along $z$, along $x$ and along $y$.
 >>> soluzione
 **The coordinates.** $z=\cos 120°=-\tfrac12$, $x=\sin 120°=\tfrac{\sqrt3}{2}\approx 0.866$, $y=0$.
@@ -215,7 +215,7 @@ A state has $\theta=120°$ and $\varphi=0°$. Compute the probability of “plus
 **Along $y$.** $\tfrac12$: the state is perpendicular to that axis.
 :::
 
-::: esercizio Where the states go [base]
+::: esercizio Action of the gates on the cardinal states [base]
 Use the table of gates to find $X\ket{i}$, $H\ket{i}$ and $S\ket{-}$, up to a global phase.
 >>> soluzione
 **$X\ket{i}$.** The point $(0,1,0)$ becomes $(0,-1,0)$: it is $\ket{-i}$.
@@ -227,7 +227,7 @@ Use the table of gates to find $X\ket{i}$, $H\ket{i}$ and $S\ket{-}$, up to a gl
 **The remark.** Different rotations can take different points to the same place. A gate is recognised by its effect on several states.
 :::
 
-::: esercizio Measuring along y [medio]
+::: esercizio Measurement along the $y$ axis [medio]
 An instrument distinguishes only $\ket{0}$ from $\ket{1}$. Check that by applying first $S^\dagger$, the rotation by $-90°$ around $z$, and then $H$ we obtain a measurement along $y$.
 >>> soluzione
 **The state $\ket{i}$.** The point $(0,1,0)$, rotated by $-90°$ around $z$, goes to $(1,0,0)$, that is, $\ket{+}$. With $H$ it goes to $(0,0,1)$, that is, $\ket{0}$.
@@ -239,7 +239,7 @@ An instrument distinguishes only $\ket{0}$ from $\ket{1}$. Check that by applyin
 **The conclusion.** The probability of reading $0$ is $\tfrac{1+y}{2}$, that of the result “plus” along $y$.
 :::
 
-::: esercizio A hidden negation [medio]
+::: esercizio Conjugation by the Hadamard gate [medio]
 Prove with the coordinates that $H$, $Z$, $H$ amounts to $X$, and that $H$, $X$, $H$ amounts to $Z$. What do we obtain for $H$, $Y$, $H$?
 >>> soluzione
 **The first circuit.** $(x,y,z)\to(z,-y,x)\to(-z,y,x)\to(x,-y,-z)$. It is the effect of $X$.
@@ -251,7 +251,7 @@ Prove with the coordinates that $H$, $Z$, $H$ amounts to $X$, and that $H$, $X$,
 **The rule.** Between two $H$ gates the axes $x$ and $z$ exchange roles.
 :::
 
-::: esercizio Dragging a state with measurements [avanzato]
+::: esercizio Dragging a state by repeated measurements [avanzato]
 We start from $\ket{0}$ and want to arrive at $\ket{1}$ using measurements only. We make $n$ measurements along axes inclined by $\tfrac{180°}{n}$, $2\cdot\tfrac{180°}{n}$ and so on, up to $180°$. The attempt succeeds if all of them give “plus”. Compute the probability for $n=1,2,3$ and for $n=90$.
 >>> soluzione
 **One measurement.** If the previous one gave “plus”, the state forms an angle of $\tfrac{180°}{n}$ with the new axis. The probability is $\tfrac12\left(1+\cos\tfrac{180°}{n}\right)=\cos^2\tfrac{90°}{n}$.
@@ -265,21 +265,21 @@ We start from $\ket{0}$ and want to arrive at $\ket{1}$ using measurements only.
 
 ## Did you get it? {#domande}
 
-::: domanda Repeating the same measurement
+::: domanda Immediate repetition of a measurement
 A measurement along $x$ gave “plus”. It is repeated at once. What do we obtain?
 ( ) “Plus” or “minus” with the same probability. | This would hold for a perpendicular axis. Along $x$ the state is now $\ket{+}$, with projection $1$.
 (x) Certainly “plus”. | The first measurement left the state in $\ket{+}$, which lies on the axis itself.
 ( ) It depends on the state there was before the first measurement. | That state has been replaced: the second measurement sees only $\ket{+}$.
 :::
 
-::: domanda A useless gate
+::: domanda Diagonal gate before the measurement
 A circuit ends with a $T$ gate, followed by the measurement along $z$. What changes if the $T$ is removed?
 (x) Nothing. | $T$ rotates around $z$ and preserves the height of the point, which decides the probabilities.
 ( ) The probabilities change by a factor $\tfrac{1}{\sqrt2}$. | That factor concerns the coordinates $x$ and $y$, which play no part in a measurement along $z$.
 ( ) The result becomes certain. | The probabilities stay as they were, whatever they are.
 :::
 
-::: domanda Superposition and ignorance
+::: domanda Superposition and statistical mixture
 What distinguishes a qubit in the state $\ket{+}$ from one that is $\ket{0}$ or $\ket{1}$ at random?
 ( ) Nothing: both give half and half. | They do so along $z$. Along $x$ the first always gives “plus”.
 ( ) The first changes value continuously until the measurement. | The state $\ket{+}$ is still and well defined.

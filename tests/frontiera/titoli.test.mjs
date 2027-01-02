@@ -1,5 +1,5 @@
-// I titoli della frontiera (3.21.0): lezioni, definizioni, leggi, metodi, laboratori e strumenti portano il nome
-// dell'argomento, nelle due lingue. Le domande e le immagini restano nel testo, nei problemi e nelle «idee in parole».
+// I titoli della frontiera portano il nome dell'argomento, nelle due lingue: lezioni, riquadri, laboratori e strumenti
+// (3.21.0 e 3.25.0). Le domande e le immagini restano nel testo e nelle «idee in parole».
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -15,7 +15,13 @@ const RADICE = new URL('../../', import.meta.url),
         it: /^(quant[oiae]|chi|che cosa|come|dove|quando|quale|perché)(?![\p{L}])|[?!]/iu,
         en: /^(how|who|what|where|when|which|why)\b|[?!]/i
     },
-    ARTICOLO = { it: /^((il|lo|la|i|gli|le|un|uno|una) |(l|un)[’'])/i, en: /^(the|an?) /i };
+    ARTICOLO = { it: /^((il|lo|la|i|gli|le|un|uno|una) |(l|un)[’'])/i, en: /^(the|an?) /i },
+    // ogni riquadro tranne «idea» e «sintesi», che parlano con parole comuni; il livello di un esercizio resta fuori
+    RIQUADRI = new RegExp(
+        '^::: (?:definizione|legge|metodo|problema|previsione|approfondimento|esempio|errore|esercizio|domanda)' +
+            ' (.*?)(?: \\[[a-z]+\\])?$',
+        'gm'
+    );
 
 /** Un titolo da manuale: presente, breve, senza domande e, dove si chiede, senza articolo iniziale. */
 function controlla(titolo, lingua, dove, { massimo, articolo = false }) {
@@ -37,21 +43,23 @@ test('i titoli delle lezioni nominano l’argomento, sono brevi e tutti diversi'
     }
 });
 
-test('definizioni, leggi e metodi portano il nome dell’argomento, uno diverso dall’altro nella stessa lezione', () => {
+test('i riquadri portano il nome dell’argomento, uno diverso dall’altro nella stessa lezione', () => {
     let quanti = 0;
     for (const [lingua, cartella] of [
         ['it', 'content/frontiera/lezioni/'],
         ['en', 'lingue/en/contenuti/frontiera/lezioni/']
     ])
         for (const { id } of LEZIONI) {
-            const titoli = [...leggi(`${cartella}${id}.md`).matchAll(/^::: (?:definizione|legge|metodo) (.*)$/gm)].map(
-                m => m[1]
+            const titoli = [...leggi(`${cartella}${id}.md`).matchAll(RIQUADRI)].map(m => m[1]);
+            assert.equal(
+                new Set(titoli.map(t => t.toLowerCase())).size,
+                titoli.length,
+                `${id}: due riquadri con lo stesso titolo (${lingua})`
             );
-            assert.equal(new Set(titoli).size, titoli.length, `${id}: due riquadri con lo stesso titolo (${lingua})`);
             for (const t of titoli) controlla(t, lingua, id, { massimo: 65 });
             quanti += titoli.length;
         }
-    assert.ok(quanti > 1500, `soltanto ${quanti} titoli controllati`);
+    assert.ok(quanti > 15000, `soltanto ${quanti} titoli controllati`);
 });
 
 test('laboratori e strumenti portano il nome dell’argomento, e nessun laboratorio ripete il nome di un altro', () => {

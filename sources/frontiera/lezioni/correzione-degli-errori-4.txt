@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Crescere senza affogare ¦ Growing without drowning
+::: problema Scalabilità dei codici ¦ Scalability of codes
 Nella lezione sull'[algoritmo di Shor](unit:algoritmo-di-shor-4) servivano migliaia di qubit con errori attorno a uno su dieci miliardi. I qubit di oggi sbagliano una volta su mille. Il codice con sette arriva a due su centomila, e per scendere ancora bisogna aumentare la distanza. Le domande però diventano più lunghe, coinvolgono qubit lontani, e ogni porta in più porta altri errori. Si può crescere quanto si vuole senza che il rimedio diventi il problema?
 @ In the lesson on [Shor's algorithm](unit:algoritmo-di-shor-4) thousands of qubits were needed with errors around one in ten billion. Today's qubits err once in a thousand. The code with seven reaches two in a hundred thousand, and to go lower the distance must be increased. But the questions grow longer, involve distant qubits, and every extra gate brings further errors. Can one grow at will without the remedy becoming the problem?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio $25$ qubit formano un quadrato. Le caselle piene sono le domande che scoprono le $X$, ognuna con la sua luce; quelle tenui scoprono le $Z$. I cerchi segnano i qubit su cui il decodificatore vuole intervenire.
 @ In the laboratory $25$ qubits form a square. The solid tiles are the questions that discover the $X$s, each with its light; the faint ones discover the $Z$s. The circles mark the qubits on which the decoder wants to act.
-::: previsione Tre errori in diagonale ¦ Three errors along a diagonal
+::: previsione Tre errori lungo una diagonale ¦ Three errors along a diagonal
 Una superficie di distanza $5$ ripara due errori qualunque. Ne mettiamo tre, in una fila che si interrompe a un passo dal bordo di sopra e a un passo da quello di sotto. Quale rimedio propone il decodificatore?
 @ A surface of distance $5$ repairs any two errors. We put in three, in a chain that stops one step from the top edge and one step from the bottom one. What remedy does the decoder propose?
 ( ) Ribaltare gli stessi tre qubit.
@@ -92,7 +92,7 @@ L'esponente è il numero minimo di errori che ingannano il codice. Sotto la sogl
 3. I qubit fisici sono $2d^2-1$. Moltiplica per i qubit logici del calcolo.
 @ The physical qubits are $2d^2-1$. Multiply by the logical qubits of the computation.
 :::
-::: approfondimento Dalla carta ai laboratori ¦ From paper to the laboratories
+::: approfondimento Realizzazioni sperimentali ¦ Experimental realisations
 Alla fine del $2024$ il gruppo di Google mostrò tre superfici sullo stesso tipo di circuito, con distanza $3$, $5$ e $7$: l'errore calava ogni volta di $2{,}14$. La più grande, con $101$ qubit, sbagliava lo $0{,}14\%$ dei giri, e il dato viveva $2{,}4$ volte più a lungo del migliore dei suoi componenti. Nella stessa serie una fila di qubit protetta dai soli scambi, lunga $29$, incontrava ogni ora circa un guasto collettivo, che nessun modello di errori indipendenti prevede. È un promemoria: la teoria suppone errori sparsi, e la natura a volte li manda in gruppo.
 @ At the end of $2024$ the Google group showed three surfaces on the same type of circuit, with distance $3$, $5$ and $7$: the error fell each time by $2.14$. The largest, with $101$ qubits, erred in $0.14\%$ of the rounds, and the data lived $2.4$ times longer than the best of its components. In the same series a line of qubits protected from flips only, $29$ long, met about once an hour a collective failure, which no model of independent errors foresees. It is a reminder: the theory assumes scattered errors, and nature at times sends them in groups.
 Altri codici risparmiano qubit chiedendo collegamenti più lunghi. Nel $2024$ un gruppo di IBM descrisse un codice a **bassa densità** che ospita dodici qubit logici, a distanza $12$, in $288$ qubit fisici: con le superfici, a parità di protezione, ne servirebbero quasi tremila. Ogni domanda resta corta, sei qubit, e alcuni sono lontani. Atomi e ioni, che si possono spostare, sono candidati naturali.
@@ -108,7 +108,7 @@ Altri codici risparmiano qubit chiedendo collegamenti più lunghi. Nel $2024$ un
 @ **Why a threshold exists.** For the decoder to be wrong, on a chain of length $\ell\ge d$ at least half of the qubits must be hit: the probability is at most $2^\ell p^{\ell/2}$. The chains of length $\ell$ that start from an edge are at most $d\cdot3^\ell$, because at each step there are at most three ways of going on. The sum is controlled by $(6\sqrt p)^d$. If $p<\tfrac1{36}$ the base is less than one, and the error vanishes as $d$ grows. The estimate is rough, the true value is around $10\%$, and it is enough to prove that the threshold is there. $\square$
 
 # esempi
-::: esempio Tre distanze a confronto ¦ Three distances compared
+::: esempio Errore logico a tre distanze ¦ Logical error at three distances
 Con domande perfette, l'errore del dato è questo. Dove conviene crescere?
 @ With perfect questions, the error of the data is this. Where does growing pay?
 = | $p$ | $d=3$ | $d=5$ | $d=7$ |
@@ -124,7 +124,7 @@ Con domande perfette, l'errore del dato è questo. Dove conviene crescere?
 **La lettura.** Lontano dalla soglia la stessa tecnologia, un poco migliore, rende molto di più. Dimezzare $p$ vale quanto raddoppiare $\Lambda$.
 @ **The reading.** Far from the threshold the same technology, a little better, yields much more. Halving $p$ is worth doubling $\Lambda$.
 :::
-::: esempio Il preventivo ¦ The estimate
+::: esempio Distanza per un errore logico assegnato ¦ Distance for a given logical error
 Alla distanza $7$ l'errore per giro è $1{,}43\cdot10^{-3}$, con $\Lambda=2{,}14$. Quale distanza porta a uno su un milione? Quanti qubit? E con $\Lambda=4$?
 @ At distance $7$ the error per round is $1.43\cdot10^{-3}$, with $\Lambda=2.14$. What distance leads to one in a million? How many qubits? And with $\Lambda=4$?
 **I passi.** Bisogna dividere per $1430$. $2{,}14^9\simeq941$ è poco, $2{,}14^{10}\simeq2014$ basta: dieci passi, $d=27$.
@@ -134,7 +134,7 @@ Alla distanza $7$ l'errore per giro è $1{,}43\cdot10^{-3}$, con $\Lambda=2{,}14
 **Un $\Lambda$ migliore.** $4^5=1024$, $4^6=4096$: sei passi, $d=19$, $721$ qubit. Con lo stesso obiettivo la macchina si dimezza.
 @ **A better $\Lambda$.** $4^5=1024$, $4^6=4096$: six steps, $d=19$, $721$ qubits. With the same target the machine is halved.
 :::
-::: esempio Il conto per RSA ¦ The bill for RSA
+::: esempio Qubit fisici per RSA-$2048$ ¦ Physical qubits for RSA-$2048$
 Un calcolo chiede $6200$ qubit logici. Con $1457$ qubit fisici ciascuno, quanti sono in tutto? Perché le stime pubblicate arrivano a venti milioni oppure scendono sotto il milione?
 @ A computation asks for $6200$ logical qubits. With $1457$ physical qubits each, how many are they in all? Why do published estimates reach twenty million or fall below a million?
 **Il prodotto.** $6200\cdot1457\simeq9$ milioni.
@@ -212,21 +212,21 @@ La tabella dei rimedi ha una riga per ogni combinazione di luci: $4096$ per la d
 @ The table of remedies has a row for each combination of lights: $4096$ for distance five, sixteen million for seven. That is why real decoders pair the lights instead of consulting a list.
 
 # errori
-::: errore Più qubit, più protezione ¦ More qubits, more protection
+::: errore Protezione crescente con i qubit ¦ Protection growing with the qubits
 Vale soltanto sotto la soglia. Sopra, ogni qubit aggiunto porta più errori di quanti ne aiuta a trovare. La prima domanda da fare a un annuncio è quanto vale $\Lambda$, e se è maggiore di uno.
 @ It holds only below the threshold. Above it, each added qubit brings more errors than it helps to find. The first question to ask of an announcement is how large $\Lambda$ is, and whether it exceeds one.
 :::
-::: errore Credere che il decodificatore trovi l'errore vero ¦ Believing that the decoder finds the true error
+::: errore Errore vero e correzione equivalente ¦ True error and equivalent correction
 Trova una spiegazione breve, spesso diversa da quella vera. Se le due differiscono per un anello, il dato è salvo lo stesso. Conta l'attraversamento, e il percorso è indifferente.
 @ It finds a short explanation, often different from the true one. If the two differ by a loop, the data is safe all the same. What counts is the crossing, and the path makes no difference.
 :::
-::: errore Confrontare gli errori e dimenticare il tempo ¦ Comparing errors and forgetting time
+::: errore Durata del ciclo di correzione trascurata ¦ Neglected duration of the correction cycle
 Un errore è dato per giro di domande. Un giro dura un milionesimo di secondo nei circuiti superconduttori, e frazioni di secondo negli ioni. Una macchina con errori dieci volte più piccoli e giri centomila volte più lenti può perdere la gara, o vincerla: dipende dal calcolo.
 @ An error is given per round of questions. A round lasts a millionth of a second in superconducting circuits, and fractions of a second in ions. A machine with errors ten times smaller and rounds a hundred thousand times slower may lose the race, or win it: it depends on the computation.
 :::
 
 # esercizi
-::: esercizio Contare la superficie ¦ Counting the surface [base]
+::: esercizio Parametri di una superficie ¦ Parameters of a surface [base]
 Quanti qubit, quante domande e quanti errori riparabili ha una superficie di distanza $9$?
 @ How many qubits, how many questions and how many repairable errors does a surface of distance $9$ have?
 >>> soluzione
@@ -236,7 +236,7 @@ Quanti qubit, quante domande e quanti errori riparabili ha una superficie di dis
 **Gli errori.** $\tfrac{9-1}2=4$ qualunque.
 @ **The errors.** Any $\tfrac{9-1}2=4$.
 :::
-::: esercizio Una luce sola ¦ A single light [base]
+::: esercizio Sindrome isolata nel reticolo ¦ Isolated syndrome in the lattice [base]
 Si accende una luce sola, nel mezzo della superficie. Che cosa è successo? Quale rimedio propone il decodificatore?
 @ A single light goes on, in the middle of the surface. What happened? What remedy does the decoder propose?
 >>> soluzione
@@ -246,7 +246,7 @@ Si accende una luce sola, nel mezzo della superficie. Che cosa è successo? Qual
 **Il rimedio.** La fila più corta dalla luce al bordo più vicino.
 @ **The remedy.** The shortest chain from the light to the nearest edge.
 :::
-::: esercizio Leggere un esperimento ¦ Reading an experiment [medio]
+::: esercizio Fattore di soppressione degli errori ¦ Error suppression factor [medio]
 Con distanza $3$, $5$ e $7$ si misurano errori per giro di $5{,}5\cdot10^{-4}$, $3{,}8\cdot10^{-5}$ e $5\cdot10^{-6}$. Quanto vale $\Lambda$ nei due passi? Quale errore ti aspetti alla distanza $9$, con lo stesso fattore dell'ultimo passo?
 @ With distance $3$, $5$ and $7$ errors per round of $5.5\cdot10^{-4}$, $3.8\cdot10^{-5}$ and $5\cdot10^{-6}$ are measured. What is $\Lambda$ in the two steps? What error do you expect at distance $9$, with the same factor as in the last step?
 >>> soluzione
@@ -259,7 +259,7 @@ Con distanza $3$, $5$ e $7$ si misurano errori per giro di $5{,}5\cdot10^{-4}$, 
 **La cautela.** Il fattore cala da un passo all'altro. Può essere un'incertezza della misura, oppure il primo segno di errori che il codice ignora.
 @ **The caution.** The factor falls from one step to the next. It may be an uncertainty of the measurement, or the first sign of errors the code does not know about.
 :::
-::: esercizio Il primo termine ¦ The first term [medio]
+::: esercizio Termine dominante dell'errore logico ¦ Leading term of the logical error [medio]
 Alla distanza $3$ ingannano $18$ coppie di errori su $36$, alla distanza $5$ ingannano $292$ terne su $2300$. Con $p=1\%$, stima i due errori finali e il loro rapporto.
 @ At distance $3$, $18$ pairs of errors out of $36$ deceive, at distance $5$, $292$ triples out of $2300$ do. With $p=1\%$, estimate the two final errors and their ratio.
 >>> soluzione
@@ -269,7 +269,7 @@ Alla distanza $3$ ingannano $18$ coppie di errori su $36$, alla distanza $5$ ing
 **Il rapporto.** Circa $6$: è $\Lambda$ a questa probabilità. Con $p=0{,}1\%$ sarebbe circa $62$.
 @ **The ratio.** About $6$: it is $\Lambda$ at this probability. With $p=0.1\%$ it would be about $62$.
 :::
-::: esercizio Tenere insieme un calcolo ¦ Holding a computation together [avanzato]
+::: esercizio Distanza necessaria per un calcolo lungo ¦ Distance required for a long computation [avanzato]
 Un calcolo usa $1000$ qubit logici per $10^9$ giri. Quale errore per qubit e per giro lascia una probabilità di successo di almeno $\tfrac12$? Quale distanza serve con $\varepsilon_7=1{,}43\cdot10^{-3}$ e $\Lambda=4$? Quanti qubit fisici?
 @ A computation uses $1000$ logical qubits for $10^9$ rounds. What error per qubit and per round leaves a success probability of at least $\tfrac12$? What distance is needed with $\varepsilon_7=1.43\cdot10^{-3}$ and $\Lambda=4$? How many physical qubits?
 >>> soluzione
@@ -284,7 +284,7 @@ Un calcolo usa $1000$ qubit logici per $10^9$ giri. Quale errore per qubit e per
 :::
 
 # domande
-::: domanda Che cosa vede il decodificatore ¦ What the decoder sees
+::: domanda Informazione disponibile al decodificatore ¦ Information available to the decoder
 Una fila di quattro $X$, tutta interna alla superficie, accende quante luci?
 @ A chain of four $X$s, entirely inside the surface, lights how many lights?
 ( ) Quattro, una per errore. | Le caselle fra due errori ne contano due, e restano spente.
@@ -294,7 +294,7 @@ Una fila di quattro $X$, tutta interna alla superficie, accende quante luci?
 ( ) Nessuna, perché quattro è pari. | Ogni casella conta i suoi vicini: quelle ai capi ne trovano uno.
 @ None, because four is even. | Each tile counts its own neighbours: those at the ends find one.
 :::
-::: domanda Sopra la soglia ¦ Above the threshold
+::: domanda Comportamento sopra la soglia ¦ Behaviour above the threshold
 Un gruppo costruisce superfici di distanza $3$, $5$ e $7$, e trova errori del $3\%$, del $3{,}3\%$ e del $3{,}6\%$. Che cosa consigli?
 @ A group builds surfaces of distance $3$, $5$ and $7$, and finds errors of $3\%$, $3.3\%$ and $3.6\%$. What do you advise?
 ( ) Ripetere le domande più di rado. | Gli errori avrebbero più tempo per accumularsi.
@@ -304,7 +304,7 @@ Un gruppo costruisce superfici di distanza $3$, $5$ e $7$, e trova errori del $3
 ( ) Passare alla distanza $9$. | Con $\Lambda<1$ la prossima sarà peggiore.
 @ Move to distance $9$. | With $\Lambda<1$ the next will be worse.
 :::
-::: domanda Dove si risparmia ¦ Where one saves
+::: domanda Strategie per ridurre i qubit fisici ¦ Strategies for reducing the physical qubits
 Per ridurre i qubit fisici di un calcolo, quale di questi progressi aiuta meno?
 @ To reduce the physical qubits of a computation, which of these advances helps least?
 (x) Un frigorifero più spazioso. | Permette di metterne di più, e il numero necessario resta lo stesso.

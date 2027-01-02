@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Eight boxes for the candle and for the sun
+::: problema Wide range in eight bits
 A light sensor must send every measurement in a single byte. The measurements go from $0.01$, almost dark, to $200$, full sun. With steps of $1$ the small values all become zero. With steps of $0.01$ a byte reaches $2.55$, and the sun is off the scale. Can everything be written in eight boxes with a reasonable error **for every** measurement?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two bands compared
+::: previsione Density of numbers in two bands
 In an eight-bit format, with three boxes to say the point of the band, how many numbers are there between $1$ and $2$ and how many between $64$ and $128$, right end excluded?
 ( ) $8$ and $512$, because the second band is wider.
 (x) $8$ and $8$
@@ -87,7 +87,7 @@ The formats in common use follow the IEEE 754 standard, of 1985.
 
 Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
 
-::: approfondimento Sixteen bits for learning
+::: approfondimento Reduced formats for neural networks
 Neural networks do billions of multiplications and tolerate small errors. With half precision the memory is halved with respect to thirty-two bits, and the values above $65\,504$ become infinite: during training it happens. An alternative format, called bfloat16, simply cuts single precision in half: it keeps the sign, all eight exponent bits and seven of fraction. It has the same range as single precision, up to $10^{38}$, and fewer than three decimal digits. The choice is between width and fineness, and whoever designs a format moves the border between the two groups of boxes. Today eight-bit formats are used as well, very similar to the one of this lesson.
 :::
 
@@ -99,7 +99,7 @@ Neural networks do billions of multiplications and tolerate small errors. With h
 
 ## Worked examples {#esempi}
 
-::: esempio One tenth in eight bits
+::: esempio Writing one tenth in eight bits
 Write $0.1$ in the eight-bit format, with $k=4$, $m=3$, $c=7$.
 
 **The band.** Doubling: $0.2$, $0.4$, $0.8$, $1.6$. Four steps, hence $E=-4$ and $e=-4+7=3$, that is $0011$.
@@ -109,7 +109,7 @@ Write $0.1$ in the eight-bit format, with $k=4$, $m=3$, $c=7$.
 **The row.** $0\;0011\;101$, which is worth $1.625\cdot2^{-4}=0.1015625$. The error is $1.6\%$, and with only eight boxes it is a good result.
 :::
 
-::: esempio Deciphering thirty-two bits
+::: esempio Decoding of a $32$-bit number
 A board sends the measurement `0xC2C80000` in single precision. Which number is it?
 
 **The groups.** $1100\;0010\;1100\;1000\dots$: sign $1$, exponent $10000101$, fraction $1001000\dots$
@@ -157,21 +157,21 @@ Neither format contains one tenth: the second and third lines write out in full 
 
 ## Common mistakes {#errori}
 
-::: errore Asking for exact equality
+::: errore Exact equality between results
 Two calculations that on paper give the same number may end up on two neighbouring rows. In double precision $0.1+0.2$ and $0.3$ are different. We compare the distance with a tolerance suited to the size of the numbers.
 :::
 
-::: errore Trusting integers in single precision
+::: errore Integers in single precision
 With $23$ fraction boxes all the integers up to $2^{24}=16\,777\,216$ can be written. The next one, $16\,777\,217$, falls in a band where the step is $2$, and is moved. A counter kept in single precision stops there: adding $1$ leaves it as it is.
 :::
 
-::: errore Widening the exponent to have more precision
+::: errore Exponent enlarged for precision
 The boxes of the exponent add bands, that is larger and smaller numbers. The good digits come only from the fraction. With the same number of bits, more range means less fineness.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading two rows [base]
+::: esercizio Reading two eight-bit numbers [base]
 In the eight-bit format what are $0\;1000\;010$ and $1\;0111\;000$ worth?
 >>> soluzione
 **The first.** $e=8$, $E=1$, fraction $\tfrac28$: $1.25\cdot2=2.5$.
@@ -179,7 +179,7 @@ In the eight-bit format what are $0\;1000\;010$ and $1\;0111\;000$ worth?
 **The second.** Minus sign, $e=7$, $E=0$, zero fraction: $-1$.
 :::
 
-::: esercizio Writing a fraction [base]
+::: esercizio Writing an exact fraction [base]
 Write $-0.375$ in the eight-bit format. Is the error zero?
 >>> soluzione
 **The band.** $0.375\cdot4=1.5$: $E=-2$, $e=5$, that is $0101$.
@@ -187,7 +187,7 @@ Write $-0.375$ in the eight-bit format. Is the error zero?
 **The row.** $0.5\cdot8=4$, that is $100$: $1\;0101\;100$. The error is zero, because $0.375=\tfrac38$ and eight is a power of two.
 :::
 
-::: esercizio The neighbours [medio]
+::: esercizio Adjacent numbers [medio]
 In the eight-bit format, which numbers precede and follow $13$? And where do $14.4$ and $16.9$ end up?
 >>> soluzione
 **The band from $8$ to $16$.** The step is $8/8=1$: the neighbours are $12$ and $14$, and $14.4$ goes to $14$.
@@ -195,7 +195,7 @@ In the eight-bit format, which numbers precede and follow $13$? And where do $14
 **The band from $16$ to $32$.** The step is $2$: $16.9$ is $0.9$ away from $16$ and $1.1$ from $18$, hence it goes to $16$.
 :::
 
-::: esercizio How many numbers in a byte [medio]
+::: esercizio Extreme values of a format [medio]
 In the eight-bit format find the largest finite number, the smallest positive one, and how many different numbers can be written in all, leaving infinities and NaN aside.
 >>> soluzione
 **The largest.** $e=14$, $f=7$: $\tfrac{15}8\cdot2^7=240$.
@@ -205,7 +205,7 @@ In the eight-bit format find the largest finite number, the smallest positive on
 **How many.** The finite exponents are $15$, the fractions $8$, the signs $2$: $240$ rows. Zero takes two of them, $+0$ and $-0$, hence the different numbers are $239$.
 :::
 
-::: esercizio The first missing integer [avanzato]
+::: esercizio First non-representable integer [avanzato]
 Prove that with $m$ fraction boxes, and a wide enough exponent, all the integers from $0$ to $2^{m+1}$ can be written exactly, and that $2^{m+1}+1$ is the first left out. Which number is it in double precision?
 >>> soluzione
 **Those that fit.** An integer $x$ with $2^E\le x<2^{E+1}$ is in a band of step $2^{E-m}$. If $E\le m$ the step divides $1$, and $x$ is a multiple of the step. So we reach $2^{m+1}-1$; and $2^{m+1}$ is a power of two, written with zero fraction.
@@ -217,21 +217,21 @@ Prove that with $m$ fraction boxes, and a wide enough exponent, all the integers
 
 ## Did you get it? {#domande}
 
-::: domanda One more box
+::: domanda Allocation of bits between exponent and fraction
 One box can be added to a format. If we want to halve the error in proportion, where should it go?
 ( ) Anywhere will do. | The two groups of boxes do two different jobs.
 ( ) In the exponent. | It would add larger and smaller bands, with the same fineness.
 (x) In the fraction. | It doubles the points of every band, and the step is halved.
 :::
 
-::: domanda Numbers without error
+::: domanda Exactly representable numbers
 Which of these numbers can be written exactly in floating point, with enough boxes?
 (x) $\tfrac{13}{64}$ | $64=2^6$: six digits after the point are enough.
 ( ) $\tfrac15$ | The denominator $5$ is not a power of two.
 ( ) $0.3$ | It is $\tfrac3{10}$, and ten contains the factor $5$.
 :::
 
-::: domanda The step between neighbours
+::: domanda Distance between consecutive numbers
 In single precision, near $10$ million two consecutive numbers are $1$ apart. How far apart are they near $40$ million?
 (x) $4$ | Two bands higher the step has doubled twice.
 ( ) $0.25$ | The step grows together with the numbers.

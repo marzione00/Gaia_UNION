@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A traffic light on request
+::: problema Push-button pedestrian light
 In front of a school the cars have the green light. When somebody presses the button yellow comes, then red with the go for pedestrians, then green again. With how many flip-flops and how many gates is it built? And what happens if an electrical disturbance takes the flip-flops into a combination that nobody had foreseen?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A counter that stops
+::: previsione Counter with enable
 A counter with three flip-flops moves on by one at every tick when the input `on` is on, and stays still when it is off. It starts from $0$ and receives $1,1,0,1,1,1,1,1,1$. Which number does it show after these nine ticks?
 ( ) $9$, one per tick.
 ( ) $8$, one for every input that is on.
@@ -87,7 +87,7 @@ Inside, the four results are all calculated together and a four-input selector, 
 
 Putting together a register, an arithmetic unit and a memory containing the codes $o$, we obtain a machine that carries out a list of operations. A counter says which row has been reached. That list is a **program**.
 
-::: approfondimento From two thousand three hundred to a hundred billion
+::: approfondimento Evolution of integrated processors
 In 1971 Intel put on sale the 4004, a whole processor on a single piece of silicon, with about $2300$ transistors and four-bit numbers. Six years earlier Gordon Moore, who was to be among the founders of Intel, had observed that the number of components per circuit was doubling every year; in 1975 he corrected the forecast to every two. In half a century the doublings have been about twenty-five, and $2300\cdot2^{25}\approx7.7\cdot10^{10}$: the largest circuits of today exceed a hundred billion. Moore's "law" is an economic observation, which became a common goal of the industry. Since about 2005 clock frequency has almost stopped growing, because the heat was too much, and the extra transistors serve to put more processors on the same piece.
 :::
 
@@ -99,7 +99,7 @@ In 1971 Intel put on sale the 4004, a whole processor on a single piece of silic
 
 ## Worked examples {#esempi}
 
-::: esempio The traffic light in front of the school
+::: esempio Synthesis of a traffic-light controller
 Build the circuit of the problem, with the button $p$ as input.
 
 **The states.** Green $00$, yellow $01$, red $10$: three states, two flip-flops $q_1q_0$.
@@ -111,7 +111,7 @@ Build the circuit of the problem, with the button $p$ as input.
 **The leftover combination.** From $11$ the formulas give $d_1=1$, $d_0=0$: red, then green. A disturbance repairs itself in two ticks, going through red.
 :::
 
-::: esempio A memory of a thousand bytes
+::: esempio Organisation of a $1024$-byte memory
 A memory holds $1024$ bytes. How many address wires does it have? How many outputs does the decoder have? How are they reduced?
 
 **In a column.** $1024=2^{10}$: ten address wires, a decoder with $1024$ outputs, $8$ cells per row.
@@ -155,21 +155,21 @@ The first run starts from green, waits for the button and goes round. In the sec
 
 ## Common mistakes {#errori}
 
-::: errore Confusing state and output
+::: errore State confused with output
 Two states can light the same lamps and have different futures: the red that has "just come on" and the red that is "about to end". The state is what is needed to decide what follows, and an equal output can hide many of them.
 :::
 
-::: errore Leaving the leftover combinations to chance
+::: errore Unused state codes
 With five states and three flip-flops three combinations are left over. If two of them send to each other, a disturbance can trap the circuit for ever. The check takes a few minutes, and must be made before building.
 :::
 
-::: errore Reading a button as it is
+::: errore Contact bounce
 The contact of a button bounces for a few thousandths of a second, and a fast counter counts dozens of presses. Moreover the signal arrives without respect for the clock. It is passed through two flip-flops, then the value is accepted only if it stays the same for a few thousandths.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How many flip-flops [base]
+::: esercizio Number of memory elements for the states [base]
 How many flip-flops are needed for a machine with $5$ states? And for a counter that reaches $59$? How many combinations are left over in each case?
 >>> soluzione
 **Five states.** $2^2<5\le2^3$: three flip-flops, three extra combinations.
@@ -177,7 +177,7 @@ How many flip-flops are needed for a machine with $5$ states? And for a counter 
 **Up to $59$.** The values are $60$, and $2^5<60\le2^6$: six flip-flops, four extra.
 :::
 
-::: esercizio Executing a table [base]
+::: esercizio Execution of a state table [base]
 The traffic light of the example starts from green and receives $p=1,1,1,1,1,1$. Which colours follow one another? How long does green last at least between two calls?
 >>> soluzione
 **The colours.** Yellow, red, green, yellow, red, green.
@@ -185,7 +185,7 @@ The traffic light of the example starts from green and receives $p=1,1,1,1,1,1$.
 **The green.** One tick only: with the button stuck the cars would hardly pass. In a real traffic light green has a minimum duration, and more states are needed to count it.
 :::
 
-::: esercizio Recognising a sequence [medio]
+::: esercizio Sequence recogniser [medio]
 A machine receives one bit per tick and lights its output when the last three were $1,1,0$. Find the states and the table.
 >>> soluzione
 **What to remember.** How much of the word has already arrived: $N$, nothing; $A$, one $1$; $B$, two or more $1$s in a row; $T$, found.
@@ -195,7 +195,7 @@ A machine receives one bit per tick and lights its output when the last three we
 **A test.** $1,1,1,0,1,1,0$: the states are $A,B,B,T,A,B,T$. Two findings, correct.
 :::
 
-::: esercizio Counting up to six [medio]
+::: esercizio Modulo-six counter [medio]
 A three-digit counter $q_2q_1q_0$ must go $0,1,2,3,4,5$ and return to $0$. Find the formula that recognises the last value, and say how to use it to start again. What happens if at power-on the counter is in $6$ or in $7$?
 >>> soluzione
 **Recognising five.** $101$: $f=q_2\land q_0$, because $q_1$ is superfluous among the values used.
@@ -205,7 +205,7 @@ A three-digit counter $q_2q_1q_0$ must go $0,1,2,3,4,5$ and return to $0$. Find 
 **The leftover combinations.** From $6=110$ we have $f=0$ and go to $7$. From $7=111$ we have $f=1$ and return to $0$. In two ticks at most the counter comes back into the loop.
 :::
 
-::: esercizio What a machine cannot count [avanzato]
+::: esercizio Limit of a finite-state machine [avanzato]
 A machine with $n$ flip-flops reads open and closed brackets, one per tick, and at the end must light its output if they are balanced. Prove that it goes wrong on some input, however large $n$ is. Why then does a real computer check the brackets of a program without difficulty?
 >>> soluzione
 **Two confused beginnings.** Consider the inputs made of $0,1,\dots,2^n$ open brackets. They are $2^n+1$ and the states $2^n$: two different beginnings, with $i<j$ open ones, lead to the same state.
@@ -217,21 +217,21 @@ A machine with $n$ flip-flops reads open and closed brackets, one per tick, and 
 
 ## Did you get it? {#domande}
 
-::: domanda What a state is
+::: domanda States of a vending machine
 A vending machine sells drinks for one euro and accepts $20$ and $50$ cent coins. What must its state contain?
 ( ) The number of coins. | Two of $20$ and two of $50$ would be confused.
 ( ) The list of the coins in the order they entered. | It works, and remembers more than necessary.
 (x) The amount inserted so far. | It is enough to decide what follows, however it was reached.
 :::
 
-::: domanda What the code is for
+::: domanda Operation selection
 In an arithmetic unit the operation code goes to a selector. What does the selector do?
 (x) It lets one of the results already calculated through. | The bits of the code are its controls.
 ( ) It puts the operations in order one after the other. | The order is decided by the program, line by line.
 ( ) It switches on the circuits of the wanted operation and off the others. | In the simple design they all calculate all the time.
 :::
 
-::: domanda A larger memory
+::: domanda Capacity and address lines
 One address wire is added to a memory. What changes?
 ( ) One row is added. | Every previous address generates two.
 ( ) Every cell contains one more bit. | The width of a row depends on the data wires.

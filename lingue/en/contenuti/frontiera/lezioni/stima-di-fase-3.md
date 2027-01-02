@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A third of a turn
+::: problema Phase without a finite binary expansion
 A gate has phase $\varphi=\tfrac13$. In base two it is $0.010101\dots$, without end. With three control qubits only eight values can be read: $0,\tfrac18,\tfrac28,\dots,\tfrac78$. None is $\tfrac13$. What comes out?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the phase and the number of control qubits are chosen. The dashed line is the true phase, the columns are the probabilities of the readings.
 
-::: previsione The worst case
+::: previsione Least favourable phase
 For which phase, with four control qubits, does the most likely reading have the lowest probability?
 ( ) A phase very close to a readable value.
 (x) A phase exactly halfway between two readable values.
@@ -85,7 +85,7 @@ Each extra qubit, however, doubles the uses of the gate. There is a cheaper road
 
 **With a single control.** Reading one digit at a time gives exactly the same probabilities, because the two versions of the circuit differ only in the moment of measurement.
 
-::: approfondimento Damping the tails
+::: approfondimento Apodisation windows
 The tails arise from the edges: the sum over the hands starts and ends abruptly, like a note struck and cut off. Whoever analyses sounds knows the remedy: letting the volume rise and fall gently. Here it means preparing the controls in a state with larger amplitudes in the middle of the register and almost null at the edges, instead of all equal. Distant readings become very rare, at the price of a slightly wider peak. The most accurate cost estimates for chemistry use this variant.
 :::
 
@@ -103,7 +103,7 @@ With $k=2^e-1$ we get $\tfrac1{2(2^e-2)}\le\varepsilon$ when $2^e\ge2+\tfrac1{2\
 
 ## Worked examples {#esempi}
 
-::: esempio A third with three qubits
+::: esempio Distribution of the readings for one third
 $\varphi=\tfrac13$, $t=3$. Compute the probability of reading $3$ and that of reading $2$.
 
 **The distances.** $8\varphi=\tfrac83\approx2.667$: $\delta=-\tfrac13$ for $3$, $\delta=\tfrac23$ for $2$. In both cases $\sin^2\pi\delta=\tfrac34$.
@@ -113,7 +113,7 @@ $\varphi=\tfrac13$, $t=3$. Compute the probability of reading $3$ and that of re
 **The reading.** Together they make $86\%$, above the minimum of $81\%$, because the phase is closer to one of the two.
 :::
 
-::: esempio Ten reliable digits
+::: esempio Ten digits with a risk of $1\%$
 You want ten binary digits with a risk of $1\%$. How many controls and how many uses of the gate?
 
 **The controls.** $2+\tfrac1{0.02}=52$, and $\log_252\approx5.7$: six more, $t=16$.
@@ -123,7 +123,7 @@ You want ten binary digits with a risk of $1\%$. How many controls and how many 
 **Another road.** Eleven controls cost $2047$ uses. A reading falls in one of the two places around the phase at least $81\%$ of the time, and in that case the error is below $\tfrac1{2^{11}}$. The median of $15$ readings errs in at most $0.3\%$ of cases, with $15\cdot2047=30\,705$ uses: less than half, and on circuits $32$ times shorter.
 :::
 
-::: esempio Close to the full turn
+::: esempio Readings close to the full turn
 $\varphi=0.98$ and $t=4$. Which readings come out most often? What arithmetic mean would they give?
 
 **The places.** $16\varphi=15.68$: the neighbours are $15$ and $16$, that is $0$. The nearest is $0$.
@@ -181,21 +181,21 @@ The true risk is about three times smaller than the bound. Adding a qubit halves
 
 ## Common mistakes {#errori}
 
-::: errore Taking a single reading as good
+::: errore Reliance on a single reading
 One reading in five can fall outside the two neighbouring places, and sometimes very far. Extra qubits are needed, or more readings.
 :::
 
-::: errore Averaging the readings
+::: errore Arithmetic mean of the readings
 A single distant reading moves the average a lot, and near zero the average loses all meaning. The median, or the sum of the hands, holds.
 :::
 
-::: errore Believing that the extra digits are precise
+::: errore Extra digits believed reliable
 The added qubits serve to protect the first $m$ digits. The last $e$ are those in which the error accumulates, and must be thrown away.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Which reading [base]
+::: esercizio Most probable reading [base]
 $\varphi=0.3$ and $t=4$. Which reading is the most likely? How far is it from the true phase?
 >>> soluzione
 **The place.** $16\cdot0.3=4.8$: the reading $5$.
@@ -203,7 +203,7 @@ $\varphi=0.3$ and $t=4$. Which reading is the most likely? How far is it from th
 **The distance.** $\tfrac5{16}=0.3125$: the error is $0.0125$, a fifth of a place.
 :::
 
-::: esercizio Counting the controls [base]
+::: esercizio Controls for eight reliable digits [base]
 How many control qubits are needed for eight digits with a risk of $5\%$? And with a risk of one in a thousand?
 >>> soluzione
 **Five per cent.** $2+\tfrac1{0.1}=12$, $\log_212\approx3.6$: four more, $t=12$.
@@ -211,7 +211,7 @@ How many control qubits are needed for eight digits with a risk of $5\%$? And wi
 **One in a thousand.** $2+500=502$, $\log_2502\approx8.97$: nine more, $t=17$.
 :::
 
-::: esercizio Halfway [medio]
+::: esercizio Probability for a midway phase [medio]
 For large $t$ and a phase exactly halfway between two places, compute the probability of the two places at distance $\tfrac32$ and that of the two at distance $\tfrac52$. How much is left out?
 >>> soluzione
 **The formula.** For large $N$ $P=\bigl(\tfrac{\sin\pi\delta}{\pi\delta}\bigr)^2$, and halfway $\sin^2\pi\delta=1$: $P=\tfrac1{\pi^2\delta^2}$.
@@ -221,7 +221,7 @@ For large $t$ and a phase exactly halfway between two places, compute the probab
 **The rest.** $81.1+9.0+3.2=93.3$: $6.7\%$ is left out. The tails fall, and slowly.
 :::
 
-::: esercizio Two levels to tell apart [medio]
+::: esercizio Resolution of two close levels [medio]
 Two phases differ by $0.003$ turns. How many controls are needed for them to be at least four places apart? How many times does the gate act?
 >>> soluzione
 **The places.** $0.003\cdot2^t\ge4$ requires $2^t\ge1333$: $t=11$, with $2048$ places, and distance $6.1$.
@@ -229,7 +229,7 @@ Two phases differ by $0.003$ turns. How many controls are needed for them to be 
 **The uses.** $2047$. It is of the order of $\tfrac1{0.003}\approx333$, multiplied by the safety desired.
 :::
 
-::: esercizio The median rarely errs [avanzato]
+::: esercizio Reliability of the median [avanzato]
 Each reading is good with probability $p>\tfrac12$. Prove that the median of $n$ readings, $n$ odd, is good if more than half are, and that the probability of the contrary is at most $\bigl(4p(1-p)\bigr)^{n/2}$.
 >>> soluzione
 **The median.** The good readings lie in an interval around the phase. If they are more than half, to the left of the interval there are fewer than half, and so to the right: the middle one falls inside.
@@ -241,21 +241,21 @@ Each reading is good with probability $p>\tfrac12$. Prove that the median of $n$
 
 ## Did you get it? {#domande}
 
-::: domanda Why the reading is uncertain
+::: domanda Origin of the uncertainty of the reading
 The gate is perfect and the phase is $\tfrac13$. Where does the uncertainty of the reading come from?
 ( ) From the rounding errors of the machine. | The machine is perfect, and nobody rounds.
 (x) From the fact that the state of the controls lies between two readable configurations. | The inverse transform takes it to a superposition of nearby readings.
 ( ) From the target, which changes during the computation. | The eigenstate stays identical.
 :::
 
-::: domanda What the extra qubits are for
+::: domanda Function of the guard qubits
 You want ten digits and use fourteen controls. What do you do with the last four?
 ( ) I keep them: they give greater precision. | They are the digits in which the error falls.
 ( ) I use them to correct the first ones with a code. | No code: rounding is enough.
 (x) I throw them away after rounding. | They served to absorb the readings close to the right one.
 :::
 
-::: domanda The shape of the peak
+::: domanda Invariance of the success probability
 You go from $t$ to $t+1$ controls. How does the probability of falling in one of the two places that enclose the phase change?
 (x) It stays between $81\%$ and $100\%$, and the places are half as wide. | The precision doubles, the safety does not.
 ( ) It doubles. | A probability already above $81\%$ cannot double.

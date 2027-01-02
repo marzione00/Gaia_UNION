@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How much is 8 − 4 − 2
+::: problema Ambiguity of an arithmetic expression
 "I saw a man with a telescope": who was holding it, he or I? The sentence is one, the readings are two. The same happens to a computer with `8-4-2`: it can be worth $2$, or $6$, depending on which subtraction is grouped first. Among people the doubt is settled by common sense. A program needs a rule written **inside** the grammar. How do we recognise a grammar that allows two readings, and how do we correct it?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many readings a long sum has
+::: previsione Number of trees of a sum
 With the rules $E\to E+E\mid E-E\mid n$, how many different trees does an expression with **four** operations have, such as `8-4-2+1-3`?
 ( ) Two.
 ( ) Four, one per operation.
@@ -80,7 +80,7 @@ To remove the ambiguity of expressions we first decide what we want. Two reading
 
 It can get worse. The language $\{a^ib^jc^k: i=j\text{ or }j=k\}$ is **inherently ambiguous**: every grammar that generates it gives two trees to certain words $a^nb^nc^n$. And no program can say, given an arbitrary grammar, whether it is ambiguous: we shall prove it with [reductions](unit:indecidibilita-e-riduzioni-3).
 
-::: approfondimento Nobody's else
+::: approfondimento Dangling else
 In $1960$ the report on ALGOL allowed one to write: if it rains, if it is cold, take your coat, else go out in a T-shirt. To which "if" does the "else" belong? With the first, whoever goes out in rain and warmth gets no instructions; with the second they do. The grammar gave two trees, and it was noticed after publication. C chose a spoken rule: the "else" goes with the nearest "if". Python made it visible with indentation, other languages with a closing word. It is the same defect as `8-4-2`, and it still costs mistakes: the reader trusts the layout, the compiler trusts the tree.
 :::
 
@@ -96,7 +96,7 @@ The grammar $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ gives every
 
 ## Worked examples {#esempi}
 
-::: esempio Reading 2 · 3 + 4 · 5 with the rules in layers
+::: esempio Parsing with a stratified grammar
 **The first choice.** Outside the parentheses there is a $+$: we start from $E\Rightarrow E+T$.
 
 **On the left.** $E\Rightarrow T\Rightarrow T\cdot F\Rightarrow F\cdot F\Rightarrow2\cdot3$, worth $6$.
@@ -106,7 +106,7 @@ The grammar $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ gives every
 **At the top.** $6+20=26$. Reading $2\cdot(3+4)\cdot5=70$ would require a $T$ with an uncovered $+$ inside: impossible without parentheses.
 :::
 
-::: esempio Powers group from the right
+::: esempio Right associativity of exponentiation
 By convention $2^{3^2}=2^9=512$, while $(2^3)^2=64$. How do we write the rule?
 
 **One more layer.** The power binds tighter than the product: $T\to T\cdot P\mid P$ and $P\to F\uparrow P\mid F$.
@@ -151,21 +151,21 @@ Fourteen trees, and six different values for the same writing. The last line cou
 
 ## Common mistakes {#errori}
 
-::: errore Proving ambiguity with any two derivations
+::: errore Different derivations with the same tree
 $E\Rightarrow E+E\Rightarrow1+E\Rightarrow1+2$ and $E\Rightarrow E+E\Rightarrow E+2\Rightarrow1+2$ are two derivations of the **same** tree. Two trees are needed, or two derivations that are both leftmost.
 :::
 
-::: errore Trusting an example with a single tree
+::: errore Absence of ambiguity inferred from an example
 The word `1+2` has one tree even in the ambiguous grammar. To say that a grammar is ambiguous one word is enough; to say that it is not, an argument about all of them is needed.
 :::
 
-::: errore Fixing it with parentheses in the text
+::: errore Parentheses imposed on the writer
 Asking the writer always to add parentheses changes the **language**: `1+2+3` would become an error. The rules in layers leave the words as they are and remove the extra trees.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the duplicate [base]
+::: esercizio Ambiguous grammar for a simple language [base]
 Prove that $S\to aS\mid Sa\mid a$ is ambiguous, and write an unambiguous grammar for the same language.
 >>> soluzione
 **Two trees.** The word $aa$ is born from $S\Rightarrow aS\Rightarrow aa$ and from $S\Rightarrow Sa\Rightarrow aa$: different rules at the top, different trees.
@@ -173,7 +173,7 @@ Prove that $S\to aS\mid Sa\mid a$ is ambiguous, and write an unambiguous grammar
 **The correction.** The language is $a^n$ with $n\ge1$: $S\to aS\mid a$ is enough.
 :::
 
-::: esercizio Counting the trees [base]
+::: esercizio Number of trees with five addends [base]
 In the grammar $E\to E+E\mid n$ how many trees does a sum of four numbers have? List the groupings.
 >>> soluzione
 **The first $+$ at the top.** Three numbers are left on the right, with $2$ trees.
@@ -183,7 +183,7 @@ In the grammar $E\to E+E\mid n$ how many trees does a sum of four numbers have? 
 **The list.** $a+(b+(c+d))$, $a+((b+c)+d)$, $(a+b)+(c+d)$, $(a+(b+c))+d$, $((a+b)+c)+d$.
 :::
 
-::: esercizio Layers for logic [medio]
+::: esercizio Unambiguous grammar for logical formulas [medio]
 Write an unambiguous grammar for formulas with letter $p$, negation $\lnot$, conjunction $\land$, disjunction $\lor$ and parentheses, where $\lnot$ binds tighter than $\land$ and $\land$ tighter than $\lor$. How is $\lnot p\lor p\land p$ read?
 >>> soluzione
 **The layers.** $D\to D\lor C\mid C$, $C\to C\land N\mid N$, $N\to\lnot N\mid(D)\mid p$.
@@ -191,7 +191,7 @@ Write an unambiguous grammar for formulas with letter $p$, negation $\lnot$, con
 **The reading.** Outside the parentheses there is a $\lor$: it is the operation at the top. On the left $\lnot p$, on the right $p\land p$: $(\lnot p)\lor(p\land p)$.
 :::
 
-::: esercizio From the right instead of the left [medio]
+::: esercizio Effect of right recursion [medio]
 With $E\to T-E\mid T$ and $T\to n$, how much is `9-4-3-1` worth? And with $E\to E-T\mid T$?
 >>> soluzione
 **From the right.** $9-(4-(3-1))=9-(4-2)=7$.
@@ -199,7 +199,7 @@ With $E\to T-E\mid T$ and $T\to n$, how much is `9-4-3-1` worth? And with $E\to 
 **From the left.** $((9-4)-3)-1=1$. The two grammars have the same words and neither is ambiguous: they give though a **different** single tree. Removing ambiguity also means choosing which reading to keep.
 :::
 
-::: esercizio The grammar of parentheses that doubles [avanzato]
+::: esercizio Infinitely many trees for the same word [avanzato]
 Prove that $S\to SS\mid(S)\mid\varepsilon$ gives **infinitely many** trees to the word `()`, and that $S\to(S)S\mid\varepsilon$ gives a single one to every word.
 >>> soluzione
 **Infinitely many.** From $S\Rightarrow SS$ one of the two $S$ can vanish with $\varepsilon$. We do it as many times as we like, and the tree grows while the word stays `()`.
@@ -211,21 +211,21 @@ Prove that $S\to SS\mid(S)\mid\varepsilon$ gives **infinitely many** trees to th
 
 ## Did you get it? {#domande}
 
-::: domanda When a grammar is ambiguous
+::: domanda Ambiguity criterion
 What is it enough to show in order to say that a grammar is ambiguous?
 ( ) That one word has two derivations. | They may change only the order of the replacements, with the same tree.
 ( ) That two different words have the same tree. | It is impossible: the leaves of the tree are the word.
 (x) One word with two different trees. | It is the definition: one is enough.
 :::
 
-::: domanda Where to put the product
+::: domanda Precedence and depth in the tree
 In the tree of $1+2\cdot3$ read in the usual way, where is the product?
 ( ) At the top, because it is the strongest operation. | Stronger means that it binds its pieces first, so it lies low.
 ( ) On the same level as the sum. | Then another rule would be needed to decide which comes first.
 (x) Below the sum, because it is calculated first. | Values rise from the leaves: what is lower is ready first.
 :::
 
-::: domanda The side of the recursion
+::: domanda Left recursion and subtraction
 For subtraction we use $E\to E-T\mid T$. What would change with $E\to T-E\mid T$?
 ( ) Nothing, because both have a single tree. | The tree is one, and has another shape.
 ( ) The language: some expressions would vanish. | The generated words are the same.

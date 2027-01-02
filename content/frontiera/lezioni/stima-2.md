@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Perché meno uno
+::: problema Divisore della varianza campionaria
 La varianza di un campione si calcola dividendo la somma dei quadrati degli scarti per $n-1$. Gli scarti sono $n$, e la divisione naturale sarebbe per $n$. Ogni calcolatrice scientifica ha due tasti, uno per ciascuna. Chi ha ragione? E, più in generale, quando il problema è nuovo e nessuno ha già scelto la formula, da dove si comincia per costruire uno stimatore?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dividere per n o per n meno uno
+::: previsione Distorsione della varianza con divisore $n$
 Da una popolazione con varianza $1$ si estraggono migliaia di campioni di cinque dati. Per ognuno si calcolano le due varianze. Quanto valgono, in media, e quale delle due sbaglia meno nel complesso?
 ( ) In media $1$ entrambe.
 ( ) Quella con $n-1$ in media vale $1$, e ha l'errore tipico minore.
@@ -81,7 +81,7 @@ La formula è la stessa della probabilità; cambia chi resta fermo. In $f(x;\the
 
 La tabella spiega il laboratorio. Scegliere uno stimatore equivale a scegliere un'ipotesi su come sono dispersi i dati, anche quando nessuno la scrive.
 
-::: approfondimento Un ventiduenne di Cambridge
+::: approfondimento Ronald Fisher e la verosimiglianza
 Nel $1912$ uno studente di matematica, Ronald Fisher, pubblicò un articolo di poche pagine in cui proponeva di scegliere il parametro che rende massima la probabilità dei dati. L'idea circolava già, in forme diverse, da Lambert a Gauss. In dieci anni Fisher ne fece una teoria: nel $1922$ le diede il nome attuale, separò con cura verosimiglianza e probabilità, definì consistenza, efficienza e quantità d'informazione contenuta in un campione. Buona parte del vocabolario di questa stazione viene da quell'articolo.
 :::
 
@@ -97,7 +97,7 @@ $$E\Big(\sum_i(X_i-\bar X)^2\Big)=n\sigma^2-\sigma^2=(n-1)\,\sigma^2.\qquad\squa
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una moneta e sette teste
+::: esempio Verosimiglianza di tre ipotesi
 In dieci lanci escono sette teste. Confrontare le ipotesi $p=0{,}5$ e $p=0{,}7$. Quanto deve essere favorevole la moneta perché i dati siano il più probabili possibile?
 
 **La verosimiglianza.** $L(p)=p^7(1-p)^3$. Il coefficiente binomiale è uguale per ogni $p$ e si può omettere.
@@ -107,7 +107,7 @@ In dieci lanci escono sette teste. Confrontare le ipotesi $p=0{,}5$ e $p=0{,}7$.
 **Il massimo.** $\ell'(p)=\tfrac7p-\tfrac3{1-p}=0$ per $p=0{,}7$, la quota osservata.
 :::
 
-::: esempio Quanto costa la mediana
+::: esempio Efficienza della mediana
 Per una campana la mediana di $n$ dati ha varianza circa $\tfrac{\pi}2\cdot\tfrac{\sigma^2}n$. Quanti dati servono alla mediana per eguagliare una media fatta con $100$? E se la legge è la doppia esponenziale, in cui la varianza della media è $\tfrac{2s^2}n$ e quella della mediana circa $\tfrac{s^2}n$?
 
 **La campana.** $\tfrac\pi2\approx 1{,}57$: servono $157$ dati.
@@ -145,21 +145,21 @@ L'ultima riga ricorda che $L$ è priva del significato di densità in $p$: l'are
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare probabilità la verosimiglianza
+::: errore Verosimiglianza confusa con probabilità
 «$p=0{,}7$ ha verosimiglianza $0{,}0022$, quindi è improbabile.» È la probabilità dei dati se $p=0{,}7$, e serve soltanto a confrontare ipotesi sugli stessi dati.
 :::
 
-::: errore Usare sempre la media
+::: errore Media usata per ogni distribuzione
 La media è ottima per dati a campana. Con valori lontani o con bordi netti altri stimatori sbagliano due o tre volte meno, a parità di dati.
 :::
 
-::: errore Credere che la radice conservi l'assenza di distorsione
+::: errore Distorsione della deviazione standard
 $s^2$ è centrata per $\sigma^2$, eppure $s$ sottostima $\sigma$: la radice di una media supera la media delle radici. La distorsione dipende dalla scala in cui si guarda.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due varianze a mano [base]
+::: esercizio Varianza con due divisori [base]
 Per i dati $4,6,8$ calcola la varianza dividendo per $n$ e per $n-1$. Se la media vera fosse nota e uguale a $5$, quale formula useresti?
 >>> soluzione
 **Con la media del campione.** $\bar x=6$, quadrati $4,0,4$: $\tfrac83\approx 2{,}67$ e $\tfrac82=4$.
@@ -167,7 +167,7 @@ Per i dati $4,6,8$ calcola la varianza dividendo per $n$ e per $n-1$. Se la medi
 **Con la media vera.** Si usano gli scarti da $5$ e si divide per $n$: $\tfrac{1+1+9}3\approx 3{,}67$. Il meno uno compensa l'uso di $\bar x$ al posto di $\mu$, e qui quel motivo manca.
 :::
 
-::: esercizio Due urne [base]
+::: esercizio Rapporto di verosimiglianza fra due urne [base]
 L'urna A ha $3$ palline rosse su $10$, l'urna B ne ha $6$ su $10$. Da una delle due si estraggono con ripetizione cinque palline: quattro rosse e una bianca. Quante volte sono più probabili i dati con B che con A?
 >>> soluzione
 **Le verosimiglianze.** A: $0{,}3^4\cdot 0{,}7=0{,}00567$. B: $0{,}6^4\cdot 0{,}4=0{,}05184$.
@@ -175,7 +175,7 @@ L'urna A ha $3$ palline rosse su $10$, l'urna B ne ha $6$ su $10$. Da una delle 
 **Il rapporto.** Circa $9{,}1$ a favore di B.
 :::
 
-::: esercizio Unire due stime [medio]
+::: esercizio Combinazione ottimale di due stime [medio]
 Due stimatori centrati e indipendenti di $\theta$ hanno varianze $1$ e $4$. Fra le combinazioni $w\hat\theta_1+(1-w)\hat\theta_2$ trova quella con varianza minima. Quanto vale?
 >>> soluzione
 **La varianza.** $V(w)=w^2+4(1-w)^2$.
@@ -185,7 +185,7 @@ Due stimatori centrati e indipendenti di $\theta$ hanno varianze $1$ e $4$. Fra 
 **Il valore.** $0{,}64+4\cdot 0{,}04=0{,}8$, meno della migliore delle due. La media semplice darebbe $1{,}25$, peggio della prima da sola.
 :::
 
-::: esercizio Un massimo sul bordo [medio]
+::: esercizio Massima verosimiglianza al bordo [medio]
 I dati $2;\ 3{,}5;\ 5$ vengono da una legge uniforme fra $0$ e $\theta$. Scrivi $L(\theta)$ e trova il massimo. Perché annullare la derivata qui fallisce?
 >>> soluzione
 **La verosimiglianza.** Ogni dato ha densità $\tfrac1\theta$ se $\theta$ è almeno il dato. $L(\theta)=\theta^{-3}$ per $\theta\ge 5$ e $0$ per $\theta<5$.
@@ -195,7 +195,7 @@ I dati $2;\ 3{,}5;\ 5$ vengono da una legge uniforme fra $0$ e $\theta$. Scrivi 
 **La derivata.** Vale $-3\theta^{-4}$, sempre negativa: il massimo sta su un bordo in cui $L$ salta. È il caso dei numeri di serie, e la stima è distorta verso il basso.
 :::
 
-::: esercizio Il divisore che sbaglia meno [avanzato]
+::: esercizio Divisore di errore quadratico minimo [avanzato]
 Per dati normali $S=\sum_i(X_i-\bar X)^2$ ha media $(n-1)\sigma^2$ e varianza $2(n-1)\sigma^4$. Fra gli stimatori $\tfrac Sk$ trova il divisore $k$ con errore quadratico minimo.
 >>> soluzione
 **L'errore.** $\tfrac{2(n-1)\sigma^4}{k^2}+\left(\tfrac{n-1}k-1\right)^2\sigma^4$. Con $u=\tfrac1k$ e $g=n-1$ diventa $\sigma^4\big((2g+g^2)u^2-2gu+1\big)$.
@@ -209,21 +209,21 @@ Per dati normali $S=\sum_i(X_i-\bar X)^2$ ha media $(n-1)\sigma^2$ e varianza $2
 
 ## Hai capito? {#domande}
 
-::: domanda La media è sempre consistente
+::: domanda Media non consistente
 Quando la media di un campione smette di avvicinarsi al centro della popolazione?
 ( ) Quando $n$ è dispari. | La parità di $n$ è irrilevante.
 (x) Quando la legge è priva di valore atteso, come in certe code pesanti. | Ogni tanto un valore enorme sposta la media quanto vuole, anche dopo milioni di dati.
 ( ) Quando i dati sono asimmetrici. | Si avvicina comunque al valore atteso.
 :::
 
-::: domanda Leggere un rapporto
+::: domanda Interpretazione di un rapporto di verosimiglianza
 Per gli stessi dati $L(\theta_1)=3\cdot 10^{-40}$ e $L(\theta_2)=10^{-40}$. Che cosa si conclude?
 ( ) Entrambe le ipotesi sono quasi impossibili. | Con molti dati ogni sequenza precisa ha probabilità minuscola, anche nell'ipotesi vera.
 ( ) $\theta_1$ ha probabilità tre volte maggiore di essere vero. | Servirebbe sapere quanto erano plausibili prima dei dati.
 (x) I dati sono tre volte più probabili con $\theta_1$ che con $\theta_2$. | È l'informazione che i dati portano sul confronto fra i due valori.
 :::
 
-::: domanda Scegliere uno stimatore
+::: domanda Stimatore robusto per dati contaminati
 Le misure di uno strumento sono di solito precise, e una volta su dieci danno un valore molto lontano. Quale stimatore del centro conviene?
 (x) La mediana. | I valori lontani contano soltanto per il loro posto nella fila.
 ( ) La media, perché usa tutta l'informazione. | Usa anche quella sbagliata, con tutto il suo peso.

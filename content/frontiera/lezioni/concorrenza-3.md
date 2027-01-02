@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La memoria che sale
+::: problema Accumulo di lavoro in una coda
 Un programma riceve fotografie e ne prepara le miniature. Un filo le legge dalla rete, un altro le rimpicciolisce, e fra i due c'è una lista in cui il primo appoggia e il secondo prende. Di notte arrivano migliaia di foto, più in fretta di quanto si riesca a lavorarle. La lista si allunga, la memoria sale, e alle quattro il sistema operativo chiude il programma. Eppure la lista è protetta, senza corse e senza stalli. Che cosa manca?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Allungare la coda
+::: previsione Capacità della coda e tempo totale
 Chi produce impiega $1$ secondo a pezzo, chi consuma $2$. I pezzi sono otto. Con un posto in coda si finisce al secondo $17$. E con otto posti?
 ( ) Al secondo $9$, circa la metà.
 ( ) Al secondo $13$.
@@ -68,7 +68,7 @@ $$\parte{w}{\max(\text{attese})}\;\;\le\;\;\text{durata}\;\;\le\;\;\parte{w}{\ma
 
 Nei linguaggi con `async` e `await`, una funzione dichiara i punti in cui può essere sospesa. Fra un `await` e l'altro nessuno può inserirsi: le alternanze possibili sono poche e si vedono nel testo.
 
-::: approfondimento Processi che si parlano
+::: approfondimento Processi sequenziali comunicanti
 Nel $1978$ Tony Hoare propose una matematica in cui i programmi hanno in comune soltanto lo scambio di messaggi, e un incontro fra chi manda e chi riceve è l'unico modo di mettersi d'accordo. Il linguaggio Go ne ha preso i **canali**. Pochi anni prima, nel $1973$, Carl Hewitt e i suoi colleghi avevano descritto gli **attori**, ognuno con la sua casella di posta. Alla Ericsson, negli anni Ottanta, Joe Armstrong e il suo gruppo costruirono su un'idea simile il linguaggio Erlang per le centrali telefoniche: milioni di processi leggeri che non condividono niente, e quando uno si guasta un altro lo fa ripartire. Le centrali che restano in servizio per anni nascono da programmi scritti sapendo che ogni parte, prima o poi, si guasta.
 :::
 
@@ -80,7 +80,7 @@ Nel $1978$ Tony Hoare propose una matematica in cui i programmi hanno in comune 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro pezzi, un posto
+::: esempio Produttore e consumatore con un solo posto
 Le durate di produzione sono $1,1,1,6$, quelle di consumo $3,3,1,1$. La coda ha un posto.
 
 | pezzo | pronto | entra | esce | finito |
@@ -138,21 +138,21 @@ Tre pagine chieste nello stesso istante, con attese di $20$, $50$ e $30$, sono p
 
 ## Gli errori tipici {#errori}
 
-::: errore Una coda senza limite
+::: errore Coda priva di limite
 Funziona benissimo in ogni prova e crolla la notte in cui il lavoro arriva più in fretta. Il limite va scelto, e va deciso che cosa fare quando è raggiunto: far aspettare, rifiutare con un messaggio, buttare il più vecchio.
 :::
 
-::: errore Un calcolo lungo nel ciclo di eventi
+::: errore Calcolo lungo nel ciclo di eventi
 Il filo è uno. Se una funzione calcola per tre secondi, per tre secondi nessun pulsante risponde e nessun messaggio parte. I calcoli lunghi si affidano ad altri processori, e al ciclo torna il risultato.
 :::
 
-::: errore Spedire e continuare a modificare
+::: errore Modifica di un dato già spedito
 `coda.put(v)` seguito da `v.append(x)` consegna una lista e poi la cambia sotto gli occhi di chi la legge. Si spedisce una copia, oppure un valore immutabile.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre scaricamenti [base]
+::: esercizio Attese di rete sovrapposte [base]
 Tre file richiedono di aspettare la rete per $2$, $5$ e $3$ secondi. Quanto ci vuole (a) scaricandoli uno dopo l'altro; (b) chiedendoli insieme? (c) E se dopo ciascuno serve un secondo di calcolo, su un filo solo?
 >>> soluzione
 **(a)** $2+5+3=10$ secondi. **(b)** Il più lungo: $5$.
@@ -160,7 +160,7 @@ Tre file richiedono di aspettare la rete per $2$, $5$ e $3$ secondi. Quanto ci v
 **(c)** Il primo è pronto a $2$ e si calcola fino a $3$; in quel momento arriva l'altro, da $3$ a $4$; l'ultimo arriva a $5$ e finisce a $6$. In fila sarebbero $13$.
 :::
 
-::: esercizio Chi si ferma [base]
+::: esercizio Blocco del produttore e del consumatore [base]
 Una coda ha $3$ posti. Per ciascuna situazione di' chi aspetta: (a) la coda è vuota e chi consuma ha finito; (b) è piena e chi produce ha un pezzo pronto; (c) contiene $2$ pezzi, e tutti e due hanno appena finito il loro lavoro.
 >>> soluzione
 **(a)** Aspetta chi consuma. **(b)** Aspetta chi produce: è la contropressione.
@@ -168,7 +168,7 @@ Una coda ha $3$ posti. Per ciascuna situazione di' chi aspetta: (a) la coda è v
 **(c)** Nessuno. C'è un posto libero e c'è qualcosa da prendere.
 :::
 
-::: esercizio Compilare la tabella [medio]
+::: esercizio Tabella dei tempi di una coda [medio]
 Produzione $1,1,4$, consumo $2,2,2$, un posto. Compila `pronto`, `entra`, `esce`, `finito` per i tre pezzi. Aggiungere posti farebbe finire prima? E togliere la coda, con consegna a mano?
 >>> soluzione
 **Il primo.** $1,1,1,3$. **Il secondo.** Pronto a $2$, entra a $2$ perché il primo è uscito a $1$, esce a $3$, finito a $5$.
@@ -178,7 +178,7 @@ Produzione $1,1,4$, consumo $2,2,2$, un posto. Compila `pronto`, `entra`, `esce`
 **I posti.** Il limite è $\sum p_i+c_3=6+2=8$: già raggiunto. Senza coda, il secondo pezzo si consegna a $3$, il terzo parte da $3$ ed è pronto a $7$: si finisce a $9$.
 :::
 
-::: esercizio La legge di Little [medio]
+::: esercizio Legge di Little [medio]
 In un sistema stabile il numero medio di richieste presenti è $L=\lambda W$: arrivi al secondo per tempo medio di permanenza. (a) Un server riceve $200$ richieste al secondo, e ciascuna resta $0{,}15$ secondi. Quante ne ha in casa in media? (b) Una coda contiene in media $30$ pezzi, e ne escono $12$ al secondo. Quanto aspetta un pezzo? (c) Perché la coda delle fotografie esce dalle ipotesi?
 >>> soluzione
 **(a)** $L=200\cdot0{,}15=30$ richieste: se ogni richiesta occupasse un filo, ne servirebbero una trentina.
@@ -188,7 +188,7 @@ In un sistema stabile il numero medio di richieste presenti è $L=\lambda W$: ar
 **(c)** Gli arrivi superano le uscite: il numero cresce senza fermarsi, e una media di lungo periodo non esiste.
 :::
 
-::: esercizio Uno stallo fatto di messaggi [avanzato]
+::: esercizio Stallo con passaggio di messaggi [avanzato]
 A manda a B attraverso una coda di un posto, e B manda ad A attraverso un'altra di un posto. Ciascuno prima mette due messaggi, poi ne prende due. (a) Che cosa succede? (b) Quanti posti servono al minimo perché funzioni sempre? (c) Più fili sono in fila, e ognuno manda soltanto a quelli dopo di lui. Chi vuole prendere accetta da qualunque coda abbia qualcosa, e aspetta soltanto messaggi che qualcuno manderà. Dimostra che lo stallo è impossibile.
 >>> soluzione
 **(a)** Ciascuno mette il primo messaggio, poi trova la coda piena e aspetta che l'altro prenda. L'altro sta facendo lo stesso. Stallo, senza una sola serratura in vista.
@@ -200,21 +200,21 @@ A manda a B attraverso una coda di un posto, e B manda ad A attraverso un'altra 
 
 ## Hai capito? {#domande}
 
-::: domanda A che cosa serve la coda
+::: domanda Funzione di una coda limitata
 Chi produce è in media due volte più veloce di chi consuma. Raddoppiare i posti in coda risolve?
 ( ) Sì, purché ci sia una serratura. | La serratura protegge la coda, e il ritmo resta quello.
 (x) No, rimanda il momento in cui si riempie. | Serve un consumo più veloce, o una produzione più lenta.
 ( ) Sì, perché c'è più spazio. | Lo spazio si riempie, e si torna al punto di prima.
 :::
 
-::: domanda Perché un filo basta
+::: domanda Attesa concorrente con un solo filo
 Un server con un solo filo tiene aperte diecimila connessioni. Com'è possibile?
 ( ) Ogni connessione ha un suo filo nascosto. | Sarebbero diecimila fili, e l'ipotesi dice uno.
 (x) Quasi tutte stanno aspettando, e aspettare non occupa il filo. | Il filo lavora per chi è pronto.
 ( ) Il processore esegue diecimila istruzioni per volta. | Ne esegue una manciata.
 :::
 
-::: domanda Dopo la consegna
+::: domanda Proprietà dei dati dopo la consegna
 Un filo mette una lista in coda. Che cosa può farne dopo?
 (x) Niente: appartiene a chi la prenderà. | È la regola che tiene lontane le corse.
 ( ) Modificarla, purché prenda una serratura. | Se servisse una serratura, tanto valeva dividere il dato fin dall'inizio.

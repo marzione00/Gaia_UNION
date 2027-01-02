@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Why minus one
+::: problema Divisor of the sample variance
 The variance of a sample is calculated by dividing the sum of the squared deviations by $n-1$. The deviations are $n$, and the natural division would be by $n$. Every scientific calculator has two keys, one for each. Who is right? And, more generally, when the problem is new and nobody has already chosen the formula, where do we start to build an estimator?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Dividing by n or by n minus one
+::: previsione Bias of the variance with divisor $n$
 From a population with variance $1$ thousands of samples of five data are drawn. For each the two variances are calculated. What are they on average, and which of the two is wrong by less overall?
 ( ) On average both are $1$.
 ( ) The one with $n-1$ is $1$ on average, and has the smaller typical error.
@@ -81,7 +81,7 @@ The formula is the same as that of probability; what stays fixed changes. In $f(
 
 The table explains the laboratory. Choosing an estimator amounts to choosing a hypothesis about how the data are spread, even when nobody writes it down.
 
-::: approfondimento A twenty-two-year-old from Cambridge
+::: approfondimento Ronald Fisher and likelihood
 In $1912$ a mathematics student, Ronald Fisher, published an article of a few pages proposing to choose the parameter that maximises the probability of the data. The idea was already circulating, in various forms, from Lambert to Gauss. In ten years Fisher turned it into a theory: in $1922$ he gave it its present name, carefully separated likelihood from probability, defined consistency, efficiency and the amount of information contained in a sample. Much of the vocabulary of this station comes from that article.
 :::
 
@@ -97,7 +97,7 @@ $$E\Big(\sum_i(X_i-\bar X)^2\Big)=n\sigma^2-\sigma^2=(n-1)\,\sigma^2.\qquad\squa
 
 ## Worked examples {#esempi}
 
-::: esempio A coin and seven heads
+::: esempio Likelihood of three hypotheses
 In ten tosses seven heads come up. Compare the hypotheses $p=0.5$ and $p=0.7$. How favourable must the coin be for the data to be as probable as possible?
 
 **The likelihood.** $L(p)=p^7(1-p)^3$. The binomial coefficient is the same for every $p$ and can be omitted.
@@ -107,7 +107,7 @@ In ten tosses seven heads come up. Compare the hypotheses $p=0.5$ and $p=0.7$. H
 **The maximum.** $\ell'(p)=\tfrac7p-\tfrac3{1-p}=0$ for $p=0.7$, the observed share.
 :::
 
-::: esempio What the median costs
+::: esempio Efficiency of the median
 For a bell the median of $n$ data has variance about $\tfrac{\pi}2\cdot\tfrac{\sigma^2}n$. How many data does the median need to equal a mean made with $100$? And if the law is the double exponential, in which the variance of the mean is $\tfrac{2s^2}n$ and that of the median about $\tfrac{s^2}n$?
 
 **The bell.** $\tfrac\pi2\approx 1.57$: $157$ data are needed.
@@ -145,21 +145,21 @@ The last line reminds us that $L$ does not have the meaning of a density in $p$:
 
 ## Common mistakes {#errori}
 
-::: errore Calling likelihood a probability
+::: errore Likelihood confused with probability
 “$p=0.7$ has likelihood $0.0022$, so it is improbable.” It is the probability of the data if $p=0.7$, and it serves only to compare hypotheses on the same data.
 :::
 
-::: errore Always using the mean
+::: errore Mean used for every distribution
 The mean is excellent for bell-shaped data. With far values or with sharp edges other estimators are wrong two or three times less, with the same data.
 :::
 
-::: errore Believing that the square root preserves the absence of bias
+::: errore Bias of the standard deviation
 $s^2$ is centred for $\sigma^2$, yet $s$ underestimates $\sigma$: the square root of a mean exceeds the mean of the square roots. Bias depends on the scale in which we look.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two variances by hand [base]
+::: esercizio Variance with two divisors [base]
 For the data $4,6,8$ calculate the variance dividing by $n$ and by $n-1$. If the true mean were known and equal to $5$, which formula would you use?
 >>> soluzione
 **With the sample mean.** $\bar x=6$, squares $4,0,4$: $\tfrac83\approx 2.67$ and $\tfrac82=4$.
@@ -167,7 +167,7 @@ For the data $4,6,8$ calculate the variance dividing by $n$ and by $n-1$. If the
 **With the true mean.** We use the deviations from $5$ and divide by $n$: $\tfrac{1+1+9}3\approx 3.67$. The minus one compensates for the use of $\bar x$ in place of $\mu$, and here that reason is missing.
 :::
 
-::: esercizio Two urns [base]
+::: esercizio Likelihood ratio between two urns [base]
 Urn A has $3$ red balls out of $10$, urn B has $6$ out of $10$. From one of the two five balls are drawn with repetition: four red and one white. How many times more probable are the data with B than with A?
 >>> soluzione
 **The likelihoods.** A: $0.3^4\cdot 0.7=0.00567$. B: $0.6^4\cdot 0.4=0.05184$.
@@ -175,7 +175,7 @@ Urn A has $3$ red balls out of $10$, urn B has $6$ out of $10$. From one of the 
 **The ratio.** About $9.1$ in favour of B.
 :::
 
-::: esercizio Joining two estimates [medio]
+::: esercizio Optimal combination of two estimates [medio]
 Two centred and independent estimators of $\theta$ have variances $1$ and $4$. Among the combinations $w\hat\theta_1+(1-w)\hat\theta_2$ find the one with minimum variance. What is it?
 >>> soluzione
 **The variance.** $V(w)=w^2+4(1-w)^2$.
@@ -185,7 +185,7 @@ Two centred and independent estimators of $\theta$ have variances $1$ and $4$. A
 **The value.** $0.64+4\cdot 0.04=0.8$, less than the better of the two. The simple mean would give $1.25$, worse than the first alone.
 :::
 
-::: esercizio A maximum at the edge [medio]
+::: esercizio Maximum likelihood at the boundary [medio]
 The data $2;\ 3.5;\ 5$ come from a uniform law between $0$ and $\theta$. Write $L(\theta)$ and find the maximum. Why does setting the derivative to zero fail here?
 >>> soluzione
 **The likelihood.** Each datum has density $\tfrac1\theta$ if $\theta$ is at least the datum. $L(\theta)=\theta^{-3}$ for $\theta\ge 5$ and $0$ for $\theta<5$.
@@ -195,7 +195,7 @@ The data $2;\ 3.5;\ 5$ come from a uniform law between $0$ and $\theta$. Write $
 **The derivative.** It is $-3\theta^{-4}$, always negative: the maximum lies on an edge where $L$ jumps. It is the case of the serial numbers, and the estimate is biased downwards.
 :::
 
-::: esercizio The divisor that is wrong by least [avanzato]
+::: esercizio Divisor of minimum squared error [avanzato]
 For normal data $S=\sum_i(X_i-\bar X)^2$ has mean $(n-1)\sigma^2$ and variance $2(n-1)\sigma^4$. Among the estimators $\tfrac Sk$ find the divisor $k$ with minimum squared error.
 >>> soluzione
 **The error.** $\tfrac{2(n-1)\sigma^4}{k^2}+\left(\tfrac{n-1}k-1\right)^2\sigma^4$. With $u=\tfrac1k$ and $g=n-1$ it becomes $\sigma^4\big((2g+g^2)u^2-2gu+1\big)$.
@@ -209,21 +209,21 @@ For normal data $S=\sum_i(X_i-\bar X)^2$ has mean $(n-1)\sigma^2$ and variance $
 
 ## Did you get it? {#domande}
 
-::: domanda Is the mean always consistent
+::: domanda Inconsistent mean
 When does the mean of a sample stop approaching the centre of the population?
 ( ) When $n$ is odd. | The parity of $n$ is irrelevant.
 (x) When the law has no expected value, as with certain heavy tails. | Now and then a huge value moves the mean as far as it likes, even after millions of data.
 ( ) When the data are skewed. | It still approaches the expected value.
 :::
 
-::: domanda Reading a ratio
+::: domanda Interpretation of a likelihood ratio
 For the same data $L(\theta_1)=3\cdot 10^{-40}$ and $L(\theta_2)=10^{-40}$. What do we conclude?
 ( ) Both hypotheses are almost impossible. | With many data every precise sequence has a tiny probability, even under the true hypothesis.
 ( ) $\theta_1$ is three times more likely to be true. | We would need to know how plausible they were before the data.
 (x) The data are three times more probable with $\theta_1$ than with $\theta_2$. | It is the information that the data bring on the comparison of the two values.
 :::
 
-::: domanda Choosing an estimator
+::: domanda Robust estimator for contaminated data
 The measurements of an instrument are usually precise, and one time in ten give a very far value. Which estimator of the centre is better?
 (x) The median. | The far values count only for their place in the queue.
 ( ) The mean, because it uses all the information. | It also uses the wrong information, with its full weight.

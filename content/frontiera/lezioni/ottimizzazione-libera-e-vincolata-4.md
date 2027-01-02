@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un addestramento che striscia
+::: problema Convergenza lenta e scale diverse
 Un modello con due soli parametri viene addestrato con la discesa lungo il gradiente. Nei primi dieci passi l'errore crolla, poi per settecento passi si riduce appena. I due parametri hanno unità diverse: uno misura l'età in anni, l'altro il reddito in euro. Riscalando i dati lo stesso programma finisce in venti passi. Che cosa è cambiato nel paesaggio?
 :::
 
@@ -31,7 +31,7 @@ L'analogia della pallina ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una valle dieci volte più stretta
+::: previsione Effetto del numero di condizionamento
 Su una conca con curvature $1$ e $10$ la discesa ben regolata impiega circa $70$ passi per una certa precisione. Con curvature $1$ e $100$ ne impiega circa:
 ( ) $70$, perché il passo si adatta
 ( ) $140$
@@ -79,7 +79,7 @@ Newton rende rotonda qualunque valle quadratica e arriva in un passo. Il prezzo 
 
 **Che cosa rendere piccolo.** La funzione da minimizzare è una dichiarazione di intenti. Nei modelli che imparano dai dati si aggiunge spesso un termine che penalizza i parametri grandi, $E+\alpha\sum w_i^2$: si rinuncia a un po' di precisione sui dati conosciuti in cambio di risposte più stabili su quelli nuovi. Il termine migliora anche il condizionamento, perché aggiunge $2\alpha$ a ogni autovalore dell'hessiana.
 
-::: approfondimento Quando un indicatore diventa un obiettivo
+::: approfondimento Legge di Goodhart
 Una celebre fabbrica di chiodi delle vignette sovietiche, premiata per il numero di pezzi, produceva spilli minuscoli; premiata per il peso, un solo chiodo enorme. L'economista Charles Goodhart formulò nel 1975 l'osservazione che porta il suo nome: una regolarità statistica tende a crollare quando la si usa per controllare. Chi ottimizza sa perché. Il minimo di una funzione si trova sfruttando tutto ciò che la funzione ha dimenticato di dire. Un algoritmo che massimizza i minuti passati su un'applicazione trova i minuti, e tace sul resto. Prima di scegliere il metodo conviene quindi chiedersi: se questa grandezza diventasse perfetta, sarei contento? Che cosa peggiorerebbe intanto? Le risposte diventano vincoli, e i vincoli hanno un moltiplicatore che dice quanto costano.
 :::
 
@@ -91,7 +91,7 @@ Una celebre fabbrica di chiodi delle vignette sovietiche, premiata per il numero
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanti passi servono
+::: esempio Stima del numero di passi
 Con $\kappa=100$, quanti passi di discesa ben regolata riducono l'errore di un milione di volte?
 
 **Il fattore.** $\tfrac{99}{101}=0{,}9802$ per passo.
@@ -101,7 +101,7 @@ Con $\kappa=100$, quanti passi di discesa ben regolata riducono l'errore di un m
 **La regola.** Per $\kappa$ grande il numero di passi è circa $\tfrac\kappa2\ln\tfrac1\varepsilon$. Riscalare i dati, che può portare $\kappa$ da $100$ a $2$, vale più di un calcolatore cinquanta volte più veloce.
 :::
 
-::: esempio Dosare un concime
+::: esempio Dose ottimale di un fertilizzante
 Un campo rende $R=40+0{,}8x-0{,}004x^2$ quintali con $x$ chili di concime. Il grano vale $25$ euro al quintale, il concime $2$ euro al chilo, e oltre $80$ chili l'acqua di falda ne risente. Quanto metterne?
 
 **Massimizzare la resa.** $0{,}8-0{,}008x=0$: $100$ chili. È la risposta alla domanda sbagliata.
@@ -141,21 +141,21 @@ Moltiplicando $\kappa$ per dieci la prima colonna si moltiplica per dieci, la se
 
 ## Gli errori tipici {#errori}
 
-::: errore Accusare il modello quando è colpa delle unità
+::: errore Lentezza attribuita al modello
 Se una variabile va da $0$ a $1$ e un'altra da $0$ a $100\,000$, la valle è strettissima. Prima di cambiare algoritmo si portano le variabili alla stessa scala.
 :::
 
-::: errore Fermarsi quando il valore smette di calare
+::: errore Arresto basato sul solo valore
 Un altopiano somiglia a un arrivo. Si controlla la lunghezza del gradiente, e quando si può si riparte da altri punti.
 :::
 
-::: errore Ottimizzare fino all'ultimo decimale una funzione incerta
+::: errore Precisione superiore a quella dei dati
 Se i dati hanno un errore del $5\%$, trovare il minimo con sei cifre è fatica sprecata. Vicino al fondo la funzione è piatta: soluzioni un po' diverse valgono quasi lo stesso, e si può scegliere fra loro con altri criteri.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il passo ammesso [base]
+::: esercizio Passo massimo ammissibile [base]
 Per $f=3x^2+\tfrac12y^2$ trova l'hessiana, $\kappa$, il passo massimo e quello migliore.
 >>> soluzione
 **L'hessiana.** Diagonale, con $6$ e $1$: $\kappa=6$.
@@ -163,7 +163,7 @@ Per $f=3x^2+\tfrac12y^2$ trova l'hessiana, $\kappa$, il passo massimo e quello m
 **I passi.** Convergenza per $\eta<\tfrac13$. Il migliore è $\tfrac27=0{,}286$, con fattore $\tfrac57$ a ogni passo.
 :::
 
-::: esercizio Un passo di Newton [base]
+::: esercizio Passo di Newton in due variabili [base]
 Per $f=x^2+xy+2y^2-7y$ fai un passo di Newton da $(0,0)$. Perché è l'ultimo?
 >>> soluzione
 **I dati.** $\nabla f(0,0)=(0,-7)$, $H=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $\det H=7$.
@@ -173,7 +173,7 @@ Per $f=x^2+xy+2y^2-7y$ fai un passo di Newton da $(0,0)$. Perché è l'ultimo?
 **L'arrivo.** In $(-1,2)$: $f_x=-2+2=0$, $f_y=-1+8-7=0$. $f$ è quadratica, e il suo sviluppo al secondo ordine è lei stessa.
 :::
 
-::: esercizio Riscalare [medio]
+::: esercizio Precondizionamento per cambio di scala [medio]
 $f(x,y)=\tfrac12x^2+\tfrac12\cdot10\,000\,y^2$. Quale cambio di variabile la rende rotonda? Quanti passi si risparmiano, circa, per ridurre l'errore di mille volte?
 >>> soluzione
 **Il cambio.** $u=100y$: $f=\tfrac12(x^2+u^2)$, con $\kappa=1$.
@@ -183,7 +183,7 @@ $f(x,y)=\tfrac12x^2+\tfrac12\cdot10\,000\,y^2$. Quale cambio di variabile la ren
 **I passi dopo.** Con $\eta=1$ uno solo. In pratica le direzioni strette raramente coincidono con gli assi, e serve una rotazione: è l'analisi delle componenti principali.
 :::
 
-::: esercizio Penalizzare i parametri [medio]
+::: esercizio Regolarizzazione quadratica [medio]
 Per due dati quasi uguali l'errore è $E=(w_1+w_2-2)^2+(w_1+1{,}01w_2-2{,}02)^2$. Trova il minimo senza penalità, e spiega perché $E+0{,}1(w_1^2+w_2^2)$ dà una risposta più affidabile.
 >>> soluzione
 **Senza penalità.** I due quadrati si annullano insieme: $0{,}01w_2=0{,}02$, $w_2=2$, $w_1=0$. Se il secondo dato fosse $2{,}00$ si avrebbe $w_2=0$, $w_1=2$: un errore dell'$1\%$ capovolge la soluzione.
@@ -193,7 +193,7 @@ Per due dati quasi uguali l'errore è $E=(w_1+w_2-2)^2+(w_1+1{,}01w_2-2{,}02)^2$
 **Con la penalità.** Gli autovalori diventano circa $8{,}2$ e $0{,}2$, $\kappa\approx41$. La soluzione è vicina a $w_1\approx w_2\approx0{,}98$, e cambia di poco se i dati cambiano di poco.
 :::
 
-::: esercizio Un gradiente fatto di campioni [avanzato]
+::: esercizio Gradiente stocastico [avanzato]
 $f(x)=\tfrac1n\sum_{i=1}^n\tfrac12(x-a_i)^2$. A ogni passo si sceglie un $a_i$ a caso e si fa $x\leftarrow x-\eta(x-a_i)$. Mostra che in media il passo è quello giusto e trova quanto oscilla $x$ a regime, se gli $a_i$ hanno varianza $\sigma^2$.
 >>> soluzione
 **La media.** La media di $x-a_i$ è $x-\bar a=f'(x)$: la stima è priva di distorsione.
@@ -205,21 +205,21 @@ $f(x)=\tfrac1n\sum_{i=1}^n\tfrac12(x-a_i)^2$. A ogni passo si sceglie un $a_i$ a
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice kappa
+::: domanda Interpretazione del condizionamento
 Due problemi hanno $\kappa=2$ e $\kappa=2000$. Che cosa si prevede?
 ( ) Il secondo ha molti minimi locali. | $\kappa$ descrive la forma della conca, che qui è una sola.
 (x) La discesa semplice sul secondo è circa mille volte più lenta. | Il numero di passi cresce in proporzione a $\kappa$.
 ( ) Il secondo ha più variabili. | Con due variabili sole $\kappa$ può essere grande quanto si vuole.
 :::
 
-::: domanda A che serve l'inerzia
+::: domanda Funzione del termine di inerzia
 In una valle stretta l'inerzia aiuta perché:
 ( ) Trova la direzione dell'autovettore. | Usa soltanto i gradienti passati, senza calcolare autovettori.
 ( ) Rende più corti i passi. | Lungo l'asse li allunga.
 (x) I rimbalzi laterali si compensano e l'avanzamento si accumula. | Sommando i passi recenti resta ciò che hanno in comune.
 :::
 
-::: domanda Il minimo raggiunto
+::: domanda Obiettivo formale e obiettivo reale
 Un algoritmo di consegne minimizza i chilometri e trova un piano in cui un autista lavora quattordici ore. Che cosa è andato storto?
 ( ) L'algoritmo si è fermato in un minimo locale. | Potrebbe avere trovato il migliore in assoluto, secondo ciò che gli è stato chiesto.
 (x) Mancava un vincolo sulle ore. | La funzione taceva su ciò che conta, e l'ottimo ne ha approfittato.

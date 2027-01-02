@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How precise the cut must be
+::: problema Machining tolerance
 A square panel must have an area of $4$ square metres, with a maximum error of $0.1$. How precisely must the side be cut? And if the area were $100$, with the same tolerance?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The same epsilon at two points
+::: previsione Dependence of $\delta$ on the point
 For $f(x)=x^2$ and $\varepsilon=0.1$, around $x=2$ the best answer is $\delta\approx0.025$. Around $x=10$ it will be:
 ( ) The same.
 (x) About five times smaller.
@@ -86,7 +86,7 @@ A function continuous on a closed and bounded interval is uniformly continuous.
 
 The function $\tfrac1x$ on $(0,1]$ shows that the assumptions are needed: approaching zero the curve becomes ever steeper, and no $\delta$ works for all points.
 
-::: approfondimento Small changes that deceive a network
+::: approfondimento Adversarial examples and continuity
 A neural network that recognises images is a continuous function: changing the pixels very slightly, the output probabilities change little. And yet in 2013 it was discovered that changes invisible to the eye can be added to a photograph so as to move an image from one class to another. Continuity is safe, and the problem lies in the constant. If $K$ is enormous, a tiny variation of the input is enough to move the output a great deal. With thousands of pixels, each retouched by a whisker in the right direction, the effects add up. Part of the research on the safety of artificial intelligence tries to build networks with small $K$ and to certify it: the sentence “there is a $\delta$” becomes “here is the $\delta$”.
 :::
 
@@ -100,7 +100,7 @@ A neural network that recognises images is a continuous function: changing the p
 
 ## Worked examples {#esempi}
 
-::: esempio The square panel
+::: esempio Choice of $\delta$ for $f(x)=x^2$
 Find $\delta$ for $f(x)=x^2$ at $c=2$, for any $\varepsilon$.
 
 **Factor.** $|x^2-4|=|x-2|\,|x+2|$.
@@ -110,7 +110,7 @@ Find $\delta$ for $f(x)=x^2$ at $c=2$, for any $\varepsilon$.
 **Choose.** $5|x-2|<\varepsilon$ is enough, hence $\delta=\min\left(1,\tfrac\varepsilon5\right)$. For $\varepsilon=0.1$ it gives $0.02$, slightly less than the best possible, $0.0248$: for the definition it is perfectly fine.
 :::
 
-::: esempio Unmasking a limit
+::: esempio Proof that a limit does not exist
 Prove that $\sin\tfrac1x$ has no limit at $0$.
 
 **First sequence.** $x_n=\tfrac1{2\pi n}\to0$, and $\sin(2\pi n)=0$.
@@ -120,7 +120,7 @@ Prove that $\sin\tfrac1x$ has no limit at $0$.
 **The verdict.** Two roads, two values: by the bridge the limit is missing.
 :::
 
-::: esempio A distance sensor
+::: esempio Precision of a distance sensor
 A sensor measures a voltage $v$ and calculates the distance as $d=\tfrac{60}v$ centimetres. The voltage has an error of $0.01$ volts. How wrong is the distance at $v=2$ and at $v=0.3$?
 
 **The difference.** $\left|\tfrac{60}v-\tfrac{60}w\right|=\dfrac{60\,|v-w|}{vw}$.
@@ -158,21 +158,21 @@ Along a row $\delta$ shrinks ten times at every step; along a column it shrinks 
 
 ## Common mistakes {#errori}
 
-::: errore Choosing delta before epsilon
+::: errore Reversed order of choice
 “I take $\delta=0.01$ and see how much $f$ varies” answers another question. The tolerance on the output comes from outside, and $\delta$ is the answer.
 :::
 
-::: errore Letting delta depend on x
+::: errore Tolerance depending on the variable
 A choice such as $\delta=\tfrac\varepsilon{|x+2|}$ uses the quantity it should bound. $\delta$ may depend on $\varepsilon$ and on $c$. The factor with $x$ is bounded by a number, after asking $|x-c|<1$.
 :::
 
-::: errore Trying a single sequence
+::: errore Verification along a single sequence
 Finding one sequence along which $f(x_n)\to L$ proves little: the bridge wants them all. A single sequence is enough to refute.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A line [base]
+::: esercizio Limit of a linear function [base]
 Prove with the definition that $\lim_{x\to3}(4x-5)=7$. Which $\delta$ is needed for $\varepsilon=0.02$?
 >>> soluzione
 **The distance.** $|4x-5-7|=4|x-3|$.
@@ -180,7 +180,7 @@ Prove with the definition that $\lim_{x\to3}(4x-5)=7$. Which $\delta$ is needed 
 **The choice.** $\delta=\tfrac\varepsilon4$; for $0.02$ we need $0.005$. For a line of slope $m$ we have $\delta=\tfrac\varepsilon{|m|}$ at every point.
 :::
 
-::: esercizio Two sequences [base]
+::: esercizio Two-sequence criterion [base]
 Prove that $\cos\tfrac1x$ has no limit for $x\to0$.
 >>> soluzione
 **The sequences.** $x_n=\tfrac1{2\pi n}$ gives $\cos(2\pi n)=1$; $y_n=\tfrac1{\pi+2\pi n}$ gives $-1$.
@@ -188,7 +188,7 @@ Prove that $\cos\tfrac1x$ has no limit for $x\to0$.
 **The conclusion.** Both tend to $0$ and the values are different.
 :::
 
-::: esercizio The root at zero [medio]
+::: esercizio Continuity of the square root at zero [medio]
 Prove that $\sqrt x$ is continuous at $0$. For $\varepsilon=0.1$ what is $\delta$? Why is it so small?
 >>> soluzione
 **The condition.** $\sqrt x<\varepsilon$ is equivalent to $x<\varepsilon^2$: $\delta=\varepsilon^2$.
@@ -198,7 +198,7 @@ Prove that $\sqrt x$ is continuous at $0$. For $\varepsilon=0.1$ what is $\delta
 **The reason.** At zero the curve starts vertically: for no $K$ does $\sqrt x\le Kx$ hold near $0$. It is continuous without being Lipschitz.
 :::
 
-::: esercizio Errors passing through a calculation [medio]
+::: esercizio Lipschitz constant of a composition [medio]
 $f$ has Lipschitz constant $3$ and $g$ has constant $5$. What constant does $f\circ g$ have? If the input of a chain of ten functions with constant $2$ has error $10^{-6}$, how wrong can the output be?
 >>> soluzione
 **The composition.** $|f(g(x))-f(g(y))|\le3|g(x)-g(y)|\le15|x-y|$.
@@ -206,7 +206,7 @@ $f$ has Lipschitz constant $3$ and $g$ has constant $5$. What constant does $f\c
 **The chain.** $2^{10}=1024$: up to about one thousandth. The constants multiply, and a deep network can amplify a great deal.
 :::
 
-::: esercizio Uniform on the line [avanzato]
+::: esercizio Continuity without uniformity [avanzato]
 Prove that $x^2$ is continuous on the whole line without being uniformly so, and that $\sin x$ is uniformly continuous.
 >>> soluzione
 **The square.** For any $\delta$ take $x$ and $y=x+\tfrac\delta2$: the difference of the squares is $\delta x+\tfrac{\delta^2}4$, which for large $x$ exceeds $1$. With $\varepsilon=1$ no $\delta$ works everywhere.
@@ -218,21 +218,21 @@ Prove that $x^2$ is continuous on the whole line without being uniformly so, and
 
 ## Did you get it? {#domande}
 
-::: domanda Who chooses what
+::: domanda Variables on which $\delta$ depends
 In the definition of limit, $\delta$ may depend on:
 ( ) $\varepsilon$, $c$ and $x$. | $x$ varies inside the zone of width $\delta$, which must be fixed beforehand.
 ( ) Only $c$. | A more severe tolerance usually asks for a narrower zone.
 (x) $\varepsilon$ and $c$. | It is the answer to a request made at a point.
 :::
 
-::: domanda A smaller delta
+::: domanda Validity of a smaller $\delta$
 For a certain $\varepsilon$, $\delta=0.1$ works. Does $\delta=0.05$ work too?
 (x) Yes. | Narrowing the zone leaves points that already respected the tolerance.
 ( ) No, $\delta$ is unique. | One is enough, and all the smaller ones work.
 ( ) It depends on the function. | It holds for every function: a condition on more points also holds on fewer.
 :::
 
-::: domanda Continuous and steep
+::: domanda Steep slope and continuity
 A function has an enormous slope at a point. Is it discontinuous?
 ( ) Yes, for small $\varepsilon$. | For every $\varepsilon$ there is a zone, even if narrow.
 (x) No: a very small, still positive, $\delta$ is needed. | Continuity asks that it exist, steepness says how small it is.

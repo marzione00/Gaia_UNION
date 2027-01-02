@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three hundred tests, all green
+::: problema Error at the boundaries of a tariff
 A swimming pool computes the ticket price from the age: free under six, reduced from sixty-five up. The program has three hundred automatic tests, all passed. On the first day a child turning six gets in free. The tests are opened: age $30$, $31$, $32$, $33$… Three hundred people around forty. How many tests were really needed, and **which**?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione All the lines visited
+::: previsione Line coverage and branch coverage
 The function `price` has two choices. Three tests, ages $30$, $4$ and $70$, visit every line and every exit of it. Ten small errors are planted in the code on purpose, one at a time: a sign swapped, a number shifted by one. How many do the three tests catch?
 ( ) All ten: every line has been run.
 ( ) Nine.
@@ -68,7 +68,7 @@ An escaped mutant says one of two things. Either a test is missing, and the muta
 
 **Small and large.** The tests of a single function are quick and say where to look. Those of several parts together find the errors born **between** the parts, are slower, and when they fail they point to a wide area. Many of the former are needed and a few, chosen, of the latter.
 
-::: approfondimento Thirty-seven seconds
+::: approfondimento First flight of Ariane 5
 On $4$ June $1996$ the first Ariane $5$ took off from French Guiana, and after about thirty-seven seconds it veered and destroyed itself. The system measuring its attitude was that of Ariane $4$, tested in years of flights. It converted the horizontal velocity from a $64$-bit number into a $16$-bit integer, and on the old rocket the value was always small enough. The new one accelerated more. The integer [overflowed](unit:rappresentazione-dellinformazione-2), the computer stopped, and the backup one, with the same program, had stopped an instant before. The inquiry board noted that no test had used the trajectory of the new rocket. The reused code was correct in the region where it was born, and the flight had crossed its border.
 :::
 
@@ -80,7 +80,7 @@ On $4$ June $1996$ the first Ariane $5$ took off from French Guiana, and after a
 
 ## Worked examples {#esempi}
 
-::: esempio Four tests instead of eight
+::: esempio Pairwise combinations of options
 A printer has three options: colour yes or no, double-sided yes or no, paper A$4$ or A$3$. The combinations are $2^3=8$. With twenty options they would be $2^{20}$, more than a million.
 
 **An observation from the fault logs.** Most errors depend on a single option or on a **pair** of options. So we can ask for less: that for every pair of options all four possibilities appear.
@@ -132,21 +132,21 @@ The rule is a single line, and the first test visits all of it: complete coverag
 
 ## Common mistakes {#errori}
 
-::: errore Chasing one hundred per cent coverage
+::: errore Coverage as a goal
 If the number becomes the goal, people write tests that run the lines without checking anything. Coverage is useful when it is low: it points to where nobody has looked.
 :::
 
-::: errore Writing the expected outcome by copying it from the program
+::: errore Expected result taken from the program
 A test born this way always passes, and defends the error from whoever wants to correct it. The outcome is computed by hand, or by a second method, before running.
 :::
 
-::: errore Testing only the cases that should go well
+::: errore Neglected edge cases
 The empty list, the name with an apostrophe, the age of $-1$, the missing file: they are inputs too, and the program must answer something sensible. Every request has its classes of wrong inputs.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the classes [base]
+::: esercizio Equivalence classes of the inputs [base]
 A password is accepted if it has from $8$ to $64$ characters. List the classes, choose the smallest number of tests that puts two sentries at every border and one in every class, and say the expected outcome.
 >>> soluzione
 **The classes.** Too short, from $0$ to $7$; right, from $8$ to $64$; too long, from $65$ up.
@@ -154,7 +154,7 @@ A password is accepted if it has from $8$ to $64$ characters. List the classes, 
 **The tests.** $7$ refused, $8$ accepted, $64$ accepted, $65$ refused: four, and every class contains at least one. It is worth adding the empty password, which often follows another path in the code.
 :::
 
-::: esercizio Which test is missing [base]
+::: esercizio Undetected mutant [base]
 The function returns the larger of `a` and `b`: `if a > b: return a`, then `return b`. The tests are $(3,1)$ and $(1,3)$. (a) Are all the exits covered? (b) Is the mutant `if a >= b:` caught? (c) Which test would catch it?
 >>> soluzione
 **(a)** Yes: the first test takes the branch, the second skips it.
@@ -164,7 +164,7 @@ The function returns the larger of `a` and `b`: `if a > b: return a`, then `retu
 **(c)** None. The only case in which the two programs follow different paths is $a=b$, and there they return the same number. The mutant is harmless.
 :::
 
-::: esercizio The mutant that resists [medio]
+::: esercizio Equivalent mutant [medio]
 In the function `discount` of the laboratory `s` is $0$, or $20$ if the items are at least ten; then $5$ is added if `member and s < 15`. Prove that changing $15$ to $16$, or `<` to `<=`, is harmless. What message does this give the programmer?
 >>> soluzione
 **The possible values.** At that point `s` is $0$ or $20$. The three conditions $s<15$, $s<16$, $s\le15$ give true on $0$ and false on $20$: they are equal on everything that can arrive.
@@ -172,7 +172,7 @@ In the function `discount` of the laboratory `s` is $0$, or $20$ if the items ar
 **The message.** The number $15$ is arbitrary: any threshold from $1$ to $20$ would do the same. Perhaps what was meant was "if the large discount is missing", and writing it that way would be clearer. A resistant mutant is often a piece of code to be simplified.
 :::
 
-::: esercizio Pairs of options [medio]
+::: esercizio Pairwise testing of three factors [medio]
 A program runs on $3$ systems, with $3$ browsers and in $3$ languages. (a) How many combinations are there? (b) Prove that to cover all the pairs at least $9$ tests are needed. (c) Build nine, taking the language $\ell=(s+b)\bmod 3$.
 >>> soluzione
 **(a)** $3^3=27$. **(b)** The pairs (system, browser) are $9$, and every test contains only one.
@@ -180,7 +180,7 @@ A program runs on $3$ systems, with $3$ browsers and in $3$ languages. (a) How m
 **(c)** The nine tests are $(s,b,(s+b)\bmod3)$. Every pair $(s,b)$ appears. Given a pair $(s,\ell)$, there is a single $b=(\ell-s)\bmod3$ that produces it, so it appears; the same for $(b,\ell)$. A third of the work, and no pair forgotten. $\square$
 :::
 
-::: esercizio How many paths? [avanzato]
+::: esercizio Number of paths of a function [avanzato]
 A function has $n$ `if` choices one after the other, each without `else`. (a) How many tests are enough to visit all the lines? And all the exits? (b) How many different paths are there? (c) With $n=2$, build an error that two tests with all the exits covered let through. (d) If a choice sits inside a loop repeated ten times, how many paths does the loop have?
 >>> soluzione
 **(a)** If the conditions can all be made true together, one test visits all the lines. For the exits two are needed: all true, all false.
@@ -194,21 +194,21 @@ A function has $n$ `if` choices one after the other, each without `else`. (a) Ho
 
 ## Did you get it? {#domande}
 
-::: domanda What a passed test says
+::: domanda Conclusions from passed tests
 A thousand different tests are all passed. What can be concluded?
 ( ) That the errors left are rare. | It depends on how the thousand were chosen: the three hundred of the pool were almost the same one.
 (x) That on those thousand cases the outcome is the expected one. | How much it is worth depends on what those cases could have caught.
 ( ) That the program is correct. | It may be wrong on case one thousand and one.
 :::
 
-::: domanda Lines run and lines checked
+::: domanda Coverage and killed mutants
 A series of tests covers all the lines and catches ten per cent of the mutants. What is going on?
 ( ) The mutants are wrong. | They are wrong on purpose: the point is to notice.
 (x) The tests go through the code, and look little at the outcomes. | Or they stay far from the borders.
 ( ) The code is perfect. | Mutants measure the tests, and say little about the code.
 :::
 
-::: domanda Where to put one more test
+::: domanda Boundary values
 A fare changes at $100$ kilometres: "over $100$ one pays more". You have already tested $50$ and $300$. Which two tests do you add?
 (x) $100$ and $101$. | "Over" excludes $100$: one test on each side of the border.
 ( ) $0$ and a million. | Useful for other reasons, and far from the border.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A probability of 1.3
+::: problema Linear regression on a binary class
 You code *versicolor* as $0$ and *virginica* as $1$, and fit a line to the width of the petal. For a petal of $2.5$ cm the line answers $1.3$. For one of $1.0$ it answers $-0.16$. What does it mean?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Shifting the degree of confidence
+::: previsione Logistic function and score changes
 The score of one flower goes from $0$ to $2$, and its probability of being *virginica* from $0.50$ to $0.88$. Another flower goes from $4$ to $6$. How much does its probability change?
 ( ) Also by $0.38$, because the step is the same.
 (x) Very little: from $0.982$ to $0.998$.
@@ -85,7 +85,7 @@ The formula of the gradient is identical to that of least squares, with $p$ in p
 | $+1$ in $x_j$ | adds $b_j$ | multiplies the odds by $e^{b_j}$ |
 | solution | in one line | by steps |
 
-::: approfondimento A curve born from populations
+::: approfondimento Verhulst and Berkson
 The logistic curve was introduced by Pierre-François Verhulst between $1838$ and $1845$, to describe a population that grows fast and then slows down when resources run short. A century later Joseph Berkson proposed it for doses and responses of drugs, in place of the normal curve then in use, and coined the word *logit* for the logarithm of the odds. Many colleagues found it a conjuring trick. Today it is the final layer of most neural networks.
 :::
 
@@ -103,7 +103,7 @@ Since $\tfrac{\partial z}{\partial b_j}=x_j$, summing over the cases we find $\t
 
 ## Worked examples {#esempi}
 
-::: esempio The flower of the problem
+::: esempio Probability of a given flower
 With the score $-45.272+5.7545\,\ell+10.4467\,w$, what probability does a petal of $5.0\times1.7$ have of being *virginica*? And one of $4.5\times1.5$?
 
 **The first.** $z=-45.272+28.773+17.759=1.26$, so $p=\sigma(1.26)\approx 0.78$.
@@ -113,7 +113,7 @@ With the score $-45.272+5.7545\,\ell+10.4467\,w$, what probability does a petal 
 **The reading.** The first lies near the border, and the answer says so: “probably *virginica*” is different from “*virginica*”.
 :::
 
-::: esempio One more millimetre
+::: esempio Interpretation of a coefficient as an odds ratio
 By how much are the odds multiplied if the petal is one millimetre wider? And if it is one millimetre longer?
 
 **Wider.** $e^{10.4467\cdot0.1}\approx 2.84$.
@@ -123,7 +123,7 @@ By how much are the odds multiplied if the petal is one millimetre wider? And if
 **The reading.** The comparison between the two coefficients holds because the units are the same, centimetres. With different units it would say little.
 :::
 
-::: esempio The bill of surprise
+::: esempio Comparison by log loss
 Two forecasters give the probability of rain for three days: A declares $0.9$, $0.8$, $0.1$; B declares $0.99$, $0.99$, $0.30$. It rains on the first two days and also on the third. Who pays less?
 
 **A.** $-\ln0.9-\ln0.8-\ln0.1\approx 0.105+0.223+2.303=2.63$.
@@ -165,21 +165,21 @@ The probability goes from $0.1$ to $0.9$ when the score goes from $-2.2$ to $2.2
 
 ## Common mistakes {#errori}
 
-::: errore Reading the coefficient as a probability
+::: errore Coefficient read as a change in probability
 $b_j=0.7$ does not mean “seventy per cent more”. The odds are multiplied by $e^{0.7}\approx 2$, and the probability changes by an amount that depends on the starting point.
 :::
 
-::: errore Trusting enormous coefficients
+::: errore Diverging coefficients for separable classes
 If the program returns coefficients of a few thousand, or warns that it has not stopped, the classes are separated by a line. The rule divides well, and the probabilities it declares are almost all $0$ or $1$, without justification.
 :::
 
-::: errore Believing that the border is a curve
+::: errore Shape of the decision boundary
 The S-shaped curve is that of the probability. The border, where $p=\tfrac12$, is the line $z=0$. For a curved border we need curved columns, such as $x^2$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Odds and scores [base]
+::: esercizio Conversion between probability, odds and score [base]
 Find odds and score for $p=0.5$, $0.8$, $0.99$. What probability corresponds to $z=-2$?
 >>> soluzione
 **Odds.** $1$, $4$, $99$. **Scores.** $0$, $\ln4\approx 1.39$, $\ln99\approx 4.60$.
@@ -187,7 +187,7 @@ Find odds and score for $p=0.5$, $0.8$, $0.99$. What probability corresponds to 
 **The other way.** $\sigma(-2)=\tfrac1{1+e^2}\approx 0.12$.
 :::
 
-::: esercizio Where the border lies [base]
+::: esercizio Boundary and probability in one variable [base]
 A model gives $z=-6+2x$. Find the border, the probability for $x=4$ and the effect of one more unit.
 >>> soluzione
 **The border.** $x=3$.
@@ -195,7 +195,7 @@ A model gives $z=-6+2x$. Find the border, the probability for $x=4$ and the effe
 **At four.** $z=2$, $p\approx 0.88$. **One more unit** multiplies the odds by $e^2\approx 7.4$.
 :::
 
-::: esercizio The poorest model [medio]
+::: esercizio Intercept-only model [medio]
 With the constant $b_0$ alone, show that the smallest surprise is reached when $\sigma(b_0)$ is the share of ones among the data. With $30$ ones out of $100$, what are $b_0$ and the mean surprise?
 >>> soluzione
 **The gradient.** $\tfrac1n\sum(p-y_i)=p-\bar y=0$, so $p=\bar y$.
@@ -203,7 +203,7 @@ With the constant $b_0$ alone, show that the smallest surprise is reached when $
 **The numbers.** $b_0=\ln\tfrac{0.3}{0.7}\approx -0.85$ and surprise $-0.3\ln0.3-0.7\ln0.7\approx 0.61$. It is the entropy of a loaded coin, and the score to beat.
 :::
 
-::: esercizio One step of descent [medio]
+::: esercizio Gradient descent step [medio]
 Two cases: $x=1$ with $y=1$ and $x=-1$ with $y=0$, without a constant. From $b=0$ take one step of descent of length $1$ on the mean surprise. What is $b$, and how much has the surprise fallen?
 >>> soluzione
 **The gradient.** With $p=\tfrac12$ for both, $\tfrac12\big[(\tfrac12-1)\cdot1+(\tfrac12-0)\cdot(-1)\big]=-\tfrac12$.
@@ -213,7 +213,7 @@ Two cases: $x=1$ with $y=1$ and $x=-1$ with $y=0$, without a constant. From $b=0
 **Going on.** The two cases are separated by a line: $b$ would grow forever.
 :::
 
-::: esercizio Why surprise [avanzato]
+::: esercizio Log loss as a proper scoring rule [avanzato]
 The true probability is $q$ and we declare $p$. Show that the mean surprise $-q\ln p-(1-q)\ln(1-p)$ is smallest for $p=q$. Does the same hold for $q(1-p)^2+(1-q)p^2$? And for the loss $|y-p|$?
 >>> soluzione
 **The surprise.** The derivative $-\tfrac qp+\tfrac{1-q}{1-p}$ vanishes for $p=q$, and is increasing.
@@ -225,21 +225,21 @@ The true probability is $q$ and we declare $p$. Show that the mean surprise $-q\
 
 ## Did you get it? {#domande}
 
-::: domanda A negative coefficient
+::: domanda Interpretation of a negative coefficient
 In a model of the risk of failure the coefficient of the hours of maintenance is $-0.5$. What does it say?
 (x) Every hour multiplies the odds of failure by about $0.61$. | $e^{-0.5}\approx 0.607$.
 ( ) Half the failures depend on maintenance. | The coefficient concerns the odds, and alone it is silent about causes.
 ( ) Every hour takes $50\%$ off the probability of failure. | The probability changes in different ways according to the starting point.
 :::
 
-::: domanda Misplaced confidence
+::: domanda Cost of a wrong certainty
 A model declares $p=0$ for something that then happens. What is its mean surprise over the thousand cases of the test?
 (x) Infinite. | $-\ln0$ is infinite, and a mean with an infinite term is infinite.
 ( ) It depends on the other cases. | The others may be perfect: the bill stays infinite.
 ( ) It grows by a thousandth. | It would happen if we counted the errors, which all weigh the same.
 :::
 
-::: domanda A ring-shaped border
+::: domanda Circular boundary with derived variables
 One class lies inside a circle, the other outside. A logistic regression on $x_1$ and $x_2$ gets half the cases wrong. What do you do?
 (x) You add the column $x_1^2+x_2^2$. | The score becomes a function of the distance from the centre, and the border a circle.
 ( ) You give up the logistic. | It is enough to give it the right columns.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Sessantaquattro processori, nove volte più veloce ¦ Sixty-four processors, nine times faster
+::: problema Accelerazione inferiore al numero di processori ¦ Speedup below the number of processors
 Un laboratorio ha un programma che impiega dieci ore. Compra una macchina con $64$ processori, riscrive il codice perché lavorino tutti, e si aspetta il risultato in meno di dieci minuti. Arriva dopo un'ora e otto minuti. I processori funzionano, il programma è corretto. Dove sono finiti gli altri cinquantacinque?
 @ A laboratory has a program that takes ten hours. It buys a machine with $64$ processors, rewrites the code so that they all work, and expects the result in less than ten minutes. It arrives after an hour and eight minutes. The processors work, the program is correct. Where have the other fifty-five gone?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ With more cooks one can also decide to invite more people. This second question, how much **more** work is done in the same time, has a much more cheerful answer.
 
 # esperimento
-::: previsione Un ventesimo in fila ¦ One twentieth in line
+::: previsione Limite di una quota sequenziale ¦ Limit of a sequential fraction
 Il cinque per cento di un programma va eseguito per forza in fila; il resto si divide perfettamente. Quante volte più veloce può diventare, al massimo, con un numero illimitato di processori?
 @ Five per cent of a program must necessarily be executed in line; the rest divides perfectly. How many times faster can it become, at most, with an unlimited number of processors?
 ( ) Quanto si vuole: basta aggiungerne.
@@ -74,7 +74,7 @@ Con $s=0{,}1$ e $p=64$ si ha $S=1/(0{,}1+0{,}9/64)\approx8{,}8$: dieci ore diven
 @ With $s=0.1$ and $p=64$ we have $S=1/(0.1+0.9/64)\approx8.8$: ten hours become an hour and eight minutes. It is the case of the laboratory.
 **L'altra domanda.** Chi compra una macchina più grande di solito la usa per problemi più grandi. Se in un tempo fisso la quota in fila è $s$, e la parte che si divide viene allargata per tenere occupate $p$ mani, il lavoro fatto è $s+(1-s)\,p$ volte tanto. Con gli stessi numeri fa $57{,}7$. Le due leggi sono d'accordo, e rispondono a domande diverse.
 @ **The other question.** Whoever buys a bigger machine usually uses it for bigger problems. If in a fixed time the share in line is $s$, and the part that divides is enlarged to keep $p$ hands busy, the work done is $s+(1-s)\,p$ times as much. With the same numbers that makes $57.7$. The two laws agree, and answer different questions.
-::: approfondimento Il giorno in cui gli orologi si fermarono ¦ The day the clocks stopped
+::: approfondimento Fine della crescita delle frequenze ¦ End of the growth of clock rates
 Per trent'anni i programmi sono diventati più veloci da soli: ogni nuovo processore aveva un orologio più rapido. Verso il $2005$ la frequenza si è fermata intorno a pochi miliardi di battiti al secondo, perché portare via il calore prodotto era diventato impossibile. I transistor continuavano a raddoppiare, e i costruttori li hanno usati per mettere più processori nello stesso pezzo. Da allora un programma scritto in fila corre quasi come allora. Gene Amdahl aveva pubblicato la sua osservazione nel $1967$, per sostenere che conveniva un processore solo e veloce. Nel $1988$ John Gustafson, davanti a una macchina con $1024$ processori che accelerava alcuni calcoli di oltre mille volte, propose l'altra lettura.
 @ For thirty years programs became faster by themselves: every new processor had a quicker clock. Around $2005$ the frequency stopped at a few billion beats per second, because the heat produced could no longer be carried away. Transistors kept doubling, and the makers used them to put more processors in the same piece. Since then a program written in line runs almost as it did then. Gene Amdahl had published his observation in $1967$, to argue that a single fast processor was worth more. In $1988$ John Gustafson, in front of a machine with $1024$ processors that sped up some computations more than a thousand times, proposed the other reading.
 :::
@@ -88,7 +88,7 @@ Per trent'anni i programmi sono diventati più veloci da soli: ogni nuovo proces
 @ **A convenient consequence.** The two terms are each at most the **best possible** duration $T^*$, so $T_p\le2\,T^*$. Finding the perfect order is a [hard](unit:p-np-e-np-completezza-4) problem; taking the first ready job costs at most twice as much. $\square$
 
 # esempi
-::: esempio Sommare mille numeri ad albero ¦ Adding a thousand numbers as a tree
+::: esempio Somma parallela ad albero ¦ Parallel tree sum
 Sommare $1024$ numeri in fila è una catena di $1023$ somme. L'addizione è [associativa](unit:oggetti-e-funzioni-3), quindi si può cambiare l'ordine: prima $512$ coppie, poi $256$ coppie di risultati, e così via.
 @ Adding $1024$ numbers in line is a chain of $1023$ additions. Addition is [associative](unit:oggetti-e-funzioni-3), so the order can be changed: first $512$ pairs, then $256$ pairs of results, and so on.
 **Il lavoro** è lo stesso: $512+256+\dots+1=1023$ somme.
@@ -146,21 +146,21 @@ Con tre mani si tocca il cammino critico, e la quarta resta a guardare. L'ultima
 @ With three hands the critical path is reached, and the fourth stands and watches. The last line shows Amdahl's weariness: from $64$ to $1024$ processors, sixteen times as many, we go from $8.77$ to $9.91$.
 
 # errori
-::: errore Aggiungere mani senza guardare la catena ¦ Adding hands without looking at the chain
+::: errore Processori aggiunti senza misura ¦ Processors added without measurement
 Prima si misura che cosa è in fila: la lettura di un file, una [serratura](unit:concorrenza-2) contesa, la riunione dei risultati. Dimezzare $s$ da $0{,}1$ a $0{,}05$ raddoppia il limite; raddoppiare i processori spesso lo sfiora appena.
 @ First measure what is in line: the reading of a file, a contended [lock](unit:concorrenza-2), the gathering of the results. Halving $s$ from $0.1$ to $0.05$ doubles the limit; doubling the processors often barely grazes it.
 :::
-::: errore Dividere in pezzi troppo piccoli ¦ Dividing into pieces that are too small
+::: errore Suddivisione troppo fine ¦ Too fine a subdivision
 Affidare un lavoro a un altro filo costa qualche migliaio di operazioni. Se il pezzo ne contiene dieci, si passa il tempo a consegnare. I pezzi devono essere grandi rispetto al costo di darli via, e abbastanza numerosi da tenere tutti occupati.
 @ Entrusting a job to another thread costs a few thousand operations. If the piece contains ten, the time is spent delivering. The pieces must be large with respect to the cost of giving them away, and numerous enough to keep everyone busy.
 :::
-::: errore Misurare l'accelerazione contro la versione sbagliata ¦ Measuring the speed-up against the wrong version
+::: errore Accelerazione rispetto a un riferimento scorretto ¦ Speedup against a wrong reference
 Il confronto giusto è con il miglior programma in fila. Un algoritmo parallelo eseguito con $p=1$ ha tutti i costi della divisione e nessun vantaggio: superare lui è facile.
 @ The right comparison is with the best program in line. A parallel algorithm run with $p=1$ has all the costs of dividing and none of the advantages: beating that one is easy.
 :::
 
 # esercizi
-::: esercizio Applicare la legge ¦ Applying the law [base]
+::: esercizio Applicazione della legge di Amdahl ¦ Application of Amdahl's law [base]
 Un programma ha una quota in fila del $20$ per cento. (a) Quanto accelera con $4$ processori? (b) Con $16$? (c) Qual è il limite? (d) Se dura un'ora, qual è il tempo più breve che si può sperare?
 @ A program has a share in line of $20$ per cent. (a) How much does it speed up with $4$ processors? (b) With $16$? (c) What is the limit? (d) If it lasts an hour, what is the shortest time one can hope for?
 >>> soluzione
@@ -170,7 +170,7 @@ Un programma ha una quota in fila del $20$ per cento. (a) Quanto accelera con $4
 **(c)** $1/0{,}2=5$. **(d)** Un quinto di un'ora: $12$ minuti, senza mai raggiungerli.
 @ **(c)** $1/0.2=5$. **(d)** A fifth of an hour: $12$ minutes, without ever reaching them.
 :::
-::: esercizio Lavoro e catena ¦ Work and chain [base]
+::: esercizio Lavoro totale e cammino critico ¦ Total work and critical path [base]
 Quattro lavori: A dura $3$; B dura $2$ e viene dopo A; C dura $5$; D dura $1$ e viene dopo B e C. Trova $T_1$ e $T_\infty$. Con due mani quanto ci vuole?
 @ Four jobs: A lasts $3$; B lasts $2$ and comes after A; C lasts $5$; D lasts $1$ and comes after B and C. Find $T_1$ and $T_\infty$. With two hands how long does it take?
 >>> soluzione
@@ -180,7 +180,7 @@ Quattro lavori: A dura $3$; B dura $2$ e viene dopo A; C dura $5$; D dura $1$ e 
 **Due mani.** Una fa A e B, l'altra C: finiscono insieme a $5$. Poi D: $6$. È il cammino critico, e una terza mano sarebbe inutile.
 @ **Two hands.** One does A and B, the other C: they finish together at $5$. Then D: $6$. It is the critical path, and a third hand would be useless.
 :::
-::: esercizio Dedurre la quota da una misura ¦ Deducing the share from a measurement [medio]
+::: esercizio Quota sequenziale da una misura ¦ Sequential fraction from a measurement [medio]
 Con $8$ processori un programma va $4$ volte più veloce. Supponendo valida la legge di Amdahl, trova $s$. Quanto accelererà con $32$?
 @ With $8$ processors a program goes $4$ times faster. Assuming Amdahl's law holds, find $s$. How much will it speed up with $32$?
 >>> soluzione
@@ -190,7 +190,7 @@ Con $8$ processori un programma va $4$ volte più veloce. Supponendo valida la l
 **La previsione.** $S(32)=\dfrac{1}{\frac17+\frac{6}{7\cdot32}}=\dfrac{7}{1+\frac{6}{32}}=\dfrac{224}{38}\approx5{,}9$. Quadruplicare i processori porta da $4$ a meno di $6$; il limite è $7$.
 @ **The forecast.** $S(32)=\dfrac{1}{\frac17+\frac{6}{7\cdot32}}=\dfrac{7}{1+\frac{6}{32}}=\dfrac{224}{38}\approx5.9$. Quadrupling the processors takes us from $4$ to less than $6$; the limit is $7$.
 :::
-::: esercizio Due leggi, due domande ¦ Two laws, two questions [medio]
+::: esercizio Leggi di Amdahl e di Gustafson ¦ Amdahl's and Gustafson's laws [medio]
 Un modello del tempo gira in un'ora: $6$ minuti in fila, $54$ di calcolo che si divide. Con $60$ processori: (a) in quanto finirebbe lo stesso modello? (b) Tenendo fissa l'ora, quante volte più calcolo si potrebbe fare? (c) Perché la prima risposta delude chi vuole la previsione prima, e la seconda rallegra chi la vuole più precisa?
 @ A weather model runs in an hour: $6$ minutes in line, $54$ of computation that divides. With $60$ processors: (a) in how long would the same model finish? (b) Keeping the hour fixed, how many times more computation could be done? (c) Why does the first answer disappoint those who want the forecast sooner, and the second cheer those who want it more precise?
 >>> soluzione
@@ -203,7 +203,7 @@ Un modello del tempo gira in un'ora: $6$ minuti in fila, $54$ di calcolo che si 
 **(c)** Il tempo minimo è fissato dai sei minuti in fila. La precisione cresce con il calcolo, e quello si può moltiplicare, purché i sei minuti restino sei anche con un problema più grande.
 @ **(c)** The minimum time is fixed by the six minutes in line. Precision grows with computation, and that can be multiplied, provided the six minutes stay six even with a larger problem.
 :::
-::: esercizio Quanto può costare un ordine sfortunato ¦ How much an unlucky order can cost [avanzato]
+::: esercizio Caso sfavorevole di un ordinamento goloso ¦ Unfavourable case of greedy scheduling [avanzato]
 Con $p$ mani si devono fare $p(p-1)$ lavori da $1$ e uno da $p$, senza precedenze. (a) Qual è la durata migliore? (b) Che cosa succede se il lavoro lungo viene preso per ultimo? (c) Confronta con il fattore $2$ della dimostrazione, e di' quale regola semplice evita il guaio.
 @ With $p$ hands we must do $p(p-1)$ jobs of $1$ and one of $p$, without precedences. (a) What is the best duration? (b) What happens if the long job is taken last? (c) Compare with the factor $2$ of the proof, and say which simple rule avoids the trouble.
 >>> soluzione
@@ -218,7 +218,7 @@ Con $p$ mani si devono fare $p(p-1)$ lavori da $1$ e uno da $p$, senza precedenz
 :::
 
 # domande
-::: domanda Il limite di Amdahl ¦ Amdahl's limit
+::: domanda Accelerazione massima ¦ Maximum speedup
 Una quota $s=0{,}25$ del lavoro è in fila. Qual è l'accelerazione massima?
 @ A share $s=0.25$ of the work is in line. What is the maximum speed-up?
 ( ) $25$. | Bisogna dividere per $s$, che è una frazione.
@@ -228,7 +228,7 @@ Una quota $s=0{,}25$ del lavoro è in fila. Qual è l'accelerazione massima?
 (x) $4$. | Resta comunque un quarto del tempo di partenza.
 @ $4$. | A quarter of the starting time remains anyway.
 :::
-::: domanda Mani in più ¦ Extra hands
+::: domanda Priorità al cammino critico ¦ Priority to the critical path
 Un progetto ha lavoro $60$ e cammino critico $15$. Se si riesce a finire in $15$, quante mani servono almeno?
 @ A project has work $60$ and critical path $15$. If it can be finished in $15$, at least how many hands are needed?
 (x) Almeno $4$. | In $15$ unità di tempo $p$ mani fanno al più $15p$ di lavoro, e ne servono $60$.
@@ -238,7 +238,7 @@ Un progetto ha lavoro $60$ e cammino critico $15$. Se si riesce a finire in $15$
 ( ) Almeno $15$. | È la durata: il numero di mani viene da un rapporto.
 @ At least $15$. | That is the duration: the number of hands comes from a ratio.
 :::
-::: domanda Più lento con due ¦ Slower with two
+::: domanda Falsa condivisione ¦ False sharing
 Un programma con due fili è più lento che con uno. Quale spiegazione è plausibile?
 @ A program with two threads is slower than with one. Which explanation is plausible?
 ( ) È impossibile: due mani fanno sempre almeno quanto una. | Contano anche il tempo per consegnare e per mettersi d'accordo.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Misurare un terreno camminandoci intorno
+::: problema Area di un poligono dalle coordinate
 Un campo ha la forma di un poligono irregolare. Un rilevatore satellitare registra le coordinate dei vertici mentre qualcuno ne percorre il bordo. Come si ricava l'area dai soli vertici, senza dividere il campo in triangoli sul posto?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il verso del percorso
+::: previsione Orientamento di un triangolo
 Un triangolo ha vertici $A(0,0)$, $B(4,1)$, $C(1,3)$. Il determinante con colonne $B-A$ e $C-A$ vale $11$. Quanto vale quello con colonne $C-A$ e $B-A$, e che cosa dice sul triangolo?
 ( ) $11$: il triangolo è lo stesso.
 (x) $-11$: il triangolo è lo stesso, percorso nel verso opposto.
@@ -85,7 +85,7 @@ La matrice $K$ a elementi interi ha un'inversa modulo $26$ esattamente quando $\
 
 La formula è la stessa dell'inversa $2\times 2$; cambia il significato di «dividere per il determinante», che qui vuol dire moltiplicare per il numero $d$ con $d\cdot\det K\equiv 1$.
 
-::: approfondimento Lo stesso controllo, milioni di volte
+::: approfondimento Predicato di orientamento in geometria computazionale
 La domanda «si gira a sinistra o a destra?» è il mattone della geometria al calcolatore. Con essa si decide se due segmenti si incrociano, se un punto sta dentro un poligono, quali punti di una nuvola formano il contorno esterno. Ogni risposta costa due moltiplicazioni e qualche sottrazione, senza angoli né radici. Il punto delicato è lo zero: con numeri arrotondati, tre punti quasi allineati possono dare un segno sbagliato, e un programma che si fida ciecamente finisce per costruire un contorno impossibile. Le librerie serie ricalcolano con numeri esatti quando il determinante è troppo piccolo per essere creduto.
 :::
 
@@ -99,7 +99,7 @@ La domanda «si gira a sinistra o a destra?» è il mattone della geometria al c
 
 ## Esempi svolti {#esempi}
 
-::: esempio L'area di un campo
+::: esempio Formula dell'area di Gauss
 Un campo ha vertici, in decametri e in senso antiorario, $(1,1)$, $(7,2)$, $(8,6)$, $(4,8)$, $(2,5)$. Quanto è grande?
 
 **I lacci.** $1\cdot 2-7\cdot 1=-5$; $7\cdot 6-8\cdot 2=26$; $8\cdot 8-4\cdot 6=40$; $4\cdot 5-2\cdot 8=4$; $2\cdot 1-1\cdot 5=-3$.
@@ -109,7 +109,7 @@ Un campo ha vertici, in decametri e in senso antiorario, $(1,1)$, $(7,2)$, $(8,6
 **La lettura.** Due lacci sono negativi: corrispondono ai lati che, visti dall'origine, si percorrono in senso orario. Tolgono la zona fra l'origine e il campo, che gli altri tre avevano contato di troppo.
 :::
 
-::: esempio Cifrare e decifrare una coppia
+::: esempio Cifratura e decifratura di una coppia
 Con la chiave $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ si cifra «NO», cioè $(13,14)$ con $\text{A}=0$.
 
 **Cifrare.** $K(13,14)=(39+42,\;26+70)=(81,96)$. I resti modulo $26$ sono $(3,18)$: si trasmette «DS».
@@ -119,7 +119,7 @@ Con la chiave $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ si cifra «NO», cioè $(
 **Decifrare.** $K^{-1}(3,18)=(45+306,\;60+162)=(351,222)$, con resti $(13,14)$: di nuovo «NO».
 :::
 
-::: esempio La faccia che guarda verso di noi
+::: esempio Eliminazione delle facce nascoste
 Un motore grafico registra i vertici di ogni triangolo in senso antiorario, visti da fuori. Sullo schermo un triangolo appare con vertici $(2,1)$, $(3,5)$, $(6,2)$ in quest'ordine. Va disegnato?
 
 **Il determinante.** I lati sono $(1,4)$ e $(4,1)$: $1\cdot 1-4\cdot 4=-15$.
@@ -157,21 +157,21 @@ DSKDOULPZVRL NOTTESERENAX
 
 ## Gli errori tipici {#errori}
 
-::: errore Elencare i vertici in disordine
+::: errore Ordine errato dei vertici
 La formula dei lacci segue il bordo. Scambiando due vertici consecutivi del campo si ottiene un percorso che si incrocia, e il numero che esce non è l'area di alcuna figura riconoscibile.
 :::
 
-::: errore Dimenticare la metà o il sesto
+::: errore Omissione del fattore numerico
 Il determinante misura parallelogrammi e parallelepipedi. Un triangolo è la metà del suo parallelogramma, un tetraedro un sesto del suo parallelepipedo.
 :::
 
-::: errore Credere sicuro il cifrario di Hill
+::: errore Sicurezza attribuita al cifrario di Hill
 Chi conosce qualche coppia di testo in chiaro insieme alla sua versione cifrata ricava $K$ risolvendo un sistema lineare. La linearità, che rende comodo il calcolo, qui è il punto debole: i cifrari moderni inseriscono apposta passaggi che lineari non sono.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un triangolo [base]
+::: esercizio Area e orientamento di un triangolo [base]
 Trova l'area del triangolo di vertici $(1,2)$, $(5,3)$, $(3,7)$ e il verso in cui è percorso.
 >>> soluzione
 **I lati.** Dal primo vertice: $(4,1)$ e $(2,5)$.
@@ -181,7 +181,7 @@ Trova l'area del triangolo di vertici $(1,2)$, $(5,3)$, $(3,7)$ e il verso in cu
 **Il risultato.** Area $9$, percorso antiorario.
 :::
 
-::: esercizio Tre punti in fila [base]
+::: esercizio Condizione di allineamento [base]
 Per quale $k$ i punti $(1,1)$, $(4,3)$, $(10,k)$ sono allineati?
 >>> soluzione
 **Il determinante.** Con colonne $(3,2)$ e $(9,k-1)$: $3(k-1)-18$.
@@ -189,7 +189,7 @@ Per quale $k$ i punti $(1,1)$, $(4,3)$, $(10,k)$ sono allineati?
 **La condizione.** Si annulla quando $k-1=6$, cioè $k=7$. Infatti da un punto all'altro si sale di $2$ ogni $3$.
 :::
 
-::: esercizio Il volume di un tetraedro [medio]
+::: esercizio Volume di un tetraedro dal determinante [medio]
 Calcola il volume del tetraedro di vertici $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
 >>> soluzione
 **La matrice.** Gli spigoli dall'origine, in riga: $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
@@ -199,7 +199,7 @@ Calcola il volume del tetraedro di vertici $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,
 **Il volume.** Un sesto: $\tfrac{25}{6}\approx 4{,}17$.
 :::
 
-::: esercizio Chiavi buone e chiavi cattive [medio]
+::: esercizio Invertibilità della chiave modulo $26$ [medio]
 Quali di queste matrici possono servire da chiave per il cifrario di Hill con $26$ lettere: $\begin{pmatrix}2&1\\3&4\end{pmatrix}$, $\begin{pmatrix}1&2\\3&1\end{pmatrix}$, $\begin{pmatrix}5&2\\1&3\end{pmatrix}$, $\begin{pmatrix}4&2\\3&5\end{pmatrix}$?
 >>> soluzione
 **I determinanti.** $5$, $-5$, $13$, $14$.
@@ -209,7 +209,7 @@ Quali di queste matrici possono servire da chiave per il cifrario di Hill con $2
 **La conclusione.** Le prime due vanno bene. Con le altre due testi diversi darebbero la stessa cifra, benché come matrici di numeri reali siano entrambe invertibili.
 :::
 
-::: esercizio Ricavare la chiave [avanzato]
+::: esercizio Attacco con testo in chiaro noto [avanzato]
 Un messaggio cifrato con Hill manda $(1,0)$ in $(7,2)$ e $(3,1)$ in $(0,11)$, modulo $26$. Trova la chiave e controlla che si possa decifrare.
 >>> soluzione
 **La prima colonna.** $K(1,0)$ è la prima colonna: $(7,2)$.
@@ -223,21 +223,21 @@ Un messaggio cifrato con Hill manda $(1,0)$ in $(7,2)$ e $(3,1)$ in $(0,11)$, mo
 
 ## Hai capito? {#domande}
 
-::: domanda Un'area negativa
+::: domanda Significato di un'area negativa
 La formula dei lacci applicata a un poligono semplice dà $-12$. Che cosa significa?
 ( ) Uno dei vertici è stato letto male. | Il segno dipende dal verso in cui sono elencati i vertici, e un poligono letto bene può darlo negativo.
 (x) L'area è $12$ e i vertici sono in senso orario. | Leggendoli al contrario ogni laccio cambia segno e si ottiene $+12$.
 ( ) L'origine è fuori dal poligono. | La posizione dell'origine è indifferente: i contributi esterni si cancellano comunque.
 :::
 
-::: domanda Una trasformazione dell'area
+::: domanda Trasformazione delle aree
 Una figura di area $6$ viene trasformata con una matrice di determinante $-\tfrac12$. Che cosa si ottiene?
 ( ) Una figura di area $5{,}5$. | Il determinante moltiplica le aree, quindi la differenza non c'entra.
 ( ) Una figura di area $12$, ribaltata. | Dimezzare e raddoppiare sono azioni opposte: qui il fattore è $\tfrac12$.
 (x) Una figura di area $3$, ribaltata. | L'area si moltiplica per $\left|-\tfrac12\right|$, e il segno meno indica lo specchio.
 :::
 
-::: domanda Due aritmetiche
+::: domanda Invertibilità sui reali e modulo $26$
 Una matrice intera ha determinante $2$. Quale affermazione è corretta?
 (x) Ha un'inversa con numeri reali e nessuna modulo $26$. | $2$ è diverso da zero, e però ha un divisore in comune con $26$.
 ( ) Ha un'inversa in entrambi i casi. | Modulo $26$ i multipli di $2$ sono tutti pari, e nessuno è congruo a $1$.

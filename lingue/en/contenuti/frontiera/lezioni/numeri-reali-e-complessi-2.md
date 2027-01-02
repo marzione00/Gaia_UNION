@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The record nobody reaches
+::: problema Bounded set without a maximum
 A car accelerates and at every second its speed is $\tfrac{n}{n+1}$ of the declared top speed. What is the highest speed it reaches? If the answer “none” seems awkward, how can we describe the ceiling that holds it back?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The ceiling of small squares
+::: previsione Irrational supremum
 Consider all the positive fractions whose square is less than $2$. What is their lowest ceiling, looking for it among the fractions?
 ( ) $1.41$
 ( ) $1.5$
@@ -82,7 +82,7 @@ From the axiom follow four facts in constant use.
 3. **Roots.** Every positive real has an $n$-th root.
 4. **Nested intervals.** Closed intervals, each inside the previous one, have a point in common.
 
-::: approfondimento Building the reals with scissors
+::: approfondimento Dedekind cuts
 The axiom can also be proved, provided we build the real numbers starting from the fractions. Richard Dedekind did it in 1872 with a simple idea: cutting the line of the fractions into two parts, one entirely to the left of the other. If the cut falls on a fraction, it denotes that fraction. If it falls in a hole, the cut itself is promoted to a number. $\sqrt2$ becomes the pair of sets “fractions that are negative or whose square is less than $2$” and “all the others”. Operations are defined on the cuts, and the supremum of a set of numbers is the union of their left parts. Dedekind wrote that what had driven him was the discomfort of teaching differential calculus while leaning, at the decisive points, on a drawing.
 :::
 
@@ -98,7 +98,7 @@ The axiom can also be proved, provided we build the real numbers starting from t
 
 ## Worked examples {#esempi}
 
-::: esempio Finding and proving a supremum
+::: esempio Computation and proof of a supremum
 Find $\sup$ and $\inf$ of $A=\left\{\tfrac{3n+1}{n+2}: n\ge 1\right\}$.
 
 **Rewrite.** $\tfrac{3n+1}{n+2}=3-\tfrac5{n+2}$: it increases with $n$, and stays below $3$.
@@ -108,7 +108,7 @@ Find $\sup$ and $\inf$ of $A=\left\{\tfrac{3n+1}{n+2}: n\ge 1\right\}$.
 **The supremum.** $3$ is an upper bound. Given $\varepsilon$, we need $\tfrac5{n+2}<\varepsilon$, that is $n>\tfrac5\varepsilon-2$, and such an $n$ exists by Archimedes. Hence $\sup A=3$, and the maximum is missing.
 :::
 
-::: esempio Bisection
+::: esempio Bisection method
 Find a solution of $x^3=x+1$ to three decimals.
 
 **The starting interval.** $f(x)=x^3-x-1$: $f(1)=-1$, $f(2)=5$. The curve goes from below to above zero.
@@ -120,7 +120,7 @@ Find a solution of $x^3=x+1$ to three decimals.
 **What guarantees the result.** The intervals are nested: completeness ensures that they tighten on a true number.
 :::
 
-::: esempio Guaranteed performance
+::: esempio Asymptotic estimate of a running time
 An algorithm on $n$ data takes $T(n)=5n+20\sqrt n$ operations. What is the smallest constant $C$ for which $T(n)\le C\,n$ for every $n\ge 1$? And for $n\ge 100$?
 
 **A supremum.** The best constant is $\sup\tfrac{T(n)}n=\sup\left(5+\tfrac{20}{\sqrt n}\right)$.
@@ -157,21 +157,21 @@ Ten steps for every three digits: it is slow and safe. The ancient method of the
 
 ## Common mistakes {#errori}
 
-::: errore Calling every supremum a maximum
+::: errore Supremum mistaken for a maximum
 $[0,1)$ has supremum $1$ and no maximum. In an optimisation problem the difference matters: the best value may be approached without any choice achieving it.
 :::
 
-::: errore Checking only half of the definition
+::: errore Partial check of the definition
 “$3$ is an upper bound” makes it a ceiling, one among infinitely many. To say that it is the lowest we must show that below it, at distance $\varepsilon$, someone sticks out.
 :::
 
-::: errore Using open intervals instead of closed ones
+::: errore Nested open intervals
 The intervals $\left(0,\tfrac1n\right)$ are nested and ever shorter, and no number lies in all of them. The missing point is precisely the end, $0$, which open intervals exclude.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four sets [base]
+::: esercizio Bounds, maximum and minimum of four sets [base]
 Find supremum, infimum, maximum and minimum of $(2,5]$, $\left\{(-1)^n\right\}$, $\left\{1-\tfrac1n\right\}$ and $\{x:|x-1|<3\}$.
 >>> soluzione
 **The first two.** $(2,5]$: $\sup=\max=5$, $\inf=2$, no minimum. $\{(-1)^n\}$: maximum $1$, minimum $-1$.
@@ -179,7 +179,7 @@ Find supremum, infimum, maximum and minimum of $(2,5]$, $\left\{(-1)^n\right\}$,
 **The others.** $\left\{1-\tfrac1n\right\}$: minimum $0$, $\sup=1$, no maximum. The last is $(-2,4)$: $\sup=4$, $\inf=-2$, neither maximum nor minimum.
 :::
 
-::: esercizio How far ahead we must go [base]
+::: esercizio Term beyond which a tolerance holds [base]
 For $\tfrac n{n+1}$ find the first $n$ that comes within less than $0.001$ of $1$.
 >>> soluzione
 **The distance.** $1-\tfrac n{n+1}=\tfrac1{n+1}$.
@@ -187,7 +187,7 @@ For $\tfrac n{n+1}$ find the first $n$ that comes within less than $0.001$ of $1
 **The condition.** $\tfrac1{n+1}<0.001$ gives $n>999$, hence $n=1000$.
 :::
 
-::: esercizio Sum of sets [medio]
+::: esercizio Supremum of a sum of sets [medio]
 Prove that $\sup(A+B)=\sup A+\sup B$, where $A+B$ contains all the sums $a+b$. Does the same hold for $\sup(f+g)$ of two functions?
 >>> soluzione
 **It is a ceiling.** $a\le\sup A$ and $b\le\sup B$ give $a+b\le\sup A+\sup B$.
@@ -197,7 +197,7 @@ Prove that $\sup(A+B)=\sup A+\sup B$, where $A+B$ contains all the sums $a+b$. D
 **For functions.** Only $\sup(f+g)\le\sup f+\sup g$ holds, because $x$ is the same for both. With $f=\sin x$ and $g=-\sin x$: $0$ against $2$.
 :::
 
-::: esercizio Timed bisection [medio]
+::: esercizio Search for a value through thresholds [medio]
 A sensor can only say whether the temperature exceeds a threshold that you choose. The temperature is between $0$ and $100$ degrees. How many measurements are needed to know it within an interval of $0.1$ degrees? And of $0.01$?
 >>> soluzione
 **The length.** After $n$ measurements the interval has length $\tfrac{100}{2^n}$.
@@ -207,7 +207,7 @@ A sensor can only say whether the temperature exceeds a threshold that you choos
 **A link.** Every measurement carries one bit: it is the same calculation as the yes-or-no questions in the station on entropy.
 :::
 
-::: esercizio A fixed point without calculations [avanzato]
+::: esercizio Fixed point of an increasing function [avanzato]
 A function $f$ from $[0,1]$ to $[0,1]$ is increasing, possibly with jumps: $x\le y$ implies $f(x)\le f(y)$. Prove that there is $c$ with $f(c)=c$.
 >>> soluzione
 **The right set.** Let $A=\{x:x\le f(x)\}$. It contains $0$ and is bounded by $1$: there is $c=\sup A$.
@@ -221,21 +221,21 @@ A function $f$ from $[0,1]$ to $[0,1]$ is increasing, possibly with jumps: $x\le
 
 ## Did you get it? {#domande}
 
-::: domanda What the fractions lack
+::: domanda Gaps in the rational numbers
 Why is the set of fractions with square less than $2$ the typical example?
 ( ) It is unbounded. | It lies entirely below $1.5$.
 (x) It is bounded, and among the fractions the smallest upper bound is missing. | Its supremum is $\sqrt2$.
 ( ) It is empty. | It contains $1$, $1.4$ and infinitely many other fractions.
 :::
 
-::: domanda Recognising a supremum
+::: domanda Upper bound and supremum
 No element of $A$ exceeds $7$. What else is needed to say $\sup A=7$?
 ( ) That $7$ belongs to $A$. | It would be enough, and it asks too much: then $7$ would be the maximum.
 ( ) That $A$ is infinite. | $\{7\}$ is finite and has supremum $7$.
 (x) That for every $\varepsilon>0$ there is an element of $A$ greater than $7-\varepsilon$. | In this way every lower ceiling fails.
 :::
 
-::: domanda A step smaller than everything
+::: domanda Archimedean property
 Is there a positive real number smaller than $\tfrac1n$ for every integer $n$?
 (x) No. | If $x>0$, by Archimedes an integer exceeds $\tfrac1x$, and then $\tfrac1n<x$.
 ( ) Yes, $0.000\dots1$ with infinitely many zeros. | A digit after infinitely many zeros has no place: in the decimal expansion every digit has a finite position.

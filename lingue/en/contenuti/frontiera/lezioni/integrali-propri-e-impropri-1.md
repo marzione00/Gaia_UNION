@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The water of a flood
+::: problema Volume from flow-rate measurements
 During a flood a station measures the flow of a river every hour, in cubic metres per second: $40$, $65$, $120$, $210$, $260$, $230$, $170$, $110$, $70$. How much water has passed in eight hours? The flow changes continuously, and the multiplication “flow times time” holds only when the flow stays still.
 :::
 
@@ -31,7 +31,7 @@ The analogy of the pixels has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Twice the strips
+::: previsione Error as a function of the number of strips
 The area under $x^2$ between $0$ and $1$ is $\tfrac13$. With four strips, as high as the curve at their midpoint, the sum is wrong by $0.0052$. With eight strips it is wrong by about:
 ( ) $0.0052$, the same
 ( ) $0.0026$, half
@@ -82,7 +82,7 @@ The **mean value** of $f$ on $[a,b]$ is $\tfrac1{b-a}\int_a^bf(x)\,dx$: the heig
 
 How wrong are we if we stop at $n$ strips? If $|f'|\le M_1$, with the height on the left or on the right the error is at most $\tfrac{M_1(b-a)^2}{2n}$. If $|f''|\le M_2$, with trapezoids it is at most $\tfrac{M_2(b-a)^3}{12n^2}$, and with the height at the centre half of that. It is the same difference of order met with numerical derivatives.
 
-::: approfondimento The Method found again
+::: approfondimento Archimedes' method
 Archimedes knew that the parabolic segment is four thirds of the inscribed triangle, and proved it with a rigorous construction that does not reveal where the idea comes from. The idea was in another work, the *Method*, where he confesses to cutting figures into very thin slices and weighing them ideally on a balance. That text was believed lost. In 1906 the Danish philologist Johan Ludvig Heiberg recognised it in Constantinople, under the lines of a prayer book: in the thirteenth century a copyist had scraped the parchment to reuse it. The codex disappeared again, reappeared at an auction in 1998 and was studied with ultraviolet light and X-rays. Nineteen centuries before Newton someone was already adding strips.
 :::
 
@@ -98,7 +98,7 @@ because in the sum all the intermediate values cancel. Every lower sum is less t
 
 ## Worked examples {#esempi}
 
-::: esempio The volume of the flood
+::: esempio Estimate by the trapezoidal rule
 Estimate the water that passed in eight hours with the measurements of the opening problem.
 
 **The strips.** Eight strips one hour wide, that is $3600$ seconds. With the height on the left the sum of the flows is $1205$, on the right $1235$.
@@ -108,7 +108,7 @@ Estimate the water that passed in eight hours with the measurements of the openi
 **The mean flow.** $\tfrac{1220}8=152.5$ cubic metres per second. The true error remains unknown: between two measurements the river may have done anything, and to know it we need closer measurements.
 :::
 
-::: esempio How many strips for four decimals
+::: esempio Number of strips for a given accuracy
 How many trapezoidal strips guarantee $\int_0^1e^{-x^2}\,dx$ with error below $10^{-4}$?
 
 **The ceiling.** $f''(x)=(4x^2-2)e^{-x^2}$, which on $[0,1]$ is at most $2$ in absolute value.
@@ -148,21 +148,21 @@ At every doubling trapezoids and midpoint divide the error by four, with opposit
 
 ## Common mistakes {#errori}
 
-::: errore Saying “area” when the function changes sign
+::: errore Integral of a function of changing sign
 $\int_0^{2\pi}\sin x\,dx=0$, and the figure between the curve and the axis has area $4$. To have the geometric area we integrate $|f|$, dividing where the function vanishes.
 :::
 
-::: errore Treating dx as an ornament
+::: errore Meaning of the symbol $dx$
 $dx$ recalls the base of the strips and says which variable flows. In $\int_0^1xt^2\,dt$ it is $t$ that flows, and $x$ is a fixed number: the result is $\tfrac x3$.
 :::
 
-::: errore Trusting few strips on an oscillating function
+::: errore Insufficient sampling of an oscillating function
 With four strips $\sin^2(4\pi x)$ on $[0,1]$ comes out zero, because all the measurements fall where the function vanishes. The true value is $\tfrac12$. The strips must be thinner than the details.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The logarithm of two [base]
+::: esercizio Numerical estimate of $\ln2$ [base]
 Estimate $\int_1^2\tfrac1x\,dx$ with four strips and the height at the centre. The true value is $\ln2=0.69315$.
 >>> soluzione
 **The centres.** $1.125$, $1.375$, $1.625$, $1.875$, with heights $0.8889$, $0.7273$, $0.6154$, $0.5333$.
@@ -170,7 +170,7 @@ Estimate $\int_1^2\tfrac1x\,dx$ with four strips and the height at the centre. T
 **The sum.** $0.25\cdot2.7649=0.6912$: $0.0019$ is missing.
 :::
 
-::: esercizio The sprint [base]
+::: esercizio Distance from speed measurements [base]
 A cyclist starts from rest; every $10$ seconds the speed in m/s is $0$, $6$, $11$, $15$, $18$, $20$. Between which values does the distance covered in $50$ seconds lie? Which is the best estimate?
 >>> soluzione
 **The two extremes.** The speed increases: on the left $10\cdot50=500$ m, on the right $10\cdot70=700$ m.
@@ -178,7 +178,7 @@ A cyclist starts from rest; every $10$ seconds the speed in m/s is $0$, $6$, $11
 **The estimate.** The trapezoids give $600$ m, that is a mean speed of $12$ m/s.
 :::
 
-::: esercizio The volume of a sphere [medio]
+::: esercizio Volume of the sphere [medio]
 Cut a sphere of radius $R$ into thin discs and find the volume, knowing that $\int_0^Rx^2\,dx=\tfrac{R^3}3$.
 >>> soluzione
 **One disc.** At distance $x$ from the centre the radius is $\sqrt{R^2-x^2}$, and the volume is $\pi(R^2-x^2)\,\Delta x$.
@@ -186,7 +186,7 @@ Cut a sphere of radius $R$ into thin discs and find the volume, knowing that $\i
 **The sum.** $2\int_0^R\pi(R^2-x^2)\,dx=2\pi\left(R^3-\tfrac{R^3}3\right)=\tfrac43\pi R^3$. It is the same slicing argument as Archimedes'.
 :::
 
-::: esercizio A sum that is an integral [medio]
+::: esercizio Limit of sums as an integral [medio]
 Recognise an integral in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\frac1n}+\frac1{1+\frac2n}+\dots+\frac1{1+\frac nn}\right)$ and write the limit.
 >>> soluzione
 **The reading.** $\tfrac1n$ is the base, $x_k=\tfrac kn$ the points on the right, $f(x)=\tfrac1{1+x}$ the height on $[0,1]$.
@@ -194,7 +194,7 @@ Recognise an integral in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\f
 **The limit.** $\int_0^1\tfrac{dx}{1+x}=\ln2$. Simplifying, the sum is $\tfrac1{n+1}+\tfrac1{n+2}+\dots+\tfrac1{2n}$, which with $n=3$ is already $0.617$.
 :::
 
-::: esercizio A function that escapes the strips [avanzato]
+::: esercizio Dirichlet function [avanzato]
 $D(x)$ is $1$ if $x$ is rational and $0$ if it is irrational. Show that on $[0,1]$ it has no integral in Riemann's sense.
 >>> soluzione
 **Rational points.** Every strip, however thin, contains a rational. Choosing those, every sum is $\sum1\cdot\Delta x=1$.
@@ -206,21 +206,21 @@ $D(x)$ is $1$ if $x$ is rational and $0$ if it is irrational. Show that on $[0,1
 
 ## Did you get it? {#domande}
 
-::: domanda Which unit of measurement
+::: domanda Units of an integral
 The power drawn by a house, in kilowatts, is plotted as a function of time in hours. The area under the curve in a day is:
 ( ) The mean power, in kilowatts. | For that we divide the area by $24$ hours.
 (x) The energy used, in kilowatt-hours. | The height is multiplied by the base, and with it the units.
 ( ) A number without units. | Riemann sums are products of quantities with their units.
 :::
 
-::: domanda An underestimate
+::: domanda Lower estimate of a decreasing function
 $f$ is positive and decreasing on $[a,b]$. Which rule certainly gives a sum smaller than the integral?
 ( ) The height on the left. | On the left is the largest value of each strip: the sum is an overestimate.
 (x) The height on the right. | If the function goes down, on the right is the smallest value of each strip.
 ( ) The trapezoids. | It depends on the concavity: for a curve concave upwards they overestimate.
 :::
 
-::: domanda A zero integral
+::: domanda Conclusions from a zero integral
 $\int_{-1}^1f(x)\,dx=0$. What can be concluded with certainty?
 ( ) $f$ is zero everywhere. | $f(x)=x$ has zero integral and vanishes at a single point.
 ( ) $f$ is odd. | $f(x)=3x^2-1$ has zero integral too, and it is even.

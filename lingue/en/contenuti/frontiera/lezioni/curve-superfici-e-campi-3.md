@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two roads to the same summit
+::: problema Work along different paths
 From the refuge to the summit we can climb along the ridge or through the woods. The weight of the rucksack does the same work in both cases. The wind, which circles round the mountain, helps on one road and hinders on the other. What distinguishes the two fields? Can we tell **before** setting out, looking only at the formulas?
 :::
 
@@ -31,7 +31,7 @@ The image of the river has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two roads in the whirlpool
+::: previsione Circulation of a rotational field
 In the field $\mathbf F=(-y,x)$ we go from $(0,0)$ to $(1,1)$ first along the line $y=x$, then along the parabola $y=x^2$. The work is:
 ( ) the same, because the end points are the same
 (x) zero on the line, $\tfrac13$ on the parabola
@@ -90,7 +90,7 @@ The quantity $Q_x-P_y$ is called the **curl** of the plane field: it is the circ
 
 $$|D|=\frac12\oint_Cx\,dy-y\,dx.$$
 
-::: approfondimento A miller from Nottingham
+::: approfondimento George Green and his theorem
 George Green left school at nine to work in his father's mill. He studied alone, at night, on the top floor of the windmill. In 1828 he published at his own expense an essay on the application of mathematics to electricity, sold by subscription to fifty-two people, many of whom in all probability did not understand a page of it. In it are found the word “potential” and the ideas from which comes the theorem bearing his name. He died in 1841 almost unknown. Four years later the young William Thomson, the future Lord Kelvin, found a copy of the essay and took it to Paris, where the mathematicians were astonished. Meanwhile in Schaffhausen Jakob Amsler in 1854 turned the same principle into an instrument, the **planimeter**: a jointed arm with a small wheel, which by following the outline on a map recorded its area.
 :::
 
@@ -108,7 +108,7 @@ It is the contribution of $Q\,dy$ on the right side, travelled upwards, and on t
 
 ## Worked examples {#esempi}
 
-::: esempio Building a potential
+::: esempio Construction of a potential
 Is the field $\mathbf F=(2xy+3,\;x^2-2y)$ conservative? How much work does it do from $(0,0)$ to $(2,1)$?
 
 **The check.** $P_y=2x$, $Q_x=2x$: equal, on the whole plane.
@@ -118,7 +118,7 @@ Is the field $\mathbf F=(2xy+3,\;x^2-2y)$ conservative? How much work does it do
 **The work.** $U(2,1)-U(0,0)=4+6-1=9$, along any road.
 :::
 
-::: esempio An ellipse measured from its border
+::: esempio Area of the ellipse by Green's theorem
 Find the area of the ellipse $\mathbf r=(a\cos t,b\sin t)$.
 
 **The formula.** $\tfrac12\int_0^{2\pi}\big(a\cos t\cdot b\cos t+b\sin t\cdot a\sin t\big)dt=\tfrac12\int_0^{2\pi}ab\,dt=\pi ab$.
@@ -151,21 +151,21 @@ A few products against thirty-six thousand checks, which give the same value to 
 
 ## Common mistakes {#errori}
 
-::: errore Checking the derivatives and forgetting the hole
+::: errore Irrotational field on a region with a hole
 $Q_x=P_y$ guarantees a potential if the region has no holes. Around a point where the field is missing, the circulation can be non-zero.
 :::
 
-::: errore Using Green on an open curve
+::: errore Green's theorem on an open curve
 The theorem is about the **closed** border of a region. An open curve can be closed with a convenient stretch, provided its contribution is then removed.
 :::
 
-::: errore Forgetting the direction
+::: errore Neglected direction of traversal
 Travelling the curve backwards the work changes sign. A negative area from the border formula says that we went clockwise.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A direct work [base]
+::: esercizio Work along a segment [base]
 Calculate the work of $\mathbf F=(y,2x)$ along the segment from $(0,0)$ to $(1,3)$. Is the field conservative?
 >>> soluzione
 **The curve.** $\mathbf r=(t,3t)$, $\mathbf r'=(1,3)$, $\mathbf F=(3t,2t)$.
@@ -175,7 +175,7 @@ Calculate the work of $\mathbf F=(y,2x)$ along the segment from $(0,0)$ to $(1,3
 **The check.** $Q_x=2$ and $P_y=1$: different. Another road would give another number.
 :::
 
-::: esercizio The rucksack [base]
+::: esercizio Work of gravity [base]
 The weight of a hiker is $\mathbf F=(0,-mg)$, with $m=70$ kg. Find a potential and the work of the weight in a climb of $800$ m of altitude, whatever the path.
 >>> soluzione
 **The potential.** $U=-mgy$.
@@ -183,7 +183,7 @@ The weight of a hiker is $\mathbf F=(0,-mg)$, with $m=70$ kg. Find a potential a
 **The work.** $-70\cdot9.81\cdot800=-549\,000$ J: about $131$ kilocalories, which the muscles must supply at least four times over, given their efficiency.
 :::
 
-::: esercizio A potential with an exponential [medio]
+::: esercizio Potential with an exponential term [medio]
 Show that $\mathbf F=(e^y,\;xe^y+1)$ is conservative and calculate the work from $(0,0)$ to $(1,1)$.
 >>> soluzione
 **The check.** $P_y=e^y=Q_x$.
@@ -193,7 +193,7 @@ Show that $\mathbf F=(e^y,\;xe^y+1)$ is conservative and calculate the work from
 **The work.** $U(1,1)-U(0,0)=e+1=3.72$.
 :::
 
-::: esercizio A turn avoided [medio]
+::: esercizio Circulation by Green's theorem [medio]
 Calculate $\oint(x^2-y)\,dx+(x+y^2)\,dy$ on the circle of radius $2$, anticlockwise.
 >>> soluzione
 **With Green.** $Q_x-P_y=1-(-1)=2$.
@@ -201,7 +201,7 @@ Calculate $\oint(x^2-y)\,dx+(x+y^2)\,dy$ on the circle of radius $2$, anticlockw
 **The result.** $2\cdot4\pi=8\pi=25.1$. The terms $x^2$ and $y^2$ have disappeared: they are the conservative part of the field, and over a complete turn they count zero.
 :::
 
-::: esercizio The hidden whirlpool [avanzato]
+::: esercizio Vortex field [avanzato]
 For $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ check that $Q_x=P_y$ away from the origin. Then calculate the circulation on the unit circle. How are the two facts reconciled?
 >>> soluzione
 **The derivatives.** $Q_x=\tfrac{y^2-x^2}{(x^2+y^2)^2}$, and by symmetry $P_y$ is the same.
@@ -213,21 +213,21 @@ For $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ check that $Q
 
 ## Did you get it? {#domande}
 
-::: domanda There and back
+::: domanda Work on an outward and return path
 In **any** field we go from $A$ to $B$ and come back along the same road. The total work:
 (x) Is zero. | On the way back every stretch is travelled backwards, with the opposite sign.
 ( ) Is zero only if the field is conservative. | That condition is needed when the return is along another road.
 ( ) Is twice that of the outward journey. | That would happen with a quantity that ignores the direction, such as the distance travelled.
 :::
 
-::: domanda A failed check
+::: domanda Consequence of different mixed derivatives
 For a certain field $Q_x\neq P_y$ at a point. Then:
 ( ) A complicated potential might exist. | If it existed, the mixed derivatives would coincide.
 (x) There is a small turn with non-zero circulation. | Near that point $Q_x-P_y$ has a constant sign, and Green gives a non-zero number.
 ( ) The work is non-zero on every closed curve. | On some curves the contributions may cancel.
 :::
 
-::: domanda An area from the border
+::: domanda Area from a line integral
 Going anticlockwise round a boundary we find $\oint x\,dy-y\,dx=600$ m². The area of the plot is:
 ( ) $1200$ m² | The field has curl $2$, so the circulation is already twice the area.
 ( ) $600$ m² | The factor $\tfrac12$ is missing.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'incasso di domani
+::: problema Somma di un numero casuale di addendi
 In un negozio entrano in media quaranta clienti al giorno, qualche volta venticinque e qualche volta cinquantacinque. Ognuno spende in media quindici euro, con grandi differenze. Quanto si incasserà domani, e con quale incertezza?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove sta l'incertezza
+::: previsione Contributi alla varianza di un incasso
 I clienti sono di Poisson con media $40$; ogni spesa ha media $15$ euro e deviazione $20$. Da dove viene la maggior parte della varianza dell'incasso?
 ( ) Dal numero dei clienti, quasi per intero.
 (x) Dalle spese diverse, per circa due terzi.
@@ -83,7 +83,7 @@ Per la legge della somma di due variabili indipendenti si percorrono tutti i mod
 | legge di una somma | convoluzione, con indipendenza |
 | quantità che dipende da un'altra incerta | condizionare, poi mediare |
 
-::: approfondimento Il triangolo dei due dadi
+::: approfondimento Convoluzione
 La somma di due dadi ha un profilo a triangolo, da due a dodici con il massimo a sette: è la convoluzione di due rettangoli. Aggiungendo un terzo dado il profilo si arrotonda, con dieci è una campana quasi perfetta. Ogni convoluzione smussa gli angoli, e questa è una prima spiegazione della normale, che le convoluzioni lasciano di forma invariata. La stessa operazione sfoca una fotografia, dove ogni punto viene distribuito sui vicini, e riverbera un suono in una cattedrale. Nelle reti neurali che analizzano le immagini i pesi della convoluzione si imparano dai dati, e il nome del metodo è rimasto quello.
 :::
 
@@ -97,7 +97,7 @@ La somma di due dadi ha un profilo a triangolo, da due a dodici con il massimo a
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il negozio, per intero
+::: esempio Media e varianza di una somma casuale
 Clienti di Poisson con media $40$, spesa di media $15$ e deviazione $20$. Quanto è probabile incassare meno di $300$ euro, se l'incasso è circa normale?
 
 **La media.** $40\cdot 15=600$.
@@ -107,7 +107,7 @@ Clienti di Poisson con media $40$, spesa di media $15$ e deviazione $20$. Quanto
 **La probabilità.** $z=\tfrac{300-600}{158}\approx -1{,}90$, e $\Phi(-1{,}90)\approx 0{,}029$: un giorno su trentacinque.
 :::
 
-::: esempio Una previsione in unità vere
+::: esempio Previsione lineare del peso
 In un gruppo la statura ha media $175$ cm e deviazione $7$; il peso ha media $72$ kg e deviazione $10$; la correlazione è $0{,}5$. Quale peso si prevede per una persona di $189$ cm?
 
 **La pendenza.** $0{,}5\cdot\tfrac{10}7\approx 0{,}714$ kg per centimetro.
@@ -117,7 +117,7 @@ In un gruppo la statura ha media $175$ cm e deviazione $7$; il peso ha media $72
 **Al contrario.** Per una persona di $82$ kg si prevedono $175+0{,}5\cdot 0{,}7\cdot 10=178{,}5$ cm. Le due rette sono diverse, perché rispondono a domande diverse.
 :::
 
-::: esempio La somma di due uniformi
+::: esempio Densità della somma di due uniformi
 $X$ e $Y$ sono uniformi fra $0$ e $1$, indipendenti. Trovare la densità di $S=X+Y$ e $P(S\le 0{,}5)$.
 
 **La convoluzione.** Per $s\le 1$, $x$ può andare da $0$ a $s$: $f(s)=s$. Per $s$ fra $1$ e $2$, $x$ va da $s-1$ a $1$: $f(s)=2-s$.
@@ -161,21 +161,21 @@ La media e la deviazione tornano. Sotto i trecento euro la simulazione trova cir
 
 ## Gli errori tipici {#errori}
 
-::: errore Trattare il numero dei termini come fisso
+::: errore Numero di addendi trattato come costante
 $\operatorname{Var}(S)=E(N)\sigma^2$ dimentica che anche $N$ varia. Nel negozio darebbe una deviazione di $126$ euro al posto di $158$.
 :::
 
-::: errore Rovesciare la retta di previsione
+::: errore Inversione della retta di previsione
 Risolvere $\hat y=a+bx$ rispetto a $x$ per prevedere $X$ da $Y$ dà una retta troppo ripida. Si scambiano i ruoli nella formula, e la pendenza diventa $\rho\tfrac{\sigma_X}{\sigma_Y}$.
 :::
 
-::: errore Sommare le densità per avere la densità della somma
+::: errore Somma delle densità
 $f_X+f_Y$ ha area due e descrive un'altra cosa. La densità di $X+Y$ è la convoluzione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre dadi e una moneta [base]
+::: esercizio Media e varianza di un esperimento in due stadi [base]
 Si lancia una moneta: con testa si lanciano tre dadi, con croce uno solo. Quanto vale in media il punteggio totale?
 >>> soluzione
 **Le due tappe.** Con testa $10{,}5$, con croce $3{,}5$.
@@ -183,7 +183,7 @@ Si lancia una moneta: con testa si lanciano tre dadi, con croce uno solo. Quanto
 **La media.** $\tfrac{10{,}5+3{,}5}2=7$, cioè due dadi in media per $3{,}5$.
 :::
 
-::: esercizio Prevedere con una retta [base]
+::: esercizio Retta di previsione ed errore residuo [base]
 $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0{,}75$. Scrivi la retta di previsione di $Y$ e l'errore tipico. Quanto si prevede per $X=14$?
 >>> soluzione
 **La retta.** Pendenza $0{,}75\cdot\tfrac82=3$: $\hat Y=50+3(X-10)$.
@@ -191,7 +191,7 @@ $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0{,}75$. Scrivi la retta
 **La previsione.** $62$, con errore $8\sqrt{1-0{,}5625}\approx 5{,}3$.
 :::
 
-::: esercizio Un numero di guasti incerto [medio]
+::: esercizio Costo mensile di riparazioni casuali [medio]
 In un mese i guasti sono di Poisson con media $5$. Ogni riparazione costa in media $200$ euro con deviazione $100$. Calcola media e deviazione della spesa mensile.
 >>> soluzione
 **La media.** $5\cdot 200=1000$ euro.
@@ -201,7 +201,7 @@ In un mese i guasti sono di Poisson con media $5$. Ogni riparazione costa in med
 **La deviazione.** $500$ euro. Qui domina il numero dei guasti: quattro quinti della varianza.
 :::
 
-::: esercizio Il topo e le tre porte [medio]
+::: esercizio Tempo medio di uscita da un labirinto [medio]
 Un topo sceglie a caso fra tre porte. La prima porta fuori dopo $2$ minuti; la seconda lo riporta al punto di partenza dopo $3$; la terza dopo $5$. Ogni volta sceglie di nuovo a caso. Quanto impiega in media a uscire?
 >>> soluzione
 **Condizionare alla prima scelta.** $m=\tfrac13\cdot 2+\tfrac13(3+m)+\tfrac13(5+m)$.
@@ -211,7 +211,7 @@ Un topo sceglie a caso fra tre porte. La prima porta fuori dopo $2$ minuti; la s
 **Il controllo.** In media fa tre scelte, ciascuna lunga in media $\tfrac{10}3$ minuti.
 :::
 
-::: esercizio Due rette, una correlazione [avanzato]
+::: esercizio Pendenze delle due rette di regressione [avanzato]
 Per la stessa nuvola la retta che prevede $Y$ da $X$ ha pendenza $b=1{,}2$, e quella che prevede $X$ da $Y$ ha pendenza $b'=0{,}3$. Ricava la correlazione e il rapporto fra le deviazioni standard. Può esistere una nuvola con $b=2$ e $b'=1$?
 >>> soluzione
 **Il prodotto.** $b\,b'=\rho\tfrac{\sigma_Y}{\sigma_X}\cdot\rho\tfrac{\sigma_X}{\sigma_Y}=\rho^2$: $0{,}36$, quindi $\rho=0{,}6$, con il segno delle pendenze.
@@ -223,21 +223,21 @@ Per la stessa nuvola la retta che prevede $Y$ da $X$ ha pendenza $b=1{,}2$, e qu
 
 ## Hai capito? {#domande}
 
-::: domanda Le due parti della varianza
+::: domanda Scomposizione della varianza
 $Y$ dipende da $X$. Se conoscessi $X$ con certezza ogni volta, quale parte di $\operatorname{Var}(Y)$ resterebbe?
 ( ) $\operatorname{Var}\big(E(Y\mid X)\big)$. | È la parte che sparisce, perché viene dall'ignoranza di $X$.
 (x) $E\big(\operatorname{Var}(Y\mid X)\big)$. | È la variabilità di $Y$ dentro ogni fetta.
 ( ) Nessuna. | Sarebbe così soltanto se $Y$ fosse una funzione di $X$.
 :::
 
-::: domanda Correlazione zero
+::: domanda Previsione con correlazione nulla
 Se $\rho=0$, la retta di previsione migliore è:
 ( ) Verticale. | La pendenza è $\rho\tfrac{\sigma_Y}{\sigma_X}=0$.
 ( ) Impossibile da calcolare. | La formula funziona, e dà una costante.
 (x) Orizzontale, all'altezza della media di $Y$. | Senza legame lineare si prevede la media, con errore $\sigma_Y$.
 :::
 
-::: domanda Clienti più regolari
+::: domanda Effetto di un numero fisso di clienti
 Il negozio passa agli appuntamenti: i clienti sono esattamente $40$ ogni giorno, con le stesse spese. La varianza dell'incasso:
 (x) Scende da $25\,000$ a $16\,000$. | Sparisce il termine $\operatorname{Var}(N)\mu^2$.
 ( ) Va a zero. | Le spese dei singoli clienti continuano a variare.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A well-kept secret
+::: problema State of one part of an entangled pair
 Ada and Bruno have two qubits in the state $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Everything is known about the state: it is written here, with no coins and no faulty sources. Ada has only her own qubit. What state does it have?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the pair is $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$. Bruno chooses a direction and measures: the two arrows are the states left to Ada, one for each answer. The green point is what Ada has as long as Bruno says nothing.
 
-::: previsione Bruno changes instrument
+::: previsione Choice of the remote instrument
 With the bond at its maximum, Bruno goes from direction $0°$ to direction $90°$. How does the share of $0$ read by Ada change?
 ( ) It goes from $100\%$ to $50\%$.
 ( ) It depends on what Bruno read, and so it changes every time.
@@ -100,7 +100,7 @@ With ordinary coins the opposite happens: whoever knows everything about the pai
 4. Obtain the point, the length $\ell$ and the weights $\tfrac{1\pm\ell}2$.
 :::
 
-::: approfondimento Half of twenty qubits
+::: approfondimento Reduced states of a random system
 Take twenty qubits in a pure state chosen at random and look at ten of them. How unknown are they? At most ten bits. Don Page computed the average in $1993$: about $9.28$ bits, that is the maximum minus $0.72$. The larger the system, the more each half of it resembles pure chance, even though the whole is a definite state. It is one of the ways of explaining why an isolated piece of matter looks hot and disordered to whoever observes a part of it.
 :::
 
@@ -116,7 +116,7 @@ Take twenty qubits in a pure state chosen at random and look at ten of them. How
 
 ## Worked examples {#esempi}
 
-::: esempio An unbalanced pair
+::: esempio Reduced state of an unbalanced pair
 The pair is $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Find $\rho_A$ and the entropy. Then Bruno measures along $\ket+,\ket-$: what does Ada receive?
 
 **The half.** Rows $(\tfrac{\sqrt3}2,0)$ and $(0,\tfrac12)$: $\rho_A=\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$, entropy $0.81$ bits.
@@ -126,7 +126,7 @@ The pair is $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Find $\rho_A$ and the en
 **The reading.** They are the two states at $\pm60°$, which half and half give $z=\tfrac12$: again $\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$. They are the two recipes of the previous lesson, and Bruno chooses which to use.
 :::
 
-::: esempio Three terms
+::: esempio Reduced state with three terms
 $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Find $\rho_A$, the length and the bond.
 
 **The matrix.** Rows $\tfrac1{\sqrt3}(1,1)$ and $\tfrac1{\sqrt3}(1,0)$: $\rho_A=\tfrac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
@@ -136,7 +136,7 @@ $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Find $\rho_A$, the length
 **The bond.** $C=2\bigl|0-\tfrac13\bigr|=\tfrac23$, and $\tfrac59+\tfrac49=1$. The entropy is $0.55$ bits.
 :::
 
-::: esempio Forgotten garbage
+::: esempio Loss of coherence from computational residue
 A circuit takes $\ket+$ to $\tfrac{\ket0\ket{s_0}+\ket1\ket{s_1}}{\sqrt2}$, where $s$ is a service qubit nobody looks at any more, and $\braket{s_0}{s_1}=\tfrac12$. What remains of the main qubit?
 
 **The matrix.** Diagonal $\tfrac12,\tfrac12$, and off it $\tfrac12\braket{s_1}{s_0}=\tfrac14$.
@@ -191,21 +191,21 @@ The shares of the two answers change with Bruno's direction. The average stays, 
 
 ## Common mistakes {#errori}
 
-::: errore Using entanglement to make a phone call
+::: errore Signalling through entanglement
 “Bruno measures and at once Ada's state becomes $\ket0$ or $\ket1$.” True for whoever knows Bruno's answer. Ada, who does not, has the same density matrix as before, and no measurement tells her that anything has happened.
 :::
 
-::: errore Assigning a vector to each qubit
+::: errore State vector attributed to a single qubit
 In an entangled register the question “in which $\ket\psi$ is qubit $3$?” has an answer only if that qubit is separate from all the others. In the other cases the answer is a density matrix.
 :::
 
-::: errore Rebuilding the whole from the parts
+::: errore Reconstruction of the whole from the parts
 $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ and $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$ have the same two halves, both $\tfrac12I$, and are perpendicular states. The reduced matrices say everything about the parts and keep silent about the comparison.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Rows and rows [base]
+::: esercizio Partial trace of a given state [base]
 $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, in the order $00,01,10,11$. Find $\rho_A$.
 >>> soluzione
 **The rows.** $\tfrac1{\sqrt{10}}(2,1)$ and $\tfrac1{\sqrt{10}}(1,2)$.
@@ -213,7 +213,7 @@ $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, in the order $00,01,10,11$. Find $\rho_A
 **The matrix.** Diagonal $\tfrac5{10},\tfrac5{10}$, off it $\tfrac{2+2}{10}$: $\rho_A=\begin{pmatrix}0.5&0.4\\0.4&0.5\end{pmatrix}$.
 :::
 
-::: esercizio What Ada reads [base]
+::: esercizio Local probabilities along two axes [base]
 For the state of the previous exercise, with what probability does Ada read $\ket+$? What is the bond?
 >>> soluzione
 **The reading.** $x=0.8$: $\tfrac{1.8}2=0.9$.
@@ -221,7 +221,7 @@ For the state of the previous exercise, with what probability does Ada read $\ke
 **The bond.** $z=0$ and $\ell=0.8$, so $C=\sqrt{1-0.64}=0.6$. With the determinant: $2\cdot\tfrac{4-1}{10}=0.6$.
 :::
 
-::: esercizio Purifying a coin [medio]
+::: esercizio Purification of a mixture [medio]
 A source sends $\ket0$ in $90\%$ of cases and $\ket1$ in the others. Write a pair in a pure state of which its qubit is one half. How bound is it?
 >>> soluzione
 **The pair.** $\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$: the rows are perpendicular, and the diagonal is $0.9,0.1$.
@@ -231,7 +231,7 @@ A source sends $\ket0$ in $90\%$ of cases and $\ket1$ in the others. Write a pai
 **Other answers.** By turning the second qubit with any gate we get other purifications, all with the same half.
 :::
 
-::: esercizio Three qubits [medio]
+::: esercizio Loss of one qubit of a GHZ state [medio]
 In the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ the right-hand qubit is lost. What density matrix is left to the other two? Is it an entangled state?
 >>> soluzione
 **The sum.** The lost qubit was $0$ with $\ket{00}$ in front, or $1$ with $\ket{11}$: $\rho=\tfrac12\ket{00}\bra{00}+\tfrac12\ket{11}\bra{11}$.
@@ -239,7 +239,7 @@ In the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ the right-hand qubit is lost.
 **The entanglement.** It has vanished. A coin and two copies of its result give the same matrix: the two qubits agree, like two photocopies.
 :::
 
-::: esercizio The point stays still [avanzato]
+::: esercizio Invariance of the reduced state [avanzato]
 Bruno measures his half of $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$ along a direction $\beta$ degrees from the vertical. Find the shares of the two answers and Ada's states, and check that the average is $(0,\cos\theta)$ in the $x,z$ plane.
 >>> soluzione
 **The states.** The answer $+$ leaves, without normalizing, $\bigl(\cos\tfrac\theta2\cos\tfrac\beta2,\ \sin\tfrac\theta2\sin\tfrac\beta2\bigr)$; the answer $-$ leaves $\bigl(-\cos\tfrac\theta2\sin\tfrac\beta2,\ \sin\tfrac\theta2\cos\tfrac\beta2\bigr)$.
@@ -251,21 +251,21 @@ Bruno measures his half of $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$
 
 ## Did you get it? {#domande}
 
-::: domanda Knowing everything and nothing
+::: domanda Entropy of the whole and of the parts
 A Bell pair is in a pure state. How many bits are missing to whoever knows the whole pair? And to whoever has only one half?
 (x) Zero, and one. | The whole has zero entropy, each half is at the centre of the ball.
 ( ) Zero, and zero: whoever knows everything about the whole knows everything about the parts. | That holds for ordinary objects. Here the news lies in the comparison.
 ( ) Two, and one. | Two bits would be missing if the two halves were independent coins.
 :::
 
-::: domanda A signal from Bruno
+::: domanda Impossibility of transmitting with pairs alone
 Bruno wants to send Ada a bit. They have a thousand Bell pairs. To say “one” he measures all his halves along $z$, to say “zero” along $x$. Does it work?
 ( ) Yes, with a larger number of pairs. | The difference is zero, whatever the number.
 ( ) Yes: in the first case Ada finds $\ket0$ and $\ket1$, in the second $\ket+$ and $\ket-$. | They are two recipes for the same density matrix, and no measurement separates them.
 (x) No: in both cases each of Ada's qubits is random. | $\rho_A=\tfrac12I$ stays the same whatever Bruno does.
 :::
 
-::: domanda The hidden defect
+::: domanda Diagnosis of a loss of coherence
 A qubit that should be in $\ket+$ has density matrix $\tfrac12I$. Which explanation is compatible?
 (x) It has become maximally entangled with something we do not control. | Half of a Bell pair has precisely this matrix.
 ( ) It has lost some agreement, about half. | Half the agreement would leave $\tfrac14$ off the diagonal.

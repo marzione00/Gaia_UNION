@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema City and countryside
+::: problema Migration between city and countryside
 In a region of one and a half million inhabitants, every year $10\%$ of those who live in the city move to the countryside and $20\%$ of those who live in the countryside move to the city. At the beginning there are $600$ thousand people in the city and $900$ thousand in the countryside.
 
 Do the two populations settle down? At which values? And how long does it take?
@@ -37,7 +37,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione What decides the speed
+::: previsione Eigenvalue governing the convergence
 The matrix $T$ has two eigenvalues, $1$ and $0.7$. Which number determines how long the populations take to settle?
 ( ) The eigenvalue $1$, because it is the largest.
 (x) The eigenvalue $0.7$.
@@ -107,7 +107,7 @@ The theorem guarantees that no piece explodes and that at least one stays. For t
 
 ## Worked examples {#esempi}
 
-::: esempio City and countryside, solved
+::: esempio Evolution and equilibrium of a population
 Find the population after $n$ years and at equilibrium.
 
 **The equilibrium.** The eigenspace of $1$ is the line of $(2,1)$. The total population stays at $1500$, so the equilibrium is the multiple of $(2,1)$ with sum $1500$: $\vect{e}=(1000,500)$.
@@ -121,7 +121,7 @@ Find the population after $n$ years and at equilibrium.
 **How long it takes.** After $10$ years $0.7^{10}\approx 0.0282$, and the city has about $989$ thousand inhabitants: $11$ thousand away from equilibrium.
 :::
 
-::: esempio Which pages matter most
+::: esempio Importance of three web pages
 Three web pages link to one another like this: A points to B and C, B points to C, C points to A. A visitor follows a random link each time. On which page do they spend most time?
 
 **The matrix.** Each page divides its own importance in equal parts among those it links to. The columns are the starting pages, in the order A, B, C:
@@ -156,7 +156,7 @@ C 0.4
 The PageRank algorithm, with which the Google search engine was born, applies this idea to billions of pages, with a correction that appears in the last exercise.
 :::
 
-::: esempio Two masses and three springs
+::: esempio Vibration modes of two masses
 Two equal masses $m$ stand in a row between two walls, joined by three springs of constant $k$. If $x_1$ and $x_2$ are the displacements from the rest position, the [laws of oscillations](unit:physics-16) give $m\ddot{x}_1=-2kx_1+kx_2$ and $m\ddot{x}_2=kx_1-2kx_2$. Which oscillations have a single frequency?
 
 **In matrix form.** With $K=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ the system is $m\ddot{\vect{x}}=-kK\vect{x}$.
@@ -170,21 +170,21 @@ Two equal masses $m$ stand in a row between two walls, joined by three springs o
 
 ## Common mistakes {#errori}
 
-::: errore “The equilibrium depends on how we start”
+::: errore Equilibrium dependent on the initial state
 If at the beginning almost everyone lives in the countryside, it seems natural that the countryside should keep an advantage. The formula says otherwise: the effect of the start lies in the term with $0.7^n$, which dies out. All that remains of the starting point is the total number of inhabitants.
 :::
 
-::: errore Looking at the sign instead of the modulus
+::: errore Sign considered instead of the modulus
 Between $0.9$ and $-1.1$ the larger number is the first, yet the piece that prevails is the second: $(-1.1)^n$ grows in absolute value and changes sign at every step, while $0.9^n$ dies out. For the long-run behaviour what counts is $\lvert\lambda\rvert$.
 :::
 
-::: errore “$0.99$ is practically $1$”
+::: errore Eigenvalues close to one
 After one step the difference is negligible. After $100$ steps $0.99^{100}\approx 0.37$, after $1000$ steps less than one twenty-thousandth is left. In systems that repeat many times the distance from $1$ is the most important information, even when it is small.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the equilibrium [base]
+::: esercizio Stationary distribution of two stations [base]
 A service has two bicycle stations. Every day half of the bicycles in A go to B and a quarter of those in B go to A. How are $120$ bicycles divided in the long run?
 >>> soluzione
 **The matrix.** With A first, the columns are $(0.5;\;0.5)$ and $(0.25;\;0.75)$: $T=\begin{pmatrix}0.5&0.25\\0.5&0.75\end{pmatrix}$.
@@ -196,7 +196,7 @@ A service has two bicycle stations. Every day half of the bicycles in A go to B 
 **The speed.** The trace is $1.25$, so the other eigenvalue is $0.25$. The distance from equilibrium shrinks to a quarter every day.
 :::
 
-::: esercizio Four fates [base]
+::: esercizio Classification of asymptotic behaviours [base]
 Describe the long-run behaviour of a $2\times 2$ system with eigenvalues: $0.5$ and $0.9$; $1$ and $-0.3$; $1.02$ and $0.4$; $0.6\pm 0.8i$.
 >>> soluzione
 **First.** Both moduli are less than $1$: the state tends to zero, and in the last stretch it follows the direction of $0.9$, which dies out more slowly.
@@ -208,7 +208,7 @@ Describe the long-run behaviour of a $2\times 2$ system with eigenvalues: $0.5$ 
 **Fourth.** The modulus is $\sqrt{0.36+0.64}=1$. The state goes round without dying out and without growing.
 :::
 
-::: esercizio A formula for Fibonacci [medio]
+::: esercizio Closed formula for the Fibonacci numbers [medio]
 The sequence $0,1,1,2,3,5,8,\dots$ satisfies $F_{n+1}=F_n+F_{n-1}$. Write it with a matrix and find a formula for $F_n$.
 >>> soluzione
 **The matrix.** The state is the pair $(F_{n+1},F_n)$. The next step is $(F_{n+1}+F_n,\;F_{n+1})$, so the matrix is $\begin{pmatrix}1&1\\1&0\end{pmatrix}$.
@@ -220,7 +220,7 @@ The sequence $0,1,1,2,3,5,8,\dots$ satisfies $F_{n+1}=F_n+F_{n-1}$. Write it wit
 **The formula.** Reading the second coordinate, $F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$. The term with $\psi$ dies out, so $F_n$ is the integer closest to $\varphi^n/\sqrt5$. For $n=12$ we get $144.001$, and indeed $F_{12}=144$.
 :::
 
-::: esercizio A population with two ages [medio]
+::: esercizio Age-structured population [medio]
 Every year a young female produces on average one daughter and an adult produces four; half of the young become adults, and adults live for one year. The matrix is $L=\begin{pmatrix}1&4\\\tfrac12&0\end{pmatrix}$. How does the population grow, and with which ratio between the ages?
 >>> soluzione
 **The eigenvalues.** Trace $1$, determinant $-2$: $\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$, so $2$ and $-1$.
@@ -232,7 +232,7 @@ Every year a young female produces on average one daughter and an adult produces
 **The oscillating term.** The eigenvalue $-1$ adds a correction that flips every year without growing. Compared with $2^n$ it soon becomes negligible.
 :::
 
-::: esercizio The PageRank correction [avanzato]
+::: esercizio Google matrix [avanzato]
 Let $S$ be an $N\times N$ stochastic matrix and let $J$ be the matrix with all entries equal to $1$. PageRank uses $G=0.85\,S+\frac{0.15}{N}J$: every now and then the visitor jumps to a random page. Prove that every eigenvector of $S$ with eigenvalue $\lambda\neq 1$ is an eigenvector of $G$ with eigenvalue $0.85\,\lambda$. Why does this help the calculation?
 >>> soluzione
 **The sum of the coordinates.** Let $S\vect{v}=\lambda\vect{v}$ and let $s$ be the sum of the coordinates of $\vect{v}$. The columns of $S$ add up to $1$, so $S\vect{v}$ too has sum $s$. On the other hand $\lambda\vect{v}$ has sum $\lambda s$.
@@ -246,21 +246,21 @@ Let $S$ be an $N\times N$ stochastic matrix and let $J$ be the matrix with all e
 
 ## Did you get it? {#domande}
 
-::: domanda Which gets there first
+::: domanda Comparison of convergence speeds
 Two systems have an equilibrium. The first has eigenvalues $1$ and $0.2$, the second $1$ and $0.95$. Which reaches it first?
 (x) The first. | The distance from equilibrium shrinks to $20\%$ at every step in the first, to $95\%$ in the second.
 ( ) The second, because $0.95$ is closer to $1$. | An eigenvalue close to $1$ means that the piece lasts a long time, so equilibrium is delayed.
 ( ) Together, because they share the eigenvalue $1$. | The eigenvalue $1$ says that the equilibrium exists. The speed depends on the other one.
 :::
 
-::: domanda A minus sign
+::: domanda Negative dominant eigenvalue
 A system has eigenvalues $0.9$ and $-0.95$, and the initial state has a piece along each eigenvector. What happens after many steps?
 ( ) The state grows, because $0.9$ and $0.95$ are close to $1$. | Close to $1$, and still smaller: both pieces die out.
 ( ) The state lines up with the first eigenvector, because $0.9$ is the only positive eigenvalue. | The modulus decides, and $0.95$ is greater than $0.9$.
 (x) The state dies out, lining up with the second eigenvector and reversing at every step. | $(-0.95)^n$ dies out more slowly than $0.9^n$, and its sign alternates.
 :::
 
-::: domanda The meaning of an eigenvector
+::: domanda Interpretation of the stationary eigenvector
 In the example of the web pages, what does the eigenvector with eigenvalue $1$ represent?
 ( ) The number of links each page receives. | B and A both receive a single link, and they have different weights. Where the link comes from matters too.
 (x) The division of visitors that reproduces itself unchanged at every step. | The equality $S\vect{e}=\vect{e}$ says exactly this: after another step the division is the same.

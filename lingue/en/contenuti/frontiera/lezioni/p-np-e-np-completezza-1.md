@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Splitting the bill
+::: problema Subset sum
 You have eight receipts in your pocket: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euros. You must choose some that make **exactly** $150$. Try: it takes a while. Now someone tells you "$14+23+45+68$". You do the sum: $150$. Two seconds. With eight receipts the search too ends soon. With sixty, checking an answer still takes a few seconds. And finding it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Sixty receipts
+::: previsione Growth of the number of choices
 With $8$ numbers the possible choices are $256$. A computer tries a billion per second. How long does it take to try them all with $60$ numbers?
 ( ) A minute.
 ( ) A day.
@@ -89,7 +89,7 @@ $$P\subseteq NP\subseteq EXP,$$
 where $EXP$ gathers the problems decided in time $2^{p(n)}$, with $p$ a polynomial. Whether the first inclusion is an equality is unknown.
 :::
 
-::: approfondimento A letter found again
+::: approfondimento Gödel's letter to von Neumann
 On $20$ March $1956$ Kurt Gödel wrote to John von Neumann, gravely ill, a letter of good wishes with a question. Suppose that a machine looks for a proof at most $n$ lines long: how much can blind search be improved? If $n$, or $n^2$ steps were enough, he wrote, the mental work of a mathematician faced with a yes or no question could be completely replaced by a machine. It is the P and NP problem, fifteen years early. The letter stayed among the papers and was rediscovered at the end of the nineteen-eighties. In the meantime Stephen Cook, in $1971$, and Leonid Levin, in Moscow, had asked the same question. Since $2000$ the Clay foundation has offered a million dollars to whoever answers, one way or the other.
 :::
 
@@ -103,7 +103,7 @@ On $20$ March $1956$ Kurt Gödel wrote to John von Neumann, gravely ill, a lette
 
 ## Worked examples {#esempi}
 
-::: esempio Writing a verifier
+::: esempio Verifier for graph colouring
 **The problem.** Given a graph, can the nodes be coloured with three colours so that neighbours differ?
 
 **The certificate.** One colour per node: $n$ symbols.
@@ -158,21 +158,21 @@ At every row there are two more receipts: checking costs one more addition, find
 
 ## Common mistakes {#errori}
 
-::: errore "NP means non-polynomial"
+::: errore Wrong meaning of the acronym NP
 It means non-deterministic polynomial. All the problems of P are in NP. Whether there are problems in NP outside P is precisely the open question.
 :::
 
-::: errore Giving a certificate for the no
+::: errore Certificate for a negative answer
 "These numbers do **not** make $100$" has the same form as the question, and no example is enough to prove it. The problems with a short certificate for no form another class, **coNP**. Whether the two coincide is unknown.
 :::
 
-::: errore Counting the value instead of the length
+::: errore Value of a number and input length
 The length of a number $N$ is the number of its digits, about $\log_2N$ bits. An algorithm that takes $N$ steps is **exponential** in the length of the input.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the certificate [base]
+::: esercizio Certificates for four problems [base]
 For each problem propose a certificate and the check: (a) $n$ is the product of two numbers greater than $1$; (b) in a class there are five people who all know one another; (c) a text contains the word `gaia`.
 >>> soluzione
 **(a)** A divisor $d$ with $1<d<n$: one division.
@@ -182,7 +182,7 @@ For each problem propose a certificate and the check: (a) $n$ is the product of 
 **(c)** The position. Here the certificate is superfluous: looking for the word is already fast, and the problem is in P.
 :::
 
-::: esercizio How much is gained with a better machine [base]
+::: esercizio Effect of a faster machine [base]
 With an algorithm of $2^n$ steps, in an hour we solve problems with $n=50$. With a computer $1000$ times faster, which $n$ do we reach? And with an algorithm of $n^2$ steps, starting from $n=50\,000$?
 >>> soluzione
 **Exponential.** $2^{n}=1000\cdot2^{50}$: $n=50+\log_2 1000\approx60$. Ten more.
@@ -190,7 +190,7 @@ With an algorithm of $2^n$ steps, in an hour we solve problems with $n=50$. With
 **Quadratic.** $n^2=1000\cdot50\,000^2$: $n=50\,000\sqrt{1000}\approx1.58$ million. Thirty-two times as much.
 :::
 
-::: esercizio From the yes to the solution [medio]
+::: esercizio Search reduced to decision [medio]
 A magic function $S(\text{numbers},T)$ answers only yes or no: is there a choice that makes $T$? Use it to **find** the choice with at most $n+1$ questions.
 >>> soluzione
 **First question.** On all the numbers: if it is no, we finish.
@@ -200,7 +200,7 @@ A magic function $S(\text{numbers},T)$ answers only yes or no: is there a choice
 **The moral.** Deciding and finding have, here, the same difficulty up to a factor $n$. This is why we can study only the yes or no question.
 :::
 
-::: esercizio The double certificate [medio]
+::: esercizio Bounded divisors in NP and coNP [medio]
 Show that "the number $N$ has a divisor $d$ with $1<d\le k$" is both in NP and in coNP. Hint: for no we need the factorisation into primes, and since $2002$ we can check in polynomial time that a number is prime.
 >>> soluzione
 **The yes.** The divisor $d$: we check it with a division and a comparison.
@@ -210,7 +210,7 @@ Show that "the number $N$ has a divisor $d$ with $1<d\le k$" is both in NP and i
 **What follows.** Factoring is hard as far as we know, and has short certificates for both answers: it is a clue that it lies in an intermediate zone, outside the hardest problems of NP.
 :::
 
-::: esercizio If P were equal to NP [avanzato]
+::: esercizio Consequences of $P=NP$ [avanzato]
 Suppose $P=NP$. Prove that then this problem too would be in P: "are there values of $x_1,\dots,x_n$ such that **for every** value of $y_1,\dots,y_n$ the formula $\varphi(x,y)$ is true?".
 >>> soluzione
 **The inner part.** With the values of $x$ fixed, "there is $y$ that makes $\varphi$ false" is in NP, with certificate $y$. If $P=NP$ it is decided in polynomial time, and swapping yes and no we decide "it is true for every $y$".
@@ -222,21 +222,21 @@ Suppose $P=NP$. Prove that then this problem too would be in P: "are there value
 
 ## Did you get it? {#domande}
 
-::: domanda What being in NP means
+::: domanda Meaning of membership in NP
 A problem is in NP. What do we know for certain?
 ( ) That every no has a short proof. | This concerns coNP.
 (x) That every yes has a short proof, checkable quickly. | It is the definition, with the verifier.
 ( ) That no fast algorithm solves it. | The problems of P are in NP too.
 :::
 
-::: domanda The wrong certificate
+::: domanda Invalid certificate
 The verifier receives the receipts, the total and a choice that does **not** make the total. It answers no. What do we conclude?
 ( ) That no choice works. | That one does not; others might.
 ( ) That the problem is outside NP. | Membership depends on the verifier, which has done its duty.
 (x) Only that that certificate is wrong. | For yes one good one is enough, for no all of them would have to be excluded.
 :::
 
-::: domanda Why polynomials
+::: domanda Rationale of polynomial time
 Why is polynomial time chosen as the boundary of "tractable"?
 (x) Because it holds up when algorithms are combined and when the machine is changed. | Polynomials composed with polynomials give polynomials.
 ( ) Because exponentials are uncomputable. | They are computed, and the time soon becomes enormous.

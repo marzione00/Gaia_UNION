@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il rilevatore di fumo
+::: problema Falsi allarmi e allarmi mancati
 Un rilevatore di fumo molto sensibile suona ogni volta che tosti il pane. Uno poco sensibile ti lascia dormire anche quando brucia la cucina. Entrambi sbagliano, in due modi diversi, e abbassare un errore alza l'altro. Come si sceglie il punto in cui farlo scattare?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un esperimento di taglia comune
+::: previsione Potenza di un esperimento tipico
 Venti osservazioni, soglia $0{,}05$, e un effetto vero di mezza deviazione standard, che chiunque noterebbe. Quante volte su cento il test se ne accorge?
 ( ) $95$
 ( ) $80$
@@ -88,7 +88,7 @@ Con $\alpha=0{,}05$ e potenza $0{,}8$ il numeratore vale $1{,}96+0{,}84=2{,}80$,
 
 Quale soglia scegliere dipende da quanto costano i due errori. Un esame che precede un'operazione rischiosa vuole pochi falsi allarmi. Un primo controllo seguito da esami più precisi può permettersene molti, purché manchi pochi malati.
 
-::: approfondimento Quando quasi nessuno guarda abbastanza
+::: approfondimento Studi con potenza insufficiente
 Nel $2013$ un gruppo guidato da Katherine Button e Marcus Munafò esaminò decine di raccolte di studi di neuroscienze e ne calcolò la potenza. Il valore mediano era circa $21\%$: per effetti di quella grandezza, uno studio tipico li avrebbe visti una volta su cinque. Le conseguenze sono due. La prima è lo spreco. La seconda è più sottile: se un effetto piccolo diventa significativo soltanto quando il caso lo gonfia, gli effetti pubblicati sono sistematicamente troppo grandi, e chi prova a ritrovarli resta deluso. Il programma di questa lezione mostra di quanto.
 :::
 
@@ -106,7 +106,7 @@ $$\ge c\left(\int_{R\setminus S}f_0-\int_{S\setminus R}f_0\right)=c\left(\alpha-
 
 ## Esempi svolti {#esempi}
 
-::: esempio Progettare la prova di una dieta
+::: esempio Numerosità per una potenza assegnata
 Una dieta interessa se fa perdere almeno $2$ chili in media. Le variazioni di peso hanno deviazione $5$ chili. Quante persone per gruppo servono per accorgersene $80$ volte su $100$? E $90$?
 
 **L'effetto.** $\delta=\tfrac25=0{,}4$.
@@ -118,7 +118,7 @@ Una dieta interessa se fa perdere almeno $2$ chili in media. Le variazioni di pe
 **La lettura.** Chi parte con venti volontari sa già che, molto probabilmente, tornerà a mani vuote.
 :::
 
-::: esempio Quale soglia per un controllo
+::: esempio Soglia ottimale con costi diversi
 Una fabbrica prova ogni lotto. Fermare un lotto buono costa $100$ euro, spedirne uno difettoso $2000$. Un lotto su dieci è difettoso. Con la soglia A: $\alpha=5\%$ e potenza $60\%$. Con la soglia B: $\alpha=20\%$ e potenza $90\%$. Quale costa meno?
 
 **Soglia A.** $0{,}9\cdot 0{,}05\cdot 100+0{,}1\cdot 0{,}40\cdot 2000=4{,}5+80=84{,}5$ euro per lotto.
@@ -154,21 +154,21 @@ Le colonne sono le osservazioni, la potenza, la grandezza media degli effetti pu
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere un silenzio come una smentita
+::: errore Mancato rifiuto letto come assenza di effetto
 «Il test non è significativo, quindi l'effetto manca.» Con potenza $20\%$ il silenzio era il risultato più probabile in ogni caso. Prima di concludere si guarda che cosa l'esperimento era in grado di vedere.
 :::
 
-::: errore Calcolare la potenza con l'effetto osservato
+::: errore Potenza calcolata con l'effetto osservato
 Fatto dopo, il calcolo ripete ciò che $p$ dice già: un risultato al limite della soglia ha sempre potenza «osservata» circa $50\%$. La potenza si calcola prima, con il più piccolo effetto che avrebbe interesse.
 :::
 
-::: errore Credere che un p minuscolo indichi un effetto grande
+::: errore Valore $p$ confuso con grandezza dell'effetto
 Con un milione di osservazioni un effetto di $0{,}01$ deviazioni ha $z=10$. È certo, e può essere del tutto trascurabile.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riconoscere gli errori [base]
+::: esercizio Riconoscimento dei due tipi di errore [base]
 Per ognuno dei casi di' quale specie di errore è: (a) un filtro sposta nella posta indesiderata il messaggio di un amico; (b) un controllo lascia passare un ordigno; (c) una giuria condanna un innocente, se l'ipotesi nulla è l'innocenza.
 >>> soluzione
 **Il filtro.** L'ipotesi nulla è «messaggio normale»: falso allarme, prima specie.
@@ -178,7 +178,7 @@ Per ognuno dei casi di' quale specie di errore è: (a) un filtro sposta nella po
 **La giuria.** Prima specie. «Oltre ogni ragionevole dubbio» è un $\alpha$ molto piccolo, pagato con più colpevoli assolti.
 :::
 
-::: esercizio Metà dell'effetto [base]
+::: esercizio Potenza e dimezzamento dell'effetto [base]
 Un esperimento con $50$ osservazioni ha potenza $80\%$ per un certo effetto. Quante osservazioni servono, con la stessa soglia e la stessa potenza, per un effetto grande la metà? E grande un terzo?
 >>> soluzione
 **La regola.** $n$ è proporzionale a $\tfrac1{\delta^2}$.
@@ -186,7 +186,7 @@ Un esperimento con $50$ osservazioni ha potenza $80\%$ per un certo effetto. Qua
 **I numeri.** Metà effetto: $200$. Un terzo: $450$.
 :::
 
-::: esercizio La potenza di un test [medio]
+::: esercizio Calcolo della potenza di un test [medio]
 Una macchina deve riempire $500$ grammi, con $\sigma=5$. Con $25$ confezioni e soglia $5\%$ a due versi, quanto è probabile accorgersi che la media è scesa a $497$?
 >>> soluzione
 **L'effetto.** $\delta=\tfrac35=0{,}6$, spostamento $0{,}6\cdot 5=3$.
@@ -194,7 +194,7 @@ Una macchina deve riempire $500$ grammi, con $\sigma=5$. Con $25$ confezioni e s
 **La potenza.** $\Phi(3-1{,}96)=\Phi(1{,}04)\approx 0{,}85$.
 :::
 
-::: esercizio Un solo verso [medio]
+::: esercizio Vantaggio di un test unilaterale [medio]
 Un test a un verso al $5\%$ usa la soglia $1{,}645$. Quante osservazioni in meno richiede, a parità di potenza $80\%$? Quando è lecito?
 >>> soluzione
 **Il rapporto.** $\left(\tfrac{1{,}645+0{,}842}{1{,}960+0{,}842}\right)^2=\left(\tfrac{2{,}487}{2{,}802}\right)^2\approx 0{,}79$: il $21\%$ in meno.
@@ -202,7 +202,7 @@ Un test a un verso al $5\%$ usa la soglia $1{,}645$. Quante osservazioni in meno
 **La liceità.** Quando un effetto nel verso opposto porterebbe alla stessa azione di nessun effetto, e lo si dichiara prima. Per un farmaco è raro: un peggioramento è una notizia.
 :::
 
-::: esercizio Il rapporto delle verosimiglianze [avanzato]
+::: esercizio Lemma di Neyman-Pearson [avanzato]
 Un conteggio $x$ è di Poisson, con media $2$ nel primo mondo e $5$ nel secondo. Mostra che il test più potente dichiara l'effetto per $x$ abbastanza grande. Trova la soglia con $\alpha\le 0{,}06$ e calcola la potenza. Usa $P_2(X\ge5)\approx 0{,}053$, $P_2(X\ge4)\approx 0{,}143$, $P_5(X\ge 5)\approx 0{,}560$.
 >>> soluzione
 **Il rapporto.** $\dfrac{e^{-5}5^x/x!}{e^{-2}2^x/x!}=e^{-3}\left(\tfrac52\right)^x$, che cresce con $x$: superare una costante equivale a superare un certo conteggio.
@@ -214,21 +214,21 @@ Un conteggio $x$ è di Poisson, con media $2$ nel primo mondo e $5$ nel secondo.
 
 ## Hai capito? {#domande}
 
-::: domanda Due modi di sbagliare meno
+::: domanda Riduzione simultanea dei due errori
 Quale cambiamento riduce insieme falsi allarmi ed effetti mancati?
 ( ) Usare un test a un verso. | Sposta la riga: guadagna potenza da un lato e la perde dall'altro.
 (x) Raccogliere più osservazioni e poi scegliere una soglia più severa. | Le due campane si separano, e la riga può spostarsi a destra perdendo meno.
 ( ) Abbassare la soglia da $0{,}05$ a $0{,}01$. | Riduce i primi e aumenta i secondi.
 :::
 
-::: domanda Un piccolo studio con un grande effetto
+::: domanda Effetto sovrastimato in uno studio piccolo
 Uno studio con $12$ persone trova un effetto enorme, $p=0{,}03$. Che cosa aspettarsi da una replica con $300$?
 ( ) Un effetto più grande, perché i dati sono di più. | La grandezza dell'effetto non cresce con $n$.
 (x) Probabilmente un effetto più piccolo, forse nullo. | Con dodici persone soltanto le stime gonfiate superano la soglia.
 ( ) Lo stesso effetto, con un $p$ più piccolo. | Accadrebbe se la prima stima fosse priva di selezione.
 :::
 
-::: domanda A che cosa serve la potenza
+::: domanda Momento del calcolo della potenza
 Quando va calcolata la potenza di uno studio?
 ( ) Alla fine, per spiegare perché il risultato non è significativo. | Ripeterebbe in altra forma il valore $p$.
 ( ) Soltanto se il risultato è significativo. | A quel punto l'errore di seconda specie è ormai impossibile.

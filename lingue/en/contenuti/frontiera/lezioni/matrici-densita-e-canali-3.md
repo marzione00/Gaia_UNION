@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A capricious cable
+::: problema Transmission with random errors
 A cable carries qubits. One time in ten, without warning, it applies an $X$ and swaps $\ket0$ with $\ket1$. Whoever sends zeros and ones finds one error in ten. A friend sends $\ket+$ and $\ket-$, and swears the cable is perfect. Is she right?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory a noise is chosen, with the probability of the fault and how many times in a row it acts. The green outline is the image of the sphere, the yellow arrow the image of the chosen state.
 
-::: previsione Ten small faults
+::: previsione Composition of ten channels
 The sign between $\ket0$ and $\ket1$ is reversed with probability $10\%$, ten times in a row. How much is left of the arrow of $\ket+$?
 ( ) Zero: ten times ten per cent makes a hundred.
 (x) About a tenth.
@@ -98,7 +98,7 @@ The flip at $10\%$ has $F\approx93.3\%$. A loss at $13.3\%$ has the same fidelit
 
 **The forbidden shapes.** For noises that leave the centre fixed the three lengths must satisfy $|k_x\pm k_y|\le|1\pm k_z|$. The pancake $(1,1,0)$ is excluded: $2\le1$ is false. Also excluded is $(-1,-1,-1)$, the machine that would turn **every** state into its opposite.
 
-::: approfondimento Photographing an unknown noise
+::: approfondimento Process tomography
 Faced with a real gate one does not know which noise accompanies it. It can be reconstructed: prepare four states, such as $\ket0$, $\ket1$, $\ket+$ and the one along $y$, send them through, and for each measure the three means. Twelve numbers fix everything, three for the shift and nine for the deformation. With two qubits the numbers are $240$, with three $4032$: the method, called process tomography, soon becomes impractical. That is why machines are assessed with cleverer tests, which give a single number and which we shall see in the [station on platforms](unit:piattaforme-fisiche-4).
 :::
 
@@ -114,7 +114,7 @@ Faced with a real gate one does not know which noise accompanies it. It can be r
 
 ## Worked examples {#esempi}
 
-::: esempio The cable of the problem
+::: esempio $10\%$ bit-flip channel
 Flip at $10\%$. Find what comes out for $\ket0$, for $\ket+$ and for the state $60°$ from the vertical.
 
 **The factors.** $(1,0.8,0.8)$.
@@ -124,7 +124,7 @@ Flip at $10\%$. Find what comes out for $\ket0$, for $\ket+$ and for the state $
 **The reading.** The friend in the problem found the protected direction. A correcting code, as we shall see, builds a protected direction even when nature offers none.
 :::
 
-::: esempio A measurement nobody reads
+::: esempio Unrecorded measurement as a channel
 Someone measures the qubit in the basis $0,1$ and throws away the result. What noise is it?
 
 **The operators.** $K_0=\ket0\bra0$ and $K_1=\ket1\bra1$: $\rho$ loses the elements off the diagonal.
@@ -134,7 +134,7 @@ Someone measures the qubit in the basis $0,1$ and throws away the result. What n
 **The reading.** Two different stories, a spy who looks and a sign that changes at random, produce the same channel. Noises too, like mixtures, have many recipes.
 :::
 
-::: esempio Three faults of the same weight?
+::: esempio Comparison of three channels
 Compare the average fidelity of flip, loss and decay, all with probability $10\%$.
 
 **The flip.** $\tfrac12+\tfrac{1+0.8+0.8}6\approx0.933$.
@@ -199,21 +199,21 @@ Only the decay moves the centre: towards $\ket0$, because it is the only one of 
 
 ## Common mistakes {#errori}
 
-::: errore Adding the probabilities of the faults
+::: errore Sum of the error probabilities
 Ten faults at $10\%$ do not lead to $100\%$. The factors multiply, and the result approaches chance without reaching it.
 :::
 
-::: errore Testing a machine with zeros and ones
+::: errore Testing with basis states only
 The sign noise lets $\ket0$ and $\ket1$ through without a scratch, and destroys every superposition. A test in the basis $0,1$ alone declares it absent.
 :::
 
-::: errore Believing that every noise makes things more confused
+::: errore Increase of entropy attributed to every channel
 A state at the centre of the ball, after many decays, is $\ket0$, pure. Losing energy creates order: it is the simplest way of preparing a qubit, one just has to wait. The price is that $\ket1$ and every other state end up at the same point.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The three factors [base]
+::: esercizio Phase-flip channel [base]
 The sign is reversed with probability $15\%$. Where does the state $(0.6,0,0.8)$ end up? With what probability is $0$ read?
 >>> soluzione
 **The factors.** $(0.7,0.7,1)$: the point goes to $(0.42,0,0.8)$.
@@ -221,7 +221,7 @@ The sign is reversed with probability $15\%$. Where does the state $(0.6,0,0.8)$
 **The reading.** $\tfrac{1.8}2=0.9$, as before the noise.
 :::
 
-::: esercizio How many times [base]
+::: esercizio Number of gates before depolarisation [base]
 A gate loses the state with probability $1\%$. After how many gates is the arrow half as long?
 >>> soluzione
 **The equation.** $0.99^n=\tfrac12$.
@@ -229,7 +229,7 @@ A gate loses the state with probability $1\%$. After how many gates is the arrow
 **The number.** $n=\tfrac{\ln0.5}{\ln0.99}\approx69$.
 :::
 
-::: esercizio The order matters [medio]
+::: esercizio Composition of different channels [medio]
 A flip at $10\%$ and a decay with $\gamma=0.2$ act one after the other on $\ket1$. Compute the final $z$ in the two orders.
 >>> soluzione
 **Flip first.** $z=-1\to-0.8\to0.8\cdot(-0.8)+0.2=-0.44$.
@@ -239,7 +239,7 @@ A flip at $10\%$ and a decay with $\gamma=0.2$ act one after the other on $\ket1
 **Why.** The shift $+0.2$ is shortened by the flip only if it has already happened. Among noises that leave the centre fixed, with the same axes, the order is indifferent.
 :::
 
-::: esercizio A noise from a gate [medio]
+::: esercizio Channel from an interaction with the environment [medio]
 An outside qubit is in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ and controls a CNOT on your qubit. Then it is lost. Prove that you undergo a flip with probability $p$.
 >>> soluzione
 **The state.** $\sqrt{1-p}\,\ket0_e\ket\psi+\sqrt p\,\ket1_eX\ket\psi$.
@@ -247,7 +247,7 @@ An outside qubit is in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ and controls a CNOT on
 **The sum.** Forgetting the outside: $(1-p)\ket\psi\bra\psi+p\,X\ket\psi\bra\psi X$. The operators are $\sqrt{1-p}\,I$ and $\sqrt p\,X$. $\square$
 :::
 
-::: esercizio The impossible machine [avanzato]
+::: esercizio Universal inversion and complete positivity [avanzato]
 A machine that takes every state to its opposite would have factors $(-1,-1,-1)$. Mixing $X$, $Y$ and $Z$ with equal probability, what factors are obtained? With what probability is the outgoing state the opposite of the incoming one?
 >>> soluzione
 **The factors.** $X$ gives $(1,-1,-1)$, $Y$ gives $(-1,1,-1)$, $Z$ gives $(-1,-1,1)$. The average is $\bigl(-\tfrac13,-\tfrac13,-\tfrac13\bigr)$.
@@ -259,21 +259,21 @@ A machine that takes every state to its opposite would have factors $(-1,-1,-1)$
 
 ## Did you get it? {#domande}
 
-::: domanda A random sign
+::: domanda Channel with probability one half
 The sign between $\ket0$ and $\ket1$ is reversed with probability $\tfrac12$. What remains of $\ket+$?
 ( ) $\ket+$ half the time, hence half the arrow. | The other times it is $\ket-$, which points the opposite way and cancels.
 (x) The centre of the ball, a coin. | The factor is $1-2\cdot\tfrac12=0$.
 ( ) A zero, because the sign has disappeared. | $z$ stays zero: the state is at the centre.
 :::
 
-::: domanda Where to write a bit
+::: domanda Optimal encoding basis
 A cable has factors $(0.3,0.3,0.95)$. You must send an ordinary bit. Which states do you use?
 ( ) It is the same: what counts is the average fidelity. | The average fidelity says nothing about the direction, and it is the direction that decides.
 (x) $\ket0$ and $\ket1$. | They stay at distance $1.9$, and one errs $2.5\%$ of the time.
 ( ) $\ket+$ and $\ket-$. | Along $x$ the distance falls to $0.6$.
 :::
 
-::: domanda A certain flip
+::: domanda Certain error and reversible channel
 The cable applies $X$ with probability $100\%$. How noisy is it?
 ( ) It is the worst possible. | The worst is at $50\%$, where two directions vanish.
 ( ) About as much as one at $90\%$. | At $90\%$ a factor of modulus $0.8$ remains, a real damage.
@@ -291,6 +291,6 @@ The cable applies $X$ with probability $100\%$. How noisy is it?
 
 **Before this lesson**: [Partial trace and reduced states](unit:matrici-densita-e-canali-2); [Gates as rotations of the sphere](unit:porte-a-un-qubit-2).
 
-**After this lesson**: [Relaxation and decoherence](unit:matrici-densita-e-canali-4).
+**After this lesson**: [Relaxation and decoherence](unit:matrici-densita-e-canali-4); [Fidelity and distillation](unit:teletrasporto-e-codifica-superdensa-3), to measure what a damaged pair is worth.
 
 **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sections 8.2 and 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, “Optimal manipulations with qubits: universal-NOT gate”, 1999.

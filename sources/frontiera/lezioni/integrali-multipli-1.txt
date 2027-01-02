@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanta acqua è caduta? ¦ How much water has fallen?
+::: problema Volume di pioggia su un'area ¦ Rain volume over an area
 Un temporale passa su una valle larga tre chilometri e profonda due. I pluviometri dicono che a ovest sono caduti trenta millimetri, a est quaranta, e che verso nord la pioggia cala. Il lago a fondovalle deve ricevere tutta quell'acqua. Quanti metri cubi?
 @ A storm passes over a valley three kilometres wide and two deep. The rain gauges say that thirty millimetres fell in the west, forty in the east, and that towards the north the rain decreases. The lake at the bottom of the valley must receive all that water. How many cubic metres?
 :::
@@ -29,7 +29,7 @@ L'analogia della pagnotta ha due limiti.
 @ The height can be anything other than a length: a density, a temperature, a probability. Then the integral is a mass, an average, the probability of an event.
 
 # esperimento
-::: previsione Colonne grosse ¦ Thick columns
+::: previsione Stima del volume con poche colonne ¦ Volume estimate with few columns
 Il tetto $4-x^2-y^2$ copre un quadrato di lato $1$. Il volume esatto è $3{,}333$. Usando **una** sola colonna, con l'altezza presa al centro, si ottiene:
 @ The roof $4-x^2-y^2$ covers a square of side $1$. The exact volume is $3.333$. Using **a single** column, with the height taken at the centre, we get:
 ( ) circa $2{,}5$
@@ -82,7 +82,7 @@ Valgono le regole di sempre: l'integrale di una somma è la somma degli integral
 $$\iint_Rg(x)\,h(y)\,dA=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy.$$
 **La media.** L'altezza uniforme che darebbe lo stesso volume è $\bar f=\dfrac1{|R|}\iint_Rf\,dA$, dove $|R|$ è l'area della base. È il modo giusto di dire «la pioggia media nella valle».
 @ **The average.** The uniform height that would give the same volume is $\bar f=\dfrac1{|R|}\iint_Rf\,dA$, where $|R|$ is the area of the base. It is the right way of saying “the average rain in the valley”.
-::: approfondimento Botti, sfere e indivisibili ¦ Barrels, spheres and indivisibles
+::: approfondimento Metodo degli indivisibili ¦ Method of indivisibles
 Calcolare un volume affettandolo è un'idea antica. Archimede confrontò le fette di una sfera con quelle di un cono e di un cilindro, appese idealmente a una bilancia, e trovò che la sfera occupa due terzi del cilindro che la contiene: ne fu tanto fiero da volere la figura sulla propria tomba. In Cina, nel quinto secolo, Zu Geng formulò il principio in modo generale: due solidi con sezioni di area uguale a ogni altezza hanno volume uguale. Nel 1615 Keplero, insospettito dal modo in cui un mercante misurava il vino delle sue nozze infilando un'asta nella botte, scrisse un libro sui volumi delle botti. Vent'anni dopo Bonaventura Cavalieri diede al principio il nome con cui lo si studia a scuola. A tutti mancava una regola per sommare le fette senza inventare un trucco diverso ogni volta. La regola è l'integrale.
 @ Calculating a volume by slicing it is an ancient idea. Archimedes compared the slices of a sphere with those of a cone and a cylinder, ideally hung on a balance, and found that the sphere fills two thirds of the cylinder containing it: he was so proud of it that he wanted the figure on his own tomb. In China, in the fifth century, Zu Geng formulated the principle in general: two solids with sections of equal area at every height have equal volume. In 1615 Kepler, made suspicious by the way a merchant measured the wine for his wedding by dipping a rod into the barrel, wrote a book on the volumes of barrels. Twenty years later Bonaventura Cavalieri gave the principle the name with which it is studied at school. What everybody lacked was a rule for adding up the slices without inventing a different trick each time. The rule is the integral.
 :::
@@ -99,7 +99,7 @@ L'uniformità è il punto delicato. Se gli errori delle fette fossero diversi e 
 @ Uniformity is the delicate point. If the errors of the slices were different and without a common bound, adding them up could give anything.
 
 # esempi
-::: esempio La pioggia nella valle ¦ The rain in the valley
+::: esempio Integrale iterato di una precipitazione ¦ Iterated integral of a rainfall
 Con $x$ verso est e $y$ verso nord, in chilometri, sono caduti $p=30+4x-2y$ millimetri. La valle è $[0,3]\times[0,2]$.
 @ With $x$ eastwards and $y$ northwards, in kilometres, $p=30+4x-2y$ millimetres fell. The valley is $[0,3]\times[0,2]$.
 **L'interno, in $y$.** $\int_0^2(30+4x-2y)\,dy=60+8x-4=56+8x$.
@@ -109,7 +109,7 @@ Con $x$ verso est e $y$ verso nord, in chilometri, sono caduti $p=30+4x-2y$ mill
 **Le unità.** Millimetri per chilometri quadrati: un millimetro su un chilometro quadrato sono mille metri cubi. Sono caduti $204\,000$ m³ d'acqua, in media $\tfrac{204}6=34$ millimetri.
 @ **The units.** Millimetres times square kilometres: one millimetre over one square kilometre is a thousand cubic metres. $204\,000$ m³ of water fell, on average $\tfrac{204}6=34$ millimetres.
 :::
-::: esempio Un prodotto che si spezza ¦ A product that splits
+::: esempio Integranda a variabili separate ¦ Integrand with separated variables
 Calcolare $\iint_Rx\,e^{-y}\,dA$ su $[0,2]\times[0,1]$.
 @ Calculate $\iint_Rx\,e^{-y}\,dA$ on $[0,2]\times[0,1]$.
 **La separazione.** $\int_0^2x\,dx\cdot\int_0^1e^{-y}\,dy=2\left(1-\tfrac1e\right)=1{,}264$.
@@ -117,7 +117,7 @@ Calcolare $\iint_Rx\,e^{-y}\,dA$ su $[0,2]\times[0,1]$.
 **Dove si incontra.** Nelle probabilità: se la densità di due grandezze è un prodotto, le due sono indipendenti, e la probabilità di un rettangolo è il prodotto delle probabilità dei lati.
 @ **Where we meet it.** In probability: if the density of two quantities is a product, the two are independent, and the probability of a rectangle is the product of the probabilities of its sides.
 :::
-::: esempio Quale ordine conviene ¦ Which order is better
+::: esempio Scelta dell'ordine di integrazione ¦ Choice of the order of integration
 Calcolare $\iint_Ry\cos(xy)\,dA$ su $[0,1]\times[0,\pi]$.
 @ Calculate $\iint_Ry\cos(xy)\,dA$ on $[0,1]\times[0,\pi]$.
 **Prima in $y$.** Serve un'integrazione per parti, con $x$ al denominatore: sgradevole.
@@ -157,21 +157,21 @@ Raddoppiando le divisioni per lato l'errore si divide per quattro, come in una d
 @ Doubling the divisions per side the error is divided by four, as in one dimension. The columns, though, become four times as many: in ten dimensions the same precision would require a prohibitive number.
 
 # errori
-::: errore Dimenticare quale variabile è ferma ¦ Forgetting which variable is held still
+::: errore Variabile costante nell'integrale interno ¦ Variable constant in the inner integral
 In $\int_0^2(30+4x-2y)\,dy$ il termine $4x$ è una costante, e dà $8x$. Integrarlo come $2x^2$ mescola le due variabili.
 @ In $\int_0^2(30+4x-2y)\,dy$ the term $4x$ is a constant, and gives $8x$. Integrating it as $2x^2$ mixes up the two variables.
 :::
-::: errore Scambiare gli estremi insieme ai differenziali ¦ Exchanging the limits together with the differentials
+::: errore Estremi e differenziali scambiati ¦ Swapped limits and differentials
 In $\int_0^3\int_0^2f\,dy\,dx$ gli estremi interni, $0$ e $2$, sono quelli di $y$, il differenziale interno. Cambiando ordine viaggiano insieme alla loro variabile: $\int_0^2\int_0^3f\,dx\,dy$.
 @ In $\int_0^3\int_0^2f\,dy\,dx$ the inner limits, $0$ and $2$, are those of $y$, the inner differential. Changing the order they travel together with their variable: $\int_0^2\int_0^3f\,dx\,dy$.
 :::
-::: errore Spezzare una somma in un prodotto ¦ Splitting a sum into a product
+::: errore Separazione di una somma in un prodotto ¦ Separation of a sum into a product
 $\iint(x+y)\,dA$ è una somma di due integrali. La scorciatoia del prodotto vale per $g(x)\,h(y)$ su un rettangolo, e soltanto lì.
 @ $\iint(x+y)\,dA$ is a sum of two integrals. The product shortcut holds for $g(x)\,h(y)$ on a rectangle, and only there.
 :::
 
 # esercizi
-::: esercizio Un soffitto inclinato ¦ A sloping ceiling [base]
+::: esercizio Volume sotto un piano inclinato ¦ Volume under an inclined plane [base]
 Trova il volume sotto $z=6-x-2y$ sopra $[0,2]\times[0,1]$, nei due ordini.
 @ Find the volume under $z=6-x-2y$ above $[0,2]\times[0,1]$, in both orders.
 >>> soluzione
@@ -184,7 +184,7 @@ Trova il volume sotto $z=6-x-2y$ sopra $[0,2]\times[0,1]$, nei due ordini.
 **Il controllo.** Al centro, in $(1;\,0{,}5)$, l'altezza è $4$ e l'area $2$: su un tetto piano il prodotto è esatto.
 @ **The check.** At the centre, at $(1;\,0.5)$, the height is $4$ and the area $2$: on a flat roof the product is exact.
 :::
-::: esercizio Quattro colonne a mano ¦ Four columns by hand [base]
+::: esercizio Somma di Riemann su quattro colonne ¦ Riemann sum on four columns [base]
 Stima $\iint_R(x^2+y)\,dA$ su $[0,2]\times[0,2]$ con quattro colonne, altezza al centro. Confronta con il valore esatto.
 @ Estimate $\iint_R(x^2+y)\,dA$ on $[0,2]\times[0,2]$ with four columns, height at the centre. Compare with the exact value.
 >>> soluzione
@@ -197,7 +197,7 @@ Stima $\iint_R(x^2+y)\,dA$ su $[0,2]\times[0,2]$ con quattro colonne, altezza al
 **L'esatto.** $\int_0^2(2x^2+2)\,dx=\tfrac{16}3+4=\tfrac{28}3=9{,}33$. L'errore viene tutto da $x^2$: la parte lineare in $y$ è già giusta.
 @ **The exact value.** $\int_0^2(2x^2+2)\,dx=\tfrac{16}3+4=\tfrac{28}3=9.33$. The whole error comes from $x^2$: the part linear in $y$ is already right.
 :::
-::: esercizio La temperatura media di una piastra ¦ The average temperature of a plate [medio]
+::: esercizio Temperatura media di una piastra ¦ Mean temperature of a plate [medio]
 Una piastra $[0,1]\times[0,1]$ ha temperatura $T=20+60\sin(\pi x)\,y$ gradi. Trova la temperatura media. In quale punto del lato $x=\tfrac12$ si legge esattamente quel valore?
 @ A plate $[0,1]\times[0,1]$ has temperature $T=20+60\sin(\pi x)\,y$ degrees. Find the average temperature. At which point of the side $x=\tfrac12$ do we read exactly that value?
 >>> soluzione
@@ -210,7 +210,7 @@ Una piastra $[0,1]\times[0,1]$ ha temperatura $T=20+60\sin(\pi x)\,y$ gradi. Tro
 **La media.** $39{,}1$ gradi. Per $x=\tfrac12$, $20+60y=39{,}1$ in $y=\tfrac1\pi=0{,}318$.
 @ **The average.** $39.1$ degrees. For $x=\tfrac12$, $20+60y=39.1$ at $y=\tfrac1\pi=0.318$.
 :::
-::: esercizio Il quadrato di un integrale ¦ The square of an integral [medio]
+::: esercizio Quadrato di un integrale come integrale doppio ¦ Square of an integral as a double integral [medio]
 Mostra che $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Usalo con $f(x)=e^{-x^2}$: che cosa diventa l'integrando?
 @ Show that $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Use it with $f(x)=e^{-x^2}$: what does the integrand become?
 >>> soluzione
@@ -223,7 +223,7 @@ Mostra che $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Usal
 **La gaussiana.** $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}$: dipende soltanto dalla distanza dall'origine. È l'indizio con cui, due lezioni più avanti, si calcolerà l'area della campana.
 @ **The Gaussian.** $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}$: it depends only on the distance from the origin. It is the clue with which, two lessons on, the area under the bell will be calculated.
 :::
-::: esercizio Due ordini, due risposte ¦ Two orders, two answers [avanzato]
+::: esercizio Fallimento dello scambio degli ordini ¦ Failure of the exchange of orders [avanzato]
 Sia $f(x,y)=\dfrac{x-y}{(x+y)^3}$ su $[0,1]\times[0,1]$. Sapendo che una primitiva in $y$ è $\dfrac y{(x+y)^2}$, calcola i due integrali iterati. Che cosa è andato storto?
 @ Let $f(x,y)=\dfrac{x-y}{(x+y)^3}$ on $[0,1]\times[0,1]$. Knowing that an antiderivative in $y$ is $\dfrac y{(x+y)^2}$, calculate the two iterated integrals. What went wrong?
 >>> soluzione
@@ -238,7 +238,7 @@ Sia $f(x,y)=\dfrac{x-y}{(x+y)^3}$ su $[0,1]\times[0,1]$. Sapendo che una primiti
 :::
 
 # domande
-::: domanda Che cosa resta dopo il primo integrale ¦ What remains after the first integral
+::: domanda Risultato dell'integrale interno ¦ Result of the inner integral
 Di $\int_0^1\int_0^2f(x,y)\,dy\,dx$ si è calcolata la parte interna. Il risultato è:
 @ In $\int_0^1\int_0^2f(x,y)\,dy\,dx$ the inner part has been calculated. The result is:
 ( ) Un numero. | Il numero arriva dopo il secondo integrale.
@@ -248,7 +248,7 @@ Di $\int_0^1\int_0^2f(x,y)\,dy\,dx$ si è calcolata la parte interna. Il risulta
 ( ) Una funzione di $y$. | $y$ è stata sommata, e nel risultato è sparita.
 @ A function of $y$. | $y$ has been summed over, and has disappeared from the result.
 :::
-::: domanda Un integrale nullo ¦ A zero integral
+::: domanda Conclusioni da un integrale doppio nullo ¦ Conclusions from a zero double integral
 $\iint_Rf\,dA=0$. Che cosa si può concludere?
 @ $\iint_Rf\,dA=0$. What can we conclude?
 ( ) $f$ è zero ovunque. | Accadrebbe sapendo anche che $f\ge0$ ed è continua.
@@ -258,7 +258,7 @@ $\iint_Rf\,dA=0$. Che cosa si può concludere?
 (x) La media di $f$ su $R$ è zero. | La media è l'integrale diviso l'area: il volume sopra pareggia quello sotto.
 @ The average of $f$ on $R$ is zero. | The average is the integral divided by the area: the volume above balances the one below.
 :::
-::: domanda Il doppio in ogni direzione ¦ Twice in each direction
+::: domanda Scala di un integrale su un rettangolo ¦ Scaling of an integral over a rectangle
 Se $f=5$ è costante e si raddoppiano entrambi i lati del rettangolo, l'integrale:
 @ If $f=5$ is constant and both sides of the rectangle are doubled, the integral:
 ( ) Raddoppia. | Raddoppia per ciascuno dei due lati.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema What curve is this?
+::: problema Recognition of a conic
 The equation $5x^2-4xy+8y^2=36$ describes a curve. Without the term $-4xy$ we would recognise at once an ellipse with its axes along $x$ and $y$. With that term the curve is turned. By how much? How long are its axes? And how do we ask the same question about a surface in ten dimensions, where nobody can draw it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Axes of the ellipse
+::: previsione Length of the semi-axes
 The matrix of $5x^2-4xy+8y^2$ is $\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$, with eigenvalues $4$ and $9$. The curve is $q=36$. How long are the semi-axes?
 ( ) $4$ and $9$
 ( ) $2$ and $3$, with the long one in the direction of the eigenvalue $9$
@@ -83,7 +83,7 @@ Let $\Delta_k$ be the determinant of the top left $k\times k$ square of the symm
 | which are the axes, how long are they? | eigenvalues and eigenvectors |
 | what is the maximum on the sphere? | largest eigenvalue |
 
-::: approfondimento How a computer finds them
+::: approfondimento Jacobi method
 For large matrices nobody writes the characteristic polynomial: its coefficients are too sensitive to rounding. An old and robust method, due to Jacobi, reasons as follows. Look for the largest element off the diagonal, rotate the plane of the two coordinates involved so as to cancel it, and repeat. Each rotation may bring back small numbers where there was a zero, and yet the sum of the squares off the diagonal always decreases. After a few rounds the matrix is diagonal within the precision of the computer, and the product of the rotations contains the axes.
 :::
 
@@ -103,7 +103,7 @@ Conversely, let $A$ be positive definite. The top left $k\times k$ square is the
 
 ## Worked examples {#esempi}
 
-::: esempio The curve of the problem
+::: esempio Principal axes of an ellipse
 Find the axes of $5x^2-4xy+8y^2=36$.
 
 **The eigenvalues.** $\lambda^2-13\lambda+36=0$: $4$ and $9$.
@@ -113,7 +113,7 @@ Find the axes of $5x^2-4xy+8y^2=36$.
 **The curve.** $4u^2+9v^2=36$: an ellipse with semi-axes $3$ and $2$, major axis along $(2,1)$, inclined by about $26.6°$. One vertex is $\tfrac{3}{\sqrt5}(2,1)$, and substituting: $\tfrac95(20-8+8)=36$.
 :::
 
-::: esempio A curve with its centre elsewhere
+::: esempio Conic with a translated centre
 Recognise $x^2-4xy+y^2+2x+2y=5$.
 
 **The centre.** $2x-4y+2=0$ and $-4x+2y+2=0$: $x=1$, $y=1$. There the left-hand side equals $1-4+1+2+2=2$.
@@ -123,7 +123,7 @@ Recognise $x^2-4xy+y^2+2x+2y=5$.
 **The curve.** $3u^2-v^2=3$, that is $u^2-\tfrac{v^2}{3}=1$: a hyperbola with centre $(1,1)$ and vertices at distance $1$ from the centre, in the direction $(1,-1)$.
 :::
 
-::: esempio Three variables, without eigenvalues
+::: esempio Sylvester's criterion in three variables
 Say whether $\begin{pmatrix}4&2&0\\2&5&3\\0&3&6\end{pmatrix}$ is positive definite.
 
 **With Sylvester.** $\Delta_1=4$, $\Delta_2=20-4=16$, $\Delta_3=4(30-9)-2(12-0)=60$. All positive: yes.
@@ -169,21 +169,21 @@ AQ = QΛ: True
 
 ## Common mistakes {#errori}
 
-::: errore Associating the long axis with the large eigenvalue
+::: errore Correspondence between eigenvalues and semi-axes
 The semi-axis of $q=k$ along $\vect{q}_i$ is $\sqrt{k/\lambda_i}$: large eigenvalue, short axis. For clouds of data, where the matrix measures the spread, the opposite happens, and it is always best to ask what the matrix represents.
 :::
 
-::: errore Checking only the determinant in three variables
+::: errore Criterion limited to the determinant
 The diagonal matrix with elements $1,-1,-1$ has determinant $1$ and describes an indefinite form. All the $\Delta_k$ are needed.
 :::
 
-::: errore Using Sylvester with “greater than or equal”
+::: errore Sylvester with weak inequalities
 $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ has $\Delta_1=0$ and $\Delta_2=0$, and is negative semidefinite. For positive semidefinite forms all the squares placed along the diagonal, chosen in every way, must be checked.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An ellipse at forty-five degrees [base]
+::: esercizio Ellipse rotated by 45 degrees [base]
 Recognise $3x^2+2xy+3y^2=8$ and find the semi-axes.
 >>> soluzione
 **The eigenvalues.** $\begin{pmatrix}3&1\\1&3\end{pmatrix}$: $4$ along $(1,1)$, $2$ along $(1,-1)$.
@@ -191,7 +191,7 @@ Recognise $3x^2+2xy+3y^2=8$ and find the semi-axes.
 **The curve.** $4u^2+2v^2=8$: an ellipse with semi-axes $\sqrt2$ along $(1,1)$ and $2$ along $(1,-1)$.
 :::
 
-::: esercizio Sylvester with a parameter [base]
+::: esercizio Definiteness as a parameter varies [base]
 For which $k$ is $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$ positive definite?
 >>> soluzione
 **The first two.** $\Delta_1=1$, $\Delta_2=2-1=1$: positive.
@@ -201,7 +201,7 @@ For which $k$ is $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$ positive defi
 **The answer.** For $k>2$. With $k=2$ the form is semidefinite: the last two rows become equal.
 :::
 
-::: esercizio The angle of rotation [medio]
+::: esercizio Rotation angle of the axes [medio]
 Find by how much to rotate the axes for $7x^2-6\sqrt3\,xy+13y^2=16$ and write the curve.
 >>> soluzione
 **The angle.** $a=7$, $c=13$, $b=-3\sqrt3$: $\tan2\theta=\tfrac{-6\sqrt3}{-6}=\sqrt3$, so $\theta=30°$.
@@ -211,7 +211,7 @@ Find by how much to rotate the axes for $7x^2-6\sqrt3\,xy+13y^2=16$ and write th
 **The curve.** $4u^2+16v^2=16$, that is $\tfrac{u^2}{4}+v^2=1$: an ellipse with semi-axes $2$ and $1$.
 :::
 
-::: esercizio Counting rises and falls [medio]
+::: esercizio Signature from the pivots [medio]
 Without calculating the eigenvalues, find how many are positive and how many negative for $\begin{pmatrix}1&2&0\\2&1&1\\0&1&1\end{pmatrix}$.
 >>> soluzione
 **The elimination.** First pivot $1$. With $R_2\leftarrow R_2-2R_1$ the second row is $(0,-3,1)$: second pivot $-3$.
@@ -221,7 +221,7 @@ Without calculating the eigenvalues, find how many are positive and how many neg
 **The count.** Two positive and one negative. Check: the determinant is $1\cdot(-3)\cdot\tfrac43=-4$, negative as it must be with a single negative eigenvalue.
 :::
 
-::: esercizio The largest elements are on the diagonal [avanzato]
+::: esercizio Entries of a positive definite matrix [avanzato]
 $A$ is positive definite. Prove that $a_{ii}>0$, that $a_{ij}^2<a_{ii}a_{jj}$ for $i\neq j$, and that the element largest in absolute value lies on the diagonal.
 >>> soluzione
 **The diagonal.** $a_{ii}=\vect{e}_i^{\mathsf T}A\vect{e}_i>0$.
@@ -235,21 +235,21 @@ $A$ is positive definite. Prove that $a_{ii}>0$, that $a_{ij}^2<a_{ii}a_{jj}$ fo
 
 ## Did you get it? {#domande}
 
-::: domanda Pivots and eigenvalues
+::: domanda Sylvester's law of inertia
 The pivots of a symmetric matrix are $2,\,5,\,-1$. What do we know about the eigenvalues?
 ( ) They are $2$, $5$ and $-1$. | The values differ in general; what coincides is the signs and the product.
 (x) Two are positive and one negative, with product $-10$. | The law of inertia preserves the signs, and the determinant is the product of both groups.
 ( ) Their sum is $6$. | The sum of the eigenvalues is the trace of the original matrix, which the pivots do not preserve.
 :::
 
-::: domanda Three determinants
+::: domanda Minors of a negative definite matrix
 For a symmetric $3\times 3$ matrix we find $\Delta_1=-2$, $\Delta_2=3$, $\Delta_3=-1$. What type is the form?
 ( ) Indefinite, because the signs differ. | For the negative case the signs must indeed alternate, starting with a minus.
 (x) Negative definite. | The pivots are $-2,\,-\tfrac32,\,-\tfrac13$, all negative.
 ( ) Positive definite. | Three positive determinants would be needed.
 :::
 
-::: domanda The axis of an ellipse
+::: domanda Semi-axes from the eigenvalues
 An ellipse $\vect{x}^{\mathsf T}A\vect{x}=1$ has eigenvalues $\tfrac1{25}$ and $\tfrac14$. How long is it from end to end in the major direction?
 ( ) $5$ | It is the semi-axis, $\tfrac{1}{\sqrt{1/25}}$.
 (x) $10$ | Twice the semi-axis $5$.

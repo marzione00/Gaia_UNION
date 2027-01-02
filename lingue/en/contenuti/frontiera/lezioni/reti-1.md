@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A single road for everybody
+::: problema Packet switching
 A thousand people want to talk, write and watch films through the same cable. The old telephone system gave each a wire of their own for the length of the call, even during the silences. With a thousand people and a single cable nine hundred and ninety-nine would be left out. How can one cable serve everybody, and how does every word reach the right person?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A single byte
+::: previsione Cost of the headers
 The envelopes add $58$ bytes in all. A program sends every letter as soon as you type it: one byte at a time, each in its envelopes. What share of the line really carries letters?
 ( ) About $98\%$
 ( ) Half
@@ -83,7 +83,7 @@ A message divided into $k$ packets of $L$ bits crosses $n$ equal hops, each with
 $$T=(n+k-1)\,\frac LR+n\,p.$$
 :::
 
-::: approfondimento Two letters
+::: approfondimento First message on ARPANET
 On the evening of 29 October 1969, at the University of California in Los Angeles, a student named Charley Kline tried to connect to a computer in Stanford, five hundred kilometres away. He had to write "login". Over the telephone they confirmed the "l", then the "o", and at the "g" the distant computer crashed. The first message of what was to become the Internet was "lo". An hour later it worked. The idea of cutting messages had been found independently by Paul Baran, who was looking for a network able to survive the destruction of many nodes, and by Donald Davies, at the English physics laboratory, who was trying to let many people use the same computer. It was Davies who called the pieces "packets", a word chosen because it was easy to translate.
 :::
 
@@ -95,7 +95,7 @@ On the evening of 29 October 1969, at the University of California in Los Angele
 
 ## Worked examples {#esempi}
 
-::: esempio From Milan to New York
+::: esempio Transmission and propagation delay
 A cable of $6500$ km joins the two cities, at $100$ Mbit/s for the user. How long does a packet of $1500$ bytes take? And a $10$ MB file? What changes with a line ten times faster?
 
 **One packet.** Transmission: $12\,000/10^8=0.12$ ms. Propagation: $6500/200\,000=32.5$ ms. Almost all is distance.
@@ -105,7 +105,7 @@ A cable of $6500$ km joins the two cities, at $100$ Mbit/s for the user. How lon
 **Ten times faster.** The file goes down to $0.11$ s, the packet stays at $32.5$ ms. The speed of light is the only limit that no contract improves.
 :::
 
-::: esempio Sharing a line
+::: esempio Statistical sharing of a line
 On a $10$ Mbit/s line every user, when active, asks for $1$ Mbit/s, and is active $10\%$ of the time. With reserved wires ten are served. How many with packets?
 
 **With $35$ users.** The line fills only if more than ten are active together. With independent activities it is a binomial distribution, and the probability is about $0.0004$: four times in ten thousand.
@@ -152,21 +152,21 @@ The second line shows what the tail is for: one changed bit is enough and the fr
 
 ## Common mistakes {#errori}
 
-::: errore Confusing speed and delay
+::: errore Bandwidth confused with latency
 A "fast" line carries many bits per second. The delay says how long the first takes to arrive. A lorry full of disks has an enormous rate and a delay of days; a phone call needs few bits and a very small delay.
 :::
 
-::: errore Confusing bits and bytes per second
+::: errore Bits per second confused with bytes per second
 Lines are sold in megabits, programs show megabytes. A hundred megabits per second are at most twelve and a half megabytes, envelopes included.
 :::
 
-::: errore Believing that the network guarantees delivery
+::: errore Guaranteed delivery attributed to the network
 The network layer does its best: if a node is full it throws the packet away, in silence. Whoever wants certainty builds it at the ends, with acknowledgements and repetitions: it is the theme of the third lesson.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the frames [base]
+::: esercizio Number of frames and efficiency [base]
 With envelopes of $58$ bytes and at most $1460$ bytes of message per frame, how many frames are needed for $5000$ bytes? How many bytes pass on the wire? What share is useful?
 >>> soluzione
 **The frames.** $5000/1460\approx3.4$: four, the last with $5000-3\cdot1460=620$ bytes.
@@ -174,7 +174,7 @@ With envelopes of $58$ bytes and at most $1460$ bytes of message per frame, how 
 **The wire.** $5000+4\cdot58=5232$ bytes, and $5000/5232\approx95.6\%$.
 :::
 
-::: esercizio Two times [base]
+::: esercizio Delays of a geostationary satellite [base]
 A geostationary satellite is at $36\,000$ km, and the signal travels at $300\,000$ km/s. How long does a packet take to go up and down? And a question with an answer? Would a faster line help in a phone call?
 >>> soluzione
 **Up and down.** $72\,000/300\,000=0.24$ s.
@@ -184,7 +184,7 @@ A geostationary satellite is at $36\,000$ km, and the signal travels at $300\,00
 **The line.** A voice takes a few tens of kilobits per second: the delay is all distance, and speed does not touch it. Satellites at $550$ km reduce it sixty-five times.
 :::
 
-::: esercizio Cutting just enough [medio]
+::: esercizio Optimal packet size [medio]
 A message of $10^6$ bits crosses $5$ hops of $10^7$ bit/s, without delays. How long does it take whole? And in $100$ pieces? With $k$ pieces, each with $400$ bits of envelopes, write the time and find the best $k$.
 >>> soluzione
 **Whole and in a hundred.** $5\cdot0.1=0.5$ s. $(5+99)\cdot0.001=0.104$ s.
@@ -194,7 +194,7 @@ A message of $10^6$ bits crosses $5$ hops of $10^7$ bit/s, without delays. How l
 **The best.** The minimum is where $400=4\cdot10^6/k^2$, that is $k=100$. With pieces too small the envelopes win, with pieces too large the wait in the nodes.
 :::
 
-::: esercizio Who reads which envelope [medio]
+::: esercizio Headers read by routers [medio]
 A message goes from your computer to a server through two routers. How many times is the link envelope redone? How many the network one and the transport one? What happens if a router wants to know for which program the message is meant?
 >>> soluzione
 **Link.** Three hops: three different envelopes.
@@ -204,7 +204,7 @@ A message goes from your computer to a server through two routers. How many time
 **The curious one.** It can open an envelope meant for others: security filters and home routers do so. It works as long as the format of the inner envelope stays the expected one, and for this reason it makes the network more rigid.
 :::
 
-::: esercizio The slowest hop [avanzato]
+::: esercizio Bottleneck over several links [avanzato]
 A message of $k$ packets crosses hops with different rates $R_1,\dots,R_n$, without propagation delays. Prove that the total time is $\sum_i\tfrac L{R_i}+(k-1)\tfrac L{R_{\min}}$. What should be improved for a long file?
 >>> soluzione
 **The first.** It never finds queues: it takes $\sum_i\tfrac L{R_i}$.
@@ -218,21 +218,21 @@ A message of $k$ packets crosses hops with different rates $R_1,\dots,R_n$, with
 
 ## Did you get it? {#domande}
 
-::: domanda The job of the port
+::: domanda Function of the port number
 On the same computer a web server and a mail server are running. Who decides which of the two an incoming packet goes to?
 ( ) The network address. | It is the same for all the programs of that computer.
 (x) The port number in the transport envelope. | The address finds the computer, the port the program.
 ( ) The address of the card. | It serves for handing over between two neighbours.
 :::
 
-::: domanda A faster line
+::: domanda Effect of a higher bandwidth
 The rate of a line between two distant cities is doubled. What stays the same?
 ( ) The number of packets per second. | It doubles.
 ( ) The time to send a film. | It is almost all transmission, and it is halved.
 (x) The time taken by the first bit to arrive. | It depends on the distance and on the speed of the signal.
 :::
 
-::: domanda What layers are for
+::: domanda Independence between layers
 A network replaces its cables with a radio. Which programs must be rewritten?
 ( ) All of them, because the data travel in a different way. | The journey is hidden by the lower layers.
 (x) None: the link layer changes. | Those above go on asking it for the same service.

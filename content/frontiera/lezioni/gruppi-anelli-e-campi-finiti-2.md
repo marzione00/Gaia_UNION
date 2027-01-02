@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Perché undici oppure ventidue
+::: problema Ordini possibili modulo $23$
 Le potenze di un numero modulo $23$ tornano a $1$ dopo $1$, $2$, $11$ oppure $22$ passi. Provando tutte le basi, nessuna torna dopo $5$, dopo $7$ o dopo $10$. Che cosa vieta gli altri numeri?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un sottogruppo di quattro
+::: previsione Dimensione di un sottogruppo
 Un gruppo ha $18$ elementi. Può contenere un sottogruppo con $4$ elementi?
 ( ) Sì, $4$ è minore di $18$.
 ( ) Dipende dal gruppo.
@@ -89,7 +89,7 @@ In un campo si risolvono le equazioni di primo grado, si fa l'eliminazione di Ga
 
 Due gruppi con la stessa tabella, a meno dei nomi, si dicono **isomorfi**. I resti modulo $6$ con la somma e gli invertibili modulo $7$ con il prodotto lo sono: a $k$ si associa $3^k$, e $3^{h+k}=3^h3^k$ trasforma somme in prodotti. È lo stesso servizio che i logaritmi rendono ai numeri reali.
 
-::: approfondimento Che cosa si guadagna dimenticando
+::: approfondimento Vantaggi dell'astrazione
 A prima vista una definizione che ignora che cosa siano gli elementi sembra una perdita. Emmy Noether, negli anni Venti, mostrò il contrario. Molti teoremi su numeri, polinomi e curve avevano dimostrazioni lunghe, diverse caso per caso. Mettendo in evidenza quali proprietà servivano davvero, dimostrazioni di pagine diventavano di righe e valevano per tutti insieme. Aveva già fatto qualcosa di simile per la fisica: un suo teorema del 1918 collega ogni simmetria continua delle leggi a una quantità conservata. Se le leggi sono le stesse oggi e domani, si conserva l'energia; se sono le stesse qui e più in là, la quantità di moto. Noether insegnò a lungo a Gottinga senza stipendio, perché donna, e nel 1933 fu allontanata perché ebrea. L'algebra che si studia oggi ha in gran parte la forma che le diede lei.
 :::
 
@@ -103,7 +103,7 @@ A prima vista una definizione che ignora che cosa siano gli elementi sembra una 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Gli ordini modulo tredici
+::: esempio Ordini degli elementi modulo tredici
 Quali ordini sono possibili per gli elementi di $\mathbb Z_{13}$ diversi da zero? $2$ è un generatore?
 
 **Lagrange.** Il gruppo ha $12$ elementi: gli ordini stanno fra $1,2,3,4,6,12$.
@@ -113,7 +113,7 @@ Quali ordini sono possibili per gli elementi di $\mathbb Z_{13}$ diversi da zero
 **La conclusione.** $2$ genera tutto. Sono bastati due calcoli, invece di dodici.
 :::
 
-::: esempio Un gruppo con un numero primo di elementi
+::: esempio Gruppi di ordine primo
 Che cosa si può dire di un gruppo di $7$ elementi, senza sapere altro?
 
 **Gli ordini.** Dividono $7$: sono $1$ o $7$.
@@ -123,7 +123,7 @@ Che cosa si può dire di un gruppo di $7$ elementi, senza sapere altro?
 **La conclusione.** Il gruppo è ciclico, commutativo, e uguale all'orologio di $7$ ore a meno dei nomi. Nessun altro è possibile.
 :::
 
-::: esempio Risolvere un sistema in un campo finito
+::: esempio Sistema lineare in un campo finito
 In $\mathbb Z_5$: $\;x+2y=3$, $\;3x+y=2$.
 
 **Eliminazione.** Alla seconda si toglie tre volte la prima: $y-6y=2-9$, cioè $-5y=-7$. Modulo $5$: $0\cdot y=3$.
@@ -166,21 +166,21 @@ Per ogni modulo primo i generatori ci sono sempre, un teorema di Gauss. Per i mo
 
 ## Gli errori tipici {#errori}
 
-::: errore Invertire il teorema di Lagrange
+::: errore Inversione del teorema di Lagrange
 Se $H$ è un sottogruppo, $|H|$ divide $|G|$. Che a ogni divisore corrisponda un sottogruppo è vero per i gruppi ciclici, e falso in generale.
 :::
 
-::: errore Prendere $\mathbb Z_4$ per un campo
+::: errore $\mathbb Z_4$ scambiato per un campo
 $2\cdot2\equiv0$ e il $2$ manca di inverso. Un campo con $4$ elementi esiste, e la prossima lezione lo costruisce in un altro modo.
 :::
 
-::: errore Confondere ordine e valore
+::: errore Ordine confuso con valore
 L'ordine di un elemento conta dopo quante ripetizioni si torna al neutro. In $\mathbb Z_{12}$ con la somma l'ordine di $8$ è $3$, perché $8+8+8=24\equiv0$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ordini su un orologio [base]
+::: esercizio Ordini in $\mathbb Z_{12}$ [base]
 In $\mathbb Z_{12}$ con la somma trova l'ordine di $1,2,3,4,6,9$ e tutti i generatori.
 >>> soluzione
 **Gli ordini.** $12,6,4,3,2,4$: in generale $\tfrac{12}{\operatorname{MCD}(a,12)}$.
@@ -188,7 +188,7 @@ In $\mathbb Z_{12}$ con la somma trova l'ordine di $1,2,3,4,6,9$ e tutti i gener
 **I generatori.** Quelli di ordine $12$: $1,5,7,11$. Sono gli stessi numeri invertibili rispetto al prodotto.
 :::
 
-::: esercizio Campo o soltanto anello [base]
+::: esercizio Classificazione di anelli e campi [base]
 Quali fra $\mathbb Z_9$, $\mathbb Z_{11}$, i numeri $a+b\sqrt2$ con $a,b$ interi, i numeri $a+b\sqrt2$ con $a,b$ razionali sono campi?
 >>> soluzione
 **$\mathbb Z_9$.** Anello: $3\cdot3\equiv0$.
@@ -200,7 +200,7 @@ Quali fra $\mathbb Z_9$, $\mathbb Z_{11}$, i numeri $a+b\sqrt2$ con $a,b$ interi
 **Con razionali.** Campo: $\dfrac1{a+b\sqrt2}=\dfrac{a-b\sqrt2}{a^2-2b^2}$, con denominatore diverso da zero perché $\sqrt2$ è irrazionale.
 :::
 
-::: esercizio I sottogruppi del quadrato [medio]
+::: esercizio Sottogruppi del gruppo diedrale $D_4$ [medio]
 Elenca i sottogruppi di $D_4$ con $2$ elementi e quelli con $4$. Che cosa dice Lagrange sugli altri?
 >>> soluzione
 **Con due.** $\{1,x\}$ con $x^2=1$: $x=r^2,s,sr,sr^2,sr^3$. Cinque.
@@ -210,7 +210,7 @@ Elenca i sottogruppi di $D_4$ con $2$ elementi e quelli con $4$. Che cosa dice L
 **Gli altri.** Le grandezze possibili sono $1,2,4,8$. Restano $\{1\}$ e tutto il gruppo: in tutto dieci.
 :::
 
-::: esercizio Due gruppi uguali? [medio]
+::: esercizio Isomorfismo fra gruppi di ordine quattro [medio]
 Gli invertibili modulo $5$ e gli invertibili modulo $8$ hanno entrambi quattro elementi. Sono isomorfi?
 >>> soluzione
 **Modulo $5$.** $2$ ha ordine $4$: $2,4,3,1$. È ciclico.
@@ -220,7 +220,7 @@ Gli invertibili modulo $5$ e gli invertibili modulo $8$ hanno entrambi quattro e
 **Il confronto.** Un isomorfismo conserva gli ordini, quindi è impossibile. Il primo è la rotazione delle gomme, il secondo il materasso.
 :::
 
-::: esercizio Quante soluzioni ha una potenza [avanzato]
+::: esercizio Radici dell'unità in un campo finito [avanzato]
 In un campo finito con $q$ elementi, dimostra che per $d$ divisore di $q-1$ l'equazione $x^d=1$ ha al più $d$ soluzioni, e che se il gruppo moltiplicativo è ciclico ne ha esattamente $d$.
 >>> soluzione
 **Al più $d$.** $x^d-1$ è un polinomio di grado $d$. Se $c$ è una radice, si divide per $x-c$ e il grado cala di uno; in un campo un prodotto si annulla soltanto se si annulla un fattore, quindi le radici sono al più $d$.
@@ -234,21 +234,21 @@ In un campo finito con $q$ elementi, dimostra che per $d$ divisore di $q-1$ l'eq
 
 ## Hai capito? {#domande}
 
-::: domanda Un ordine impossibile
+::: domanda Ordine incompatibile con il gruppo
 In un gruppo di $20$ elementi quale ordine è impossibile per un elemento?
 ( ) $5$ | Divide $20$, quindi Lagrange lo permette.
 (x) $8$ | È estraneo ai divisori di $20$.
 ( ) $4$ | Divide $20$.
 :::
 
-::: domanda Che cosa rende campo
+::: domanda Ostacolo alla struttura di campo
 Perché $\mathbb Z_{15}$ manca di essere un campo?
 ( ) Perché è finito. | Esistono campi finiti, per esempio $\mathbb Z_{13}$.
 ( ) Perché il suo prodotto è privo della proprietà commutativa. | È commutativo.
 (x) Perché $3$ e $5$ sono senza inverso. | $3\cdot5\equiv0$, e un elemento invertibile non può annullare altri elementi diversi da zero.
 :::
 
-::: domanda Le classi laterali
+::: domanda Numero di classi laterali
 Un sottogruppo $H$ ha $6$ elementi in un gruppo di $24$. Le sue classi laterali sono:
 (x) Quattro, disgiunte, da $6$ elementi ciascuna. | Coprono il gruppo senza sovrapporsi.
 ( ) Sei, da $4$ elementi ciascuna. | Ogni classe ha tanti elementi quanti $H$.

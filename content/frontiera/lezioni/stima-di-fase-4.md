@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Lo stato proprio che nessuno conosce
+::: problema Bersaglio diverso da un autostato
 La stima di fase vuole il bersaglio in uno stato proprio $\ket u$. Per una molecola gli stati propri dell'energia sono proprio ciò che si cerca, e nessuno sa prepararli. Che cosa succede partendo da uno stato qualunque?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio lo stato di partenza contiene tre livelli, con pesi diversi. Le linee tratteggiate sono le fasi vere. Il pulsante prepara lo stato e fa una lettura.
 
-::: previsione Dopo la prima lettura
+::: previsione Proiezione su un autostato
 Una lettura indica il livello con fase $0{,}55$, che pesa il $28\%$. Senza preparare di nuovo lo stato, ripeti la stima sullo stesso bersaglio. Che cosa esce?
 ( ) Un livello a caso, con gli stessi pesi di prima.
 (x) Quasi sempre lo stesso livello.
@@ -87,7 +87,7 @@ Con $t$ controlli si usa la scatola $2^t-1$ volte. Con probabilità almeno $\tfr
 
 Il conteggio dice anche se una soluzione **esiste**, e quanti passi fare per cercarla. Lo stesso metodo stima la probabilità con cui un circuito qualunque riesce: al posto delle $H$ si mette quel circuito, come nell'[amplificazione](unit:algoritmo-di-grover-4). L'errore scende come l'inverso del numero di usi, invece che come l'inverso della radice.
 
-::: approfondimento Dove sta la difficoltà per le molecole
+::: approfondimento Sovrapposizione iniziale nelle molecole
 La stima di fase legge l'energia più bassa soltanto se lo stato di partenza la contiene con un peso decente. Per molte molecole un calcolo ordinario approssimato fornisce uno stato con peso vicino a uno. Per sistemi grandi, in cui gli elettroni si influenzano a vicenda in modo forte, quel peso può scendere rapidamente, e trovare una buona partenza è un problema a parte. In generale il calcolo dell'energia minima di un sistema qualunque è considerato difficile anche per le macchine quantistiche: la speranza riguarda i sistemi che la natura stessa porta in fretta al loro stato più basso.
 :::
 
@@ -103,7 +103,7 @@ Il modulo è al più $\bigl(\sin2\theta+|\eta|\bigr)|\eta|$. Moltiplicando per $
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due aghi magnetici
+::: esempio Energie di due spin accoppiati
 Due aghi vicini tendono ad allinearsi, e un campo trasversale li disturba: l'energia è $E=-Z_1Z_0-\tfrac12(X_1+X_0)$, in unità opportune con $\hbar=1$. I livelli esatti sono $\pm1$ e $\pm\sqrt2$. Con $\tau=\tfrac\pi2$ e sei controlli, che cosa si legge per il livello più basso?
 
 **La fase.** $\varphi=-\tfrac{E\tau}{2\pi}=-\tfrac E4$: per $E=-\sqrt2$ è $0{,}3536$.
@@ -113,7 +113,7 @@ Due aghi vicini tendono ad allinearsi, e un campo trasversale li disturba: l'ene
 **La precisione.** Un posto vale $\tfrac4{64}=0{,}0625$. Ogni controllo in più dimezza questo passo e raddoppia il tempo di evoluzione.
 :::
 
-::: esempio Contare cinque soluzioni
+::: esempio Conteggio quantistico di cinque soluzioni
 $N=64$, $t=7$, e si legge $y=12$. Quante soluzioni si stimano? Con quanti usi della scatola?
 
 **L'angolo.** $\varphi=\tfrac{12}{128}$, quindi $\pi\varphi\approx16{,}9°$.
@@ -123,7 +123,7 @@ $N=64$, $t=7$, e si legge $y=12$. Quante soluzioni si stimano? Con quanti usi de
 **Il costo.** $127$ usi, più delle $64$ prove che bastano a contare tutto a mano. Il vantaggio arriva con $N$ grande: per un conteggio con errore relativo fissato bastano dell'ordine di $\sqrt{\tfrac NM}$ usi.
 :::
 
-::: esempio Un orologio a più durate
+::: esempio Misure di fase a durate crescenti
 Un atomo gira di fase $\nu T$ giri in un tempo $T$, e si vuole sapere di quanto la frequenza $\nu$ del laboratorio è sbagliata, sapendo che lo scarto è sotto mezzo hertz. Interrogandolo per $T=1$ secondo l'errore sulla fase è $0{,}05$ giri. E con durate $1,2,4,8$ secondi?
 
 **Una durata.** $\Delta\nu=0{,}05$ hertz, senza equivoci perché la fase resta sotto mezzo giro.
@@ -180,21 +180,21 @@ Con gli aghi preparati in $\ket{++}$ compaiono due livelli soltanto, i due che q
 
 ## Gli errori tipici {#errori}
 
-::: errore Aspettarsi la media delle energie
+::: errore Media delle energie attesa da una lettura
 Ogni lettura dà **un** livello. La media delle letture è l'energia media dello stato, e nessun singolo risultato è obbligato a somigliarle.
 :::
 
-::: errore Scegliere un tempo troppo lungo
+::: errore Tempo di evoluzione troppo lungo
 Se $\tau$ supera $\tfrac{2\pi\hbar}W$ due energie lontane possono avere la stessa fase. Il risultato è preciso e sbagliato, senza nessun segnale di allarme.
 :::
 
-::: errore Confondere conteggio e ricerca
+::: errore Conteggio confuso con ricerca
 Il conteggio dice quante sono le soluzioni e ne lascia ignota l'identità. Dopo aver contato si sa quanti passi fare, e la ricerca va eseguita a parte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla lettura all'energia [base]
+::: esercizio Energia dalla lettura [base]
 Nel sistema dei due aghi, con $\tau=\tfrac\pi2$ e $t=6$, escono le letture $16$ e $48$. Quali energie indicano?
 >>> soluzione
 **Sedici.** $\varphi=\tfrac14$, $E=-4\varphi=-1$.
@@ -202,7 +202,7 @@ Nel sistema dei due aghi, con $\tau=\tfrac\pi2$ e $t=6$, escono le letture $16$ 
 **Quarantotto.** $\varphi=\tfrac34$, cioè $-\tfrac14$ sul cerchio: $E=+1$. La scelta fra $\tfrac34$ e $-\tfrac14$ si fa sapendo che le energie sono al più $2$ in modulo.
 :::
 
-::: esercizio Quante soluzioni [base]
+::: esercizio Numero di soluzioni dalla lettura [base]
 $N=1024$ e $t=8$. Che cosa si stima leggendo $y=8$? E leggendo $y=0$? E $y=248$?
 >>> soluzione
 **Otto.** $1024\sin^2\tfrac{8\pi}{256}=1024\sin^25{,}625°\approx9{,}8$: circa dieci.
@@ -212,7 +212,7 @@ $N=1024$ e $t=8$. Che cosa si stima leggendo $y=8$? E leggendo $y=0$? E $y=248$?
 **Duecentoquarantotto.** $256-8$: è l'altro verso di rotazione, e la stima è la stessa di $8$.
 :::
 
-::: esercizio Un peso piccolo [medio]
+::: esercizio Livello di peso ridotto [medio]
 Lo stato di partenza contiene il livello più basso con peso $0{,}1$. Quante preparazioni servono per averlo letto almeno una volta con probabilità del $99\%$? Come si riconosce, fra le letture, quella giusta?
 >>> soluzione
 **Quante.** $0{,}9^n<0{,}01$: $n>\tfrac{\ln0{,}01}{\ln0{,}9}\approx43{,}7$, quindi $44$.
@@ -222,7 +222,7 @@ Lo stato di partenza contiene il livello più basso con peso $0{,}1$. Quante pre
 **Il prezzo.** Il lavoro cresce come l'inverso del peso. Con l'amplificazione dell'ampiezza come l'inverso della sua radice.
 :::
 
-::: esercizio Scegliere il tempo [medio]
+::: esercizio Scelta del tempo di evoluzione [medio]
 Le energie di una molecola stanno in un intervallo largo $20$ hartree, l'unità atomica dell'energia. La chimica chiede un errore di $0{,}0016$ hartree. Quante cifre binarie servono? Quante volte agisce la porta con il tempo più lungo permesso?
 >>> soluzione
 **Le cifre.** Una fase copre $20$ hartree in un giro: serve $\tfrac{20}{2^m}<0{,}0016$, cioè $2^m>12\,500$, e $m=14$.
@@ -230,7 +230,7 @@ Le energie di una molecola stanno in un intervallo largo $20$ hartree, l'unità 
 **Le porte.** Con tre controlli in più per la sicurezza $t=17$: $131\,071$ applicazioni. Ciascuna simula l'evoluzione di tutti gli elettroni, e contiene moltissime porte.
 :::
 
-::: esercizio I due stati propri del passo [avanzato]
+::: esercizio Autostati dell'iterazione di Grover [avanzato]
 Nella base $\ket B,\ket C$ il passo di Grover è $G=\begin{pmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{pmatrix}$. Trova gli stati propri, e dimostra che lo stato uniforme li contiene con lo stesso peso.
 >>> soluzione
 **Gli stati propri.** Proviamo $\ket{g_\pm}=\tfrac1{\sqrt2}(\ket B\pm i\ket C)$. La prima componente di $G\ket{g_\pm}$ è $\tfrac1{\sqrt2}(\cos2\theta\pm i\sin2\theta)$, la seconda $\tfrac1{\sqrt2}(-\sin2\theta\pm i\cos2\theta)=\tfrac{\pm i}{\sqrt2}(\cos2\theta\pm i\sin2\theta)$: autovalori $e^{\pm2i\theta}$.
@@ -242,21 +242,21 @@ Nella base $\ket B,\ket C$ il passo di Grover è $G=\begin{pmatrix}\cos2\theta&\
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere due volte
+::: domanda Ripetizione della stima sullo stesso registro
 Hai fatto una stima di fase e letto un'energia. Perché può essere utile ripeterla subito sullo stesso bersaglio?
 (x) Per confermare o affinare il valore, perché il bersaglio è rimasto nello stato proprio. | La seconda lettura cade vicino alla prima.
 ( ) Per leggere gli altri livelli. | Il bersaglio ne contiene ormai uno solo.
 ( ) Per riportare il bersaglio allo stato iniziale. | La sovrapposizione di partenza è perduta.
 :::
 
-::: domanda Il segno della fase nel conteggio
+::: domanda Simmetria delle letture nel conteggio
 Nel conteggio escono due gruppi di letture, simmetrici. Bisogna sapere quale dei due si è letto?
 (x) No, perché il numero di soluzioni dipende da $\sin^2$. | $\theta$ e $-\theta$ danno lo stesso $M$.
 ( ) Sì, e serve una seconda prova con $S^\dagger$. | Quella serve quando il verso conta.
 ( ) Sì, altrimenti si scambiano soluzioni e casi sbagliati. | Lo scambio corrisponderebbe a $\theta\to90°-\theta$.
 :::
 
-::: domanda La precisione di un'energia
+::: domanda Costo della precisione su un'energia
 Vuoi dimezzare l'errore su un'energia. Che cosa deve raddoppiare?
 ( ) Il numero di preparazioni. | Serve a trovare il livello giusto, e a proteggersi dalle code.
 ( ) Il numero di qubit di controllo. | Ne basta uno in più.

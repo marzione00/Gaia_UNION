@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanta acqua è caduta?
+::: problema Volume di pioggia su un'area
 Un temporale passa su una valle larga tre chilometri e profonda due. I pluviometri dicono che a ovest sono caduti trenta millimetri, a est quaranta, e che verso nord la pioggia cala. Il lago a fondovalle deve ricevere tutta quell'acqua. Quanti metri cubi?
 :::
 
@@ -31,7 +31,7 @@ L'analogia della pagnotta ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Colonne grosse
+::: previsione Stima del volume con poche colonne
 Il tetto $4-x^2-y^2$ copre un quadrato di lato $1$. Il volume esatto è $3{,}333$. Usando **una** sola colonna, con l'altezza presa al centro, si ottiene:
 ( ) circa $2{,}5$
 (x) $3{,}5$
@@ -82,7 +82,7 @@ $$\iint_Rg(x)\,h(y)\,dA=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy.$$
 
 **La media.** L'altezza uniforme che darebbe lo stesso volume è $\bar f=\dfrac1{|R|}\iint_Rf\,dA$, dove $|R|$ è l'area della base. È il modo giusto di dire «la pioggia media nella valle».
 
-::: approfondimento Botti, sfere e indivisibili
+::: approfondimento Metodo degli indivisibili
 Calcolare un volume affettandolo è un'idea antica. Archimede confrontò le fette di una sfera con quelle di un cono e di un cilindro, appese idealmente a una bilancia, e trovò che la sfera occupa due terzi del cilindro che la contiene: ne fu tanto fiero da volere la figura sulla propria tomba. In Cina, nel quinto secolo, Zu Geng formulò il principio in modo generale: due solidi con sezioni di area uguale a ogni altezza hanno volume uguale. Nel 1615 Keplero, insospettito dal modo in cui un mercante misurava il vino delle sue nozze infilando un'asta nella botte, scrisse un libro sui volumi delle botti. Vent'anni dopo Bonaventura Cavalieri diede al principio il nome con cui lo si studia a scuola. A tutti mancava una regola per sommare le fette senza inventare un trucco diverso ogni volta. La regola è l'integrale.
 :::
 
@@ -100,7 +100,7 @@ L'uniformità è il punto delicato. Se gli errori delle fette fossero diversi e 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La pioggia nella valle
+::: esempio Integrale iterato di una precipitazione
 Con $x$ verso est e $y$ verso nord, in chilometri, sono caduti $p=30+4x-2y$ millimetri. La valle è $[0,3]\times[0,2]$.
 
 **L'interno, in $y$.** $\int_0^2(30+4x-2y)\,dy=60+8x-4=56+8x$.
@@ -110,7 +110,7 @@ Con $x$ verso est e $y$ verso nord, in chilometri, sono caduti $p=30+4x-2y$ mill
 **Le unità.** Millimetri per chilometri quadrati: un millimetro su un chilometro quadrato sono mille metri cubi. Sono caduti $204\,000$ m³ d'acqua, in media $\tfrac{204}6=34$ millimetri.
 :::
 
-::: esempio Un prodotto che si spezza
+::: esempio Integranda a variabili separate
 Calcolare $\iint_Rx\,e^{-y}\,dA$ su $[0,2]\times[0,1]$.
 
 **La separazione.** $\int_0^2x\,dx\cdot\int_0^1e^{-y}\,dy=2\left(1-\tfrac1e\right)=1{,}264$.
@@ -118,7 +118,7 @@ Calcolare $\iint_Rx\,e^{-y}\,dA$ su $[0,2]\times[0,1]$.
 **Dove si incontra.** Nelle probabilità: se la densità di due grandezze è un prodotto, le due sono indipendenti, e la probabilità di un rettangolo è il prodotto delle probabilità dei lati.
 :::
 
-::: esempio Quale ordine conviene
+::: esempio Scelta dell'ordine di integrazione
 Calcolare $\iint_Ry\cos(xy)\,dA$ su $[0,1]\times[0,\pi]$.
 
 **Prima in $y$.** Serve un'integrazione per parti, con $x$ al denominatore: sgradevole.
@@ -159,21 +159,21 @@ Raddoppiando le divisioni per lato l'errore si divide per quattro, come in una d
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare quale variabile è ferma
+::: errore Variabile costante nell'integrale interno
 In $\int_0^2(30+4x-2y)\,dy$ il termine $4x$ è una costante, e dà $8x$. Integrarlo come $2x^2$ mescola le due variabili.
 :::
 
-::: errore Scambiare gli estremi insieme ai differenziali
+::: errore Estremi e differenziali scambiati
 In $\int_0^3\int_0^2f\,dy\,dx$ gli estremi interni, $0$ e $2$, sono quelli di $y$, il differenziale interno. Cambiando ordine viaggiano insieme alla loro variabile: $\int_0^2\int_0^3f\,dx\,dy$.
 :::
 
-::: errore Spezzare una somma in un prodotto
+::: errore Separazione di una somma in un prodotto
 $\iint(x+y)\,dA$ è una somma di due integrali. La scorciatoia del prodotto vale per $g(x)\,h(y)$ su un rettangolo, e soltanto lì.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un soffitto inclinato [base]
+::: esercizio Volume sotto un piano inclinato [base]
 Trova il volume sotto $z=6-x-2y$ sopra $[0,2]\times[0,1]$, nei due ordini.
 >>> soluzione
 **Prima $y$.** $\int_0^1(6-x-2y)\,dy=5-x$, poi $\int_0^2(5-x)\,dx=8$.
@@ -183,7 +183,7 @@ Trova il volume sotto $z=6-x-2y$ sopra $[0,2]\times[0,1]$, nei due ordini.
 **Il controllo.** Al centro, in $(1;\,0{,}5)$, l'altezza è $4$ e l'area $2$: su un tetto piano il prodotto è esatto.
 :::
 
-::: esercizio Quattro colonne a mano [base]
+::: esercizio Somma di Riemann su quattro colonne [base]
 Stima $\iint_R(x^2+y)\,dA$ su $[0,2]\times[0,2]$ con quattro colonne, altezza al centro. Confronta con il valore esatto.
 >>> soluzione
 **I centri.** $x,y\in\{0{,}5;\,1{,}5\}$, basi di area $1$.
@@ -193,7 +193,7 @@ Stima $\iint_R(x^2+y)\,dA$ su $[0,2]\times[0,2]$ con quattro colonne, altezza al
 **L'esatto.** $\int_0^2(2x^2+2)\,dx=\tfrac{16}3+4=\tfrac{28}3=9{,}33$. L'errore viene tutto da $x^2$: la parte lineare in $y$ è già giusta.
 :::
 
-::: esercizio La temperatura media di una piastra [medio]
+::: esercizio Temperatura media di una piastra [medio]
 Una piastra $[0,1]\times[0,1]$ ha temperatura $T=20+60\sin(\pi x)\,y$ gradi. Trova la temperatura media. In quale punto del lato $x=\tfrac12$ si legge esattamente quel valore?
 >>> soluzione
 **La parte costante.** Dà $20$.
@@ -203,7 +203,7 @@ Una piastra $[0,1]\times[0,1]$ ha temperatura $T=20+60\sin(\pi x)\,y$ gradi. Tro
 **La media.** $39{,}1$ gradi. Per $x=\tfrac12$, $20+60y=39{,}1$ in $y=\tfrac1\pi=0{,}318$.
 :::
 
-::: esercizio Il quadrato di un integrale [medio]
+::: esercizio Quadrato di un integrale come integrale doppio [medio]
 Mostra che $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Usalo con $f(x)=e^{-x^2}$: che cosa diventa l'integrando?
 >>> soluzione
 **Il nome della variabile.** $\int_0^1f(x)\,dx=\int_0^1f(y)\,dy$: la lettera dentro un integrale è muta.
@@ -213,7 +213,7 @@ Mostra che $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Usal
 **La gaussiana.** $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}$: dipende soltanto dalla distanza dall'origine. È l'indizio con cui, due lezioni più avanti, si calcolerà l'area della campana.
 :::
 
-::: esercizio Due ordini, due risposte [avanzato]
+::: esercizio Fallimento dello scambio degli ordini [avanzato]
 Sia $f(x,y)=\dfrac{x-y}{(x+y)^3}$ su $[0,1]\times[0,1]$. Sapendo che una primitiva in $y$ è $\dfrac y{(x+y)^2}$, calcola i due integrali iterati. Che cosa è andato storto?
 >>> soluzione
 **Prima in $y$.** $\Big[\tfrac y{(x+y)^2}\Big]_0^1=\tfrac1{(1+x)^2}$, e $\int_0^1\tfrac{dx}{(1+x)^2}=\tfrac12$.
@@ -225,21 +225,21 @@ Sia $f(x,y)=\dfrac{x-y}{(x+y)^3}$ su $[0,1]\times[0,1]$. Sapendo che una primiti
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa resta dopo il primo integrale
+::: domanda Risultato dell'integrale interno
 Di $\int_0^1\int_0^2f(x,y)\,dy\,dx$ si è calcolata la parte interna. Il risultato è:
 ( ) Un numero. | Il numero arriva dopo il secondo integrale.
 (x) Una funzione di $x$. | È l'area della sezione, che cambia spostando la fetta.
 ( ) Una funzione di $y$. | $y$ è stata sommata, e nel risultato è sparita.
 :::
 
-::: domanda Un integrale nullo
+::: domanda Conclusioni da un integrale doppio nullo
 $\iint_Rf\,dA=0$. Che cosa si può concludere?
 ( ) $f$ è zero ovunque. | Accadrebbe sapendo anche che $f\ge0$ ed è continua.
 ( ) La regione ha area zero. | Una regione grande può dare zero per compensazione.
 (x) La media di $f$ su $R$ è zero. | La media è l'integrale diviso l'area: il volume sopra pareggia quello sotto.
 :::
 
-::: domanda Il doppio in ogni direzione
+::: domanda Scala di un integrale su un rettangolo
 Se $f=5$ è costante e si raddoppiano entrambi i lati del rettangolo, l'integrale:
 ( ) Raddoppia. | Raddoppia per ciascuno dei due lati.
 (x) Si moltiplica per quattro. | L'area della base si moltiplica per quattro, l'altezza resta.

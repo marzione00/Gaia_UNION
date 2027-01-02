@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A city without a map
+::: problema Learning without a model of the environment
 In the previous lesson the robot knew the map, the probability of slipping, the rewards. Now it knows nothing at all. It presses a key and sees what happens. Can it arrive at the same arrows, just by walking? And while it learns, how much do its errors cost?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 An agent must go from one corner to the other. Between the two there is a cliff: whoever falls loses $100$ points and starts again from the beginning. Every step costs $1$, and one move in ten is random.
 
-::: previsione Two teachers, two roads
+::: previsione Q-learning and SARSA near a hazard
 Two agents use almost identical rules. The first corrects its estimates by thinking of the **best** move of the place reached, the second of the one it **will really make**, chance included. Who collects more while learning?
 ( ) The first, which aims at the best.
 (x) The second, which takes its own false steps into account.
@@ -79,7 +79,7 @@ The same map, the same rewards, two ideas of what “well” means.
 - **replaying**: experiences are kept and drawn at random, because consecutive ones are too similar;
 - **a still target**: the term $\max Q(s',a')$ is computed with a copy of the network updated rarely, otherwise we chase a goal that runs away at every step.
 
-::: approfondimento Forty-nine games
+::: approfondimento Deep networks and Atari games
 In $2015$ a network with these precautions learned $49$ games for an old console, receiving only the dots of the screen and the score. In more than half it exceeded three quarters of a professional player's result. In one, where the first reward requires climbing down ladders, jumping and taking a key, it stayed at zero: random moves never get as far as the first reward, and without rewards there is no surprise to learn from.
 :::
 
@@ -93,7 +93,7 @@ In $2015$ a network with these precautions learned $49$ games for an old console
 
 ## Worked examples {#esempi}
 
-::: esempio One correction
+::: esempio Q-learning and SARSA updates
 $Q(s,a)=-4$. The agent does $a$, pays $1$, arrives in $s'$ where the estimates are $-3$, $-2$, $-5$, $-6$. With $\alpha=0.5$ and $\gamma=1$, what is the new estimate according to the two rules, if the next move is the third?
 
 **Q-learning.** Found $-1-2=-3$, surprise $+1$, estimate $-3.5$.
@@ -103,7 +103,7 @@ $Q(s,a)=-4$. The agent does $a$, pays $1$, arrives in $s'$ where the estimates a
 **The reading.** The same step is good news for one rule and bad news for the other, which also counts the wrong move just chosen.
 :::
 
-::: esempio What the edge costs
+::: esempio Expected risk along the short path
 Along the edge there are $10$ squares from which a false step leads down. With one random move in ten, among four possible ones, how likely is it to fall at least once in a crossing?
 
 **At every square.** $\tfrac{0.1}4=0.025$.
@@ -113,7 +113,7 @@ Along the edge there are $10$ squares from which a false step leads down. With o
 **The reading.** Solving the equations, the short road yields $-51.8$ per game and the wide one $-22.3$. Without random moves the two numbers become $-13$ and $-17$, and the order is reversed.
 :::
 
-::: esempio The news that climbs back
+::: esempio Propagation of a reward
 Four states in a row lead to a reward of $1$. All the estimates start from zero, $\alpha=0.5$, $\gamma=1$. After how many games does the first estimate stop being zero? How much is it then?
 
 **Game 1.** Only the last changes: $0.5$.
@@ -172,21 +172,21 @@ For every rule, three trials: steps of the road learned and mean takings of the 
 
 ## Common mistakes {#errori}
 
-::: errore Exploring in the same way for ever
+::: errore Exploration never reduced
 Random moves are needed at the beginning. Whoever keeps them fixed goes on falling even after having understood everything. Usually the dose falls over time, and in real use it is set to zero.
 :::
 
-::: errore Learning in a dangerous place
+::: errore Direct learning in a dangerous environment
 In the program we may fall a thousand times. A robotic arm, a therapy, a car cannot. We learn in a simulator, with a limit on the moves allowed, and pass to the real world with caution, because the simulator is always a little different.
 :::
 
-::: errore Mistaking the move for the cause
+::: errore Wrong attribution of a delayed reward
 The agent credits the move with what comes after. If the reward depends on something hidden, missing from the state, it learns superstitions: a useless gesture that by chance preceded two victories.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Updating a table [base]
+::: esercizio Update of a table entry [base]
 With $\alpha=0.1$ and $\gamma=0.9$, $Q(s,a)=2$. The agent receives $r=1$ and arrives in $s'$ where the estimates are $3$ and $5$. What is the new $Q(s,a)$ with Q-learning? And with SARSA, if the next move is the first? And if $s'$ is final?
 >>> soluzione
 **Q-learning.** $2+0.1(1+4.5-2)=2.35$.
@@ -194,7 +194,7 @@ With $\alpha=0.1$ and $\gamma=0.9$, $Q(s,a)=2$. The agent receives $r=1$ and arr
 **SARSA.** $2+0.1(1+2.7-2)=2.17$. **Final state.** $2+0.1(1-2)=1.9$.
 :::
 
-::: esercizio The delay on the motorway [base]
+::: esercizio Temporal differences on a journey [base]
 The estimate for the trip from home to work is $30$ minutes. Today on the motorway, after $10$ minutes, the estimate of the remaining time is $35$. With $\alpha=0.4$ and $\gamma=1$, what does the first estimate become? If the same happened every day, what would it tend to?
 >>> soluzione
 **The correction.** $30+0.4(10+35-30)=36$.
@@ -202,7 +202,7 @@ The estimate for the trip from home to work is $30$ minutes. Today on the motorw
 **In the long run** $45$: every day the distance shrinks by $40\%$.
 :::
 
-::: esercizio When keeping clear pays [medio]
+::: esercizio Exploration threshold between two paths [medio]
 Let us simplify: the short road costs $13$, plus $100$ for every expected fall; the wide one $17$ without falls. With $10$ squares at risk and probability $\tfrac\varepsilon4$ of falling in each, for which $\varepsilon$ does the short one pay? Why is the true account even more severe?
 >>> soluzione
 **The expected falls.** About $10\cdot\tfrac\varepsilon4=2.5\,\varepsilon$, which cost $250\,\varepsilon$.
@@ -212,7 +212,7 @@ Let us simplify: the short road costs $13$, plus $100$ for every expected fall; 
 **More severe**, because after every fall we start again from the beginning and take the risk again.
 :::
 
-::: esercizio An impossible table [medio]
+::: esercizio Number of states of a video game [medio]
 An old console shows $84\times84$ dots with $4$ greys and we look at $4$ screens together, with $18$ possible moves. How many rows would the table have, as a power of ten? Why can a network manage with a million weights?
 >>> soluzione
 **The rows.** $4^{84\cdot84\cdot4}=4^{28\,224}$, and $28\,224\cdot\log_{10}4\approx 16\,993$: a number with almost seventeen thousand digits.
@@ -220,7 +220,7 @@ An old console shows $84\times84$ dots with $4$ greys and we look at $4$ screens
 **The network** recognises balls, edges, enemies, without remembering the screens one by one. Screens never seen thus receive estimates close to those of screens that resemble them.
 :::
 
-::: esercizio Too much optimism [avanzato]
+::: esercizio Maximisation bias [avanzato]
 In a state there are two moves, both of true value $0$. The estimates are independent and are $+1$ or $-1$ with probability $\tfrac12$. What is the mean of the maximum? With two independent pairs of estimates, one to choose and one to evaluate, what changes? And with $K$ moves what does the maximum tend to?
 >>> soluzione
 **The maximum** is $-1$ only if both are: $\tfrac34\cdot1-\tfrac14\cdot1=0.5$.
@@ -232,21 +232,21 @@ In a state there are two moves, both of true value $0$. The estimates are indepe
 
 ## Did you get it? {#domande}
 
-::: domanda Why one estimate per pair
+::: domanda Advantage of action values
 What does $Q(s,a)$ allow that $V(s)$ alone does not?
 ( ) Counting distant rewards too. | Both count them.
 (x) Choosing the move without knowing where it leads. | With $V$ we need to know the arrival probabilities of every move.
 ( ) Taking less memory. | It takes more: one number for every pair.
 :::
 
-::: domanda Learning from a log
+::: domanda Learning from recorded data
 You have the recorded games of a mediocre player, and want to obtain the best policy from them. Which rule is suitable?
 ( ) Neither: one must play in person. | Playing helps to try missing moves, and other people's games already teach a lot.
 ( ) SARSA. | It would estimate how much it is worth to play like that player.
 (x) Q-learning, provided the log also contains the good moves. | It evaluates the best move of every place, whoever played.
 :::
 
-::: domanda The curve that gets worse
+::: domanda Difference between learned policy and behaviour
 An agent with Q-learning has learned the shortest road, and its takings during learning stay low. What happens if the random moves are set to zero?
 ( ) They stay low: the road is wrong. | The road is the best for someone who does not err.
 ( ) It must start learning again. | The table stays the same, and only the way of using it changes.

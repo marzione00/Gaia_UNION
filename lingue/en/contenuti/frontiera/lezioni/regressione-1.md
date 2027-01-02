@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How long until the next eruption
+::: problema Prediction of an eruption
 The geyser Old Faithful has just finished erupting. The eruption lasted two minutes, and a visitor asks when the next will be. Forty pairs of data show that after a long eruption the wait is longer. [Least squares](unit:ortogonalita-e-minimi-quadrati-4) give the best line: wait $=33.2+11.0\times$ length. With another forty eruptions the line would have been slightly different. By how much?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two bands
+::: previsione Band for the mean and prediction band
 Around the geyser line two bands at $95\%$ are drawn: one for the mean wait after eruptions of three minutes, one for the wait of a single time. How wide are they?
 ( ) They are the same band.
 (x) The first about $\pm 2$ minutes, the second about $\pm 11$.
@@ -74,7 +74,7 @@ $$\parte{r}{b_0+b_1x}\ \pm\ t\,s\sqrt{\parte{d}{1}+\parte{m}{\frac1n+\frac{(x-\b
 
 **Outside the data.** The bands widen with $(x-\bar x)^2$ and go on supposing that the line continues straight. An eruption of eight minutes, never seen, would have a predicted wait of $121\pm 13$ minutes: a precision that concerns the formula, and nobody knows whether it concerns the geyser.
 
-::: approfondimento A geyser that changes habits
+::: approfondimento Changes of Old Faithful over time
 The Yellowstone rangers really do announce the time of the next eruption by looking at how long the last one lasted. Their rule has changed over time. At the end of the nineteen-thirties the mean interval was about $66$ minutes; today it exceeds ninety. The earthquakes of the area have modified the underground conduits and the geyser has adapted. The line calculated on data from the nineteen-eighties is still the best for that period of observation, and is very wrong for a visitor of today. The prediction interval holds as long as the model holds, and the model has an expiry date that no formula prints.
 :::
 
@@ -88,7 +88,7 @@ The Yellowstone rangers really do announce the time of the next eruption by look
 
 ## Worked examples {#esempi}
 
-::: esempio Five points by hand
+::: esempio Least-squares line for five points
 The points are $(1,2),(2,4),(3,5),(4,4),(5,5)$. Find the line and the interval at $95\%$ for the slope, with $t_3=3.18$.
 
 **The line.** $\bar x=3$, $\bar y=4$, $S_{xx}=10$, sum of the products $6$: $b_1=0.6$, $b_0=2.2$.
@@ -98,7 +98,7 @@ The points are $(1,2),(2,4),(3,5),(4,4),(5,5)$. Find the line and the interval a
 **The interval.** $\operatorname{es}=\tfrac{0.89}{\sqrt{10}}\approx 0.28$: $0.6\pm 0.9$, from $-0.3$ to $1.5$. With five points a slope that looks evident to the eye is compatible with zero.
 :::
 
-::: esempio What to tell the visitor
+::: esempio Predictions with uncertainty
 After an eruption of two minutes, and after one of four and a half, when should one be ready?
 
 **Two minutes.** $33.2+22.1=55.3$, with wide band $\pm 11.3$: between $44$ and $67$ minutes.
@@ -140,21 +140,21 @@ The number $2.306$ is Student's multiplier with eight degrees of freedom, ten da
 
 ## Common mistakes {#errori}
 
-::: errore Using the narrow band for a prediction
+::: errore Mean band used for predictions
 A chart with the line and a thin strip around it suggests that new data will fall there. That strip concerns the mean. For a single case we need the wide band.
 :::
 
-::: errore Extending the line
+::: errore Extrapolation of the line
 A plant that grows two centimetres a day for a month would reach seven metres in a year. Outside the range of the observed $x$ the model is a hypothesis without data.
 :::
 
-::: errore Confusing a steep slope with a certain link
+::: errore Slope confused with strength of the relationship
 The slope depends on the units: in seconds it would be sixty times smaller. How secure the link is comes from the ratio between the slope and its error.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading a result [base]
+::: esercizio Interpretation of a fitted line [base]
 For $27$ flats, price in thousands of euros $=40+2.8\times$ area in square metres, with standard error of the slope $0.35$ and $t_{25}=2.06$. Find the interval for the slope and explain it in words.
 >>> soluzione
 **The interval.** $2.8\pm 0.72$: from $2.1$ to $3.5$.
@@ -162,7 +162,7 @@ For $27$ flats, price in thousands of euros $=40+2.8\times$ area in square metre
 **In words.** Between two flats that differ by one square metre, the mean price differs by a figure between $2100$ and $3500$ euros.
 :::
 
-::: esercizio Where to measure [base]
+::: esercizio Design of the measurements for a slope [base]
 You can take four measurements to estimate a slope, with $x$ between $0$ and $10$. Compare $S_{xx}$ for the choices $4,5,5,6$; $0,3,7,10$; $0,0,10,10$. Which gives the smallest error, and what does it hide?
 >>> soluzione
 **The values.** $2$; $58$; $100$.
@@ -172,7 +172,7 @@ You can take four measurements to estimate a slope, with $x$ between $0$ and $10
 **The drawback.** With only two values of $x$ a curve goes unnoticed. The second is a reasonable compromise.
 :::
 
-::: esercizio The two bands, by hand [medio]
+::: esercizio Computation of the two bands [medio]
 For the five points of the example calculate at $95\%$ the band of the mean and that of a new datum at $x=3$ and at $x=5$.
 >>> soluzione
 **At $x=3$.** Under the root $\tfrac15+0$: mean $4\pm 3.18\cdot 0.894\cdot 0.447\approx 4\pm 1.27$. With the one: $\sqrt{1.2}$, $4\pm 3.12$.
@@ -180,7 +180,7 @@ For the five points of the example calculate at $95\%$ the band of the mean and 
 **At $x=5$.** $\tfrac15+\tfrac4{10}=0.6$: mean $5.2\pm 2.20$, new datum $5.2\pm 3.60$.
 :::
 
-::: esercizio Slope and correlation [medio]
+::: esercizio Relation between the $t$ statistic and correlation [medio]
 Show that $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$, with $r$ the correlation. Check it for the five points, with $r^2=0.6$.
 >>> soluzione
 **The two pieces.** $b_1=r\sqrt{\tfrac{S_{yy}}{S_{xx}}}$ and $\sum e_i^2=(1-r^2)S_{yy}$, so $s=\sqrt{\tfrac{(1-r^2)S_{yy}}{n-2}}$.
@@ -190,7 +190,7 @@ Show that $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^2
 **The numbers.** $\sqrt{\tfrac{0.6\cdot 3}{0.4}}\approx 2.12$, equal to $\tfrac{0.6}{0.283}$.
 :::
 
-::: esercizio Reading backwards [avanzato]
+::: esercizio Inverse regression [avanzato]
 With the geyser data we want to estimate how long the eruption had lasted knowing that the wait was $80$ minutes. One classmate solves $80=33.2+11.0\,x$; another calculates the line of $x$ on $y$. With $r^2=0.849$, what slope does the second have, written as $y$ as a function of $x$? Which is needed here?
 >>> soluzione
 **The two slopes.** That of $x$ on $y$ is $b'=\tfrac{r\,s_x}{s_y}$, so $b_1\,b'=r^2$. Drawn in the same plane it has slope $\tfrac1{b'}=\tfrac{b_1}{r^2}\approx 13.0$.
@@ -202,21 +202,21 @@ With the geyser data we want to estimate how long the eruption had lasted knowin
 
 ## Did you get it? {#domande}
 
-::: domanda More data
+::: domanda Width of the bands and sample size
 Collecting four hundred eruptions, what happens to the two bands around the line?
 ( ) Both narrow by about three times. | The wide one contains the one under the root, which stays.
 (x) The narrow one becomes about three times thinner, the wide one hardly changes. | The variety of the single waits belongs to the geyser.
 ( ) Neither changes: the slope is already certain. | The sign is certain; the value can still be sharpened.
 :::
 
-::: domanda A doubtful slope
+::: domanda Interval of a slope containing zero
 The slope is $0.9$ with interval $[-0.1;\ 1.9]$. What do we write?
 (x) “The data suggest growth and are also compatible with none; more observations are needed.” | It states both the estimate and how uncertain it is.
 ( ) “$y$ grows by $0.9$ per unit of $x$.” | It is silent about a doubt as large as the estimate.
 ( ) “There is no link at all between $x$ and $y$.” | The interval also admits strong links.
 :::
 
-::: domanda The waist of the band
+::: domanda Point of maximum precision of the line
 Why is the band of the mean narrowest above $\bar x$?
 (x) There an error in the slope does not move the line. | The line always passes through $(\bar x,\bar y)$ and rotates around that point.
 ( ) The residuals are smaller there. | The model supposes the same spread everywhere.

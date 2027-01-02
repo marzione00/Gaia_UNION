@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre porte e un conduttore
+::: problema Problema di Monty Hall
 In un gioco a premi ci sono tre porte: dietro una c'è un'automobile, dietro le altre una capra. Il concorrente ne sceglie una. Il conduttore, che sa dov'è l'automobile, apre una delle altre due e mostra una capra; poi offre la possibilità di cambiare porta. Conviene accettare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Cambiare porta
+::: previsione Vantaggio del cambio di porta
 Il concorrente ha scelto la porta 1, il conduttore ha aperto la 3. Con quale probabilità l'automobile è dietro la porta 2?
 ( ) $\tfrac12$: restano due porte.
 ( ) $\tfrac13$, come all'inizio.
@@ -82,7 +82,7 @@ Il procedimento è sempre lo stesso.
 3. Scrivere quanto ognuna rende probabile esattamente il fatto osservato.
 4. Moltiplicare, e dividere per la somma.
 
-::: approfondimento Il ban di Turing
+::: approfondimento Alan Turing e il peso dell'evidenza
 Durante la seconda guerra mondiale, a Bletchley Park, Alan Turing e I. J. Good dovevano decidere quali ipotesi sulla macchina cifrante meritassero ore di calcolo. Misuravano ogni indizio con il logaritmo in base dieci del rapporto di verosimiglianza e chiamavano *ban* l'unità; un decimo di ban era circa il più piccolo peso che la mente avverte. Gli indizi diventavano punti da sommare su un foglio, e l'ipotesi si dava per buona superata una soglia fissata in anticipo. Lo stesso schema, con altri nomi, guida oggi le prove cliniche che si possono interrompere prima del termine e il controllo di qualità nelle fabbriche.
 :::
 
@@ -96,7 +96,7 @@ Durante la seconda guerra mondiale, a Bletchley Park, Alan Turing e I. J. Good d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un conduttore distratto
+::: esempio Variante con conduttore disinformato
 Nella variante il conduttore ha dimenticato dov'è l'automobile e apre a caso una delle altre due porte. Appare una capra. Conviene cambiare?
 
 **Il fatto osservato.** «Ha aperto la 3 e c'era una capra.» Se l'automobile è dietro la 1: apre la 3 con probabilità $\tfrac12$, e trova una capra. Se è dietro la 2: ancora $\tfrac12$. Se è dietro la 3: impossibile.
@@ -106,7 +106,7 @@ Nella variante il conduttore ha dimenticato dov'è l'automobile e apre a caso un
 **La lezione.** La stessa capra dietro la stessa porta porta informazioni diverse secondo la regola che l'ha mostrata. Al terzo passo del metodo va scritto il fatto completo, compreso il modo in cui è stato ottenuto.
 :::
 
-::: esempio Tre monete possibili
+::: esempio Aggiornamento su tre monete possibili
 Una moneta è equa con probabilità $0{,}9$, a due teste con probabilità $0{,}05$, truccata in modo da dare testa otto volte su dieci con probabilità $0{,}05$. Tre lanci danno tre teste. Quanto vale ora ogni ipotesi?
 
 **I prodotti.** Equa: $0{,}9\cdot 0{,}125=0{,}1125$. Due teste: $0{,}05\cdot 1=0{,}05$. Truccata: $0{,}05\cdot 0{,}512=0{,}0256$.
@@ -116,7 +116,7 @@ Una moneta è equa con probabilità $0{,}9$, a due teste con probabilità $0{,}0
 **La lettura.** Tre teste bastano a portare i sospetti dal $10\%$ al $40\%$, e lasciano la moneta equa in testa.
 :::
 
-::: esempio L'indizio che manca
+::: esempio Aggiornamento dopo una ricerca fallita
 Un guasto si può trovare nel modulo A con probabilità $0{,}6$, nel modulo B con probabilità $0{,}4$. Un controllo di A lo scopre, se c'è, otto volte su dieci. Il controllo dà esito negativo. Dove conviene cercare adesso?
 
 **Le quote.** Partenza $6:4$. L'esito negativo ha probabilità $0{,}2$ se il guasto è in A e $1$ se è in B: il rapporto è $0{,}2$.
@@ -152,21 +152,21 @@ Dopo cinque teste la moneta a due teste è la più probabile. Una sola croce la 
 
 ## Gli errori tipici {#errori}
 
-::: errore Descrivere il fatto in modo incompleto
+::: errore Evento descritto in modo incompleto
 «Dietro la 3 c'è una capra» e «il conduttore, sapendo tutto, ha aperto la 3» sono fatti diversi, con verosimiglianze diverse. Il metodo restituisce la risposta alla domanda che gli si è scritta.
 :::
 
-::: errore Partire da zero o da uno
+::: errore Probabilità iniziali uguali a zero o a uno
 Una fiducia iniziale pari a zero resta zero qualunque cosa accada, e una pari a uno resta uno. Chi vuole imparare dai dati lascia sempre un piccolo margine alle ipotesi scomode.
 :::
 
-::: errore Sommare le quote
+::: errore Somma delle quote
 Due indizi da $10$ e da $5$ danno un fattore $50$. A sommarsi sono i logaritmi dei rapporti, oppure i ban di Turing.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Andata e ritorno [base]
+::: esercizio Conversione fra quote e probabilità [base]
 Scrivi come quote le probabilità $0{,}2$ e $0{,}9$. Scrivi come probabilità le quote $3:1$ e $1:99$.
 >>> soluzione
 **In quote.** $0{,}2:0{,}8=1:4$ e $0{,}9:0{,}1=9:1$.
@@ -174,7 +174,7 @@ Scrivi come quote le probabilità $0{,}2$ e $0{,}9$. Scrivi come probabilità le
 **In probabilità.** $\tfrac34=0{,}75$ e $\tfrac1{100}=0{,}01$.
 :::
 
-::: esercizio Un indizio da dieci [base]
+::: esercizio Indizio con rapporto dieci [base]
 Un'ipotesi ha probabilità $1\%$. Arriva un indizio dieci volte più atteso se è vera. Quanto vale dopo? E se fosse partita dal $50\%$?
 >>> soluzione
 **Da uno su cento.** $1:99$ diventa $10:99$, cioè $\tfrac{10}{109}\approx 9{,}2\%$.
@@ -184,7 +184,7 @@ Un'ipotesi ha probabilità $1\%$. Arriva un indizio dieci volte più atteso se �
 **Il confronto.** Lo stesso indizio, la stessa moltiplicazione, conclusioni opposte.
 :::
 
-::: esercizio I due rapporti di un esame [medio]
+::: esercizio Rapporti di verosimiglianza di un esame [medio]
 Un esame riconosce $95$ malati su cento e dà esito negativo in $90$ sani su cento. Calcola il rapporto di verosimiglianza del positivo e del negativo, e usali per una persona con probabilità iniziale $30\%$.
 >>> soluzione
 **I rapporti.** Positivo: $\tfrac{0{,}95}{0{,}10}=9{,}5$. Negativo: $\tfrac{0{,}05}{0{,}90}\approx 0{,}056$.
@@ -194,7 +194,7 @@ Un esame riconosce $95$ malati su cento e dà esito negativo in $90$ sani su cen
 **Dopo un negativo.** $\tfrac{3}{18}:7=1:42$, cioè $\tfrac1{43}\approx 2{,}3\%$.
 :::
 
-::: esercizio Quattro porte [medio]
+::: esercizio Problema di Monty Hall con quattro porte [medio]
 Le porte sono quattro. Il concorrente sceglie la 1, il conduttore informato apre una capra fra le altre tre. Con quale probabilità vince chi resta, e chi passa a una delle due porte ancora chiuse?
 >>> soluzione
 **Il fatto.** Il conduttore apre la 4. Se l'automobile è dietro la 1 sceglie fra tre porte: $\tfrac13$. Se è dietro la 2 sceglie fra due, la 3 e la 4: $\tfrac12$. Lo stesso per la 3.
@@ -204,7 +204,7 @@ Le porte sono quattro. Il concorrente sceglie la 1, il conduttore informato apre
 **La risposta.** Restare: $\tfrac28=\tfrac14$. Cambiare, scegliendo una delle due: $\tfrac38$.
 :::
 
-::: esercizio Quanti indizi servono [avanzato]
+::: esercizio Numero di indizi per una certezza assegnata [avanzato]
 Un'ipotesi parte da una quota di $1:1000$. Ogni indizio, indipendente dagli altri, vale $5$ se è favorevole. Quanti ne servono, tutti favorevoli, per superare $100:1$? Quanti decimi di ban porta ciascuno?
 >>> soluzione
 **La condizione.** $\tfrac{5^n}{1000}>100$, cioè $5^n>10^5$.
@@ -218,21 +218,21 @@ Un'ipotesi parte da una quota di $1:1000$. Ogni indizio, indipendente dagli altr
 
 ## Hai capito? {#domande}
 
-::: domanda Un indizio inutile
+::: domanda Rapporto di verosimiglianza unitario
 Un fatto ha rapporto di verosimiglianza $1$. Che cosa accade alla fiducia nell'ipotesi?
 ( ) Diventa $50\%$. | Una quota moltiplicata per uno resta la stessa, qualunque fosse.
 (x) Resta com'era. | Il fatto è ugualmente atteso nei due casi e tace sulla differenza.
 ( ) Diventa certa. | Per la certezza servirebbe un fatto impossibile se l'ipotesi è falsa, con rapporto infinito.
 :::
 
-::: domanda Un rapporto enorme
+::: domanda Rapporto elevato e probabilità finale
 Una prova è mille volte più attesa se l'imputato è colpevole. Prima della prova la quota di colpevolezza era $1:10\,000$. Ora vale:
 (x) $1:10$, circa il $9\%$. | $\tfrac{1000}{10\,000}=\tfrac1{10}$: la prova è forte e la partenza lontanissima.
 ( ) $1000:1$, il $99{,}9\%$. | Questo sarebbe il risultato partendo da $1:1$.
 ( ) $1:1000$. | La quota va moltiplicata per mille, e qui è stata moltiplicata soltanto per dieci.
 :::
 
-::: domanda Due testimoni
+::: domanda Indipendenza di due testimonianze
 Due testimoni raccontano la stessa versione. Quando è lecito moltiplicare i loro rapporti di verosimiglianza?
 ( ) Sempre, perché sono due persone. | Se si sono parlati, il secondo racconto ripete il primo.
 ( ) Quando dicono la stessa cosa parola per parola. | L'identità perfetta fa sospettare un accordo, cioè una dipendenza.

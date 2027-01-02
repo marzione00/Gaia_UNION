@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A Sunday walk
+::: problema Königsberg bridge problem
 The city of Königsberg was divided by a river into four districts, joined by seven bridges. The inhabitants wondered whether a walk crossing **every bridge exactly once** was possible. Everybody tried, nobody succeeded. Was it bad luck, or did something prevent it?
 :::
 
@@ -31,7 +31,7 @@ Once the idea is seen, graphs appear everywhere: atoms and bonds of a molecule, 
 
 ## The guided experiment {#esperimento}
 
-::: previsione Handshakes
+::: previsione Parity of the sum of the degrees
 At a party there are nine people. Each says they shook hands with exactly five others. Is it possible?
 ( ) Yes, it just takes organisation.
 (x) No, someone remembers wrongly.
@@ -79,7 +79,7 @@ In a connected graph there is a route using every edge exactly once if and only 
 
 The strength of the theorem lies in the disproportion between question and answer. The question concerns all possible walks, which in a large city outnumber the atoms of the universe. The answer asks us to count how many bridges each district has.
 
-::: approfondimento Your friends have more friends than you
+::: approfondimento Friendship paradox
 Take a network of friendships and choose a person at random: they have on average $\bar d$ friends. Now choose a person, and look at one of their friends. On average that one has more. The reason is that whoever has many friends appears in many lists, whoever has few in few. Counting every person once for each friend, the mean becomes $\tfrac{\sum d^2}{\sum d}$, which exceeds $\tfrac{\sum d}{n}$ as soon as the degrees differ from one another. The sociologist Scott Feld described it in 1991. The effect has practical uses: to monitor an epidemic with few checks it is worth following the friends of people chosen at random, who are closer to the centre of the network and fall ill earlier.
 :::
 
@@ -93,7 +93,7 @@ Take a network of friendships and choose a person at random: they have on averag
 
 ## Worked examples {#esempi}
 
-::: esempio The little house without lifting the pen
+::: esempio Eulerian path on a figure
 Five nodes: $P$ and $Q$ at the bottom, $S$ and $R$ above them, $T$ on the roof. Eight edges: the four sides, the two diagonals, the two slopes.
 
 **The degrees.** $P$ and $Q$ have $3$, $R$ and $S$ have $4$, $T$ has $2$. The sum is $16=2\cdot8$: the count of the edges is right.
@@ -103,7 +103,7 @@ Five nodes: $P$ and $Q$ at the bottom, $S$ and $R$ above them, $T$ on the roof. 
 **A route.** $P\,Q\,R\,P\,S\,R\,T\,S\,Q$. It uses $PQ,QR,RP,PS,SR,RT,TS,SQ$: eight edges, all different.
 :::
 
-::: esempio The snowplough
+::: esempio Chinese postman problem
 The streets of a neighbourhood form the little house above. The snowplough must go along all of them and return to the depot at $T$. How many streets does it travel at least?
 
 **The perfect tour is missing.** To return to the start all the degrees must be even, and $P$, $Q$ are odd.
@@ -165,21 +165,21 @@ The little house can be drawn in $88$ ways, half from each bottom corner. The la
 
 ## Common mistakes {#errori}
 
-::: errore Reading the drawing instead of the links
+::: errore Drawing confused with structure
 A square with its diagonals and a triangle with a point in the centre look like different figures. They have four nodes, all joined to one another: they are the same graph. Before comparing two graphs, write the list of the edges.
 :::
 
-::: errore Confusing "every edge" with "every node"
+::: errore Eulerian paths and Hamiltonian paths
 Passing once over every **bridge** is decided by counting degrees. Passing once through every **district** is another question, called Hamilton's problem, and for that nobody knows an equally simple criterion. Two almost identical questions may have very distant difficulties.
 :::
 
-::: errore Forgetting that the graph must be connected
+::: errore Neglected connectedness
 Two separate triangles have all even degrees, and yet the pencil cannot jump from one to the other. The condition on the degrees holds when the edges all lie in a single part.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the edges [base]
+::: esercizio Number of edges from the degrees [base]
 In a group of $12$ people each has exactly $5$ friends in the group. How many friendships are there? In a tournament with $8$ teams in which all play once against all, how many matches are played?
 >>> soluzione
 **The group.** The sum of the degrees is $60$, the edges $30$.
@@ -187,7 +187,7 @@ In a group of $12$ people each has exactly $5$ friends in the group. How many fr
 **The tournament.** Every node has degree $7$: $\tfrac{8\cdot7}2=28$, which is also $\binom82$.
 :::
 
-::: esercizio With the pen on the paper [base]
+::: esercizio Existence of Eulerian paths from the degrees [base]
 Four connected drawings have these degrees: a) $4,4,4,4,4$; b) $3,3,3,3$; c) $2,3,4,3,2$; d) $1,2,3,3,3$. Which can be traced without lifting the pen? In which do we return to the starting point? Is any impossible as a graph?
 >>> soluzione
 **a)** All even: it can be traced and we return to the start. It is the five-pointed star inside the pentagon.
@@ -199,7 +199,7 @@ Four connected drawings have these degrees: a) $4,4,4,4,4$; b) $3,3,3,3$; c) $2,
 **d)** The sum is $12$, even, hence the lemma allows it. The odd ones are four, $1,3,3,3$: the pen is lifted.
 :::
 
-::: esercizio The mayor of Königsberg [medio]
+::: esercizio Bridges needed for an Eulerian path [medio]
 The mayor wants to build as few bridges as possible. How many are needed for the walk to exist? How many so that one can also return home? And if he wanted to demolish one instead?
 >>> soluzione
 **For the walk.** One. A new bridge between any two districts makes those two even, and two odd ones remain.
@@ -209,7 +209,7 @@ The mayor wants to build as few bridges as possible. How many are needed for the
 **By demolishing.** Removing a bridge also changes the parity of two districts: any one will do, and the city remains connected.
 :::
 
-::: esercizio The same number of friends [medio]
+::: esercizio Nodes with the same degree [medio]
 Prove that in every group of at least two people there are two with the same number of friends in the group.
 >>> soluzione
 **The possible values.** With $n$ people the degree goes from $0$ to $n-1$: they are $n$ values, as many as the people. The pigeonhole principle alone stops here.
@@ -219,7 +219,7 @@ Prove that in every group of at least two people there are two with the same num
 **The conclusion.** The values present are at most $n-1$ for $n$ people: two coincide. $\square$
 :::
 
-::: esercizio All the dominoes [avanzato]
+::: esercizio Closed chain of domino tiles [avanzato]
 Dominoes carry two numbers from $0$ to $6$, and all the pairs are there, doubles included: they are $28$. Can they all be placed in a line respecting the rule that neighbouring numbers are equal? And after removing all the tiles with a $6$?
 >>> soluzione
 **The translation.** The numbers are nodes, the tiles edges. A line is a route that uses every edge once. The doubles are edges that return to the same node and count two in the degree.
@@ -233,21 +233,21 @@ Dominoes carry two numbers from $0$ to $6$, and all the pairs are there, doubles
 
 ## Did you get it? {#domande}
 
-::: domanda Impossible degrees
+::: domanda Impossible degree sequences
 Which of these lists of degrees is impossible for any graph?
 (x) $1,2,2,3,3$ | The sum is $11$, odd, and it should be twice the edges.
 ( ) $2,2,2,2$ | It is a square.
 ( ) $1,1,1,3$ | It is a star with three rays.
 :::
 
-::: domanda The refuse lorry
+::: domanda Eulerian circuit of a road network
 A lorry must travel along every street once and return to the depot. The network is connected. What must hold?
 ( ) At least four streets arrive at every junction. | Even a ring of streets, with two at each junction, works perfectly.
 (x) An even number of streets arrives at every junction. | Every time we enter we must be able to leave.
 ( ) The junctions with an odd number of streets are exactly two. | In that case the route exists, and ends far from the start.
 :::
 
-::: domanda Popular friends
+::: domanda Mean degree of the neighbours
 Why do a person's friends have on average more friends than that person?
 ( ) Because everybody underestimates their own popularity. | The phenomenon is in the numbers, before any impression.
 ( ) Because networks grow over time. | It happens in a static network too.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La divisione che manca
+::: problema Divisione sostituita da una moltiplicazione
 Una funzione in C contiene una riga sola: `return x / 10;`. La si compila con le ottimizzazioni e si guarda il risultato. C'è una moltiplicazione, uno spostamento e il numero $14\,757\,395\,258\,967\,641\,293$. La divisione è scomparsa. Il risultato è giusto per ogni $x$. Come fa una moltiplicazione a dividere per dieci?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Gli stessi numeri, in ordine
+::: previsione Predizione dei salti e dati ordinati
 Un programma somma, fra $65\,536$ numeri a caso da $0$ a $255$, quelli da $128$ in su. Poi si ordinano i numeri e si ripete la somma: stesso codice, stesse istruzioni, stesso risultato. Come cambia il tempo?
 ( ) Resta uguale: le istruzioni sono le stesse.
 ( ) Cala di qualche per cento.
@@ -74,7 +74,7 @@ Le catene vere hanno da quindici a venti fasi, e una scommessa persa costa altre
 
 **Chiedere al sistema.** Un programma da solo può soltanto fare conti e muovere dati nella sua memoria. Per scrivere a video, aprire un file o finire deve chiedere al sistema operativo: mette in `rax` il numero del servizio, negli altri registri gli argomenti, ed esegue `syscall`. Su Linux il servizio $1$ scrive e il $60$ termina.
 
-::: approfondimento Le tracce di una scommessa
+::: approfondimento Esecuzione speculativa e canali laterali
 Quando una scommessa è persa, il processore cancella i risultati anticipati dai registri. Nella memoria veloce, la cache, resta però una traccia: i dati letti per sbaglio sono ormai lì. Nel gennaio 2018 diversi gruppi di ricerca resero pubblico che misurando i tempi di lettura si può scoprire quali dati erano stati toccati, e quindi ricostruire informazioni che il programma non aveva il diritto di leggere. Chiamarono gli attacchi Spectre e Meltdown. Il contratto fra programmi e processori era rispettato alla lettera, perché del **tempo** non dice nulla. È stata una lezione su che cosa significhi «lo stesso risultato», e ha cambiato il modo di progettare processori, compilatori e sistemi operativi.
 :::
 
@@ -88,7 +88,7 @@ Si sostituisce $m$: $\dfrac{mx}{2^{67}}=\dfrac x{10}+\dfrac{2x}{10\cdot2^{67}}$.
 
 ## Esempi svolti {#esempi}
 
-::: esempio Riconoscere un ciclo
+::: esempio Ricostruzione di una funzione compilata
 Che cosa fa questa funzione, prodotta da un compilatore? `test rsi, rsi`; `jle vuoto`; `xor ecx, ecx`; `xor eax, eax`; `giro:` `add rax, [rdi + 8*rcx]`; `inc rcx`; `cmp rsi, rcx`; `jne giro`; `ret`; `vuoto:` `xor eax, eax`; `ret`.
 
 **Gli argomenti.** Usa `rdi` come base e `rsi` come limite: un indirizzo e un numero, $v$ e $n$.
@@ -98,7 +98,7 @@ Che cosa fa questa funzione, prodotta da un compilatore? `test rsi, rsi`; `jle v
 **Il risultato.** `rax` accumula: è la somma degli elementi, e vale $0$ quando $n\le0$. In C: `for (i = 0; i < n; i++) s += v[i];`.
 :::
 
-::: esempio Con e senza ottimizzazioni
+::: esempio Effetto delle ottimizzazioni del compilatore
 Lo stesso ciclo compilato senza ottimizzazioni tiene $i$, $s$, $v$ e $n$ sulla pila. A ogni giro il compilatore usato per questa lezione scrive dieci istruzioni, e sette toccano la memoria. Con le ottimizzazioni sono quattro, e la tocca una sola.
 
 **Quando serve la prima versione.** Per cercare un errore riga per riga: ogni variabile ha un indirizzo fisso e il valore si può leggere in ogni momento.
@@ -143,21 +143,21 @@ La prima riga dell'uscita è il numero scritto dal programma. La seconda è `rax
 
 ## Gli errori tipici {#errori}
 
-::: errore Ottimizzare a occhio
+::: errore Ottimizzazione manuale prematura
 Scrivere `x << 3` al posto di `x * 8` rende il programma più oscuro e lascia il codice prodotto identico: il compilatore conosce il trucco. Lo sforzo rende altrove, nella scelta dell'algoritmo e nell'ordine in cui si visitano i dati. Prima di cambiare qualcosa si misura.
 :::
 
-::: errore Misurare un ciclo che non serve a nessuno
+::: errore Misura di un calcolo eliminato
 Se il risultato di un calcolo va perduto, il compilatore ha il diritto di togliere il calcolo. Molte prove di velocità finiscono per cronometrare un programma vuoto. Il risultato va usato, per esempio stampandolo.
 :::
 
-::: errore Contare le istruzioni per stimare il tempo
+::: errore Tempo stimato dal numero di istruzioni
 Una divisione può costare come venti somme, una lettura dalla memoria lontana come duecento, un salto sbagliato come quindici. E quattro istruzioni indipendenti possono finire nello stesso colpo. Il numero di righe è un indizio debole.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tradurre all'indietro [base]
+::: esercizio Dall'assembly alla formula [base]
 Una funzione è `mov rax, rdi`, `shl rax, 5`, `sub rax, rdi`, `ret`. Che formula calcola? E `mov rax, rdi`, `and eax, 7`, `ret`?
 >>> soluzione
 **La prima.** $32x-x=31x$.
@@ -165,7 +165,7 @@ Una funzione è `mov rax, rdi`, `shl rax, 5`, `sub rax, rdi`, `ret`. Che formula
 **La seconda.** Tiene gli ultimi tre bit: il resto di $x$ diviso $8$, per $x\ge0$.
 :::
 
-::: esercizio Il costo delle scommesse [base]
+::: esercizio Costo degli errori di predizione [base]
 Un ciclo ha un salto per giro. Senza errori ogni giro dura $2$ colpi; una scommessa persa ne aggiunge $16$. Quanto dura in media un giro se si sbaglia una volta su due? E una volta su cento?
 >>> soluzione
 **Una su due.** $2+0{,}5\cdot16=10$ colpi.
@@ -173,7 +173,7 @@ Un ciclo ha un salto per giro. Senza errori ogni giro dura $2$ colpi; una scomme
 **Una su cento.** $2+0{,}01\cdot16=2{,}16$. Il rapporto è circa $4{,}6$: gli stessi conti, su dati più prevedibili.
 :::
 
-::: esercizio Dividere per tre [medio]
+::: esercizio Divisione per tre con un reciproco [medio]
 Per $x$ di $32$ bit senza segno i compilatori calcolano $\lfloor x/3\rfloor$ come $\lfloor mx/2^{33}\rfloor$ con $m=\tfrac{2^{33}+1}3$. Dimostra che è corretto.
 >>> soluzione
 **$m$ è intero.** $2\equiv-1$ modulo $3$, quindi $2^{33}\equiv-1$ e $2^{33}+1$ è multiplo di $3$.
@@ -183,7 +183,7 @@ Per $x$ di $32$ bit senza segno i compilatori calcolano $\lfloor x/3\rfloor$ com
 **La conclusione.** La parte frazionaria di $\tfrac x3$ è al più $\tfrac23$, e $\tfrac23+\tfrac16<1$: la parte intera resta la stessa. $\square$
 :::
 
-::: esercizio Un conto fuori dal ciclo [medio]
+::: esercizio Calcolo invariante in un ciclo [medio]
 Il ciclo `for (i = 0; i < strlen(s); i++)` esamina un testo di $n$ caratteri, e `strlen` lo percorre tutto per misurarlo. Quanti caratteri si leggono in tutto? Come si riscrive? Perché il compilatore a volte non può farlo da solo?
 >>> soluzione
 **Il conto.** La lunghezza si misura a ogni controllo, $n+1$ volte: circa $n^2$ letture più le $n$ del corpo. Con $n=10^5$ sono dieci miliardi.
@@ -193,7 +193,7 @@ Il ciclo `for (i = 0; i < strlen(s); i++)` esamina un testo di $n$ caratteri, e 
 **Il compilatore.** Se il corpo modifica il testo, la lunghezza potrebbe cambiare. Per spostare il conto bisogna dimostrare che resta uguale, e in quel caso la prova manca.
 :::
 
-::: esercizio Dal ciclo alla formula [avanzato]
+::: esercizio Sostituzione di un ciclo con una formula [avanzato]
 Un compilatore sostituisce il ciclo che somma $1^2+2^2+\dots+n^2$ con una formula. Spiega come si può riconoscere che la somma è un polinomio di grado $3$ in $n$ e trovalo dai valori per $n=0,1,2,3$. Perché quattro valori bastano?
 >>> soluzione
 **Il riconoscimento.** A ogni giro si aggiunge un polinomio di grado $2$ nel contatore. Una successione le cui differenze sono un polinomio di grado $d$ è un polinomio di grado $d+1$.
@@ -207,21 +207,21 @@ Un compilatore sostituisce il ciclo che somma $1^2+2^2+\dots+n^2$ con una formul
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa va conservato
+::: domanda Comportamento osservabile
 Un compilatore può cambiare l'ordine delle istruzioni di un programma?
 (x) Sì, se chi guarda i risultati non può accorgersene. | È la libertà su cui si fondano le ottimizzazioni.
 ( ) No, l'ordine scritto dal programmatore è vincolante. | È vincolante ciò che si osserva da fuori.
 ( ) Sì, purché le istruzioni restino nello stesso numero. | Di solito il numero cala molto.
 :::
 
-::: domanda Un salto prevedibile
+::: domanda Salti prevedibili
 Quale salto costa quasi nulla a un processore moderno?
 (x) Quello in fondo a un ciclo di mille giri. | Va sempre nello stesso verso, tranne l'ultima volta.
 ( ) Quello che dipende da un numero estratto a caso. | È il caso peggiore: si sbaglia metà delle volte.
 ( ) Quello che porta lontano nel programma. | La distanza conta poco rispetto alla prevedibilità.
 :::
 
-::: domanda A che cosa serve `syscall`
+::: domanda Funzione delle chiamate di sistema
 Perché un programma non scrive a video da solo, con una serie di `mov`?
 ( ) Perché servirebbero troppe istruzioni. | Il numero di istruzioni sarebbe accettabile: manca il permesso.
 (x) Perché i dispositivi sono gestiti dal sistema, che accetta richieste e controlla i permessi. | Il programma vede soltanto la propria memoria.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un valore impazzito ¦ A value gone mad
+::: problema Effetto di un valore anomalo sul test $t$ ¦ Effect of an outlier on the $t$ test
 Due gruppi di cinque misure: $3{,}1;\ 4{,}2;\ 5{,}0;\ 6{,}4;\ 7{,}7$ e $5{,}6;\ 6{,}9;\ 8{,}1;\ 9{,}3;\ 12$. Il secondo è più alto, e il test di Student dà $p=0{,}055$. Se l'ultimo valore fosse $60$ al posto di $12$ la differenza fra le medie sarebbe molto più grande, e il $p$ di Student salirebbe a $0{,}29$. Un indizio in più a favore ha indebolito la conclusione. Perché?
 @ Two groups of five measurements: $3.1;\ 4.2;\ 5.0;\ 6.4;\ 7.7$ and $5.6;\ 6.9;\ 8.1;\ 9.3;\ 12$. The second is higher, and Student's test gives $p=0.055$. If the last value were $60$ in place of $12$ the difference between the means would be much larger, and Student's $p$ would rise to $0.29$. One more clue in favour has weakened the conclusion. Why?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ Two runners rarely arrive together. In rounded data ties are common, and all are given the mean of the places occupied.
 
 # esperimento
-::: previsione Da dodici a sessanta ¦ From twelve to sixty
+::: previsione Invarianza dei ranghi ¦ Invariance of the ranks
 Si sostituiscono i valori con i loro posti in fila, da $1$ a $10$, e si confrontano le somme dei posti dei due gruppi. Passando dall'ultimo valore $12$ a $60$, il $p$ del test sui posti
 @ The values are replaced with their places in the queue, from $1$ to $10$, and the sums of the places of the two groups are compared. Going from the last value $12$ to $60$, the $p$ of the test on the places
 (x) resta identico.
@@ -80,7 +80,7 @@ Per gruppi grandi $U$ è quasi normale, con media $\tfrac{nm}2$ e varianza $\tfr
 @ **How much it costs to give up the values.** Less than it seems. For bell-shaped data the test on the ranks has an efficiency of $\tfrac3\pi\approx 0.955$: $105$ data are needed where Student wants $100$. For data with heavy tails it is much better, and in no case does the efficiency fall below $0.864$.
 **Che cosa verifica.** «Le due popolazioni sono uguali.» Se una differisce soltanto per uno spostamento, il test riguarda anche le mediane. Se le forme sono diverse può segnalare una differenza anche con mediane uguali.
 @ **What it tests.** “The two populations are equal.” If one differs only by a shift, the test also concerns the medians. If the shapes are different it may signal a difference even with equal medians.
-::: approfondimento Un chimico e quattro pagine ¦ A chemist and four pages
+::: approfondimento Frank Wilcoxon ¦ Frank Wilcoxon
 Frank Wilcoxon era un chimico e provava insetticidi e fungicidi per un'azienda americana. Doveva confrontare trattamenti a decine, e i calcoli di Student a mano erano lunghi. Nel $1945$ propose in quattro pagine di sostituire i numeri con i loro posti e di sommare quelli: bastavano una matita e una tabellina. Era convinto di avere trovato una scorciatoia un po' rozza. Due anni dopo Henry Mann e il suo allievo Donald Whitney studiarono la stessa idea con gli strumenti della matematica, e negli anni seguenti si scoprì che la scorciatoia perde pochissimo quando Student è al suo meglio, e lo supera spesso quando è in difficoltà.
 @ Frank Wilcoxon was a chemist and tested insecticides and fungicides for an American company. He had to compare treatments by the dozen, and Student's calculations by hand were long. In $1945$ he proposed in four pages to replace the numbers with their places and add those: a pencil and a small table were enough. He was convinced he had found a somewhat rough shortcut. Two years later Henry Mann and his student Donald Whitney studied the same idea with the tools of mathematics, and in the following years it was discovered that the shortcut loses very little when Student is at its best, and often beats it when it is in difficulty.
 :::
@@ -94,7 +94,7 @@ Frank Wilcoxon era un chimico e provava insetticidi e fungicidi per un'azienda a
 @ **Why $R$ counts the pairs won.** The place of a datum of the first group is one, plus the teammates it exceeds, plus the opponents it exceeds. Adding over the data of the first group, the first two pieces give $1+2+\dots+n$, the third $U$. $\square$
 
 # esempi
-::: esempio Le coppie vinte ¦ The pairs won
+::: esempio Applicazione del test di Mann e Whitney ¦ Application of the Mann-Whitney test
 Eseguire il test di Mann e Whitney sui due gruppi del problema, contando le disposizioni.
 @ Carry out the Mann and Whitney test on the two groups of the problem, counting the arrangements.
 **Le coppie.** $6{,}4$ batte $5{,}6$; $7{,}7$ batte $5{,}6$ e $6{,}9$; gli altri tre valori di A perdono sempre. $U=3$ su $25$.
@@ -104,7 +104,7 @@ Eseguire il test di Mann e Whitney sui due gruppi del problema, contando le disp
 **Il valore p.** Con le due code $\tfrac{14}{252}\approx 0{,}056$.
 @ **The p-value.** With the two tails $\tfrac{14}{252}\approx 0.056$.
 :::
-::: esempio Il mais, terza lettura ¦ The maize, third reading
+::: esempio Test dei ranghi con segno ¦ Signed-rank test
 Le quindici differenze di Darwin avevano $p=0{,}050$ con Student e $0{,}007$ con i soli segni. Che cosa dice il test di Wilcoxon?
 @ Darwin's fifteen differences had $p=0.050$ with Student and $0.007$ with the signs alone. What does Wilcoxon's test say?
 **I ranghi.** Si ordinano le differenze senza segno. Le due negative, $-6{,}0$ e $-8{,}375$, occupano i posti $10$ e $14$: somma $24$. Le positive hanno il resto, $120-24=96$.
@@ -147,21 +147,21 @@ L'ultima riga mostra il limite dei campioni minuscoli: con tre contro tre anche 
 @ The last line shows the limit of tiny samples: with three against three even perfect separation has $p=0.1$.
 
 # errori
-::: errore Credere che basti cambiare test per salvare dati cattivi ¦ Believing that changing test is enough to save bad data
+::: errore Test sui ranghi con dati non validi ¦ Rank test with invalid data
 I ranghi difendono dai valori lontani e dalle forme strane. Osservazioni legate fra loro o gruppi scelti male li ingannano quanto Student.
 @ Ranks defend against far values and strange shapes. Observations linked to one another or badly chosen groups deceive them as much as Student.
 :::
-::: errore Dare soltanto il valore p ¦ Giving only the p-value
+::: errore Valore $p$ senza misura dell'effetto ¦ $p$-value without an effect size
 Un test sui ranghi tace sulla grandezza dell'effetto. Accanto si scrivono le mediane, la differenza tipica e la quota di coppie vinte.
 @ A test on the ranks is silent about the size of the effect. Beside it we write the medians, the typical difference and the share of pairs won.
 :::
-::: errore Dire «senza ipotesi» ¦ Saying “without hypotheses”
+::: errore Assenza completa di ipotesi presunta ¦ Complete absence of assumptions presumed
 Cade l'ipotesi della campana. Restano l'indipendenza dei dati e, per parlare di mediane, che le due forme siano simili.
 @ The hypothesis of the bell falls. There remain the independence of the data and, to speak of medians, that the two shapes are similar.
 :::
 
 # esercizi
-::: esercizio Mettere in fila ¦ Putting in a queue [base]
+::: esercizio Assegnazione dei ranghi con parità ¦ Assignment of ranks with ties [base]
 Assegna i ranghi a $3;\ 5;\ 5;\ 8;\ 1$. Quanto fa la loro somma, e perché resta la stessa anche con le parità?
 @ Assign the ranks to $3;\ 5;\ 5;\ 8;\ 1$. What is their sum, and why does it stay the same even with ties?
 >>> soluzione
@@ -171,7 +171,7 @@ Assegna i ranghi a $3;\ 5;\ 5;\ 8;\ 1$. Quanto fa la loro somma, e perché resta
 **La somma.** $15=\tfrac{5\cdot6}2$. Dare a due dati la media dei posti $3$ e $4$ conserva la loro somma.
 @ **The sum.** $15=\tfrac{5\cdot6}2$. Giving two data the mean of places $3$ and $4$ keeps their sum.
 :::
-::: esercizio Contare le vittorie ¦ Counting the wins [base]
+::: esercizio Calcolo della statistica $U$ ¦ Computation of the $U$ statistic [base]
 Per $A=\{2,4,5\}$ e $B=\{1,3,6\}$ calcola $U$ contando le coppie e poi con la formula dei ranghi. Quale quota di coppie vince A?
 @ For $A=\{2,4,5\}$ and $B=\{1,3,6\}$ calculate $U$ by counting the pairs and then with the formula of the ranks. What share of pairs does A win?
 >>> soluzione
@@ -184,7 +184,7 @@ Per $A=\{2,4,5\}$ e $B=\{1,3,6\}$ calcola $U$ contando le coppie e poi con la fo
 **La quota.** $\tfrac59\approx 0{,}56$: quasi pari.
 @ **The share.** $\tfrac59\approx 0.56$: almost even.
 :::
-::: esercizio Il più piccolo p possibile ¦ The smallest possible p [medio]
+::: esercizio Valore $p$ minimo raggiungibile ¦ Minimum attainable $p$-value [medio]
 Calcola il minimo $p$ a due code per $3$ contro $3$, $4$ contro $4$ e $5$ contro $5$. Da quale numero un esperimento può arrivare sotto $0{,}05$? E sotto $0{,}01$?
 @ Calculate the minimum two-tailed $p$ for $3$ against $3$, $4$ against $4$ and $5$ against $5$. From which number can an experiment get below $0.05$? And below $0.01$?
 >>> soluzione
@@ -194,7 +194,7 @@ Calcola il minimo $p$ a due code per $3$ contro $3$, $4$ contro $4$ e $5$ contro
 **Le risposte.** Da quattro per gruppo, e da cinque.
 @ **The answers.** From four per group, and from five.
 :::
-::: esercizio Sei differenze ¦ Six differences [medio]
+::: esercizio Test di Wilcoxon su sei differenze ¦ Wilcoxon test on six differences [medio]
 Le differenze di sei coppie sono $1{,}2;\ -0{,}4;\ 2{,}1;\ 0{,}9;\ 3{,}0;\ 0{,}7$. Esegui il test di Wilcoxon contando i segni possibili.
 @ The differences of six pairs are $1.2;\ -0.4;\ 2.1;\ 0.9;\ 3.0;\ 0.7$. Carry out Wilcoxon's test counting the possible signs.
 >>> soluzione
@@ -207,7 +207,7 @@ Le differenze di sei coppie sono $1{,}2;\ -0{,}4;\ 2{,}1;\ 0{,}9;\ 3{,}0;\ 0{,}7
 **Il valore p.** $\tfrac{2\cdot 2}{64}\approx 0{,}063$.
 @ **The p-value.** $\tfrac{2\cdot 2}{64}\approx 0.063$.
 :::
-::: esercizio La correlazione dei posti ¦ The correlation of the places [avanzato]
+::: esercizio Coefficiente di Spearman ¦ Spearman's coefficient [avanzato]
 Senza parità mostra che la correlazione fra due liste di ranghi è $1-\dfrac{6\sum d_i^2}{n(n^2-1)}$, con $d_i$ la differenza dei posti. Calcolala per gli ordini $1,2,3,4,5$ e $2,1,4,3,5$.
 @ Without ties show that the correlation between two lists of ranks is $1-\dfrac{6\sum d_i^2}{n(n^2-1)}$, with $d_i$ the difference of the places. Calculate it for the orders $1,2,3,4,5$ and $2,1,4,3,5$.
 >>> soluzione
@@ -225,7 +225,7 @@ Senza parità mostra che la correlazione fra due liste di ranghi è $1-\dfrac{6\
 :::
 
 # domande
-::: domanda Quando conviene ¦ When it is better
+::: domanda Situazioni favorevoli ai ranghi ¦ Settings favourable to ranks
 In quale situazione il test sui ranghi è nettamente preferibile a quello di Student?
 @ In which situation is the test on the ranks clearly preferable to Student's?
 ( ) Due gruppi di tre osservazioni. | Con tre contro tre i ranghi non possono scendere sotto $0{,}1$.
@@ -235,7 +235,7 @@ In quale situazione il test sui ranghi è nettamente preferibile a quello di Stu
 ( ) Mille misure quasi normali per gruppo. | I due test darebbero la stessa risposta, e le medie si raccontano meglio.
 @ A thousand almost normal measurements per group. | The two tests would give the same answer, and means are easier to tell.
 :::
-::: domanda Una scala di giudizi ¦ A scale of judgements
+::: domanda Dati ordinali ¦ Ordinal data
 I clienti rispondono «scarso, discreto, buono, ottimo». Perché i ranghi sono adatti?
 @ The customers answer “poor, fair, good, excellent”. Why are ranks suitable?
 ( ) Le risposte sono parole, e con le parole ogni calcolo è vietato. | Si possono contare e, qui, ordinare.
@@ -245,7 +245,7 @@ I clienti rispondono «scarso, discreto, buono, ottimo». Perché i ranghi sono 
 (x) Le risposte hanno un ordine, e nessuno sa se il passo da discreto a buono vale quanto quello da buono a ottimo. | I ranghi usano soltanto ciò che si sa.
 @ The answers have an order, and nobody knows whether the step from fair to good is worth as much as that from good to excellent. | Ranks use only what is known.
 :::
-::: domanda Un cambio di scala ¦ A change of scale
+::: domanda Trasformazioni monotone e ranghi ¦ Monotone transformations and ranks
 Si prende il logaritmo di tutti i dati, positivi. Che cosa succede a $U$ e al $t$ di Student?
 @ The logarithm of all the data, positive, is taken. What happens to $U$ and to Student's $t$?
 (x) $U$ resta uguale, $t$ cambia. | Il logaritmo cresce e conserva l'ordine; le distanze cambiano.

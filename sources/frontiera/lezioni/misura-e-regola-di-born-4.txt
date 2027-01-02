@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una banconota che nessuno può falsificare ¦ A banknote that nobody can forge
+::: problema Banconota quantistica di Wiesner ¦ Wiesner's quantum banknote
 Intorno al $1970$ uno studente, Stephen Wiesner, immaginò una banconota con venti fotoni intrappolati dentro. La banca sceglie a caso la polarizzazione di ognuno fra quattro, e annota l'elenco accanto al numero di serie. Chi la controlla in banca, conoscendo l'elenco, verifica ogni fotone. Il falsario ha la banconota in mano e tutto il tempo che vuole. Perché non riesce a farne due?
 @ Around $1970$ a student, Stephen Wiesner, imagined a banknote with twenty photons trapped inside. The bank chooses the polarization of each at random among four, and writes the list next to the serial number. Whoever checks it at the bank, knowing the list, verifies every photon. The forger has the banknote in hand and all the time in the world. Why can they not make two?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 La copiatrice del laboratorio è una porta controllata: il qubit da copiare fa da controllo, un qubit in $\ket0$ fa da foglio bianco.
 @ The copier of the laboratory is a controlled gate: the qubit to be copied is the control, a qubit in $\ket0$ is the blank sheet.
-::: previsione Copiare la metà esatta ¦ Copying the exact half
+::: previsione Copia di una sovrapposizione ¦ Copy of a superposition
 Su $\ket0$ e $\ket1$ è perfetta. Le si dà $\ket+=\tfrac{\ket0+\ket1}{\sqrt2}$. Con quale probabilità il risultato supera l'esame «siete due copie di $\ket+$»?
 @ On $\ket0$ and $\ket1$ it is perfect. It is given $\ket+=\tfrac{\ket0+\ket1}{\sqrt2}$. With what probability does the result pass the test “are you two copies of $\ket+$”?
 = ( ) $100\%$
@@ -71,8 +71,8 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 @ **A state whose recipe is known** can be prepared as many times as desired. The thousand runs of a circuit are a thousand preparations.
 - **I bit ordinari** si copiano, perché $\ket0$ e $\ket1$ sono perpendicolari. La fotocopiatrice della vita quotidiana è salva.
 @ **Ordinary bits** can be copied, because $\ket0$ and $\ket1$ are perpendicular. The photocopier of everyday life is safe.
-- **Uno stato sconosciuto si può spostare**, da un qubit a un altro, purché l'originale vada distrutto. Lo farà il teletrasporto.
-@ **An unknown state can be moved**, from one qubit to another, provided the original is destroyed. Teleportation will do it.
+- **Uno stato sconosciuto si può spostare**, da un qubit a un altro, purché l'originale vada distrutto. Lo farà il [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2).
+@ **An unknown state can be moved**, from one qubit to another, provided the original is destroyed. [Teleportation](unit:teletrasporto-e-codifica-superdensa-2) will do it.
 **Contare le prove.** Senza copie, una probabilità si conosce soltanto ripetendo preparazione e misura.
 @ **Counting the trials.** Without copies, a probability can be known only by repeating preparation and measurement.
 ::: metodo Numero di prove necessario ¦ Required number of trials
@@ -91,7 +91,7 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 = | ⟦$0{,}01$¦$0.01$⟧ | $459$ | $99$ |
 Il primo tipo di domanda è economico, il secondo caro. Un buon algoritmo quantistico è costruito in modo che la risposta esca intera, con probabilità alta, in poche prove; leggere le ampiezze una per una costerebbe quanto non avere un calcolatore quantistico.
 @ The first type of question is cheap, the second expensive. A good quantum algorithm is built so that the answer comes out whole, with high probability, in a few trials; reading the amplitudes one by one would cost as much as having no quantum computer.
-::: approfondimento La copia migliore possibile ¦ The best possible copy
+::: approfondimento Clonazione approssimata ottimale ¦ Optimal approximate cloning
 Se la copia perfetta è vietata, quanto ci si può avvicinare? Vladimír Bužek e Mark Hillery trovarono nel $1996$ una macchina che tratta tutti gli stati allo stesso modo: ognuna delle due copie supera l'esame con probabilità $\tfrac56$, e si dimostrò poi che di meglio non si può. È abbastanza per interessare una spia, e troppo poco per passare inosservata.
 @ If the perfect copy is forbidden, how close can one get? Vladimír Bužek and Mark Hillery found in $1996$ a machine that treats all states in the same way: each of the two copies passes the test with probability $\tfrac56$, and it was later proved that nothing better is possible. It is enough to interest a spy, and too little to go unnoticed.
 :::
@@ -108,7 +108,7 @@ Il numero $z=\braket\psi\varphi$ soddisfa $z=z^2$, quindi è $0$ oppure $1$. Il 
 @ **What would happen with a copier.** From one state a thousand could be made, and its direction read with any precision. Two states at $1°$ would become distinguishable, against the Helstrom bound. The two prohibitions are the same prohibition. $\square$
 
 # esempi
-::: esempio Il falsario al lavoro ¦ The forger at work
+::: esempio Probabilità di successo di una contraffazione ¦ Success probability of a forgery
 Ogni fotone della banconota è in uno dei quattro stati $\ket0,\ket1,\ket+,\ket-$. Il falsario lo misura nella base $\ket0,\ket1$, e mette in **due** banconote due fotoni nello stato uscito. Con quale probabilità entrambe superano il controllo su quel fotone? E su venti?
 @ Each photon of the banknote is in one of the four states $\ket0,\ket1,\ket+,\ket-$. The forger measures it in the basis $\ket0,\ket1$, and puts into **two** banknotes two photons in the state that came out. With what probability do both pass the check on that photon? And on twenty?
 **Se la base era quella giusta** le due copie sono perfette: $1$.
@@ -120,7 +120,7 @@ Ogni fotone della banconota è in uno dei quattro stati $\ket0,\ket1,\ket+,\ket-
 **La lettura.** Con la strategia migliore si arriva a $\tfrac34$ per fotone, e bastano poche decine di fotoni in più per tornare al sicuro.
 @ **The reading.** With the best strategy one reaches $\tfrac34$ per photon, and a few dozen more photons are enough to be safe again.
 :::
-::: esempio Un algoritmo che riesce una volta su quattro ¦ An algorithm that succeeds one time in four
+::: esempio Ripetizione di un algoritmo verificabile ¦ Repetition of a verifiable algorithm
 Un circuito dà la risposta giusta, che si può controllare, con probabilità $0{,}25$. Quante esecuzioni servono perché la probabilità di non averla mai vista scenda sotto uno su mille?
 @ A circuit gives the right answer, which can be checked, with probability $0.25$. How many runs are needed for the probability of never having seen it to fall below one in a thousand?
 **Il conto.** $0{,}75^n<0{,}001$ dà $n>\tfrac{\ln0{,}001}{\ln0{,}75}\approx 24{,}01$: $25$ esecuzioni.
@@ -128,7 +128,7 @@ Un circuito dà la risposta giusta, che si può controllare, con probabilità $0
 **La lettura.** Passare da uno su mille a uno su un milione costa altre $24$ esecuzioni. Il rischio cala in modo esponenziale, il lavoro cresce in modo lineare.
 @ **The reading.** Going from one in a thousand to one in a million costs another $24$ runs. The risk falls exponentially, the work grows linearly.
 :::
-::: esempio Vedere una differenza piccola ¦ Seeing a small difference
+::: esempio Numero di prove per uno scarto piccolo ¦ Number of trials for a small deviation
 Un circuito dovrebbe dare $1$ nel $50\%$ dei casi, e si sospetta che dia il $51\%$. Quante esecuzioni servono perché la differenza valga tre errori tipici? E per distinguere $50\%$ da $50{,}1\%$?
 @ A circuit should give $1$ in $50\%$ of cases, and is suspected of giving $51\%$. How many runs are needed for the difference to be three typical errors? And to tell $50\%$ from $50.1\%$?
 **La prima.** Serve $\varepsilon=\tfrac{0{,}01}3$, quindi $n=\tfrac{0{,}25}{\varepsilon^2}=\tfrac{0{,}25\cdot9}{0{,}0001}=22\,500$.
@@ -170,21 +170,21 @@ Con dieci fotoni il falsario riesce una volta su cento. La banca può rendere la
 @ With ten photons the forger succeeds one time in a hundred. The bank can make fraud as improbable as it likes by adding photons, while keeping them for years in a piece of paper remains, for now, a dream.
 
 # errori
-::: errore «Allora non si può nemmeno ripetere un esperimento» ¦ “Then one cannot even repeat an experiment”
+::: errore Ripetibilità degli esperimenti negata dal teorema ¦ Repeatability of experiments denied by the theorem
 Ripetere vuol dire seguire di nuovo la ricetta. Il divieto riguarda chi riceve uno stato e ne ignora la ricetta.
 @ Repeating means following the recipe again. The prohibition concerns whoever receives a state and does not know its recipe.
 :::
-::: errore Usare una porta controllata come copia ¦ Using a controlled gate as a copy
+::: errore Porta controllata usata come copiatrice ¦ Controlled gate used as a copier
 $C_{10}$ copia le **configurazioni**, e per questo trae in inganno. Su una sovrapposizione produce un intreccio: il primo qubit, da solo, si comporta da quel momento come una moneta, e un'interferenza prevista più avanti sparisce.
 @ $C_{10}$ copies the **configurations**, and this is why it misleads. On a superposition it produces entanglement: the first qubit, alone, behaves from then on like a coin, and an interference planned for later disappears.
 :::
-::: errore Aumentare le prove per correggere un errore sistematico ¦ Adding trials to correct a systematic error
+::: errore Errore sistematico e numero di prove ¦ Systematic error and number of trials
 Ripetere riduce l'errore casuale. Se la porta ruota sempre di $91°$ invece che di $90°$, un milione di prove danno con grande precisione il valore sbagliato.
 @ Repeating reduces the random error. If the gate always turns by $91°$ instead of $90°$, a million trials give the wrong value with great precision.
 :::
 
 # esercizi
-::: esercizio Vedere un esito raro ¦ Seeing a rare outcome [base]
+::: esercizio Osservazione di un esito raro ¦ Observation of a rare outcome [base]
 Un esito ha probabilità $0{,}02$. Quante prove servono per vederlo almeno una volta con probabilità del $95\%$?
 @ An outcome has probability $0.02$. How many trials are needed to see it at least once with probability $95\%$?
 >>> soluzione
@@ -194,7 +194,7 @@ Un esito ha probabilità $0{,}02$. Quante prove servono per vederlo almeno una v
 **Il conto.** $n>\tfrac{\ln0{,}05}{\ln0{,}98}\approx 148{,}3$: $149$ prove. Regola a mente: circa $\tfrac3p$.
 @ **The sum.** $n>\tfrac{\ln0.05}{\ln0.98}\approx 148.3$: $149$ trials. Rule of thumb: about $\tfrac3p$.
 :::
-::: esercizio La copiatrice su un altro stato ¦ The copier on another state [base]
+::: esercizio Azione della porta controllata su una sovrapposizione ¦ Action of the controlled gate on a superposition [base]
 Applica la porta controllata a $\bigl(0{,}6\ket0+0{,}8\ket1\bigr)\ket0$. Scrivi il risultato e lo stato di due vere copie, e calcola la probabilità che il primo superi l'esame.
 @ Apply the controlled gate to $\bigl(0.6\ket0+0.8\ket1\bigr)\ket0$. Write the result and the state of two true copies, and compute the probability that the first passes the test.
 >>> soluzione
@@ -207,7 +207,7 @@ Applica la porta controllata a $\bigl(0{,}6\ket0+0{,}8\ket1\bigr)\ket0$. Scrivi 
 **L'esame.** $(0{,}6\cdot0{,}36+0{,}8\cdot0{,}64)^2=0{,}728^2\approx 0{,}53$.
 @ **The test.** $(0.6\cdot0.36+0.8\cdot0.64)^2=0.728^2\approx 0.53$.
 :::
-::: esercizio Un preventivo per il laboratorio ¦ A quotation for the laboratory [medio]
+::: esercizio Costo di una tomografia a un qubit ¦ Cost of single-qubit tomography [medio]
 Per ricostruire lo stato di un qubit si misurano tre assi, e si vuole un errore tipico di $0{,}01$ su ogni probabilità. Quante preparazioni servono, nel caso peggiore? Ogni preparazione dura $200$ microsecondi: quanto tempo occorre? E per un errore di $0{,}001$?
 @ To reconstruct the state of a qubit three axes are measured, and a typical error of $0.01$ on each probability is wanted. How many preparations are needed, in the worst case? Each preparation takes $200$ microseconds: how long is needed? And for an error of $0.001$?
 >>> soluzione
@@ -220,7 +220,7 @@ Per ricostruire lo stato di un qubit si misurano tre assi, e si vuole un errore 
 **Dieci volte più precisi** costa cento volte di più: due minuti e mezzo.
 @ **Ten times more precise** costs a hundred times more: two and a half minutes.
 :::
-::: esercizio Votare a maggioranza ¦ Voting by majority [medio]
+::: esercizio Amplificazione per voto a maggioranza ¦ Amplification by majority vote [medio]
 Una risposta sì o no è giusta con probabilità $\tfrac23$, e manca un modo di verificarla. Con tre esecuzioni e il voto a maggioranza, quanto spesso si indovina? Con cinque? Perché $\tfrac12$ sarebbe un disastro?
 @ A yes-or-no answer is right with probability $\tfrac23$, and cannot be verified. With three runs and a majority vote, how often does one guess right? With five? Why would $\tfrac12$ be a disaster?
 >>> soluzione
@@ -233,7 +233,7 @@ Una risposta sì o no è giusta con probabilità $\tfrac23$, e manca un modo di 
 **Con $\tfrac12$** il voto resta una moneta per qualunque numero di prove. Serve un vantaggio, anche piccolo, purché fisso.
 @ **With $\tfrac12$** the vote stays a coin for any number of trials. An advantage is needed, even a small one, provided it is fixed.
 :::
-::: esercizio Cancellare è altrettanto vietato ¦ Erasing is just as forbidden [avanzato]
+::: esercizio Teorema di non cancellazione ¦ No-deleting theorem [avanzato]
 Hai due copie dello stesso stato sconosciuto e vorresti una porta che ne azzeri una: $\ket\psi\ket\psi\to\ket\psi\ket0$. Mostra che è impossibile per tutti gli stati. Come si concilia con il fatto che un qubit si può sempre riportare in $\ket0$ misurandolo?
 @ You have two copies of the same unknown state and would like a gate that resets one: $\ket\psi\ket\psi\to\ket\psi\ket0$. Show that this is impossible for all states. How does this fit with the fact that a qubit can always be brought back to $\ket0$ by measuring it?
 >>> soluzione
@@ -245,7 +245,7 @@ Hai due copie dello stesso stato sconosciuto e vorresti una porta che ne azzeri 
 :::
 
 # domande
-::: domanda Una copia di riserva ¦ A backup copy
+::: domanda Salvataggio dello stato di un calcolo ¦ Saving the state of a computation
 Un programmatore vuole salvare lo stato di un calcolo quantistico a metà, per poter ricominciare da lì in caso di guasto. Che cosa può fare?
 @ A programmer wants to save the state of a quantum computation halfway, to be able to restart from there in case of failure. What can be done?
 ( ) Copiarlo con porte controllate su altri qubit. | Produrrebbe un intreccio, e guasterebbe l'interferenza seguente.
@@ -255,7 +255,7 @@ Un programmatore vuole salvare lo stato di un calcolo quantistico a metà, per p
 (x) Rifare il calcolo dall'inizio, oppure proteggerlo con un codice che corregge gli errori. | I codici distribuiscono lo stato su più qubit senza farne copie.
 @ Redo the computation from the start, or protect it with an error-correcting code. | Codes spread the state over several qubits without making copies.
 :::
-::: domanda Che cosa si può copiare ¦ What can be copied
+::: domanda Insiemi di stati clonabili ¦ Sets of cloneable states
 Una macchina copia perfettamente $\ket+$ e $\ket-$. Che cosa farà su $\ket0$?
 @ A machine copies $\ket+$ and $\ket-$ perfectly. What will it do to $\ket0$?
 (x) Produce una coppia intrecciata. | $\ket0$ è combinazione di $\ket+$ e $\ket-$, e la linearità decide il resto.
@@ -265,7 +265,7 @@ Una macchina copia perfettamente $\ket+$ e $\ket-$. Che cosa farà su $\ket0$?
 ( ) Lo copia, perché $\ket0$ è più semplice. | Per questa macchina $\ket0$ è una sovrapposizione.
 @ It copies it, because $\ket0$ is simpler. | For this machine $\ket0$ is a superposition.
 :::
-::: domanda Precisione doppia ¦ Double precision
+::: domanda Prove necessarie per una precisione doppia ¦ Trials needed for twice the precision
 Per stimare una probabilità hai usato $10\,000$ prove. Quante ne servono per dimezzare l'errore?
 @ To estimate a probability you used $10\,000$ trials. How many are needed to halve the error?
 (x) $40\,000$ | L'errore cala come uno su radice di $n$.
@@ -291,7 +291,7 @@ Per stimare una probabilità hai usato $10\,000$ prove. Quante ne servono per di
 :::
 **Prima di questa lezione**: [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3); [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
 @ **Before this lesson**: [State distinguishability and the Helstrom bound](unit:misura-e-regola-di-born-3); [Proportions, differences, resampling](unit:intervalli-di-confidenza-3).
-**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1).
-@ **After this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1).
+**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1); [Teletrasporto di uno stato](unit:teletrasporto-e-codifica-superdensa-2), dove lo stato si sposta senza copie; [Protocollo BB84](unit:distribuzione-di-chiavi-bb84-1), che ne fa una protezione.
+@ **After this lesson**: [Observables and measured values](unit:osservabili-e-autovalori-1); [Teleportation of a state](unit:teletrasporto-e-codifica-superdensa-2), where the state moves without copies; [The BB84 protocol](unit:distribuzione-di-chiavi-bb84-1), which makes a protection of it.
 **Per approfondire**: W. K. Wootters, W. H. Zurek, «A single quantum cannot be cloned», 1982; S. Wiesner, «Conjugate coding», 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, capitoli 1 e 6.
 @ **Further reading**: W. K. Wootters, W. H. Zurek, “A single quantum cannot be cloned”, 1982; S. Wiesner, “Conjugate coding”, 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, chapters 1 and 6.

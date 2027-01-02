@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dentro, e ancora dentro
+::: problema Strutture annidate
 Una lista può contenere numeri, e può contenere altre liste: `[1,[2,3],[[4]]]`. Una pagina web ha elementi dentro elementi. Una frase può ospitarne un'altra: «il libro **che mi ha prestato l'amica che abita qui** è finito». Quanto si può scendere? Quanto si vuole. Un [automa finito](unit:automi-3) si perde già con $a^nb^n$, perché dovrebbe contare. Eppure chi scrive un linguaggio di programmazione deve dire con precisione, in poche righe, quali testi sono ben formati. Come si descrive un insieme infinito di parole annidate?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Prendiamo un nome solo, $S$, e due regole: $S\to(\,S\,)\,S$ oppure $S\to\varepsilon$, la parola vuota.
 
-::: previsione Quante parole con sei parentesi
+::: previsione Numero di parole di parentesi bilanciate
 Partendo da $S$ e applicando le due regole quante volte vuoi, quante parole diverse di **sei** parentesi puoi ottenere?
 ( ) Una sola, `((()))`.
 ( ) Tre.
@@ -87,7 +87,7 @@ Ogni linguaggio regolare ha una grammatica libera dal contesto. Il contrario è 
 
 Per il primo verso si prende un automa deterministico: una variabile per stato, una regola $q\to a\,q'$ per ogni freccia, e $q\to\varepsilon$ per ogni stato finale. Una derivazione ripercorre la lettura dell'automa.
 
-::: approfondimento Quasi quattromila regole, a memoria
+::: approfondimento Grammatica di Pāṇini
 Verso il quarto secolo avanti Cristo, in India, Pāṇini descrisse il sanscrito con quasi quattromila regole brevissime, da imparare a memoria. Usano sostituzioni, simboli ausiliari, regole che richiamano altre regole. Nel $1956$ Noam Chomsky, studiando le lingue, diede alle grammatiche la forma matematica usata qui e le ordinò per potenza. Nel $1959$ John Backus dovette descrivere un nuovo linguaggio di programmazione e inventò una notazione quasi uguale, che Peter Naur rese più agile l'anno dopo nel rapporto su ALGOL $60$. Da allora quasi ogni linguaggio di programmazione è definito da una grammatica. Nel $1967$ qualcuno propose di chiamarla «forma di Pāṇini e Backus».
 :::
 
@@ -105,7 +105,7 @@ Le parole generate da $S\to(S)S\mid\varepsilon$ sono esattamente le file in pari
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le liste di un file JSON
+::: esempio Grammatica per liste JSON
 Scrivere una grammatica per liste come `[]`, `[n]`, `[n,[n,n]]`, dove $n$ sta per un numero.
 
 **I pezzi.** Una lista $L$, il suo contenuto $E$ (almeno un valore), un valore $V$.
@@ -115,7 +115,7 @@ Scrivere una grammatica per liste come `[]`, `[n]`, `[n,[n,n]]`, dove $n$ sta pe
 **Il controllo.** $L\Rightarrow[E]\Rightarrow[V,E]\Rightarrow[n,E]\Rightarrow[n,V]\Rightarrow[n,L]\Rightarrow[n,[E]]\Rightarrow^*[n,[n]]$. La fila `[n,]` è esclusa: dopo la virgola serve $E$, che contiene almeno un valore.
 :::
 
-::: esempio Contare le parole generate
+::: esempio Numeri di Catalan
 Sia $c_n$ il numero di file in pari con $n$ coppie. La regola $S\to(S)S$ divide le altre $n-1$ coppie fra il primo $S$ e il secondo:
 
 $$c_0=1,\qquad c_n=\sum_{k=0}^{n-1}c_k\,c_{n-1-k}.$$
@@ -161,21 +161,21 @@ Le file di otto parentesi sono $14$, e i palindromi lunghi $7$ e $8$ sono $2^4=1
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare l'uscita
+::: errore Regola priva di caso terminale
 Con la sola regola $S\to(S)$ nessuna derivazione finisce, e il linguaggio è vuoto. Ogni variabile ha bisogno di una strada che porti a soli terminali.
 :::
 
-::: errore Confondere la grammatica con il linguaggio
+::: errore Grammatica confusa con il linguaggio
 $S\to(S)S\mid\varepsilon$ e $S\to SS\mid(S)\mid\varepsilon$ generano le stesse parole con alberi diversi. Il linguaggio è un insieme, la grammatica è un modo di costruirlo, e ce ne sono infiniti.
 :::
 
-::: errore Sostituire due variabili uguali allo stesso modo
+::: errore Sostituzione simultanea di variabili uguali
 In $(S)S$ le due $S$ sono indipendenti: la prima può diventare `()` e la seconda $\varepsilon$. Il nome dice quali regole si possono usare, e la scelta si rifà ogni volta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una derivazione completa [base]
+::: esercizio Derivazione sinistra completa [base]
 Ricava `(()())` da $S\to(S)S\mid\varepsilon$, sviluppando sempre la variabile più a sinistra. Quanti passi servono?
 >>> soluzione
 **I passi.** $S\Rightarrow(S)S\Rightarrow((S)S)S\Rightarrow(()S)S\Rightarrow(()(S)S)S\Rightarrow(()()S)S\Rightarrow(()())S\Rightarrow(()())$.
@@ -183,7 +183,7 @@ Ricava `(()())` da $S\to(S)S\mid\varepsilon$, sviluppando sempre la variabile pi
 **Il conto.** Sette. In generale $n$ usi della prima regola, uno per coppia, e $n+1$ della seconda: ogni uso della prima aggiunge una $S$ in più. In tutto $2n+1$.
 :::
 
-::: esercizio Piccole varianti [base]
+::: esercizio Grammatiche per varianti di $a^nb^n$ [base]
 Scrivi una grammatica per $\{a^nb^n:n\ge1\}$, una per $\{a^nb^{2n}:n\ge0\}$ e una per $\{a^nb^m:n\ge m\}$.
 >>> soluzione
 **Almeno una.** $S\to aSb\mid ab$.
@@ -193,7 +193,7 @@ Scrivi una grammatica per $\{a^nb^n:n\ge1\}$, una per $\{a^nb^{2n}:n\ge0\}$ e un
 **Più a che b.** $S\to aS\mid T$, $T\to aTb\mid\varepsilon$: prima le $a$ in più, poi le coppie.
 :::
 
-::: esercizio Due tipi di parentesi [medio]
+::: esercizio Due tipi di parentesi bilanciate [medio]
 Estendi la grammatica alle parentesi tonde e quadre, in modo che `([])[]` vada bene e `([)]` no. Quante parole di quattro simboli genera?
 >>> soluzione
 **Le regole.** $S\to(S)S\mid[S]S\mid\varepsilon$. Aperta e chiusa nascono insieme, dello stesso tipo, e ciò che sta in mezzo si chiude prima.
@@ -201,7 +201,7 @@ Estendi la grammatica alle parentesi tonde e quadre, in modo che `([])[]` vada b
 **Il conto.** Le forme con due coppie sono $c_2=2$, e ogni coppia ha due tipi possibili: $2\cdot2^2=8$.
 :::
 
-::: esercizio Dall'automa alla grammatica [medio]
+::: esercizio Grammatica da un automa finito [medio]
 Un automa sulle cifre $0$ e $1$ ha gli stati $P$, iniziale e finale, e $D$; leggendo $1$ passa dall'uno all'altro, leggendo $0$ resta. Scrivi la grammatica e ricava $1001$.
 >>> soluzione
 **Le regole.** $P\to0P\mid1D\mid\varepsilon$, $D\to0D\mid1P$.
@@ -209,7 +209,7 @@ Un automa sulle cifre $0$ e $1$ ha gli stati $P$, iniziale e finale, e $D$; legg
 **La derivazione.** $P\Rightarrow1D\Rightarrow10D\Rightarrow100D\Rightarrow1001P\Rightarrow1001$. Sono le parole con un numero pari di $1$, e in ogni riga c'è una sola variabile, in fondo: è lo stato dell'automa.
 :::
 
-::: esercizio Tante a quante b, in qualunque ordine [avanzato]
+::: esercizio Parole con lo stesso numero di $a$ e di $b$ [avanzato]
 Dimostra che $S\to aSbS\mid bSaS\mid\varepsilon$ genera tutte le parole con tante $a$ quante $b$.
 >>> soluzione
 **Nessuna in più.** Ogni regola aggiunge una $a$ e una $b$, oppure niente: le quantità restano uguali.
@@ -221,21 +221,21 @@ Dimostra che $S\to aSbS\mid bSaS\mid\varepsilon$ genera tutte le parole con tant
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa vuol dire libera dal contesto
+::: domanda Significato di libertà dal contesto
 Perché queste grammatiche si chiamano libere dal contesto?
 (x) Perché una variabile si sostituisce senza guardare i simboli vicini. | A sinistra della freccia c'è una variabile sola.
 ( ) Perché le parole generate non hanno significato. | Il significato si costruisce proprio sugli alberi.
 ( ) Perché le regole si applicano in un ordine fisso. | L'ordine è libero, e l'albero resta lo stesso.
 :::
 
-::: domanda Le regole del doppio cappio
+::: domanda Linguaggio generato da una grammatica
 $S\to aS\mid Sb\mid\varepsilon$ quale linguaggio genera?
 (x) Le parole $a^nb^m$, con $n$ e $m$ qualunque. | Le due regole si usano quante volte si vuole, in modo indipendente.
 ( ) Le parole $a^nb^n$. | Servirebbe una regola che aggiunge insieme una $a$ e una $b$.
 ( ) Tutte le parole di $a$ e $b$. | Una $b$ si aggiunge soltanto a destra di tutto: $ba$ è irraggiungibile.
 :::
 
-::: domanda A chi serve la pila
+::: domanda Controlli che richiedono una pila
 Quale di questi controlli chiede una grammatica, perché un automa finito fallisce?
 (x) Un testo in cui ogni parentesi aperta è chiusa, a qualunque profondità. | Il numero di parentesi aperte può superare qualunque numero di stati.
 ( ) Una targa fatta di due lettere, tre cifre, due lettere. | La lunghezza è fissa: bastano pochi stati.

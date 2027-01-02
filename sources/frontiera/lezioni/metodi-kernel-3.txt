@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una strada impossibile ¦ An impossible road
+::: problema Classi non separabili e margine morbido ¦ Non-separable classes and soft margin
 Fra le due specie di iris una strada senza fiori è impossibile, perché qualche *versicolor* ha il petalo di una *virginica*. Il metodo della strada più larga, con la sua regola di zero errori, si rifiuta di rispondere. E anche quando la strada esiste, un solo dato trascritto male può ridurla a un sentiero.
 @ Between the two species of iris the road without flowers does not exist: some *versicolor* have the petal of a *virginica*. The method of the widest road, with its rule of zero errors, refuses to answer. And even when the road exists, a single badly transcribed datum may reduce it to a path.
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The mayor knows the value of a garden. Here $C$ is chosen by trying, with validation.
 
 # esperimento
-::: previsione Alzare la multa ¦ Raising the fine
+::: previsione Effetto del parametro $C$ ¦ Effect of the parameter $C$
 Sui petali si passa da $C=0{,}1$ a $C=100$. Che cosa succede alla strada e ai punti che la decidono?
 @ On the petals we go from $C=0.1$ to $C=100$. What happens to the road and to the points that decide it?
 ( ) Si allarga, e i punti di supporto aumentano.
@@ -91,7 +91,7 @@ Nessun punto può pesare più di $C$: un dato assurdo ha un'influenza limitata.
 @ **With a kernel** there are two knobs. The $\gamma$ of the bell fixes the distance beyond which points ignore each other, $C$ how strict we are. They are tried together, on a grid of powers of ten, with cross-validation. Some programs use as a name $\lambda=1/C$, others divide by the number of data: it must be checked.
 **Più di due classi.** Si addestra un confine per ogni coppia di classi, $\tfrac{K(K-1)}2$ in tutto, e si fanno votare. Con dieci cifre sono $45$ confini, ognuno su un quinto dei dati.
 @ **More than two classes.** We train one border for every pair of classes, $\tfrac{K(K-1)}2$ in all, and have them vote. With ten digits there are $45$ borders, each on one fifth of the data.
-::: approfondimento Una scommessa a cena ¦ A bet over dinner
+::: approfondimento Cortes e Vapnik, 1995 ¦ Cortes and Vapnik, 1995
 Nel $1995$ Corinna Cortes e Vladimir Vapnik pubblicarono il margine morbido, provandolo su cifre scritte a mano prese dalle buste postali. Lo stesso anno, ai laboratori Bell, Vapnik e il suo capo Larry Jackel firmarono due scommesse, con una cena in palio. Jackel sosteneva che entro il $2000$ si sarebbe capito perché le grandi reti neurali funzionano. Vapnik, che entro il $2005$ nessuno sano di mente avrebbe usato reti come quelle di allora. Testimone, Yann LeCun. Persero entrambi. Le macchine a vettori di supporto dominarono per quindici anni, e poi le reti tornarono.
 @ In $1995$ Corinna Cortes and Vladimir Vapnik published the soft margin, testing it on handwritten digits taken from postal envelopes. In the same year, at Bell Labs, Vapnik and his boss Larry Jackel signed two bets, with a dinner at stake. Jackel held that by $2000$ people would have understood why large neural networks work. Vapnik, that by $2005$ no one in their right mind would use networks like those of the time. The witness was Yann LeCun. Both lost. Support vector machines ruled for fifteen years, and then the networks came back.
 :::
@@ -107,7 +107,7 @@ Se $\xi_i>0$ allora $\mu_i=0$ e $\alpha_i=C$. Se $0<\alpha_i<C$ allora $\mu_i>0$
 @ **A ceiling on the errors.** Every wrong point has $\xi_i\ge1$, so the sum of the intrusions is a ceiling on the number of errors. Making it small keeps the errors low, without making them minimal. $\square$
 
 # esempi
-::: esempio Quanto paga ogni fiore ¦ How much every flower pays
+::: esempio Variabili di scarto sui petali ¦ Slack variables on the petals
 Con $C=1$ sui petali $f=-14{,}415+2{,}183\,\ell+2{,}254\,w$. Quanto pagano una *virginica* di $5{,}0\times1{,}7$ e una *versicolor* con le stesse misure? E una *versicolor* di $4{,}5\times1{,}5$?
 @ With $C=1$ on the petals $f=-14.415+2.183\,\ell+2.254\,w$. How much do a *virginica* of $5.0\times1.7$ and a *versicolor* with the same measurements pay? And a *versicolor* of $4.5\times1.5$?
 **Il primo punto.** $f\approx 0{,}33$. Se è *virginica*, $\xi=1-0{,}33=0{,}67$: dal lato giusto, sulla strada. Se è *versicolor*, $\xi=1{,}33$: dal lato sbagliato.
@@ -117,7 +117,7 @@ Con $C=1$ sui petali $f=-14{,}415+2{,}183\,\ell+2{,}254\,w$. Quanto pagano una *
 **La lettura.** Dei cento fiori, $25$ stanno sul bordo o oltre. Gli altri settantacinque potrebbero mancare.
 @ **The reading.** Of the hundred flowers, $25$ are on the edge or beyond. The other seventy-five could be missing.
 :::
-::: esempio Una griglia di prove ¦ A grid of trials
+::: esempio Ricerca a griglia di $C$ e $\gamma$ ¦ Grid search over $C$ and $\gamma$
 Sui due archi del laboratorio, con dieci pieghe su cento punti, gli errori sono $15$ per $(\gamma=0{,}1,\,C=0{,}1)$, $8$ per $(1,1)$, $18$ per $(30;\,0{,}1)$, $18$ per $(30,100)$. Quale coppia tieni?
 @ On the laboratory's two arcs, with ten folds on a hundred points, the errors are $15$ for $(\gamma=0.1,\,C=0.1)$, $8$ for $(1,1)$, $18$ for $(30,\,0.1)$, $18$ for $(30,100)$. Which pair do you keep?
 **La scelta.** $(1,1)$. Sui mille punti nuovi quella coppia sbaglia il $10{,}2\%$, le altre $18{,}7\%$, $19{,}3\%$ e $15{,}6\%$.
@@ -125,7 +125,7 @@ Sui due archi del laboratorio, con dieci pieghe su cento punti, gli errori sono 
 **La lettura.** Ai due estremi si sbaglia per motivi opposti. Con $\gamma$ piccola il confine è quasi dritto; con $\gamma$ grande ogni punto ha il suo cerchietto.
 @ **The reading.** At the two extremes we err for opposite reasons. With a small $\gamma$ the border is almost straight; with a large $\gamma$ every point has its own little circle.
 :::
-::: esempio Dieci malati e novanta sani ¦ Ten ill and ninety healthy
+::: esempio Classi sbilanciate e pesi ¦ Unbalanced classes and weights
 Con classi così diverse il modello può pagare le dieci multe e dichiarare tutti sani. Come si rimedia?
 @ With classes this different the model may pay the ten fines and declare everyone healthy. How do we remedy it?
 **Due prezzi.** Si usa $C_+$ per i malati e $C_-$ per i sani, per esempio $C_+=9C_-$: così i due gruppi pesano uguale.
@@ -163,21 +163,21 @@ Il punto in $2$ è positivo, vicinissimo ai negativi. Con $C$ grande la strada g
 @ The point at $2$ is positive, very close to the negatives. With a large $C$ the road squeezes in beside it. Lowering $C$ it widens, and the point ends up on the border, then beyond.
 
 # errori
-::: errore Lasciare i valori predefiniti ¦ Leaving the default values
+::: errore Parametri predefiniti ¦ Default parameters
 $C=1$ e $\gamma=1$ non hanno nulla di speciale. Cambiando l'unità di una misura, la stessa $\gamma$ diventa cento volte troppo grande o troppo piccola.
 @ $C=1$ and $\gamma=1$ are nothing special. Changing the unit of a measurement, the same $\gamma$ becomes a hundred times too large or too small.
 :::
-::: errore Scegliere con l'errore sui dati visti ¦ Choosing by the error on the data seen
+::: errore Scelta con l'errore di addestramento ¦ Choice by the training error
 Con $\gamma$ grande scende sempre a zero. Un segnale d'allarme è il numero di punti di supporto: se sono quasi tutti, il modello è un elenco di dati.
 @ With a large $\gamma$ it always falls to zero. A warning sign is the number of support points: if they are almost all of them, the model is a list of data.
 :::
-::: errore Credere che più $C$ sia più severo con gli errori veri ¦ Believing that more $C$ is stricter with real errors
+::: errore Valore di $C$ e qualità della previsione ¦ Value of $C$ and quality of the prediction
 Un $C$ alto è severo con i dati visti, compresi quelli trascritti male. Sui dati nuovi può sbagliare di più.
 @ A high $C$ is strict with the data seen, including the badly transcribed ones. On new data it may err more.
 :::
 
 # esercizi
-::: esercizio Contare le multe ¦ Counting the fines [base]
+::: esercizio Calcolo della perdita a cerniera ¦ Computation of the hinge loss [base]
 Quattro punti hanno $y f=2$, $1$, $0{,}4$, $-0{,}5$. Trova le invasioni, quanti sono sbagliati, e la spesa totale con $C=2$ e $\lVert w\rVert=1$.
 @ Four points have $yf=2$, $1$, $0.4$, $-0.5$. Find the intrusions, how many are wrong, and the total cost with $C=2$ and $\lVert w\rVert=1$.
 >>> soluzione
@@ -187,7 +187,7 @@ Quattro punti hanno $y f=2$, $1$, $0{,}4$, $-0{,}5$. Trova le invasioni, quanti 
 **La spesa.** $\tfrac12+2\cdot2{,}1=4{,}7$.
 @ **The cost.** $\tfrac12+2\cdot2.1=4.7$.
 :::
-::: esercizio Riconoscere i punti ¦ Recognising the points [base]
+::: esercizio Posizione dei punti dai moltiplicatori ¦ Position of the points from the multipliers [base]
 Con $C=1$ tre punti hanno $\alpha=0$, $0{,}3$, $1$. Dove stanno rispetto alla strada? Quale, tolto, lascia tutto uguale?
 @ With $C=1$ three points have $\alpha=0$, $0.3$, $1$. Where do they lie with respect to the road? Which one, removed, leaves everything the same?
 >>> soluzione
@@ -197,7 +197,7 @@ Con $C=1$ tre punti hanno $\alpha=0$, $0{,}3$, $1$. Dove stanno rispetto alla st
 **Quello inutile** è il primo.
 @ **The useless one** is the first.
 :::
-::: esercizio Il punto scomodo ¦ The awkward point [medio]
+::: esercizio Soluzione in una dimensione ¦ Solution in one dimension [medio]
 Un negativo in $0$, due in $1$; positivi in $2$, $4$, $5$. Il bordo negativo passa per $1$. Scrivi la spesa in funzione di $w$ per $\tfrac23\le w\le2$, e trova la strada migliore per ogni $C$ fra $\tfrac23$ e $2$. Per quale $C$ il punto in $2$ sta sul confine?
 @ One negative at $0$, two at $1$; positives at $2$, $4$, $5$. The negative edge passes through $1$. Write the cost as a function of $w$ for $\tfrac23\le w\le2$, and find the best road for every $C$ between $\tfrac23$ and $2$. For which $C$ does the point at $2$ lie on the border?
 >>> soluzione
@@ -210,7 +210,7 @@ Un negativo in $0$, due in $1$; positivi in $2$, $4$, $5$. Il bordo negativo pas
 **Sul confine.** $f(2)=0$ per $w=1$, cioè $C=1$.
 @ **On the border.** $f(2)=0$ for $w=1$, that is $C=1$.
 :::
-::: esercizio Il limite delle molte classi ¦ The limit of many classes [medio]
+::: esercizio Costo del caso a più classi ¦ Cost of the multi-class case [medio]
 Con $K$ classi di $m$ casi ciascuna si addestra un confine per coppia. Il tempo di un addestramento cresce come il quadrato dei casi. Confronta il lavoro con quello di $K$ confini «una contro tutte».
 @ With $K$ classes of $m$ cases each we train one border per pair. The time of a training grows as the square of the cases. Compare the work with that of $K$ “one against all” borders.
 >>> soluzione
@@ -220,7 +220,7 @@ Con $K$ classi di $m$ casi ciascuna si addestra un confine per coppia. Il tempo 
 **Una contro tutte.** $K\,(Km)^2=K^3m^2$: con dieci classi circa cinque volte tanto. Tanti problemi piccoli costano meno di pochi grandi.
 @ **One against all.** $K\,(Km)^2=K^3m^2$: with ten classes about five times as much. Many small problems cost less than a few large ones.
 :::
-::: esercizio Che cosa stima ogni perdita ¦ What each loss estimates [avanzato]
+::: esercizio Minimo della perdita a cerniera attesa ¦ Minimum of the expected hinge loss [avanzato]
 In un punto la classe $+1$ ha probabilità $p$. Trova la $f$ che rende minima la perdita media con la cerniera e con la logistica $\ln(1+e^{-yf})$. Quale delle due permette di risalire a $p$?
 @ At a point class $+1$ has probability $p$. Find the $f$ that makes the mean loss smallest with the hinge and with the logistic $\ln(1+e^{-yf})$. Which of the two lets us recover $p$?
 >>> soluzione
@@ -235,7 +235,7 @@ In un punto la classe $+1$ ha probabilità $p$. Trova la $f$ che rende minima la
 :::
 
 # domande
-::: domanda Una multa infinita ¦ An infinite fine
+::: domanda Limite di $C$ infinito ¦ Limit of infinite $C$
 Che cosa succede con $C\to\infty$ quando le classi sono mescolate?
 @ What happens with $C\to\infty$ when the classes are mixed?
 ( ) Il modello dichiara sempre la classe più numerosa. | Succede semmai con $C$ piccolissimo.
@@ -245,7 +245,7 @@ Che cosa succede con $C\to\infty$ quando le classi sono mescolate?
 ( ) Si ottiene la strada più larga senza errori. | Con classi mescolate quella strada non esiste.
 @ We obtain the widest road without errors. | With mixed classes that road does not exist.
 :::
-::: domanda Novantasei punti di supporto su cento ¦ Ninety-six support points out of a hundred
+::: domanda Molti vettori di supporto ¦ Many support vectors
 Un modello con kernel a campana ha zero errori sui dati visti e $96$ punti di supporto su $100$. Che cosa sospetti?
 @ A model with a bell kernel has zero errors on the data seen and $96$ support points out of $100$. What do you suspect?
 ( ) Che $C$ sia troppo piccolo. | Con $C$ piccolo molti punti stanno sulla strada, e gli errori sui visti di solito compaiono.
@@ -255,7 +255,7 @@ Un modello con kernel a campana ha zero errori sui dati visti e $96$ punti di su
 (x) Che $\gamma$ sia troppo grande: ogni punto decide soltanto per sé. | Nel laboratorio, con $\gamma=100$, sui punti nuovi si sbaglia il $20\%$.
 @ That $\gamma$ is too large: every point decides only for itself. | In the laboratory, with $\gamma=100$, on new points the error is $20\%$.
 :::
-::: domanda Un dato lontanissimo ¦ A very distant datum
+::: domanda Influenza di un errore di registrazione ¦ Influence of a recording error
 Una *versicolor* è stata registrata con misure enormi, in piena zona *virginica*. Quale metodo ne risente di meno?
 @ A *versicolor* has been recorded with enormous measurements, deep in the *virginica* zone. Which method suffers least from it?
 (x) Il margine morbido con $C$ moderato. | Il suo $\alpha$ è al massimo $C$, per quanto sia lontana.

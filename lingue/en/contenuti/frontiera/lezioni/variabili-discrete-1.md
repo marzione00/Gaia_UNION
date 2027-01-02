@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The ticket at the fair
+::: problema Expected winnings of a lottery
 At the village fair a hundred tickets are sold at two euros. One wins fifty euros, five win ten euros, the others nothing. What is the fair price of a ticket? And how much can the organiser expect to earn?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The price of a die
+::: previsione Fair price of a game
 A stall pays in euros the score of a die. What price makes the game fair, that is even after a great many plays?
 ( ) $3$ euros, the central value.
 (x) $3.50$ euros.
@@ -78,7 +78,7 @@ A ticket costs two euros and returns one on average. The net gain is $Y=X-2$, wi
 
 For the ticket the three summaries are $1$, $0$ and $0$. Whoever buys usually looks at the largest prize, which is a fourth number.
 
-::: approfondimento Why the house wins
+::: approfondimento House edge in roulette
 In European roulette the numbers are $37$, from $0$ to $36$, and the red ones $18$. Betting one euro on red we win one euro with probability $\tfrac{18}{37}$ and lose it with probability $\tfrac{19}{37}$: the expected value is $-\tfrac1{37}$, about $-2.7$ cents. Any single evening can end well for the player. The casino, instead, collects hundreds of thousands of bets, and its mean tightens around the expected value: for the house, gambling is an almost predictable business. The same happens to insurance companies. The difference between the two sides lies in the number of trials, and a later lesson explains how fast the mean settles.
 :::
 
@@ -90,7 +90,7 @@ In European roulette the numbers are $37$, from $0$ to $36$, and the red ones $1
 
 ## Worked examples {#esempi}
 
-::: esempio Insuring a house
+::: esempio Fair insurance premium
 In a year a house worth $200\,000$ euros burns down with probability one in $2000$. The insurance costs $180$ euros. Is it a bargain?
 
 **The expected loss.** $200\,000\cdot\tfrac1{2000}=100$ euros a year.
@@ -100,7 +100,7 @@ In a year a house worth $200\,000$ euros burns down with probability one in $200
 **What is missing.** A family has a single house and such a large loss would ruin it: for them the mean over a thousand years is irrelevant. The company has a hundred thousand houses, and for it the mean is almost a certainty. Both sides can gain.
 :::
 
-::: esempio The larger of two dice
+::: esempio Distribution of the maximum of two dice
 Two dice are thrown and the higher score, $M$, is kept. What is its mean?
 
 **The weights.** $M\le k$ when both dice are at most $k$: $\tfrac{k^2}{36}$. Hence $P(M=k)=\tfrac{k^2-(k-1)^2}{36}=\tfrac{2k-1}{36}$: $\tfrac1{36},\tfrac3{36},\tfrac5{36},\tfrac7{36},\tfrac9{36},\tfrac{11}{36}$.
@@ -110,7 +110,7 @@ Two dice are thrown and the higher score, $M$, is kept. What is its mean?
 **The reading.** Being able to choose between two dice is worth almost one extra point compared with a single one.
 :::
 
-::: esempio Two games with the same mean
+::: esempio Games with the same mean and different risk
 Game A always pays $1$ euro. Game B pays $1000$ euros with probability $\tfrac1{1000}$, otherwise nothing. What sets them apart?
 
 **The mean.** $1$ in both.
@@ -122,21 +122,21 @@ Game A always pays $1$ euro. Game B pays $1000$ euros with probability $\tfrac1{
 
 ## Common mistakes {#errori}
 
-::: errore Taking the expected value for the most probable result
+::: errore Expected value confused with the most probable value
 The expected win at the fair is one euro, and no ticket pays one euro. “Expected” means average, in a long series.
 :::
 
-::: errore Averaging the values without the weights
+::: errore Mean without the weights
 $\tfrac{0+10+50}{3}=20$ treats the three prizes as equally probable. Every value must be multiplied by its probability.
 :::
 
-::: errore Putting the mean inside a formula
+::: errore Function applied to the mean
 The mean square of a die is $\tfrac{1+4+9+16+25+36}{6}=\tfrac{91}{6}\approx 15.2$, while $3.5^2=12.25$. In general $E(X^2)$ exceeds $E(X)^2$, and the difference is precisely the variance.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The missing weight [base]
+::: esercizio Normalisation of a distribution [base]
 $X$ equals $1$, $2$, $3$ with probabilities $0.2$, $0.5$ and $k$. Find $k$, the expected value and the most probable value.
 >>> soluzione
 **The weight.** $k=1-0.7=0.3$.
@@ -144,7 +144,7 @@ $X$ equals $1$, $2$, $3$ with probabilities $0.2$, $0.5$ and $k$. Find $k$, the 
 **The mean.** $0.2+1.0+0.9=2.1$. The most probable value is $2$.
 :::
 
-::: esercizio Two coins [base]
+::: esercizio Number of heads in two tosses [base]
 Two fair coins are tossed and the heads are counted. Write the probability mass function and calculate the expected value.
 >>> soluzione
 **The weights.** $P(0)=\tfrac14$, $P(1)=\tfrac12$, $P(2)=\tfrac14$: “one head” gathers two outcomes.
@@ -152,7 +152,7 @@ Two fair coins are tossed and the heads are counted. Write the probability mass 
 **The mean.** $0+\tfrac12+\tfrac24=1$.
 :::
 
-::: esercizio Triple or nothing [medio]
+::: esercizio Expected return of a bet [medio]
 A game returns three times the stake with probability $0.3$, otherwise it keeps it. How much is lost on average by betting $10$ euros? What probability would make the game fair?
 >>> soluzione
 **The mean return.** $30\cdot 0.3=9$ euros: one euro is lost for every ten bet.
@@ -160,7 +160,7 @@ A game returns three times the stake with probability $0.3$, otherwise it keeps 
 **Fairness.** $30p=10$, that is $p=\tfrac13$.
 :::
 
-::: esercizio How many newspapers to order [medio]
+::: esercizio Newsvendor problem [medio]
 A newsstand sells $1$, $2$ or $3$ copies of a magazine with probabilities $0.3$, $0.5$, $0.2$. Each copy costs $2$ euros, sells at $5$, and unsold copies are thrown away. How many copies should be ordered?
 >>> soluzione
 **One copy.** It is always sold: $5-2=3$ euros.
@@ -172,7 +172,7 @@ A newsstand sells $1$, $2$ or $3$ copies of a magazine with probabilities $0.3$,
 **The rule.** Two copies. The third would be sold with probability $0.2$: it yields one euro on average and costs two.
 :::
 
-::: esercizio The St Petersburg game [avanzato]
+::: esercizio St Petersburg paradox [avanzato]
 A coin is tossed until heads comes up. If this happens at toss $k$ the win is $2^k$ euros. What is the mean win? And if the bank owns only $2^{20}$ euros, just over a million, and pays at most those?
 >>> soluzione
 **Without limits.** $\sum_{k\ge 1}2^k\cdot\tfrac1{2^k}=1+1+1+\dots$: the sum grows without end, and there is no expected value.
@@ -184,21 +184,21 @@ A coin is tossed until heads comes up. If this happens at toss $k$ the win is $2
 
 ## Did you get it? {#domande}
 
-::: domanda What the mean promises
+::: domanda Meaning of the expected value
 A game has an expected value of $2$ euros per play. What can we state?
 ( ) In every play we win about $2$ euros. | The expected value may be far from every possible win.
 ( ) After ten plays we shall have $20$ euros. | $20$ is the mean of the total; the actual total varies around it.
 (x) Over a great many plays the mean gain approaches $2$ euros. | This is the meaning of the expected value, made precise by the law of large numbers.
 :::
 
-::: domanda Moving a weight
+::: domanda Change of the expected value
 $X$ has expected value $10$. The value $20$, with probability $0.1$, is replaced by $50$. What is the new expected value?
 (x) $13$. | The weight $0.1$ moves by $30$, and the pivot by $0.1\cdot 30=3$.
 ( ) $40$. | The pivot moves by $30$ only if all the weights move.
 ( ) $10$: what counts is the most probable value. | Every value contributes with its own weight, even if it is rare.
 :::
 
-::: domanda The game with a rare prize
+::: domanda Expected value with a rare prize
 A game costs $1$ euro and pays $500$ with probability $\tfrac1{400}$. Whom does it favour?
 ( ) The bank, because almost everyone loses. | Almost everyone loses one euro, and the winner takes away more than the sum lost by the others.
 ( ) Nobody: it is fair. | It would be fair with a prize of $400$ euros.

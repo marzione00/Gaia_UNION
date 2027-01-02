@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un magazzino di detonatori
+::: problema Rivelazione di un oggetto senza assorbimento
 In un magazzino ci sono detonatori così sensibili che un solo fotone li fa scoppiare. Alcuni sono difettosi: hanno perso il sensore, e i fotoni li attraversano senza conseguenze. Bisogna trovarne almeno uno buono, intero. Per sapere se un detonatore funziona l'unico modo sembra illuminarlo, e illuminarlo lo distrugge. C'è un altro modo?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Prima versione: l'interferometro equilibrato, con il detonatore sulla strada bassa e un fotone solo.
 
-::: previsione Un fotone, un detonatore buono
+::: previsione Efficienza di una prova singola
 Con quale probabilità si scopre che il detonatore è buono senza farlo scoppiare?
 ( ) $0\%$
 ( ) $50\%$
@@ -89,7 +89,7 @@ Nel secondo caso, fra i fotoni che hanno dato «più» le frange ricompaiono, $\
 
 **Quanto può essere grande ciò che interferisce?** Nessuna formula pone un limite. Elettroni, neutroni, atomi; nel $1999$ molecole di sessanta atomi di carbonio; nel $2019$ molecole di duemila atomi, pesanti $25\,000$ volte un atomo di idrogeno; nel $2026$ grani di sodio oltre i $170\,000$. Ogni volta la difficoltà è la stessa: impedire che gas, calore e luce portino via una traccia della strada.
 
-::: approfondimento Da un gioco a uno strumento
+::: approfondimento Applicazioni sperimentali
 Nel $1995$ un gruppo di Innsbruck realizzò la prima versione con singoli fotoni, e nel $1999$ la versione a più giri arrivò al $73\%$ di oggetti trovati senza assorbire luce. L'idea interessa chi osserva campioni che la radiazione rovina, come le cellule sotto un microscopio elettronico. In un calcolatore quantistico lo stesso effetto, chiamato **Zeno quantistico**, serve a tenere fermo uno stato interrogandolo spesso.
 :::
 
@@ -103,7 +103,7 @@ Nel $1995$ un gruppo di Innsbruck realizzò la prima versione con singoli fotoni
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sessanta detonatori buoni
+::: esempio Bilancio atteso di sessanta prove
 Si provano $60$ detonatori buoni con un interferometro equilibrato, un fotone ciascuno. Quanti ne restano di sicuramente buoni? E insistendo sugli incerti? E con la versione a $20$ giri?
 
 **Un fotone.** $30$ scoppiano, $15$ sono riconosciuti, $15$ restano incerti.
@@ -113,7 +113,7 @@ Si provano $60$ detonatori buoni con un interferometro equilibrato, un fotone ci
 **Venti giri.** $\left(\cos^24{,}5°\right)^{20}\approx0{,}884$: se ne salvano $53$.
 :::
 
-::: esempio La lunghezza d'onda di una molecola
+::: esempio Lunghezza d'onda di una molecola
 Una molecola pesa $25\,000$ unità atomiche, cioè $4{,}15\cdot10^{-23}$ chili, e vola a $300$ metri al secondo. Quanto vale $\lambda$? Che distanza hanno le frange dietro un reticolo di passo $266$ nanometri, a un metro?
 
 **L'onda.** $\lambda=\tfrac{6{,}63\cdot10^{-34}}{4{,}15\cdot10^{-23}\cdot300}\approx 5{,}3\cdot10^{-14}$ metri: centomila volte meno del diametro della molecola.
@@ -123,7 +123,7 @@ Una molecola pesa $25\,000$ unità atomiche, cioè $4{,}15\cdot10^{-23}$ chili, 
 **La lettura.** Si vedono, con reticoli e vibrazioni controllati al nanometro. Per dieci volte la massa servono dieci volte più precisione, o molecole dieci volte più lente.
 :::
 
-::: esempio Lo scatto di $A$
+::: esempio Aggiornamento bayesiano dopo un conteggio in $A$
 Metà dei detonatori del magazzino è difettosa. Se ne prova uno con un fotone e scatta $A$. Con quale probabilità è buono?
 
 **Il conto.** Con Bayes: $\tfrac{\frac12\cdot\frac14}{\frac12\cdot\frac14+\frac12\cdot1}=\tfrac{1/8}{5/8}=\tfrac15$.
@@ -164,21 +164,21 @@ La prima colonna resta attorno a un mezzo per qualunque fase: nessuna frangia. D
 
 ## Gli errori tipici {#errori}
 
-::: errore Nessun fotone assorbito, nessuna interazione
+::: errore Assenza di assorbimento scambiata per assenza di effetto
 Il detonatore buono ha un effetto anche quando tace: senza di lui le ampiezze sarebbero diverse. Il nome «misura senza interazione» descrive il risultato, cioè un oggetto intatto. Un apparato in cui l'oggetto non può influire su nulla darebbe sempre la stessa uscita.
 :::
 
-::: errore La gomma cambia il passato
+::: errore Retroazione nel tempo della gomma quantistica
 Si può cancellare la traccia dopo che il fotone è già arrivato, e sembra che la scelta agisca all'indietro. Il totale degli arrivi, però, è sempre lo stesso. La gomma dà un'etichetta a ogni arrivo già avvenuto, e le frange si vedono soltanto dopo aver confrontato i due elenchi.
 :::
 
-::: errore Il mondo grande segue altre leggi
+::: errore Confine fra mondo quantistico e mondo classico
 Finora ogni esperimento con oggetti più grandi ha dato ragione alle stesse regole. Una sedia non fa frange perché la sua lunghezza d'onda è minuscola e perché l'ambiente ne registra la posizione in ogni istante. Se esista una soglia vera, è una domanda che questi esperimenti stanno mettendo alla prova.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro giri [base]
+::: esercizio Interrogazione ripetuta con quattro giri [base]
 Con $n=4$ di quanto ruota il fotone a ogni giro? Con quale probabilità supera un giro senza scoppio, e con quale tutti e quattro? E senza oggetto dove esce?
 >>> soluzione
 **Un giro.** $\tfrac{90°}4=22{,}5°$ e $\cos^222{,}5°\approx 0{,}854$.
@@ -188,7 +188,7 @@ Con $n=4$ di quanto ruota il fotone a ogni giro? Con quale probabilità supera u
 **Senza oggetto** le rotazioni si sommano, $4\cdot22{,}5°=90°$: esce sempre dal lato opposto.
 :::
 
-::: esercizio Frange e antifrange [base]
+::: esercizio Frange e antifrange complementari [base]
 Con due segni perpendicolari e la gomma, a fase $60°$ arrivano $1000$ fotoni. Quanti ci si aspetta in $A$ fra i «più», quanti fra i «meno», quanti in tutto?
 >>> soluzione
 **I gruppi.** «Più» e «meno» sono circa $500$ ciascuno.
@@ -196,7 +196,7 @@ Con due segni perpendicolari e la gomma, a fase $60°$ arrivano $1000$ fotoni. Q
 **In $A$.** $500\cdot0{,}75=375$ e $500\cdot0{,}25=125$, in tutto $500$, la metà.
 :::
 
-::: esercizio Quanti giri per stare tranquilli? [medio]
+::: esercizio Numero di giri per un rischio assegnato [medio]
 Usa la stima $\tfrac{\pi^2}{4n}$ per trovare quanti giri bastano ad avere un rischio sotto l'$1\%$. Se a ogni giro lo $0{,}1\%$ dei fotoni si perde per i difetti degli specchi, quanti fotoni arrivano in fondo? Che cosa consiglia questo sul numero di giri?
 >>> soluzione
 **I giri.** $\tfrac{\pi^2}{4n}<0{,}01$ dà $n>\tfrac{\pi^2}{0{,}04}\approx247$.
@@ -206,7 +206,7 @@ Usa la stima $\tfrac{\pi^2}{4n}$ per trovare quanti giri bastano ad avere un ris
 **Il consiglio.** Oltre un certo numero i giri in più costano più di quanto rendono. Il massimo cercato è un compromesso.
 :::
 
-::: esercizio Sessanta atomi di carbonio [medio]
+::: esercizio Lunghezza d'onda del fullerene [medio]
 Una molecola di $60$ atomi di carbonio pesa $720$ unità, $1{,}2\cdot10^{-24}$ chili, e vola a $220$ metri al secondo. Quanto vale la lunghezza d'onda? Quante volte sta nel diametro della molecola, $0{,}7$ nanometri? A quale angolo cade la prima frangia dietro un reticolo di passo $100$ nanometri?
 >>> soluzione
 **L'onda.** $\tfrac{6{,}63\cdot10^{-34}}{1{,}2\cdot10^{-24}\cdot220}\approx 2{,}5\cdot10^{-12}$ metri, $2{,}5$ picometri.
@@ -216,7 +216,7 @@ Una molecola di $60$ atomi di carbonio pesa $720$ unità, $1{,}2\cdot10^{-24}$ c
 **L'angolo.** $\tfrac{2{,}5\cdot10^{-12}}{10^{-7}}=2{,}5\cdot10^{-5}$ radianti: due centesimi e mezzo di millimetro dopo un metro.
 :::
 
-::: esercizio Specchi sbilanciati [avanzato]
+::: esercizio Interferometro con specchi sbilanciati [avanzato]
 Il primo specchio manda verso il detonatore solo una quota $R$ dei fotoni, e il secondo è scelto in modo che $B$ taccia quando il detonatore è difettoso: chi arriva dalla strada libera esce in $B$ con probabilità $R$. Calcola le probabilità di scoppio e di trovarlo con un fotone. Quale quota di detonatori buoni si salva, insistendo? Quanto può valere al massimo?
 >>> soluzione
 **Un fotone.** Scoppio $R$; trovato $(1-R)R$.
@@ -228,21 +228,21 @@ Il primo specchio manda verso il detonatore solo una quota $R$ dei fotoni, e il 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa prova lo scatto di $B$?
+::: domanda Significato di un conteggio in $B$
 In un interferometro equilibrato con un detonatore su una strada scatta $B$. Che cosa si può concludere?
 (x) Che il detonatore è buono, e intero. | Con uno difettoso verso $B$ le ampiezze si annullano.
 ( ) Che il detonatore è probabilmente difettoso. | Con uno difettoso $B$ non scatta mai.
 ( ) Che il fotone ha sfiorato il detonatore. | Se lo avesse toccato, il detonatore sarebbe scoppiato.
 :::
 
-::: domanda Due elenchi separati
+::: domanda Scelta ritardata e selezione dei dati
 Il fotone è già arrivato e il suo segno viaggia verso un laboratorio lontano, dove si sceglie se leggerlo o cancellarlo. Chi ha l'elenco degli arrivi può scoprire, da solo, la scelta?
 ( ) Sì, se ricompaiono le frange. | Nell'elenco completo non ricompaiono mai.
 (x) No: le frange compaiono solo mettendo insieme i due elenchi. | Da solo l'elenco è identico nei due casi.
 ( ) Sì, ma solo con molti fotoni. | Il numero non cambia la media dei due gruppi.
 :::
 
-::: domanda Perché più giri è più sicuro
+::: domanda Rischio totale al crescere dei giri
 Raddoppiando i giri si raddoppiano anche le occasioni di toccare l'oggetto. Perché il rischio totale cala?
 ( ) Perché il fotone perde energia. | L'energia del fotone resta la stessa.
 ( ) Perché l'oggetto si abitua. | L'oggetto è uguale a ogni giro.

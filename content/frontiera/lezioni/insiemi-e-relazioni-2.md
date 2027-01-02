@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Schede doppie in un archivio
+::: problema Schede duplicate e transitività
 Un ospedale ha cinque schede. La $1$ e la $2$ hanno lo stesso indirizzo di posta, la $2$ e la $3$ lo stesso telefono, la $4$ e la $5$ lo stesso codice cliente. Quante persone ci sono?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione L'amico dell'amico
+::: previsione Relazioni che generano una partizione
 Quale di queste relazioni fra persone divide tutti in gruppi separati, senza sovrapposizioni?
 ( ) «È amico di»
 ( ) «È più alto di»
@@ -90,7 +90,7 @@ Nel terzo esempio prova a rendere la funzione iniettiva; nel quarto prova a rend
 
 Fra insiemi finiti le frecce contano gli elementi. Una funzione iniettiva da $A$ a $B$ esiste soltanto se $|A|\le|B|$; una suriettiva, con $A$ non vuoto, soltanto se $|A|\ge|B|$. La prima osservazione, letta al contrario, è il **principio dei cassetti**: se gli oggetti sono più dei cassetti, in uno ce ne sono almeno due. Se $|A|=|B|$, iniettiva e suriettiva sono la stessa cosa. Nel mondo infinito questa coincidenza si rompe, ed è il tema della prossima lezione.
 
-::: approfondimento Le frazioni sono classi
+::: approfondimento Frazioni come classi di equivalenza
 Che cos'è un mezzo? $\tfrac12$, $\tfrac24$ e $\tfrac{50}{100}$ sono scritture diverse, e nessuna ha diritto al titolo più delle altre. La matematica risponde così: si prendono tutte le coppie $(a,b)$ di interi con $b\neq0$, si dichiara $(a,b)\sim(c,d)$ quando $ad=bc$, e si chiama **numero razionale** una classe intera. Un mezzo è l'insieme di tutte le sue scritture. Per sommare due classi si sceglie una scrittura di ciascuna, si fa il conto, e si prende la classe del risultato. A questo punto c'è un controllo da fare, il più importante: cambiando le scritture scelte, il risultato deve cadere nella stessa classe. Si dice che l'operazione è **ben definita**. Un esempio che fallisce: «sommare sopra e sotto», cioè $\tfrac ab\star\tfrac cd=\tfrac{a+c}{b+d}$, dà $\tfrac12\star\tfrac13=\tfrac25$ e $\tfrac24\star\tfrac13=\tfrac37$. Stessi numeri in entrata, uscite diverse: è un'operazione sulle scritture, e i numeri le sfuggono.
 :::
 
@@ -104,7 +104,7 @@ Che cos'è un mezzo? $\tfrac12$, $\tfrac24$ e $\tfrac{50}{100}$ sono scritture d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro relazioni sotto esame
+::: esempio Proprietà di quattro relazioni
 Sugli interi: $a\le b$; $a-b$ è pari; $a\cdot b>0$; $|a-b|\le1$.
 
 **$a\le b$.** Riflessiva, transitiva, antisimmetrica: un ordine.
@@ -116,7 +116,7 @@ Sugli interi: $a\le b$; $a-b$ è pari; $a\cdot b>0$; $|a-b|\le1$.
 **$|a-b|\le1$.** Riflessiva e simmetrica. $1$ è legato a $2$, $2$ a $3$, e $1$ dista $2$ da $3$: manca la transitività.
 :::
 
-::: esempio Una funzione che dimentica
+::: esempio Dipendenza da dominio e codominio
 $f(x)=x^2$, considerata su insiemi diversi.
 
 **Da $\mathbb R$ a $\mathbb R$.** Né iniettiva, $f(2)=f(-2)$, né suriettiva: i negativi restano scoperti.
@@ -126,7 +126,7 @@ $f(x)=x^2$, considerata su insiemi diversi.
 **La morale.** Partenza e arrivo fanno parte della funzione. Cambiarli cambia le risposte, con la stessa formula.
 :::
 
-::: esempio Impronte di file
+::: esempio Collisioni di una funzione di impronta
 Un programma calcola per ogni file un'impronta di $256$ bit. Può essere iniettiva?
 
 **Contare.** Le impronte sono $2^{256}$, i file possibili senza limite. Per il principio dei cassetti esistono file diversi con la stessa impronta.
@@ -165,21 +165,21 @@ Ogni gruppo ha un capo, e unire due gruppi significa far puntare un capo all'alt
 
 ## Gli errori tipici {#errori}
 
-::: errore Dedurre la riflessività dalle altre due
+::: errore Riflessività dedotta da simmetria e transitività
 «Se $a\,R\,b$, per simmetria $b\,R\,a$, per transitività $a\,R\,a$.» Il passaggio richiede che un $b$ legato ad $a$ esista. Un elemento isolato può restare fuori anche da se stesso, come lo $0$ in $a\cdot b>0$.
 :::
 
-::: errore Prendere antisimmetrica per il contrario di simmetrica
+::: errore Antisimmetria scambiata per assenza di simmetria
 L'uguaglianza ha tutte e due le proprietà. Una relazione con una coppia reciproca e una a senso unico le ha perse entrambe.
 :::
 
-::: errore Scambiare le due condizioni
+::: errore Funzione confusa con iniettività
 «Ogni $x$ ha un solo $y$» è la definizione di funzione; «ogni $y$ ha al più un $x$» è l'iniettività. L'inversa esiste quando la relazione rovesciata è a sua volta una funzione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Controllare una tabella [base]
+::: esercizio Proprietà lette da una tabella [base]
 Su $\{1,2,3\}$ sia $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Quali proprietà ha? Quali coppie aggiungere per farne un'equivalenza?
 >>> soluzione
 **Le proprietà.** Riflessiva. Per la simmetria manca $(3,2)$. Per la transitività, da $(1,2)$ e $(2,3)$, manca $(1,3)$. L'antisimmetria cade su $(1,2)$ e $(2,1)$.
@@ -187,7 +187,7 @@ Su $\{1,2,3\}$ sia $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Quali proprietà
 **La chiusura.** Si aggiungono $(3,2)$, $(1,3)$ e $(3,1)$: sono tutte le coppie, e la classe è una sola.
 :::
 
-::: esercizio Che tipo di funzione [base]
+::: esercizio Classificazione di funzioni fra interi [base]
 Di' se sono iniettive, suriettive o biunivoche da $\mathbb Z$ a $\mathbb Z$: $n\mapsto n+3$; $n\mapsto 2n$; $n\mapsto\lfloor n/2\rfloor$ (la parte intera).
 >>> soluzione
 **$n+3$.** Biunivoca, con inversa $n-3$.
@@ -197,7 +197,7 @@ Di' se sono iniettive, suriettive o biunivoche da $\mathbb Z$ a $\mathbb Z$: $n\
 **$\lfloor n/2\rfloor$.** Suriettiva, perché $k$ è raggiunto da $2k$; anche $2k+1$ ci arriva, quindi l'iniettività manca.
 :::
 
-::: esercizio Rette parallele [medio]
+::: esercizio Direzione come classe di rette parallele [medio]
 Fra le rette del piano, «avere la stessa direzione» è un'equivalenza? E «essere perpendicolari»? Descrivi le classi.
 >>> soluzione
 **La stessa direzione.** Sì. Una classe è un fascio di rette parallele, e corrisponde a un angolo in $[0,\pi)$: il quoziente si può pensare come l'insieme delle direzioni.
@@ -205,7 +205,7 @@ Fra le rette del piano, «avere la stessa direzione» è un'equivalenza? E «ess
 **Perpendicolari.** Soltanto simmetrica. Nessuna retta è perpendicolare a se stessa, e due perpendicolari a una terza sono parallele.
 :::
 
-::: esercizio Contare le equivalenze [medio]
+::: esercizio Numero di relazioni di equivalenza [medio]
 Quante relazioni di equivalenza esistono su un insieme di $3$ elementi? E su uno di $4$?
 >>> soluzione
 **Si contano le partizioni.** Con $3$: una parte sola, $1$ modo; una coppia e un singolo, $3$ modi; tre singoli, $1$. In tutto $5$.
@@ -215,7 +215,7 @@ Quante relazioni di equivalenza esistono su un insieme di $3$ elementi? E su uno
 **Il confronto.** Le relazioni su $4$ elementi sono $2^{16}=65\,536$: le equivalenze sono rarissime.
 :::
 
-::: esercizio Cassetti nascosti [avanzato]
+::: esercizio Principio dei cassetti e divisibilità [avanzato]
 Dimostra che fra $n+1$ numeri interi qualsiasi ce ne sono sempre due la cui differenza è divisibile per $n$.
 >>> soluzione
 **I cassetti.** La funzione $f(a)=$ resto di $a$ diviso $n$ ha $n$ valori possibili, da $0$ a $n-1$.
@@ -227,21 +227,21 @@ Dimostra che fra $n+1$ numeri interi qualsiasi ce ne sono sempre due la cui diff
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa manca
+::: domanda Proprietà mancante di una relazione
 «$x$ e $y$ hanno almeno un genitore in comune.» Fra le persone, perché manca di essere un'equivalenza?
 ( ) Manca la riflessività. | Ognuno ha i propri genitori in comune con se stesso.
 ( ) Manca la simmetria. | Avere qualcosa in comune è reciproco.
 (x) Manca la transitività. | Un fratellastro per parte di madre e uno per parte di padre possono essere estranei fra loro.
 :::
 
-::: domanda Leggere le frecce
+::: domanda Funzioni fra insiemi finiti equipotenti
 Una funzione da un insieme di $5$ elementi a uno di $5$ è suriettiva. Allora:
 (x) È anche iniettiva. | Con lo stesso numero finito di elementi le due cose coincidono.
 ( ) Può raggiungere uno stesso elemento due volte. | Le frecce sono cinque: una sprecata lascerebbe scoperto qualcuno.
 ( ) Serve la formula per saperlo. | Basta contare.
 :::
 
-::: domanda Dove finiscono le classi
+::: domanda Cardinalità delle classi
 Su un insieme con $12$ elementi c'è un'equivalenza, e una classe ha $5$ elementi. Che cosa è certo?
 ( ) Tutte le classi hanno $5$ elementi. | Le classi possono avere grandezze diverse, e $12$ è privo del fattore $5$.
 ( ) Le classi sono almeno tre. | Potrebbero essere due, da $5$ e da $7$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A billion sums at one stroke
+::: problema Simultaneous evaluation of a function
 Thirty qubits, a gate $H$ on each, and then a single run of the circuit $U_f$. The state that comes out contains the value of $f$ for all thirty-bit inputs: they are more than a billion. How many of those values can you read?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory $f$ has eight inputs and values $0$ or $1$. Each column is an input, and the dot says what the value is. Touching a cell changes the function.
 
-::: previsione Reading them all
+::: previsione Complete reading of a table
 At each preparation a random input out of eight is read. How many preparations are needed, on average, to have seen them all at least once?
 ( ) Eight.
 ( ) About twelve.
@@ -93,7 +93,7 @@ Equal states always give $0$; perpendicular states give $0$ or $1$ evenly.
 
 The test compares two states without revealing which they are. It works with whole registers too, with one controlled swap for each pair of qubits: two states of $1000$ qubits are compared with $1000$ gates and a single reading.
 
-::: approfondimento Why some relations and not others
+::: approfondimento Limits of extractable information
 With $n$ qubits the final reading gives $n$ bits. A state has $2^n$ amplitudes, and from $n$ bits very few of its properties can be known. The useful question is therefore: which transformation takes the wanted property, spread out as it was, onto a few configurations with large amplitude? For periods the transformation exists, and it is Fourier's. For “is there an $x$ with $f(x)=1$?” there is a procedure that brings the amplitude where it is needed in about $\sqrt{2^n}$ steps, and it can be proved that no faster way exists.
 :::
 
@@ -111,7 +111,7 @@ because $\braket ab\braket ba=|\braket ab|^2$. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio Thirty qubits
+::: esempio Preparations needed for $30$ qubits
 How many configurations does a register of $30$ qubits have? How many preparations are needed on average to read all the values of $f$?
 
 **The configurations.** $2^{30}=1\,073\,741\,824$.
@@ -121,7 +121,7 @@ How many configurations does a register of $30$ qubits have? How many preparatio
 **The reading.** Twenty times the work of an ordinary computer. For this question superposition is a disadvantage.
 :::
 
-::: esempio Constant or balanced, with two bits
+::: esempio Balanced function on two bits
 $f$ has four two-bit inputs and equals $f=(0,1,1,0)$. With the method of signs, what probability does the reading $00$ have? And if it were $f=(0,0,0,1)$?
 
 **The first.** The signs are $+,-,-,+$: the mean is $0$, and $00$ never comes out.
@@ -131,7 +131,7 @@ $f$ has four two-bit inputs and equals $f=(0,1,1,0)$. With the method of signs, 
 **The reading.** If it is known in advance that $f$ is either constant or split in half, one reading decides. Without this promise the answer becomes a probability.
 :::
 
-::: esempio Two equal sources?
+::: esempio Comparison of states by the swap test
 Two sources claim to produce the same state. In fact their states form an angle of $60°$ on the sphere. How many swap tests are needed to find out with probability $99\%$?
 
 **The overlap.** An angle of $60°$ on the sphere is $30°$ between the vectors: $|\braket ab|^2=\cos^230°=0.75$.
@@ -178,21 +178,21 @@ The simulation confirms the count of twenty-two preparations. In the table the s
 
 ## Common mistakes {#errori}
 
-::: errore “It tries all the answers and picks the right one”
+::: errore Simultaneous search among all answers
 The second half of the sentence hides all the work. The reading picks at random. For the right answer to come out an interference is needed that enlarges its amplitude, and for many problems nobody knows how to build it.
 :::
 
-::: errore Counting amplitudes as memory
+::: errore Amplitudes counted as memory
 Thirty qubits have a billion amplitudes, and the temptation is strong to say that they store a billion numbers. From thirty qubits at most thirty bits can be extracted, whatever one does. It is a theorem of Alexander Holevo, from $1973$.
 :::
 
-::: errore Forgetting the service qubits
+::: errore Neglected ancilla qubits
 The mean of the signs is obtained only if $U_f$ returns its leftovers clean. With a [dirty leftover](unit:porte-a-piu-qubit-3) the terms stop interfering, and one is back to the random choice.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three qubits [base]
+::: esercizio Uniform superposition of three qubits [base]
 Write $H^{\otimes3}\ket{000}$ as a sum. What is each amplitude? With what probability is the number read even?
 >>> soluzione
 **The sum.** $\tfrac1{\sqrt8}(\ket{000}+\ket{001}+\dots+\ket{111})$: eight terms with amplitude $\tfrac1{\sqrt8}\approx0.354$.
@@ -200,7 +200,7 @@ Write $H^{\otimes3}\ket{000}$ as a sum. What is each amplitude? With what probab
 **The even ones.** They are those with qubit $0$ at zero: four out of eight, that is $\tfrac12$.
 :::
 
-::: esercizio A value and its companions [base]
+::: esercizio Measurement of the output register [base]
 After $U_f$ **only** the output register is measured, with $f=(0,1,1,0,1,0,0,1)$ on the inputs from $000$ to $111$. The result is $1$. In which state is the input left?
 >>> soluzione
 **The companions.** What remains are the inputs with $f(x)=1$: $001$, $010$, $100$, $111$.
@@ -208,7 +208,7 @@ After $U_f$ **only** the output register is measured, with $f=(0,1,1,0,1,0,0,1)$
 **The state.** $\tfrac12(\ket{001}+\ket{010}+\ket{100}+\ket{111})$. Reading a value of the output gathers together all the inputs that give it: the algorithms that look for a period begin like this.
 :::
 
-::: esercizio One in eight [medio]
+::: esercizio Mean of the signs for a single different value [medio]
 $f$ is $1$ for just one input out of eight. What is the mean of the signs, and with what probability is $000$ read after the last $H$? Does a reading other than $000$ say which input is the special one?
 >>> soluzione
 **The mean.** $\tfrac{7-1}8=\tfrac34$, and the probability is $\tfrac9{16}\approx56\%$.
@@ -216,7 +216,7 @@ $f$ is $1$ for just one input out of eight. What is the mean of the signs, and w
 **The other readings.** Once $\tfrac9{16}$ is removed, the remaining $\tfrac7{16}$ is shared equally among the seven configurations: $\tfrac1{16}$ each. A random number comes out, unrelated to the special input: to find it other gates are needed.
 :::
 
-::: esercizio Equal or perpendicular [medio]
+::: esercizio Reliability of a repeated test [medio]
 You are given pairs of qubits. In each round all the pairs are of the same kind: either two copies of the same unknown state, or two perpendicular states. How many swap tests are needed to err less than once in a thousand?
 >>> soluzione
 **One test.** With equal states $0$ always comes out. With perpendicular states $0$ comes out half of the time.
@@ -226,7 +226,7 @@ You are given pairs of qubits. In each round all the pairs are of the same kind:
 **How many.** $2^{-10}\approx0.00098$: ten pairs are enough.
 :::
 
-::: esercizio The comparison with fewer gates [avanzato]
+::: esercizio Swap test in the Bell basis [avanzato]
 For two qubits the swap test can be done without the control: a CNOT from the first to the second, an $H$ on the first, and both are read. The answer is “swap with a minus sign” when $11$ comes out. Prove that $11$ comes out with probability $\tfrac{1-|\braket ab|^2}2$, using the pair $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$.
 >>> soluzione
 **What the pair becomes.** The CNOT takes $\tfrac1{\sqrt2}(\ket{01}-\ket{10})$ to $\tfrac1{\sqrt2}(\ket{01}-\ket{11})=\ket-\ket1$, and the $H$ to $\ket{11}$. So reading $11$ amounts to asking “are you that pair?”.
@@ -238,21 +238,21 @@ For two qubits the swap test can be done without the control: a CNOT from the fi
 
 ## Did you get it? {#domande}
 
-::: domanda Where the gain lies
+::: domanda Origin of the quantum advantage
 Two programs prepare $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$. The first reads at once, the second applies further gates and then reads. What can the second have that the first lacks?
 (x) A property that ties together many values of $f$. | Interference adds the amplitudes of all the inputs.
 ( ) A value of $f$ for an input of choice. | An ordinary calculation is enough for that.
 ( ) More values of $f$ from a single preparation. | The final reading gives the same number of bits.
 :::
 
-::: domanda A row of zeros
+::: domanda Interpretation of outcomes that are all zero
 The swap test on five pairs gives $0$ five times. What can be concluded?
 (x) That they are unlikely to be perpendicular. | The probability would be $\bigl(\tfrac12\bigr)^5\approx3\%$.
 ( ) That the two states are equal. | Perpendicular states give five zeros once in thirty-two, and similar states much more often.
 ( ) That the two states are $\ket0$. | The test does not reveal which states they are.
 :::
 
-::: domanda How many gates for all inputs
+::: domanda Number of gates for a uniform superposition
 How many $H$ gates are needed to prepare the sum of the $2^{20}$ configurations of twenty qubits?
 ( ) $400$. | The gates act on single qubits, once each.
 ( ) $2^{20}$. | Each gate doubles the terms, so a few are enough.

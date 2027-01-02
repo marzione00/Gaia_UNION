@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Nella nebbia, in montagna ¦ In the fog, on a mountain
+::: problema Pendenza massima da misure locali ¦ Steepest slope from local measurements
 Siete su un pendio e la nebbia nasconde tutto oltre un metro. Volete salire in vetta. Con un passo di prova verso est sentite che il terreno sale di $30$ centimetri per metro, con uno verso nord che sale di $40$. In quale direzione conviene andare, e quanto è ripida? Due sole prove bastano per rispondere?
 @ You are on a slope and the fog hides everything beyond a metre. You want to reach the top. With a trial step towards the east you feel the ground rise by $30$ centimetres per metre, with one towards the north by $40$. In which direction should you go, and how steep is it? Are two trials alone enough to answer?
 :::
@@ -29,7 +29,7 @@ L'analogia della montagna ha due limiti.
 @ An arrow of climb lives on the map, in the plane of the variables. The gradient says where to go with east and north; the height is the result.
 
 # esperimento
-::: previsione La direzione senza pendenza ¦ The direction without slope
+::: previsione Direzione di derivata nulla ¦ Direction of zero derivative
 In un punto il gradiente è $(3,4)$. In quale di queste direzioni la quota, sul momento, resta ferma?
 @ At a point the gradient is $(3,4)$. In which of these directions does the height, for the moment, stay still?
 ( ) $(3,4)$
@@ -93,7 +93,7 @@ Con $n$ variabili nulla cambia: il gradiente ha $n$ componenti, le curve di live
 @ With $n$ variables nothing changes: the gradient has $n$ components, the level curves become level surfaces, the dot product remains. The isobars of a weather map are level curves of the pressure; the surfaces of equal temperature around a radiator are levels of a function of three variables.
 Le unità di misura restano una guida sicura. Se $f$ è una temperatura in gradi e $x$, $y$ sono metri, $\nabla f$ è in gradi al metro. Se le due variabili hanno unità diverse, per esempio ore e chilogrammi, le componenti sono confrontabili solo dopo avere scelto una scala.
 @ The units of measurement remain a safe guide. If $f$ is a temperature in degrees and $x$, $y$ are metres, $\nabla f$ is in degrees per metre. If the two variables have different units, for example hours and kilograms, the components can be compared only after choosing a scale.
-::: approfondimento Disegnare le montagne ¦ Drawing mountains
+::: approfondimento Origine delle curve di livello ¦ Origin of contour lines
 Per secoli le montagne sulle carte furono mucchietti in prospettiva. Nel 1774 l'astronomo Nevil Maskelyne andò in Scozia, sul monte Schiehallion, per misurare quanto la massa di una montagna devia un filo a piombo e ricavarne la densità della Terra. Servivano il volume e la forma del monte, e il matematico Charles Hutton si trovò davanti migliaia di misure di quota sparse sulla carta. Ebbe l'idea di unire con una linea i punti alla stessa altezza, e la forma apparve. Curve simili erano state usate per i fondali dei fiumi e per la declinazione della bussola, e da allora diventarono il linguaggio delle carte. La densità media risultò circa quattro volte e mezzo quella dell'acqua; il valore corretto è cinque e mezzo.
 @ For centuries mountains on maps were little heaps in perspective. In 1774 the astronomer Nevil Maskelyne went to Scotland, to Mount Schiehallion, to measure how much the mass of a mountain deflects a plumb line and obtain from it the density of the Earth. The volume and the shape of the mountain were needed, and the mathematician Charles Hutton found himself with thousands of height measurements scattered over the map. He had the idea of joining with a line the points at the same height, and the shape appeared. Similar curves had been used for river beds and for the declination of the compass, and from then on they became the language of maps. The mean density came out about four and a half times that of water; the correct value is five and a half.
 :::
@@ -108,7 +108,7 @@ Il prodotto scalare fra un vettore fisso e uno di lunghezza $1$ è massimo quand
 @ **The gradient is perpendicular to the levels.** Walk along a level curve $\mathbf r(t)$: the height $f(\mathbf r(t))$ is constant, hence has zero derivative. That derivative is $\nabla f\cdot\mathbf r'(t)$, the product with the direction of travel. A zero dot product means perpendicularity. $\square$
 
 # esempi
-::: esempio La collina ¦ The hill
+::: esempio Gradiente di una quota ¦ Gradient of an elevation
 La quota in metri è $q(x,y)=1000-0{,}01x^2-0{,}02y^2$, con $x$ verso est e $y$ verso nord. Siete in $(60,40)$. Dove scende l'acqua, e quanto è ripido?
 @ The height in metres is $q(x,y)=1000-0.01x^2-0.02y^2$, with $x$ towards the east and $y$ towards the north. You are at $(60,40)$. Where does the water run down, and how steep is it?
 **Le derivate.** $q_x=-0{,}02x=-1{,}2$, $q_y=-0{,}04y=-1{,}6$.
@@ -118,7 +118,7 @@ La quota in metri è $q(x,y)=1000-0{,}01x^2-0{,}02y^2$, con $x$ verso est e $y$ 
 **La pendenza.** $|\nabla q|=2$: due metri di dislivello per ogni metro in pianta, un angolo di $63°$. Camminando verso nord-est la pendenza è $-\tfrac{1{,}2+1{,}6}{\sqrt2}=-1{,}98$, quasi la stessa.
 @ **The slope.** $|\nabla q|=2$: two metres of drop for every metre on the map, an angle of $63°$. Walking north-east the slope is $-\tfrac{1.2+1.6}{\sqrt2}=-1.98$, almost the same.
 :::
-::: esempio Che cosa conta di più ¦ What counts more
+::: esempio Produttività marginali ¦ Marginal productivities
 La produzione di un laboratorio è $P=10\,L^{0{,}6}K^{0{,}4}$, con $L$ ore di lavoro e $K$ ore di macchina. Oggi $L=100$ e $K=50$. Conviene aggiungere un'ora di lavoro o una di macchina?
 @ The output of a workshop is $P=10\,L^{0.6}K^{0.4}$, with $L$ hours of labour and $K$ hours of machine. Today $L=100$ and $K=50$. Is it better to add an hour of labour or one of machine?
 **Il valore.** $P=10\cdot15{,}85\cdot4{,}78=758$.
@@ -158,21 +158,21 @@ Due punti di partenza vicini finiscono su cime diverse, e soltanto una è la pi�
 @ Two nearby starting points end on different peaks, and only one is the highest. The gradient looks beneath the feet.
 
 # errori
-::: errore Disegnare il gradiente sulla superficie ¦ Drawing the gradient on the surface
+::: errore Gradiente disegnato sulla superficie ¦ Gradient drawn on the surface
 $\nabla f$ ha due componenti e sta sulla carta, nel piano $(x,y)$. La freccia che sale lungo il pendio, nello spazio, ha tre componenti: $(f_x,f_y,|\nabla f|^2)$.
 @ $\nabla f$ has two components and lies on the map, in the plane $(x,y)$. The arrow climbing along the slope, in space, has three components: $(f_x,f_y,|\nabla f|^2)$.
 :::
-::: errore Usare una direzione senza normalizzarla ¦ Using a direction without normalising it
+::: errore Direzione non normalizzata ¦ Direction not normalised
 Per la pendenza lungo $(3,4)$ si divide per $5$. Con il vettore intero si ottiene un numero cinque volte più grande: è la variazione per un passo lungo $5$.
 @ For the slope along $(3,4)$ we divide by $5$. With the whole vector we get a number five times larger: it is the change for a step of length $5$.
 :::
-::: errore Credere che gradiente nullo significhi cima ¦ Believing that zero gradient means summit
+::: errore Gradiente nullo scambiato per massimo ¦ Zero gradient mistaken for a maximum
 Il gradiente è zero anche in fondo a una valle e nel mezzo di una sella. Per distinguere si guarda la curvatura, e lo faremo nella stazione sull'ottimizzazione.
 @ The gradient is zero also at the bottom of a valley and in the middle of a saddle. To distinguish we look at the curvature, and we shall do so in the station on optimisation.
 :::
 
 # esercizi
-::: esercizio Derivare tenendo ferma una variabile ¦ Differentiating with one variable fixed [base]
+::: esercizio Calcolo di derivate parziali ¦ Computation of partial derivatives [base]
 Calcola $f_x$ e $f_y$ per $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 @ Calculate $f_x$ and $f_y$ for $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 >>> soluzione
@@ -185,7 +185,7 @@ Calcola $f_x$ e $f_y$ per $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 **La terza.** $h_x=\tfrac{2x}{x^2+y^2}$, $h_y=\tfrac{2y}{x^2+y^2}$. Il gradiente punta lontano dall'origine.
 @ **The third.** $h_x=\tfrac{2x}{x^2+y^2}$, $h_y=\tfrac{2y}{x^2+y^2}$. The gradient points away from the origin.
 :::
-::: esercizio Una pendenza obliqua ¦ An oblique slope [base]
+::: esercizio Calcolo di una derivata direzionale ¦ Computation of a directional derivative [base]
 Per $f=x^2y$ nel punto $(2,1)$ trova la pendenza nella direzione $(3,4)$ e la pendenza massima.
 @ For $f=x^2y$ at the point $(2,1)$ find the slope in the direction $(3,4)$ and the greatest slope.
 >>> soluzione
@@ -198,7 +198,7 @@ Per $f=x^2y$ nel punto $(2,1)$ trova la pendenza nella direzione $(3,4)$ e la pe
 **La massima.** $|\nabla f|=4\sqrt2=5{,}66$, a $45°$. La direzione $(3,4)$ è a $8°$ da quella.
 @ **The greatest.** $|\nabla f|=4\sqrt2=5.66$, at $45°$. The direction $(3,4)$ is $8°$ away from it.
 :::
-::: esercizio Leggere una carta ¦ Reading a map [medio]
+::: esercizio Pendenza da una carta a curve di livello ¦ Slope from a contour map [medio]
 Su una carta le curve di livello ogni $20$ metri distano fra loro $50$ metri in un punto e $200$ in un altro. Quanto vale $|\nabla q|$ nei due punti? Un sentiero attraversa le curve del primo punto a $30°$: con quale pendenza sale?
 @ On a map the level curves every $20$ metres are $50$ metres apart at one point and $200$ at another. What is $|\nabla q|$ at the two points? A path crosses the curves at the first point at $30°$: with what slope does it climb?
 >>> soluzione
@@ -211,7 +211,7 @@ Su una carta le curve di livello ogni $20$ metri distano fra loro $50$ metri in 
 **L'uso.** È il motivo dei tornanti: tagliando di sbieco la pendenza si sceglie.
 @ **The use.** It is the reason for hairpin bends: by cutting obliquely we choose the slope.
 :::
-::: esercizio Le due prove nella nebbia ¦ The two trials in the fog [medio]
+::: esercizio Gradiente da due derivate direzionali ¦ Gradient from two directional derivatives [medio]
 In un punto la pendenza è $0{,}2$ nella direzione $(1,0)$ e $0{,}5$ nella direzione $\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2\right)$. Trova il gradiente.
 @ At a point the slope is $0.2$ in the direction $(1,0)$ and $0.5$ in the direction $\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2\right)$. Find the gradient.
 >>> soluzione
@@ -224,7 +224,7 @@ In un punto la pendenza è $0{,}2$ nella direzione $(1,0)$ e $0{,}5$ nella direz
 **La salita migliore.** $|\nabla f|=0{,}545$, a $68°$ dall'est. Bastano due direzioni qualunque, purché diverse e non opposte.
 @ **The best climb.** $|\nabla f|=0.545$, at $68°$ from the east. Any two directions are enough, provided they are different and not opposite.
 :::
-::: esercizio Quando le parziali ingannano ¦ When partial derivatives deceive [avanzato]
+::: esercizio Derivate parziali senza continuità ¦ Partial derivatives without continuity [avanzato]
 Sia $f(x,y)=\tfrac{xy}{x^2+y^2}$ con $f(0,0)=0$. Calcola $f_x(0,0)$ e $f_y(0,0)$, poi guarda $f$ lungo la retta $y=x$. Che cosa si conclude?
 @ Let $f(x,y)=\tfrac{xy}{x^2+y^2}$ with $f(0,0)=0$. Calculate $f_x(0,0)$ and $f_y(0,0)$, then look at $f$ along the line $y=x$. What do we conclude?
 >>> soluzione
@@ -239,7 +239,7 @@ Sia $f(x,y)=\tfrac{xy}{x^2+y^2}$ con $f(0,0)=0$. Calcola $f_x(0,0)$ e $f_y(0,0)$
 :::
 
 # domande
-::: domanda Curve fitte ¦ Close curves
+::: domanda Densità delle curve di livello ¦ Density of contour lines
 Su una mappa di livello le curve sono fitte in $A$ e rade in $B$, con lo stesso intervallo fra le quote. Allora:
 @ On a level map the curves are close together at $A$ and sparse at $B$, with the same interval between heights. Then:
 ( ) La quota in $A$ è maggiore. | La densità delle curve parla di pendenza, e tace sulla quota.
@@ -249,7 +249,7 @@ Su una mappa di livello le curve sono fitte in $A$ e rade in $B$, con lo stesso 
 ( ) In $A$ c'è una cima. | Vicino a una cima liscia le curve si diradano.
 @ At $A$ there is a summit. | Near a smooth summit the curves spread out.
 :::
-::: domanda Camminare in piano ¦ Walking level
+::: domanda Direzione delle curve di livello ¦ Direction of contour lines
 $\nabla f=(0,5)$ in un punto. Per restare alla stessa quota si parte:
 @ $\nabla f=(0,5)$ at a point. To stay at the same height we set off:
 ( ) Verso nord. | È la direzione del gradiente: la salita più ripida.
@@ -259,7 +259,7 @@ $\nabla f=(0,5)$ in un punto. Per restare alla stessa quota si parte:
 (x) Verso est oppure verso ovest. | Le due direzioni perpendicolari al gradiente.
 @ Towards the east or towards the west. | The two directions perpendicular to the gradient.
 :::
-::: domanda Una variabile alla volta ¦ One variable at a time
+::: domanda Significato di una derivata parziale nulla ¦ Meaning of a zero partial derivative
 $f_x(2,3)=0$. Che cosa significa?
 @ $f_x(2,3)=0$. What does it mean?
 (x) Muovendosi da $(2,3)$ parallelamente all'asse $x$, sul momento $f$ resta ferma. | La parziale guarda una direzione sola.

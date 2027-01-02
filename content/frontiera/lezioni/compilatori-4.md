@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sedici posti per duecento nomi
+::: problema Assegnazione dei registri
 Una funzione usa duecento nomi. Il processore ha sedici registri, e li legge in un batter d'occhio; tutto il resto sta in [memoria](unit:memoria-e-cache-1), decine o centinaia di volte più lontano. A chi si danno i sedici posti? Il compilatore risponde in pochi millesimi di secondo, per ogni funzione, e di solito riesce a sistemarli **tutti e duecento**. Come fa?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti registri bastano?
+::: previsione Numero minimo di registri
 Il tratto `c = a + b`, `d = c * a`, `e = d - b`, `f = e + c`, `g = f * d` usa sette nomi. In fondo serve soltanto `g`. Quanti registri bastano perché nessuno finisca in memoria?
 ( ) Sette, uno per nome.
 ( ) Cinque, quante sono le righe.
@@ -69,7 +69,7 @@ $$n^*=\frac{C}{i-m}.$$
 
 **Chi raccoglie.** Un oggetto creato durante l'esecuzione occupa memoria finché qualcuno lo può raggiungere. In molti linguaggi un **raccoglitore** percorre ogni tanto il grafo degli oggetti a partire dai nomi vivi: ciò che ha visitato resta, il resto è libero. È una [visita](unit:grafi-e-alberi-3), e costa in proporzione a ciò che è vivo.
 
-::: approfondimento Il compilatore che compila se stesso
+::: approfondimento Compilatore autocompilante
 Il compilatore di C è scritto in C. Il primo dovette nascere altrove: si scrive a mano un traduttore minimo, con quello si traduce un compilatore un po' più ricco, e da lì in poi ognuno traduce il successivo. Ken Thompson, nel discorso per il premio Turing uscito nel $1984$, ne trasse un avvertimento. Un compilatore modificato può riconoscere quando sta traducendo il programma che controlla le parole d'ordine, e aggiungervi una porta segreta. Può anche riconoscere quando sta traducendo **se stesso**, e aggiungere la modifica alla copia nuova. Il testo del compilatore, a quel punto, può tornare pulito: la porta è soltanto nel programma tradotto, e si tramanda. Oggi si cercano rimedi confrontando compilatori nati da strade diverse, e costruzioni che chiunque possa rifare ottenendo gli stessi byte.
 :::
 
@@ -83,7 +83,7 @@ Il compilatore di C è scritto in C. Il primo dovette nascere altrove: si scrive
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tradurre al volo
+::: esempio Convenienza della traduzione al volo
 Interpretare una riga costa $50$ nanosecondi, eseguirla tradotta $2$, tradurla $24$ microsecondi, cioè $24\,000$ nanosecondi.
 
 **Il punto di pareggio.** $n^*=24\,000/(50-2)=500$ esecuzioni.
@@ -147,21 +147,21 @@ I sette nomi stanno in tre registri, e su mille casi il portiere ne ha usati ogn
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare meno nomi per risparmiare registri
+::: errore Riuso di una variabile per scopi diversi
 Riusare la stessa variabile per tre scopi diversi non aiuta il compilatore, e confonde chi legge. Conta quanti nomi sono vivi insieme, e il compilatore separa da solo le vite diverse di uno stesso nome.
 :::
 
-::: errore Giudicare un traduttore al volo dai primi istanti
+::: errore Misura limitata alla fase iniziale
 Le prime esecuzioni sono interpretate, quelle in mezzo pagano la traduzione, le ultime vanno veloci. Una misura che fa la media di tutte racconta qualcosa che non accade mai.
 :::
 
-::: errore Credere che con un raccoglitore la memoria non si perda
+::: errore Perdite di memoria con un raccoglitore
 Un dizionario che ricorda ogni richiesta ricevuta è raggiungibile, e quindi resta, con tutto ciò che contiene. Il raccoglitore libera ciò che nessuno può raggiungere; dimenticare è compito di chi scrive il programma.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio La notte più affollata [base]
+::: esercizio Massimo di intervalli sovrapposti [base]
 Cinque nomi vivono negli intervalli $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:[5,8)$. Quanti registri servono? Assegnali.
 >>> soluzione
 **La folla.** Fra $2$ e $3$ ci sono $a,b,c$; fra $5$ e $6$ ci sono $c,d,e$. Il massimo è $3$.
@@ -169,7 +169,7 @@ Cinque nomi vivono negli intervalli $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, 
 **L'assegnazione.** $a\to r_1$, $b\to r_2$, $c\to r_3$. A $4$ sono liberi $r_1$ e $r_2$: $d\to r_1$, ed $e\to r_2$.
 :::
 
-::: esercizio Tradurre o interpretare [base]
+::: esercizio Soglia fra interpretazione e traduzione [base]
 Interpretare costa $30$, eseguire il codice tradotto $5$, tradurre $1000$. (a) Trova il pareggio. (b) Una funzione viene chiamata $25$ volte: che cosa conviene? (c) E $400$ volte? Quanto si risparmia?
 >>> soluzione
 **(a)** $1000/(30-5)=40$ esecuzioni. **(b)** Interpretare: $750$ contro $1000+125$.
@@ -177,7 +177,7 @@ Interpretare costa $30$, eseguire il codice tradotto $5$, tradurre $1000$. (a) T
 **(c)** Tradurre: $1000+2000=3000$ contro $12\,000$. Si risparmiano $9000$, tre quarti.
 :::
 
-::: esercizio Quattro in cerchio [medio]
+::: esercizio Interferenze a ciclo e numero di registri [medio]
 Il grafo delle interferenze è un ciclo di quattro nodi, $a\,b\,c\,d$, e ci sono $k=2$ registri. (a) La regola «metti da parte chi ha meno di $k$ vicini» si può applicare? (b) Se si mette da parte $a$ sperando, che cosa succede agli altri? (c) Al ritorno $a$ trova un colore? E se il ciclo avesse cinque nodi?
 >>> soluzione
 **(a)** No: tutti hanno due vicini, e $2$ non è minore di $2$.
@@ -187,7 +187,7 @@ Il grafo delle interferenze è un ciclo di quattro nodi, $a\,b\,c\,d$, e ci sono
 **(c)** $b$ e $d$ hanno lo stesso colore, diverso da $c$: per $a$ ne resta uno, e la speranza era giusta. Con cinque nodi il ciclo è dispari, due colori sono insufficienti, e qualcuno va in memoria.
 :::
 
-::: esercizio Chi resta [medio]
+::: esercizio Oggetti raggiungibili [medio]
 Dai nomi vivi si raggiunge l'oggetto A. A porta a B e C, C porta ad A, D porta a B, E porta a F e F porta a E. (a) Che cosa libera il raccoglitore? (b) Un metodo diverso conta, per ogni oggetto, quanti riferimenti gli arrivano, e lo libera quando sono zero. Quali oggetti libera? (c) Che cosa gli sfugge, e perché?
 >>> soluzione
 **(a)** Si visitano A, B, C. Si liberano D, E, F.
@@ -197,7 +197,7 @@ Dai nomi vivi si raggiunge l'oggetto A. A porta a B e C, C porta ad A, D porta a
 **(c)** E e F si tengono a vicenda: ciascuno ha un riferimento in arrivo, dall'altro. Il conto guarda soltanto i vicini, e per accorgersi di un giro staccato bisogna partire dai nomi vivi. Python usa tutti e due i metodi.
 :::
 
-::: esercizio Un giro che ne vuole tre [avanzato]
+::: esercizio Intervalli circolari e registri [avanzato]
 Un ciclo ha tre punti, $1,2,3$, e dopo il $3$ si torna all'$1$. Il nome $a$ è vivo nel passaggio da $1$ a $2$ e in quello da $2$ a $3$; $b$ da $2$ a $3$ e da $3$ a $1$; $c$ da $3$ a $1$ e da $1$ a $2$. (a) Quanti sono vivi in ogni passaggio? (b) Quanti registri servono, se ogni nome deve restare sempre nello stesso? (c) Perché la dimostrazione degli intervalli qui cade? (d) Con una copia in più, `mov`, bastano due registri?
 >>> soluzione
 **(a)** Da $1$ a $2$: $a,c$. Da $2$ a $3$: $a,b$. Da $3$ a $1$: $b,c$. Sempre due.
@@ -211,21 +211,21 @@ Un ciclo ha tre punti, $1,2,3$, e dopo il $3$ si torna all'$1$. Il nome $a$ è v
 
 ## Hai capito? {#domande}
 
-::: domanda Chi può dividere un registro
+::: domanda Condivisione di un registro
 Quando due nomi possono stare nello stesso registro?
 ( ) Quando compaiono in righe diverse. | Un nome può servire anche in righe in cui non compare.
 (x) Quando in nessun punto servono tutti e due. | Uno parte prima che l'altro arrivi.
 ( ) Quando hanno sempre lo stesso valore. | Basta molto meno, e in quel caso uno dei due è superfluo.
 :::
 
-::: domanda Perché scaldarsi
+::: domanda Ritardo della traduzione
 Un traduttore al volo aspetta che una funzione sia stata eseguita molte volte. Perché non la traduce subito?
 ( ) Perché il processore deve scaldarsi. | È una metafora, e riguarda i conteggi.
 (x) Perché tradurre costa, e molte funzioni girano una volta sola. | Sotto il pareggio si perderebbe tempo.
 ( ) Perché all'inizio la funzione potrebbe essere sbagliata. | La correttezza resta fuori dalla scelta.
 :::
 
-::: domanda Che cosa si libera
+::: domanda Raggiungibilità e utilizzo futuro
 Un oggetto è raggiungibile da un nome vivo, e il programma non lo userà mai più. Che cosa fa il raccoglitore?
 (x) Lo tiene. | Guarda se si può raggiungere, che è una domanda con risposta.
 ( ) Ferma il programma con un avviso. | Tenere troppo è lecito, e costa soltanto spazio.

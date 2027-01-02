@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'uovo e la gallina ¦ The chicken and the egg
+::: problema Dipendenza reciproca di centri e assegnazioni ¦ Mutual dependence of centres and assignments
 Se conoscessi i centri, assegnare i punti sarebbe facile: ognuno al più vicino. Se conoscessi i gruppi, trovare i centri sarebbe facile: basta fare le medie. Mancano entrambi, e le divisioni possibili sono troppe per provarle. Da che parte si comincia?
 @ If you knew the centres, assigning the points would be easy: each to the nearest. If you knew the groups, finding the centres would be easy: it is enough to take the means. Both are missing, and the possible divisions are too many to try. Where do we begin?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ A student halfway must choose. The second part of the lesson lets them belong a little to both.
 
 # esperimento
-::: previsione Duecento partenze ¦ Two hundred starts
+::: previsione Dipendenza dal punto di partenza ¦ Dependence on the starting point
 Tre gruppi ben separati, settantotto punti. Si parte da tre punti estratti a sorte, per duecento volte. Quante volte si arriva alla divisione giusta?
 @ Three well-separated groups, seventy-eight points. We start from three points drawn at random, two hundred times. How many times do we reach the right division?
 ( ) Sempre: i gruppi sono evidenti.
@@ -88,7 +88,7 @@ L'algoritmo si chiama **EM**, da *expectation* e *maximisation*. A ogni giro la 
 @ | groups | of the same width | wide and narrow, large and small |
 | misura di riuscita | inerzia | verosimiglianza |
 @ | measure of success | inertia | likelihood |
-::: approfondimento I granchi di Napoli ¦ The crabs of Naples
+::: approfondimento Weldon, Pearson e i granchi di Napoli ¦ Weldon, Pearson and the Naples crabs
 Nel $1892$ lo zoologo Walter Weldon misurò mille granchi del golfo di Napoli. Una delle proporzioni aveva un istogramma storto, e Weldon si chiese se fossero due razze mescolate. Karl Pearson rispose nel $1894$ separando due campane: gli servì risolvere a mano un'equazione di nono grado. L'algoritmo delle medie fu scritto da Stuart Lloyd ai laboratori Bell nel $1957$, per ridurre a pochi livelli un segnale telefonico, e pubblicato soltanto venticinque anni dopo. Quello delle campane ebbe nome e dimostrazione nel $1977$, da Arthur Dempster, Nan Laird e Donald Rubin.
 @ In $1892$ the zoologist Walter Weldon measured a thousand crabs from the bay of Naples. One of the proportions had a lopsided histogram, and Weldon wondered whether they were two mixed races. Karl Pearson answered in $1894$ by separating two bells: he had to solve by hand an equation of the ninth degree. The algorithm of the means was written by Stuart Lloyd at Bell Labs in $1957$, to reduce a telephone signal to a few levels, and published only twenty-five years later. That of the bells received a name and a proof in $1977$, from Arthur Dempster, Nan Laird and Donald Rubin.
 :::
@@ -103,7 +103,7 @@ con uguaglianza quando $\tfrac{\pi_kN_k}{q_k}$ è lo stesso per tutti i $k$, cio
 @ with equality when $\tfrac{\pi_kN_k}{q_k}$ is the same for all $k$, that is for the memberships of Bayes. The first move brings the right-hand side to touch the left. The second raises the right-hand side by changing $\pi,\mu,s$: the left, which lies above it, rises at least as much. $\square$
 
 # esempi
-::: esempio Un giro alla volta ¦ One round at a time
+::: esempio Esecuzione dell'algoritmo di Lloyd ¦ Execution of Lloyd's algorithm
 Dati $1,2,3,10,11$, centri di partenza $1$ e $2$. Segui l'algoritmo e l'inerzia.
 @ Data $1,2,3,10,11$, starting centres $1$ and $2$. Follow the algorithm and the inertia.
 **Primo giro.** Gruppi $\{1\}$ e $\{2,3,10,11\}$, inerzia $0+0+1+64+81=146$. Centri $1$ e $6{,}5$: inerzia $65$.
@@ -113,7 +113,7 @@ Dati $1,2,3,10,11$, centri di partenza $1$ e $2$. Segui l'algoritmo e l'inerzia.
 **La lettura.** $146$, $65$, $37{,}5$, $2{,}5$: scende a ogni mossa, e al terzo giro nessuno si muove.
 @ **The reading.** $146$, $65$, $37.5$, $2.5$: it falls at every move, and at the third round nobody moves.
 :::
-::: esempio Fermi nel posto sbagliato ¦ Standing still in the wrong place
+::: esempio Minimo locale ¦ Local minimum
 Dati $0,1,10,11,20,21$ e tre centri in $0$, $1$, $15{,}5$. L'algoritmo si muove?
 @ Data $0,1,10,11,20,21$ and three centres at $0$, $1$, $15.5$. Does the algorithm move?
 **I gruppi.** $\{0\}$, $\{1\}$, $\{10,11,20,21\}$, con media $15{,}5$. Tutto è già a posto: inerzia $2(5{,}5^2+4{,}5^2)=101$.
@@ -123,7 +123,7 @@ Dati $0,1,10,11,20,21$ e tre centri in $0$, $1$, $15{,}5$. L'algoritmo si muove?
 **La lettura.** Per arrivarci un centro dovrebbe attraversare il vuoto, e ogni passo piccolo peggiorerebbe le cose.
 @ **The reading.** To get there a centre would have to cross the gap, and every small step would make things worse.
 :::
-::: esempio Cento petali senza nome ¦ A hundred petals without a name
+::: esempio Miscela di due normali sui petali ¦ Mixture of two normals on the petals
 Dalle larghezze di cento petali mescolati il miscuglio trova due campane: quota $50{,}2\%$, media $1{,}327$, larga $0{,}196$; quota $49{,}8\%$, media $2{,}028$, larga $0{,}271$. Che cosa dicono le etichette, tenute nascoste?
 @ From the widths of a hundred mixed petals the mixture finds two bells: share $50.2\%$, mean $1.327$, width $0.196$; share $49.8\%$, mean $2.028$, width $0.271$. What do the labels, kept hidden, say?
 **La verità.** Cinquanta *versicolor* con media $1{,}326$ e deviazione $0{,}196$; cinquanta *virginica* con $2{,}026$ e $0{,}272$.
@@ -167,21 +167,21 @@ La verosimiglianza sale a ogni giro, in fretta all'inizio e poi pianissimo. È i
 @ The likelihood rises at every round, quickly at first and then very slowly. It is the character of EM: near the goal it takes tiny steps, and it pays to be a little patient before declaring that it has arrived.
 
 # errori
-::: errore Partire una volta sola ¦ Starting only once
+::: errore Singola inizializzazione ¦ Single initialisation
 Un risultato fermo sembra definitivo. Senza altre partenze manca ogni indizio che ne esista uno migliore. Molti programmi ne fanno dieci da soli: va verificato.
 @ A result that stands still looks final. Without other starts there is no clue that a better one exists. Many programs do ten on their own: it must be checked.
 :::
-::: errore Lasciare che una campana si stringa su un punto ¦ Letting a bell close on a single point
+::: errore Degenerazione di una componente ¦ Degeneracy of a component
 Se una campana finisce su un solo dato, stringendosi rende la verosimiglianza grande quanto si vuole. Si impone una larghezza minima, o si scarta quella partenza.
 @ If a bell ends up on a single datum, by narrowing it makes the likelihood as large as we like. We impose a minimum width, or discard that start.
 :::
-::: errore Leggere l'appartenenza come certezza sul gruppo ¦ Reading the membership as certainty about the group
+::: errore Appartenenza letta come certezza ¦ Membership read as certainty
 $q=0{,}99$ vuol dire: se i gruppi sono questi due, il dato viene quasi certamente dal primo. Che i gruppi siano proprio due resta un'ipotesi del modello.
 @ $q=0.99$ means: if the groups are these two, the datum almost certainly comes from the first. That there are just two groups remains an assumption of the model.
 :::
 
 # esercizi
-::: esercizio Due giri a mano ¦ Two rounds by hand [base]
+::: esercizio Due iterazioni su cinque dati ¦ Two iterations on five data [base]
 Dati $2,4,6,20,24$, centri di partenza $2$ e $4$. Segui l'algoritmo fino alla fine.
 @ Data $2,4,6,20,24$, starting centres $2$ and $4$. Follow the algorithm to the end.
 >>> soluzione
@@ -191,7 +191,7 @@ Dati $2,4,6,20,24$, centri di partenza $2$ e $4$. Segui l'algoritmo fino alla fi
 **Secondo giro.** Il $4$ e il $6$ sono più vicini al primo: centri $4$ e $22$. **Terzo giro.** Nessun cambio; inerzia $8+8=16$.
 @ **Second round.** The $4$ and the $6$ are nearer to the first: centres $4$ and $22$. **Third round.** No change; inertia $8+8=16$.
 :::
-::: esercizio A chi appartiene ¦ Whom it belongs to [base]
+::: esercizio Probabilità di appartenenza ¦ Membership probability [base]
 Due campane di larghezza $1$ e uguale peso, con medie $0$ e $4$. Trova l'appartenenza alla prima di $x=1$, $x=2$, $x=3$.
 @ Two bells of width $1$ and equal weight, with means $0$ and $4$. Find the membership in the first of $x=1$, $x=2$, $x=3$.
 >>> soluzione
@@ -201,7 +201,7 @@ Due campane di larghezza $1$ e uguale peso, con medie $0$ e $4$. Trova l'apparte
 **Gli altri.** In $2$, a metà, $0{,}5$. In $3$, per simmetria, $0{,}018$.
 @ **The others.** At $2$, halfway, $0.5$. At $3$, by symmetry, $0.018$.
 :::
-::: esercizio La mossa dello spostamento ¦ The moving step [medio]
+::: esercizio Passo di aggiornamento delle medie ¦ Update step of the means [medio]
 Dati $0$, $2$, $4$ con appartenenze alla prima campana $1$, $\tfrac12$, $0$. Trova pesi, medie e varianze nuove delle due campane.
 @ Data $0$, $2$, $4$ with memberships in the first bell $1$, $\tfrac12$, $0$. Find the new weights, means and variances of the two bells.
 >>> soluzione
@@ -211,7 +211,7 @@ Dati $0$, $2$, $4$ con appartenenze alla prima campana $1$, $\tfrac12$, $0$. Tro
 **La seconda**, per simmetria: peso $\tfrac12$, media $3{,}333$, varianza $0{,}889$.
 @ **The second**, by symmetry: weight $\tfrac12$, mean $3.333$, variance $0.889$.
 :::
-::: esercizio Seminare lontano ¦ Sowing far apart [medio]
+::: esercizio Inizializzazione $k$-means++ ¦ $k$-means++ initialisation [medio]
 Punti $0$, $1$, $10$, $11$. Il primo centro è $0$. Con la semina proporzionale al quadrato della distanza, qual è la probabilità che il secondo sia $10$ o $11$? E scegliendo a caso fra gli altri tre?
 @ Points $0$, $1$, $10$, $11$. The first centre is $0$. With sowing proportional to the squared distance, what is the probability that the second is $10$ or $11$? And choosing at random among the other three?
 >>> soluzione
@@ -221,7 +221,7 @@ Punti $0$, $1$, $10$, $11$. Il primo centro è $0$. Con la semina proporzionale 
 **A caso.** $\tfrac23$. Con molti gruppi la differenza cresce, perché servono molte scelte fortunate di fila.
 @ **At random.** $\tfrac23$. With many groups the difference grows, because many lucky choices in a row are needed.
 :::
-::: esercizio Dalle campane alle medie ¦ From the bells to the means [avanzato]
+::: esercizio Algoritmo delle $k$ medie come limite della miscela ¦ $k$-means as the limit of the mixture [avanzato]
 Due campane hanno pesi $\pi_1,\pi_2$ e la stessa larghezza $s$. Scrivi l'appartenenza di $x$ alla prima come funzione logistica, e mostra che per $s\to0$ diventa $1$ se $x$ è più vicino a $\mu_1$. Che ruolo hanno i pesi, al limite?
 @ Two bells have weights $\pi_1,\pi_2$ and the same width $s$. Write the membership of $x$ in the first as a logistic function, and show that for $s\to0$ it becomes $1$ if $x$ is nearer to $\mu_1$. What role do the weights have, in the limit?
 >>> soluzione
@@ -236,7 +236,7 @@ Due campane hanno pesi $\pi_1,\pi_2$ e la stessa larghezza $s$. Scrivi l'apparte
 :::
 
 # domande
-::: domanda Un'inerzia che sale ¦ An inertia that rises
+::: domanda Aumento dell'inerzia e correttezza ¦ Increase of the inertia and correctness
 Il tuo programma stampa l'inerzia dopo ogni mossa: $120$, $95$, $97$, $90$. Che cosa ne pensi?
 @ Your program prints the inertia after every move: $120$, $95$, $97$, $90$. What do you think?
 ( ) Va bene: alla fine è scesa. | Ogni singola mossa ha una garanzia, e una l'ha violata.
@@ -246,7 +246,7 @@ Il tuo programma stampa l'inerzia dopo ogni mossa: $120$, $95$, $97$, $90$. Che 
 (x) C'è un errore nel programma. | Nessuna delle due mosse può alzare l'inerzia. È un controllo gratuito.
 @ There is an error in the program. | Neither of the two moves can raise the inertia. It is a free check.
 :::
-::: domanda Due partenze, due risultati ¦ Two starts, two results
+::: domanda Soluzioni diverse con inerzia simile ¦ Different solutions with similar inertia
 Due partenze danno inerzie $100$ e $103$ con gruppi molto diversi. Che cosa concludi?
 @ Two starts give inertias $100$ and $103$ with very different groups. What do you conclude?
 ( ) Che il metodo ha un difetto di programmazione. | Fermarsi in minimi diversi fa parte della sua natura.
@@ -256,7 +256,7 @@ Due partenze danno inerzie $100$ e $103$ con gruppi molto diversi. Che cosa conc
 (x) Che i dati non fissano bene i gruppi. | Due risposte quasi equivalenti e diverse sono un avvertimento sulla struttura.
 @ That the data do not pin the groups down well. | Two almost equivalent and different answers are a warning about the structure.
 :::
-::: domanda Gruppi di larghezza diversa ¦ Groups of different width
+::: domanda Gruppi di ampiezza diversa ¦ Clusters of different width
 Un gruppo grande e largo sta accanto a uno piccolo e stretto. Quale metodo li distingue meglio?
 @ A large wide group stands next to a small narrow one. Which method tells them apart better?
 ( ) Nessuno: serve sapere i nomi. | I petali mostrano il contrario.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A digit in twenty numbers
+::: problema Compression of a handwritten digit
 A handwritten digit is a grid of eight by eight squares, so a point in a space with sixty-four dimensions. Almost all that space is empty: a grid of random shades resembles no digit. How many numbers are really needed to describe one?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Recognising with ten numbers
+::: previsione Classification with few components
 The nearest-neighbour method, using all $64$ squares, recognises $193$ digits out of $200$. If we give the method only the first ten doses of every digit, how many does it recognise?
 ( ) About $30$, because one sixth of the numbers is left.
 ( ) About $100$.
@@ -81,7 +81,7 @@ The pictures found on three hundred digits rebuild almost equally well two hundr
 
 **How many at most.** The components with variance are at most $\min(p,\,n-1)$. For the digits seven eigenvalues are zero: there are squares that are always white.
 
-::: approfondimento Faces made of faces
+::: approfondimento Eigenfaces
 In $1987$ Lawrence Sirovich and Michael Kirby showed that about forty numbers are enough to rebuild well the photograph of a face; four years later Matthew Turk and Alex Pentland used those doses to recognise people. The basic pictures looked like ghosts, and were called *eigenfaces*. The method soon showed an instructive flaw: the first components described the **light**, from the right or from the left, more than the identity. The largest variance was the one that mattered least.
 :::
 
@@ -95,7 +95,7 @@ In $1987$ Lawrence Sirovich and Michael Kirby showed that about forty numbers ar
 
 ## Worked examples {#esempi}
 
-::: esempio Three measurements, two axes
+::: esempio Orthogonality and preserved variance
 A cloud in three dimensions has eigenvalues $5$, $2$, $0.2$. How much variance does the best plane keep, and how much is the mean error when rebuilding?
 
 **The share.** $\tfrac7{7.2}\approx 97.2\%$.
@@ -105,7 +105,7 @@ A cloud in three dimensions has eigenvalues $5$, $2$, $0.2$. How much variance d
 **The reading.** The cloud is almost a sheet. The third axis is its thickness.
 :::
 
-::: esempio How much is saved
+::: esempio Memory saving
 Ten thousand digits of $64$ numbers. How many numbers are written with twenty components? How much do the pictures weigh?
 
 **Before.** $640\,000$.
@@ -115,7 +115,7 @@ Ten thousand digits of $64$ numbers. How many numbers are written with twenty co
 **The reading.** With a hundred digits there would still be a saving, and a smaller one: $3344$ numbers instead of $6400$. The pictures are paid for once.
 :::
 
-::: esempio Finding the intruder
+::: esempio Anomaly detection
 How can a reconstruction help to discover that an image is **not** a digit?
 
 **The idea.** The pictures are made for digits. A true digit comes back almost the same, with an error of about $2$ per square using twenty doses.
@@ -166,21 +166,21 @@ The four measurements are born from two hidden numbers plus a little noise. The 
 
 ## Common mistakes {#errori}
 
-::: errore Finding the components on the test data too
+::: errore Components computed on the test data as well
 The axes are learned. If they are calculated on all the data, the test has partly been seen already. They are calculated on the learning data, and applied to the others.
 :::
 
-::: errore Believing that uncorrelated means independent
+::: errore Uncorrelatedness and independence
 Points on a circle have uncorrelated components, and each determines the other up to sign. Principal components see only straight-line relations.
 :::
 
-::: errore Mistaking compression for meaning
+::: errore Compression confused with meaning
 Ten doses rebuild the digit well. The third dose, alone, may correspond to nothing we can name.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading the eigenvalues [base]
+::: esercizio Shares of variance from the eigenvalues [base]
 The eigenvalues are $6$, $3$, $0.6$, $0.3$, $0.1$. Find the share of variance of each, that kept with two components and the mean squared error of the reconstruction.
 >>> soluzione
 **The shares.** The sum is $10$: $60\%$, $30\%$, $6\%$, $3\%$, $1\%$.
@@ -188,7 +188,7 @@ The eigenvalues are $6$, $3$, $0.6$, $0.3$, $0.1$. Find the share of variance of
 **With two.** $90\%$, error $0.6+0.3+0.1=1$.
 :::
 
-::: esercizio Doses and back [base]
+::: esercizio Projection and reconstruction [base]
 Mean $(2,1,0)$, axes $u_1=\tfrac13(2,2,1)$ and $u_2=\tfrac13(-2,1,2)$. Find the doses of $(5,4,3)$ and the reconstruction with two axes. How large is the error?
 >>> soluzione
 **The doses.** The centred point is $(3,3,3)$: $t_1=\tfrac{6+6+3}3=5$, $t_2=\tfrac{-6+3+6}3=1$.
@@ -198,7 +198,7 @@ Mean $(2,1,0)$, axes $u_1=\tfrac13(2,2,1)$ and $u_2=\tfrac13(-2,1,2)$. Find the 
 **The error.** $27-25-1=1$, the square of the third dose.
 :::
 
-::: esercizio More measurements than data [medio]
+::: esercizio Maximum number of components [medio]
 Ten patients with twenty thousand genes each. How many components can have variance? How do we find them without building a table of four hundred million numbers?
 >>> soluzione
 **How many.** Ten centred points lie in a space of dimension $9$.
@@ -206,7 +206,7 @@ Ten patients with twenty thousand genes each. How many components can have varia
 **How.** We use $XX^{\mathsf T}$, which is $10\times10$. If $XX^{\mathsf T}a=\mu a$, then $X^{\mathsf T}X(X^{\mathsf T}a)=\mu(X^{\mathsf T}a)$: the axes are the vectors $X^{\mathsf T}a$, brought to length one. It is the kernel trick.
 :::
 
-::: esercizio How many rounds [medio]
+::: esercizio Convergence of the power method [medio]
 In the power method the eigenvalues are $10$ and $9$. How many rounds are needed for the wrong part to shrink a thousand times? And with $10$ and $2$?
 >>> soluzione
 **Close.** $0.9^m<10^{-3}$: $m\ge\tfrac{6.908}{0.1054}\approx 65.6$, sixty-six rounds.
@@ -214,7 +214,7 @@ In the power method the eigenvalues are $10$ and $9$. How many rounds are needed
 **Far apart.** $0.2^m<10^{-3}$: $m\ge4.3$, five rounds.
 :::
 
-::: esercizio The noise in the components [avanzato]
+::: esercizio Signal and noise in the eigenvalues [avanzato]
 The data are $x=As+e$: a signal $s$ of dimension $q$ with identity covariance, and noise $e$ of variance $\tau^2$ equal in every measurement, independent of the signal. Find the eigenvalues of the covariance of $x$. When do the first $q$ components find the space of the signal? What changes if one measurement is much noisier than the others?
 >>> soluzione
 **The covariance.** $AA^{\mathsf T}+\tau^2I$: the eigenvectors are those of $AA^{\mathsf T}$, the eigenvalues $\mu_k+\tau^2$ for the first $q$ and $\tau^2$ for the others.
@@ -226,21 +226,21 @@ The data are $x=As+e$: a signal $s$ of dimension $q$ with identity covariance, a
 
 ## Did you get it? {#domande}
 
-::: domanda One more dose
+::: domanda Stability of the components already computed
 Going from ten to eleven doses, what happens to the first ten?
 (x) They stay the same. | The axes are perpendicular: every dose is calculated without the others.
 ( ) They decrease, to make room for the new one. | The eleventh adds a correction, and leaves the rest as it was.
 ( ) They are all recalculated. | It would happen with overlapping pictures, as in a regression with correlated columns.
 :::
 
-::: domanda A photograph of a cat
+::: domanda Reconstruction of an extraneous datum
 You reduce the photo of a cat to $8\times8$ and rebuild it with the twenty pictures of the digits. What do you get?
 ( ) An error message. | The doses can be calculated for any grid of sixty-four numbers.
 ( ) The cat, slightly blurred. | The pictures were chosen for digits, and the space of cats is another.
 (x) A sort of confused digit, with a high error. | It is the projection of the cat on the space of digits.
 :::
 
-::: domanda Why few numbers are enough
+::: domanda Redundancy of the measurements
 Twenty doses keep $90\%$ of the variance of the digits. What does it reveal about the sixty-four squares?
 (x) That they are strongly tied to each other: neighbouring squares darken together. | The covariances let us tell many of them with few numbers.
 ( ) That there are only ten digits. | Ten classes, written in ever different ways: the doses tell that too.

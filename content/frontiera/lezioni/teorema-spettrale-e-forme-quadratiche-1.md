@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Fermi, ma dove?
+::: problema Natura di un punto stazionario
 Un escursionista nella nebbia sente che il terreno sotto i piedi è orizzontale. Potrebbe essere in cima a una collina, in fondo a una valle, oppure su un valico, dove si sale da due parti e si scende dalle altre due. La pendenza è nulla in tutti e tre i casi. Quale informazione permette di distinguerli?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due numeri positivi bastano?
+::: previsione Coefficienti positivi e punto di sella
 La superficie $z=x^2+4xy+y^2$ sale lungo l'asse $x$ e sale lungo l'asse $y$. Nell'origine c'è il fondo di una valle?
 ( ) Sì, perché sale in entrambe le direzioni principali.
 ( ) Sì, perché tutti i coefficienti sono positivi.
@@ -82,7 +82,7 @@ La simmetria della matrice è una scelta di comodo e ha conseguenze profonde. Il
 
 Il collegamento con l'escursionista passa per le derivate. Vicino a un **punto stazionario** di una funzione $f(x,y)$, dove le due derivate parziali sono zero, spostandosi di $(h,k)$ la quota varia di circa $\tfrac12\left(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2\right)$. La matrice delle derivate seconde, detta **hessiana**, è simmetrica, e la forma quadratica che le corrisponde decide se il punto è un minimo, un massimo o una sella.
 
-::: approfondimento Selle ovunque, quando le variabili sono tante
+::: approfondimento Punti di sella in dimensione elevata
 Una funzione di due variabili ha valli, colline e selle in proporzioni simili. Con mille variabili un punto stazionario è un minimo soltanto se la superficie sale in mille direzioni perpendicolari. Se il segno di ciascuna fosse deciso lanciando una moneta, la probabilità sarebbe $2^{-1000}$: quasi tutti i punti fermi sarebbero selle. I problemi reali hanno più struttura di una moneta, e l'indicazione resta valida. Chi addestra una rete neurale, scendendo lungo la pendenza in uno spazio con milioni di dimensioni, rallenta di solito vicino a selle, e ne esce seguendo la direzione in cui la curvatura è negativa.
 :::
 
@@ -104,7 +104,7 @@ Si verifica sviluppando il quadrato: il termine $\tfrac{b^2}{a}y^2$ che compare 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Riconoscere tre superfici
+::: esempio Classificazione di tre forme quadratiche
 Classificare $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
 
 **La prima.** $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, $\det=5>0$, $a=2>0$: valle.
@@ -114,7 +114,7 @@ Classificare $q_1=2x^2+2xy+3y^2$, $q_2=-x^2+4xy-5y^2$, $q_3=x^2-6xy+9y^2$.
 **La terza.** $A=\begin{pmatrix}1&-3\\-3&9\end{pmatrix}$, $\det=0$: canale. Infatti $q_3=(x-3y)^2$, nulla sulla retta $x=3y$.
 :::
 
-::: esempio Il costo più basso
+::: esempio Minimo di un costo quadratico
 Il costo di produzione, in migliaia di euro, è $f(x,y)=x^2+xy+y^2-9x-6y+30$, con $x$ e $y$ quantità di due materie prime. Dove è minimo?
 
 **Il punto stazionario.** $2x+y-9=0$ e $x+2y-6=0$: $x=4$, $y=1$.
@@ -124,7 +124,7 @@ Il costo di produzione, in migliaia di euro, è $f(x,y)=x^2+xy+y^2-9x-6y+30$, co
 **Il valore.** $16+4+1-36-6+30=9$: novemila euro. Poiché $f$ è di secondo grado l'approssimazione è esatta, e la valle ha un fondo solo: il minimo è assoluto.
 :::
 
-::: esempio Una pila di mattoni in equilibrio
+::: esempio Stabilità di una struttura
 L'energia di una struttura con due snodi, vicino alla posizione verticale, è $E=\tfrac12\left(3u^2-4uv+kv^2\right)$, dove $u$ e $v$ sono piccoli spostamenti e $k$ la rigidità di una molla. Per quali $k$ la posizione è stabile?
 
 **La richiesta.** La posizione è stabile se ogni spostamento fa crescere l'energia, cioè se la forma è definita positiva.
@@ -136,21 +136,21 @@ L'energia di una struttura con due snodi, vicino alla posizione verticale, è $E
 
 ## Gli errori tipici {#errori}
 
-::: errore Mettere nella matrice il coefficiente intero di $xy$
+::: errore Coefficiente misto non dimezzato
 In $3x^2+8xy+y^2$ il numero fuori dalla diagonale è $4$. Il coefficiente $8$ si divide fra i due posti, perché $xy$ e $yx$ si sommano.
 :::
 
-::: errore Giudicare dai segni dei coefficienti
+::: errore Segno della forma dai coefficienti
 $x^2+4xy+y^2$ ha tutti i coefficienti positivi ed è una sella; $5x^2-4xy+y^2$ ne ha uno negativo ed è una valle, con determinante $5-4=1$.
 :::
 
-::: errore Decidere quando il determinante dell'hessiana è zero
+::: errore Hessiana degenere
 In quel caso il secondo grado tace lungo una direzione, e decidono i termini successivi. $x^2+y^4$ ha un minimo nell'origine, $x^2-y^4$ una specie di sella, e le due hessiane sono uguali.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla formula alla matrice [base]
+::: esercizio Matrice di una forma quadratica [base]
 Scrivi la matrice di $q=4x^2-10xy+7y^2$ e classificala.
 >>> soluzione
 **La matrice.** $\begin{pmatrix}4&-5\\-5&7\end{pmatrix}$.
@@ -158,7 +158,7 @@ Scrivi la matrice di $q=4x^2-10xy+7y^2$ e classificala.
 **Il determinante.** $28-25=3>0$, e $4>0$: definita positiva, una valle.
 :::
 
-::: esercizio Tre variabili [base]
+::: esercizio Forma quadratica in tre variabili [base]
 Scrivi la matrice di $q=x^2+2y^2+3z^2+4xy-2yz$.
 >>> soluzione
 **La diagonale.** $1,2,3$.
@@ -168,7 +168,7 @@ Scrivi la matrice di $q=x^2+2y^2+3z^2+4xy-2yz$.
 **La matrice.** $\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
 :::
 
-::: esercizio Punti stazionari di una funzione [medio]
+::: esercizio Punti stazionari di una cubica [medio]
 Trova e classifica i punti stazionari di $f(x,y)=x^3-3x+y^2$.
 >>> soluzione
 **I punti.** $3x^2-3=0$ e $2y=0$: $(1,0)$ e $(-1,0)$.
@@ -178,7 +178,7 @@ Trova e classifica i punti stazionari di $f(x,y)=x^3-3x+y^2$.
 **La classificazione.** In $(1,0)$ è $\begin{pmatrix}6&0\\0&2\end{pmatrix}$: minimo, con $f=-2$. In $(-1,0)$ è $\begin{pmatrix}-6&0\\0&2\end{pmatrix}$: sella.
 :::
 
-::: esercizio Completare il quadrato [medio]
+::: esercizio Completamento del quadrato [medio]
 Scrivi $q=2x^2+8xy+5y^2$ come somma di quadrati con coefficienti, classificala e trova un punto in cui è negativa.
 >>> soluzione
 **Il quadrato.** $2(x+2y)^2=2x^2+8xy+8y^2$, quindi $q=2(x+2y)^2-3y^2$.
@@ -188,7 +188,7 @@ Scrivi $q=2x^2+8xy+5y^2$ come somma di quadrati con coefficienti, classificala e
 **Il punto.** Si annulla il primo quadrato con $y=1$, $x=-2$: $q=8-16+5=-3$.
 :::
 
-::: esercizio Una matrice sempre buona [avanzato]
+::: esercizio Semidefinitezza di $B^{\mathsf T}B$ [avanzato]
 Sia $B$ una matrice qualsiasi $m\times n$. Dimostra che $B^{\mathsf T}B$ è simmetrica e semidefinita positiva, e trova quando è definita positiva.
 >>> soluzione
 **La simmetria.** $(B^{\mathsf T}B)^{\mathsf T}=B^{\mathsf T}(B^{\mathsf T})^{\mathsf T}=B^{\mathsf T}B$.
@@ -202,21 +202,21 @@ Sia $B$ una matrice qualsiasi $m\times n$. Dimostra che $B^{\mathsf T}B$ è simm
 
 ## Hai capito? {#domande}
 
-::: domanda Una forma dalle sue linee di livello
+::: domanda Forma quadratica dalle curve di livello
 Le linee di livello di una forma quadratica sono iperboli. Che cosa si sa del determinante?
 ( ) È positivo. | Con determinante positivo le linee sono ellissi.
 (x) È negativo. | Le iperboli appartengono alle selle, cioè alle forme indefinite.
 ( ) È nullo. | In quel caso le linee sarebbero rette parallele.
 :::
 
-::: domanda Due controlli
+::: domanda Insufficienza dei valori sugli assi
 Un tecnico verifica che $q(1,0)>0$ e $q(0,1)>0$ e conclude che la forma è definita positiva. Ha ragione?
 ( ) Sì, perché $(1,0)$ e $(0,1)$ sono una base. | La forma contiene i quadrati, e il valore su una combinazione dipende anche dal termine misto.
 (x) No, manca il controllo sul termine misto. | Serve anche $ac-b^2>0$. Con $b$ grande la forma scende lungo una diagonale.
 ( ) No, perché servono infiniti controlli. | Due numeri bastano, purché siano $a$ e il determinante.
 :::
 
-::: domanda La collina e la valle
+::: domanda Traccia e determinante di una forma negativa
 $A$ è una matrice $2\times 2$ definita negativa. Che cosa si può dire di $\det A$?
 ( ) È negativo. | Un determinante negativo indica una sella.
 (x) È positivo. | Per $2\times 2$ cambiare segno ad $A$ moltiplica il determinante per $(-1)^2=1$, e $-A$ è definita positiva.

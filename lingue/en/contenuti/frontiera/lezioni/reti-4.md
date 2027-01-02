@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The network that slowed down eight hundredfold
+::: problema Congestion collapse of 1986
 In October 1986 the connection between the Lawrence Berkeley Laboratory and the University of Berkeley, less than four hundred metres apart, went from $32\,000$ bits per second to $40$. The lines worked, the computers were on, and everybody was sending. This was precisely the fault: each, seeing the acknowledgements delayed, resent faster. How can millions of machines, ignorant of one another's existence, be persuaded to share the lines in reasonable parts?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Unequal starts
+::: previsione Convergence of two windows
 Two transfers share a channel that holds $30$ packets in flight. The first starts with a window of $2$, the second of $20$. Both add one per round, and halve together when the sum exceeds $30$. What will the windows be like after many rounds?
 ( ) The second always stays ten times larger.
 ( ) The second keeps an advantage of $18$ packets.
@@ -83,7 +83,7 @@ Two facts can be read from the formula. To go ten times faster losses must be a 
 
 Four round trips before seeing the first byte. With a server at $20$ ms they are $80$ ms, with one across the ocean almost half a second. This is why much visited sites keep copies of their pages in hundreds of cities, and recent protocols merge the second and third step into one.
 
-::: approfondimento A rule nobody imposed
+::: approfondimento Van Jacobson and congestion control
 Van Jacobson worked in Berkeley when the network collapsed, and with Michael Karels he looked for the cause for two years. The article of 1988 starts from a principle taken from physics: in a steady state a new packet must enter only when an old one leaves, as in a fluid in equilibrium. The collapse happened because the principle was violated in three places: at the start, in the estimate of the timeout, and when the capacity changed. The three corrections were a few lines of code each, distributed free of charge. Whoever installed them saw their own connection improve, and so the rest of the world adopted them without anybody having the power to impose them. The following year Dah-Ming Chiu and Raj Jain published the proof, with the drawing above, that "increasing by adding and decreasing by dividing" leads to equal shares.
 :::
 
@@ -97,7 +97,7 @@ Van Jacobson worked in Berkeley when the network collapsed, and with Michael Kar
 
 ## Worked examples {#esempi}
 
-::: esempio A two-megabyte page
+::: esempio Download time of a page
 The line carries $100$ Mbit/s, the round trip lasts $50$ ms, the window starts from $10$ packets of $1460$ bytes. How long do we wait for a $2$ MB page, counting the three initial rounds before the request?
 
 **The data in flight.** $10^8\cdot0.05/8=625$ kB, that is $428$ packets.
@@ -107,7 +107,7 @@ The line carries $100$ Mbit/s, the round trip lasts $50$ ms, the window starts f
 **The time.** About $3+6+2=11$ rounds, a little more than half a second. At full rate the $2$ MB would pass in $0.16$ seconds: two thirds of the time go into warming up the engines.
 :::
 
-::: esempio How much one loss in a thousand weighs
+::: esempio Effect of losses on throughput
 Packets of $1460$ bytes, $R=100$ ms, $p=0.001$. What rate does the formula give? And with $p=10^{-5}$?
 
 **The first.** $\sqrt{1500}\approx38.7$ packets per round, $387$ per second: $4.5$ Mbit/s, whatever the line.
@@ -156,21 +156,21 @@ Only the first rule leads to half each. In the second part the mean window obser
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that every loss is a fault
+::: errore Loss interpreted as a fault
 In this rule losses are the **signal**: one grows until something falls, to discover how much the road can hold. A network without any loss is usually a little used network.
 :::
 
-::: errore Opening many connections to get more
+::: errore Parallel connections and fairness
 If every transfer gets an equal share, whoever opens ten takes ten shares. It works, at the expense of others. The shares are equal per connection, and whoever speaks of fairness should say among whom: connections, people, homes.
 :::
 
-::: errore Buying more speed for pages slow to open
+::: errore Bandwidth bought against latency
 A small page spends its time in round trips. Doubling the megabits leaves it almost the same; halving the distance from the server halves the wait.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The sawtooth [base]
+::: esercizio Period of the sawtooth [base]
 A single transfer, a channel of $40$ packets. The window halves when it exceeds $40$. Between which values does it swing in the steady state? How many rounds pass between two losses? What share of the channel does it use on average?
 >>> soluzione
 **The values.** From about $20.5$ to $41$.
@@ -180,7 +180,7 @@ A single transfer, a channel of $40$ packets. The window halves when it exceeds 
 **The share.** The mean is about $30$ out of $40$: three quarters.
 :::
 
-::: esercizio Counting the journeys [base]
+::: esercizio Round trips in loading a page [base]
 A small page requires four round trips. How long do we wait with a server at $15$ ms of round trip and with one at $180$? And if the DNS answer is already in memory, and the TCP and TLS steps are merged?
 >>> soluzione
 **Four rounds.** $60$ ms and $720$ ms.
@@ -188,7 +188,7 @@ A small page requires four round trips. How long do we wait with a server at $15
 **Two rounds.** $30$ ms and $360$ ms: the double step of greeting and request remains.
 :::
 
-::: esercizio Three transfers [medio]
+::: esercizio Evolution of three windows [medio]
 Three transfers start with windows $3$, $9$, $27$, grow by one per round and halve together. What are the differences after four losses? If the channel holds $60$ packets, to which values do the windows tend when the channel is full?
 >>> soluzione
 **The differences.** From $6$ and $18$ to $\tfrac6{16}=0.375$ and $\tfrac{18}{16}=1.125$.
@@ -196,7 +196,7 @@ Three transfers start with windows $3$, $9$, $27$, grow by one per round and hal
 **The values.** Equal and with sum $60$: $20$ each.
 :::
 
-::: esercizio Far and near [medio]
+::: esercizio Sharing between different latencies [medio]
 Two transfers meet the same losses, $p=0.0005$, with packets of $1460$ bytes. The first has $R=20$ ms, the second $R=200$ ms. What rates do the formulas give? How can they be made equal without touching the network?
 >>> soluzione
 **The mean window.** $\sqrt{1.5/0.0005}=\sqrt{3000}\approx54.8$ packets, the same for both.
@@ -206,7 +206,7 @@ Two transfers meet the same losses, $p=0.0005$, with packets of $1460$ bytes. Th
 **The remedy.** A growth measured in seconds, in place of rounds: it is the idea of Cubic. Or a copy of the data closer by.
 :::
 
-::: esercizio Different slopes [avanzato]
+::: esercizio Sharing between different increments [avanzato]
 The first transfer adds $1$ at every round, the second $a$; they halve together when the sum exceeds $C$. Prove that the windows, counted right after every halving, converge, and find in what proportion they share the channel. What follows for two TCPs with round-trip times $R$ and $2R$?
 >>> soluzione
 **A quantity that halves.** Let $e=y-a\,x$. In the growth $(y+a)-a(x+1)=e$; in the halving $e\to\tfrac e2$. Hence $e\to0$, that is $y\to a\,x$.
@@ -218,21 +218,21 @@ The first transfer adds $1$ at every round, the second $a$; they halve together 
 
 ## Did you get it? {#domande}
 
-::: domanda What a loss says
+::: domanda Information gained from a loss
 A transfer well under way loses a packet. What does the classic rule deduce?
 (x) That somewhere a node is full, and it pays to slow down. | It halves the window and starts climbing again.
 ( ) That the line is broken. | It would wait for the timeout several times before thinking so.
 ( ) That it must resend faster to catch up. | It is what made the network collapse in 1986.
 :::
 
-::: domanda Why the shares even out
+::: domanda Phase responsible for fairness
 Which of the two phases brings the windows of two transfers closer?
 ( ) Neither: the network decides. | The network merely throws packets away.
 (x) The halving. | Whoever has more loses more.
 ( ) The growth. | It adds one to both, and the difference stays.
 :::
 
-::: domanda A slow page
+::: domanda Measures for a slow page
 A light site, with a distant server, takes half a second to open. What helps most?
 (x) A copy of the page in a nearby city. | It shortens every round trip.
 ( ) A more powerful computer. | It is waiting, and the other would wait too.

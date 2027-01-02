@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Le classi del Titanic
+::: problema Indipendenza fra classe e sopravvivenza
 Nel naufragio del Titanic si salvarono $203$ passeggeri di prima classe su $325$, $118$ di seconda su $285$, $178$ di terza su $706$, e $212$ membri dell'equipaggio su $885$. In tutto $711$ su $2201$, il $32\%$. Differenze così possono uscire per caso, se la classe non contava?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Le stesse quote, più persone
+::: previsione Statistica chi quadro e numerosità
 Una cura funziona in $30$ pazienti su $50$, un'altra in $18$ su $50$. In uno studio più grande $300$ su $500$ e $180$ su $500$. Le quote sono identiche. Che cosa fa la distanza $\chi^2$?
 ( ) Resta uguale: contano le quote.
 (x) Diventa dieci volte più grande.
@@ -76,7 +76,7 @@ La stessa somma confronta i conteggi con una legge dichiarata in anticipo: è il
 
 Valori oltre i quali il chi quadro è significativo al $5\%$: $3{,}84$ con un grado, $5{,}99$ con due, $7{,}81$ con tre, $11{,}07$ con cinque.
 
-::: approfondimento Piselli troppo perfetti
+::: approfondimento Dati di Mendel
 In uno dei suoi incroci Gregor Mendel contò $315$ piselli lisci e gialli, $108$ lisci e verdi, $101$ rugosi e gialli, $32$ rugosi e verdi. La sua teoria prevedeva $9:3:3:1$, e la distanza è $0{,}47$ con tre gradi: un accordo splendido. Nel $1936$ Ronald Fisher sommò le distanze di tutti gli esperimenti di Mendel e trovò circa $42$ con $84$ gradi di libertà. Dati genuini danno di solito una distanza vicina al numero dei gradi; un accordo così buono capita meno di una volta su diecimila. Forse un assistente sapeva che cosa ci si aspettava, forse gli esperimenti si fermavano quando i conti tornavano. La discussione dura da allora. La teoria di Mendel è giusta, e i suoi numeri sono un po' troppo belli.
 :::
 
@@ -92,7 +92,7 @@ il quadrato di una binomiale standardizzata. Per il teorema limite centrale $Z$ 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il mais di Darwin
+::: esempio Dati di Darwin sul mais
 Darwin coltivò quindici coppie di piantine di mais nello stesso vaso: una nata da incrocio, una da autofecondazione. Le differenze di altezza, in pollici, hanno media $2{,}62$ e deviazione $4{,}72$; tredici su quindici sono positive. L'incrocio dà piante più alte?
 
 **Il test.** Sono coppie: Student sulle differenze. $t=\tfrac{2{,}62}{4{,}72/\sqrt{15}}\approx 2{,}15$ con $14$ gradi, $p\approx 0{,}050$.
@@ -102,7 +102,7 @@ Darwin coltivò quindici coppie di piantine di mais nello stesso vaso: una nata 
 **La lettura.** I due test danno pesi diversi alle due coppie in cui la pianta autofecondata è molto più alta. Il primo le sente in pieno, il secondo conta due segni meno. Quale usare si decide prima, pensando a quanto sono plausibili valori lontani.
 :::
 
-::: esempio Coppie o gruppi?
+::: esempio Dati accoppiati e dati indipendenti
 Quattro situazioni: (a) pressione di venti persone prima e dopo una cura; (b) stipendi di trenta tecnici e quaranta impiegati; (c) voti di due correttori sugli stessi compiti; (d) durata di pile di due marche. Quale test per ognuna?
 
 **Coppie.** (a) e (c): ogni numero del primo gruppo ha un compagno naturale nel secondo.
@@ -141,21 +141,21 @@ Per ogni classe si leggono i salvati visti, quelli attesi e il contributo della 
 
 ## Gli errori tipici {#errori}
 
-::: errore Mettere percentuali nella tabella
+::: errore Percentuali al posto dei conteggi
 Il chi quadro lavora sui conteggi. Con percentuali al loro posto si finge di avere sempre cento osservazioni, e il risultato perde significato.
 :::
 
-::: errore Contare la stessa persona due volte
+::: errore Unità conteggiata più volte
 Ogni unità deve stare in una casella sola. Se venti persone assaggiano entrambe le bibite, quaranta risposte in tabella violano l'indipendenza: si lavora sulle coppie.
 :::
 
-::: errore Leggere una causa in una tabella
+::: errore Causa dedotta da una tabella
 La terza classe aveva anche più uomini, cabine più lontane dai ponti e regole diverse. Il test esclude il caso; le spiegazioni si confrontano con altri dati.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un dado [base]
+::: esercizio Test di adattamento per un dado [base]
 In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con $11{,}07$. Il dado è sospetto?
 >>> soluzione
 **Gli attesi.** Dieci per faccia.
@@ -163,7 +163,7 @@ In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con 
 **La distanza.** $\tfrac{4+4+0+16+16+0}{10}=4$, con cinque gradi: del tutto ordinaria.
 :::
 
-::: esercizio Scegliere [base]
+::: esercizio Scelta del test adatto [base]
 Quale test per: (a) il giorno della settimana influisce sul numero di incidenti, con sette conteggi; (b) la statura media di un campione è $175$; (c) fumatori e non fumatori per classe di età; (d) lo stesso esercizio svolto con la mano destra e con la sinistra?
 >>> soluzione
 **I conteggi.** (a) Adattamento a quote uguali, sei gradi. (c) Chi quadro di una tabella.
@@ -171,7 +171,7 @@ Quale test per: (a) il giorno della settimana influisce sul numero di incidenti,
 **Le misure.** (b) Student su un campione. (d) Student sulle differenze, perché ogni persona ha usato entrambe le mani.
 :::
 
-::: esercizio Due cure [medio]
+::: esercizio Test chi quadro su due cure [medio]
 Per la tabella $30,20$ e $18,32$ calcola gli attesi, $\chi^2$ e la statistica $z$ della differenza fra le quote con quota comune $0{,}48$. Verifica che $z^2=\chi^2$.
 >>> soluzione
 **Gli attesi.** $24$ e $26$ in entrambe le righe; ogni scarto vale $6$.
@@ -181,7 +181,7 @@ Per la tabella $30,20$ e $18,32$ calcola gli attesi, $\chi^2$ e la statistica $z
 **La differenza.** $z=\tfrac{0{,}60-0{,}36}{\sqrt{0{,}48\cdot 0{,}52\cdot\frac2{50}}}=\tfrac{0{,}24}{0{,}0999}\approx 2{,}40$, e $2{,}40^2\approx 5{,}77$.
 :::
 
-::: esercizio Una misura che non cresce con i dati [medio]
+::: esercizio Indice $V$ di Cramér [medio]
 Per le tabelle $2\times2$ si usa $V=\sqrt{\tfrac{\chi^2}n}$. Calcolalo per le due cure, con cento e con mille pazienti. Che cosa misura? Perché accanto a $p$ conviene sempre dare anche le quote?
 >>> soluzione
 **I valori.** $\sqrt{\tfrac{5{,}77}{100}}\approx 0{,}24$ e $\sqrt{\tfrac{57{,}7}{1000}}\approx 0{,}24$: uguali.
@@ -191,7 +191,7 @@ Per le tabelle $2\times2$ si usa $V=\sqrt{\tfrac{\chi^2}n}$. Calcolalo per le du
 **Le quote.** $60\%$ contro $36\%$ dice al medico ciò che gli serve. $p$ dice soltanto quanto è difficile dare la colpa al caso.
 :::
 
-::: esercizio Conteggi piccoli [avanzato]
+::: esercizio Test esatto di Fisher [avanzato]
 In uno studio minuscolo guariscono $5$ trattati su $6$ e $1$ controllo su $6$. Calcola $\chi^2$ e poi il $p$ esatto a due versi, come per dodici tazze di tè. Perché i due risultati differiscono?
 >>> soluzione
 **Il chi quadro.** Gli attesi sono tutti $3$, gli scarti $2$: $4\cdot\tfrac43\approx 5{,}33$, che darebbe $p\approx 0{,}021$.
@@ -203,21 +203,21 @@ In uno studio minuscolo guariscono $5$ trattati su $6$ e $1$ controllo su $6$. C
 
 ## Hai capito? {#domande}
 
-::: domanda Un chi quadro vicino a zero
+::: domanda Statistica chi quadro quasi nulla
 Una tabella con quattro gradi di libertà dà $\chi^2=0{,}02$. Che cosa suggerisce?
 (x) Un accordo quasi troppo buono, da controllare. | Il caso produce di solito distanze vicine a quattro.
 ( ) Che righe e colonne sono certamente indipendenti. | L'indipendenza è compatibile; la certezza manca.
 ( ) Che c'è un errore di segno. | La statistica è una somma di quadrati.
 :::
 
-::: domanda Quale atteso
+::: domanda Calcolo di una frequenza attesa
 In una tabella una riga ha totale $80$, una colonna $30$, e il totale generale è $240$. Quanto è atteso nella casella comune?
 ( ) $55$ | È la media dei due totali, priva di significato qui.
 (x) $10$ | $\tfrac{80\cdot 30}{240}$: la riga è un terzo del totale, e un terzo di $30$ è $10$.
 ( ) $30$ | Lo sarebbe se tutta la colonna stesse in quella riga.
 :::
 
-::: domanda Prima e dopo
+::: domanda Misure prima e dopo
 Quaranta persone si pesano prima e dopo un mese di camminate. Un collega usa il test per due gruppi separati. Che cosa succede?
 (x) Probabilmente perde l'effetto, coperto dalla varietà dei pesi fra persone. | Dentro ogni persona quella varietà si cancella.
 ( ) Ottiene lo stesso risultato, perché le medie sono le stesse. | La differenza è uguale, l'errore standard no.

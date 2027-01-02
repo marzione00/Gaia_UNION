@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Ruotare la luce con dei buchi
+::: problema Trasmissione attraverso filtri successivi
 La luce che esce da uno schermo è polarizzata in verticale, e la vorresti orizzontale. Hai soltanto filtri polarizzatori, che sanno fare una cosa sola: togliere luce. Un filtro orizzontale la toglie tutta. Con un filtro a $45°$ davanti ne passa un quarto. Quanti filtri servono per ruotarla di $90°$ perdendone meno del dieci per cento?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Fotoni polarizzati a $0°$ incontrano filtri a $30°$, $60°$ e $90°$, in quest'ordine.
 
-::: previsione Tre filtri invece di due
+::: previsione Inserimento di un filtro intermedio
 Con due filtri, a $45°$ e a $90°$, esce il $25\%$ dei fotoni. Con i tre filtri quanti ne escono?
 ( ) Meno del $25\%$, perché c'è un ostacolo in più.
 ( ) $25\%$
@@ -90,7 +90,7 @@ $$p_k=\bra\psi P_k\ket\psi,\qquad \ket\psi\ \longrightarrow\ \frac{P_k\ket\psi}{
 
 Ora un proiettore può anche avere rango maggiore di uno, cioè proiettare su un piano intero. Misurare il qubit di sinistra di una coppia significa usare $P_0=\ket0\bra0\otimes I$ e $P_1=\ket1\bra1\otimes I$: sono i due mucchi di carte. Una domanda così è meno indiscreta, e lascia intatto tutto ciò che non chiede.
 
-::: approfondimento Una nota a piè di pagina
+::: approfondimento Origine storica della regola
 Max Born propose nel $1926$ che la funzione d'onda desse la probabilità di un urto. Nel testo scrisse che la probabilità era l'ampiezza stessa. In una nota aggiunta mentre correggeva le bozze precisò: il suo quadrato. Quella nota gli valse il premio Nobel del $1954$. Trent'anni dopo l'articolo di Born, Andrew Gleason dimostrò che, dalle tre dimensioni in su, il quadrato è l'unica regola che assegna probabilità coerenti a tutte le basi.
 :::
 
@@ -104,7 +104,7 @@ Max Born propose nel $1926$ che la funzione d'onda desse la probabilità di un u
 
 ## Esempi svolti {#esempi}
 
-::: esempio La stessa moneta, due domande
+::: esempio Probabilità in due basi
 Lo stato è $\ket\psi=0{,}6\ket0+0{,}8\ket1$. Quali sono le probabilità nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$? E se il segno del secondo termine fosse meno?
 
 **Prima base.** $0{,}36$ e $0{,}64$: molta incertezza.
@@ -114,7 +114,7 @@ Lo stato è $\ket\psi=0{,}6\ket0+0{,}8\ket1$. Quali sono le probabilità nella b
 **Con il segno meno.** Nella prima base nulla cambia. Nella seconda $p_+=\tfrac{0{,}04}2=0{,}02$: la risposta si capovolge.
 :::
 
-::: esempio Occhiali da sole davanti a uno schermo
+::: esempio Lenti polarizzate davanti a uno schermo
 Gli occhiali polarizzati lasciano passare la luce verticale. Uno schermo emette luce polarizzata a $45°$, un altro luce orizzontale. Quanta ne arriva agli occhi? E inclinando la testa di $20°$ davanti al secondo?
 
 **Il primo.** $\cos^245°=50\%$: lo schermo si vede, più scuro.
@@ -124,7 +124,7 @@ Gli occhiali polarizzati lasciano passare la luce verticale. Uno schermo emette 
 **La lettura.** Per questo alcuni schermi da usare all'aperto emettono luce a $45°$: restano leggibili con gli occhiali in verticale e in orizzontale.
 :::
 
-::: esempio Una domanda sulla parità
+::: esempio Misura della parità di due qubit
 Due qubit sono in $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr)$. Si chiede soltanto se le due cifre sono uguali, senza chiedere quali sono. Con quale probabilità la risposta è sì, e che cosa resta?
 
 **Il proiettore.** $P=\ket{00}\bra{00}+\ket{11}\bra{11}$ tiene due configurazioni: $\tfrac14+\tfrac14=\tfrac12$.
@@ -167,21 +167,21 @@ Ogni filtro dimentica la direzione di prima: nel programma basta una riga, `dire
 
 ## Gli errori tipici {#errori}
 
-::: errore Elevare al quadrato prima di proiettare
+::: errore Quadrato calcolato prima della proiezione
 Dalle probabilità $0{,}36$ e $0{,}64$ nella base $\ket0,\ket1$ è impossibile ricavare quelle nella base $\ket+,\ket-$: servono le ampiezze, con i segni. L'esempio dà $98\%$ oppure $2\%$ secondo il segno.
 :::
 
-::: errore Confondere l'angolo della luce e quello della sfera
+::: errore Angolo di polarizzazione e angolo di Bloch
 Due polarizzazioni perpendicolari formano $90°$ nello spazio e $180°$ sulla sfera di Bloch. Nella formula $\cos^2\vartheta$ l'angolo è quello fra i vettori; con l'angolo sulla sfera si scrive $\cos^2\tfrac\theta2$.
 :::
 
-::: errore Credere che un filtro lasci passare i fotoni «già giusti»
+::: errore Filtro inteso come selezione
 Se fosse una selezione, dopo un filtro a $45°$ nessuno di quelli verticali potrebbe superarne uno orizzontale. Invece ne passa metà. Il filtro dà una direzione nuova a chi lo attraversa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Uno su cinque [base]
+::: esercizio Probabilità nella base di Hadamard [base]
 Lo stato è $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Calcola le probabilità nella base $\ket0,\ket1$ e nella base $\ket+,\ket-$. Quale delle due domande ha la risposta più prevedibile?
 >>> soluzione
 **Prima base.** $\tfrac15$ e $\tfrac45$.
@@ -191,7 +191,7 @@ Lo stato è $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Calcola le probabilità n
 **Il confronto.** La seconda: si indovina nove volte su dieci contro otto.
 :::
 
-::: esercizio Quattro filtri [base]
+::: esercizio Trasmissione attraverso quattro filtri [base]
 Fotoni a $0°$ attraversano filtri a $20°$, $40°$, $60°$ e $90°$. Quale passaggio ne ferma di più? Quanti ne escono, in percentuale?
 >>> soluzione
 **I passi.** $20°$, $20°$, $20°$ e $30°$. Con $\cos^220°\approx0{,}883$ e $\cos^230°=0{,}75$, l'ultimo è il più severo.
@@ -199,7 +199,7 @@ Fotoni a $0°$ attraversano filtri a $20°$, $40°$, $60°$ e $90°$. Quale pass
 **In uscita.** $0{,}883^3\cdot0{,}75\approx 0{,}516$, il $52\%$. Con quattro passi uguali di $22{,}5°$ sarebbe $53\%$.
 :::
 
-::: esercizio Un proiettore scritto per esteso [medio]
+::: esercizio Matrice di un proiettore [medio]
 Scrivi la matrice $P=\ket+\bra+$, verifica che $P^2=P$, applicala a $\ket0$ e ricava da lì probabilità e stato finale. Che cosa dà $I-P$?
 >>> soluzione
 **La matrice.** $P=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, e $P^2=\tfrac14\begin{pmatrix}2&2\\2&2\end{pmatrix}=P$.
@@ -209,7 +209,7 @@ Scrivi la matrice $P=\ket+\bra+$, verifica che $P^2=P$, applicala a $\ket0$ e ri
 **$I-P$** è $\ket-\bra-$, il proiettore dell'altra risposta.
 :::
 
-::: esercizio Tre risposte [medio]
+::: esercizio Misura di un sistema a tre livelli [medio]
 Un sistema con tre stati di base è in $\tfrac13(2,-1,2)$. Si misura nella base $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt2}(1,-1,0)$, $(0,0,1)$. Verifica che è una base ortonormale e calcola le tre probabilità.
 >>> soluzione
 **La base.** Le lunghezze sono $1$; i prodotti sono $\tfrac12(1-1)=0$, $0$ e $0$.
@@ -219,7 +219,7 @@ Un sistema con tre stati di base è in $\tfrac13(2,-1,2)$. Si misura nella base 
 **Le probabilità.** $\tfrac1{18}$, $\tfrac9{18}$, $\tfrac49=\tfrac8{18}$. La somma è $1$.
 :::
 
-::: esercizio Un circuito per la parità [avanzato]
+::: esercizio Circuito per la misura della parità [avanzato]
 Ai due qubit dell'esempio se ne aggiunge un terzo, a destra, nello stato $\ket0$. Si applicano due porte controllate con bersaglio il terzo, una con controllo il primo e una con controllo il secondo, e si misura solo il terzo. Mostra che la risposta è la parità, e che gli altri due restano nello stato previsto dal proiettore. Perché misurare i due qubit e poi confrontare le risposte è diverso?
 >>> soluzione
 **Le porte.** Mandano $\ket{xy}\ket0$ in $\ket{xy}\ket{x\oplus y}$. Lo stato diventa $\tfrac12\bigl(\ket{00}+\ket{11}\bigr)\ket0+\tfrac12\bigl(\ket{01}+\ket{10}\bigr)\ket1$.
@@ -231,21 +231,21 @@ Ai due qubit dell'esempio se ne aggiunge un terzo, a destra, nello stato $\ket0$
 
 ## Hai capito? {#domande}
 
-::: domanda Togliere un ostacolo
+::: domanda Rimozione del filtro intermedio
 Luce verticale attraversa un filtro a $45°$ e uno orizzontale. Si toglie il primo. Che cosa accade alla luce in uscita?
 ( ) Raddoppia, perché il filtro a $45°$ ne fermava metà. | Quel filtro fermava metà della luce, e rendeva passabile l'altra metà.
 (x) Sparisce del tutto. | Il filtro orizzontale incontra ora luce verticale, perpendicolare.
 ( ) Resta la stessa. | Da un quarto si passa a zero.
 :::
 
-::: domanda Due basi per lo stesso stato
+::: domanda Informazione incompleta da una sola base
 Uno stato dà $50\%$ e $50\%$ nella base $\ket0,\ket1$. Che cosa darà nella base $\ket+,\ket-$?
 ( ) Ancora $50\%$ e $50\%$. | Vale per $\ket i$, e altri stati danno risposte diverse.
 (x) Dipende dalla fase fra le due ampiezze. | Le probabilità in una base non la rivelano.
 ( ) Certamente $\ket+$. | Vale per $\ket+$, e $\ket-$ dà il contrario.
 :::
 
-::: domanda Chiedere meno
+::: domanda Proiettori di rango maggiore di uno
 Un proiettore ha rango $2$ su uno spazio di dimensione $4$. Se la risposta è quella, che cosa si sa dello stato dopo?
 ( ) È completamente determinato dalla risposta. | Vale per un proiettore di rango $1$.
 ( ) Nulla, perché la misura è incompleta. | Due delle quattro dimensioni sono state escluse.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che giorno era
+::: problema Scomposizione di un problema sul calendario
 Si vuole un programma che, data una data di nascita, dica che giorno della settimana era e stampi il mese intero, con i giorni in colonna. Chi comincia a scrivere si perde presto: anni bisestili, mesi di lunghezza diversa, il primo giorno da spostare a destra. Dopo cento righe qualcosa è sbagliato, e l'errore può stare ovunque. Come si affronta un problema troppo grande per tenerlo in testa tutto insieme?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Uno scambio dentro una funzione
+::: previsione Scambio di parametri in una funzione
 La funzione `scambia(x, y)` esegue `t = x`, `x = y`, `y = t` e basta. Con `a = 1`, `b = 2`, che cosa valgono `a` e `b` dopo `scambia(a, b)`?
 ( ) $2$ e $1$.
 (x) $1$ e $2$, come prima.
@@ -76,7 +76,7 @@ Se due funzioni rispettano lo stesso contratto, una può prendere il posto dell'
 
 **Dove tagliare.** Tre segnali dicono che un pezzo di codice vuole diventare una funzione: gli si può dare un nome che dice **che cosa** fa; compare due volte; per spiegarlo si scriverebbe un commento.
 
-::: approfondimento Che cosa nascondere
+::: approfondimento Occultamento dell'informazione
 Nel $1972$ David Parnas prese un programma piccolo, che produceva un indice di titoli, e lo divise in due modi. Il primo seguiva l'ordine delle operazioni: leggere, ruotare, ordinare, stampare. Era quello che chiunque avrebbe disegnato alla lavagna. Il secondo assegnava a ogni pezzo una **decisione** da tenere segreta: come sono conservate le righe, come si ordina. Poi immaginò i cambiamenti probabili. Nel primo modo una decisione diversa sulla memoria costringeva a toccare quasi tutti i pezzi; nel secondo, uno solo. Da allora la regola è questa: si elencano le decisioni che potrebbero cambiare, e se ne chiude una in ogni pezzo. È anche il modo in cui è fatta una rete, dove ogni strato ignora il lavoro degli altri.
 :::
 
@@ -88,7 +88,7 @@ Nel $1972$ David Parnas prese un programma piccolo, che produceva un indice di t
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il giorno della settimana
+::: esempio Calcolo del giorno della settimana
 Dai gli sportelli del calendario e trova il giorno del $20$ luglio $1969$. Il $1$° gennaio $1900$ era lunedì.
 
 **I pezzi.** `bisestile(a)`; `giorni_del_mese(m, a)`, che la usa; `giorni_dal_1900(g, m, a)`, che somma gli anni interi, i mesi interi e i giorni; `giorno(g, m, a)`, il resto diviso $7$.
@@ -98,7 +98,7 @@ Dai gli sportelli del calendario e trova il giorno del $20$ luglio $1969$. Il $1
 **I mesi e i giorni.** Da gennaio a giugno $181$ giorni, più $19$ di luglio già passati: in tutto $25\,402=7\cdot3628+6$. Sei giorni dopo un lunedì è **domenica**: quella domenica due uomini camminarono sulla Luna.
 :::
 
-::: esempio Una settimana di lavoro perduta
+::: esempio Ricerca binaria di un errore fra le versioni
 Un programma funzionava lunedì e oggi sbaglia. In mezzo ci sono $300$ modifiche, ciascuna conservata. Quante prove servono per trovare quella colpevole?
 
 **Il conto.** $2^8=256<300\le512=2^9$: nove. Una prova ogni cinque minuti, tre quarti d'ora.
@@ -150,21 +150,21 @@ Febbraio $2027$ comincia di lunedì e ha $28$ giorni: riempie un rettangolo perf
 
 ## Gli errori tipici {#errori}
 
-::: errore Una funzione che fa due cose
+::: errore Funzione con due responsabilità
 Una funzione che calcola la media e la stampa obbliga a stampare chi voleva soltanto il numero. Calcolare e mostrare sono due compiti: due funzioni.
 :::
 
-::: errore Modificare ciò che si è ricevuto
+::: errore Modifica del dato ricevuto
 Una funzione che per comodità ordina la lista ricevuta la cambia anche a chi l'ha chiamata, magari cento righe più in là. O si lavora su una copia, o il contratto lo dichiara.
 :::
 
-::: errore Il nome globale
+::: errore Dipendenza da una variabile globale
 Una funzione che legge un nome esterno, per esempio `sconto`, dà risposte diverse a parità di argomenti, e per provarla bisogna ricostruire il mondo. Ciò che serve si passa come parametro.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due versioni quasi uguali [base]
+::: esercizio Riassegnamento e modifica sul posto [base]
 `f(v)` esegue `v = v + [1]`; `g(v)` esegue `v += [1]`, che allunga la lista sul posto. Con `a = [0]`, che cosa contiene `a` dopo `f(a)`? E dopo `g(a)`?
 >>> soluzione
 **La prima.** `v + [1]` è una lista nuova, e l'assegnamento sposta la freccia di `v`. `a` resta $[0]$.
@@ -172,7 +172,7 @@ Una funzione che legge un nome esterno, per esempio `sconto`, dà risposte diver
 **La seconda.** L'oggetto stesso si allunga: `a` diventa $[0,1]$. Una differenza di un segno, e due contratti diversi.
 :::
 
-::: esercizio Pura o impura [base]
+::: esercizio Funzioni pure e funzioni con effetti [base]
 Quali di queste funzioni sono pure: l'area di un cerchio dato il raggio; il numero di secondi dalla mezzanotte; la lista ricevuta, ordinata in una copia; un numero estratto a caso; la stampa di una riga?
 >>> soluzione
 **Pure.** L'area e la copia ordinata: dipendono dagli argomenti e lasciano tutto com'era.
@@ -180,7 +180,7 @@ Quali di queste funzioni sono pure: l'area di un cerchio dato il raggio; il nume
 **Impure.** I secondi dipendono dall'orologio, l'estrazione da uno stato nascosto, la stampa cambia il mondo. Sono utili: conviene tenerle ai margini, e passare i loro valori a funzioni pure.
 :::
 
-::: esercizio Dividere uno scontrino [medio]
+::: esercizio Scomposizione del calcolo di uno scontrino [medio]
 Un programma legge un elenco di prodotti con prezzo e quantità, applica il «tre per due» sui prodotti segnati, aggiunge l'imposta e stampa lo scontrino. Proponi le funzioni, con che cosa ricevono e restituiscono. Quali si provano senza stampare nulla?
 >>> soluzione
 **I pezzi.** `pagati(quantità, in_offerta)` dice quanti pezzi si pagano: $q-\lfloor q/3\rfloor$ se in offerta. `totale_riga(prodotto)` moltiplica per il prezzo. `totale(prodotti)` somma. `con_imposta(importo, aliquota)`. `righe(prodotti)` prepara i testi. Infine una riga stampa.
@@ -190,7 +190,7 @@ Un programma legge un elenco di prodotti con prezzo e quantità, applica il «tr
 **Un cambiamento.** Se domani l'offerta diventa «cinque per tre» si tocca una sola funzione.
 :::
 
-::: esercizio Quante strade da provare [medio]
+::: esercizio Numero di percorsi da collaudare [medio]
 Un blocco unico contiene dieci scelte `if` indipendenti, una dopo l'altra. Quante strade diverse lo attraversano? Se invece si divide in dieci funzioni con una scelta ciascuna, quante prove bastano per percorrere ogni strada di ogni funzione? Che cosa resta da controllare?
 >>> soluzione
 **Tutto insieme.** Ogni scelta raddoppia: $2^{10}=1024$ strade.
@@ -200,7 +200,7 @@ Un blocco unico contiene dieci scelte `if` indipendenti, una dopo l'altra. Quant
 **Che cosa resta.** Che i pezzi si parlino bene: poche prove del programma intero, sui casi che attraversano più funzioni. Il guadagno c'è se le scelte sono davvero indipendenti; se una dipende dall'altra il taglio è nel posto sbagliato.
 :::
 
-::: esercizio Dimezzare anche quando l'errore va e viene [avanzato]
+::: esercizio Correttezza della ricerca con errori intermittenti [avanzato]
 Le versioni sono $0,\dots,n$; la $0$ è giusta, la $n$ è sbagliata. Fra le due l'errore può essere comparso, sparito e ricomparso più volte. Dimostra che la ricerca a metà trova comunque una versione giusta seguita da una sbagliata. Che cosa invece può mancare?
 >>> soluzione
 **L'invariante.** «La versione $a$ è giusta e la $b$ è sbagliata», con $a<b$. Vale all'inizio.
@@ -212,21 +212,21 @@ Le versioni sono $0,\dots,n$; la $0$ è giusta, la $n$ è sbagliata. Fra le due 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa esce da una funzione
+::: domanda Valore restituito in assenza di `return`
 Una funzione calcola `r` e finisce senza `return`. Chi l'ha chiamata può usare `r`?
 (x) No: il nome è sparito con la chiamata. | Per consegnare un valore serve `return`.
 ( ) Sì, se la funzione è stata chiamata una volta sola. | Il numero di chiamate è indifferente.
 ( ) Sì, scrivendo lo stesso nome. | Quel nome vive nello spazio della chiamata, che è sparito.
 :::
 
-::: domanda Una lista cambiata da lontano
+::: domanda Condivisione di un riferimento
 Una lista risulta modificata, e nessuna riga vicina la tocca. Qual è la prima ipotesi?
 ( ) La memoria si è guastata. | È l'ultima ipotesi, dopo tutte le altre.
 (x) Un altro nome indica lo stesso oggetto, e qualcuno l'ha modificato da lì. | Succede passando la lista a una funzione che la altera.
 ( ) Le liste si riordinano da sole. | Una lista cambia soltanto quando una riga lo ordina.
 :::
 
-::: domanda Il pezzo migliore
+::: domanda Criterio di una buona scomposizione
 Quale descrizione indica un pezzo tagliato bene?
 ( ) «Legge i dati, li corregge e poi manda la posta.» | Tre compiti: cambieranno per ragioni diverse.
 (x) «Dati mese e anno, restituisce quanti giorni ha il mese.» | Un compito, un ingresso, un'uscita: si prova con una tabella.

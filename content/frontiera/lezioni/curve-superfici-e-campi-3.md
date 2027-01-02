@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due strade per la stessa cima
+::: problema Lavoro su percorsi diversi
 Dal rifugio alla cima si sale per la cresta o per il bosco. Il peso dello zaino compie lo stesso lavoro nei due casi. Il vento, che gira attorno alla montagna, aiuta su una strada e ostacola sull'altra. Che cosa distingue i due campi? Si può capirlo **prima** di partire, guardando soltanto le formule?
 :::
 
@@ -31,7 +31,7 @@ L'immagine del fiume ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due strade nel gorgo
+::: previsione Circuitazione di un campo rotatorio
 Nel campo $\mathbf F=(-y,x)$ si va da $(0,0)$ a $(1,1)$ prima sulla retta $y=x$, poi sulla parabola $y=x^2$. Il lavoro è:
 ( ) lo stesso, perché gli estremi sono gli stessi
 (x) zero sulla retta, $\tfrac13$ sulla parabola
@@ -90,7 +90,7 @@ La quantità $Q_x-P_y$ si chiama **rotore** del campo piano: è la circolazione 
 
 $$|D|=\frac12\oint_Cx\,dy-y\,dx.$$
 
-::: approfondimento Un mugnaio di Nottingham
+::: approfondimento George Green e il suo teorema
 George Green lasciò la scuola a nove anni per lavorare nel mulino del padre. Studiò da solo, di notte, all'ultimo piano del mulino a vento. Nel 1828 pubblicò a proprie spese un saggio sull'applicazione della matematica all'elettricità, venduto per sottoscrizione a cinquantadue persone, molte delle quali con ogni probabilità non ne capirono una pagina. Vi si trovano la parola «potenziale» e le idee da cui viene il teorema che porta il suo nome. Morì nel 1841 quasi sconosciuto. Quattro anni dopo il giovane William Thomson, il futuro lord Kelvin, trovò una copia del saggio e la portò a Parigi, dove i matematici ne furono sbalorditi. Intanto a Sciaffusa Jakob Amsler nel 1854 trasformava lo stesso principio in uno strumento, il **planimetro**: un braccio articolato con una rotella, che seguendo il contorno di una mappa ne segnava l'area.
 :::
 
@@ -108,7 +108,7 @@ $$\iint_DQ_x\,dA=\int_c^d\big(Q(b,y)-Q(a,y)\big)\,dy.$$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Costruire un potenziale
+::: esempio Costruzione di un potenziale
 Il campo $\mathbf F=(2xy+3,\;x^2-2y)$ è conservativo? Quanto lavoro fa da $(0,0)$ a $(2,1)$?
 
 **Il controllo.** $P_y=2x$, $Q_x=2x$: uguali, su tutto il piano.
@@ -118,7 +118,7 @@ Il campo $\mathbf F=(2xy+3,\;x^2-2y)$ è conservativo? Quanto lavoro fa da $(0,0
 **Il lavoro.** $U(2,1)-U(0,0)=4+6-1=9$, per qualunque strada.
 :::
 
-::: esempio Un'ellisse misurata dal bordo
+::: esempio Area dell'ellisse con il teorema di Green
 Trovare l'area dell'ellisse $\mathbf r=(a\cos t,b\sin t)$.
 
 **La formula.** $\tfrac12\int_0^{2\pi}\big(a\cos t\cdot b\cos t+b\sin t\cdot a\sin t\big)dt=\tfrac12\int_0^{2\pi}ab\,dt=\pi ab$.
@@ -151,21 +151,21 @@ Pochi prodotti contro trentaseimila controlli, che danno lo stesso valore a meno
 
 ## Gli errori tipici {#errori}
 
-::: errore Controllare le derivate e dimenticare il buco
+::: errore Campo irrotazionale su una regione con un foro
 $Q_x=P_y$ garantisce un potenziale se la regione è senza buchi. Attorno a un punto in cui il campo manca, la circolazione può essere diversa da zero.
 :::
 
-::: errore Usare Green su una curva aperta
+::: errore Teorema di Green su una curva aperta
 Il teorema parla del bordo **chiuso** di una regione. Una curva aperta si può chiudere con un tratto comodo, a patto di togliere poi il suo contributo.
 :::
 
-::: errore Dimenticare il verso
+::: errore Verso di percorrenza trascurato
 Percorrendo la curva al contrario il lavoro cambia segno. Un'area negativa dalla formula del bordo dice che si è girato in senso orario.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un lavoro diretto [base]
+::: esercizio Lavoro lungo un segmento [base]
 Calcola il lavoro di $\mathbf F=(y,2x)$ lungo il segmento da $(0,0)$ a $(1,3)$. Il campo è conservativo?
 >>> soluzione
 **La curva.** $\mathbf r=(t,3t)$, $\mathbf r'=(1,3)$, $\mathbf F=(3t,2t)$.
@@ -175,7 +175,7 @@ Calcola il lavoro di $\mathbf F=(y,2x)$ lungo il segmento da $(0,0)$ a $(1,3)$. 
 **Il controllo.** $Q_x=2$ e $P_y=1$: diversi. Un'altra strada darebbe un altro numero.
 :::
 
-::: esercizio Lo zaino [base]
+::: esercizio Lavoro del peso [base]
 Il peso di un'escursionista è $\mathbf F=(0,-mg)$, con $m=70$ kg. Trova un potenziale e il lavoro del peso in una salita di $800$ m di dislivello, comunque sia il sentiero.
 >>> soluzione
 **Il potenziale.** $U=-mgy$.
@@ -183,7 +183,7 @@ Il peso di un'escursionista è $\mathbf F=(0,-mg)$, con $m=70$ kg. Trova un pote
 **Il lavoro.** $-70\cdot9{,}81\cdot800=-549\,000$ J: circa $131$ chilocalorie, che i muscoli devono fornire almeno quattro volte, vista la loro efficienza.
 :::
 
-::: esercizio Un potenziale con un esponenziale [medio]
+::: esercizio Potenziale con termine esponenziale [medio]
 Mostra che $\mathbf F=(e^y,\;xe^y+1)$ è conservativo e calcola il lavoro da $(0,0)$ a $(1,1)$.
 >>> soluzione
 **Il controllo.** $P_y=e^y=Q_x$.
@@ -193,7 +193,7 @@ Mostra che $\mathbf F=(e^y,\;xe^y+1)$ è conservativo e calcola il lavoro da $(0
 **Il lavoro.** $U(1,1)-U(0,0)=e+1=3{,}72$.
 :::
 
-::: esercizio Un giro evitato [medio]
+::: esercizio Circuitazione con il teorema di Green [medio]
 Calcola $\oint(x^2-y)\,dx+(x+y^2)\,dy$ sul cerchio di raggio $2$, in senso antiorario.
 >>> soluzione
 **Con Green.** $Q_x-P_y=1-(-1)=2$.
@@ -201,7 +201,7 @@ Calcola $\oint(x^2-y)\,dx+(x+y^2)\,dy$ sul cerchio di raggio $2$, in senso antio
 **Il risultato.** $2\cdot4\pi=8\pi=25{,}1$. I termini $x^2$ e $y^2$ sono spariti: sono la parte conservativa del campo, e su un giro completo contano zero.
 :::
 
-::: esercizio Il gorgo nascosto [avanzato]
+::: esercizio Campo del vortice [avanzato]
 Per $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ verifica che $Q_x=P_y$ fuori dall'origine. Poi calcola la circolazione sul cerchio unitario. Come si conciliano i due fatti?
 >>> soluzione
 **Le derivate.** $Q_x=\tfrac{y^2-x^2}{(x^2+y^2)^2}$, e per simmetria $P_y$ è lo stesso.
@@ -213,21 +213,21 @@ Per $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ verifica che 
 
 ## Hai capito? {#domande}
 
-::: domanda Andata e ritorno
+::: domanda Lavoro su andata e ritorno
 In un campo **qualunque** si va da $A$ a $B$ e si torna per la stessa strada. Il lavoro totale:
 (x) È zero. | Al ritorno ogni tratto è percorso al contrario, con segno opposto.
 ( ) È zero soltanto se il campo è conservativo. | Quella condizione serve quando il ritorno avviene per un'altra strada.
 ( ) È il doppio di quello di andata. | Accadrebbe con una quantità che ignora il verso, come la strada percorsa.
 :::
 
-::: domanda Un controllo fallito
+::: domanda Conseguenza di derivate miste diverse
 Per un certo campo $Q_x\neq P_y$ in un punto. Allora:
 ( ) Potrebbe esistere un potenziale complicato. | Se esistesse, le derivate miste coinciderebbero.
 (x) Esiste un piccolo giro con circolazione diversa da zero. | Vicino a quel punto $Q_x-P_y$ ha segno costante, e Green dà un numero non nullo.
 ( ) Il lavoro è diverso da zero su ogni curva chiusa. | Su alcune curve i contributi possono compensarsi.
 :::
 
-::: domanda Un'area dal bordo
+::: domanda Area da un integrale di linea
 Percorrendo un confine in senso antiorario si trova $\oint x\,dy-y\,dx=600$ m². L'area del terreno è:
 ( ) $1200$ m² | Il campo ha rotore $2$, quindi la circolazione è già il doppio dell'area.
 ( ) $600$ m² | Manca il fattore $\tfrac12$.

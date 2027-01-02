@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La rete che rallentò ottocento volte
+::: problema Collasso da congestione del 1986
 Nell'ottobre del 1986 il collegamento fra il Lawrence Berkeley Laboratory e l'università di Berkeley, distanti meno di quattrocento metri, passò da $32\,000$ bit al secondo a $40$. Le linee funzionavano, i computer erano accesi, e tutti stavano spedendo. Proprio questo era il guasto: ognuno, vedendo ritardare le conferme, rispediva più in fretta. Come si convincono milioni di macchine, che ignorano l'esistenza l'una dell'altra, a dividersi le linee in parti ragionevoli?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Partenze disuguali
+::: previsione Convergenza di due finestre
 Due trasferimenti si dividono un canale che regge $30$ pacchetti in volo. Il primo parte con una finestra di $2$, il secondo di $20$. Tutti e due aggiungono uno a giro, e dimezzano insieme quando la somma supera $30$. Come saranno le finestre dopo molti giri?
 ( ) Il secondo resta sempre dieci volte più grande.
 ( ) Il secondo conserva $18$ pacchetti di vantaggio.
@@ -83,7 +83,7 @@ Dalla formula si leggono due fatti. Per andare dieci volte più veloci servono p
 
 Quattro andate e ritorno prima di vedere il primo byte. Con un server a $20$ ms sono $80$ ms, con uno oltreoceano quasi mezzo secondo. Per questo i siti molto visitati tengono copie delle pagine in centinaia di città, e i protocolli recenti fondono il secondo e il terzo passo in uno solo.
 
-::: approfondimento Una regola che nessuno ha imposto
+::: approfondimento Van Jacobson e il controllo della congestione
 Van Jacobson lavorava a Berkeley quando la rete crollò, e con Michael Karels cercò la causa per due anni. L'articolo del 1988 parte da un principio preso dalla fisica: in regime un pacchetto nuovo deve entrare soltanto quando uno vecchio esce, come in un fluido in equilibrio. Il crollo avveniva perché il principio era violato in tre punti: all'avvio, nella stima della scadenza, e quando la capienza cambiava. Le tre correzioni erano poche righe di codice ciascuna, distribuite gratuitamente. Chi le installava vedeva migliorare la propria connessione, e così il resto del mondo le adottò senza che nessuno avesse il potere di imporle. L'anno dopo Dah-Ming Chiu e Raj Jain pubblicarono la prova, con il disegno qui sopra, che «aumentare aggiungendo e ridurre dividendo» porta alle parti uguali.
 :::
 
@@ -97,7 +97,7 @@ Van Jacobson lavorava a Berkeley quando la rete crollò, e con Michael Karels ce
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una pagina da due megabyte
+::: esempio Tempo di scaricamento di una pagina
 La linea porta $100$ Mbit/s, l'andata e ritorno dura $50$ ms, la finestra parte da $10$ pacchetti da $1460$ byte. Quanto si aspetta per una pagina da $2$ MB, contando i tre giri iniziali prima della richiesta?
 
 **I dati in volo.** $10^8\cdot0{,}05/8=625$ kB, cioè $428$ pacchetti.
@@ -107,7 +107,7 @@ La linea porta $100$ Mbit/s, l'andata e ritorno dura $50$ ms, la finestra parte 
 **Il tempo.** Circa $3+6+2=11$ giri, poco più di mezzo secondo. A piena velocità i $2$ MB passerebbero in $0{,}16$ secondi: due terzi del tempo se ne vanno a scaldare i motori.
 :::
 
-::: esempio Quanto pesa una perdita su mille
+::: esempio Effetto delle perdite sulla velocità
 Pacchetti da $1460$ byte, $R=100$ ms, $p=0{,}001$. Che velocità dà la formula? E con $p=10^{-5}$?
 
 **La prima.** $\sqrt{1500}\approx38{,}7$ pacchetti per giro, $387$ al secondo: $4{,}5$ Mbit/s, qualunque sia la linea.
@@ -156,21 +156,21 @@ Soltanto la prima regola porta alla metà ciascuno. Nella seconda parte la fines
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che ogni perdita sia un guasto
+::: errore Perdita interpretata come guasto
 In questa regola le perdite sono il **segnale**: si cresce finché qualcosa cade, per scoprire quanto regge la strada. Una rete senza nessuna perdita, di solito, è una rete poco usata.
 :::
 
-::: errore Aprire molti collegamenti per averne di più
+::: errore Collegamenti paralleli ed equità
 Se ogni trasferimento riceve una parte uguale, chi ne apre dieci prende dieci parti. Funziona, a spese degli altri. Le parti sono uguali per collegamento, e chi parla di equità dovrebbe dire fra chi: collegamenti, persone, case.
 :::
 
-::: errore Comprare più velocità per pagine lente ad aprirsi
+::: errore Velocità acquistata contro il ritardo
 Una pagina piccola passa il tempo in andate e ritorno. Raddoppiare i megabit la lascia quasi uguale; dimezzare la distanza dal server dimezza l'attesa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il dente di sega [base]
+::: esercizio Periodo del dente di sega [base]
 Un solo trasferimento, canale da $40$ pacchetti. La finestra si dimezza quando supera $40$. Fra quali valori oscilla in regime? Quanti giri passano fra due perdite? Quale quota del canale usa in media?
 >>> soluzione
 **I valori.** Da $20{,}5$ a $41$ circa.
@@ -180,7 +180,7 @@ Un solo trasferimento, canale da $40$ pacchetti. La finestra si dimezza quando s
 **La quota.** La media è circa $30$ su $40$: tre quarti.
 :::
 
-::: esercizio Contare i viaggi [base]
+::: esercizio Andate e ritorno nel caricamento di una pagina [base]
 Una pagina piccola richiede quattro andate e ritorno. Quanto si aspetta con un server a $15$ ms di andata e ritorno e con uno a $180$? E se la risposta del DNS è già in memoria, e i passi TCP e TLS sono fusi?
 >>> soluzione
 **Quattro giri.** $60$ ms e $720$ ms.
@@ -188,7 +188,7 @@ Una pagina piccola richiede quattro andate e ritorno. Quanto si aspetta con un s
 **Due giri.** $30$ ms e $360$ ms: resta il doppio passo saluto e richiesta.
 :::
 
-::: esercizio Tre trasferimenti [medio]
+::: esercizio Evoluzione di tre finestre [medio]
 Tre trasferimenti partono con finestre $3$, $9$, $27$, crescono di uno a giro e dimezzano insieme. Quanto valgono le differenze dopo quattro perdite? Se il canale regge $60$ pacchetti, a quali valori tendono le finestre quando il canale è pieno?
 >>> soluzione
 **Le differenze.** Da $6$ e $18$ a $\tfrac6{16}=0{,}375$ e $\tfrac{18}{16}=1{,}125$.
@@ -196,7 +196,7 @@ Tre trasferimenti partono con finestre $3$, $9$, $27$, crescono di uno a giro e 
 **I valori.** Uguali e con somma $60$: $20$ ciascuno.
 :::
 
-::: esercizio Lontano e vicino [medio]
+::: esercizio Ripartizione fra ritardi diversi [medio]
 Due trasferimenti incontrano le stesse perdite, $p=0{,}0005$, con pacchetti da $1460$ byte. Il primo ha $R=20$ ms, il secondo $R=200$ ms. Che velocità danno le formule? Come si può pareggiare senza toccare la rete?
 >>> soluzione
 **La finestra media.** $\sqrt{1{,}5/0{,}0005}=\sqrt{3000}\approx54{,}8$ pacchetti, uguale per tutti e due.
@@ -206,7 +206,7 @@ Due trasferimenti incontrano le stesse perdite, $p=0{,}0005$, con pacchetti da $
 **Il rimedio.** Una crescita misurata in secondi, al posto dei giri: è l'idea di Cubic. Oppure una copia dei dati più vicina.
 :::
 
-::: esercizio Pendenze diverse [avanzato]
+::: esercizio Ripartizione fra incrementi diversi [avanzato]
 Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insieme quando la somma supera $C$. Dimostra che le finestre, contate subito dopo ogni dimezzamento, convergono, e trova in che proporzione si dividono il canale. Che cosa ne segue per due TCP con tempi di andata e ritorno $R$ e $2R$?
 >>> soluzione
 **Una quantità che si dimezza.** Sia $e=y-a\,x$. Nella crescita $(y+a)-a(x+1)=e$; nel dimezzamento $e\to\tfrac e2$. Quindi $e\to0$, cioè $y\to a\,x$.
@@ -218,21 +218,21 @@ Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insie
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice una perdita
+::: domanda Informazione ricavata da una perdita
 Un trasferimento ben avviato perde un pacchetto. Che cosa ne deduce la regola classica?
 (x) Che da qualche parte un nodo è pieno, e conviene rallentare. | Dimezza la finestra e riprende a salire.
 ( ) Che la linea è rotta. | Aspetterebbe la scadenza più volte prima di pensarlo.
 ( ) Che bisogna rispedire più in fretta per recuperare. | È ciò che fece crollare la rete nel 1986.
 :::
 
-::: domanda Perché le parti si pareggiano
+::: domanda Fase responsabile dell'equità
 Quale delle due fasi avvicina le finestre di due trasferimenti?
 ( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
 (x) Il dimezzamento. | Chi ha di più perde di più.
 ( ) La crescita. | Aggiunge uno a entrambi, e la differenza resta.
 :::
 
-::: domanda Una pagina lenta
+::: domanda Interventi su una pagina lenta
 Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che cosa aiuta di più?
 (x) Una copia della pagina in una città vicina. | Accorcia ogni andata e ritorno.
 ( ) Un computer più potente. | Sta aspettando, e aspetterebbe anche lui.

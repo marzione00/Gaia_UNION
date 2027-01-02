@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due adesivi su un cartello
+::: problema Perturbazione di un segnale stradale
 Un cartello di stop ha due strisce di nastro adesivo sopra. Tu lo riconosci senza pensarci. Il sistema di un'auto legge un limite di velocità. Eppure sulle foto di prova aveva un'accuratezza altissima. Che cosa misurava quell'accuratezza, e che cosa dimenticava?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Una rete riconosce $192$ cifre su $200$ mai viste. Ogni cifra ha $64$ quadretti con un tono fra $0$ e $1$.
 
-::: previsione Lo stesso ritocco, due modi
+::: previsione Rumore casuale e perturbazione avversaria
 Cambiamo ogni quadretto di $0{,}1$, in più o in meno. Quante delle $200$ cifre restano riconosciute se il segno è scelto a caso, e quante se è scelto nel verso peggiore?
 ( ) Circa $190$ in entrambi i casi.
 ( ) Circa $100$ in entrambi i casi.
@@ -87,7 +87,7 @@ Per una risposta lineare $w\cdot x$ con $n$ entrate, un ritocco di grandezza $\v
 - **Le istruzioni nascoste.** Un modello che scrive legge una pagina in cui qualcuno ha nascosto un ordine, e può scambiarlo per una richiesta dell'utente. Il testo letto va trattato come dato, e le azioni importanti confermate da una persona.
 - **I segreti ricordati.** Una rete troppo adattata tradisce chi era fra i suoi esempi, perché su quelli è più sicura.
 
-::: approfondimento Il panda che diventò un gibbone
+::: approfondimento Scoperta degli esempi avversari
 La scoperta è del $2013$: chi la fece cercava di capire che cosa vedono le reti, e trovò che ritocchi invisibili bastavano a rovesciarne la risposta. L'anno dopo un articolo mostrò la foto di un panda, riconosciuto con il $58\%$ di sicurezza. Aggiunto un disturbo che nessuno potrebbe notare, la rete disse «gibbone», sicura al $99\%$. La spiegazione proposta era quella di questa lezione: reti quasi lineari, con migliaia di entrate. In seguito si sono visti occhiali stampati che confondono il riconoscimento dei volti, e oggetti solidi scambiati per altri da ogni angolo.
 :::
 
@@ -101,7 +101,7 @@ La scoperta è del $2013$: chi la fece cercava di capire che cosa vedono le reti
 
 ## Esempi svolti {#esempi}
 
-::: esempio Cento spinte da un centesimo
+::: esempio Somma di molte perturbazioni minime
 Un classificatore lineare ha $100$ pesi, metà $+0{,}5$ e metà $-0{,}5$, e risponde «sì» quando $w\cdot x>0$. Per un caso $w\cdot x=1{,}2$. Quale $\varepsilon$ basta a rovesciare la risposta? Che effetto fa lo stesso ritocco con segni a caso?
 
 **Il caso peggiore.** $\varepsilon\cdot100\cdot0{,}5=1{,}2$, quindi $\varepsilon=0{,}024$.
@@ -111,7 +111,7 @@ Un classificatore lineare ha $100$ pesi, metà $+0{,}5$ e metà $-0{,}5$, e risp
 **La lettura.** Ogni entrata cambia di due centesimi e mezzo. Nessuna, da sola, avrebbe insospettito qualcuno.
 :::
 
-::: esempio Una prova contro le prove a caso
+::: esempio Robustezza verificata con prove casuali
 Un'azienda prova il suo classificatore con un milione di ritocchi a caso e nessuno lo inganna. In $100$ dimensioni il caso peggiore dista $10$ deviazioni da quelli a caso. Che cosa ha dimostrato la prova?
 
 **La probabilità** di arrivare a $10$ deviazioni per caso è minore di $e^{-50}\approx 2\cdot10^{-22}$.
@@ -121,7 +121,7 @@ Un'azienda prova il suo classificatore con un milione di ritocchi a caso e nessu
 **La lettura.** La prova ha escluso i guasti casuali, e chi cerca il punto debole lo trova al primo colpo. La sicurezza si prova mettendosi nei panni di chi attacca.
 :::
 
-::: esempio Il prezzo della difesa
+::: esempio Accuratezza e robustezza
 Una rete normale indovina il $96\%$ dei casi puliti e il $4\%$ di quelli ritoccati; una addestrata sul caso peggiore l'$87\%$ e il $55\%$. Se una quota $q$ dei casi è ritoccata, da quale $q$ conviene la seconda?
 
 **L'uguaglianza.** $0{,}96-0{,}92q=0{,}87-0{,}32q$, quindi $q=\tfrac{0{,}09}{0{,}6}=15\%$.
@@ -176,21 +176,21 @@ Per ogni addestramento: quante giuste su mille casi puliti, ritoccati a caso, ri
 
 ## Gli errori tipici {#errori}
 
-::: errore Provare una difesa contro l'attacco di ieri
+::: errore Difesa provata su attacchi noti
 Molte difese pubblicate sono cadute in poche settimane, perché erano state provate contro attacchi che le ignoravano. Una difesa si giudica contro qualcuno che la conosce nei dettagli e cerca di aggirarla.
 :::
 
-::: errore Leggere la sicurezza come prova
+::: errore Sicurezza dichiarata intesa come prova
 Una risposta al $99\%$ può essere sbagliata, e il ritocco peggiore spesso produce risposte **più** sicure di quelle vere. Il numero misura la distanza da un confine, e la direzione giusta per attraversarlo può essere vicinissima.
 :::
 
-::: errore Provare gli attacchi su sistemi altrui
+::: errore Prove su sistemi altrui
 Cercare il punto debole è un mestiere utile, e si fa sui propri modelli o con un permesso scritto. Chi trova una falla in un sistema in uso avvisa chi lo gestisce, e gli dà il tempo di ripararla prima di parlarne.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un ritocco a mano [base]
+::: esercizio Perturbazione di un modello lineare [base]
 $w=(2;-1;0{,}5)$ e $x=(0{,}3;0{,}2;0{,}4)$: la risposta è «sì» se $w\cdot x>0$. Trova $w\cdot x$, il ritocco peggiore con $\varepsilon=0{,}2$ e la risposta nuova. Qual è il più piccolo $\varepsilon$ che inganna?
 >>> soluzione
 **Il punteggio.** $0{,}6-0{,}2+0{,}2=0{,}6$: sì.
@@ -200,7 +200,7 @@ $w=(2;-1;0{,}5)$ e $x=(0{,}3;0{,}2;0{,}4)$: la risposta è «sì» se $w\cdot x>
 **Il più piccolo.** $\tfrac{0{,}6}{3{,}5}\approx 0{,}171$.
 :::
 
-::: esercizio Quante entrate [base]
+::: esercizio Effetto avversario e dimensione [base]
 Tutti i pesi valgono $\pm1$. Quanto vale il rapporto fra effetto peggiore ed effetto tipico a caso con $16$, $784$ e $150\,528$ entrate? L'ultima è una foto $224\times224$ a tre colori.
 >>> soluzione
 **In generale.** $\tfrac{\varepsilon n}{\varepsilon\sqrt n}=\sqrt n$.
@@ -208,7 +208,7 @@ Tutti i pesi valgono $\pm1$. Quanto vale il rapporto fra effetto peggiore ed eff
 **I numeri.** $4$, $28$ e circa $388$: più dettagli entrano, più lo spazio offre direzioni pericolose.
 :::
 
-::: esercizio Un'altra misura del ritocco [medio]
+::: esercizio Perturbazione limitata in norma euclidea [medio]
 Supponi che il vincolo riguardi la lunghezza totale, $\lVert\delta\rVert\le\rho$, invece che ogni entrata. Qual è il ritocco peggiore per $w\cdot x$? E se si possono cambiare al massimo $k$ entrate, di quanto si vuole ciascuna fra $-1$ e $1$? Quale dei tre descrive meglio un adesivo?
 >>> soluzione
 **Lunghezza totale.** Per Cauchy e Schwarz conviene $\delta=\rho\,\tfrac w{\lVert w\rVert}$, con effetto $\rho\lVert w\rVert$.
@@ -218,7 +218,7 @@ Supponi che il vincolo riguardi la lunghezza totale, $\lVert\delta\rVert\le\rho$
 **L'adesivo** cambia molto pochi punti vicini fra loro: somiglia al terzo.
 :::
 
-::: esercizio Chi era nell'elenco [medio]
+::: esercizio Inferenza di appartenenza [medio]
 Una rete dà sicurezza sopra $0{,}95$ al $90\%$ degli esempi visti in addestramento e al $30\%$ di quelli nuovi. Un curioso prova la cartella di una persona, che con probabilità $0{,}5$ era fra gli esempi, e ottiene $0{,}98$. Che probabilità le assegna adesso? Perché è un problema, se la rete riguarda una malattia? Come si riduce?
 >>> soluzione
 **Bayes.** $\tfrac{0{,}5\cdot0{,}9}{0{,}5\cdot0{,}9+0{,}5\cdot0{,}3}=75\%$.
@@ -228,7 +228,7 @@ Una rete dà sicurezza sopra $0{,}95$ al $90\%$ degli esempi visti in addestrame
 **I rimedi.** Ridurre il sovradattamento, aggiungere un rumore calibrato durante l'addestramento, dare la risposta senza la sicurezza esatta.
 :::
 
-::: esercizio Addestrarsi sul peggiore, in formula [avanzato]
+::: esercizio Addestramento avversario di un modello lineare [avanzato]
 Per un classificatore lineare con perdita $\ln(1+e^{-m})$, dove $m=y\,(w\cdot x)$, mostra che addestrarsi sul caso peggiore entro $\varepsilon$ equivale a usare $m-\varepsilon\sum_i|w_i|$. A quale freno sui pesi somiglia? In che cosa è diverso? Che cosa succede ai pesi piccoli?
 >>> soluzione
 **La sostituzione.** La perdita cala con $m$, quindi il peggio è rendere $m$ minimo: $\min_\delta y\,w\cdot(x+\delta)=m-\varepsilon\sum_i|w_i|$.
@@ -240,21 +240,21 @@ Per un classificatore lineare con perdita $\ln(1+e^{-m})$, dove $m=y\,(w\cdot x)
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si deriva
+::: domanda Variabile di derivazione nell'attacco
 Nel calcolo del ritocco peggiore si deriva la perdita rispetto…
 ( ) ai pesi, come in addestramento. | I pesi qui restano fermi.
 (x) all'immagine in entrata, con i pesi fermi. | Si chiede quale punto conviene schiarire o scurire.
 ( ) alla risposta giusta. | L'etichetta è un dato, uguale per tutto il conto.
 :::
 
-::: domanda Una prova generosa
+::: domanda Limite delle prove casuali
 Un sistema supera $10\,000$ prove con immagini sfocate, storte e rumorose. Che cosa si può affermare?
 ( ) È sicuro contro chi vuole ingannarlo. | Nessuna di quelle immagini cercava il punto debole.
 (x) Regge bene a quei disturbi, se capitano per caso. | È già utile, ed è un'altra domanda rispetto a un attacco.
 ( ) Nulla: servono milioni di prove. | Anche milioni di prove a caso mancherebbero la direzione peggiore.
 :::
 
-::: domanda Pesi segreti
+::: domanda Segretezza dei pesi e sicurezza
 Un'azienda tiene segreti i pesi della sua rete, e si sente protetta. Perché è una protezione debole?
 ( ) Perché i pesi si indovinano facilmente. | Sono milioni di numeri, e indovinarli è impossibile.
 ( ) Perché la rete sbaglia comunque qualche volta. | È vero di ogni rete, e il problema qui è un altro.

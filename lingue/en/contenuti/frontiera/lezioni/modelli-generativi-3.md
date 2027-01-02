@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The way back
+::: problema Diffusion and time reversal
 Pour a drop of ink into a glass of water. In a minute the drop becomes a thread, then a cloud, then a uniform grey. Ruining the shape is easy and happens by itself. And if somebody filmed thousands of drops while they dissolve, could they learn to run the film backwards?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The perfect sculptor
+::: previsione Optimal reconstruction and memorisation
 We give the sculptor the eighty true examples and let them calculate the **exact** estimate of the clean point, without errors. Starting from $140$ different noises, what do they produce?
 ( ) New points, scattered along the shape.
 (x) The starting examples, one on top of another.
@@ -84,7 +84,7 @@ They are the same weights as attention: the noisy point is the query, the exampl
 
 **Where novelty comes from.** The perfect sculptor copies. A real network is slightly wrong: it has fewer weights than would be needed to remember everything, and its estimates **smooth together** nearby examples. That regular imprecision, similar to the laboratory's halo, is what we call generalising.
 
-::: approfondimento From thermodynamics to images
+::: approfondimento Thermodynamic origin of the method
 The idea is by Jascha Sohl-Dickstein and colleagues, in $2015$, inspired by the physics of systems far from equilibrium: ruin slowly and reverse. In $2019$ Yang Song and Stefano Ermon learned a related quantity, the direction in which probability grows. In $2020$ Jonathan Ho, Ajay Jain and Pieter Abbeel showed that predicting the noise with a simple squared error gives images of great quality. Two years later the method was inside the programs that turn a sentence into an image.
 :::
 
@@ -104,7 +104,7 @@ The two noises are independent, and their sum is a bell of variance $b-ab+1-b=1-
 
 ## Worked examples {#esempi}
 
-::: esempio Dirtying and cleaning
+::: esempio Addition of noise and reconstruction
 A square is worth $x_0=2$. With $\alpha_t=0.64$ and noise $\epsilon=-0.5$, what is $x_t$? If the network estimates $\hat\epsilon=-0.4$, which clean value does it reconstruct?
 
 **The dirty one.** $0.8\cdot2+0.6\cdot(-0.5)=1.3$.
@@ -114,7 +114,7 @@ A square is worth $x_0=2$. With $\alpha_t=0.64$ and noise $\epsilon=-0.5$, what 
 **The reading.** An error of $0.1$ on the noise becomes $0.075$ on the value. With $\alpha_t=0.01$ the same error would have become almost $1$: at the start the estimates are uncertain, and we take small steps.
 :::
 
-::: esempio Only two examples
+::: esempio Optimal estimate with two examples
 The only possible examples are $-1$ and $1$. We see $x_t=0.5$. What is the best estimate with $\alpha_t=0.5$? And with $\alpha_t=0.95$?
 
 **The weights.** Their ratio is $e^{2x_t\sqrt{\alpha_t}/(1-\alpha_t)}$, so $\hat x_0=\tanh\tfrac{x_t\sqrt{\alpha_t}}{1-\alpha_t}$.
@@ -124,7 +124,7 @@ The only possible examples are $-1$ and $1$. We see $x_t=0.5$. What is the best 
 **The reading.** At half noise the estimate is a value that **no** example has, a mean between the two possibilities. When the noise falls, the choice is made.
 :::
 
-::: esempio What an image costs
+::: esempio Generation time of an image
 A network takes $0.05$ seconds for one estimate. How long does an image take with $1000$ steps? And with $25$? How many does a network trained with the contest, which takes the same time, produce meanwhile?
 
 **The times.** $50$ seconds and $1.25$ seconds.
@@ -167,21 +167,21 @@ The same eight noises, two sculptors. With no halo every number is one of the fi
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the network removes the noise in one stroke
+::: errore Noise removal in a single step
 The first estimate, from pure noise, is a blur: the mean of all the images. The image is born because the estimate is corrected at every step, on a point that is less and less dirty.
 :::
 
-::: errore Thinking that a smaller error is always better
+::: errore Minimum error and copying of the examples
 On the training examples the smallest possible error is that of whoever copies. A network that reaches it has stopped inventing. We check the error on examples kept aside, and the distance of the images produced from those seen.
 :::
 
-::: errore Forgetting to say where we are
+::: errore Noise level not provided
 The network must know how much noise to expect: the same grey dot must be treated differently at step $3$ and at step $900$. The time $t$ enters as an input, usually with a wave mark like that of the places in a text.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How much of the trace is left [base]
+::: esercizio Amplitude of the signal and of the noise [base]
 With $\alpha_t=0.36$, by how much are the image and the noise multiplied? Which $\alpha_t$ gives equal weights?
 >>> soluzione
 **The factors.** $0.6$ and $\sqrt{0.64}=0.8$.
@@ -189,7 +189,7 @@ With $\alpha_t=0.36$, by how much are the image and the noise multiplied? Which 
 **Equal** for $\alpha_t=0.5$, with $0.707$ each.
 :::
 
-::: esercizio Composing two steps [base]
+::: esercizio Composition of two noise steps [base]
 One step keeps $a=0.9$, the next $b=0.8$. To which single step are they equivalent? How many steps with $a=0.98$ are needed to go below $0.01$?
 >>> soluzione
 **The product.** $0.72$.
@@ -197,7 +197,7 @@ One step keeps $a=0.9$, the next $b=0.8$. To which single step are they equivale
 **How many.** $\tfrac{\ln0.01}{\ln0.98}\approx 227.9$: $228$ steps are needed.
 :::
 
-::: esercizio Three examples, much noise [medio]
+::: esercizio Optimal estimate with three examples [medio]
 The examples are $0$, $3$ and $6$, and we see $x_t=1$ with $\alpha_t=0.04$. Calculate the weights and the estimate. Why does it resemble the mean, even if $x_t=1$ seems to point to a precise example?
 >>> soluzione
 **The distances.** The centres are $0.2\cdot(0,3,6)=(0;0.6;1.2)$, the variance $0.96$. Exponents: $\tfrac{1}{1.92}=0.521$; $\tfrac{0.16}{1.92}=0.083$; $\tfrac{0.04}{1.92}=0.021$.
@@ -207,7 +207,7 @@ The examples are $0$, $3$ and $6$, and we see $x_t=1$ with $\alpha_t=0.04$. Calc
 **The reason.** The trace is squashed five times and the noise covers the differences: the three examples stay almost even, and their mean is $3$.
 :::
 
-::: esercizio Completing an image [medio]
+::: esercizio Image completion [medio]
 You have a generator from noise and a photo with a torn corner. How would you use the steps to fill the corner consistently with the rest, without retraining anything? Why does the result change every time?
 >>> soluzione
 **The method.** We start from noise. At every step we replace the known part with the true photo, **dirtied** to the amount of noise of that step, and let the network clean everything together.
@@ -217,7 +217,7 @@ You have a generator from noise and a photo with a torn corner. How would you us
 **The variety** comes from the starting noise: more than one corner is compatible with the same photo, and each is a plausible invention. The true content of the corner stays unknown.
 :::
 
-::: esercizio Noise and direction of climb [avanzato]
+::: esercizio Tweedie's formula [avanzato]
 Let $p_t$ be the distribution of $x_t$. Show that $\nabla\ln p_t(x)=-\tfrac{\mathbb E[\epsilon\mid x_t=x]}{\sqrt{1-\alpha_t}}$. What does it mean for a network that predicts the noise?
 >>> soluzione
 **The distribution.** $p_t(x)=\mathbb E_{x_0}\big[c\,e^{-\lVert x-\sqrt{\alpha_t}x_0\rVert^2/2(1-\alpha_t)}\big]$.
@@ -229,21 +229,21 @@ Let $p_t$ be the distribution of $x_t$. Show that $\nabla\ln p_t(x)=-\tfrac{\mat
 
 ## Did you get it? {#domande}
 
-::: domanda Why so many steps
+::: domanda Need for many steps
 Why do we not go from pure noise to the image with a single estimate?
 ( ) Because the network is too slow. | A single step would be the fastest way.
 ( ) Because every step adds an object. | The steps make everything sharper together, from large shapes to details.
 (x) Because the first estimate is the mean of all the possibilities. | With so much noise every image is compatible; the choice is made little by little.
 :::
 
-::: domanda The smallest error
+::: domanda Theoretical minimum training error
 An enormous network reaches on the training examples the same error as the perfect sculptor. What do you expect from its images?
 ( ) Noise. | The error is smallest: it knows how to remove the noise very well.
 ( ) The best possible new images. | New images are born from estimates that smooth nearby examples together.
 (x) Copies of the examples seen. | That error is reached only by knowing which the examples are, one by one.
 :::
 
-::: domanda Same noise, same drawing
+::: domanda Deterministic generation
 You use the version without added chance and start twice from the same noise. What do you get?
 ( ) The same image, with different details. | Every step is a determined calculation: the details coincide too.
 (x) The same image. | The starting noise acts as the address of the image.

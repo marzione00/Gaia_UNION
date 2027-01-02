@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'album delle figurine
+::: problema Problema del collezionista
 In ogni pacco di biscotti c'è una figurina, scelta a caso fra sei. Quanti pacchi bisogna comprare, in media, per completare la serie? Sei sono il minimo. Dodici? Venti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Cento cappelli
+::: previsione Numero medio di punti fissi
 Cento invitati lasciano il cappello all'ingresso. All'uscita i cappelli vengono restituiti completamente a caso. Quanti invitati, in media, ricevono il proprio?
 ( ) Quasi zero.
 (x) Uno.
@@ -80,7 +80,7 @@ Da $N$ oggetti, dei quali $K$ speciali, se ne estraggono $n$ senza rimetterli. I
 
 La media è la stessa della binomiale con $p=\tfrac KN$: lo dicono le indicatrici, che ignorano la dipendenza. La varianza è più piccola del fattore $\tfrac{N-n}{N-1}$, perché ogni estrazione toglie una possibilità alle successive. Con $n=N$ si estrae tutto, e l'incertezza sparisce.
 
-::: approfondimento Contare gli assenti
+::: approfondimento Conteggio degli elementi assenti
 Le indicatrici risolvono anche problemi in cui l'oggetto da contare è un'assenza. Quante figurine diverse si hanno dopo $m$ pacchi? Ogni figurina manca con probabilità $\left(\tfrac56\right)^m$, quindi in media se ne hanno $6\left(1-\left(\tfrac56\right)^m\right)$: con dodici pacchi circa $5{,}3$. Lo stesso conto dice quante specie di uccelli si sono viste dopo un certo numero di avvistamenti, quante parole diverse contiene un testo, quanti posti di una tabella restano vuoti. Gli ecologi lo usano al contrario: dal numero di specie viste una volta sola stimano quante ne restano da scoprire.
 :::
 
@@ -94,7 +94,7 @@ Le indicatrici risolvono anche problemi in cui l'oggetto da contare è un'assenz
 
 ## Esempi svolti {#esempi}
 
-::: esempio Cambi di faccia
+::: esempio Numero medio di alternanze
 Una moneta equa viene lanciata dieci volte. In media, quante volte il risultato cambia rispetto al lancio precedente?
 
 **Gli interruttori.** Uno per ogni coppia di lanci vicini: sono nove.
@@ -104,7 +104,7 @@ Una moneta equa viene lanciata dieci volte. In media, quante volte il risultato 
 **La media.** $\tfrac92=4{,}5$. Chi inventa una sequenza «a caso» ne mette di solito sei o sette, e si fa scoprire.
 :::
 
-::: esempio L'ambo al lotto
+::: esempio Probabilità di un ambo
 Su ogni ruota del lotto si estraggono $5$ numeri fra $90$. Chi gioca due numeri vince se escono entrambi, e riceve $250$ volte la puntata. Quanto è probabile, e quanto rende in media un euro?
 
 **La legge.** Ipergeometrica: $\binom52$ coppie vincenti su $\binom{90}{2}$. $\tfrac{10}{4005}=\tfrac1{400{,}5}$.
@@ -114,7 +114,7 @@ Su ogni ruota del lotto si estraggono $5$ numeri fra $90$. Chi gioca due numeri 
 **Il confronto.** La roulette rende $0{,}97$. Un premio grande e raro nasconde meglio una perdita.
 :::
 
-::: esempio Controllare un lotto
+::: esempio Legge ipergeometrica per un controllo
 In un lotto di $50$ pezzi $4$ sono difettosi. Se ne controllano $5$. Quanto è probabile non trovarne nessuno?
 
 **Esatta.** $\dfrac{\binom{46}{5}}{\binom{50}{5}}=\dfrac{46\cdot45\cdot44\cdot43\cdot42}{50\cdot49\cdot48\cdot47\cdot46}\approx 0{,}647$.
@@ -153,21 +153,21 @@ Un album da cento figurine richiede in media più di cinquecento pacchi. Gli sca
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare la distribuzione quando basta la media
+::: errore Distribuzione completa calcolata senza necessità
 Se la domanda chiede soltanto un numero medio, le indicatrici evitano quasi tutto il lavoro. La distribuzione completa serve per domande del tipo «quanto è probabile superare venti?».
 :::
 
-::: errore Usare le indicatrici per la varianza senza i termini misti
+::: errore Covarianze omesse nella varianza
 $\operatorname{Var}(N)=\sum\operatorname{Var}(I_i)$ vale con eventi indipendenti. Negli altri casi si aggiungono i termini con le coppie, come nel conto dei cappelli.
 :::
 
-::: errore Dimenticare che cosa è fissato
+::: errore Grandezza fissata e grandezza casuale
 «Dieci lanci, quante teste?» e «quanti lanci per dieci teste?» sembrano simili. Nella prima è fissato il numero di prove, nella seconda quello dei successi, e le leggi sono diverse.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro situazioni [base]
+::: esercizio Riconoscimento di quattro leggi [base]
 Indica la legge. (a) Telefonate in un'ora a un piccolo ufficio. (b) Assi in cinque carte da un mazzo di $52$. (c) Rigori segnati su otto, ognuno con probabilità $0{,}75$. (d) Concorsi tentati prima di vincerne uno.
 >>> soluzione
 **(a)** Poisson: molte persone, ciascuna con una piccola probabilità di chiamare.
@@ -177,7 +177,7 @@ Indica la legge. (a) Telefonate in un'ora a un piccolo ufficio. (b) Assi in cinq
 **(c)** Binomiale con $n=8$, se i tiri sono indipendenti. **(d)** Geometrica, se la probabilità resta la stessa.
 :::
 
-::: esercizio Coppie di compleanni [base]
+::: esercizio Coppie con lo stesso compleanno [base]
 In una classe di $30$ persone, quante coppie festeggiano in media lo stesso giorno?
 >>> soluzione
 **Gli interruttori.** Uno per coppia: $\binom{30}{2}=435$, ciascuno acceso con probabilità $\tfrac1{365}$.
@@ -185,7 +185,7 @@ In una classe di $30$ persone, quante coppie festeggiano in media lo stesso gior
 **La media.** $\tfrac{435}{365}\approx 1{,}19$.
 :::
 
-::: esercizio Quanto disordine [medio]
+::: esercizio Numero medio di inversioni [medio]
 Dieci libri numerati vengono messi in fila a caso. Un'inversione è una coppia in cui il numero maggiore sta prima del minore. Quante ce ne sono in media?
 >>> soluzione
 **Le coppie.** $\binom{10}{2}=45$, e ognuna è invertita con probabilità $\tfrac12$.
@@ -195,7 +195,7 @@ Dieci libri numerati vengono messi in fila a caso. Un'inversione è una coppia i
 **L'uso.** È il numero medio di scambi fra vicini che un ordinamento per inserzione compie: in generale $\tfrac{n(n-1)}4$.
 :::
 
-::: esercizio Mezzo album [medio]
+::: esercizio Costo di metà collezione [medio]
 Un album ha $100$ figurine. Quanti pacchi servono in media per averne $50$ diverse? E per le altre $50$? Usa $1+\tfrac12+\dots+\tfrac1{100}\approx 5{,}187$ e $1+\tfrac12+\dots+\tfrac1{50}\approx 4{,}499$.
 >>> soluzione
 **La prima metà.** Le mancanti vanno da $100$ a $51$: $100\,(5{,}187-4{,}499)\approx 69$ pacchi.
@@ -205,7 +205,7 @@ Un album ha $100$ figurine. Quanti pacchi servono in media per averne $50$ diver
 **Il confronto.** Più di sei volte tanto per lo stesso numero di figurine.
 :::
 
-::: esercizio Il massimo di una lista [avanzato]
+::: esercizio Aggiornamenti del massimo in una lista [avanzato]
 Un programma scorre una lista di $n$ numeri diversi in ordine casuale e tiene il massimo trovato finora. Quante volte lo aggiorna, in media, contando la prima? Calcola il valore per $n=1000$, sapendo che $1+\tfrac12+\dots+\tfrac1{1000}\approx 7{,}485$.
 >>> soluzione
 **L'interruttore.** Al posto $k$ c'è un aggiornamento se il numero è il più grande fra i primi $k$.
@@ -219,21 +219,21 @@ Un programma scorre una lista di $n$ numeri diversi in ordine casuale e tiene il
 
 ## Hai capito? {#domande}
 
-::: domanda Serve l'indipendenza?
+::: domanda Linearità senza indipendenza
 La formula $E(N)=\sum P(A_i)$ richiede che gli eventi siano indipendenti?
 ( ) Sì, altrimenti si conta due volte. | Il rischio di contare due volte riguarda la probabilità dell'unione; qui si vuole proprio il numero di eventi.
 (x) No, vale sempre. | Viene dalla linearità, che è priva di ipotesi.
 ( ) Soltanto se sono disgiunti. | Se fossero disgiunti $N$ varrebbe al massimo uno.
 :::
 
-::: domanda Pescare senza rimettere
+::: domanda Estrazioni senza reinserimento
 Da un'urna con $10$ palline, $5$ bianche, se ne estraggono $5$. Rispetto all'estrazione con reimmissione, il numero di bianche ha:
 ( ) La stessa media e varianza maggiore. | Ogni bianca estratta rende meno probabile la successiva, e questo frena gli estremi.
 ( ) Media minore. | Ogni estrazione, presa da sola, dà una bianca con probabilità $\tfrac12$.
 (x) La stessa media e varianza minore. | Il fattore è $\tfrac{N-n}{N-1}=\tfrac59$.
 :::
 
-::: domanda Una figurina ancora
+::: domanda Attesa dell'ultima figurina
 Manca una sola figurina su sei. Si sono già comprati dieci pacchi inutili. Quanti ne servono ancora in media?
 (x) Sei. | L'attesa geometrica è priva di memoria.
 ( ) Meno di sei, perché ormai deve uscire. | I pacchi ignorano quelli già aperti.

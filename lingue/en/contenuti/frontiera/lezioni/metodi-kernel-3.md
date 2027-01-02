@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An impossible road
+::: problema Non-separable classes and soft margin
 Between the two species of iris the road without flowers does not exist: some *versicolor* have the petal of a *virginica*. The method of the widest road, with its rule of zero errors, refuses to answer. And even when the road exists, a single badly transcribed datum may reduce it to a path.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Raising the fine
+::: previsione Effect of the parameter $C$
 On the petals we go from $C=0.1$ to $C=100$. What happens to the road and to the points that decide it?
 ( ) It widens, and the support points increase.
 (x) It narrows, and the support points decrease.
@@ -86,7 +86,7 @@ No point can weigh more than $C$: an absurd datum has a limited influence.
 
 **More than two classes.** We train one border for every pair of classes, $\tfrac{K(K-1)}2$ in all, and have them vote. With ten digits there are $45$ borders, each on one fifth of the data.
 
-::: approfondimento A bet over dinner
+::: approfondimento Cortes and Vapnik, 1995
 In $1995$ Corinna Cortes and Vladimir Vapnik published the soft margin, testing it on handwritten digits taken from postal envelopes. In the same year, at Bell Labs, Vapnik and his boss Larry Jackel signed two bets, with a dinner at stake. Jackel held that by $2000$ people would have understood why large neural networks work. Vapnik, that by $2005$ no one in their right mind would use networks like those of the time. The witness was Yann LeCun. Both lost. Support vector machines ruled for fifteen years, and then the networks came back.
 :::
 
@@ -102,7 +102,7 @@ If $\xi_i>0$ then $\mu_i=0$ and $\alpha_i=C$. If $0<\alpha_i<C$ then $\mu_i>0$, 
 
 ## Worked examples {#esempi}
 
-::: esempio How much every flower pays
+::: esempio Slack variables on the petals
 With $C=1$ on the petals $f=-14.415+2.183\,\ell+2.254\,w$. How much do a *virginica* of $5.0\times1.7$ and a *versicolor* with the same measurements pay? And a *versicolor* of $4.5\times1.5$?
 
 **The first point.** $f\approx 0.33$. If it is *virginica*, $\xi=1-0.33=0.67$: on the right side, on the road. If it is *versicolor*, $\xi=1.33$: on the wrong side.
@@ -112,7 +112,7 @@ With $C=1$ on the petals $f=-14.415+2.183\,\ell+2.254\,w$. How much do a *virgin
 **The reading.** Of the hundred flowers, $25$ are on the edge or beyond. The other seventy-five could be missing.
 :::
 
-::: esempio A grid of trials
+::: esempio Grid search over $C$ and $\gamma$
 On the laboratory's two arcs, with ten folds on a hundred points, the errors are $15$ for $(\gamma=0.1,\,C=0.1)$, $8$ for $(1,1)$, $18$ for $(30,\,0.1)$, $18$ for $(30,100)$. Which pair do you keep?
 
 **The choice.** $(1,1)$. On the thousand new points that pair errs $10.2\%$ of the time, the others $18.7\%$, $19.3\%$ and $15.6\%$.
@@ -120,7 +120,7 @@ On the laboratory's two arcs, with ten folds on a hundred points, the errors are
 **The reading.** At the two extremes we err for opposite reasons. With a small $\gamma$ the border is almost straight; with a large $\gamma$ every point has its own little circle.
 :::
 
-::: esempio Ten ill and ninety healthy
+::: esempio Unbalanced classes and weights
 With classes this different the model may pay the ten fines and declare everyone healthy. How do we remedy it?
 
 **Two prices.** We use $C_+$ for the ill and $C_-$ for the healthy, for example $C_+=9C_-$: this way the two groups weigh the same.
@@ -159,21 +159,21 @@ The point at $2$ is positive, very close to the negatives. With a large $C$ the 
 
 ## Common mistakes {#errori}
 
-::: errore Leaving the default values
+::: errore Default parameters
 $C=1$ and $\gamma=1$ are nothing special. Changing the unit of a measurement, the same $\gamma$ becomes a hundred times too large or too small.
 :::
 
-::: errore Choosing by the error on the data seen
+::: errore Choice by the training error
 With a large $\gamma$ it always falls to zero. A warning sign is the number of support points: if they are almost all of them, the model is a list of data.
 :::
 
-::: errore Believing that more $C$ is stricter with real errors
+::: errore Value of $C$ and quality of the prediction
 A high $C$ is strict with the data seen, including the badly transcribed ones. On new data it may err more.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the fines [base]
+::: esercizio Computation of the hinge loss [base]
 Four points have $yf=2$, $1$, $0.4$, $-0.5$. Find the intrusions, how many are wrong, and the total cost with $C=2$ and $\lVert w\rVert=1$.
 >>> soluzione
 **The intrusions.** $0$, $0$, $0.6$, $1.5$. Only the last is wrong.
@@ -181,7 +181,7 @@ Four points have $yf=2$, $1$, $0.4$, $-0.5$. Find the intrusions, how many are w
 **The cost.** $\tfrac12+2\cdot2.1=4.7$.
 :::
 
-::: esercizio Recognising the points [base]
+::: esercizio Position of the points from the multipliers [base]
 With $C=1$ three points have $\alpha=0$, $0.3$, $1$. Where do they lie with respect to the road? Which one, removed, leaves everything the same?
 >>> soluzione
 **The places.** Off it, on the right side. On the edge. On the road or beyond.
@@ -189,7 +189,7 @@ With $C=1$ three points have $\alpha=0$, $0.3$, $1$. Where do they lie with resp
 **The useless one** is the first.
 :::
 
-::: esercizio The awkward point [medio]
+::: esercizio Solution in one dimension [medio]
 One negative at $0$, two at $1$; positives at $2$, $4$, $5$. The negative edge passes through $1$. Write the cost as a function of $w$ for $\tfrac23\le w\le2$, and find the best road for every $C$ between $\tfrac23$ and $2$. For which $C$ does the point at $2$ lie on the border?
 >>> soluzione
 **The cost.** $f(x)=w(x-1)-1$, so $f(2)=w-1$ and $\xi=2-w$. The other positives are in place if $3w-1\ge1$. The cost is $\tfrac12w^2+C(2-w)$.
@@ -199,7 +199,7 @@ One negative at $0$, two at $1$; positives at $2$, $4$, $5$. The negative edge p
 **On the border.** $f(2)=0$ for $w=1$, that is $C=1$.
 :::
 
-::: esercizio The limit of many classes [medio]
+::: esercizio Cost of the multi-class case [medio]
 With $K$ classes of $m$ cases each we train one border per pair. The time of a training grows as the square of the cases. Compare the work with that of $K$ “one against all” borders.
 >>> soluzione
 **In pairs.** $\tfrac{K(K-1)}2\,(2m)^2\approx2K^2m^2$.
@@ -207,7 +207,7 @@ With $K$ classes of $m$ cases each we train one border per pair. The time of a t
 **One against all.** $K\,(Km)^2=K^3m^2$: with ten classes about five times as much. Many small problems cost less than a few large ones.
 :::
 
-::: esercizio What each loss estimates [avanzato]
+::: esercizio Minimum of the expected hinge loss [avanzato]
 At a point class $+1$ has probability $p$. Find the $f$ that makes the mean loss smallest with the hinge and with the logistic $\ln(1+e^{-yf})$. Which of the two lets us recover $p$?
 >>> soluzione
 **The hinge.** Between $-1$ and $1$ the mean is $p(1-f)+(1-p)(1+f)=1+(1-2p)f$, a line; outside it grows. The minimum is at $f=1$ if $p>\tfrac12$, at $f=-1$ if $p<\tfrac12$.
@@ -219,21 +219,21 @@ At a point class $+1$ has probability $p$. Find the $f$ that makes the mean loss
 
 ## Did you get it? {#domande}
 
-::: domanda An infinite fine
+::: domanda Limit of infinite $C$
 What happens with $C\to\infty$ when the classes are mixed?
 ( ) The model always declares the larger class. | If anything it happens with a very small $C$.
 (x) Only the sum of the intrusions counts, and the width stops weighing. | The brake disappears, and with a rich kernel the model chases every point.
 ( ) We obtain the widest road without errors. | With mixed classes that road does not exist.
 :::
 
-::: domanda Ninety-six support points out of a hundred
+::: domanda Many support vectors
 A model with a bell kernel has zero errors on the data seen and $96$ support points out of $100$. What do you suspect?
 ( ) That $C$ is too small. | With a small $C$ many points are on the road, and errors on those seen usually appear.
 ( ) That the data are few and fine as they are. | The count of support points speaks about the model.
 (x) That $\gamma$ is too large: every point decides only for itself. | In the laboratory, with $\gamma=100$, on new points the error is $20\%$.
 :::
 
-::: domanda A very distant datum
+::: domanda Influence of a recording error
 A *versicolor* has been recorded with enormous measurements, deep in the *virginica* zone. Which method suffers least from it?
 (x) The soft margin with a moderate $C$. | Its $\alpha$ is at most $C$, however far it is.
 ( ) The road without errors. | With that datum the road ceases to exist.

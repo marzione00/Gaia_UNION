@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How many taxis the city has
+::: problema Number of taxis in a city
 You have just arrived in a city whose taxis are numbered from $1$ upwards, without gaps. In the first hour you see four of them: number $19$, $40$, $42$ and $60$. How many taxis are there in all? Sixty is the least possible. You need a single number, the best you can give.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three answers
+::: previsione Comparison of three estimators
 Whoever sees $19,40,42,60$ proposes three recipes. First: the largest number seen. Second: twice the mean, minus one, because the mean of $1,\dots,N$ is $\tfrac{N+1}2$. Third: the largest, stretched by the mean distance between the numbers. Which will be wrong by less, when used many times?
 ( ) The first, because it uses a number really seen.
 ( ) The second, because it uses all the data.
@@ -83,7 +83,7 @@ $$\parte{n}{\hat N}=\parte{x}{60}+\parte{g}{\left(\frac{60}4-1\right)}=60+\parte
 
 Bias alone deceives in both directions. Twice the mean is centred and is the worst of the three. The plain maximum is heavily biased and still beats twice the mean, because it is less spread out.
 
-::: approfondimento Counting tanks from afar
+::: approfondimento German tank problem
 During the Second World War the Allies wanted to know how many tanks Germany was producing. Spies spoke of about $1400$ a month. A group of statisticians studied the serial numbers stamped on the parts of captured tanks and, with the method of this lesson, estimated about $250$. After the war the German records proved the statisticians right, with a difference of a few tanks. The lesson also holds for those who publish numbers in sequence: progressive identifiers of orders, invoices or users tell anyone how big a company is.
 :::
 
@@ -99,7 +99,7 @@ $$E(M)=N-\frac{N-n}{n+1}=\frac{n(N+1)}{n+1}.\qquad\square$$
 
 ## Worked examples {#esempi}
 
-::: esempio An answer smaller than a datum
+::: esempio Estimate below an observed value
 Taxis $2$, $5$, $8$ and $57$ are seen. What do the three estimators answer?
 
 **The maximum.** $57$.
@@ -111,7 +111,7 @@ Taxis $2$, $5$, $8$ and $57$ are seen. What do the three estimators answer?
 **The reading.** The mean uses all the data and uses them badly. For this problem all the information about $N$ lies in the number of data and in the largest.
 :::
 
-::: esempio A thermometer that is half a degree off
+::: esempio Bias and spread of two instruments
 Two thermometers measure the same temperature. The first reads on average $0.5$ degrees too much, with standard deviation $0.2$. The second is centred, with standard deviation $1$. Which is better with a single reading? And averaging $25$ readings?
 
 **One reading.** Typical errors: $\sqrt{0.2^2+0.5^2}\approx 0.54$ against $1$. The first is better.
@@ -150,21 +150,21 @@ The columns are the answer with the four taxis seen, the mean of the twenty thou
 
 ## Common mistakes {#errori}
 
-::: errore Judging an estimator by one estimate
+::: errore Estimator judged from a single estimate
 “Twice the mean gave $101$, so it is excellent.” A lucky arrow. The quality lies in the sampling distribution, which is calculated or simulated.
 :::
 
-::: errore Asking first of all for the absence of bias
+::: errore Unbiasedness as the first criterion
 A centred estimator can be terrible, a slightly biased one excellent. The overall error matters, and bias is one of its two parts.
 :::
 
-::: errore Forgetting how the data arrived
+::: errore Ignored data-collection mechanism
 If the taxis with high numbers work mostly at night, whoever watches them by day underestimates the total, whatever formula they use. The calculation assumes that every taxi has the same probability of passing.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Lottery tickets [base]
+::: esercizio Estimate of the number of tickets [base]
 The tickets are numbered from $1$ to $N$. You see five: $12,31,58,77,120$. Calculate the three estimates of $N$.
 >>> soluzione
 **The maximum.** $120$.
@@ -174,7 +174,7 @@ The tickets are numbered from $1$ to $N$. You see five: $12,31,58,77,120$. Calcu
 **The stretched maximum.** $120\cdot 1.2-1=143$.
 :::
 
-::: esercizio Two parts of an error [base]
+::: esercizio Decomposition of the squared error [base]
 An estimator has variance $9$ and bias $-4$. What is the typical error? And that of a centred estimator with variance $16$?
 >>> soluzione
 **The first.** $\sqrt{9+16}=5$.
@@ -182,7 +182,7 @@ An estimator has variance $9$ and bias $-4$. What is the typical error? And that
 **The second.** $\sqrt{16}=4$: it is wrong by less, although it is more spread out.
 :::
 
-::: esercizio How long it pays to wait [medio]
+::: esercizio Sample size for a given relative error [medio]
 The variance of the stretched maximum is $\dfrac{(N+1)(N-n)}{n(n+2)}$. Calculate the typical error for $N=100$ with $n=4$ and with $n=16$. How much does it improve when the data are quadrupled? Compare it with the improvement of a mean.
 >>> soluzione
 **With four.** $\tfrac{101\cdot 96}{24}=404$, square root $20.1$.
@@ -192,7 +192,7 @@ The variance of the stretched maximum is $\dfrac{(N+1)(N-n)}{n(n+2)}$. Calculate
 **The comparison.** The error is divided by $3.7$, almost four. That of a mean is divided by $\sqrt4=2$. The maximum learns like $\tfrac1n$ because the edge of a population is found faster than its centre.
 :::
 
-::: esercizio The variance of twice the mean [medio]
+::: esercizio Variance of twice the mean [medio]
 A number drawn at random between $1$ and $N$ has variance $\tfrac{N^2-1}{12}$. For draws with repetition calculate the variance of $2\bar X-1$ and the typical error with $N=100$, $n=4$. Why does the table say $28.4$, a little less?
 >>> soluzione
 **The variance.** $4\cdot\tfrac{N^2-1}{12n}=\tfrac{N^2-1}{3n}$.
@@ -202,7 +202,7 @@ A number drawn at random between $1$ and $N$ has variance $\tfrac{N^2-1}{12}$. F
 **The difference.** Without repetition the variance must be multiplied by $\tfrac{N-n}{N-1}=\tfrac{96}{99}$: $\sqrt{\tfrac{101\cdot 96}{12}}\approx 28.4$. Whoever has already passed cannot pass again, and every new taxi brings a little more information.
 :::
 
-::: esercizio Being wrong on purpose [avanzato]
+::: esercizio Advantageous bias [avanzato]
 In the continuous case, $X_1,\dots,X_n$ uniform between $0$ and $\theta$, the maximum $M$ has $E(M)=\tfrac{n}{n+1}\theta$ and $E(M^2)=\tfrac{n}{n+2}\theta^2$. Among the estimators $cM$ find the one with minimum squared error. Is it centred?
 >>> soluzione
 **The error.** $E((cM-\theta)^2)=\theta^2\left(\tfrac{c^2n}{n+2}-\tfrac{2cn}{n+1}+1\right)$.
@@ -216,21 +216,21 @@ In the continuous case, $X_1,\dots,X_n$ uniform between $0$ and $\theta$, the ma
 
 ## Did you get it? {#domande}
 
-::: domanda What is random
+::: domanda Randomness of the estimator
 “The estimator $\hat N$ is a random variable.” What changes at random?
 (x) The sample, and with it the result of the recipe. | Another hour of observation would give four other numbers and another estimate.
 ( ) The true number of taxis. | It is fixed: we do not know it, and it stays the same.
 ( ) The formula. | It is decided in advance and stays the same for every sample.
 :::
 
-::: domanda Why stretch the maximum
+::: domanda Correction of the sample maximum
 Why does the largest number seen almost always underestimate the total?
 ( ) Because there are fewer taxis with a high number. | Every number appears only once, whether high or low.
 (x) It equals the total only if the very last one is among the few seen. | In all the other cases it stays below, and never above.
 ( ) Because four data are too few to calculate a maximum. | The maximum can be calculated with any number of data; the bias decreases as $n$ grows and stays negative.
 :::
 
-::: domanda Two laboratories
+::: domanda Comparison of laboratories
 Laboratory A is centred with standard deviation $3$. Laboratory B has bias $1$ and standard deviation $2$. You need a single measurement. Which do you choose?
 ( ) A, because it is centred. | Its typical error is $3$.
 (x) B. | $\sqrt{2^2+1^2}\approx 2.24$ is less than $3$.

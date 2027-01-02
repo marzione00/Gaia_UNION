@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'ultima cifra di un numero mostruoso ¦ The last digit of a monstrous number
+::: problema Ultima cifra di una potenza ¦ Last digit of a power
 Il numero $7^{2026}$ ha più di millesettecento cifre. Qual è l'ultima?
 @ The number $7^{2026}$ has more than seventeen hundred digits. What is the last one?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Throwing away the rounds loses something: from the arrival time it is impossible to go back to how many days have passed. Comparisons, "greater" and "less", are lost too.
 
 # esperimento
-::: previsione Cinque passi alla volta ¦ Five steps at a time
+::: previsione Periodo di una somma ripetuta ¦ Period of a repeated sum
 Su un orologio con $12$ ore si parte da $0$ e si avanza sempre di $5$. Quante ore diverse si toccano prima di tornare a $0$?
 @ On a clock with $12$ hours we start from $0$ and always move forward by $5$. How many different hours are touched before coming back to $0$?
 ( ) $3$
@@ -92,7 +92,7 @@ Tre cose cambiano rispetto agli interi, e conviene saperle prima di sbagliare. L
 @ | exponents are reduced like bases | false | $2^5=32\equiv2\pmod5$, and $2^0=1$ |
 La terza riga è l'errore più comune. L'esponente conta quante volte si moltiplica, è un numero intero vero e proprio, e segue un altro orologio: nel problema iniziale le basi si riducevano modulo $10$ e gli esponenti modulo $4$.
 @ The third row is the most common mistake. The exponent counts how many times we multiply, it is a genuine integer, and follows another clock: in the initial problem the bases were reduced modulo $10$ and the exponents modulo $4$.
-::: approfondimento Provare con il nove ¦ Casting out nines
+::: approfondimento Prova del nove ¦ Casting out nines
 Un numero è congruo modulo $9$ alla somma delle sue cifre, perché $10\equiv1$ e quindi ogni potenza di dieci vale $1$. Da qui viene la **prova del nove**, insegnata per secoli ai contabili. Per controllare $347\cdot582=201\,954$ si riducono i fattori: $3+4+7=14\to5$ e $5+8+2=15\to6$. Il prodotto è $30\to3$. Il risultato: $2+0+1+9+5+4=21\to3$. Torna. La prova scopre molti errori, e ne lascia passare alcuni. Due cifre scambiate danno la stessa somma, e un errore di $9$ o di un suo multiplo è invisibile: se la prova fallisce il conto è sbagliato, se riesce il conto **può** essere giusto. È una condizione necessaria. I metodi moderni per controllare i calcoli di algebra al calcolatore usano la stessa idea con numeri primi enormi scelti a caso, e la probabilità di un errore non visto diventa piccolissima.
 @ A number is congruent modulo $9$ to the sum of its digits, because $10\equiv1$ and so every power of ten is worth $1$. From here comes **casting out nines**, taught for centuries to accountants. To check $347\cdot582=201\,954$ reduce the factors: $3+4+7=14\to5$ and $5+8+2=15\to6$. The product is $30\to3$. The result: $2+0+1+9+5+4=21\to3$. It works. The check discovers many mistakes, and lets some through. Two swapped digits give the same sum, and an error of $9$ or a multiple of it is invisible: if the check fails the calculation is wrong, if it succeeds the calculation **may** be right. It is a necessary condition. Modern methods for checking computer algebra calculations use the same idea with enormous prime numbers chosen at random, and the probability of an unseen error becomes extremely small.
 :::
@@ -104,7 +104,7 @@ Un numero è congruo modulo $9$ alla somma delle sue cifre, perché $10\equiv1$ 
 @ **The operations respect congruence.** Let $a'=a+hn$ and $b'=b+kn$. Then $a'+b'=a+b+(h+k)n$ and $a'b'=ab+(ak+bh+hkn)n$: the differences are multiples of $n$. Powers are obtained by repeating the product, by induction on $k$. $\square$
 
 # esempi
-::: esempio Che giorno sarà ¦ What day it will be
+::: esempio Giorno della settimana dopo molti giorni ¦ Day of the week after many days
 Oggi è lunedì. Che giorno sarà fra $100$ giorni? E fra $10^{20}$?
 @ Today is Monday. What day will it be in $100$ days? And in $10^{20}$?
 **La prima.** $100=14\cdot7+2$: due giorni dopo, mercoledì.
@@ -114,7 +114,7 @@ Oggi è lunedì. Che giorno sarà fra $100$ giorni? E fra $10^{20}$?
 **La seconda.** $10^{20}=(10^6)^3\cdot10^2\equiv2$: di nuovo mercoledì.
 @ **The second.** $10^{20}=(10^6)^3\cdot10^2\equiv2$: Wednesday again.
 :::
-::: esempio Divisibile per undici ¦ Divisible by eleven
+::: esempio Criterio di divisibilità per undici ¦ Divisibility criterion for eleven
 Trovare una regola di divisibilità per $11$ e applicarla a $918\,082$.
 @ Find a divisibility rule for $11$ and apply it to $918\,082$.
 **L'idea.** $10\equiv-1\pmod{11}$, quindi $10^k\equiv(-1)^k$.
@@ -124,7 +124,7 @@ Trovare una regola di divisibilità per $11$ e applicarla a $918\,082$.
 **Il caso.** $2-8+0-8+1-9=-22$, multiplo di $11$. E infatti $918\,082=11\cdot83\,462$.
 @ **The case.** $2-8+0-8+1-9=-22$, a multiple of $11$. And indeed $918\,082=11\cdot83\,462$.
 :::
-::: esempio Un'equazione senza soluzioni ¦ An equation without solutions
+::: esempio Equazione priva di soluzioni intere ¦ Equation without integer solutions
 Mostrare che $x^2-5y^2=2$ è priva di soluzioni intere.
 @ Show that $x^2-5y^2=2$ has no integer solutions.
 **Si guarda modulo $5$.** Il termine $5y^2$ sparisce, e resta $x^2\equiv2$.
@@ -167,21 +167,21 @@ L'ultima riga ricorda che in Python il resto è sempre fra $0$ e $n-1$. In C++ e
 @ The last line recalls that in Python the remainder is always between $0$ and $n-1$. In C++ and in other languages `-7 % 5` is `-2`: congruent to $3$, and different as a number. Many program bugs are born here.
 
 # errori
-::: errore Ridurre l'esponente come se fosse una base ¦ Reducing the exponent as if it were a base
+::: errore Riduzione dell'esponente modulo la base ¦ Exponent reduced modulo the base
 L'ultima cifra di $3^{12}$ è $1$. Riducendo l'esponente modulo $10$ si avrebbe $3^2$, che finisce per $9$. L'esponente va ridotto con la lunghezza del ciclo, che qui è $4$: $12\equiv0$, e $3^0=1$.
 @ The last digit of $3^{12}$ is $1$. Reducing the exponent modulo $10$ would give $3^2$, which ends in $9$. The exponent must be reduced with the length of the cycle, which here is $4$: $12\equiv0$, and $3^0=1$.
 :::
-::: errore Semplificare senza pensarci ¦ Cancelling without thinking
+::: errore Semplificazione di una congruenza ¦ Simplification of a congruence
 Da $6x\equiv6\pmod{12}$ dedurre $x\equiv1$ perde $x=3,5,7,9,11$. Dividere per $c$ richiede una condizione su $c$ e $n$, che la prossima lezione precisa.
 @ Deducing $x\equiv1$ from $6x\equiv6\pmod{12}$ loses $x=3,5,7,9,11$. Dividing by $c$ requires a condition on $c$ and $n$, which the next lesson makes precise.
 :::
-::: errore Sbagliare di uno nei cicli ¦ Being off by one in cycles
+::: errore Errore di uno nei cicli ¦ Off-by-one error in cycles
 Dal lunedì $1$ al lunedì $15$ passano $14$ giorni, e i giorni elencati, estremi compresi, sono $15$. Prima di dividere si decide che cosa si sta contando.
 @ From Monday the $1$st to Monday the $15$th $14$ days pass, and the days listed, ends included, are $15$. Before dividing decide what is being counted.
 :::
 
 # esercizi
-::: esercizio Resti al volo ¦ Remainders on the fly [base]
+::: esercizio Calcolo di resti ¦ Computation of remainders [base]
 Calcola il resto modulo $7$ di: $50$; $-3$; $23\cdot45$; $15^{10}$.
 @ Calculate the remainder modulo $7$ of: $50$; $-3$; $23\cdot45$; $15^{10}$.
 >>> soluzione
@@ -194,7 +194,7 @@ Calcola il resto modulo $7$ di: $50$; $-3$; $23\cdot45$; $15^{10}$.
 **La potenza.** $15\equiv1$, quindi $1$.
 @ **The power.** $15\equiv1$, hence $1$.
 :::
-::: esercizio Turni di notte ¦ Night shifts [base]
+::: esercizio Coincidenza di due periodi ¦ Coincidence of two periods [base]
 Un'infermiera fa una notte ogni $5$ giorni, e la prima cade di martedì. Fra quanti giorni farà di nuovo una notte di martedì? Lavorerà di notte in tutti i giorni della settimana?
 @ A nurse works one night every $5$ days, and the first falls on a Tuesday. After how many days will she work a night on a Tuesday again? Will she work nights on every day of the week?
 >>> soluzione
@@ -207,7 +207,7 @@ Un'infermiera fa una notte ogni $5$ giorni, e la prima cade di martedì. Fra qua
 **L'ordine.** Martedì, domenica, venerdì, mercoledì, lunedì, sabato, giovedì.
 @ **The order.** Tuesday, Sunday, Friday, Wednesday, Monday, Saturday, Thursday.
 :::
-::: esercizio Ultime cifre ¦ Last digits [medio]
+::: esercizio Ultime cifre di potenze ¦ Last digits of powers [medio]
 Trova l'ultima cifra di $3^{100}$ e di $2^{77}+3^{77}$, e il resto di $2^{1000}$ modulo $7$.
 @ Find the last digit of $3^{100}$ and of $2^{77}+3^{77}$, and the remainder of $2^{1000}$ modulo $7$.
 >>> soluzione
@@ -220,7 +220,7 @@ Trova l'ultima cifra di $3^{100}$ e di $2^{77}+3^{77}$, e il resto di $2^{1000}$
 **Modulo $7$.** $2^3=8\equiv1$, ciclo lungo $3$; $1000\equiv1$: resto $2$.
 @ **Modulo $7$.** $2^3=8\equiv1$, a cycle of length $3$; $1000\equiv1$: remainder $2$.
 :::
-::: esercizio La cifra illeggibile ¦ The illegible digit [medio]
+::: esercizio Ricostruzione di una cifra mancante ¦ Reconstruction of a missing digit [medio]
 In $5?7\,304$ una cifra è cancellata, e si sa che il numero è divisibile per $9$. Qual è? E se si sapesse che è divisibile per $11$?
 @ In $5?7\,304$ one digit is erased, and we know that the number is divisible by $9$. Which is it? And if we knew it to be divisible by $11$?
 >>> soluzione
@@ -233,7 +233,7 @@ In $5?7\,304$ una cifra è cancellata, e si sa che il numero è divisibile per $
 **La verifica.** $587\,304=9\cdot65\,256$ e $557\,304=11\cdot50\,664$.
 @ **The check.** $587\,304=9\cdot65\,256$ and $557\,304=11\cdot50\,664$.
 :::
-::: esercizio Quanti giri ¦ How many loops [avanzato]
+::: esercizio Ordine di un elemento in $\mathbb Z_n$ ¦ Order of an element in $\mathbb Z_n$ [avanzato]
 Dimostra che sommando $a$ su un orologio di $n$ ore i giri sono $d$, il massimo comune divisore di $a$ e $n$, ciascuno lungo $\tfrac nd$.
 @ Prove that adding $a$ on a clock of $n$ hours the loops are $d$, the greatest common divisor of $a$ and $n$, each of length $\tfrac nd$.
 >>> soluzione
@@ -251,7 +251,7 @@ Dimostra che sommando $a$ su un orologio di $n$ ore i giri sono $d$, il massimo 
 :::
 
 # domande
-::: domanda Congrui o no ¦ Congruent or not
+::: domanda Verifica di una congruenza ¦ Check of a congruence
 Quale congruenza è vera?
 @ Which congruence is true?
 ( ) $25\equiv11\pmod6$ | La differenza è $14$, che $6$ lascia con resto.
@@ -261,7 +261,7 @@ Quale congruenza è vera?
 ( ) $25\equiv5\pmod6$ | $25$ dà resto $1$.
 @ $25\equiv5\pmod6$ | $25$ leaves remainder $1$.
 :::
-::: domanda Un prodotto nullo ¦ A zero product
+::: domanda Prodotto nullo e divisori dello zero ¦ Zero product and zero divisors
 Modulo $15$ vale $6\cdot10\equiv0$. Che cosa se ne conclude?
 @ Modulo $15$ we have $6\cdot10\equiv0$. What do we conclude?
 ( ) Che $6\equiv0$ oppure $10\equiv0$. | Negli interi sarebbe così; modulo $15$ entrambi sono diversi da zero.
@@ -271,7 +271,7 @@ Modulo $15$ vale $6\cdot10\equiv0$. Che cosa se ne conclude?
 (x) Che un prodotto può annullarsi anche con fattori non nulli. | $6$ porta il fattore $3$, $10$ il fattore $5$.
 @ That a product can vanish even with non-zero factors. | $6$ brings the factor $3$, $10$ the factor $5$.
 :::
-::: domanda Dove si riduce ¦ Where to reduce
+::: domanda Riduzioni lecite in una potenza ¦ Permitted reductions in a power
 Per calcolare $38^{50}$ modulo $9$ si può:
 @ To calculate $38^{50}$ modulo $9$ we can:
 (x) Sostituire $38$ con $2$ e poi cercare il ciclo di $2^k$. | $38\equiv2$, e il ciclo delle potenze di $2$ modulo $9$ è lungo $6$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il contatore che non scatta mai
+::: problema Uscita oscura di un interferometro
 Un fotone alla volta entra in una scatola con due specchi semiriflettenti, due specchi normali e due contatori. Il contatore $B$ tace da ore: scatta sempre $A$. Allora metti una mano su una delle due strade. Metà dei fotoni si ferma sulla mano, com'è ovvio. E $B$ comincia a scattare. Come può un ostacolo far arrivare luce dove prima non arrivava?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Un vetrino sulla strada bassa aggiunge una fase, regolabile con il cursore. Con fase zero tutti i fotoni escono in $A$.
 
-::: previsione La mano sulla strada bassa
+::: previsione Conteggi con una strada bloccata
 Con fase zero si chiude la strada bassa e si mandano $1000$ fotoni. Quanti ne conterà in media $B$?
 ( ) $0$
 ( ) $500$
@@ -82,7 +82,7 @@ $$V=|\braket{m_0}{m_1}|,\qquad V^2+K^2=1.$$
 
 Con due segni uguali $V=1$ e $K=0$; con due segni perpendicolari $V=0$ e $K=1$. In mezzo si può avere un po' di tutti e due: con $K=0{,}6$ le frange conservano nitidezza $0{,}8$. Se il segno è rovinato dal disturbo dell'ambiente si perde da entrambe le parti, e la somma dei quadrati scende sotto $1$.
 
-::: approfondimento Un fotone è davvero uno solo?
+::: approfondimento Sorgenti di fotoni singoli
 Un raggio molto debole contiene in media meno di un fotone, ma ogni tanto due insieme. Per essere certi, Philippe Grangier, Gérard Roger e Alain Aspect usarono nel $1986$ atomi che ne emettono uno per volta. Prima misero due contatori dopo un solo specchio semiriflettente: scattavano quasi sempre uno alla volta, segno che il fotone è indivisibile. Poi aggiunsero il secondo specchio, e con gli stessi fotoni comparvero le frange.
 :::
 
@@ -100,7 +100,7 @@ Se $\braket{m_0}{m_1}=V e^{i\gamma}$, si ottiene $P_A=\tfrac{1+V\cos(\varphi+\ga
 
 ## Esempi svolti {#esempi}
 
-::: esempio Pesare l'aria con la luce
+::: esempio Indice di rifrazione dell'aria
 Su una strada c'è un tubo di vetro lungo $10$ centimetri, pieno d'aria. Lo si svuota piano con una pompa e si contano $44$ frange che scorrono, con luce di $633$ nanometri. Quanto vale l'indice di rifrazione dell'aria?
 
 **La strada in più.** L'aria rallenta la luce, e il tubo pieno vale $(n-1)\cdot0{,}10$ metri più del tubo vuoto. Sono $44$ lunghezze d'onda: $44\cdot633\cdot10^{-9}\approx 2{,}79\cdot10^{-5}$ metri.
@@ -110,7 +110,7 @@ Su una strada c'è un tubo di vetro lungo $10$ centimetri, pieno d'aria. Lo si s
 **La lettura.** Un effetto di tre parti su diecimila, misurato contando frange a occhio.
 :::
 
-::: esempio Un'onda che muove lo spazio
+::: esempio Rivelazione delle onde gravitazionali
 Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chilometri. Un'onda tipica li allunga di una parte su $10^{21}$. La luce, di $1064$ nanometri, percorre ogni braccio circa trecento volte. Quanto vale la fase? Quanti fotoni servono per vederla?
 
 **L'allungamento.** $4000\cdot10^{-21}=4\cdot10^{-18}$ metri, duecento volte meno del raggio di un protone.
@@ -120,7 +120,7 @@ Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chil
 **I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Interferometria di fase](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
 :::
 
-::: esempio Metà informazione, quasi tutte le frange
+::: esempio Nitidezza con informazione parziale
 Un filtro sulla strada bassa ruota la polarizzazione di $30°$. Quanto restano nitide le frange, e quanto bene si può indovinare la strada?
 
 **La nitidezza.** $V=\cos30°\approx 0{,}866$.
@@ -158,21 +158,21 @@ La nitidezza è calcolata dalle uscite, senza usare la formula: è la differenza
 
 ## Gli errori tipici {#errori}
 
-::: errore Il fotone sente l'ostacolo da lontano
+::: errore Azione a distanza attribuita all'ostacolo
 Con la strada bassa chiusa, un fotone arrivato in $B$ è passato dall'alta. Nulla lo ha avvertito. È cambiata la somma: verso $B$ è rimasta una freccia sola. Le ampiezze descrivono l'apparato intero, ostacolo compreso.
 :::
 
-::: errore Rivelare la strada è sempre dare un colpo
+::: errore Perdita delle frange attribuita a un urto
 A volte un rivelatore spinge la particella, e si dà la colpa a quella spinta. Nel caso della polarizzazione nessuna spinta cambia la strada: basta che i due segni siano diversi. A cancellare le frange è il legame fra strada e segno.
 :::
 
-::: errore O onda o particella
+::: errore Alternativa rigida fra onda e particella
 Con $K=0{,}6$ e $V=0{,}8$ lo stesso fotone mostra frange abbastanza nitide e una strada abbastanza nota. Le due immagini sono i casi estremi di una regola unica.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare le uscite [base]
+::: esercizio Conteggi alle due uscite [base]
 Con una fase di $120°$ si mandano $2000$ fotoni. Quanti ne contano in media $A$ e $B$? E se la strada alta è chiusa?
 >>> soluzione
 **Due strade.** $P_A=\tfrac{1+\cos120°}2=\tfrac{1-0{,}5}2=0{,}25$: $500$ in $A$ e $1500$ in $B$.
@@ -180,7 +180,7 @@ Con una fase di $120°$ si mandano $2000$ fotoni. Quanti ne contano in media $A$
 **Una sola.** $1000$ fermati, $500$ in $A$ e $500$ in $B$, qualunque sia la fase.
 :::
 
-::: esercizio Quanto si può sapere [base]
+::: esercizio Limite alla conoscenza della strada [base]
 In un esperimento i conteggi di $A$ oscillano fra il $20\%$ e l'$80\%$. Quanto vale la nitidezza? Con quale probabilità, al massimo, qualcuno potrebbe indovinare la strada di ogni fotone?
 >>> soluzione
 **La nitidezza.** $\tfrac{1+V}2=0{,}8$, quindi $V=0{,}6$.
@@ -188,7 +188,7 @@ In un esperimento i conteggi di $A$ oscillano fra il $20\%$ e l'$80\%$. Quanto v
 **La conoscenza.** $K\le\sqrt{1-0{,}36}=0{,}8$, e la probabilità è al massimo $\tfrac{1+0{,}8}2=90\%$.
 :::
 
-::: esercizio Un ostacolo mezzo trasparente [medio]
+::: esercizio Assorbitore parziale su una strada [medio]
 Sulla strada bassa si mette un filtro scuro che lascia passare un fotone su quattro. Con fase zero, quanto valgono $P_A$, $P_B$ e la probabilità di fermarsi?
 >>> soluzione
 **L'ampiezza.** Passa un quarto delle volte, quindi l'ampiezza è moltiplicata per $\sqrt{\tfrac14}=\tfrac12$.
@@ -198,7 +198,7 @@ Sulla strada bassa si mette un filtro scuro che lascia passare un fotone su quat
 **Il controllo.** Si ferma $\tfrac12\cdot\tfrac34=\tfrac38=\tfrac6{16}$, e $9+1+6=16$.
 :::
 
-::: esercizio Il vetrino che si inclina [medio]
+::: esercizio Fase introdotta da una lastra inclinata [medio]
 Un vetrino spesso $0{,}1$ millimetri, di indice $1{,}5$, viene inserito su una strada. Di quante lunghezze d'onda, a $633$ nanometri, si allunga la strada ottica? Perché, per lavorare vicino a una fase precisa, serve uno spessore controllato al centesimo di micrometro?
 >>> soluzione
 **L'allungamento.** $(1{,}5-1)\cdot0{,}1\ \text{mm}=50\ \mu\text{m}$, cioè $\tfrac{50\,000}{633}\approx 79$ lunghezze d'onda.
@@ -206,7 +206,7 @@ Un vetrino spesso $0{,}1$ millimetri, di indice $1{,}5$, viene inserito su una s
 **La sensibilità.** Contano solo le frazioni di giro. Un errore di $0{,}01\ \mu\text{m}$ sullo spessore cambia la strada di $5$ nanometri, cioè la fase di $\tfrac5{633}\cdot360°\approx 2{,}8°$.
 :::
 
-::: esercizio Molte tracce deboli [avanzato]
+::: esercizio Effetto cumulato di molte tracce deboli [avanzato]
 Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diverso da quello che avrebbe avuto senza urto: il prodotto interno fra i due stati di una molecola è $c<1$. Quanto vale la nitidezza delle frange? Con $c=0{,}99$, dopo quanti urti si dimezza? Che cosa insegna su una particella di polvere?
 >>> soluzione
 **Il segno complessivo** è un prodotto tensoriale di $n$ stati, e il prodotto interno di due prodotti tensoriali è il prodotto dei prodotti interni: $V=c^n$.
@@ -218,21 +218,21 @@ Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diver
 
 ## Hai capito? {#domande}
 
-::: domanda Il contatore muto
+::: domanda Uscita oscura e strada alta bloccata
 In un interferometro equilibrato $B$ non scatta mai. Chiudendo la strada **alta** invece di quella bassa, che cosa fa $B$?
 (x) Scatta per un quarto dei fotoni. | Qualunque strada si chiuda, verso $B$ resta una freccia lunga $\tfrac12$.
 ( ) Resta muto: dipende dalla strada bassa. | Le due strade hanno lo stesso ruolo.
 ( ) Scatta per metà dei fotoni. | Metà si ferma prima, e i restanti si dividono fra $A$ e $B$.
 :::
 
-::: domanda Un segno illeggibile
+::: domanda Informazione distrutta dopo il passaggio
 Le due strade lasciano segni perpendicolari in un cristallo, che subito dopo viene buttato via senza essere letto. Le frange ci sono?
 (x) No: conta quanto i due segni differiscono, letti o no. | Con prodotto interno zero la nitidezza è zero.
 ( ) Sì, ma spostate. | Uno spostamento viene da una fase, qui la nitidezza è zero.
 ( ) Sì, perché l'informazione è persa. | È persa per noi, e nel cristallo esiste ancora.
 :::
 
-::: domanda Un segno meno obbligato
+::: domanda Vincolo di unitarietà per uno specchio semiriflettente
 Un inventore propone uno specchio semiriflettente che somma le due strade in entrambe le uscite. Che cosa non va?
 ( ) Funzionerebbe solo con molta luce. | Il vincolo riguarda il singolo fotone.
 (x) Le probabilità farebbero $2$: ogni fotone uscirebbe due volte. | Con due frecce da $\tfrac12$ allineate ovunque si ha $1+1$.

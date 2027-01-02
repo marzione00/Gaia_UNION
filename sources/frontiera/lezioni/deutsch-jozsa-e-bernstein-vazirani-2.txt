@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quante domande per esserne sicuri? ¦ How many questions to be sure?
+::: problema Certezza sul tipo di una funzione ¦ Certainty about the type of a function
 Una funzione $f$ prende $20$ bit e restituisce $0$ o $1$. Ti garantiscono che appartiene a uno di due tipi: vale lo stesso per tutti gli ingressi, oppure vale $0$ esattamente per metà e $1$ per l'altra metà. Chiedi il valore in $500\,000$ ingressi, e trovi sempre $0$. Puoi concludere che è costante?
 @ A function $f$ takes $20$ bits and returns $0$ or $1$. You are guaranteed that it belongs to one of two types: it is the same for all inputs, or it is $0$ for exactly half and $1$ for the other half. You ask for the value at $500\,000$ inputs, and always find $0$. Can you conclude that it is constant?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio ha tre qubit di ingresso e quindi otto valori di $f$. In alto si scelgono i valori toccando le caselle, sotto si vede che cosa si legge alla fine, con la sua probabilità.
 @ The laboratory has three input qubits and hence eight values of $f$. At the top the values are chosen by touching the cells, below we see what is read at the end, with its probability.
-::: previsione Un solo uno ¦ A single one
+::: previsione Funzione con un solo valore unitario ¦ Function with a single value of one
 Questa $f$ vale $1$ in un ingresso solo degli otto, quindi non mantiene la promessa. Con quale probabilità si legge $000$?
 @ This $f$ is $1$ at only one of the eight inputs, so it does not keep the promise. With what probability do we read $000$?
 ( ) Zero, perché $f$ è diversa da una costante.
@@ -85,7 +85,7 @@ Si sa che $f$, su $n$ bit, è costante oppure divisa a metà. Una domanda alla s
 = $$\widehat f(y)=\frac1{2^n}\sum_x(-1)^{f(x)\oplus x\cdot y},\qquad P(y)=\widehat f(y)^2.$$
 Il numero $\widehat f(y)$ misura quanto $f$ somiglia alla parità $x\cdot y$: vale $\pm1$ se coincidono sempre o mai, $0$ se coincidono metà delle volte. L'insieme di questi $2^n$ numeri è la **trasformata di Walsh** di $f$, usata da decenni nella teoria dei codici e nei cifrari.
 @ The number $\widehat f(y)$ measures how much $f$ resembles the parity $x\cdot y$: it is $\pm1$ if they always or never coincide, $0$ if they coincide half of the time. The set of these $2^n$ numbers is the **Walsh transform** of $f$, used for decades in coding theory and in ciphers.
-::: approfondimento Un vantaggio che svanisce con una moneta ¦ An advantage that vanishes with a coin
+::: approfondimento Algoritmi casuali e vantaggio reale ¦ Randomised algorithms and the real advantage
 Il confronto fra $1$ e $2^{n-1}+1$ riguarda chi pretende la certezza. Accettando un piccolo rischio, una macchina ordinaria sceglie ingressi a caso. Se $f$ è divisa a metà, dopo $k$ domande le risposte sono tutte uguali con probabilità di circa $2^{1-k}$: con $k=21$ il rischio è uno su un milione, qualunque sia $n$. Venti domande contro una sono un guadagno modesto. Il risultato di Deutsch e Jozsa separa le macchine quantistiche da quelle che non sbagliano mai; per separarle da quelle che possono tirare monete serve il problema di Simon, [due lezioni più avanti](unit:deutsch-jozsa-e-bernstein-vazirani-4).
 @ The comparison between $1$ and $2^{n-1}+1$ concerns those who demand certainty. Accepting a small risk, an ordinary machine chooses random inputs. If $f$ is split in half, after $k$ questions the answers are all equal with probability about $2^{1-k}$: with $k=21$ the risk is one in a million, whatever $n$ is. Twenty questions against one are a modest gain. The result of Deutsch and Jozsa separates quantum machines from those that never err; to separate them from those that can toss coins we need Simon's problem, [two lessons ahead](unit:deutsch-jozsa-e-bernstein-vazirani-4).
 :::
@@ -102,7 +102,7 @@ Per $y=0\cdots0$ il prodotto $x\cdot y$ è sempre $0$ e resta la somma dei segni
 @ **The ordinary limit.** Suppose a certain method stops after $2^{n-1}$ questions. An adversary always answers $0$. The answers are compatible with $f=0$, and also with the function that is $0$ on the inputs asked and $1$ on all the others, which is split in half. The method gives the same conclusion in both cases, and in one it is wrong. $\square$
 
 # esempi
-::: esempio Quattro ingressi, a mano ¦ Four inputs, by hand
+::: esempio Funzione di due bit divisa a metà ¦ Two-bit function split in half
 $f$ ha due bit e valori $f=(0,1,1,0)$ per $x=00,01,10,11$. Quale coppia si legge?
 @ $f$ has two bits and values $f=(0,1,1,0)$ for $x=00,01,10,11$. Which pair is read?
 **I segni.** $+,-,-,+$.
@@ -112,7 +112,7 @@ $f$ ha due bit e valori $f=(0,1,1,0)$ per $x=00,01,10,11$. Quale coppia si legge
 **La lettura.** Si legge sempre $11$. La funzione è infatti $x_1\oplus x_0=x\cdot11$, e la lettura la nomina.
 @ **The reading.** We always read $11$. The function is in fact $x_1\oplus x_0=x\cdot11$, and the reading names it.
 :::
-::: esempio Un controllo di qualità ¦ A quality check
+::: esempio Rivelazione di un guasto ¦ Detection of a fault
 Un circuito dovrebbe dare sempre $0$ su $30$ bit. Il guasto che si teme lo fa sbagliare su esattamente metà degli ingressi. Con quante prove a caso, su una macchina ordinaria, il rischio di non accorgersene scende sotto uno su un miliardo?
 @ A circuit should always give $0$ on $30$ bits. The fault we fear makes it wrong on exactly half of the inputs. With how many random tests, on an ordinary machine, does the risk of not noticing fall below one in a billion?
 **Una prova.** Un ingresso a caso rivela il guasto metà delle volte.
@@ -122,7 +122,7 @@ Un circuito dovrebbe dare sempre $0$ su $30$ bit. Il guasto che si teme lo fa sb
 **La lettura.** Trenta prove di una scatola ordinaria sono poca cosa. Nella pratica nessuno sceglierebbe qui una macchina quantistica.
 @ **The reading.** Thirty tests of an ordinary box are little work. In practice nobody would choose a quantum machine here.
 :::
-::: esempio Fuori dalla promessa ¦ Outside the promise
+::: esempio Probabilità fuori dalla promessa ¦ Probabilities outside the promise
 Su $n$ bit, $f$ vale $1$ in $m$ ingressi. Quale probabilità ha la lettura $0\cdots0$? Che cosa si sa se la si legge, senza nessuna promessa?
 @ On $n$ bits, $f$ is $1$ at $m$ inputs. What probability does the reading $0\cdots0$ have? What do we know if we read it, with no promise?
 **La somma.** $(2^n-m)-m=2^n-2m$, quindi $P=\Bigl(1-\dfrac{2m}{2^n}\Bigr)^2$.
@@ -168,21 +168,21 @@ La prima colonna è la probabilità di leggere $000$: uno per la costante, zero 
 @ The first column is the probability of reading $000$: one for the constant, zero for the two functions split in half. Each row adds up to $1$.
 
 # errori
-::: errore Dire che è esponenzialmente più veloce di ogni macchina ordinaria ¦ Saying that it is exponentially faster than any ordinary machine
+::: errore Vantaggio esteso agli algoritmi casuali ¦ Advantage extended to randomised algorithms
 Lo è rispetto alle macchine a cui è vietato sbagliare. Una macchina ordinaria che sceglie ingressi a caso risponde con venti domande e un rischio trascurabile.
 @ It is, compared with machines that are forbidden to err. An ordinary machine that chooses random inputs answers with twenty questions and a negligible risk.
 :::
-::: errore Leggere un solo qubit ¦ Reading only one qubit
+::: errore Lettura di un solo qubit ¦ Reading a single qubit
 La risposta «costante» richiede che siano a zero **tutti** gli $n$ qubit. Una funzione divisa a metà può lasciare a zero molti di essi, come $f(x)=x_0$, che dà sempre $0\cdots01$.
 @ The answer “constant” requires **all** the $n$ qubits to be at zero. A function split in half may leave many of them at zero, like $f(x)=x_0$, which always gives $0\cdots01$.
 :::
-::: errore Usare l'algoritmo senza la promessa ¦ Using the algorithm without the promise
+::: errore Applicazione senza la promessa ¦ Application without the promise
 Se $f$ può essere qualunque, leggere $0\cdots0$ dice poco: capita spesso con le funzioni quasi costanti. Una lettura diversa, invece, dimostra sempre che $f$ è variabile.
 @ If $f$ can be anything, reading $0\cdots0$ says little: it often happens with almost constant functions. A different reading, on the other hand, always proves that $f$ varies.
 :::
 
 # esercizi
-::: esercizio I segni di uno stato ¦ The signs of a state [base]
+::: esercizio Segni di una trasformata di Hadamard ¦ Signs of a Hadamard transform [base]
 Scrivi $H^{\otimes3}\ket{101}$. Quali configurazioni hanno il segno meno?
 @ Write $H^{\otimes3}\ket{101}$. Which configurations have the minus sign?
 >>> soluzione
@@ -192,7 +192,7 @@ Scrivi $H^{\otimes3}\ket{101}$. Quali configurazioni hanno il segno meno?
 **L'elenco.** Meno per $001$, $011$, $100$, $110$; più per $000$, $010$, $101$, $111$. Ogni termine ha modulo $\tfrac1{\sqrt8}$.
 @ **The list.** Minus for $001$, $011$, $100$, $110$; plus for $000$, $010$, $101$, $111$. Each term has modulus $\tfrac1{\sqrt8}$.
 :::
-::: esercizio Tre uno su otto ¦ Three ones out of eight [base]
+::: esercizio Funzione con tre valori unitari ¦ Function with three values of one [base]
 $f$ su tre bit vale $1$ in tre ingressi. Con quale probabilità si legge $000$? E se gli uno sono cinque?
 @ $f$ on three bits is $1$ at three inputs. With what probability do we read $000$? And if the ones are five?
 >>> soluzione
@@ -202,7 +202,7 @@ $f$ su tre bit vale $1$ in tre ingressi. Con quale probabilità si legge $000$? 
 **Cinque.** La media è $\tfrac{3-5}8=-\tfrac14$: la probabilità è la stessa. Scambiare gli $0$ con gli $1$ cambia un segno comune.
 @ **Five.** The average is $\tfrac{3-5}8=-\tfrac14$: the probability is the same. Swapping the $0$ with the $1$ changes a common sign.
 :::
-::: esercizio Il prodotto di due bit ¦ The product of two bits [medio]
+::: esercizio Spettro del prodotto di due bit ¦ Spectrum of the product of two bits [medio]
 Sia $f(x_1,x_0)=x_1x_0$. Calcola la probabilità delle quattro letture. A quale parità somiglia di più questa funzione?
 @ Let $f(x_1,x_0)=x_1x_0$. Compute the probability of the four readings. Which parity does this function resemble most?
 >>> soluzione
@@ -215,7 +215,7 @@ Sia $f(x_1,x_0)=x_1x_0$. Calcola la probabilità delle quattro letture. A quale 
 **La risposta.** Ogni lettura ha probabilità $\tfrac14$: $f$ è alla stessa distanza da tutte le parità. Funzioni di questo tipo sono preziose nei cifrari, perché nessuna regola lineare le approssima bene.
 @ **The answer.** Each reading has probability $\tfrac14$: $f$ is at the same distance from all the parities. Functions of this kind are precious in ciphers, because no linear rule approximates them well.
 :::
-::: esercizio Rischio e domande ¦ Risk and questions [medio]
+::: esercizio Rischio di un algoritmo casuale ¦ Risk of a randomised algorithm [medio]
 Una macchina ordinaria fa $k$ domande a caso a una funzione divisa a metà e dichiara «costante» se le risposte sono tutte uguali. Dimostra che sbaglia con probabilità $2^{1-k}$, se gli ingressi possono ripetersi. Con quante domande il rischio scende sotto l'$1\%$?
 @ An ordinary machine asks $k$ random questions to a function split in half and declares “constant” if the answers are all equal. Prove that it errs with probability $2^{1-k}$, if inputs may repeat. With how many questions does the risk fall below $1\%$?
 >>> soluzione
@@ -225,7 +225,7 @@ Una macchina ordinaria fa $k$ domande a caso a una funzione divisa a metà e dic
 **L'un per cento.** $2^{1-k}<0{,}01$ chiede $2^{k-1}>100$, cioè $k-1\ge7$: bastano $8$ domande, con rischio $\tfrac1{128}\approx0{,}8\%$.
 @ **One per cent.** $2^{1-k}<0.01$ requires $2^{k-1}>100$, that is $k-1\ge7$: $8$ questions are enough, with risk $\tfrac1{128}\approx0.8\%$.
 :::
-::: esercizio Letture certe ¦ Certain readings [avanzato]
+::: esercizio Identità di Parseval e letture certe ¦ Parseval's identity and certain readings [avanzato]
 Dimostra che la somma di tutte le $\widehat f(y)^2$ è $1$. Poi mostra che se una stringa $y$ esce con certezza, allora $f(x)=x\cdot y$ per tutti gli $x$, oppure $f(x)=x\cdot y\oplus1$ per tutti gli $x$.
 @ Prove that the sum of all the $\widehat f(y)^2$ is $1$. Then show that if a string $y$ comes out with certainty, then $f(x)=x\cdot y$ for all $x$, or $f(x)=x\cdot y\oplus1$ for all $x$.
 >>> soluzione
@@ -240,7 +240,7 @@ Dimostra che la somma di tutte le $\widehat f(y)^2$ è $1$. Poi mostra che se un
 :::
 
 # domande
-::: domanda Dopo la lettura ¦ After the reading
+::: domanda Conclusione da una lettura non nulla ¦ Conclusion from a non-zero reading
 Sai che $f$ è costante oppure divisa a metà, e leggi $0100$. Che cosa concludi?
 @ You know that $f$ is constant or split in half, and you read $0100$. What do you conclude?
 (x) Che $f$ è divisa a metà, con certezza. | Una costante dà sempre $0000$.
@@ -250,7 +250,7 @@ Sai che $f$ è costante oppure divisa a metà, e leggi $0100$. Che cosa concludi
 ( ) Che $f$ è probabilmente divisa a metà. | Una costante dà $0100$ con probabilità zero, e la conclusione è certa.
 @ That $f$ is probably split in half. | A constant gives $0100$ with probability zero, and the conclusion is certain.
 :::
-::: domanda Un confronto onesto ¦ An honest comparison
+::: domanda Formulazione corretta del vantaggio ¦ Correct formulation of the advantage
 Qual è il modo corretto di descrivere il vantaggio?
 @ What is the correct way to describe the advantage?
 (x) Una domanda contro $2^{n-1}+1$ per avere la certezza, poche decine se si accetta un piccolo rischio. | I due confronti rispondono a pretese diverse.
@@ -260,7 +260,7 @@ Qual è il modo corretto di descrivere il vantaggio?
 ( ) Una domanda contro $2^{n-1}+1$, per qualunque macchina ordinaria. | Con le scelte casuali ne bastano poche decine.
 @ One question against $2^{n-1}+1$, for any ordinary machine. | With random choices a few dozen are enough.
 :::
-::: domanda Che cosa sente la casella 000 ¦ What the cell 000 feels
+::: domanda Ampiezza della configurazione nulla ¦ Amplitude of the zero configuration
 Due funzioni su tre bit valgono $1$ in quattro ingressi, ma in posti diversi. Che cosa hanno in comune le loro letture?
 @ Two functions on three bits are $1$ at four inputs, but in different places. What do their readings have in common?
 ( ) Nulla, perché ogni funzione ha letture sue. | La casella $000$ dipende soltanto da quanti sono gli uno.

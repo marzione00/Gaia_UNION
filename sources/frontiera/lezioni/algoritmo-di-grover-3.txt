@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre condizioni per una riunione ¦ Three conditions for a meeting
+::: problema Formula logica come problema di ricerca ¦ Logical formula as a search problem
 Anna, Bruno e Carla decidono chi viene alla riunione. Deve esserci almeno uno fra Anna e Bruno. Se viene Anna deve venire anche Carla. Bruno e Carla insieme litigano, e quindi al più uno dei due. Chi può venire? E come si spiega tutto questo a una porta quantistica?
 @ Anna, Bruno and Carla decide who comes to the meeting. There must be at least one of Anna and Bruno. If Anna comes Carla must come too. Bruno and Carla quarrel when together, so at most one of the two. Who can come? And how is all this explained to a quantum gate?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la formula ha tre lettere e tre condizioni. In alto c'è il circuito della scatola: i fili alti sono le lettere, quelli bassi i qubit di servizio. In basso le probabilità degli otto casi.
 @ In the laboratory the formula has three letters and three conditions. At the top there is the circuit of the box: the upper wires are the letters, the lower ones the service qubits. At the bottom the probabilities of the eight cases.
-::: previsione Quanti passi per la riunione ¦ How many steps for the meeting
+::: previsione Iterazioni per due soluzioni su otto ¦ Iterations for two solutions out of eight
 Le tre condizioni hanno due soluzioni su otto casi. Quanti passi di ricerca servono, e con quale probabilità si riesce?
 @ The three conditions have two solutions out of eight cases. How many search steps are needed, and with what probability of success?
 ( ) Due passi, quasi con certezza.
@@ -86,7 +86,7 @@ Con il tetto che cresce di un quinto ogni volta, fino a $\sqrt N$, una soluzione
 :::
 È un limite prudente: in pratica il costo è circa il doppio di quello che si pagherebbe conoscendo $M$. Quando le soluzioni mancano del tutto il metodo continuerebbe per sempre. Dopo un numero fissato di tentativi falliti ci si ferma, e si conclude che probabilmente non esistono.
 @ It is a cautious limit: in practice the cost is about double what one would pay knowing $M$. If there are no solutions the method would go on forever: after a fixed number of failed attempts we conclude that probably there are none.
-::: approfondimento Un servizio alla volta ¦ One service at a time
+::: approfondimento Riuso dei qubit di servizio ¦ Reuse of the ancilla qubits
 Con molte clausole i qubit di servizio diventano la voce più cara. Si può usarne uno solo che **conta** le clausole vere, invece di uno per ciascuna: un contatore di $\lceil\log_2(m+1)\rceil$ qubit, che ogni clausola fa avanzare di uno. Il segno si mette se il contatore vale $m$, e poi si conta all'indietro. Con $200$ clausole si passa da $200$ qubit a $8$, più uno per la clausola in esame, e in cambio ogni clausola costa di più. Lo scambio fra spazio e tempo è lo stesso dei programmi ordinari.
 @ With many clauses the service qubits become the most expensive item. One can use a single register that **counts** the true clauses, instead of one qubit for each: a counter of $\lceil\log_2(m+1)\rceil$ qubits, which every clause moves forward by one. The sign is put if the counter equals $m$, and then we count backwards. With $200$ clauses we go from $200$ qubits to $8$, plus one for the clause under examination, and in exchange each clause costs more. The trade between space and time is the same as in ordinary programs.
 :::
@@ -101,7 +101,7 @@ Si ottiene scrivendo $\sin^2\beta=\tfrac12(1-\cos2\beta)$ e sommando i coseni di
 @ It is obtained by writing $\sin^2\beta=\tfrac12(1-\cos2\beta)$ and adding the cosines of equally spaced angles. If $K\ge\tfrac1{\sin2\theta}$, the second term is at most $\tfrac14$, and the probability is at least $\tfrac14$. For small $M$ $\tfrac1{\sin2\theta}\approx\tfrac12\sqrt{\tfrac NM}$: as soon as the ceiling exceeds this value, each attempt succeeds at least once in four. $\square$
 
 # esempi
-::: esempio Le due soluzioni della riunione ¦ The two solutions of the meeting
+::: esempio Soluzioni e porta di una clausola ¦ Solutions and gate of a clause
 Trova a mano chi può venire, e scrivi la porta della clausola $a\vee b$.
 @ Find by hand who can come, and write the gate of the clause $a\vee b$.
 **Se Anna viene.** Viene anche Carla, e quindi Bruno resta a casa: $abc=101$.
@@ -111,7 +111,7 @@ Trova a mano chi può venire, e scrivi la porta della clausola $a\vee b$.
 **La clausola.** $X$ sul servizio, che va a $1$. $X$ su $a$ e su $b$, Toffoli con controlli $a$ e $b$, $X$ su $a$ e su $b$. Il servizio si spegne soltanto se $a$ e $b$ erano entrambi $0$.
 @ **The clause.** $X$ on the service qubit, which goes to $1$. $X$ on $a$ and on $b$, Toffoli with controls $a$ and $b$, $X$ on $a$ and on $b$. The service qubit switches off only if $a$ and $b$ were both $0$.
 :::
-::: esempio Due turni per quattro colleghi ¦ Two shifts for four colleagues
+::: esempio Colorazione di un ciclo con due colori ¦ Two-colouring of a cycle
 Quattro colleghi siedono in cerchio, e i vicini devono stare in turni diversi. Un bit per persona dice il turno. Com'è fatta la scatola? Quanti passi servono?
 @ Four colleagues sit in a circle, and neighbours must be on different shifts. One bit per person says the shift. What is the box like? How many steps are needed?
 **Le condizioni.** Quattro, una per coppia di vicini: $x_i\neq x_j$. Due CNOT verso un servizio scrivono $x_i\oplus x_j$, che vale $1$ se sono diversi: nessuna Toffoli.
@@ -121,7 +121,7 @@ Quattro colleghi siedono in cerchio, e i vicini devono stare in turni diversi. U
 **I passi.** Le soluzioni sono $0101$ e $1010$, due su sedici: la stessa quota di una su otto. Due passi, con probabilità $\tfrac{121}{128}\approx94{,}5\%$.
 @ **The steps.** The solutions are $0101$ and $1010$, two out of sixteen: the same share as one out of eight. Two steps, with probability $\tfrac{121}{128}\approx94.5\%$.
 :::
-::: esempio Una formula vera ¦ A real formula
+::: esempio Costo di una formula con $200$ clausole ¦ Cost of a formula with $200$ clauses
 Una formula ha $50$ lettere e $200$ clausole di tre lettere, con una soluzione. Stima le porte Toffoli dell'intera ricerca, contando tre Toffoli per ogni $X$ con tre controlli e $400$ per la $Z$ finale.
 @ A formula has $50$ letters and $200$ clauses of three letters, with one solution. Estimate the Toffoli gates of the whole search, counting three Toffoli for each $X$ with three controls and $400$ for the final $Z$.
 **La scatola.** $2\cdot200\cdot3+400=1600$ Toffoli.
@@ -177,21 +177,21 @@ In Q# la coppia `within` e `apply` scrive da sola la parte che disfa. L'ultima r
 @ In Q# the pair `within` and `apply` writes the undoing part by itself. The last line checks every reading with the ordinary conditions.
 
 # errori
-::: errore Lasciare alzate le bandierine ¦ Leaving the flags up
+::: errore Qubit di servizio lasciati sporchi ¦ Ancilla qubits left dirty
 Senza la terza parte ogni caso porta con sé i propri servizi, e i casi con servizi diversi smettono di interferire. Il ribaltamento lavora su gruppi separati, e la soluzione cresce molto meno.
 @ Without the third part each case carries its own service qubits, and cases with different service qubits stop interfering. The flip works on separate groups, and the solution grows much less.
 :::
-::: errore Dimenticare di controllare la lettura ¦ Forgetting to check the reading
+::: errore Verifica della lettura omessa ¦ Omitted verification of the reading
 La lettura è sbagliata ogni tanto anche con il numero giusto di passi, e quasi sempre se le soluzioni non esistono. Il controllo ordinario costa una domanda sola e va sempre fatto.
 @ The reading is wrong now and then even with the right number of steps, and almost always if there are no solutions. The ordinary check costs a single question and must always be done.
 :::
-::: errore Contare le domande e dimenticare le porte ¦ Counting the questions and forgetting the gates
+::: errore Interrogazioni contate senza le porte ¦ Queries counted without the gates
 Una domanda contiene l'intera formula, scritta due volte. Con clausole lunghe o con conti aritmetici la scatola può costare milioni di porte, e il guadagno sulla radice deve ripagarle.
 @ A question contains the whole formula, written twice. With long clauses or arithmetic the box can cost millions of gates, and the gain from the square root must pay for them.
 :::
 
 # esercizi
-::: esercizio Quali fili capovolgere ¦ Which wires to flip [base]
+::: esercizio Circuito di una clausola con negazioni ¦ Circuit of a clause with negations [base]
 Scrivi il circuito della clausola $\neg a\vee b\vee\neg c$. In quale caso il servizio si spegne?
 @ Write the circuit of the clause $\neg a\vee b\vee\neg c$. In which case does the service qubit switch off?
 >>> soluzione
@@ -201,7 +201,7 @@ Scrivi il circuito della clausola $\neg a\vee b\vee\neg c$. In quale caso il ser
 **Il circuito.** $X$ sul servizio, $X$ su $b$, una $X$ con controlli $a,b,c$ sul servizio, $X$ su $b$. Si capovolge soltanto la lettera affermata.
 @ **The circuit.** $X$ on the service qubit, $X$ on $b$, an $X$ with controls $a,b,c$ on the service qubit, $X$ on $b$. Only the affirmed letter is flipped.
 :::
-::: esercizio Contare i casi ¦ Counting the cases [base]
+::: esercizio Conteggio delle soluzioni di una formula ¦ Counting the solutions of a formula [base]
 Quante soluzioni ha $(a\vee b)\wedge(\neg a\vee c)$? Quale probabilità di riuscire dà un passo?
 @ How many solutions does $(a\vee b)\wedge(\neg a\vee c)$ have? What probability of success does one step give?
 >>> soluzione
@@ -211,7 +211,7 @@ Quante soluzioni ha $(a\vee b)\wedge(\neg a\vee c)$? Quale probabilità di riusc
 **Un passo.** Metà dei casi: l'angolo è $45°$ e la probabilità resta $\tfrac12$. Tirare a sorte e controllare fa altrettanto.
 @ **One step.** Half of the cases: the angle is $45°$ and the probability stays $\tfrac12$. Drawing lots and checking does just as well.
 :::
-::: esercizio La bandierina rimasta su ¦ The flag left up [medio]
+::: esercizio Effetto di un residuo non cancellato ¦ Effect of an uncleared residue [medio]
 Due bit, soluzione $11$. La scatola scrive su un servizio se $x=11$, mette il segno e **non** disfa. Dopo il ribaltamento sui due bit, con quale probabilità si legge $11$? Quanto sarebbe disfacendo?
 @ Two bits, solution $11$. The box writes on a service qubit whether $x=11$, puts the sign and does **not** undo. After the flip on the two bits, with what probability do we read $11$? What would it be with the undoing?
 >>> soluzione
@@ -227,7 +227,7 @@ Due bit, soluzione $11$. La scatola scrive su un servizio se $x=11$, mette il se
 **Il totale.** $\tfrac9{16}+\tfrac1{16}=\tfrac58$. Disfacendo, un passo su quattro casi dà la certezza.
 @ **The total.** $\tfrac9{16}+\tfrac1{16}=\tfrac58$. With the undoing, one step on four cases gives certainty.
 :::
-::: esercizio Un tentativo su quattro ¦ One attempt in four [medio]
+::: esercizio Numero medio di tentativi ¦ Mean number of attempts [medio]
 Il tetto è già abbastanza alto e ogni tentativo riesce con probabilità almeno $\tfrac14$. Dopo quanti fallimenti di fila si può dire «non ci sono soluzioni» con un rischio sotto uno su mille?
 @ The ceiling is already high enough and each attempt succeeds with probability at least $\tfrac14$. After how many failures in a row can one say “there are no solutions” with a risk below one in a thousand?
 >>> soluzione
@@ -240,7 +240,7 @@ Il tetto è già abbastanza alto e ogni tentativo riesce con probabilità almeno
 **Il significato.** «Sì» si dimostra con la soluzione in mano. «No» resta una conclusione probabile, resa sicura quanto si vuole ripetendo.
 @ **The meaning.** “Yes” is proved with the solution in hand. “No” remains a probable conclusion, made as safe as we like by repeating.
 :::
-::: esercizio La media dei seni ¦ The average of the sines [avanzato]
+::: esercizio Somma di coseni in progressione ¦ Sum of cosines in progression [avanzato]
 Dimostra che $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)}{2\sin2\theta}$, e ricava la formula della dimostrazione.
 @ Prove that $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)}{2\sin2\theta}$, and derive the formula of the proof.
 >>> soluzione
@@ -255,7 +255,7 @@ Dimostra che $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)
 :::
 
 # domande
-::: domanda A che servono i qubit in più ¦ What the extra qubits are for
+::: domanda Impiego temporaneo dei qubit ausiliari ¦ Temporary use of the ancilla qubits
 Alla fine della scatola i qubit di servizio sono tutti a $0$. Perché averli usati?
 @ At the end of the box the service qubits are all at $0$. Why have we used them?
 ( ) Per ricordare quali casi sono soluzioni. | Se lo ricordassero, i casi smetterebbero di interferire.
@@ -265,7 +265,7 @@ Alla fine della scatola i qubit di servizio sono tutti a $0$. Perché averli usa
 ( ) Per rendere la misura più precisa. | Nessuno li misura.
 @ To make the measurement more precise. | Nobody measures them.
 :::
-::: domanda Una lettura sbagliata ¦ A wrong reading
+::: domanda Ripetizione dopo una lettura errata ¦ Repetition after a wrong reading
 Hai cercato con un numero di passi scelto a caso e la lettura non rispetta le condizioni. Che cosa fai?
 @ You have searched with a random number of steps and the reading does not satisfy the conditions. What do you do?
 (x) Alzi il tetto e riparti da capo. | Quando il tetto è abbastanza alto, almeno un tentativo su quattro riesce.
@@ -275,7 +275,7 @@ Hai cercato con un numero di passi scelto a caso e la lettura non rispetta le co
 ( ) Concludi che non ci sono soluzioni. | Un fallimento capita spesso anche se le soluzioni esistono.
 @ You conclude that there are no solutions. | A failure often happens even if solutions exist.
 :::
-::: domanda Il costo di una domanda ¦ The cost of a question
+::: domanda Costo in funzione del numero di clausole ¦ Cost as a function of the number of clauses
 Raddoppi il numero di clausole e lasci uguali le lettere e le soluzioni. Che cosa succede al costo della ricerca?
 @ You double the number of clauses and leave the letters and the solutions the same. What happens to the cost of the search?
 ( ) Cresce di $\sqrt2$, come tutto nella ricerca quantistica. | La radice riguarda i casi, e la formula si calcola per intero.

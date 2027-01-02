@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Mille qubit su un portatile ¦ A thousand qubits on a laptop
+::: problema Simulazione classica di circuiti di Clifford ¦ Classical simulation of Clifford circuits
 Un circuito usa mille qubit, migliaia di $H$, $S$ e CNOT, e finisce con mille misure. Il suo stato intermedio ha $2^{1000}$ ampiezze, un numero di $302$ cifre. Eppure un portatile ne simula le misure in pochi secondi, senza approssimare nulla. Dove sono finite tutte quelle ampiezze?
 @ A circuit uses a thousand qubits, thousands of $H$, $S$ and CNOT, and ends with a thousand measurements. Its intermediate state has $2^{1000}$ amplitudes, a number with $302$ digits. And yet a laptop simulates its measurements in a few seconds, without approximating anything. Where have all those amplitudes gone?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio ogni riga è una misura di gruppo con esito certo. Una lettera per qubit: $Z$, $X$, $Y$, oppure $I$ se quel qubit non partecipa. Il segno è l'esito.
 @ In the laboratory every row is a group measurement with a certain outcome. One letter per qubit: $Z$, $X$, $Y$, or $I$ if that qubit takes no part. The sign is the outcome.
-::: previsione Quante righe per tre qubit? ¦ How many rows for three qubits?
+::: previsione Descrizione con generatori ¦ Description by generators
 Lo stato di tre qubit ha otto ampiezze. Quante righe servono per individuarlo, se una descrizione a righe esiste?
 @ The state of three qubits has eight amplitudes. How many rows are needed to identify it, if a description by rows exists?
 ( ) Otto, una per ampiezza.
@@ -90,7 +90,7 @@ Il teorema dice qualcosa di sorprendente. Questi circuiti creano sovrapposizioni
 = | Toffoli | $7$ |
 = | ⟦Toffoli, con un qubit di servizio e una misura a metà circuito¦Toffoli, with a service qubit and a measurement halfway through⟧ | $4$ |
 = | ⟦giro qualunque, a meno di $10^{-10}$¦arbitrary turn, to within $10^{-10}$⟧ | ⟦circa¦about⟧ $100$ |
-::: approfondimento Perché una T corretta costa tanto ¦ Why a corrected T costs so much
+::: approfondimento Costo della porta $T$ corretta ¦ Cost of the error-corrected $T$ gate
 Per proteggere un calcolo ogni qubit viene scritto su molti qubit fisici. Bryan Eastin ed Emanuel Knill hanno dimostrato nel $2009$ che nessun codice di questo tipo permette di eseguire **tutte** le porte nel modo più semplice e sicuro, agendo su ogni qubit fisico per conto suo. Nei codici più usati la porta che resta fuori è la $T$.
 @ To protect a computation every qubit is written on many physical qubits. Bryan Eastin and Emanuel Knill proved in $2009$ that no code of this kind allows **all** the gates to be performed in the simplest and safest way, acting on each physical qubit by itself. In the codes most used the gate left out is $T$.
 La si ottiene consumando uno stato preparato a parte, detto **stato magico**, che va raffinato: Sergey Bravyi e Alexei Kitaev mostrarono nel $2005$ come ricavare da $15$ copie con errore $p$ una copia con errore circa $35\,p^3$. Per anni la fabbrica degli stati magici ha occupato gran parte della macchina immaginata. Metodi più recenti la rimpiccioliscono, e per questo le stime scendono: per rompere una chiave RSA da $2048$ bit si parlava nel $2019$ di venti milioni di qubit per otto ore, e nel $2025$ di meno di un milione per meno di una settimana.
@@ -111,7 +111,7 @@ Ne segue che in questi circuiti ogni bit letto è o certo o una moneta equa. Una
 @ It follows that in these circuits every bit read is either certain or a fair coin. A probability such as $\cos^2\tfrac\pi8\approx85\%$ reveals that somewhere there was a $T$, or something like it.
 
 # esempi
-::: esempio Seguire tre qubit ¦ Following three qubits
+::: esempio Evoluzione dei generatori di uno stato GHZ ¦ Evolution of the generators of a GHZ state
 Parti da $\ket{000}$ e applica $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$.
 @ Start from $\ket{000}$ and apply $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$.
 **La partenza.** $ZII$, $IZI$, $IIZ$.
@@ -125,7 +125,7 @@ Parti da $\ket{000}$ e applica $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$
 **La lettura.** $ZZI$ e $IZZ$ dicono che i tre bit sono sempre uguali, $XXX$ che la somma dei due casi ha il segno più: è $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
 @ **The reading.** $ZZI$ and $IZZ$ say that the three bits are always equal, $XXX$ that the sum of the two cases has a plus sign: it is $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
 :::
-::: esempio Una fabbrica di stati magici ¦ A magic state factory
+::: esempio Distillazione di stati magici ¦ Magic-state distillation
 Le $T$ fisiche sbagliano una volta su mille. Un calcolo ne richiede $10^{9}$, e si accetta un errore complessivo dell'$1\%$. Quanti giri di raffinazione servono? Quante copie si consumano?
 @ The physical $T$ err once in a thousand. A computation requires $10^{9}$ of them, and an overall error of $1\%$ is accepted. How many rounds of refining are needed? How many copies are consumed?
 **L'errore ammesso.** $\tfrac{0{,}01}{10^9}=10^{-11}$ per ogni $T$.
@@ -137,7 +137,7 @@ Le $T$ fisiche sbagliano una volta su mille. Un calcolo ne richiede $10^{9}$, e 
 **Il costo.** $15\cdot15=225$ copie per ogni $T$ buona. Si capisce perché chi scrive algoritmi le conta.
 @ **The cost.** $15\cdot15=225$ copies for every good $T$. One sees why whoever writes algorithms counts them.
 :::
-::: esempio Riconoscere un circuito facile ¦ Recognising an easy circuit
+::: esempio Riconoscimento di un circuito simulabile ¦ Recognition of a simulable circuit
 Il circuito che crea la coppia più intrecciata, e poi la usa per trasportare uno stato, contiene $H$, CNOT e correzioni $X$ e $Z$. Si può simulare con le righe?
 @ The circuit that creates the most entangled pair, and then uses it to transport a state, contains $H$, CNOT and corrections $X$ and $Z$. Can it be simulated with the rows?
 **Le porte.** $Z=SS$ e $X=HZH$: tutte appartengono all'elenco.
@@ -189,21 +189,21 @@ La prima riga è l'elenco del laboratorio. Le altre riguardano mille qubit in ca
 @ The first line is the list of the laboratory. The others concern a thousand qubits in a chain: each, read alone, is a coin, and all together always give the same result.
 
 # errori
-::: errore Pensare che la forza venga solo dall'entanglement ¦ Thinking that the power comes only from entanglement
+::: errore Vantaggio attribuito al solo intreccio ¦ Advantage attributed to entanglement alone
 I circuiti di $H$, $S$ e CNOT ne producono quanto se ne vuole, e si simulano facilmente. L'entanglement è necessario, e da solo è insufficiente.
 @ Circuits of $H$, $S$ and CNOT produce as much of it as one likes, and are easily simulated. Entanglement is necessary, and insufficient by itself.
 :::
-::: errore Contare la T come le altre porte ¦ Counting T like the other gates
+::: errore Porta $T$ contata come le altre ¦ $T$ gate counted like the others
 Sulle macchine di oggi, senza correzione, un giro attorno a $z$ è quasi gratuito e il costo sta nelle porte doppie. Sulle macchine corrette il conto si capovolge. Prima di accorciare un circuito bisogna sapere per quale macchina.
 @ On today's machines, without correction, a turn about $z$ is almost free and the cost lies in the two-qubit gates. On corrected machines the bill is turned upside down. Before shortening a circuit one must know for which machine.
 :::
-::: errore Leggere le stime come date ¦ Reading estimates as dates
+::: errore Stime di risorse lette come previsioni ¦ Resource estimates read as forecasts
 «Meno di un milione di qubit» descrive una macchina che si potrebbe costruire se ogni parte funzionasse come previsto. Le stime sono scese di molto in pochi anni, e dicono quanto è grande il problema; il giorno in cui sarà risolto resta un'altra domanda.
 @ “Less than a million qubits” describes a machine that could be built if every part worked as expected. The estimates have come down a lot in a few years, and say how big the problem is; the day it will be solved remains another question.
 :::
 
 # esercizi
-::: esercizio Aggiornare le righe ¦ Updating the rows [base]
+::: esercizio Aggiornamento dei generatori ¦ Updating the generators [base]
 Parti da $\ket{00}$, con le righe $ZI$ e $IZ$. Applica $H_1$, $\mathrm{CNOT}_{10}$, $S_1$. Quali righe ottieni?
 @ Start from $\ket{00}$, with the rows $ZI$ and $IZ$. Apply $H_1$, $\mathrm{CNOT}_{10}$, $S_1$. Which rows do you get?
 >>> soluzione
@@ -216,7 +216,7 @@ Parti da $\ket{00}$, con le righe $ZI$ e $IZ$. Applica $H_1$, $\mathrm{CNOT}_{10
 **Dopo la S.** Sul qubit $1$ la $X$ diventa $Y$ e la $Z$ resta: $YX$, $ZZ$.
 @ **After the S.** On qubit $1$ the $X$ becomes $Y$ and the $Z$ stays: $YX$, $ZZ$.
 :::
-::: esercizio Che cosa si legge ¦ What is read [base]
+::: esercizio Letture previste dai generatori ¦ Readings predicted by the generators [base]
 Uno stato di due qubit ha le righe $-ZZ$ e $+XX$. Che cosa si legge misurando i due qubit? E il primo da solo?
 @ A two-qubit state has the rows $-ZZ$ and $+XX$. What is read when measuring the two qubits? And the first one alone?
 >>> soluzione
@@ -226,7 +226,7 @@ Uno stato di due qubit ha le righe $-ZZ$ e $+XX$. Che cosa si legge misurando i 
 **Il primo da solo.** $ZI$ cambia segno scambiandosi con $XX$: è una moneta equa.
 @ **The first alone.** $ZI$ changes sign when exchanged with $XX$: it is a fair coin.
 :::
-::: esercizio Il preventivo di un sommatore ¦ The budget of an adder [medio]
+::: esercizio Risorse per mille somme ¦ Resources for a thousand additions [medio]
 Un algoritmo esegue mille somme di numeri da $64$ bit. Ogni somma usa circa $64$ Toffoli. Quante $T$ servono con la Toffoli da sette? E con quella da quattro? A una $T$ ogni microsecondo, quanto dura il calcolo nei due casi?
 @ An algorithm performs a thousand additions of $64$-bit numbers. Each addition uses about $64$ Toffolis. How many $T$ are needed with the seven-$T$ Toffoli? And with the four-$T$ one? At one $T$ per microsecond, how long does the computation last in the two cases?
 >>> soluzione
@@ -239,7 +239,7 @@ Un algoritmo esegue mille somme di numeri da $64$ bit. Ogni somma usa circa $64$
 **Il tempo.** $0{,}45$ secondi e $0{,}26$ secondi. Il confronto con un processore ordinario, che fa mille somme in meno di un milionesimo di secondo, ricorda che il vantaggio va cercato altrove.
 @ **The time.** $0.45$ seconds and $0.26$ seconds. The comparison with an ordinary processor, which does a thousand additions in less than a millionth of a second, is a reminder that the advantage must be sought elsewhere.
 :::
-::: esercizio Righe che non possono stare insieme ¦ Rows that cannot stand together [medio]
+::: esercizio Compatibilità dei generatori ¦ Compatibility of the generators [medio]
 Può esistere uno stato con le righe $+ZI$ e $+XI$? E uno con $+XX$ e $+ZZ$ e $+YY$?
 @ Can there be a state with the rows $+ZI$ and $+XI$? And one with $+XX$ and $+ZZ$ and $+YY$?
 >>> soluzione
@@ -249,7 +249,7 @@ Può esistere uno stato con le righe $+ZI$ e $+XI$? E uno con $+XX$ e $+ZZ$ e $+
 **Il secondo.** $XX$ e $ZZ$ si scambiano, e il loro prodotto è $(XZ)(XZ)=(-iY)(-iY)=-YY$. La terza riga è quindi obbligata: deve essere $-YY$, e $+YY$ è impossibile.
 @ **The second.** $XX$ and $ZZ$ commute, and their product is $(XZ)(XZ)=(-iY)(-iY)=-YY$. So the third row is forced: it must be $-YY$, and $+YY$ is impossible.
 :::
-::: esercizio Una T che si può spostare ¦ A T that can be moved [avanzato]
+::: esercizio Iniezione di uno stato magico ¦ Magic-state injection [avanzato]
 Vuoi applicare $T$ a un qubit nello stato $a\ket0+b\ket1$ usando soltanto $H$, $S$, CNOT, una misura e un secondo qubit già preparato in $\ket A=\tfrac1{\sqrt2}(\ket0+e^{i\pi/4}\ket1)$. Applica un CNOT dal qubit dei dati a quello preparato, e misura quest'ultimo. Che cosa resta sul primo nei due casi? Come si rimedia?
 @ You want to apply $T$ to a qubit in the state $a\ket0+b\ket1$ using only $H$, $S$, CNOT, a measurement and a second qubit already prepared in $\ket A=\tfrac1{\sqrt2}(\ket0+e^{i\pi/4}\ket1)$. Apply a CNOT from the data qubit to the prepared one, and measure the latter. What is left on the first in the two cases? How is it put right?
 >>> soluzione
@@ -267,7 +267,7 @@ Vuoi applicare $T$ a un qubit nello stato $a\ket0+b\ket1$ usando soltanto $H$, $
 :::
 
 # domande
-::: domanda Mille qubit e un vantaggio ¦ A thousand qubits and an advantage
+::: domanda Valutazione di un vantaggio dichiarato ¦ Assessment of a claimed advantage
 Un'azienda annuncia un calcolo su mille qubit, fatto di sole porte $H$, $S$ e CNOT, e sostiene che nessun calcolatore ordinario potrebbe rifarlo. Che cosa rispondi?
 @ A company announces a computation on a thousand qubits, made only of $H$, $S$ and CNOT gates, and claims that no ordinary computer could repeat it. What do you answer?
 (x) È falso: bastano mille righe di lettere, aggiornate porta per porta. | È il teorema di Gottesman e Knill.
@@ -277,7 +277,7 @@ Un'azienda annuncia un calcolo su mille qubit, fatto di sole porte $H$, $S$ e CN
 ( ) Dipende da quanto entanglement si crea. | Con queste porte si simula facilmente anche il più forte.
 @ It depends on how much entanglement is created. | With these gates even the strongest is easily simulated.
 :::
-::: domanda Una probabilità rivelatrice ¦ A revealing probability
+::: domanda Probabilità incompatibili con circuiti di Clifford ¦ Probabilities incompatible with Clifford circuits
 Un circuito con partenza a zero legge $1$ su un qubit nel $15\%$ dei casi. Che cosa si può concludere, se la macchina è perfetta?
 @ A circuit starting from zero reads $1$ on a qubit in $15\%$ of the cases. What can be concluded, if the machine is perfect?
 ( ) Usa molti CNOT. | I CNOT da soli producono certezze o monete eque.
@@ -287,7 +287,7 @@ Un circuito con partenza a zero legge $1$ su un qubit nel $15\%$ dei casi. Che c
 (x) Contiene porte oltre a $H$, $S$ e CNOT. | Con quelle sole le probabilità di un bit sono $0$, $\tfrac12$ e $1$.
 @ It contains gates other than $H$, $S$ and CNOT. | With those alone the probabilities of a bit are $0$, $\tfrac12$ and $1$.
 :::
-::: domanda Dove risparmiare ¦ Where to save
+::: domanda Priorità con correzione degli errori ¦ Priorities with error correction
 Un circuito per una macchina con correzione degli errori ha $400$ CNOT e $300$ $T$. Puoi scegliere fra togliere $200$ CNOT e togliere $100$ $T$. Che cosa scegli?
 @ A circuit for a machine with error correction has $400$ CNOTs and $300$ $T$. You can choose between removing $200$ CNOTs and removing $100$ $T$. What do you choose?
 (x) Togliere le $T$. | Ognuna consuma uno stato magico raffinato, e i CNOT sono relativamente economici.

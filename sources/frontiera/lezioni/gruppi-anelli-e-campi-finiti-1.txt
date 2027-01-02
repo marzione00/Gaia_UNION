@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il materasso e le gomme ¦ The mattress and the tyres
+::: problema Gruppo di Klein e gruppo ciclico ¦ Klein group and cyclic group
 Un materasso rettangolare va cambiato di posizione ogni stagione, in modo da usarlo in tutti e quattro i modi possibili. Quattro gomme d'auto vanno fatte ruotare, in modo che ciascuna passi per tutti e quattro i posti. Esiste una regola unica da ripetere sempre uguale, senza segnarsi nulla?
 @ A rectangular mattress must be changed in position every season, so as to use it in all four possible ways. Four car tyres must be rotated, so that each passes through all four places. Is there a single rule to repeat always the same, without writing anything down?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ For the robot the path counts too. For a symmetry only where every point ends up counts: a full turn and standing still are the same move.
 
 # esperimento
-::: previsione Gira, poi ribalta ¦ Turn, then flip
+::: previsione Non commutatività delle simmetrie del quadrato ¦ Non-commutativity of the symmetries of the square
 Un quadrato si gira di un quarto e poi si ribalta attorno all'asse verticale. Si ottiene la stessa posizione ribaltando prima e girando dopo?
 @ A square is turned by a quarter and then flipped about the vertical axis. Is the same position obtained by flipping first and turning afterwards?
 ( ) Sì, le due mosse sono le stesse.
@@ -88,7 +88,7 @@ Un gruppo finito si può scrivere tutto in una **tabella**: in riga $a$ e colonn
 @ | $n$ objects in a row | all rearrangements, $S_n$ | $n!$ | no, from $n=3$ |
 L'ultima riga è la più generale. Una mossa che riordina $n$ oggetti si chiama **permutazione**, e si scrive a cicli: $(1\,2\,3)$ manda $1$ in $2$, $2$ in $3$, $3$ in $1$. Numerando i vertici, ogni simmetria di un poligono diventa una permutazione. Per il triangolo le permutazioni dei tre vertici sono $3!=6$ e le simmetrie sono $6$: $D_3$ e $S_3$ sono lo stesso gruppo con due nomi.
 @ The last row is the most general. A move that rearranges $n$ objects is called a **permutation**, and is written in cycles: $(1\,2\,3)$ sends $1$ to $2$, $2$ to $3$, $3$ to $1$. Numbering the vertices, every symmetry of a polygon becomes a permutation. For the triangle the permutations of the three vertices are $3!=6$ and the symmetries are $6$: $D_3$ and $S_3$ are the same group with two names.
-::: approfondimento Un ragazzo di vent'anni e le equazioni ¦ A twenty-year-old and the equations
+::: approfondimento Évariste Galois e l'origine dei gruppi ¦ Évariste Galois and the origin of groups
 La parola «gruppo», in questo senso, è di Évariste Galois, morto a vent'anni per un duello nel 1832. La sua domanda riguardava le equazioni. Per il secondo grado c'è una formula con la radice quadrata; nel Cinquecento se ne trovarono per il terzo e per il quarto; per il quinto nessuna, malgrado secoli di tentativi. Niels Abel aveva dimostrato che una formula generale è impossibile. Galois spiegò perché. Associò a ogni equazione il gruppo delle permutazioni delle sue soluzioni che rispettano tutte le relazioni fra esse, e mostrò che la formula con radici esiste quando quel gruppo si può smontare in pezzi commutativi. Quello delle cinque soluzioni di un'equazione generica resiste. Una domanda di algebra ha trovato risposta studiando simmetrie, e da allora il metodo è passato alla geometria, alla fisica delle particelle, alla cristallografia, dove i gruppi classificano i modi in cui gli atomi possono ripetersi nello spazio: $230$ in tutto.
 @ The word "group", in this sense, is Évariste Galois's, who died at twenty after a duel in 1832. His question concerned equations. For the second degree there is a formula with the square root; in the sixteenth century formulas were found for the third and the fourth; for the fifth none, despite centuries of attempts. Niels Abel had proved that a general formula is impossible. Galois explained why. He associated to every equation the group of the permutations of its solutions that respect all the relations between them, and showed that the formula with radicals exists when that group can be taken apart into commutative pieces. That of the five solutions of a generic equation resists. A question of algebra found its answer by studying symmetries, and since then the method has passed to geometry, to particle physics, to crystallography, where groups classify the ways in which atoms can repeat in space: $230$ in all.
 :::
@@ -100,7 +100,7 @@ La parola «gruppo», in questo senso, è di Évariste Galois, morto a vent'anni
 @ **Identity and inverse are unique.** If $e$ and $e'$ are identities, $e=e\cdot e'=e'$. If $b$ and $c$ are inverses of $a$, $b=b(ac)=(ba)c=c$. Associativity was needed in the middle step. $\square$
 
 # esempi
-::: esempio Calcolare con le lettere ¦ Calculating with letters
+::: esempio Calcolo simbolico nel gruppo diedrale ¦ Symbolic computation in the dihedral group
 Nel quadrato, semplificare $r\,s\,r^2\,s\,r$.
 @ In the square, simplify $r\,s\,r^2\,s\,r$.
 **Si spostano le $s$ a sinistra.** $r^2s=sr^{-2}$, quindi $s\,r^2\,s=s\,s\,r^{-2}=r^{-2}$.
@@ -110,7 +110,7 @@ Nel quadrato, semplificare $r\,s\,r^2\,s\,r$.
 **Che cosa vuol dire.** Sei mosse che, fatte di seguito, lasciano il quadrato com'era. Il laboratorio lo conferma: gira, ribalta, gira, gira, ribalta, gira.
 @ **What it means.** Six moves that, done in a row, leave the square as it was. The laboratory confirms it: turn, flip, turn, turn, flip, turn.
 :::
-::: esempio Il materasso, in tabella ¦ The mattress, in a table
+::: esempio Tabella del gruppo di Klein ¦ Table of the Klein group
 Le mosse sono $1$, $a$ (mezzo giro sul posto), $b$ (ribaltare per il lungo), $c$ (ribaltare per il corto).
 @ The moves are $1$, $a$ (half turn in place), $b$ (flip lengthways), $c$ (flip crossways).
 **I quadrati.** $a^2=b^2=c^2=1$: ripetere una mossa qualsiasi porta soltanto avanti e indietro.
@@ -120,7 +120,7 @@ Le mosse sono $1$, $a$ (mezzo giro sul posto), $b$ (ribaltare per il lungo), $c$
 **Il rimedio.** Nessuna mossa sola basta. Alternando $a$ e $b$ si visitano tutte: $1,a,c,b,1$. In autunno e primavera una mossa, in inverno ed estate l'altra.
 @ **The remedy.** No single move is enough. Alternating $a$ and $b$ all are visited: $1,a,c,b,1$. In autumn and spring one move, in winter and summer the other.
 :::
-::: esempio Tre bicchieri ¦ Three glasses
+::: esempio Gruppo simmetrico su tre oggetti ¦ Symmetric group on three objects
 Tre bicchieri in fila. La mossa $x$ scambia i primi due, la mossa $y$ gli ultimi due. Quali ordini si raggiungono?
 @ Three glasses in a row. Move $x$ swaps the first two, move $y$ the last two. Which orders can be reached?
 **Si provano le composizioni.** $1,x,y,xy,yx,xyx$: sei, e $xyx=yxy$.
@@ -161,21 +161,21 @@ Una permutazione è l'elenco dei posti d'arrivo: `r` manda il vertice $0$ nel po
 @ A permutation is the list of the arrival places: `r` sends vertex $0$ to place $1$, and so on.
 
 # errori
-::: errore Leggere la composizione da sinistra a destra ¦ Reading the composition from left to right
+::: errore Composizione letta da sinistra a destra ¦ Composition read from left to right
 In $s\,r$ la prima mossa fatta è $r$. Alcuni libri usano la convenzione opposta: prima di confrontare due tabelle si controlla quale è in uso.
 @ In $s\,r$ the first move made is $r$. Some books use the opposite convention: before comparing two tables check which one is in use.
 :::
-::: errore Supporre che si possa scambiare l'ordine ¦ Supposing that the order can be swapped
+::: errore Commutatività presupposta ¦ Commutativity assumed
 $(ab)^2=a\,b\,a\,b$, e diventa $a^2b^2$ soltanto se $a$ e $b$ commutano. Allo stesso modo $(ab)^{-1}=b^{-1}a^{-1}$: chi si è messo calze e scarpe si toglie prima le scarpe.
 @ $(ab)^2=a\,b\,a\,b$, and becomes $a^2b^2$ only if $a$ and $b$ commute. In the same way $(ab)^{-1}=b^{-1}a^{-1}$: whoever has put on socks and shoes takes off the shoes first.
 :::
-::: errore Contare le posizioni invece delle mosse ¦ Counting positions instead of moves
+::: errore Posizioni confuse con operazioni ¦ Positions confused with operations
 Gomme e materasso hanno quattro posizioni ciascuno. La struttura sta nella tabella: nella prima c'è una mossa che le visita tutte, nella seconda manca.
 @ Tyres and mattress have four positions each. The structure lies in the table: in the first there is a move that visits them all, in the second it is missing.
 :::
 
 # esercizi
-::: esercizio Il triangolo ¦ The triangle [base]
+::: esercizio Calcoli nel gruppo diedrale $D_3$ ¦ Computations in the dihedral group $D_3$ [base]
 Nel gruppo $D_3$ calcola $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, e l'inverso di $sr$.
 @ In the group $D_3$ calculate $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, and the inverse of $sr$.
 >>> soluzione
@@ -188,7 +188,7 @@ Nel gruppo $D_3$ calcola $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, e l'inv
 **L'inverso.** $sr\cdot sr=s\,(rs)\,r=s\,s\,r^{-1}r=1$: $sr$ è inverso di se stesso. È un ribaltamento, attorno a un altro asse.
 @ **The inverse.** $sr\cdot sr=s\,(rs)\,r=s\,s\,r^{-1}r=1$: $sr$ is its own inverse. It is a flip, about another axis.
 :::
-::: esercizio È un gruppo? ¦ Is it a group? [base]
+::: esercizio Verifica degli assiomi di gruppo ¦ Verification of the group axioms [base]
 Di' se sono gruppi: gli interi con la somma; gli interi con il prodotto; i numeri pari con la somma; i numeri dispari con la somma; $\{1,-1\}$ con il prodotto.
 @ Say whether these are groups: the integers with addition; the integers with multiplication; the even numbers with addition; the odd numbers with addition; $\{1,-1\}$ with multiplication.
 >>> soluzione
@@ -198,7 +198,7 @@ Di' se sono gruppi: gli interi con la somma; gli interi con il prodotto; i numer
 **No.** Interi con il prodotto: a $2$ manca l'inverso. Dispari con la somma: $1+1=2$ è fuori, e manca lo zero.
 @ **No.** Integers with multiplication: $2$ has no inverse. Odd numbers with addition: $1+1=2$ is outside, and zero is missing.
 :::
-::: esercizio Le lettere dell'alfabeto ¦ The letters of the alphabet [medio]
+::: esercizio Simmetrie delle lettere ¦ Symmetries of the letters [medio]
 Trova il gruppo delle simmetrie, giri e ribaltamenti, delle lettere maiuscole A, H, S, F, X, disegnate in modo regolare. Quali hanno la stessa struttura del materasso?
 @ Find the group of symmetries, turns and flips, of the capital letters A, H, S, F, X, drawn regularly. Which have the same structure as the mattress?
 >>> soluzione
@@ -214,7 +214,7 @@ Trova il gruppo delle simmetrie, giri e ribaltamenti, delle lettere maiuscole A,
 **X.** Con i bracci perpendicolari e uguali ha tutte e otto le simmetrie del quadrato; con i bracci più stretti, quattro come H.
 @ **X.** With perpendicular and equal arms it has all eight symmetries of the square; with narrower arms, four like H.
 :::
-::: esercizio Mescolare e tornare ¦ Shuffling and returning [medio]
+::: esercizio Ordine di una permutazione ¦ Order of a permutation [medio]
 Una macchina riordina $6$ carte sempre allo stesso modo: la carta al posto $1$ va al $2$, quella al $2$ va all'$1$, la $3$ va al $4$, la $4$ al $5$, la $5$ al $3$, la $6$ resta. Dopo quante applicazioni il mazzo torna com'era?
 @ A machine rearranges $6$ cards always in the same way: the card in place $1$ goes to $2$, the one in $2$ goes to $1$, $3$ goes to $4$, $4$ to $5$, $5$ to $3$, $6$ stays. After how many applications does the deck return to how it was?
 >>> soluzione
@@ -227,7 +227,7 @@ Una macchina riordina $6$ carte sempre allo stesso modo: la carta al posto $1$ v
 **Un'osservazione.** Con $8$ carte il massimo è $15$, dai cicli lunghi $3$ e $5$.
 @ **An observation.** With $8$ cards the maximum is $15$, from cycles of length $3$ and $5$.
 :::
-::: esercizio Tutti inversi di se stessi ¦ All their own inverses [avanzato]
+::: esercizio Gruppi con elementi di ordine due ¦ Groups with elements of order two [avanzato]
 Dimostra che se in un gruppo $a^2=1$ per ogni elemento, il gruppo è commutativo. Poi mostra che un gruppo finito di questo tipo ha un numero di elementi che è una potenza di $2$.
 @ Prove that if in a group $a^2=1$ for every element, the group is commutative. Then show that a finite group of this type has a number of elements that is a power of $2$.
 >>> soluzione
@@ -242,7 +242,7 @@ Dimostra che se in un gruppo $a^2=1$ per ogni elemento, il gruppo è commutativo
 :::
 
 # domande
-::: domanda Che cosa manca ¦ What is missing
+::: domanda Proprietà mancante di una struttura ¦ Missing property of a structure
 Le frazioni positive minori o uguali a $1$, con il prodotto, soddisfano quasi tutte le richieste di un gruppo. Quale fallisce?
 @ The positive fractions less than or equal to $1$, with multiplication, satisfy almost all the requirements of a group. Which one fails?
 ( ) Il risultato resta nell'insieme. | Il prodotto di due numeri fra $0$ e $1$ è ancora fra $0$ e $1$.
@@ -252,7 +252,7 @@ Le frazioni positive minori o uguali a $1$, con il prodotto, soddisfano quasi tu
 (x) L'inverso. | L'inverso di $\tfrac12$ è $2$, fuori dall'insieme.
 @ The inverse. | The inverse of $\tfrac12$ is $2$, outside the set.
 :::
-::: domanda Due mosse, una tabella ¦ Two moves, one table
+::: domanda Righe della tabella di un gruppo ¦ Rows of a group table
 In un gruppo con quattro elementi ogni riga della tabella contiene ciascun elemento una volta. Perché?
 @ In a group with four elements every row of the table contains each element once. Why?
 (x) L'equazione $ax=b$ ha una soluzione e una sola. | $x=a^{-1}b$.
@@ -262,7 +262,7 @@ In un gruppo con quattro elementi ogni riga della tabella contiene ciascun eleme
 ( ) È una coincidenza dei gruppi piccoli. | Vale per ogni gruppo.
 @ It is a coincidence of small groups. | It holds for every group.
 :::
-::: domanda Disfare una sequenza ¦ Undoing a sequence
+::: domanda Inverso di una composizione ¦ Inverse of a composition
 Si applica prima $a$, poi $b$, poi $c$. Quale sequenza riporta all'inizio?
 @ First $a$ is applied, then $b$, then $c$. Which sequence returns to the start?
 ( ) Prima $a^{-1}$, poi $b^{-1}$, poi $c^{-1}$. | Funziona soltanto se le mosse commutano.

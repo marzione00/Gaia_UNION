@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twenty measurements and no more
+::: problema Model choice with twenty measurements
 You have twenty measurements, expensive ones, and want to choose the degree of a curve. If you set five aside, you learn from fifteen and judge with five: too little for both. Is there a way to use all twenty for learning and all twenty for judging?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two parts or twenty
+::: previsione Number of folds
 With twenty measurements you can make two parts of ten or twenty parts of one. What changes in the estimate of the error?
 (x) With two parts we learn from only ten data, and the estimated error is usually too high.
 ( ) With two parts the estimate is more precise, because every exam has ten questions.
@@ -85,7 +85,7 @@ With least squares, the error we would make on observation $i$ by learning from 
 - Several measurements of the same person, or the same device: they all go in the same part.
 - Data in time: we learn from the past and judge on what comes after.
 
-::: approfondimento When computing power was a person
+::: approfondimento Origin of cross-validation
 The idea of leaving out part of the data is old, and until the seventies it was little practised: every round was a fit to be done by hand or on a shared computer. In $1974$ Mervyn Stone and in $1975$ Seymour Geisser, each on his own, made it a general method for choosing and judging predictions. Shortcuts like the one with leverage were born in those years, to obtain $n$ exams for the price of one.
 :::
 
@@ -99,7 +99,7 @@ The fitted values are linear in the $y$, with coefficients $h_{ij}$. Changing on
 
 ## Worked examples {#esempi}
 
-::: esempio Four exams for one line
+::: esempio Leave-one-out validation
 For the points $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$ the line is $0.9+0.9x$, with residuals $0.1$, $0.2$, $-0.7$, $0.4$ and leverages $0.7$, $0.3$, $0.3$, $0.7$. What is the error leaving out one point at a time?
 
 **The errors.** $\tfrac{0.1}{0.3}\approx 0.33$; $\tfrac{0.2}{0.7}\approx 0.29$; $\tfrac{-0.7}{0.7}=-1$; $\tfrac{0.4}{0.3}\approx 1.33$.
@@ -109,7 +109,7 @@ For the points $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$ the line is $0.9+0.9x$, with r
 **The reading.** With four points and two coefficients the line follows the data closely. The point at the end weighs more, and leaving it out is costly.
 :::
 
-::: esempio Choosing soberly
+::: esempio One-standard-error rule
 With ten parts five recipes, from the simplest to the freest, receive $0.31$, $0.24$, $0.21$, $0.20$, $0.23$. The uncertainty of the best is $0.02$. Which one do we choose?
 
 **The threshold.** $0.20+0.02=0.22$.
@@ -119,7 +119,7 @@ With ten parts five recipes, from the simplest to the freest, receive $0.31$, $0
 **The reading.** The advantage of the fourth is half the uncertainty: with a new division it might vanish.
 :::
 
-::: esempio How many fits
+::: esempio Number of fits required
 You want to choose among nine values of a knob with five parts, and to judge the result honestly with an outer round of five parts. How many times must the machine learn?
 
 **The inner round.** $9\cdot5=45$ times, plus one to refit the chosen rule: $46$.
@@ -163,21 +163,21 @@ The two ways give the same number. The second fits a single line.
 
 ## Common mistakes {#errori}
 
-::: errore Using the mark as the final exam
+::: errore Validation error used as the final error
 The mark of the chosen recipe is the smallest of many, and part of the credit goes to luck. It must be declared as a choosing mark, and the exam is held elsewhere.
 :::
 
-::: errore Dividing at random measurements of the same person
+::: errore Random splitting of dependent measurements
 If ten beats of the same heart end up in different parts, the machine learns to recognise that heart. The mark promises a precision that vanishes with a new person.
 :::
 
-::: errore Keeping the rules of one turn
+::: errore Rule from a single fold kept
 When the turns are over, some people keep the rule with the best mark. That mark is good partly because the part to judge was easy. We learn again from all the data, with the chosen knob.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the roles [base]
+::: esercizio Role of the data in the folds [base]
 With $60$ data and $6$ parts, how many data do we learn from at each turn? How many times does each point judge, and how many times does it help to learn?
 >>> soluzione
 **At each turn** we learn from $50$ data and judge with $10$.
@@ -185,7 +185,7 @@ With $60$ data and $6$ parts, how many data do we learn from at each turn? How m
 **Every point** judges once and helps to learn five times.
 :::
 
-::: esercizio Mean and uncertainty [base]
+::: esercizio Mean and standard error of validation [base]
 Five parts give the marks $0.20$, $0.26$, $0.18$, $0.30$, $0.21$. Calculate the mark of the recipe and its uncertainty.
 >>> soluzione
 **The mean.** $\tfrac{1.15}5=0.23$.
@@ -193,7 +193,7 @@ Five parts give the marks $0.20$, $0.26$, $0.18$, $0.30$, $0.21$. Calculate the 
 **The uncertainty.** The squared deviations add up to $0.0096$: $s_E=\sqrt{\tfrac{0.0096}4}\approx 0.049$, and $\tfrac{0.049}{\sqrt5}\approx 0.022$.
 :::
 
-::: esercizio The mean, one point at a time [medio]
+::: esercizio Shortcut formula for the mean [medio]
 The rule is the mean of the data. Find the error on $y_i$ when it is left out, as a function of the deviation $y_i-\bar y$. Check with $1$, $2$, $6$.
 >>> soluzione
 **The formula.** For the model with the constant alone every leverage is $\tfrac1n$, so the error is $\tfrac{n}{n-1}(y_i-\bar y)$.
@@ -201,7 +201,7 @@ The rule is the mean of the data. Find the error on $y_i$ when it is left out, a
 **The check.** $\bar y=3$ and $n=3$. Without the $6$ the mean is $1.5$ and the error $4.5=\tfrac32\cdot3$.
 :::
 
-::: esercizio The neighbour that leaves [medio]
+::: esercizio Validation of the nearest neighbour [medio]
 In the nearest-neighbour rule every point is its own neighbour. Say what the error on the data seen is and how to obtain the $n$ exams without learning $n$ times.
 >>> soluzione
 **On the data seen.** Zero, unless there are two identical cases with different answers.
@@ -209,7 +209,7 @@ In the nearest-neighbour rule every point is its own neighbour. Say what the err
 **The exams.** For every point we look for the neighbour excluding the point itself: it is the same search, with one comparison fewer.
 :::
 
-::: esercizio When a point is indispensable [avanzato]
+::: esercizio Datum with unit leverage [avanzato]
 What happens to the shortcut if $h_i=1$? Find an example with a line and explain what it means for the exam of that point.
 >>> soluzione
 **The formula.** Also $e_i=0$, and the ratio $\tfrac00$ is meaningless.
@@ -221,21 +221,21 @@ What happens to the shortcut if $h_i=1$? Find an example with a line and explain
 
 ## Did you get it? {#domande}
 
-::: domanda What is being judged
+::: domanda Object of cross-validation
 The mark obtained with ten parts concerns
 ( ) the rule learned from all the data. | That rule has never been examined: the rules judged are ten, learned from $90\%$ of the data.
 (x) the recipe: method and knob, with about that number of data. | It is what we want to know before learning one last time.
 ( ) the best of the ten rules. | The mark is a mean, and none of the ten is rewarded.
 :::
 
-::: domanda Predictions for tomorrow
+::: domanda Validation of a time series
 You have three years of daily consumption and want to predict the next day. How do you divide?
 ( ) We set aside all the Mondays. | The neighbouring days stay among the data seen, and Mondays may have peculiar consumption.
 ( ) Into ten parts at random, so each contains every season. | We would learn from the future: the day before and the day after are almost always among the data seen.
 (x) We learn up to a date and judge on the following days, moving the date forward. | It is the same situation in which the rule will be used.
 :::
 
-::: domanda A mark that changes
+::: domanda Instability of the choice
 Making the division into five parts again, the best recipe goes from degree $4$ to degree $3$. What do we conclude?
 ( ) There is a mistake in the calculations. | The division is random, and a little variation is normal.
 (x) The two marks are close compared with their uncertainty, and we can choose the simpler. | Repeating the division several times and taking the mean makes the comparison steadier.

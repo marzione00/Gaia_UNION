@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Venti paesi da collegare
+::: problema Rete connessa con il minor numero di archi
 Venti paesi di montagna sono senza strade. Si vogliono costruire **meno strade possibile**, ognuna fra due paesi, in modo che da ogni paese si raggiunga ogni altro, anche passando per paesi intermedi. Quante ne servono? E dipende da come si scelgono?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante strade
+::: previsione Numero di archi di un albero
 Qual è il minor numero di strade che collega i venti paesi?
 ( ) $10$, una ogni due paesi.
 (x) $19$
@@ -94,7 +94,7 @@ Per un grafo con $n$ nodi le frasi seguenti sono equivalenti.
 
 Dentro ogni grafo connesso si trova un albero che ne tocca tutti i nodi: si toglie un arco da un ciclo, poi da un altro, finché i cicli finiscono. Si chiama **albero di copertura**, ed è lo scheletro della rete.
 
-::: approfondimento Disegnare senza incroci
+::: approfondimento Grafi planari e formula di Eulero
 Un grafo è **planare** se si può disegnare senza che gli archi si taglino. Il disegno divide il foglio in $f$ regioni, contando anche quella esterna. Eulero trovò che per un grafo connesso vale sempre $n-m+f=2$. Con gli alberi si vede perché. Un albero ha $m=n-1$ e una sola regione: $n-(n-1)+1=2$. Ogni arco aggiunto chiude un ciclo e taglia una regione in due: $m$ e $f$ crescono insieme, e il totale resta $2$. Vale anche per i solidi, dove un cubo ha $8-12+6=2$. La formula ha una conseguenza pratica: un circuito stampato su un solo strato può realizzare soltanto grafi planari, e con $n\ge3$ nodi quelli hanno al massimo $3n-6$ archi. Cinque componenti tutti collegati fra loro ne chiedono $10$, uno più dei $9$ permessi: serve un secondo strato.
 :::
 
@@ -110,7 +110,7 @@ Un grafo è **planare** se si può disegnare senza che gli archi si taglino. Il 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Triangoli e giri di tre passi
+::: esempio Passeggiate dalla matrice di adiacenza
 Il grafo della lettura ha gli archi $12,13,23,34,45$. Quante passeggiate di due passi partono da $3$ e tornano in $3$? Quanti triangoli contiene?
 
 **Andata e ritorno.** $(A^2)_{33}=1+1+0+1+0=3$. Sono $3\,1\,3$, $3\,2\,3$, $3\,4\,3$: sulla diagonale di $A^2$ si leggono i gradi.
@@ -120,7 +120,7 @@ Il grafo della lettura ha gli archi $12,13,23,34,45$. Quante passeggiate di due 
 **I triangoli.** Ogni triangolo si percorre partendo da tre nodi e in due versi, quindi conta sei volte: ce n'è $1$. Nelle reti sociali lo stesso conto misura quanto gli amici sono amici fra loro.
 :::
 
-::: esempio Perché il propano è $\mathrm{C_3H_8}$
+::: esempio Struttura ad albero degli alcani
 Negli alcani gli atomi formano un albero. Ogni carbonio ha quattro legami, ogni idrogeno uno. Quanti idrogeni ci sono con $c$ atomi di carbonio?
 
 **I nodi e gli archi.** I nodi sono $c+h$. In un albero gli archi sono $c+h-1$.
@@ -173,21 +173,21 @@ Le componenti scendono da cinque a tre, poi il terzo arco chiude il triangolo e 
 
 ## Gli errori tipici {#errori}
 
-::: errore Dedurre l'albero dal solo numero di archi
+::: errore Albero dedotto dal numero di archi
 Un triangolo e un nodo isolato hanno $n=4$, $m=3=n-1$. Il conto torna, eppure c'è un ciclo e un nodo è tagliato fuori. Oltre al numero serve una delle altre due proprietà.
 :::
 
-::: errore Contare come cammini le passeggiate
+::: errore Passeggiate contate come cammini
 $A^k$ conta anche chi torna sui propri passi. Nel grafo dell'esempio $(A^3)_{34}=4$, eppure di cammini da $3$ a $4$ ce n'è uno solo. Contare i cammini senza ripetizioni è molto più difficile, e nessuna potenza di matrice lo fa.
 :::
 
-::: errore Credere che una rete senza sprechi sia la migliore
+::: errore Efficienza confusa con robustezza
 In un albero ogni guasto isola qualcuno. Le reti elettriche e i collegamenti in rete tengono apposta alcuni archi in più: i cicli sono la strada di riserva.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla tabella al disegno [base]
+::: esercizio Grafo da una matrice di adiacenza [base]
 Una matrice di adiacenza ha le righe $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $\;1\,0\,1\,0$. Trova i gradi, il numero di archi e il disegno. È un albero? È bipartito?
 >>> soluzione
 **I numeri.** Ogni riga somma $2$: gradi $2,2,2,2$ e $\tfrac82=4$ archi.
@@ -197,7 +197,7 @@ Una matrice di adiacenza ha le righe $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1
 **Le risposte.** Ha un ciclo e $4>3$ archi: manca la condizione di albero. Il ciclo è pari: le squadre sono $\{1,3\}$ e $\{2,4\}$.
 :::
 
-::: esercizio Boschi [base]
+::: esercizio Foreste e componenti connesse [base]
 Una rete di $30$ computer è formata da $4$ parti separate, tutte senza cicli. Quanti cavi ha? Quanti ne mancano, al minimo, per collegare tutto? Quanti cavi in più si potrebbero aggiungere dopo, al massimo?
 >>> soluzione
 **I cavi.** $m=n-c=26$.
@@ -207,7 +207,7 @@ Una rete di $30$ computer è formata da $4$ parti separate, tutte senza cicli. Q
 **Il massimo.** Il grafo completo ha $\binom{30}2=435$ archi. Dopo averne messi $29$, ne restano $406$.
 :::
 
-::: esercizio Contare le foglie [medio]
+::: esercizio Numero di foglie di un albero [medio]
 Un albero ha tre nodi di grado $4$, due di grado $2$, e tutti gli altri sono foglie. Quante foglie ha? Dimostra poi che ogni albero con almeno due nodi ha almeno due foglie.
 >>> soluzione
 **Il conto.** Con $\ell$ foglie i nodi sono $5+\ell$. La somma dei gradi è $12+4+\ell=2(5+\ell-1)$, quindi $16+\ell=8+2\ell$ e $\ell=8$.
@@ -215,7 +215,7 @@ Un albero ha tre nodi di grado $4$, due di grado $2$, e tutti gli altri sono fog
 **In generale.** La somma dei gradi è $2n-2$. Se al più un nodo avesse grado $1$, gli altri ne avrebbero almeno $2$ e la somma sarebbe almeno $2(n-1)+1=2n-1$. Troppo. $\square$
 :::
 
-::: esercizio Il cavallo degli scacchi [medio]
+::: esercizio Mosse del cavallo e grafi bipartiti [medio]
 Il cavallo si muove di due caselle in una direzione e di una nell'altra. Può visitare tutte le caselle di una scacchiera $5\times5$, ciascuna una volta, e con l'ultima mossa tornare a quella di partenza?
 >>> soluzione
 **Il grafo.** I nodi sono le $25$ caselle, gli archi le mosse. Ogni mossa cambia colore: il grafo è bipartito, con caselle bianche e nere.
@@ -225,7 +225,7 @@ Il cavallo si muove di due caselle in una direzione e di una nell'altra. Può vi
 **Che cosa resta possibile.** Un giro aperto, che finisce altrove: su $5\times5$ esiste, partendo da una casella del colore più numeroso.
 :::
 
-::: esercizio Tre case e tre servizi [avanzato]
+::: esercizio Non planarità di $K_{3,3}$ [avanzato]
 Tre case vanno collegate ciascuna ad acqua, luce e gas, senza che i tubi si incrocino. Dimostra che sul piano è impossibile, usando $n-m+f=2$.
 >>> soluzione
 **I numeri.** $n=6$, $m=9$. Se il disegno esistesse, avrebbe $f=2-6+9=5$ regioni.
@@ -239,21 +239,21 @@ Tre case vanno collegate ciascuna ad acqua, luce e gas, senza che i tubi si incr
 
 ## Hai capito? {#domande}
 
-::: domanda Aggiungere un arco
+::: domanda Aggiunta di un arco a un albero
 A un albero si aggiunge un arco fra due nodi già presenti. Quanti cicli compaiono?
 ( ) Nessuno, se i nodi sono lontani. | Fra due nodi di un albero un cammino c'è sempre, vicini o lontani che siano.
 (x) Uno solo. | Il cammino fra i due nodi era unico, e l'arco nuovo lo chiude.
 ( ) Dipende dal grado dei due nodi. | Il grado è irrilevante: conta quanti cammini li univano.
 :::
 
-::: domanda Una casella di $A^2$
+::: domanda Interpretazione di un elemento di $A^2$
 In una rete di amicizie $(A^2)_{ij}=4$ con $i\neq j$. Che cosa significa?
 (x) $i$ e $j$ hanno quattro amici in comune. | Ogni passeggiata di due passi passa per un amico di entrambi.
 ( ) $i$ e $j$ sono amici da quattro anni. | La matrice conosce soltanto chi è vicino a chi.
 ( ) La distanza fra $i$ e $j$ è quattro. | La distanza è al più due, perché due passi bastano.
 :::
 
-::: domanda Riconoscere un albero
+::: domanda Condizioni che caratterizzano un albero
 Un grafo ha $50$ nodi e $49$ archi. Che cosa si può concludere?
 ( ) È un albero. | Potrebbe avere un ciclo da una parte e un nodo isolato dall'altra.
 ( ) È connesso. | Vale soltanto se si sa che i cicli mancano.

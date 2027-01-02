@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Sixty euros to spend
+::: problema Optimal choice under a budget constraint
 You have $60$ euros for two goods, at $3$ and $2$ euros each. The pleasure you get from them grows with both, and without a spending limit you would like to buy endlessly. The gradient never vanishes. And yet the best choice exists, and lies where the money runs out. How do we find it, and what would one more euro be worth?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The highest point on the circle
+::: previsione Maximum of a linear function on a circle
 $f=x+2y$ is an inclined plane. Among the points of the circle of radius $1$, where is $f$ largest?
 ( ) at $(0,1)$, because $y$ counts more
 ( ) at $45°$, at $(0.71;\,0.71)$
@@ -87,7 +87,7 @@ If the constraint is $g(x,y)=c$ and $V(c)$ is the optimal value, then $V'(c)=\la
 | active constraint | non-zero | relaxing it improves the result |
 | inactive constraint | zero | relaxing it is useless |
 
-::: approfondimento The tension inside the equation
+::: approfondimento Multipliers and constraint forces
 Lagrange introduced the multipliers in the *Analytical Mechanics* of 1788, a book that boasted of having no figures: mechanics reduced to algebra. The problem was a body forced to move on a surface or tied to a string. The equations of free motion must be corrected with a force nobody knows in advance, the reaction of the constraint. Lagrange inserted it as an unknown multiplied by the gradient of the constraint, and by solving found both the motion and the force. The multiplier of a pendulum is the tension of the string. A century and a half later, in the years of the Second World War, Leonid Kantorovich in the Soviet Union and Tjalling Koopmans in the United States met the same numbers again while organising plywood factories and ship cargoes: they said how much one more hour of machine or one more hold is worth. In 1975 they received together the Nobel prize in economics.
 :::
 
@@ -103,7 +103,7 @@ Also $g(\mathbf r(t))=0$ for every $t$, hence $\nabla g(P)\cdot\mathbf r'(0)=0$.
 
 ## Worked examples {#esempi}
 
-::: esempio The sixty euros
+::: esempio Optimal allocation of an expenditure
 Make $U=x^{0.6}y^{0.4}$ largest with $3x+2y=60$.
 
 **The gradients.** $U_x=0.6\,\tfrac Ux=3\lambda$, $U_y=0.4\,\tfrac Uy=2\lambda$.
@@ -113,7 +113,7 @@ Make $U=x^{0.6}y^{0.4}$ largest with $3x+2y=60$.
 **One more euro.** $\lambda=\tfrac U{60}=\tfrac{12}{60}=0.2$. Redoing the calculation with $61$ euros $U$ goes from $12$ to $12.2$: exactly what $\lambda$ promised.
 :::
 
-::: esempio Dividing an investment
+::: esempio Minimum-variance portfolio
 Two independent securities have variance $0.04$ and $0.01$. How should a capital be divided, $x+y=1$, to have the least risk?
 
 **The function.** $V=0.04x^2+0.01y^2$.
@@ -123,7 +123,7 @@ Two independent securities have variance $0.04$ and $0.01$. How should a capital
 **The result.** $V=0.008$, less than the calmer security alone. The shares are inversely proportional to the variances, the same rule with which two measurements of different precision are combined.
 :::
 
-::: esempio A limit that is sometimes silent
+::: esempio Active and inactive constraint
 Minimise $f=(x-3)^2+(y-2)^2$ with $x+y\le c$, for $c=6$ and for $c=3$.
 
 **$c=6$.** The free minimum is $(3,2)$, with sum $5\le6$: allowed. The constraint is inactive.
@@ -159,21 +159,21 @@ With this function the value of one more euro is the same at every budget, becau
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the constraint in the system
+::: errore Constraint omitted from the system
 $\nabla f=\lambda\nabla g$ alone gives a curve of points. The equation $g=0$ chooses some of them, and is part of the system.
 :::
 
-::: errore Dividing by a quantity that can be zero
+::: errore Division by a possibly zero quantity
 From $2x=2\lambda x$ we get $\lambda=1$ **or** $x=0$. Cancelling $x$ eliminates half of the candidates, often the right half.
 :::
 
-::: errore Using the free second derivatives on the constraint
+::: errore Free Hessian applied to the constrained problem
 The Hessian of $f$ looks at all directions, and on the constraint only some are allowed. $xy$ has a saddle at the origin, and on $x+y=10$ has a maximum at $(5,5)$. To decide we compare the values.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The fence by the river [base]
+::: esercizio Three-sided enclosure with multipliers [base]
 With $40$ metres of netting we fence a rectangle on three sides, the fourth is the river: $x+2y=40$. Find the largest area and the value of one more metre of netting.
 >>> soluzione
 **Lagrange.** $A=xy$: $y=\lambda$, $x=2\lambda$.
@@ -183,7 +183,7 @@ With $40$ metres of netting we fence a rectangle on three sides, the fourth is t
 **One more metre.** It is worth about $10$ m². With $41$ metres the area is $\tfrac{41^2}8=210.1$.
 :::
 
-::: esercizio The distance from a plane [base]
+::: esercizio Distance from a point to a plane [base]
 Find the point of the plane $x+2y+2z=9$ closest to the origin.
 >>> soluzione
 **The function.** It pays to minimise $f=x^2+y^2+z^2$, the square of the distance.
@@ -193,7 +193,7 @@ Find the point of the plane $x+2y+2z=9$ closest to the origin.
 **The point.** $\tfrac\lambda2\cdot9=9$: $(1,2,2)$, at distance $3$. The direction is that of the normal, as expected.
 :::
 
-::: esercizio The largest and the smallest on the circle [medio]
+::: esercizio Quadratic form on the unit circle [medio]
 Find maximum and minimum of $f=x^2+4xy+y^2$ on the circle $x^2+y^2=1$. What are the values of $\lambda$?
 >>> soluzione
 **The system.** $2x+4y=2\lambda x$, $4x+2y=2\lambda y$, that is $\begin{pmatrix}1&2\\2&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\lambda\begin{pmatrix}x\\y\end{pmatrix}$.
@@ -203,7 +203,7 @@ Find maximum and minimum of $f=x^2+4xy+y^2$ on the circle $x^2+y^2=1$. What are 
 **The values.** There $f=\lambda$: maximum $3$, minimum $-1$. The eigenvalues of a symmetric matrix are the extreme values of its form on the circle, and this is how one proves that they exist.
 :::
 
-::: esercizio The postal parcel [medio]
+::: esercizio Parcel of maximum volume [medio]
 A courier accepts parcels in which length plus girth, $x+2y+2z$, is at most $300$ cm. Which box has the largest volume?
 >>> soluzione
 **The constraint is active.** A larger box holds more, hence $x+2y+2z=300$.
@@ -213,7 +213,7 @@ A courier accepts parcels in which length plus girth, $x+2y+2z$, is at most $300
 **The shape.** $x=100$, $y=z=50$: $250$ litres. The three terms of the constraint come out equal, as always happens when a product is maximised with a fixed sum.
 :::
 
-::: esercizio The least committal distribution [avanzato]
+::: esercizio Maximum entropy principle [avanzato]
 Among the probabilities $p_1,\dots,p_n$ with $\sum p_i=1$ find the one with the largest entropy $H=-\sum p_i\ln p_i$. What form does it take if the mean $\sum p_ix_i=\mu$ is fixed too?
 >>> soluzione
 **One constraint.** $-\ln p_i-1=\lambda$ for every $i$: all the $p_i$ are equal, $p_i=\tfrac1n$. Without other information we distribute in equal parts.
@@ -225,21 +225,21 @@ Among the probabilities $p_1,\dots,p_n$ with $\sum p_i=1$ find the one with the 
 
 ## Did you get it? {#domande}
 
-::: domanda The curve that crosses
+::: domanda Tangency to the level curves
 At a point of the constraint the level curve of $f$ crosses it at an angle of $30°$. That point:
 ( ) Is a constrained maximum. | By crossing, on one side $f$ grows and on the other it falls.
 (x) Can be discarded. | At a constrained extremum the two curves are tangent.
 ( ) Is an extremum if $\nabla f$ is large. | What counts is the direction of the gradient relative to the constraint.
 :::
 
-::: domanda The zero price
+::: domanda Meaning of a zero multiplier
 In a production plan the multiplier of the constraint on lathe hours is zero. What is it best to do?
 ( ) Buy more lathe hours. | Their value, for the moment, is nil.
 ( ) Stop using the lathe. | It is needed as much as it is needed: it is the surplus that is superfluous.
 (x) Look for another bottleneck. | The lathe is already in surplus, and what holds back is a constraint with a non-zero multiplier.
 :::
 
-::: domanda How many equations
+::: domanda Number of equations of the system
 We look for the minimum of a function of $5$ variables with $2$ equality constraints. Lagrange's system has:
 ( ) $5$ equations in $5$ unknowns. | The multipliers and the constraints are missing.
 (x) $7$ equations in $7$ unknowns. | Five from the gradient, two from the constraints; five variables and two multipliers.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una successione troppo lunga da scrivere
+::: problema Stato periodico e successione delle potenze
 Per scomporre un numero di seicento cifre [basta conoscere il periodo](unit:algoritmo-di-shor-1) delle potenze di una base. Il periodo può avere quasi seicento cifre anche lui: nessuna memoria potrebbe contenere l'elenco delle potenze, e nessuna vita basterebbe a scorrerlo. Come si trova la distanza fra due ripetizioni senza vederne nemmeno una?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio $n=21$ e la base è $2$, con periodo $6$. In alto ci sono gli esponenti rimasti dopo aver letto il secondo registro, in basso le probabilità di leggere il primo dopo la trasformata.
 
-::: previsione Cambia la tacca
+::: previsione Invarianza del periodo rispetto alla lettura
 Ripeti la lettura del secondo registro, ed esce un valore diverso. Che cosa cambia nel disegno in basso?
 ( ) I picchi si spostano di quanto si è spostato il pettine.
 ( ) Cambia il numero dei picchi.
@@ -78,7 +78,7 @@ Con $Q\ge n^2$ una lettura del primo registro è, con probabilità almeno del $4
 
 In questa veste si vede da dove viene la velocità: le potenze $U^{2^k}$ costano tutte uguale, perché il calcolatore ordinario ha già preparato le costanti.
 
-::: approfondimento La lettura che si può omettere
+::: approfondimento Lettura intermedia facoltativa
 La lettura del secondo registro aiuta a ragionare e il circuito ne può fare a meno. Se nessuno lo legge, il primo registro si trova in una miscela di pettini con inizi diversi, e ognuno dà gli stessi picchi. La statistica finale è identica. Anche il primo registro si può ridurre: leggendo le cifre una alla volta, come nella [stima con un controllo solo](unit:stima-di-fase-2), i suoi $t$ qubit diventano uno, riusato $t$ volte. Il conto dei qubit è allora dominato dal secondo registro e dallo spazio per moltiplicare.
 :::
 
@@ -96,7 +96,7 @@ $U$ porta $\ket{a^j}$ in $\ket{a^{j+1}}$. Rinominando l'indice si raccoglie un f
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quindici, dall'inizio alla fine
+::: esempio Esecuzione completa per $n=15$
 $n=15$, $a=7$, otto qubit nel primo registro. Il secondo registro dà $4$. Che cosa resta, e che cosa si può leggere?
 
 **Il pettine.** Le potenze di $7$ sono $1,7,4,13,1,\dots$: il valore $4$ esce per $x=2,6,10,\dots,254$, cioè $64$ esponenti.
@@ -106,7 +106,7 @@ $n=15$, $a=7$, otto qubit nel primo registro. Il secondo registro dà $4$. Che c
 **La lettura.** $\tfrac{64}{256}=\tfrac14$ e $\tfrac{192}{256}=\tfrac34$ danno $r=4$. Con $128$ si ha $\tfrac12$, e con $0$ nulla: metà delle esecuzioni basta.
 :::
 
-::: esempio Le costanti da preparare
+::: esempio Costanti delle moltiplicazioni controllate
 Per $n=21$, $a=2$ e nove qubit di controllo, scrivi i numeri $a^{2^k}\bmod21$.
 
 **I primi.** $2$, $4$, $16$, poi $16^2=256\equiv4$.
@@ -116,7 +116,7 @@ Per $n=21$, $a=2$ e nove qubit di controllo, scrivi i numeri $a^{2^k}\bmod21$.
 **La lettura.** Otto elevamenti al quadrato, a mano. Per una chiave di $2048$ bit sono qualche migliaio, e un telefono li fa in un istante.
 :::
 
-::: esempio Quanti qubit, secondo il manuale
+::: esempio Numero di qubit per $2048$ bit
 Una chiave ha $2048$ bit. Quanti qubit servono con la ricetta di questa lezione?
 
 **Il primo registro.** $Q\ge n^2$ chiede $4096$ qubit.
@@ -173,21 +173,21 @@ Con $15$ il circuito si riduce a cinque scambi controllati, perché le potenze d
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere il primo registro subito
+::: errore Lettura prematura del primo registro
 Dopo l'elevamento a potenza si leggerebbe un esponente a caso e la sua potenza. È ciò che si ottiene con un dado e una calcolatrice.
 :::
 
-::: errore Lasciare tracce nei qubit di servizio
+::: errore Residui nei qubit di servizio
 Le moltiplicazioni usano qubit in più per i riporti. Se alla fine contengono qualcosa che dipende da $x$, gli esponenti smettono di interferire e il pettine non si vede. Vanno [disfatti](unit:porte-a-piu-qubit-3) dopo ogni moltiplicazione.
 :::
 
-::: errore Partire con il secondo registro a zero
+::: errore Secondo registro inizializzato a zero
 Per la moltiplicazione lo zero è un punto morto: $a\cdot0=0$, e nessuna potenza compare. Il registro parte da $1$, cioè da $a^0$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un altro valore [base]
+::: esercizio Esponenti compatibili con una lettura [base]
 Nel caso $n=15$, $a=7$ il secondo registro dà $13$. Quali esponenti restano? Cambiano le letture possibili alla fine?
 >>> soluzione
 **Gli esponenti.** $7^3\equiv13$: restano $3,7,11,\dots,255$.
@@ -195,7 +195,7 @@ Nel caso $n=15$, $a=7$ il secondo registro dà $13$. Quali esponenti restano? Ca
 **Le letture.** Ancora $0,64,128,192$ con probabilità $\tfrac14$. L'inizio $3$ è finito nelle fasi.
 :::
 
-::: esercizio Quanti denti [base]
+::: esercizio Numero di termini dello stato periodico [base]
 Con $n=21$, $a=2$ e $Q=512$ il secondo registro dà $8$. Quanti esponenti restano? Vicino a quali letture sono i picchi?
 >>> soluzione
 **I denti.** $2^3=8$: $x=3,9,15,\dots,507$, cioè $85$ esponenti.
@@ -203,7 +203,7 @@ Con $n=21$, $a=2$ e $Q=512$ il secondo registro dà $8$. Quanti esponenti restan
 **I picchi.** $\tfrac{512}6\approx85{,}33$: $0$, $85$, $171$, $256$, $341$, $427$.
 :::
 
-::: esercizio Contare le moltiplicazioni [medio]
+::: esercizio Conteggio delle moltiplicazioni [medio]
 Un numero ha $b$ bit. Il primo registro ne ha $2b$, e una moltiplicazione modulare controllata costa circa $c\,b^2$ porte. Quante porte in tutto? Di quanto cresce il lavoro raddoppiando i bit?
 >>> soluzione
 **Il totale.** $2b$ moltiplicazioni da $c\,b^2$: $2c\,b^3$. La trasformata, con circa $\tfrac{(2b)^2}2$ porte, è trascurabile.
@@ -211,7 +211,7 @@ Un numero ha $b$ bit. Il primo registro ne ha $2b$, e una moltiplicazione modula
 **Il doppio dei bit.** Otto volte. Con il migliore metodo ordinario conosciuto, passare da $1024$ a $2048$ bit moltiplica il lavoro per circa un miliardo.
 :::
 
-::: esercizio Metà periodo dentro lo stato [medio]
+::: esercizio Traslazione di metà periodo [medio]
 Il periodo è pari. Dopo aver letto il secondo registro applichi al primo una sola $H$, sul qubit meno significativo, e lo leggi. Che cosa impari? Perché non basta?
 >>> soluzione
 **Lo stato.** Con $r$ pari gli esponenti $x_0+jr$ hanno tutti la stessa parità: il qubit $0$ è in $\ket0$ oppure in $\ket1$, separato dagli altri.
@@ -221,7 +221,7 @@ Il periodo è pari. Dopo aver letto il secondo registro applichi al primo una so
 **La lezione.** Il periodo riguarda i rapporti fra tutti i termini. Serve una trasformazione che coinvolga l'intero registro.
 :::
 
-::: esercizio La moltiplicazione è una porta [avanzato]
+::: esercizio Unitarietà della moltiplicazione modulare [avanzato]
 Dimostra che $\ket y\to\ket{ay\bmod n}$ è una trasformazione permessa se $a$ non ha fattori in comune con $n$, e che non lo è altrimenti. Che cosa si fa con le configurazioni $y\ge n$?
 >>> soluzione
 **Con $a$ invertibile.** Se $ay\equiv az$, moltiplicando per $a^{-1}$ si ha $y\equiv z$: la funzione scambia fra loro i resti senza sovrapporli. È una permutazione delle configurazioni, quindi unitaria.
@@ -233,21 +233,21 @@ Dimostra che $\ket y\to\ket{ay\bmod n}$ è una trasformazione permessa se $a$ no
 
 ## Hai capito? {#domande}
 
-::: domanda Il ruolo della lettura intermedia
+::: domanda Funzione della lettura intermedia
 Dopo l'elevamento a potenza si legge il secondo registro. Che cosa si ottiene?
 (x) Un primo registro con esponenti equidistanti, a distanza $r$. | Sono quelli che danno la stessa potenza.
 ( ) Il periodo. | Si ottiene una potenza a caso, che da sola dice poco.
 ( ) L'esponente corrispondente a quella potenza. | Ne restano molti, tutti insieme.
 :::
 
-::: domanda Da dove viene la velocità
+::: domanda Elevamento a potenza per quadrati ripetuti
 Un registro di $4096$ controlli comanda potenze fino a $a^{2^{4095}}$. Perché il circuito non è infinitamente lungo?
 ( ) Perché la macchina esegue tutte le potenze insieme. | Le moltiplicazioni sono $4096$, una dopo l'altra.
 ( ) Perché le potenze alte sono sempre $1$. | Accade per $15$, e per numeri grandi quasi mai.
 (x) Perché ogni potenza è una sola moltiplicazione per una costante calcolata prima. | I quadrati ripetuti la trovano su un calcolatore ordinario.
 :::
 
-::: domanda Due esecuzioni diverse
+::: domanda Variabilità fra esecuzioni
 In due esecuzioni il secondo registro dà valori diversi, e il primo dà $85$ e $341$. Si possono usare insieme?
 (x) Sì: entrambe sono vicine a multipli di $\tfrac Qr$. | La posizione dei picchi dipende soltanto dal periodo.
 ( ) No: i pettini erano diversi. | Il passo era lo stesso, e la partenza sparisce dalle probabilità.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twenty spices
+::: problema False positives in twenty tests
 A group tests whether a spice protects against colds. It tests twenty, one per experiment, with threshold $0.05$. Nineteen results are disappointing. One, cardamom, gives $p=0.03$. The press release says: “Cardamom prevents colds, significant result”. What is missing from the press release?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A hundred hypotheses, ten true
+::: previsione True discoveries among a hundred hypotheses
 A hundred hypotheses are tested. In ten the effect exists, and the test sees it $85$ times out of $100$. With the threshold $0.05$, how many of the declared hypotheses will be false alarms, more or less?
 ( ) $5\%$
 (x) About a third.
@@ -84,7 +84,7 @@ With power $20\%$ the share falls to $0.31$: two discoveries out of three are fa
 
 **Peeking.** Looking at the data every ten observations and stopping at the first $p<0.05$ multiplies the tickets. With a hundred observations in all, the false alarms pass from $5\%$ to $20\%$; looking after every observation they exceed $35\%$.
 
-::: approfondimento The salmon that was thinking
+::: approfondimento Brain activation of a salmon
 In $2009$ a group of American researchers put into a magnetic resonance scanner a whole Atlantic salmon, bought at the market and dead. It was shown photographs of people in various situations, with the request to guess what they were feeling. The analysis divides the brain into thousands of small cubes and performs a test for each. Without corrections a small “active” area appeared in the salmon's brain. With the corrections for multiple tests everything vanished. The joke was serious: in those years many studies of the brain published results without correction. The authors won an Ig Nobel prize, and correction has become the norm.
 :::
 
@@ -102,7 +102,7 @@ Adding over the $m_0$ hypotheses without effect we obtain $\tfrac{m_0}m\,\alpha\
 
 ## Worked examples {#esempi}
 
-::: esempio Ten p-values, three rules
+::: esempio Bonferroni, Holm, Benjamini-Hochberg
 Ten tests give $p$ equal to $0.001$; $0.008$; $0.012$; $0.030$; $0.040$; $0.20$; $0.35$; $0.50$; $0.70$; $0.90$. Which are declared with $\alpha=0.05$?
 
 **Without correction.** The first five.
@@ -114,7 +114,7 @@ Ten tests give $p$ equal to $0.001$; $0.008$; $0.012$; $0.030$; $0.040$; $0.20$;
 **Benjamini and Hochberg.** The thresholds are $0.005;\ 0.010;\ 0.015;\ 0.020;\dots$ The last place that satisfies the rule is the third: three are declared.
 :::
 
-::: esempio Thirteen declared comparisons
+::: esempio Results expected by chance in a study
 One study lists a hundred planned comparisons and thirteen with $p<0.05$. A second study lists a single comparison, with $p=0.04$, and in the footnote we read: “other measures were also explored”. Which is more informative?
 
 **The first.** If there were nothing five were expected. Thirteen are many more: $P(X\ge 13)\approx 0.0015$ for a binomial. A part is almost certainly true, and a rule helps to say which.
@@ -155,21 +155,21 @@ A single final look keeps the promised $5\%$. Whoever wants to look during the c
 
 ## Common mistakes {#errori}
 
-::: errore Declaring only the successful tests
+::: errore Publication of successful tests only
 The number of attempts is part of the result. A report says how many measures, how many groups and how many exclusions were tried.
 :::
 
-::: errore Confirming a hypothesis with the data that suggested it
+::: errore Confirmation on the data that suggested the hypothesis
 A curious pattern found while exploring will almost certainly pass the test on the same data: it was chosen for that. We split the sample, or collect another.
 :::
 
-::: errore Correcting for everything that exists
+::: errore Excessive extension of the correction
 The family to correct for is the set of questions answered together. Putting in it every test ever performed leads to impossible thresholds and makes even the true effects vanish. The choice must be declared and justified.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Fourteen questions [base]
+::: esercizio Probability of a false positive over $14$ questions [base]
 A questionnaire compares two groups on $14$ independent questions, with $\alpha=0.05$. If the groups are equal in everything, with what probability is at least one “significant” difference found? What threshold would Bonferroni use?
 >>> soluzione
 **The probability.** $1-0.95^{14}\approx 0.51$: more likely than not.
@@ -177,7 +177,7 @@ A questionnaire compares two groups on $14$ independent questions, with $\alpha=
 **The threshold.** $\tfrac{0.05}{14}\approx 0.0036$.
 :::
 
-::: esercizio Five values [base]
+::: esercizio Application of three corrections [base]
 Apply the three rules, with $\alpha=0.05$, to $0.003;\ 0.012;\ 0.021;\ 0.040;\ 0.30$.
 >>> soluzione
 **Bonferroni.** Threshold $0.01$: only one.
@@ -187,7 +187,7 @@ Apply the three rules, with $\alpha=0.05$, to $0.003;\ 0.012;\ 0.021;\ 0.040;\ 0
 **Benjamini and Hochberg.** Thresholds $0.01;\ 0.02;\ 0.03;\ 0.04;\ 0.05$. The fourth is satisfied, with equality: four.
 :::
 
-::: esercizio A frontier field [medio]
+::: esercizio Share of true results in a new field [medio]
 In a new field one hypothesis in twenty is true and the power is $50\%$. With $\alpha=0.05$, what share of the discoveries is true? And with $\alpha=0.005$, if the power falls to $20\%$?
 >>> soluzione
 **With $0.05$.** Out of a thousand: $25$ true ones found, $47.5$ false alarms. $\tfrac{25}{72.5}\approx 0.34$.
@@ -197,7 +197,7 @@ In a new field one hypothesis in twenty is true and the power is $50\%$. With $\
 **The reading.** The discoveries are more reliable and far fewer. More data are needed to have as many.
 :::
 
-::: esercizio The garden of paths [medio]
+::: esercizio Researcher degrees of freedom [medio]
 An analyst can choose between two measures, three subgroups and two criteria for excluding far values. How many different analyses are available? If they were independent and without effect, with what probability would at least one have $p<0.05$? Is the true number higher or lower?
 >>> soluzione
 **The analyses.** $2\cdot 3\cdot 2=12$.
@@ -207,7 +207,7 @@ An analyst can choose between two measures, three subgroups and two criteria for
 **The comparison.** Lower, because the analyses use largely the same data and tend to agree. It still remains well above $5\%$, even for an analyst who performs only one after looking at the data to choose it.
 :::
 
-::: esercizio The exact threshold [avanzato]
+::: esercizio Šidák correction [avanzato]
 With $m$ independent tests find the threshold $\alpha'$ that makes the family-wise error exactly $\alpha$. Compare it with $\tfrac\alpha m$ for $m=20$ and explain which of the two also holds when the tests are linked.
 >>> soluzione
 **The threshold.** $1-(1-\alpha')^m=\alpha$ gives $\alpha'=1-(1-\alpha)^{1/m}$.
@@ -219,21 +219,21 @@ With $m$ independent tests find the threshold $\alpha'$ that makes the family-wi
 
 ## Did you get it? {#domande}
 
-::: domanda The check of the checks
+::: domanda False alarms in a year of checks
 A technician tests every day for a year whether a machine is out of calibration, with $\alpha=0.01$. The machine is perfect. What do you expect?
 (x) Three or four alarms in the year. | $365\cdot 0.01\approx 3.7$, all false.
 ( ) One alarm every hundred years. | It is once every hundred tests.
 ( ) No alarm: the threshold is strict. | Strict for one day, and there are three hundred and sixty-five days.
 :::
 
-::: domanda Which guarantee
+::: domanda Choice between two guarantees
 A study examines twenty thousand genes to choose a hundred or so to be studied in the laboratory, one by one. Which rule is suitable?
 (x) Benjamini and Hochberg. | A few false alarms are acceptable, provided the share is under control.
 ( ) None, because everything is checked again. | With $\alpha=0.05$ a thousand genes would pass by pure chance.
 ( ) Bonferroni, because the tests are many. | It would remove almost all the interesting genes to avoid even a single error.
 :::
 
-::: domanda Stopping at the right moment
+::: domanda Data collection stopped according to the result
 A colleague says: “At $60$ observations $p$ was $0.08$, I added $20$ and it became $0.04$”. What is the problem?
 (x) The sample grew because the first result was not enough. | There are two tickets: the false alarms exceed the declared $5\%$.
 ( ) None: more data always improve the test. | They improve it when the decision to collect them is independent of the result.

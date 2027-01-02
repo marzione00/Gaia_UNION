@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A bend taken at ninety kilometres an hour
+::: problema Acceleration on a bend
 A car travels along a mountain road at constant speed. The passengers feel a sideways push that changes from bend to bend, and at some points they grab the handle. The road has a formula. Where will the strongest push be felt, and how long is the route?
 :::
 
@@ -31,7 +31,7 @@ The image of the journey has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where an ellipse bends most
+::: previsione Maximum curvature of an ellipse
 An ellipse has semi-axes $2$ horizontally and $1$ vertically. The curvature at the right-hand tip, $(2,0)$, compared with that at the top, $(0,1)$, is:
 ( ) twice as large
 ( ) four times as large
@@ -80,7 +80,7 @@ $$\parte{v}{\mathbf v}=|\mathbf v|\,\mathbf T\qquad\mathbf a=\parte{t}{\frac{d|\
 
 Three cases to remember: a line has $\kappa=0$, a circle of radius $R$ has $\kappa=\tfrac1R$ everywhere, the graph of $f$ has $\kappa=\dfrac{f''}{(1+f'^2)^{3/2}}$. Where the graph is almost flat, the curvature is the second derivative.
 
-::: approfondimento The loop that hurt
+::: approfondimento Clothoid in roller coasters
 At the end of the nineteenth century some roller coasters had a perfectly circular loop. On entering the circle from the flat track the curvature went in an instant from zero to $\tfrac1R$: the push came like a blow, strongest at the very bottom, where the car is fastest. Several passengers hurt their necks, and the circle was abandoned. The solution is a curve that Euler had already studied, the **clothoid**, in which the curvature grows in proportion to the road covered: $\kappa=s/A^2$. Turning the steering wheel at a constant rate we travel precisely along a clothoid. Railways and motorways have used it to join straights and bends since the last century, and in 1976 the engineer Werner Stengel brought it to roller coasters: since then loops have been shaped like a teardrop.
 :::
 
@@ -98,7 +98,7 @@ with $\xi$ and $\eta$ inside the interval. If the derivatives are continuous, fo
 
 ## Worked examples {#esempi}
 
-::: esempio The handrail of a spiral staircase
+::: esempio Length of a helix
 The handrail has radius $1$ m and rises $3$ m at every turn. How long is one turn?
 
 **The curve.** $\mathbf r(t)=\left(\cos t,\;\sin t,\;\tfrac{3t}{2\pi}\right)$, with $0\le t\le2\pi$.
@@ -108,7 +108,7 @@ The handrail has radius $1$ m and rises $3$ m at every turn. How long is one tur
 **The length.** $\sqrt{4\pi^2+9}=6.96$ m. It is the hypotenuse of a triangle with legs $2\pi$ and $3$: unrolling the cylinder the helix becomes a line.
 :::
 
-::: esempio The push in the bend
+::: esempio Centripetal acceleration in a car
 At $90$ km/h, that is $25$ m/s, we take a bend of radius $125$ m. What sideways acceleration is felt? And at $45$ km/h?
 
 **The calculation.** $\tfrac{25^2}{125}=5$ m/s², about half of gravity: close to the limit of grip on a wet road.
@@ -143,21 +143,21 @@ At every doubling what is missing is divided by four. The broken lines always st
 
 ## Common mistakes {#errori}
 
-::: errore Confusing the curve with its graph
+::: errore Curve confused with the graphs of its components
 $\mathbf r(t)=(\cos t,\sin t)$ is a circle, and the graphs of $\cos t$ and $\sin t$ are waves. The two functions say **where** we are at instant $t$; time is missing from the drawing of the road.
 :::
 
-::: errore Using the second derivative as curvature
+::: errore Second derivative used as curvature
 For $y=x^2$ the second derivative is $2$ everywhere, and the parabola straightens as it rises: at $x=1$ the curvature is $\tfrac2{5^{3/2}}=0.18$. The denominator counts.
 :::
 
-::: errore Believing that at constant speed the acceleration is zero
+::: errore Zero acceleration at constant speed
 The direction of the velocity changes, hence the velocity. The acceleration is perpendicular to the road, and it is what is felt in a bend.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A length that can be calculated [base]
+::: esercizio Computation of an arc length [base]
 Find the length of $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ for $0\le t\le3$.
 >>> soluzione
 **The speed.** $\mathbf r'=(1,\sqrt t)$, hence $\sqrt{1+t}$.
@@ -167,7 +167,7 @@ Find the length of $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ for $0\le t\l
 **The check.** The straight-line distance is $\sqrt{9+12}=4.58$: a little less, as it must be.
 :::
 
-::: esercizio Velocity and acceleration [base]
+::: esercizio Uniform circular motion [base]
 For $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ find the speed, the length of the acceleration and the radius. Check that $|\mathbf a|=\tfrac{|\mathbf v|^2}R$.
 >>> soluzione
 **The derivatives.** $\mathbf r'=6(-\sin2t,\cos2t)$, $\mathbf r''=-12(\cos2t,\sin2t)$: lengths $6$ and $12$.
@@ -175,7 +175,7 @@ For $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ find the speed, the length of the acceler
 **The check.** $R=3$ and $\tfrac{36}3=12$. The acceleration points to the centre.
 :::
 
-::: esercizio The curvatures of an ellipse [medio]
+::: esercizio Curvature of an ellipse [medio]
 For $\mathbf r=(a\cos t,b\sin t)$ calculate $\kappa(t)$, and the values at the four vertices with $a=2$, $b=1$.
 >>> soluzione
 **The numerator.** $x'y''-y'x''=ab\sin^2t+ab\cos^2t=ab$.
@@ -185,7 +185,7 @@ For $\mathbf r=(a\cos t,b\sin t)$ calculate $\kappa(t)$, and the values at the f
 **The vertices.** At $(\pm2,0)$: $\tfrac a{b^2}=2$. At $(0,\pm1)$: $\tfrac b{a^2}=0.25$. With $a=b$ we recover $\tfrac1a$.
 :::
 
-::: esercizio The safe speed [medio]
+::: esercizio Safe speed on a parabola [medio]
 A road follows the parabola $y=\tfrac{x^2}{200}$, in metres. We want a sideways acceleration of at most $4$ m/s². At what speed can we pass through the vertex?
 >>> soluzione
 **The curvature.** At the vertex $f'=0$, hence $\kappa=f''=\tfrac1{100}$ and $R=100$ m.
@@ -195,7 +195,7 @@ A road follows the parabola $y=\tfrac{x^2}{200}$, in metres. We want a sideways 
 **The rest of the road.** Away from the vertex the parabola straightens, and the allowed speed grows: the vertex is the most severe point.
 :::
 
-::: esercizio The road of a point on the wheel [avanzato]
+::: esercizio Cycloid [avanzato]
 A point on the rim of a wheel of radius $1$ travels along the cycloid $\mathbf r=(t-\sin t,\;1-\cos t)$. Find the speed, the length of a complete arch and what happens at $t=0$.
 >>> soluzione
 **The speed.** $\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}=2\sin\tfrac t2$.
@@ -207,21 +207,21 @@ A point on the rim of a wheel of radius $1$ travels along the cycloid $\mathbf r
 
 ## Did you get it? {#domande}
 
-::: domanda Same road, twice the speed
+::: domanda Effect of a doubled speed
 A road is travelled again at twice the speed at every point. What stays the same?
 ( ) The sideways acceleration. | It is multiplied by four.
 (x) Length and curvature. | They belong to the road, however it is travelled.
 ( ) The velocity vector. | It has the same direction and twice the length.
 :::
 
-::: domanda An enlarged map
+::: domanda Curvature and change of scale
 The drawing of a curve is enlarged ten times. The curvature at corresponding points:
 ( ) Stays the same, because the shape is the same. | The angles stay, the road needed to make them gets longer.
 ( ) Is multiplied by ten. | It is the radius that is multiplied by ten.
 (x) Is divided by ten. | It is the inverse of a length.
 :::
 
-::: domanda Acceleration across
+::: domanda Acceleration perpendicular to the velocity
 Along a certain stretch the acceleration is always perpendicular to the velocity. Then:
 (x) The speed is constant. | The derivative of $|\mathbf v|^2$ is $2\,\mathbf v\cdot\mathbf a=0$.
 ( ) The road is straight. | The opposite is true: the direction changes all the time.

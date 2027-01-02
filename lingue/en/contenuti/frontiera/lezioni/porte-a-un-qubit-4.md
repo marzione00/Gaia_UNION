@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A badly calibrated knob
+::: problema Systematic calibration error
 Your machine makes the gate $X$ with a pulse that should turn by $180°$. The height of the pulse is $5\%$ too large, and nobody has told you. A single gate errs six times in a thousand: it is hardly noticeable. Your program contains twenty of them in a row, which should cancel in pairs. What do you read at the end?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory a slider changes the error of the push. The blue path is the half turn in one pulse, the orange one the same half turn in three pulses: a quarter turn about $x$, half a turn about $y$, another quarter about $x$. The error is the same for all pulses.
 
-::: previsione More pulses, more errors?
+::: previsione Accumulation of errors in a composite pulse
 Every pulse turns $10\%$ too far. A half turn in one pulse fails $2.4\%$ of the time. And the one in three pulses?
 ( ) About three times as much: three pulses, three errors.
 ( ) About twice as much, because the total angle is double.
@@ -82,7 +82,7 @@ $$R_z(\varphi)\,X\,R_z(\varphi)=X.$$
 
 The angle $\varphi$ is gone, whatever it was. Erwin Hahn discovered the effect in $1950$, again with magnetic resonance: after the initial signal, by then extinguished, a second one appeared out of nowhere. For this reason he called it an echo.
 
-::: approfondimento How to measure an error that does not show
+::: approfondimento Amplification and measurement of a coherent error
 An excess of $0.1\%$ on a single gate changes the probabilities by about two millionths, and hundreds of thousands of trials would be needed to notice it. So long rows are made: after a hundred $X$ the excess is $18°$, and the probability changes by $2.4\%$. The same accumulation that ruins programs makes calibration precise.
 
 To have a single number that sums up all the errors one runs rows of gates drawn at random, which in theory lead back to $\ket0$, and looks at how often they succeed as the length grows. The random directions mix the coherent errors, and the decline becomes regular.
@@ -110,7 +110,7 @@ $$R_z(\varphi)\,X\,R_z(\varphi)=R_z(\varphi)\,R_z(-\varphi)\,X=X.\quad\square$$
 
 ## Worked examples {#esempi}
 
-::: esempio The twenty gates of the problem
+::: esempio Coherent error after twenty gates
 Every $X$ turns by $189°$ instead of $180°$. After twenty gates on $\ket0$, what is read? And if the excesses had random signs?
 
 **The excess.** $20\cdot9°=180°$: a whole half turn too many. Twenty correct half turns would lead back to $\ket0$, the excess leads to $\ket1$.
@@ -120,7 +120,7 @@ Every $X$ turns by $189°$ instead of $180°$. After twenty gates on $\ket0$, wh
 **The reading.** The same gate, with the same error, can give $12\%$ or $100\%$ of mistakes. Besides how much a single gate errs, one must say whether the errors agree with each other.
 :::
 
-::: esempio Alternating directions
+::: esempio Cancellation with alternating directions
 The programmer can choose whether to make $X$ by turning forwards or backwards, that is $R_x(180°)$ or $R_x(-180°)$. What happens when they alternate?
 
 **A pair.** $+189°$ and then $-189°$: zero, whatever the excess.
@@ -130,7 +130,7 @@ The programmer can choose whether to make $X$ by turning forwards or backwards, 
 **The reading.** On the sphere the two half turns are the same gate. The choice between them is free, and it is worth the difference between $100\%$ and $0\%$ error.
 :::
 
-::: esempio An echo with five atoms
+::: esempio Spin echo on five atoms
 Five atoms start from $\ket+$ and drift by $-70°$, $-30°$, $10°$, $40°$ and $80°$ in a certain time. What is the mean of $x$, that is the signal, after two such times? And with an echo halfway?
 
 **Without an echo.** The angles double, and the mean of the cosines is $\tfrac15(-0.766+0.5+0.940+0.174-0.940)\approx-0.02$: the signal has vanished.
@@ -174,21 +174,21 @@ The third column is the square of the second. The last says how often twenty $X$
 
 ## Common mistakes {#errori}
 
-::: errore Multiplying the error by the number of gates
+::: errore Linear growth attributed to coherent errors
 The estimate “$0.6\%$ times twenty makes $12\%$” holds for random errors. With coherent errors the initial growth is quadratic, and the estimate is far off. A cautious budget adds the angles, then squares.
 :::
 
-::: errore Believing that more pulses always do worse
+::: errore Number of pulses and overall error
 It holds for random errors, which every pulse adds to the previous ones. For coherent errors the route matters. Machines have both kinds, and the best row is a compromise: long enough to correct, short enough to finish in time.
 :::
 
-::: errore Expecting the echo to repair everything
+::: errore Echo applied to random disturbances
 The echo cancels a constant drift. A random jump that happened after the central pulse stays, and so does the energy that the qubit has given to the environment. For these errors another idea is needed, [correction](unit:misura-e-regola-di-born-4) with several qubits, which has to reckon with the ban on copying.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A pulse that is too short [base]
+::: esercizio Error of a short pulse [base]
 A half turn is $4\%$ too short. With what probability does the qubit stay in $\ket0$, in a single pulse? And with the three pulses?
 >>> soluzione
 **One pulse.** $\eta=90°\cdot0.04=3.6°$, and $\sin^23.6°\approx0.0039=0.39\%$. The sign of the error does not matter.
@@ -196,7 +196,7 @@ A half turn is $4\%$ too short. With what probability does the qubit stay in $\k
 **Three pulses.** The square: $0.0016\%$, about once in sixty-four thousand.
 :::
 
-::: esercizio Finding the error with a row [base]
+::: esercizio Estimate of the error from a gate sequence [base]
 After $50$ equal $X$ gates on $\ket0$ one reads $1$ in $25\%$ of cases. By how much does each gate turn too far, if the excess is small?
 >>> soluzione
 **The total excess.** $\sin^2\tfrac\Delta2=\tfrac14$ gives $\Delta=60°$.
@@ -204,7 +204,7 @@ After $50$ equal $X$ gates on $\ket0$ one reads $1$ in $25\%$ of cases. By how m
 **Per gate.** $\tfrac{60°}{50}=1.2°$, that is $0.67\%$ of $180°$. It could also be a deficit: from this measurement alone the sign stays unknown.
 :::
 
-::: esercizio Finding the sign [medio]
+::: esercizio Determination of the sign of the error [medio]
 How do we change the row of the previous exercise to know whether the angle is in excess or in deficit?
 >>> soluzione
 **The idea.** The curve $\sin^2\tfrac\Delta2$ is symmetric about zero. One must move to a point where it rises on one side and falls on the other.
@@ -214,7 +214,7 @@ How do we change the row of the previous exercise to know whether the angle is i
 **With numbers.** For $\Delta=60°$ one reads $1$ in $93.3\%$ of cases, for $\Delta=-60°$ in $6.7\%$.
 :::
 
-::: esercizio Is it worth it? [medio]
+::: esercizio Trade-off between coherent and random errors [medio]
 Every pulse, besides the coherent error $\epsilon$, carries a probability of random error proportional to its duration: $0.02\%$ for every half turn. For which $\epsilon$ are three pulses better than one?
 >>> soluzione
 **The calculation.** One pulse: $P+0.02\%$, with $P=\sin^2\tfrac{\pi\epsilon}2$. Three pulses last two half turns: $P^2+0.04\%$.
@@ -224,7 +224,7 @@ Every pulse, besides the coherent error $\epsilon$, carries a probability of ran
 **The threshold.** $\sin\tfrac{\pi\epsilon}2>0.0141$, that is $\epsilon>0.9\%$. With a calibration better than one per cent the single pulse is preferable.
 :::
 
-::: esercizio An echo for the push [avanzato]
+::: esercizio Phase gate protected by an echo [avanzato]
 We want a turn of $\theta$ about $z$ and meanwhile we want to cancel a parasitic drift $\varphi$, unknown and constant, about the same axis. The simple echo cancels both. How is the wanted turn saved, if the direction of the wanted push can be chosen?
 >>> soluzione
 **The idea.** $X$ reverses the effect of what follows. If after $X$ the wanted push is inverted too, the two inversions compensate.
@@ -236,21 +236,21 @@ We want a turn of $\theta$ about $z$ and meanwhile we want to cancel a parasitic
 
 ## Did you get it? {#domande}
 
-::: domanda Ten times more gates
+::: domanda Quadratic growth of a coherent error
 A coherent error, small and always equal, gives $0.01\%$ of mistakes on one gate. How many does it give on ten equal gates in a row?
 ( ) About $0.1\%$. | This is the answer for random errors.
 ( ) About $10\%$. | That would be a growth with the cube of the number of gates.
 (x) About $1\%$. | The angle is ten times larger, and the probability grows with its square.
 :::
 
-::: domanda What must be known
+::: domanda Information required by a composite pulse
 To use the three pulses, what must be known about the error?
 (x) Only that it is the same for the three pulses. | The row works for every small value, of either sign.
 ( ) Its sign. | The probability $\sin^4\tfrac{\pi\epsilon}2$ is equal for $\epsilon$ and $-\epsilon$.
 ( ) Its exact value. | With the exact value it would be enough to correct the pulse.
 :::
 
-::: domanda When the echo fails
+::: domanda Echo with varying drift
 A qubit drifts at a constant speed for the first half of the wait; during the central pulse the speed doubles and stays doubled. What does the echo find?
 ( ) The initial state: the echo cancels every drift. | It cancels only drifts that are equal in the two halves.
 (x) The initial state turned by an angle equal to the first drift. | The second half counts double: once the first is removed, one is left.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Trecento prove senza un guasto ¦ Three hundred trials without a failure
+::: problema Collaudi senza guasti ¦ Tests without failures
 Un pezzo ha superato trecento collaudi su trecento. Il produttore scrive «probabilità di guasto: zero». Quale affermazione sarebbe corretta? E quanti collaudi servono per dichiarare un guasto su diecimila?
 @ A part has passed three hundred tests out of three hundred. The maker writes “probability of failure: zero”. Which statement would be correct? And how many tests are needed to declare one failure in ten thousand?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The ring always has the same size. The interval is calculated from the data, and with few data it can be too narrow without warning.
 
 # esperimento
-::: previsione Zero su trecento ¦ Zero out of three hundred
+::: previsione Regola del tre ¦ Rule of three
 Trecento collaudi, nessun guasto. Quale probabilità di guasto è ancora compatibile con questo risultato, se si accetta di sbagliare al massimo una volta su venti?
 @ Three hundred tests, no failures. What probability of failure is still compatible with this result, if we accept being wrong at most one time in twenty?
 ( ) Soltanto zero.
@@ -86,7 +86,7 @@ Per i conteggi c'è un ritocco utile. Una variabile che assume valori interi ha 
 @ For counts there is a useful adjustment. A variable that takes whole values has bars of width one, and the bar of $60$ goes from $59.5$ to $60.5$. Using these edges, the **continuity correction**, the bell improves a great deal.
 Prima di raccogliere i dati conviene quindi fare tre passi. Si stabilisce quale errore è accettabile per la decisione da prendere. Si stima $\sigma$, con una prova ridotta o con il caso peggiore. Si calcola $n$, e ci si chiede se è raggiungibile. Se è troppo grande, è meglio saperlo subito: si può accettare un errore maggiore, ridurre la variabilità delle misure, oppure rinunciare senza sprecare tempo.
 @ Before collecting the data it is therefore best to take three steps. We establish what error is acceptable for the decision to be made. We estimate $\sigma$, with a small trial or with the worst case. We calculate $n$, and ask whether it can be reached. If it is too large, it is better to know at once: we can accept a larger error, reduce the variability of the measurements, or give up without wasting time.
-::: approfondimento Che cosa vuol dire novantacinque per cento ¦ What ninety-five per cent means
+::: approfondimento Interpretazione della confidenza ¦ Interpretation of confidence
 Un intervallo calcolato, per esempio fra $0{,}49$ e $0{,}55$, contiene il valore vero oppure no. Il $95\%$ descrive il procedimento: applicato a molti campioni, colpisce diciannove volte su venti. Dire «c'è il $95\%$ di probabilità che il valore stia qui» richiede un passo in più, assegnare una probabilità ai valori possibili prima di vedere i dati, come nella stazione sul teorema di Bayes. Con molti dati e nessuna opinione forte di partenza le due letture danno numeri quasi uguali. Con pochi dati possono separarsi molto, e conviene dichiarare quale si sta usando.
 @ A calculated interval, for example between $0.49$ and $0.55$, either contains the true value or does not. The $95\%$ describes the procedure: applied to many samples, it hits nineteen times out of twenty. Saying “there is a $95\%$ probability that the value lies here” requires one more step, assigning a probability to the possible values before seeing the data, as in the station on Bayes' theorem. With many data and no strong initial opinion the two readings give almost equal numbers. With few data they can part a great deal, and it is best to declare which one is being used.
 :::
@@ -100,7 +100,7 @@ Un intervallo calcolato, per esempio fra $0{,}49$ e $0{,}55$, contiene il valore
 @ **The worst case of a proportion.** $p(1-p)=\tfrac14-\left(p-\tfrac12\right)^2\le\tfrac14$. With no information on $p$ we use $\sigma=\tfrac12$, and for $95\%$ we get the quick formula $n\approx\tfrac1{\varepsilon^2}$. $\square$
 
 # esempi
-::: esempio Sessanta teste su cento ¦ Sixty heads out of a hundred
+::: esempio Correzione di continuità ¦ Continuity correction
 Con una moneta equa, quanto è probabile ottenere almeno $60$ teste in $100$ lanci?
 @ With a fair coin, how likely is it to get at least $60$ heads in $100$ tosses?
 **La campana semplice.** Media $50$, deviazione $5$: $z=2$, e $1-\Phi(2)\approx 0{,}0228$.
@@ -110,7 +110,7 @@ Con una moneta equa, quanto è probabile ottenere almeno $60$ teste in $100$ lan
 **Il valore esatto.** $0{,}0284$, sommando la binomiale. Mezzo punto di attenzione ha ridotto l'errore di venti volte.
 @ **The exact value.** $0.0284$, adding up the binomial. Half a point of care has reduced the error twentyfold.
 :::
-::: esempio Due versioni di una pagina ¦ Two versions of a page
+::: esempio Confronto fra due proporzioni ¦ Comparison of two proportions
 La versione A di una pagina è vista da $10\,000$ persone e $300$ comprano; la B da altre $10\,000$ e $340$ comprano. La B è migliore?
 @ Version A of a page is seen by $10\,000$ people and $300$ buy; B by another $10\,000$ and $340$ buy. Is B better?
 **La differenza.** $0{,}034-0{,}030=0{,}004$.
@@ -122,7 +122,7 @@ La versione A di una pagina è vista da $10\,000$ persone e $300$ comprano; la B
 **Quanti servivano.** Per portare quella differenza a $1{,}96$ deviazioni, circa $15\,000$ visite per versione. Questo conto andava fatto prima.
 @ **How many were needed.** To bring that difference to $1.96$ standard deviations, about $15\,000$ visits per version. This calculation should have been made beforehand.
 :::
-::: esempio Dodici giorni di traffico ¦ Twelve days of traffic
+::: esempio Intervallo per un tempo medio ¦ Interval for a mean time
 In $144$ intervalli il tempo medio di risposta è $20$ ms, con deviazione $6$ ms. Intervallo di confidenza al $95\%$ e al $99\%$?
 @ In $144$ intervals the mean response time is $20$ ms, with standard deviation $6$ ms. Confidence interval at $95\%$ and at $99\%$?
 **La deviazione della media.** $\tfrac6{12}=0{,}5$ ms.
@@ -158,21 +158,21 @@ Con $p=0{,}02$ e cento prove la rete dichiara $95$ e prende $87$: gli eventi att
 @ With $p=0.02$ and a hundred trials the net claims $95$ and catches $87$: the expected events are two, too few. With a thousand trials it becomes honest again.
 
 # errori
-::: errore Leggere l'intervallo come dispersione dei dati ¦ Reading the interval as the spread of the data
+::: errore Intervallo confuso con dispersione dei dati ¦ Interval confused with the spread of the data
 $20\pm 0{,}98$ ms riguarda la media. I singoli tempi, con deviazione $6$, vanno da circa $8$ a $32$ ms.
 @ $20\pm 0.98$ ms concerns the mean. The single times, with standard deviation $6$, go from about $8$ to $32$ ms.
 :::
-::: errore Fermarsi quando il risultato piace ¦ Stopping when the result pleases
+::: errore Interruzione anticipata di una prova ¦ Early stopping of a trial
 Guardare i dati ogni giorno e chiudere la prova appena la differenza supera due deviazioni porta a scoperte false molto più spesso del $5\%$. Il numero di osservazioni si fissa prima, oppure si usano metodi pensati per i controlli ripetuti.
 @ Looking at the data every day and ending the trial as soon as the difference exceeds two standard deviations leads to false discoveries much more often than $5\%$. The number of observations is fixed beforehand, or we use methods designed for repeated checks.
 :::
-::: errore Usare la campana con due o tre eventi ¦ Using the bell with two or three events
+::: errore Approssimazione normale con pochi eventi ¦ Normal approximation with few events
 Se gli eventi osservati sono pochi si usano la binomiale o Poisson direttamente. Il calcolatore somma cento termini in un istante.
 @ If the events observed are few we use the binomial or Poisson directly. The computer adds up a hundred terms in an instant.
 :::
 
 # esercizi
-::: esercizio Millecinquecento voli ¦ Fifteen hundred flights [base]
+::: esercizio Limite superiore per un rischio ¦ Upper limit for a risk [base]
 Un drone ha completato $1500$ voli senza incidenti. Quale probabilità di incidente per volo si può escludere, con fiducia del $95\%$?
 @ A drone has completed $1500$ flights without accidents. What probability of an accident per flight can be excluded, with $95\%$ confidence?
 >>> soluzione
@@ -182,7 +182,7 @@ Un drone ha completato $1500$ voli senza incidenti. Quale probabilità di incide
 **La lettura.** Si escludono probabilità superiori a due su mille. Un uso quotidiano richiede molto di più.
 @ **The reading.** Probabilities above two in a thousand are excluded. Daily use requires much more.
 :::
-::: esercizio Il diametro medio ¦ The mean diameter [base]
+::: esercizio Numerosità per una media ¦ Sample size for a mean [base]
 La deviazione di un processo è $0{,}08$ mm. Quanti pezzi misurare per stimare il diametro medio entro $0{,}01$ mm al $95\%$? E al $99\%$?
 @ The standard deviation of a process is $0.08$ mm. How many parts must be measured to estimate the mean diameter within $0.01$ mm at $95\%$? And at $99\%$?
 >>> soluzione
@@ -192,7 +192,7 @@ La deviazione di un processo è $0{,}08$ mm. Quanti pezzi misurare per stimare i
 **Al 99%.** $\left(2{,}58\cdot 8\right)^2\approx 426$.
 @ **At 99%.** $\left(2.58\cdot 8\right)^2\approx 426$.
 :::
-::: esercizio Fra quarantacinque e cinquantacinque ¦ Between forty-five and fifty-five [medio]
+::: esercizio Binomiale approssimata con e senza correzione ¦ Binomial approximated with and without correction [medio]
 Con la campana, con e senza correzione, calcola la probabilità di ottenere fra $45$ e $55$ teste, estremi compresi, in $100$ lanci. Il valore esatto è $0{,}7287$.
 @ With the bell, with and without the correction, calculate the probability of getting between $45$ and $55$ heads, ends included, in $100$ tosses. The exact value is $0.7287$.
 >>> soluzione
@@ -205,7 +205,7 @@ Con la campana, con e senza correzione, calcola la probabilità di ottenere fra 
 **La ragione.** Le due mezze barre agli estremi valgono quasi cinque centesimi.
 @ **The reason.** The two half bars at the ends are worth almost five hundredths.
 :::
-::: esercizio Prima o dopo ¦ Before or after [medio]
+::: esercizio Numerosità per il confronto di due cure ¦ Sample size for comparing two treatments [medio]
 Si vuole scoprire se un farmaco alza la guarigione dal $50\%$ al $60\%$. Con due gruppi di $n$ persone, quale $n$ rende la differenza pari a $2{,}8$ deviazioni standard, valore usato in genere per avere l'$80\%$ di probabilità di accorgersene?
 @ We want to find out whether a drug raises recovery from $50\%$ to $60\%$. With two groups of $n$ people, what $n$ makes the difference equal to $2.8$ standard deviations, the value generally used to have an $80\%$ probability of noticing it?
 >>> soluzione
@@ -218,7 +218,7 @@ Si vuole scoprire se un farmaco alza la guarigione dal $50\%$ al $60\%$. Con due
 **Il numero.** $n\approx 385$ per gruppo. Per una differenza di cinque punti ne servirebbero circa quattro volte tanti.
 @ **The number.** $n\approx 385$ per group. For a difference of five points about four times as many would be needed.
 :::
-::: esercizio Mille domande insieme ¦ A thousand questions at once [avanzato]
+::: esercizio Confidenza simultanea ¦ Simultaneous confidence [avanzato]
 Si stimano mille proporzioni sugli stessi $n$ dati, e si vuole che tutte abbiano errore minore di $0{,}05$ con probabilità almeno $95\%$. Con Hoeffding quanto deve valere $n$? E per una sola proporzione?
 @ A thousand proportions are estimated on the same $n$ data, and we want all of them to have an error below $0.05$ with probability at least $95\%$. With Hoeffding what must $n$ be? And for a single proportion?
 >>> soluzione
@@ -233,7 +233,7 @@ Si stimano mille proporzioni sugli stessi $n$ dati, e si vuole che tutte abbiano
 :::
 
 # domande
-::: domanda Più sicuri, stessi dati ¦ Surer, same data
+::: domanda Ampiezza e livello di confidenza ¦ Width and confidence level
 Con gli stessi dati si passa dal $95\%$ al $99\%$. L'intervallo:
 @ With the same data we go from $95\%$ to $99\%$. The interval:
 (x) Si allarga. | $z$ passa da $1{,}96$ a $2{,}58$: la sicurezza si paga in precisione.
@@ -243,7 +243,7 @@ Con gli stessi dati si passa dal $95\%$ al $99\%$. L'intervallo:
 ( ) Resta uguale. | Resta uguale il centro.
 @ Stays the same. | What stays the same is the centre.
 :::
-::: domanda Il significato della rete ¦ The meaning of the net
+::: domanda Lettura corretta di un intervallo ¦ Correct reading of an interval
 Un intervallo al $95\%$ è $[0{,}49;\,0{,}55]$. Quale lettura è corretta?
 @ A $95\%$ interval is $[0.49,\,0.55]$. Which reading is correct?
 ( ) Il $95\%$ dei dati sta fra $0{,}49$ e $0{,}55$. | L'intervallo riguarda la media; i dati sono molto più dispersi.
@@ -253,7 +253,7 @@ Un intervallo al $95\%$ è $[0{,}49;\,0{,}55]$. Quale lettura è corretta?
 (x) Il procedimento usato contiene il valore vero in circa $95$ campioni su $100$. | La percentuale descrive l'affidabilità del metodo.
 @ The procedure used contains the true value in about $95$ samples out of $100$. | The percentage describes the reliability of the method.
 :::
-::: domanda Pochi eventi ¦ Few events
+::: domanda Scelta della legge per eventi rari ¦ Choice of the distribution for rare events
 Su $50\,000$ persone si osservano $4$ casi di una malattia. Perché la formula con la campana è inaffidabile?
 @ Out of $50\,000$ people $4$ cases of a disease are observed. Why is the formula with the bell unreliable?
 ( ) Il campione è troppo piccolo. | Il campione è enorme; sono pochi gli eventi.

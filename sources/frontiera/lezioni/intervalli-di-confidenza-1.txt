@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto dura il tragitto ¦ How long the journey takes
+::: problema Stima per intervallo di una durata media ¦ Interval estimate of a mean duration
 Per otto mattine misuri il tempo del tuo tragitto: $31,28,34,30,27,33,29,36$ minuti. La media è $31$. Un'altra settimana darebbe una media un po' diversa. Vuoi scrivere un tratto, da un minimo a un massimo, che contenga la durata media vera, e vuoi poter dire quanto spesso un tratto costruito così ci riesce.
 @ For eight mornings you measure the time of your journey: $31,28,34,30,27,33,29,36$ minutes. The mean is $31$. Another week would give a slightly different mean. You want to write a stretch, from a minimum to a maximum, that contains the true mean duration, and you want to be able to say how often a stretch built this way succeeds.
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ After a real throw we take off the blindfold and look. The true value usually stays unknown forever.
 
 # esperimento
-::: previsione Cento reti ¦ A hundred nets
+::: previsione Copertura di cento intervalli ¦ Coverage of a hundred intervals
 Si lanciano cento reti al $95\%$, ognuna con un campione nuovo. Che cosa ti aspetti di vedere?
 @ A hundred nets at $95\%$ are thrown, each with a new sample. What do you expect to see?
 ( ) Esattamente cinque mancano il bersaglio.
@@ -80,7 +80,7 @@ $$P\Big(\parte{r}{\bar X-1{,}96\tfrac\sigma{\sqrt n}}\le\parte{v}{\mu}\le\parte{
 | $99{,}9\%$ | $3{,}29$ | $1{,}68$ |
 Il $95\%$ è una consuetudine. Un livello più alto conviene quando mancare il valore vero costa caro, uno più basso quando serve soltanto un'idea.
 @ The $95\%$ is a convention. A higher level pays when missing the true value is expensive, a lower one when only a rough idea is needed.
-::: approfondimento Una parola sotto accusa ¦ A word on trial
+::: approfondimento Jerzy Neyman e la confidenza ¦ Jerzy Neyman and confidence
 Nel $1934$ il matematico polacco Jerzy Neyman presentò a Londra un nuovo modo di costruire intervalli e li chiamò «di confidenza». Alla fine della riunione l'economista Arthur Bowley, che doveva ringraziarlo, si chiese ad alta voce se quella «confidence» fosse un «confidence trick», in inglese una truffa. Il dubbio era serio: la frase «il parametro sta qui con probabilità $95\%$» era proprio ciò che tutti avrebbero voluto dire, e la costruzione di Neyman parlava d'altro, cioè di quanto spesso funziona il metodo. Novant'anni dopo l'equivoco è ancora il più comune della statistica.
 @ In $1934$ the Polish mathematician Jerzy Neyman presented in London a new way of building intervals and called them “confidence” intervals. At the end of the meeting the economist Arthur Bowley, who was to thank him, wondered aloud whether that “confidence” was a “confidence trick”, a swindle. The doubt was serious: the sentence “the parameter is here with probability $95\%$” was precisely what everyone would have liked to say, and Neyman's construction spoke of something else, namely how often the method works. Ninety years later the misunderstanding is still the most common in statistics.
 :::
@@ -94,7 +94,7 @@ Nel $1934$ il matematico polacco Jerzy Neyman presentò a Londra un nuovo modo d
 @ **Carrying an interval over.** If $g$ is increasing, $A\le\theta\le B$ is equivalent to $g(A)\le g(\theta)\le g(B)$: the interval for $g(\theta)$ is $[g(A),g(B)]$ with the same level. $\square$
 
 # esempi
-::: esempio Una bilancia conosciuta ¦ A known scale
+::: esempio Intervallo con varianza nota ¦ Interval with known variance
 Una bilancia ha errori a campana con deviazione $\sigma=2$ grammi, misurata in anni di uso. Quattro pesate di un pacco danno in media $503$ grammi. Trovare l'intervallo al $95\%$. Quante pesate servono per una rete larga in tutto $2$ grammi?
 @ A scale has bell-shaped errors with standard deviation $\sigma=2$ grams, measured over years of use. Four weighings of a parcel give on average $503$ grams. Find the interval at $95\%$. How many weighings are needed for a net $2$ grams wide in all?
 **L'intervallo.** L'errore standard è $\tfrac2{\sqrt4}=1$: $503\pm 1{,}96$, da $501{,}04$ a $504{,}96$.
@@ -102,7 +102,7 @@ Una bilancia ha errori a campana con deviazione $\sigma=2$ grammi, misurata in a
 **Le pesate.** Serve $1{,}96\cdot\tfrac2{\sqrt n}\le 1$, cioè $n\ge 15{,}4$: sedici pesate.
 @ **The weighings.** We need $1.96\cdot\tfrac2{\sqrt n}\le 1$, that is $n\ge 15.4$: sixteen weighings.
 :::
-::: esempio Venti intervalli in un rapporto ¦ Twenty intervals in a report
+::: esempio Errori attesi in venti intervalli ¦ Expected errors in twenty intervals
 Un rapporto contiene venti intervalli al $95\%$, calcolati su dati indipendenti. Con quale probabilità contengono tutti il loro valore vero?
 @ A report contains twenty intervals at $95\%$, calculated on independent data. With what probability do they all contain their true value?
 **Il conto.** $0{,}95^{20}\approx 0{,}36$.
@@ -135,21 +135,21 @@ La seconda colonna è la larghezza della rete, la terza la frequenza dei success
 @ The second column is the width of the net, the third the frequency of successes. The program draws the mean directly, which for bell-shaped data has a normal law with standard deviation $\tfrac\sigma{\sqrt n}$.
 
 # errori
-::: errore «Il valore vero sta qui con probabilità 95%» ¦ “The true value is here with probability 95%”
+::: errore Confidenza letta come probabilità del parametro ¦ Confidence read as a probability of the parameter
 Dopo aver visto i dati, l'intervallo contiene il valore vero oppure lo manca. Il $95\%$ è la frequenza con cui il metodo riesce. Per una probabilità sul parametro serve un'opinione di partenza, come nell'aggiornamento della [lezione sulle stime](unit:stima-4).
 @ After seeing the data, the interval contains the true value or misses it. The $95\%$ is the frequency with which the method succeeds. For a probability on the parameter we need a starting opinion, as in the update of the [lesson on estimates](unit:stima-4).
 :::
-::: errore Credere che contenga il 95% dei dati ¦ Believing that it contains 95% of the data
+::: errore Intervallo riferito ai singoli dati ¦ Interval referred to the individual data
 L'intervallo per la media si stringe quanto si vuole aumentando $n$. I dati restano sparsi come prima. Con mille mattine la media è nota entro pochi secondi, e il tragitto di domani è incerto quanto oggi.
 @ The interval for the mean narrows as much as we like as $n$ increases. The data stay as spread as before. With a thousand mornings the mean is known to within a few seconds, and tomorrow's journey is as uncertain as today.
 :::
-::: errore Aspettarsi che un nuovo studio cada nell'intervallo ¦ Expecting a new study to fall in the interval
+::: errore Intervallo riferito a una replica ¦ Interval referred to a replication
 La media di una replica cade nel vecchio intervallo al $95\%$ circa $83$ volte su $100$: sia la prima sia la seconda media oscillano, e la loro distanza ha un errore più grande di $\sqrt2$ volte.
 @ The mean of a replication falls in the old $95\%$ interval about $83$ times out of $100$: both the first and the second mean fluctuate, and their distance has an error larger by a factor $\sqrt2$.
 :::
 
 # esercizi
-::: esercizio Bottiglie d'acqua ¦ Water bottles [base]
+::: esercizio Intervallo e numerosità per una media ¦ Interval and sample size for a mean [base]
 Una macchina riempie bottiglie con deviazione nota $\sigma=6$ millilitri. In $36$ bottiglie la media è $498$. Scrivi gli intervalli al $90\%$ e al $99\%$. Il valore $500$ è dentro?
 @ A machine fills bottles with known standard deviation $\sigma=6$ millilitres. In $36$ bottles the mean is $498$. Write the intervals at $90\%$ and at $99\%$. Is the value $500$ inside?
 >>> soluzione
@@ -159,7 +159,7 @@ Una macchina riempie bottiglie con deviazione nota $\sigma=6$ millilitri. In $36
 **Gli intervalli.** Al $90\%$: da $496{,}36$ a $499{,}65$, e $500$ è fuori. Al $99\%$: da $495{,}42$ a $500{,}58$, e $500$ è dentro.
 @ **The intervals.** At $90\%$: from $496.36$ to $499.65$, and $500$ is outside. At $99\%$: from $495.42$ to $500.58$, and $500$ is inside.
 :::
-::: esercizio Vero o falso ¦ True or false [base]
+::: esercizio Affermazioni corrette su un intervallo ¦ Correct statements about an interval [base]
 Un intervallo al $95\%$ per l'altezza media degli iscritti a un corso è $[168,172]$. Quali frasi sono corrette? (a) Il $95\%$ degli iscritti è alto fra $168$ e $172$. (b) Un metodo che riesce $95$ volte su $100$ ha prodotto questo tratto. (c) Raddoppiando gli iscritti misurati la larghezza si dimezza.
 @ An interval at $95\%$ for the mean height of the students of a course is $[168,172]$. Which sentences are correct? (a) $95\%$ of the students are between $168$ and $172$ tall. (b) A method that succeeds $95$ times out of $100$ has produced this stretch. (c) Doubling the students measured halves the width.
 >>> soluzione
@@ -172,7 +172,7 @@ Un intervallo al $95\%$ per l'altezza media degli iscritti a un corso è $[168,1
 **La terza.** Falsa: la larghezza si divide per $\sqrt2\approx 1{,}41$.
 @ **The third.** False: the width is divided by $\sqrt2\approx 1.41$.
 :::
-::: esercizio Un intervallo da un solo lato ¦ A one-sided interval [medio]
+::: esercizio Limite di confidenza unilaterale ¦ One-sided confidence bound [medio]
 Di un cavo interessa soltanto che sia abbastanza resistente. Con $\sigma=4$, $n=16$ e media $52$ costruisci un limite inferiore: un numero $A$ con $P(A\le\mu)=0{,}95$. Perché è più alto dell'estremo sinistro dell'intervallo a due lati?
 @ Of a cable we only care that it is strong enough. With $\sigma=4$, $n=16$ and mean $52$ build a lower limit: a number $A$ with $P(A\le\mu)=0.95$. Why is it higher than the left end of the two-sided interval?
 >>> soluzione
@@ -185,7 +185,7 @@ Di un cavo interessa soltanto che sia abbastanza resistente. Con $\sigma=4$, $n=
 **Il confronto.** A due lati l'estremo è $50{,}04$. Rinunciando a dire qualcosa sul massimo, tutto il $5\%$ di errore si spende da una parte sola.
 @ **The comparison.** With two sides the end is $50.04$. By giving up saying anything about the maximum, the whole $5\%$ of error is spent on one side only.
 :::
-::: esercizio La replica ¦ The replication [medio]
+::: esercizio Probabilità di cattura di una replica ¦ Capture probability of a replication [medio]
 Verifica il numero $83\%$ degli errori comuni. Due medie indipendenti hanno lo stesso errore standard $s$ noto. Con quale probabilità la seconda cade in $\bar X_1\pm 1{,}96\,s$?
 @ Check the number $83\%$ of the common errors. Two independent means have the same known standard error $s$. With what probability does the second fall in $\bar X_1\pm 1.96\,s$?
 >>> soluzione
@@ -195,7 +195,7 @@ Verifica il numero $83\%$ degli errori comuni. Due medie indipendenti hanno lo s
 **La probabilità.** $P\big(|Z|\le\tfrac{1{,}96}{\sqrt2}\big)=P(|Z|\le 1{,}386)\approx 0{,}834$.
 @ **The probability.** $P\big(|Z|\le\tfrac{1.96}{\sqrt2}\big)=P(|Z|\le 1.386)\approx 0.834$.
 :::
-::: esercizio Il pivot del massimo ¦ The pivot of the maximum [avanzato]
+::: esercizio Intervallo per il massimo di una legge uniforme ¦ Interval for the maximum of a uniform distribution [avanzato]
 $X_1,\dots,X_n$ sono uniformi fra $0$ e $\theta$ e $M$ è il più grande. Mostra che $\tfrac M\theta$ è un pivot e costruisci un intervallo al $95\%$ per $\theta$ che parta da $M$. Applicalo a $n=4$, $M=60$.
 @ $X_1,\dots,X_n$ are uniform between $0$ and $\theta$ and $M$ is the largest. Show that $\tfrac M\theta$ is a pivot and build an interval at $95\%$ for $\theta$ starting from $M$. Apply it to $n=4$, $M=60$.
 >>> soluzione
@@ -210,7 +210,7 @@ $X_1,\dots,X_n$ sono uniformi fra $0$ e $\theta$ e $M$ è il più grande. Mostra
 :::
 
 # domande
-::: domanda Che cosa si ripete ¦ What is repeated
+::: domanda Oggetto della confidenza ¦ Object of the confidence
 Nella frase «confidenza del $95\%$», a che cosa si riferisce il $95\%$?
 @ In the phrase “confidence of $95\%$”, what does the $95\%$ refer to?
 (x) Alla quota di campioni per cui il metodo produce un intervallo che contiene il valore vero. | È la frequenza con cui il lancio riesce.
@@ -220,7 +220,7 @@ Nella frase «confidenza del $95\%$», a che cosa si riferisce il $95\%$?
 ( ) Alla probabilità che $\mu$ si trovi in questo intervallo già calcolato. | $\mu$ è fisso e l'intervallo ormai anche: di casuale resta soltanto il lancio.
 @ To the probability that $\mu$ lies in this interval already calculated. | $\mu$ is fixed and by now so is the interval: only the throw is random.
 :::
-::: domanda Più stretto è meglio? ¦ Is narrower better?
+::: domanda Ampiezza e affidabilità ¦ Width and reliability
 Due gruppi pubblicano intervalli al $95\%$ per la stessa quantità, uno largo $2$ e uno largo $10$. Che cosa puoi dire?
 @ Two groups publish intervals at $95\%$ for the same quantity, one $2$ wide and one $10$ wide. What can you say?
 (x) Il primo ha usato più dati, oppure dati meno dispersi. | A parità di livello la larghezza dipende da $\tfrac\sigma{\sqrt n}$.
@@ -230,7 +230,7 @@ Due gruppi pubblicano intervalli al $95\%$ per la stessa quantità, uno largo $2
 ( ) Il più stretto è più probabile che contenga il valore vero. | Il livello è uguale: riescono con la stessa frequenza.
 @ The narrower one is more likely to contain the true value. | The level is the same: they succeed with the same frequency.
 :::
-::: domanda Il cento per cento ¦ One hundred per cent
+::: domanda Confidenza del cento per cento ¦ Confidence of one hundred per cent
 Perché nessuno usa intervalli per la media al $100\%$?
 @ Why does nobody use $100\%$ intervals for the mean?
 ( ) Perché il calcolo è troppo lungo. | Il risultato è immediato e inutile.

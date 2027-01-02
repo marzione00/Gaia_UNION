@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una cifra in venti numeri
+::: problema Compressione di una cifra manoscritta
 Una cifra scritta a mano è una griglia di otto per otto quadretti, quindi un punto in uno spazio con sessantaquattro dimensioni. Quasi tutto quello spazio è vuoto: una griglia di toni a caso non somiglia a nessuna cifra. Quanti numeri servono davvero per descriverne una?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Riconoscere con dieci numeri
+::: previsione Classificazione con poche componenti
 Il metodo del vicino più simile, usando tutti i $64$ quadretti, riconosce $193$ cifre su $200$. Se si danno al metodo soltanto le prime dieci dosi di ogni cifra, quante ne riconosce?
 ( ) Circa $30$, perché resta un sesto dei numeri.
 ( ) Circa $100$.
@@ -81,7 +81,7 @@ Le figure trovate su trecento cifre ricostruiscono quasi altrettanto bene duecen
 
 **Quante al massimo.** Le componenti con varianza sono al più $\min(p,\,n-1)$. Per le cifre sette autovalori sono nulli: ci sono quadretti sempre bianchi.
 
-::: approfondimento Facce fatte di facce
+::: approfondimento Autofacce
 Nel $1987$ Lawrence Sirovich e Michael Kirby mostrarono che una quarantina di numeri basta per ricostruire bene la fotografia di un volto; quattro anni dopo Matthew Turk e Alex Pentland usarono quelle dosi per riconoscere le persone. Le figure di base sembravano fantasmi, e furono chiamate *autovolti*. Il metodo mostrò presto un difetto istruttivo: le prime componenti descrivevano la **luce**, da destra o da sinistra, più che l'identità. La varianza maggiore era quella che interessava di meno.
 :::
 
@@ -95,7 +95,7 @@ Nel $1987$ Lawrence Sirovich e Michael Kirby mostrarono che una quarantina di nu
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre misure, due assi
+::: esempio Ortogonalità e varianza conservata
 Una nuvola in tre dimensioni ha autovalori $5$, $2$, $0{,}2$. Quanta varianza tiene il piano migliore, e quanto si sbaglia in media ricostruendo?
 
 **La quota.** $\tfrac7{7{,}2}\approx 97{,}2\%$.
@@ -105,7 +105,7 @@ Una nuvola in tre dimensioni ha autovalori $5$, $2$, $0{,}2$. Quanta varianza ti
 **La lettura.** La nuvola è quasi un foglio. Il terzo asse è il suo spessore.
 :::
 
-::: esempio Quanto si risparmia
+::: esempio Risparmio di memoria
 Diecimila cifre da $64$ numeri. Quanti numeri si scrivono con venti componenti? Quanto pesano le figure?
 
 **Prima.** $640\,000$.
@@ -115,7 +115,7 @@ Diecimila cifre da $64$ numeri. Quanti numeri si scrivono con venti componenti? 
 **La lettura.** Con cento cifre il risparmio ci sarebbe ancora, e più piccolo: $3344$ numeri invece di $6400$. Le figure si pagano una volta sola.
 :::
 
-::: esempio Trovare l'intruso
+::: esempio Rilevazione di anomalie
 Come può aiutare una ricostruzione a scoprire che un'immagine **non** è una cifra?
 
 **L'idea.** Le figure sono fatte per le cifre. Una cifra vera torna quasi uguale, con errore intorno a $2$ per quadretto usando venti dosi.
@@ -166,21 +166,21 @@ Le quattro misure nascono da due numeri nascosti più un poco di rumore. Gli aut
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare le componenti anche sui dati di prova
+::: errore Componenti calcolate anche sui dati di prova
 Gli assi si imparano. Se si calcolano su tutti i dati, la prova ha già visto le risposte in parte. Si calcolano sui dati per imparare, e si applicano agli altri.
 :::
 
-::: errore Credere che scorrelati voglia dire indipendenti
+::: errore Assenza di correlazione e indipendenza
 Punti su una circonferenza hanno componenti scorrelate, e ognuna determina l'altra a meno del segno. Le componenti principali vedono soltanto legami in linea retta.
 :::
 
-::: errore Scambiare compressione e significato
+::: errore Compressione confusa con significato
 Dieci dosi ricostruiscono bene la cifra. La terza dose, da sola, può non corrispondere a nulla che si sappia nominare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere gli autovalori [base]
+::: esercizio Quote di varianza dagli autovalori [base]
 Gli autovalori sono $6$, $3$, $0{,}6$, $0{,}3$, $0{,}1$. Trova la quota di varianza di ciascuno, quella tenuta con due componenti e l'errore quadratico medio della ricostruzione.
 >>> soluzione
 **Le quote.** La somma è $10$: $60\%$, $30\%$, $6\%$, $3\%$, $1\%$.
@@ -188,7 +188,7 @@ Gli autovalori sono $6$, $3$, $0{,}6$, $0{,}3$, $0{,}1$. Trova la quota di varia
 **Con due.** $90\%$, errore $0{,}6+0{,}3+0{,}1=1$.
 :::
 
-::: esercizio Dosi e ritorno [base]
+::: esercizio Proiezione e ricostruzione [base]
 Media $(2,1,0)$, assi $u_1=\tfrac13(2,2,1)$ e $u_2=\tfrac13(-2,1,2)$. Trova le dosi di $(5,4,3)$ e la ricostruzione con due assi. Quanto si sbaglia?
 >>> soluzione
 **Le dosi.** Il punto centrato è $(3,3,3)$: $t_1=\tfrac{6+6+3}3=5$, $t_2=\tfrac{-6+3+6}3=1$.
@@ -198,7 +198,7 @@ Media $(2,1,0)$, assi $u_1=\tfrac13(2,2,1)$ e $u_2=\tfrac13(-2,1,2)$. Trova le d
 **L'errore.** $27-25-1=1$, il quadrato della terza dose.
 :::
 
-::: esercizio Più misure che dati [medio]
+::: esercizio Numero massimo di componenti [medio]
 Dieci pazienti con ventimila geni ciascuno. Quante componenti possono avere varianza? Come si trovano senza costruire una tabella di quattrocento milioni di numeri?
 >>> soluzione
 **Quante.** Dieci punti centrati stanno in uno spazio di dimensione $9$.
@@ -206,7 +206,7 @@ Dieci pazienti con ventimila geni ciascuno. Quante componenti possono avere vari
 **Come.** Si usa $XX^{\mathsf T}$, che è $10\times10$. Se $XX^{\mathsf T}a=\mu a$, allora $X^{\mathsf T}X(X^{\mathsf T}a)=\mu(X^{\mathsf T}a)$: gli assi sono i vettori $X^{\mathsf T}a$, riportati a lunghezza uno. È il trucco dei kernel.
 :::
 
-::: esercizio Quanti giri [medio]
+::: esercizio Convergenza del metodo delle potenze [medio]
 Nel metodo delle potenze gli autovalori sono $10$ e $9$. Quanti giri servono perché la parte sbagliata si riduca di mille volte? E con $10$ e $2$?
 >>> soluzione
 **Vicini.** $0{,}9^m<10^{-3}$: $m\ge\tfrac{6{,}908}{0{,}1054}\approx 65{,}6$, sessantasei giri.
@@ -214,7 +214,7 @@ Nel metodo delle potenze gli autovalori sono $10$ e $9$. Quanti giri servono per
 **Lontani.** $0{,}2^m<10^{-3}$: $m\ge4{,}3$, cinque giri.
 :::
 
-::: esercizio Il rumore nelle componenti [avanzato]
+::: esercizio Segnale e rumore negli autovalori [avanzato]
 I dati sono $x=As+e$: un segnale $s$ di dimensione $q$ con covarianza identità, e rumore $e$ di varianza $\tau^2$ uguale in ogni misura, indipendente dal segnale. Trova gli autovalori della covarianza di $x$. Quando le prime $q$ componenti ritrovano lo spazio del segnale? Che cosa cambia se una misura è molto più rumorosa delle altre?
 >>> soluzione
 **La covarianza.** $AA^{\mathsf T}+\tau^2I$: gli autovettori sono quelli di $AA^{\mathsf T}$, gli autovalori $\mu_k+\tau^2$ per i primi $q$ e $\tau^2$ per gli altri.
@@ -226,21 +226,21 @@ I dati sono $x=As+e$: un segnale $s$ di dimensione $q$ con covarianza identità,
 
 ## Hai capito? {#domande}
 
-::: domanda Una dose in più
+::: domanda Stabilità delle componenti già calcolate
 Passando da dieci a undici dosi, che cosa succede alle prime dieci?
 (x) Restano uguali. | Gli assi sono perpendicolari: ogni dose si calcola senza le altre.
 ( ) Diminuiscono, per fare posto alla nuova. | L'undicesima aggiunge una correzione, e lascia il resto com'era.
 ( ) Si ricalcolano tutte. | Accadrebbe con figure che si sovrappongono, come in una regressione con colonne correlate.
 :::
 
-::: domanda Una fotografia di un gatto
+::: domanda Ricostruzione di un dato estraneo
 Riduci a $8\times8$ la foto di un gatto e la ricostruisci con le venti figure delle cifre. Che cosa ottieni?
 ( ) Un messaggio d'errore. | Le dosi si calcolano per qualunque griglia di sessantaquattro numeri.
 ( ) Il gatto, un po' sfocato. | Le figure sono state scelte per le cifre, e lo spazio dei gatti è un altro.
 (x) Una specie di cifra confusa, con un errore alto. | È la proiezione del gatto sullo spazio delle cifre.
 :::
 
-::: domanda Perché pochi numeri bastano
+::: domanda Ridondanza delle misure
 Venti dosi tengono il $90\%$ della varianza delle cifre. Che cosa rivela sui sessantaquattro quadretti?
 (x) Che sono molto legati fra loro: quadretti vicini si scuriscono insieme. | Le covarianze permettono di raccontarne molti con pochi numeri.
 ( ) Che le cifre sono soltanto dieci. | Dieci classi, scritte in modi sempre diversi: le dosi raccontano anche quello.

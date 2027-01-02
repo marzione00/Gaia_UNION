@@ -71,6 +71,15 @@ test('ogni testo dell’interfaccia ha la sua traduzione', () => {
             if (!k.startsWith('!')) assert.ok(vive.has(k), `${f}: voce senza più il suo testo: ${k.slice(0, 80)}`);
     }
 });
+test('le formule scritte nel codice non contengono parole di una lingua sola', () => {
+    // le formule in TeX si copiano come sono: una parola si mette in una costante a parte, che ha la sua traduzione
+    const uguali = ['sgn', 'SWAP'];
+    for (const f of sorgenti())
+        for (const [, parola] of leggi(f).matchAll(
+            /\\\\(?:text|operatorname|mathrm|mathit)\{([^{}$]*[a-z]{3}[^{}$]*)\}/gi
+        ))
+            assert.ok(uguali.includes(parola), `${f}: «${parola}» dentro una formula`);
+});
 test('le traduzioni conservano segnaposto e tag, e la grafia inglese', () => {
     assert.ok(voci.length > 11000, String(voci.length));
     for (const [f, it, en] of voci) {

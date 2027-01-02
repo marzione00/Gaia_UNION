@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La rata giusta ¦ The right instalment
+::: problema Ammortamento di un prestito ¦ Amortisation of a loan
 Una banca presta $150\,000$ euro al $3\%$ annuo, da restituire in $25$ anni con rate mensili tutte uguali. Dividendo il capitale per $300$ mesi la rata sarebbe $500$ euro. Quanto si paga davvero, e perché tanto di più?
 @ A bank lends $150\,000$ euros at $3\%$ a year, to be repaid in $25$ years with monthly instalments all equal. Dividing the capital by $300$ months the instalment would be $500$ euros. How much is really paid, and why so much more?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The method gives a rule, and the meaning of the first terms must be decided separately. The case of length zero often has **one** way, that of doing nothing.
 
 # esperimento
-::: previsione Gradini a uno o a due ¦ Steps by ones or twos
+::: previsione Salite di una scala a passi di uno o due ¦ Ways to climb a staircase by ones and twos
 Una scala ha $10$ gradini. A ogni passo se ne sale uno, oppure due. In quanti modi si può salire?
 @ A staircase has $10$ steps. At every stride one climbs one of them, or two. In how many ways can it be climbed?
 ( ) $10$
@@ -86,7 +86,7 @@ Contare i modi. La regola dell'ultimo passo produce ricorrenze di ordine diverso
 @ | comparisons to sort $n$ elements by merging | merging two halves | $T(n)=2\,T(n/2)+n$ |
 Nell'ultima riga l'indice si dimezza, invece di diminuire di uno. Si riporta al caso noto ponendo $n=2^k$ e $b_k=T(2^k)$: allora $b_k=2b_{k-1}+2^k$, e la soluzione $b_k=k\,2^k$ dà $T(n)=n\log_2n$. Il numero delle divisioni a metà, $\log_2n$, moltiplica il lavoro di un livello.
 @ In the last row the index halves, instead of decreasing by one. It is brought back to the known case by setting $n=2^k$ and $b_k=T(2^k)$: then $b_k=2b_{k-1}+2^k$, and the solution $b_k=k\,2^k$ gives $T(n)=n\log_2n$. The number of halvings, $\log_2n$, multiplies the work of one level.
-::: approfondimento I conigli di Leonardo ¦ Leonardo's rabbits
+::: approfondimento Problema dei conigli di Fibonacci ¦ Fibonacci's rabbit problem
 Nel *Liber abaci*, scritto nel 1202, Leonardo Pisano chiede quante coppie di conigli si avranno in un anno partendo da una, se ogni coppia ne genera un'altra ogni mese a partire dal secondo mese di vita, e nessuna muore. Le coppie del mese $n$ sono quelle del mese prima, più una nuova per ciascuna coppia che c'era già due mesi prima: ecco la regola. Il modello è ingenuo di proposito, e basta poco per renderlo utile. Si dividono gli individui in classi di età, a ciascuna si danno una fertilità e una probabilità di sopravvivere, e il conto diventa una moltiplicazione per una matrice, introdotta da Patrick Leslie negli anni Quaranta. L'autovalore più grande dice se la popolazione cresce o si estingue, e l'autovettore la proporzione stabile fra giovani e adulti. I demografi e i biologi che proteggono le specie rare usano ancora questo schema. I matematici indiani conoscevano la stessa successione molti secoli prima, contando i versi composti di sillabe brevi e lunghe: è il problema della scala a passi da uno e da due.
 @ In the *Liber abaci*, written in 1202, Leonardo of Pisa asks how many pairs of rabbits there will be in a year starting from one, if every pair produces another every month from its second month of life, and none dies. The pairs of month $n$ are those of the month before, plus a new one for every pair that already existed two months before: here is the rule. The model is naive on purpose, and little is needed to make it useful. Divide the individuals into age classes, give each a fertility and a probability of survival, and the calculation becomes a multiplication by a matrix, introduced by Patrick Leslie in the 1940s. The largest eigenvalue says whether the population grows or dies out, and the eigenvector the stable proportion between young and adults. Demographers and biologists who protect rare species still use this scheme. Indian mathematicians knew the same sequence many centuries earlier, counting the lines of verse made of short and long syllables: it is the problem of the staircase with strides of one and two.
 :::
@@ -98,7 +98,7 @@ Nel *Liber abaci*, scritto nel 1202, Leonardo Pisano chiede quante coppie di con
 @ **The wrong envelopes.** Letter $n$ ends up in an envelope $j\neq n$: $n-1$ choices. If letter $j$ goes into envelope $n$, the two have been swapped and $n-2$ letters remain to be misplaced: $d_{n-2}$ ways. Otherwise letter $j$ must avoid envelope $n$, which for it plays the role of its own: $n-1$ letters remain, each with one forbidden envelope, $d_{n-1}$ ways. $\square$
 
 # esempi
-::: esempio La risposta della banca ¦ The bank's answer
+::: esempio Calcolo di una rata costante ¦ Computation of a constant instalment
 $D_0=150\,000$, $i=0{,}0025$, $N=300$.
 @ $D_0=150\,000$, $i=0.0025$, $N=300$.
 **La rata.** $\dfrac{375}{1-1{,}0025^{-300}}\approx711{,}32$ euro.
@@ -110,7 +110,7 @@ $D_0=150\,000$, $i=0{,}0025$, $N=300$.
 **La soglia.** Con una rata di $375$ euro il debito resterebbe fermo per sempre.
 @ **The threshold.** With an instalment of $375$ euros the debt would stay still forever.
 :::
-::: esempio Password senza cifre uguali vicine ¦ Passwords without equal adjacent digits
+::: esempio Parole binarie prive di uni consecutivi ¦ Binary words without consecutive ones
 Quante parole di $n$ cifre binarie evitano due $1$ consecutivi? E quante sono, su tutte, per $n=10$?
 @ How many words of $n$ binary digits avoid two consecutive $1$s? And what share are they, for $n=10$?
 **La regola.** Finisce con $0$: il resto è una qualsiasi parola buona di $n-1$ cifre. Finisce con $1$: prima c'è uno $0$, e il resto ne ha $n-2$.
@@ -120,7 +120,7 @@ Quante parole di $n$ cifre binarie evitano due $1$ consecutivi? E quante sono, s
 **La quota.** $\tfrac{144}{1024}\approx14\%$, e cala di circa un quinto a ogni cifra in più, perché $\tfrac\varphi2\approx0{,}81$.
 @ **The share.** $\tfrac{144}{1024}\approx14\%$, and it falls by about a fifth for every extra digit, because $\tfrac\varphi2\approx0.81$.
 :::
-::: esempio Tutti con il cappello sbagliato ¦ Everyone with the wrong hat
+::: esempio Permutazioni senza punti fissi ¦ Derangements
 Dieci persone riprendono a caso il cappello. Con quale probabilità nessuno trova il proprio?
 @ Ten people pick up a hat at random. With what probability does nobody find their own?
 **La ricorrenza.** $d_1=0$, $d_2=1$, $d_3=2(1+0)=2$, $d_4=3(2+1)=9$, $d_5=44$, $\dots$, $d_{10}=1\,334\,961$.
@@ -163,21 +163,21 @@ Con $400$ euro al mese ci si libera del debito in più di novant'anni, pagando i
 @ With $400$ euros a month one gets rid of the debt in more than ninety years, paying three times as much: the instalment barely exceeds the threshold of $375$. With $800$ almost four years are saved.
 
 # errori
-::: errore Contare lo stesso caso due volte ¦ Counting the same case twice
+::: errore Doppio conteggio in una tassellazione ¦ Double counting in a tiling
 Nel corridoio, dire «l'ultimo quadrato $2\times2$ si riempie in tre modi: piastra, due sdraiate, due in piedi» conta due volte le configurazioni che finiscono con una tessera in piedi. I casi finali devono escludersi a vicenda.
 @ In the corridor, saying "the last $2\times2$ square is filled in three ways: slab, two lying, two standing" counts twice the configurations that end with a standing tile. The final cases must exclude one another.
 :::
-::: errore Sbagliare il caso zero ¦ Getting case zero wrong
+::: errore Valore iniziale errato ¦ Wrong initial value
 $s_0=0$ per la scala darebbe $s_2=1$ invece di $2$. Zero gradini si salgono in un modo solo, stando fermi, e il controllo sui primi casi lo rivela subito.
 @ $s_0=0$ for the staircase would give $s_2=1$ instead of $2$. Zero steps are climbed in one way only, by standing still, and the check on the first cases reveals it at once.
 :::
-::: errore Confondere tasso annuo e mensile ¦ Confusing annual and monthly rates
+::: errore Tasso annuo e tasso mensile ¦ Annual rate and monthly rate
 $3\%$ annuo diviso per dodici dà $0{,}25\%$ al mese, che composto fa $1{,}0025^{12}-1\approx3{,}04\%$. Le banche dichiarano entrambi i numeri, con nomi diversi: conviene sapere quale si sta leggendo.
 @ $3\%$ a year divided by twelve gives $0.25\%$ a month, which compounded makes $1.0025^{12}-1\approx3.04\%$. Banks declare both numbers, with different names: it is worth knowing which one we are reading.
 :::
 
 # esercizi
-::: esercizio Una scala più lunga ¦ A longer staircase [base]
+::: esercizio Salite con passi fino a tre gradini ¦ Climbs with steps of up to three [base]
 Con passi da $1$, $2$ o $3$ gradini, in quanti modi si sale una scala di $7$ gradini?
 @ With strides of $1$, $2$ or $3$ steps, in how many ways is a staircase of $7$ steps climbed?
 >>> soluzione
@@ -190,7 +190,7 @@ Con passi da $1$, $2$ o $3$ gradini, in quanti modi si sale una scala di $7$ gra
 **La risposta.** $s_7=44$.
 @ **The answer.** $s_7=44$.
 :::
-::: esercizio Risparmiare ogni mese ¦ Saving every month [base]
+::: esercizio Accumulo con versamenti mensili ¦ Accumulation by monthly deposits [base]
 Si versano $100$ euro alla fine di ogni mese in un conto che rende lo $0{,}2\%$ al mese. Scrivi la ricorrenza e calcola il saldo dopo $10$ anni.
 @ $100$ euros are paid at the end of every month into an account that yields $0.2\%$ a month. Write the recurrence and calculate the balance after $10$ years.
 >>> soluzione
@@ -203,7 +203,7 @@ Si versano $100$ euro alla fine di ogni mese in un conto che rende lo $0{,}2\%$ 
 **Dopo $120$ mesi.** $50\,000\,(1{,}270944-1)\approx13\,547$ euro, di cui $12\,000$ versati.
 @ **After $120$ months.** $50\,000\,(1.270944-1)\approx13\,547$ euros, of which $12\,000$ paid in.
 :::
-::: esercizio Tessere colorate ¦ Coloured tiles [medio]
+::: esercizio Tassellazioni con tessere colorate ¦ Tilings with coloured tiles [medio]
 Una striscia di $n$ caselle si copre con tessere lunghe $1$, rosse o blu, e tessere lunghe $2$, verdi. Trova la ricorrenza, i primi cinque valori, e la velocità di crescita.
 @ A strip of $n$ cells is covered with tiles of length $1$, red or blue, and tiles of length $2$, green. Find the recurrence, the first five values, and the speed of growth.
 >>> soluzione
@@ -216,7 +216,7 @@ Una striscia di $n$ caselle si copre con tessere lunghe $1$, rosse o blu, e tess
 **La crescita.** $x^2=2x+1$, radice dominante $1+\sqrt2\approx2{,}414$: $\tfrac{29}{12}\approx2{,}417$.
 @ **The growth.** $x^2=2x+1$, dominant root $1+\sqrt2\approx2.414$: $\tfrac{29}{12}\approx2.417$.
 :::
-::: esercizio Dividere per tre ¦ Dividing by three [medio]
+::: esercizio Ricorrenza di un algoritmo ternario ¦ Recurrence of a ternary algorithm [medio]
 Un algoritmo risolve un problema di misura $n$ dividendolo in $3$ parti di misura $\tfrac n3$, più un lavoro $n$. Risolvi $T(n)=3T(\tfrac n3)+n$, $T(1)=0$, per $n=3^k$. Che cosa cambia se le parti da risolvere sono soltanto $2$?
 @ An algorithm solves a problem of size $n$ by dividing it into $3$ parts of size $\tfrac n3$, plus work $n$. Solve $T(n)=3T(\tfrac n3)+n$, $T(1)=0$, for $n=3^k$. What changes if only $2$ parts have to be solved?
 >>> soluzione
@@ -229,7 +229,7 @@ Un algoritmo risolve un problema di misura $n$ dividendolo in $3$ parti di misur
 **Con due parti.** $b_k=2b_{k-1}+3^k$. Si prova $b_k=\alpha3^k+\beta2^k$: $\alpha=\tfrac23\alpha+1$ dà $\alpha=3$, e $b_0=0$ dà $\beta=-3$. Quindi $T(n)<3n$: il lavoro si concentra al primo livello.
 @ **With two parts.** $b_k=2b_{k-1}+3^k$. Try $b_k=\alpha3^k+\beta2^k$: $\alpha=\tfrac23\alpha+1$ gives $\alpha=3$, and $b_0=0$ gives $\beta=-3$. Hence $T(n)<3n$: the work is concentrated at the first level.
 :::
-::: esercizio Le buste e il numero e ¦ The envelopes and the number e [avanzato]
+::: esercizio Frazione limite di permutazioni senza punti fissi ¦ Limiting fraction of derangements [avanzato]
 Da $d_n=(n-1)(d_{n-1}+d_{n-2})$ ricava che $d_n-n\,d_{n-1}=(-1)^n$, e deduci che $\dfrac{d_n}{n!}=1-\dfrac1{1!}+\dfrac1{2!}-\dots+\dfrac{(-1)^n}{n!}$.
 @ From $d_n=(n-1)(d_{n-1}+d_{n-2})$ derive that $d_n-n\,d_{n-1}=(-1)^n$, and deduce that $\dfrac{d_n}{n!}=1-\dfrac1{1!}+\dfrac1{2!}-\dots+\dfrac{(-1)^n}{n!}$.
 >>> soluzione
@@ -247,7 +247,7 @@ Da $d_n=(n-1)(d_{n-1}+d_{n-2})$ ricava che $d_n-n\,d_{n-1}=(-1)^n$, e deduci che
 :::
 
 # domande
-::: domanda La rata più alta ¦ The higher instalment
+::: domanda Effetto di una rata maggiore ¦ Effect of a larger instalment
 Per lo stesso prestito si aumenta un poco la rata mensile. Che cosa succede al totale degli interessi?
 @ For the same loan the monthly instalment is increased a little. What happens to the total interest?
 ( ) Aumenta, perché si paga di più ogni mese. | Si paga di più, e per molto meno tempo.
@@ -257,7 +257,7 @@ Per lo stesso prestito si aumenta un poco la rata mensile. Che cosa succede al t
 ( ) Resta uguale: dipende soltanto dal tasso. | Dipende dal tasso e da quanto a lungo resta il debito.
 @ It stays the same: it depends only on the rate. | It depends on the rate and on how long the debt lasts.
 :::
-::: domanda Scrivere la regola ¦ Writing the rule
+::: domanda Ricorrenza per parole con vincoli ¦ Recurrence for constrained words
 Quante sequenze di lettere $A$ e $B$ lunghe $n$ evitano tre $B$ di fila? La regola giusta è:
 @ How many sequences of letters $A$ and $B$ of length $n$ avoid three $B$s in a row? The right rule is:
 ( ) $b_n=b_{n-1}+b_{n-2}$ | È quella che evita due $B$ di fila.
@@ -267,7 +267,7 @@ Quante sequenze di lettere $A$ e $B$ lunghe $n$ evitano tre $B$ di fila? La rego
 ( ) $b_n=2b_{n-1}-1$ | Le sequenze da scartare crescono con $n$: una sola è insufficiente.
 @ $b_n=2b_{n-1}-1$ | The sequences to discard grow with $n$: a single one is not enough.
 :::
-::: domanda Il punto fisso del debito ¦ The fixed point of the debt
+::: domanda Debito stazionario ¦ Stationary debt
 Con tasso mensile dello $0{,}5\%$ e rata di $600$ euro, quale debito resterebbe costante per sempre?
 @ With a monthly rate of $0.5\%$ and an instalment of $600$ euros, which debt would stay constant forever?
 ( ) $3000$ euro | È $600$ diviso $0{,}2$: il tasso è un altro.

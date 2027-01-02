@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Nine litres at thirty per cent
+::: problema Mixture of two solutions
 A laboratory has two solutions of water and alcohol, one at $20\%$ and one at $50\%$. It needs $9$ litres at $30\%$. How many litres come from the first and how many from the second?
 :::
 
@@ -35,7 +35,7 @@ There is also a second way to read the same problem, and it pays to keep both in
 
 The lab starts from the system $2x+y=5$, $x-y=1$, written as a table: the coefficients on the left of the bar, the constant terms on the right. Each row has its own line.
 
-::: previsione What stays put
+::: previsione Invariance of the solution set
 The first row multiplied by $-\tfrac12$ is added to the second row. What stays the same in the drawing?
 ( ) Both lines, because the operation is allowed.
 ( ) The second line, which only changes the way it is written.
@@ -112,7 +112,7 @@ If in a system the equation $E_i$ is replaced by $E_i+kE_j$, with $j\neq i$ and 
 
 ## Worked examples {#esempi}
 
-::: esempio The nine litres
+::: esempio System for a mixture
 Solve $x+y=9$, $2x+5y=27$.
 
 **A combination that eliminates $x$.** Subtract twice the first equation from the second: $2x+5y-2(x+y)=27-18$, that is $3y=9$ and $y=3$.
@@ -124,7 +124,7 @@ Solve $x+y=9$, $2x+5y=27$.
 **The reading by columns.** $6\,(1,2)+3\,(1,5)=(6+3,\;12+15)=(9,27)$.
 :::
 
-::: esempio One coefficient that decides everything
+::: esempio Discussion of a system with parameters
 How many solutions does the system $x+2y=3$, $2x+ky=c$ have, as $k$ and $c$ vary?
 
 **The combination.** Subtracting twice the first from the second leaves $(k-4)\,y=c-6$.
@@ -138,21 +138,21 @@ How many solutions does the system $x+2y=3$, $2x+ky=c$ have, as $k$ and $c$ vary
 
 ## Common mistakes {#errori}
 
-::: errore Counting the equations and stopping there
+::: errore Counting equations as a criterion
 “Two equations and two unknowns, hence one solution.” The count gives only an expectation. The equations $x+2y=3$ and $2x+4y=6$ are two on paper and one in substance; with $2x+4y=7$ in place of the second the solutions disappear.
 :::
 
-::: errore Reading $0=0$ as the zero solution
+::: errore Identity $0=0$ read as the zero solution
 When the calculation reaches $0=0$ some conclude $x=0$ and $y=0$. The equality $0=0$ says that one equation was redundant and points to infinitely many solutions, provided the others are compatible. It is a false equality, such as $0=1$, that signals the absence of solutions.
 :::
 
-::: errore Checking a single equation
+::: errore Check of a single equation
 The pair $(4,5)$ satisfies $x+y=9$, and whoever stops at the first check accepts it. A solution must pass every equation: in the second $(4,5)$ gives $8+25=33$, far from $27$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two kinds of ticket [base]
+::: esercizio System for museum tickets [base]
 A museum sold $50$ tickets, full price at $8$ euros and reduced at $5$ euros, taking $310$ euros. How many were full price?
 >>> soluzione
 **The equations.** With $x$ full and $y$ reduced: $x+y=50$ and $8x+5y=310$.
@@ -162,7 +162,7 @@ A museum sold $50$ tickets, full price at $8$ euros and reduced at $5$ euros, ta
 **The check.** $20$ full and $30$ reduced: $160+150=310$ euros.
 :::
 
-::: esercizio Recognising the case [base]
+::: esercizio Classification of three systems [base]
 Without finding the solutions, say how many there are for: a) $3x-y=2$, $6x-2y=4$; b) $3x-y=2$, $6x-2y=5$; c) $3x-y=2$, $x+y=2$.
 >>> soluzione
 **The comparison.** In a) and b) the second row of coefficients is twice the first: the lines have the same direction.
@@ -172,7 +172,7 @@ Without finding the solutions, say how many there are for: a) $3x-y=2$, $6x-2y=4
 **The last one.** In c) the rows $(3,-1)$ and $(1,1)$ are not proportional, so the lines meet in a single point, $(1,1)$.
 :::
 
-::: esercizio Reaching a target [medio]
+::: esercizio Coefficients of a linear combination [medio]
 Is the vector $(4,7)$ a linear combination of $(1,2)$ and $(2,3)$? With which coefficients? And of $(1,2)$ and $(2,4)$?
 >>> soluzione
 **The system.** We look for $x(1,2)+y(2,3)=(4,7)$, that is $x+2y=4$ and $2x+3y=7$.
@@ -182,7 +182,7 @@ Is the vector $(4,7)$ a linear combination of $(1,2)$ and $(2,3)$? With which co
 **The second case.** The vector $(2,4)$ is twice $(1,2)$: all the combinations are multiples of $(1,2)$. Since the second number of $(4,7)$ is different from twice the first, it stays out of reach.
 :::
 
-::: esercizio Three lines [medio]
+::: esercizio Concurrence of three lines [medio]
 For which value of $c$ do the three lines $x+y=5$, $x-y=1$ and $2x+3y=c$ pass through the same point?
 >>> soluzione
 **The first two.** Adding them gives $2x=6$, so $x=3$ and $y=2$.
@@ -192,7 +192,7 @@ For which value of $c$ do the three lines $x+y=5$, $x-y=1$ and $2x+3y=c$ pass th
 **The reading.** With $c=12$ the system of three equations in two unknowns has one solution. With any other value it has none: the three lines form a triangle, and no point lies on all three.
 :::
 
-::: esercizio A difference that vanishes [avanzato]
+::: esercizio Difference of two solutions [avanzato]
 The triples $(1,2,0)$ and $(3,1,1)$ are solutions of the same system $A\vect{x}=\vect{b}$. Find two more solutions, and a non-zero solution of $A\vect{x}=\vect{0}$.
 >>> soluzione
 **The difference.** Let $\vect{d}=(3,1,1)-(1,2,0)=(2,-1,1)$. Then $A\vect{d}=\vect{b}-\vect{b}=\vect{0}$: it is the required solution of $A\vect{x}=\vect{0}$.
@@ -204,21 +204,21 @@ The triples $(1,2,0)$ and $(3,1,1)$ are solutions of the same system $A\vect{x}=
 
 ## Did you get it? {#domande}
 
-::: domanda Exactly two solutions
+::: domanda Possible number of solutions
 Can a linear system have exactly two solutions?
 ( ) Yes, if there are two equations. | The number of equations matters little. Two different solutions determine a whole line of solutions.
 (x) Never: with two it has infinitely many. | All the points of the line through the two solutions solve the system. Exactly two solutions are typical of quadratic equations.
 ( ) Yes, when the lines are parallel. | Parallel and distinct lines have no points in common, and coinciding lines have infinitely many.
 :::
 
-::: domanda Rows and columns
+::: domanda Row and column interpretation
 The system $A\vect{x}=\vect{b}$ has no solutions. What can be said about the columns of $A$?
 (x) None of their linear combinations gives $\vect{b}$. | This is the reading by columns: solving the system means writing $\vect{b}$ as a combination of the columns.
 ( ) They are all equal to zero. | Zero columns would make the system impossible for every non-zero $\vect{b}$, yet proportional columns are enough.
 ( ) There are more of them than rows. | The number of columns decides little on its own: $x+y=1$, $x+y=2$ has two columns and two rows and is impossible.
 :::
 
-::: domanda After the move
+::: domanda Effect of an elementary operation
 A multiple of another row is added to a row. What is the effect on the system?
 ( ) It changes the solutions, because it changes the lines. | The lines do change, and their common point stays the same.
 ( ) It removes an equation. | The number of rows stays the same. A row may become all zeros, when it was a combination of the others.

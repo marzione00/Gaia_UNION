@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cinquanta euro che spariscono
+::: problema Aggiornamento perduto
 Sul conto ci sono $100$ euro. Nello stesso istante arriva un versamento di $50$ e parte un pagamento di $30$. Ogni operazione legge il saldo, fa il conto, scrive il nuovo saldo. Alla fine sul conto ci sono $70$ euro invece di $120$. Nessuna delle due operazioni ha sbagliato un calcolo. Dove sono finiti gli altri cinquanta?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quali intrecci sono innocui
+::: previsione Intrecci equivalenti a un'esecuzione in serie
 La prima transazione sposta $50$ dal conto $x$ al conto $y$. La seconda aggiunge $10$ a $x$. Gli eventi sono: la prima legge e scrive $x$, la seconda legge $x$, la prima legge e scrive $y$, la seconda scrive $x$. Il risultato vale quanto un'esecuzione in fila?
 ( ) No, perché sono mescolate.
 (x) Sì, come se la prima fosse passata tutta prima della seconda.
@@ -76,7 +76,7 @@ Si disegni un nodo per transazione e una freccia $T_i\to T_j$ quando un'azione d
 
 **Come si ottiene.** Un metodo classico usa i lucchetti. Per leggere un dato si chiede un lucchetto condiviso, per scriverlo uno esclusivo. La regola in **due fasi** dice: dopo aver restituito un lucchetto non se ne chiedono altri. Basta questo a escludere i cicli. Può capitare però che due transazioni si aspettino a vicenda: il sistema se ne accorge e ne annulla una, che riprova. Un altro metodo, molto diffuso, conserva più **versioni** di ogni riga: chi legge vede una fotografia scattata all'inizio, e chi scrive può proseguire.
 
-::: approfondimento Un premio per le operazioni che non si vedono
+::: approfondimento Jim Gray e le transazioni
 Negli anni Settanta Jim Gray, all'IBM, si chiese che cosa volesse dire **esattamente** che una base di dati funziona anche quando tutto intorno va storto. Con i suoi colleghi definì la transazione, la regola delle due fasi, i livelli di isolamento, e dimostrò con programmi veri che il prezzo era sopportabile. Chi preleva da uno sportello automatico si affida a quelle idee. Ricevette il premio Turing nel 1998. Il dibattito è continuato: quando i dati stanno in città diverse, garantire l'isolamento costa almeno un'andata e ritorno, e per anni molti sistemi hanno preferito rinunciarvi in cambio di velocità. Alcuni sono tornati indietro, dopo aver scoperto quanto è difficile scrivere un programma corretto senza.
 :::
 
@@ -90,7 +90,7 @@ Negli anni Settanta Jim Gray, all'IBM, si chiese che cosa volesse dire **esattam
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un bonifico tutto o niente
+::: esempio Bonifico atomico
 Si spostano $80$ euro da Ada, che ne ha $100$, a Bruno. Poi si tenta di spostarne altri $80$. Il conto non può andare sotto zero.
 
 **La prima volta.** Le due modifiche stanno in una transazione, che si conferma.
@@ -129,7 +129,7 @@ Bruno | 180
 
 La seconda risposta, letta dentro la transazione, mostra lo stato a metà: Bruno ha già i soldi e Ada pure. Nessun altro lo vedrebbe. Dopo l'annullamento i saldi sono quelli di prima.
 
-::: esempio Tre transazioni in tribunale
+::: esempio Grafo delle precedenze
 $r_1(x)\;r_2(y)\;w_2(x)\;r_3(x)\;w_1(z)\;w_3(y)$. L'intreccio è lecito? In quale ordine?
 
 **I conflitti su $x$.** $r_1$ prima di $w_2$: $1\to2$. $w_2$ prima di $r_3$: $2\to3$. $r_1$ e $r_3$ sono due letture.
@@ -180,21 +180,21 @@ Dei settanta modi di mescolare due transazioni che toccano gli stessi due conti,
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere, pensare, scrivere fuori da una transazione
+::: errore Lettura e scrittura fuori da una transazione
 Il programma legge il saldo, lo mostra a una persona, e un minuto dopo scrive il valore corretto. In mezzo può essere passato di tutto. Si scrive `SET saldo = saldo - 30`, che legge e scrive insieme, oppure si controlla al momento di scrivere che il valore letto sia ancora quello.
 :::
 
-::: errore Tenere aperta una transazione mentre si aspetta
+::: errore Transazione aperta durante un'attesa
 Una transazione che attende una risposta dalla rete o da un utente tiene fermi i lucchetti, e dietro di lei si forma la coda. Si prepara tutto prima, si apre, si scrive, si chiude.
 :::
 
-::: errore Credere che l'isolamento sia sempre completo
+::: errore Isolamento completo presupposto
 Per andare più in fretta molti sistemi usano, se nessuno dice altro, un livello più permissivo: per esempio garantiscono soltanto che si leggano dati confermati. Un aggiornamento può ancora perdersi. Il livello si sceglie, e va scelto sapendo che cosa si rischia.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare i conflitti [base]
+::: esercizio Conflitti in un intreccio [base]
 In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ elenca i conflitti e di' se l'intreccio è lecito. E in $r_1(x)\;w_2(x)\;w_2(y)\;r_1(y)$?
 >>> soluzione
 **Il primo.** Su $x$: $1\to2$. Su $y$: $1\to2$. Nessun ciclo: vale come $1$ poi $2$.
@@ -202,7 +202,7 @@ In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ elenca i conflitti e di' se l'intreccio è l
 **Il secondo.** Su $x$: $1\to2$. Su $y$: $2\to1$. Un ciclo: la transazione $1$ ha visto metà del mondo prima e metà dopo.
 :::
 
-::: esercizio Quale proprietà manca [base]
+::: esercizio Riconoscimento della proprietà violata [base]
 Per ciascun guaio di' quale delle quattro proprietà è violata: dopo un blackout un ordine confermato è scomparso; un totale è stato calcolato mentre un bonifico era a metà; una prenotazione ha occupato il posto senza registrare il pagamento; un voto fuori scala è entrato.
 >>> soluzione
 **Le prime due.** L'ordine scomparso viola la durata, il totale a metà l'isolamento.
@@ -210,7 +210,7 @@ Per ciascun guaio di' quale delle quattro proprietà è violata: dopo un blackou
 **Le altre.** La prenotazione monca viola l'atomicità, il voto fuori scala la coerenza.
 :::
 
-::: esercizio Due lucchetti [medio]
+::: esercizio Stallo fra due transazioni [medio]
 La prima transazione sposta denaro da $x$ a $y$, la seconda da $y$ a $x$, entrambe con lucchetti in due fasi. Descrivi un intreccio in cui si bloccano. Proponi una regola che lo renda impossibile, e spiega perché funziona.
 >>> soluzione
 **Il blocco.** La prima prende $x$, la seconda prende $y$. La prima chiede $y$ e aspetta; la seconda chiede $x$ e aspetta. Per sempre, se nessuno interviene.
@@ -220,7 +220,7 @@ La prima transazione sposta denaro da $x$ a $y$, la seconda da $y$ a $x$, entram
 **Perché.** In un giro di attese ciascuno aspetta un lucchetto con un numero più grande di quelli che ha. Lungo il giro i numeri crescerebbero sempre e tornerebbero al punto di partenza, impossibile.
 :::
 
-::: esercizio Il giornale prima dei dati [medio]
+::: esercizio Registro a scrittura anticipata [medio]
 Una base di dati scrive su un giornale ogni modifica **prima** di toccare le tabelle, e alla conferma scrive «confermata» e forza il giornale sul disco. Alla riaccensione che cosa si fa con le transazioni confermate, e con quelle a metà? Perché basta forzare il giornale, senza aspettare le tabelle?
 >>> soluzione
 **Confermate.** Si rifanno tutte le loro modifiche: alcune potevano essere ancora in memoria.
@@ -230,7 +230,7 @@ Una base di dati scrive su un giornale ogni modifica **prima** di toccare le tab
 **Perché basta.** Il giornale contiene tutto ciò che serve a ricostruire le tabelle. E si scrive **in fila**, molto più in fretta di tante pagine sparse. Una scrittura forzata può servire a cento transazioni insieme.
 :::
 
-::: esercizio Due medici di guardia [avanzato]
+::: esercizio Anomalia di scrittura asimmetrica [avanzato]
 Un ospedale vuole sempre almeno un medico di guardia. Ada e Bruno lo sono, e chiedono insieme di smontare. Ogni transazione guarda una **fotografia** iniziale, vede due medici, conclude che si può, e toglie il proprio nome. Scrivono righe diverse, quindi il sistema a versioni accetta entrambe. Disegna il grafo dei conflitti, spiega perché il risultato è sbagliato, e proponi un rimedio.
 >>> soluzione
 **Le azioni.** Siano $a$ e $b$ le due righe. $T_1$ legge $a$ e $b$, scrive $a$. $T_2$ legge $a$ e $b$, scrive $b$. Le letture vedono i valori iniziali.
@@ -242,21 +242,21 @@ Un ospedale vuole sempre almeno un medico di guardia. Ada e Bruno lo sono, e chi
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa promette l'isolamento
+::: domanda Garanzia dell'isolamento
 Due transazioni partono insieme, con isolamento completo. Quale risultato è garantito?
 (x) Quello di uno dei due ordini in fila, senza sapere quale. | Se l'ordine conta, deve deciderlo il programma.
 ( ) La media dei due risultati possibili. | Uno dei due accade per intero.
 ( ) Quello della prima seguita dalla seconda. | Potrebbe essere anche l'ordine opposto.
 :::
 
-::: domanda Due letture
+::: domanda Commutatività di due letture
 Perché due letture dello stesso dato si possono scambiare?
 (x) Perché nessuna delle due lo cambia, e ciascuna trova lo stesso valore. | Il conflitto richiede almeno una scrittura.
 ( ) Perché avvengono in transazioni diverse. | Anche due scritture possono stare in transazioni diverse.
 ( ) Perché le letture sono più veloci. | Conta l'effetto, qualunque sia la durata.
 :::
 
-::: domanda Un annullamento
+::: domanda Annullamento di una transazione
 Una transazione ha modificato tre righe e alla quarta incontra un errore. Che cosa vede chi legge dopo `ROLLBACK`?
 (x) Le righe com'erano prima che cominciasse. | Tutto o niente.
 ( ) Le righe modificate, segnate come provvisorie. | Le modifiche annullate spariscono.

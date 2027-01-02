@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il gioco delle venti domande ¦ The game of twenty questions
+::: problema Domande binarie e numero di casi ¦ Binary questions and number of cases
 Qualcuno pensa a un oggetto. Tu puoi fare venti domande a cui si risponde sì o no. Se scegli bene, venti bastano per distinguere più di un milione di oggetti. Si può fare lo stesso gioco con un fiore, un paziente, una richiesta di prestito?
 @ Somebody thinks of an object. You can ask twenty questions answered yes or no. If you choose well, twenty are enough to tell apart more than a million objects. Can we play the same game with a flower, a patient, a loan application?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ Triage is stable. A tree grown on slightly different data may begin with another question.
 
 # esperimento
-::: previsione Una domanda sola ¦ A single question
+::: previsione Albero con una sola suddivisione ¦ Tree with a single split
 Per separare i cento petali, il calcolo sceglie una domanda sola: «la larghezza supera $1{,}75$ cm?». Quanti fiori finiscono dalla parte sbagliata?
 @ To separate the hundred petals, the calculation chooses a single question: “is the width more than $1.75$ cm?”. How many flowers end up on the wrong side?
 ( ) Circa quaranta.
@@ -84,7 +84,7 @@ dove $|T|$ è il numero di foglie. Al crescere di $\alpha$ si ottiene una fila d
 @ | without limit | $7$ | $1$ | $9$ |
 Un errore resta anche senza limite: due fiori con le stesse misure appartengono a specie diverse, e nessuna domanda li separa.
 @ One error remains even without a limit: two flowers with the same measurements belong to different species, and no question separates them.
-::: approfondimento Tre domande per un infarto ¦ Three questions for a heart attack
+::: approfondimento Origine degli alberi CART ¦ Origin of CART trees
 Nel $1984$ Leo Breiman, Jerome Friedman, Richard Olshen e Charles Stone pubblicarono il libro che ha dato forma al metodo, *Classification and Regression Trees*. Si apre con un ospedale di San Diego, dove per ogni paziente colpito da infarto si raccoglievano diciannove misure nelle prime ventiquattro ore. L'albero ne usa tre: la pressione più bassa registrata, l'età, un segno nel ritmo del cuore. Con quelle separa i pazienti ad alto rischio. L'idea era più antica: già nel $1963$ James Morgan e John Sonquist dividevano così le famiglie nei sondaggi sociali.
 @ In $1984$ Leo Breiman, Jerome Friedman, Richard Olshen and Charles Stone published the book that gave the method its shape, *Classification and Regression Trees*. It opens with a hospital in San Diego, where nineteen measurements were collected in the first twenty-four hours for every patient with a heart attack. The tree uses three: the lowest blood pressure recorded, the age, a sign in the rhythm of the heart. With those it separates the high-risk patients. The idea was older: already in $1963$ James Morgan and John Sonquist were dividing families this way in social surveys.
 :::
@@ -101,7 +101,7 @@ Alzando $\alpha$ da zero, il primo ramo a cadere è quello con $g(t)$ più picco
 @ Raising $\alpha$ from zero, the first branch to fall is the one with the smallest $g(t)$. We recalculate and go on: here is the row of trees, found without trying all the subtrees. $\square$
 
 # esempi
-::: esempio Leggere l'albero dei petali ¦ Reading the tree of the petals
+::: esempio Lettura di un albero di decisione ¦ Reading a decision tree
 Prima domanda: larghezza $\le1{,}75$? Se sì: lunghezza $\le4{,}95$? Se sì, *versicolor* ($47$ su $48$); se no, *virginica* ($4$ su $6$). Se la prima risposta è no: *virginica* ($45$ su $46$). Che cosa dice di $(5{,}0;\,1{,}7)$ e di $(4{,}5;\,1{,}5)$?
 @ First question: width $\le1.75$? If yes: length $\le4.95$? If yes, *versicolor* ($47$ out of $48$); if no, *virginica* ($4$ out of $6$). If the first answer is no: *virginica* ($45$ out of $46$). What does it say about $(5.0,\,1.7)$ and $(4.5,\,1.5)$?
 **Il primo.** Stretto, lungo: *virginica*, con una foglia piccola e mescolata. La fiducia è $\tfrac46\approx 67\%$.
@@ -111,7 +111,7 @@ Prima domanda: larghezza $\le1{,}75$? Se sì: lunghezza $\le4{,}95$? Se sì, *ve
 **La lettura.** Le quote di una foglia sono le sue probabilità. Con sei esempi valgono poco, e conviene dirlo.
 @ **The reading.** The shares of a leaf are its probabilities. With six examples they are worth little, and it is well to say so.
 :::
-::: esempio Potare l'albero grande ¦ Pruning the large tree
+::: esempio Potatura di un albero ¦ Pruning of a tree
 L'albero senza limiti ha sette foglie e un errore. Togliendo i rami uno alla volta si passa a $6$ foglie con $1$ errore, $3$ con $4$, $2$ con $6$, $1$ con $50$. A quali prezzi avvengono i passaggi?
 @ The tree without limits has seven leaves and one error. Removing the branches one at a time we go to $6$ leaves with $1$ error, $3$ with $4$, $2$ with $6$, $1$ with $50$. At what prices do the passages happen?
 **Il conto.** $\tfrac{1-1}{1}=0$; $\tfrac{4-1}{6-3}=1$; $\tfrac{6-4}{1}=2$; $\tfrac{50-6}{1}=44$.
@@ -119,7 +119,7 @@ L'albero senza limiti ha sette foglie e un errore. Togliendo i rami uno alla vol
 **La lettura.** Fra $2$ e $44$ vince sempre l'albero con una domanda. Un intervallo così largo segnala che la prima domanda conta e le altre poco.
 @ **The reading.** Between $2$ and $44$ the tree with one question always wins. Such a wide interval signals that the first question matters and the others little.
 :::
-::: esempio Un confine in diagonale ¦ A diagonal border
+::: esempio Frontiera obliqua approssimata a gradini ¦ Oblique boundary approximated by steps
 Nel quadrato di lato uno la classe è «alta» se $x+y>1$. Quanta area sbaglia un albero con una domanda? E con $k$ strisce verticali uguali, ognuna con la sua soglia su $y$?
 @ In the unit square the class is “high” if $x+y>1$. How much area does a tree with one question get wrong? And with $k$ equal vertical strips, each with its own threshold on $y$?
 **Una domanda.** $x\le\tfrac12$: restano due triangoli di area $\tfrac18$, in tutto $\tfrac14$.
@@ -163,21 +163,21 @@ Ogni foglia si traduce in una regola «se, e se, allora». È il motivo per cui 
 @ Every leaf translates into a rule “if, and if, then”. It is the reason why a small tree can be discussed with whoever knows the problem.
 
 # errori
-::: errore Leggere la prima domanda come la causa ¦ Reading the first question as the cause
+::: errore Prima suddivisione letta come causa ¦ First split read as a cause
 La domanda in cima è quella che divide meglio questi dati. Può essere il riflesso di un'altra grandezza che nessuno ha misurato, e cambiare il suo valore può lasciare tutto come prima.
 @ The question at the top is the one that best divides these data. It may be the reflection of another quantity nobody has measured, and changing its value may leave everything as before.
 :::
-::: errore Credere che una misura assente sia inutile ¦ Believing that an absent measurement is useless
+::: errore Variabile esclusa creduta irrilevante ¦ Excluded variable believed irrelevant
 Se due misure dicono quasi la stessa cosa, l'albero ne usa una e l'altra sparisce. Togliendo la prima, la seconda prende il suo posto e il risultato cambia poco.
 @ If two measurements say almost the same thing, the tree uses one and the other disappears. Removing the first, the second takes its place and the result changes little.
 :::
-::: errore Fidarsi dello zero sui dati visti ¦ Trusting the zero on the data seen
+::: errore Errore nullo sui dati di addestramento ¦ Zero error on the training data
 Un albero senza limiti arriva quasi sempre a zero errori sui dati con cui è cresciuto, anche se le classi sono state assegnate a sorte. Quel numero descrive la sua memoria.
 @ A tree without limits almost always reaches zero errors on the data it grew on, even if the classes were assigned at random. That number describes its memory.
 :::
 
 # esercizi
-::: esercizio Seguire i rami ¦ Following the branches [base]
+::: esercizio Classificazione con un albero ¦ Classification with a tree [base]
 Un albero chiede: temperatura $>38$? Se no, «a casa». Se sì: tosse? Se sì «visita», se no «esami». Quante regioni ci sono? Che cosa si dice a chi ha $38{,}5$ senza tosse, e a chi ha $37$ con tosse?
 @ A tree asks: temperature $>38$? If no, “home”. If yes: cough? If yes “visit”, if no “tests”. How many regions are there? What is said to someone with $38.5$ and no cough, and to someone with $37$ and a cough?
 >>> soluzione
@@ -187,7 +187,7 @@ Un albero chiede: temperatura $>38$? Se no, «a casa». Se sì: tosse? Se sì «
 **Le risposte.** «Esami» al primo. «A casa» al secondo: della tosse, sotto i $38$ gradi, l'albero non chiede.
 @ **The answers.** “Tests” to the first. “Home” to the second: about the cough, below $38$ degrees, the tree does not ask.
 :::
-::: esercizio Quante domande servono ¦ How many questions are needed [base]
+::: esercizio Numero minimo di domande ¦ Minimum number of questions [base]
 Quante domande sì o no servono, al minimo, per distinguere $100$ oggetti? E le parole di un dizionario di $60\,000$ voci? Con quante foglie si ferma un albero con otto domande in fila?
 @ How many yes-or-no questions are needed, at least, to tell apart $100$ objects? And the words of a dictionary with $60\,000$ entries? With how many leaves does a tree with eight questions in a row stop?
 >>> soluzione
@@ -197,7 +197,7 @@ Quante domande sì o no servono, al minimo, per distinguere $100$ oggetti? E le 
 **Il dizionario.** $2^{15}=32\,768$ e $2^{16}=65\,536$: sedici. **Otto domande.** Al massimo $256$ foglie.
 @ **The dictionary.** $2^{15}=32\,768$ and $2^{16}=65\,536$: sixteen. **Eight questions.** At most $256$ leaves.
 :::
-::: esercizio Il prezzo di un ramo ¦ The price of a branch [medio]
+::: esercizio Costo di complessità di un ramo ¦ Cost complexity of a branch [medio]
 Un nodo con $30$ errori, se diventa foglia, ha sotto di sé un ramo con $4$ foglie e $18$ errori. Un altro ne ha $12$ da foglia, e un ramo con $2$ foglie e $9$ errori. Quale si pota per primo? A quale prezzo cadono entrambi?
 @ A node with $30$ errors, if it becomes a leaf, has under it a branch with $4$ leaves and $18$ errors. Another has $12$ as a leaf, and a branch with $2$ leaves and $9$ errors. Which is pruned first? At what price do both fall?
 >>> soluzione
@@ -207,7 +207,7 @@ Un nodo con $30$ errori, se diventa foglia, ha sotto di sé un ramo con $4$ fogl
 **L'ordine.** Prima il secondo, a $\alpha=3$. Da $\alpha=4$ in poi cadono entrambi.
 @ **The order.** First the second, at $\alpha=3$. From $\alpha=4$ on both fall.
 :::
-::: esercizio Prevedere un numero ¦ Predicting a number [medio]
+::: esercizio Albero di regressione ¦ Regression tree [medio]
 Cinque case hanno superficie $50$, $60$, $80$, $120$, $150$ metri quadri e prezzo $100$, $110$, $150$, $240$, $260$ migliaia di euro. Con una sola domanda, quale soglia rende minima la somma dei quadrati degli scarti dentro le due foglie: $70$ oppure $100$? Che cosa risponde l'albero per una casa di $300$ metri quadri?
 @ Five houses have areas $50$, $60$, $80$, $120$, $150$ square metres and prices $100$, $110$, $150$, $240$, $260$ thousand euros. With a single question, which threshold makes the sum of squared deviations inside the two leaves smallest: $70$ or $100$? What does the tree answer for a house of $300$ square metres?
 >>> soluzione
@@ -220,7 +220,7 @@ Cinque case hanno superficie $50$, $60$, $80$, $120$, $150$ metri quadri e prezz
 **Trecento metri.** L'albero risponde $250$, come per una casa di $121$: fuori dai dati la sua previsione è piatta.
 @ **Three hundred metres.** The tree answers $250$, as for a house of $121$: outside the data its prediction is flat.
 :::
-::: esercizio Imparare a memoria ¦ Learning by heart [avanzato]
+::: esercizio Numero di foglie per classi casuali ¦ Number of leaves for random classes [avanzato]
 Hai $n$ punti, tutti con valori diversi della prima misura, e classi assegnate a sorte. Mostra che esiste un albero senza errori con al massimo $n$ foglie, e che il numero di domande in fila può essere ridotto a $\lceil\log_2n\rceil$. Quante divisioni diverse può scegliere la prima domanda, con $p$ misure?
 @ You have $n$ points, all with different values of the first measurement, and classes assigned at random. Show that there is a tree without errors with at most $n$ leaves, and that the number of questions in a row can be reduced to $\lceil\log_2n\rceil$. How many different divisions can the first question choose, with $p$ measurements?
 >>> soluzione
@@ -235,7 +235,7 @@ Hai $n$ punti, tutti con valori diversi della prima misura, e classi assegnate a
 :::
 
 # domande
-::: domanda Cambiare le unità ¦ Changing the units
+::: domanda Invarianza rispetto alle unità ¦ Invariance to units
 Prima di far crescere un albero, un collega divide ogni misura per il suo scarto quadratico. Che cosa cambia?
 @ Before growing a tree, a colleague divides every measurement by its standard deviation. What changes?
 ( ) L'albero migliora, perché le misure diventano confrontabili. | Succede con i vicini. Qui ogni domanda riguarda una misura sola.
@@ -245,7 +245,7 @@ Prima di far crescere un albero, un collega divide ogni misura per il suo scarto
 (x) I numeri scritti nelle domande; le divisioni dei dati restano le stesse. | Conta soltanto l'ordine dei valori.
 @ The numbers written in the questions; the divisions of the data stay the same. | Only the order of the values counts.
 :::
-::: domanda Dieci fiori in meno ¦ Ten flowers fewer
+::: domanda Instabilità di un albero ¦ Instability of a tree
 Togli dieci dati su cento, ricostruisci l'albero e la prima domanda è diversa. Che cosa è successo, probabilmente?
 @ You remove ten data out of a hundred, rebuild the tree and the first question is different. What has probably happened?
 ( ) C'è un errore nel programma. | Con dati diversi un risultato diverso è legittimo.
@@ -255,7 +255,7 @@ Togli dieci dati su cento, ricostruisci l'albero e la prima domanda è diversa. 
 ( ) I dieci dati tolti erano sbagliati. | Bastano dieci dati qualunque, se la gara è serrata.
 @ The ten data removed were wrong. | Any ten data are enough, if the race is close.
 :::
-::: domanda Una foglia con un solo esempio ¦ A leaf with a single example
+::: domanda Foglia con un solo dato ¦ Leaf with a single datum
 Una foglia contiene un solo dato, di classe A. Per un caso nuovo che ci cade dentro l'albero dichiara «A, al $100\%$». Come la leggi?
 @ A leaf contains a single datum, of class A. For a new case that falls into it the tree declares “A, at $100\%$”. How do you read it?
 (x) Come un'ipotesi appoggiata a un caso solo. | Per questo si pota, o si chiede un numero minimo di dati per foglia.

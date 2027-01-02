@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quattro incroci ¦ Four crossroads
+::: problema Flussi in una rete stradale ¦ Flows in a road network
 In un quartiere ci sono quattro incroci collegati ad anello da strade a senso unico. I sensori contano le auto che entrano nel quartiere e quelle che escono, all'ora di punta: nel primo incrocio ne entrano $400$, nel secondo ne escono $250$, nel terzo ne entrano $300$, nel quarto ne escono $450$. Sulle quattro strade interne mancano i sensori. Quante auto le percorrono in un'ora?
 @ In a neighbourhood four crossroads are linked in a ring by one-way streets. Sensors count the cars entering and leaving the neighbourhood at rush hour: $400$ enter at the first crossroads, $250$ leave at the second, $300$ enter at the third, $450$ leave at the fourth. The four inner streets have no sensors. How many cars travel along them in one hour?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Chiamiamo $x_1$ le auto fra il primo e il secondo incrocio, $x_2$ fra il secondo e il terzo, $x_3$ fra il terzo e il quarto, $x_4$ fra il quarto e il primo. I bilanci sono $x_1-x_4=400$, $x_1-x_2=250$, $x_3-x_2=300$, $x_3-x_4=450$. Nel laboratorio i numeri sono divisi per $50$.
 @ Let $x_1$ be the cars between the first and second crossroads, $x_2$ between the second and third, $x_3$ between the third and fourth, $x_4$ between the fourth and first. The balances are $x_1-x_4=400$, $x_1-x_2=250$, $x_3-x_2=300$, $x_3-x_4=450$. In the lab the numbers are divided by $50$.
-::: previsione Bastano quattro bilanci? ¦ Are four balances enough?
+::: previsione Bilanci dipendenti in una rete ¦ Dependent balances in a network
 Quante soluzioni avrà il sistema dei quattro incroci?
 @ How many solutions will the system of the four crossroads have?
 ( ) Una, perché equazioni e incognite sono quattro.
@@ -103,7 +103,7 @@ Il ragionamento è istruttivo perché evita ogni conto sulla matrice: sapere qua
 @ The argument is instructive because it avoids any calculation on the matrix: knowing how many roots a polynomial can have tells how many solutions the system has.
 
 # esempi
-::: esempio Bilanciare una combustione ¦ Balancing a combustion
+::: esempio Bilanciamento della combustione del propano ¦ Balancing the combustion of propane
 Trovare i coefficienti interi più piccoli di $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$.
 @ Find the smallest whole coefficients of $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$.
 **Una riga per elemento.** Carbonio: $3a=c$. Idrogeno: $8a=2d$. Ossigeno: $2b=2c+d$. Tre equazioni omogenee in quattro incognite: almeno un parametro resta libero, com'è giusto, perché una reazione si può scrivere anche con tutti i coefficienti raddoppiati.
@@ -113,7 +113,7 @@ Trovare i coefficienti interi più piccoli di $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2
 **La scelta.** Con $t=1$ si ha $\mathrm{C_3H_8}+5\,\mathrm{O_2}\to 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}$. Dieci atomi di ossigeno a sinistra, $6+4$ a destra.
 @ **The choice.** With $t=1$ we have $\mathrm{C_3H_8}+5\,\mathrm{O_2}\to 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}$. Ten oxygen atoms on the left, $6+4$ on the right.
 :::
-::: esempio Una parabola per tre punti ¦ A parabola through three points
+::: esempio Parabola per tre punti ¦ Parabola through three points
 Trovare $p(x)=c_0+c_1x+c_2x^2$ che passa per $(1,2)$, $(2,3)$ e $(4,11)$.
 @ Find $p(x)=c_0+c_1x+c_2x^2$ through $(1,2)$, $(2,3)$ and $(4,11)$.
 **Il sistema.** Una riga per punto:
@@ -124,7 +124,7 @@ $$\left(\begin{array}{rrr|r}1&1&1&2\\1&2&4&3\\1&4&16&11\end{array}\right).$$
 **All'indietro.** $c_2=1$, $c_1=1-3=-2$, $c_0=2+2-1=3$. La parabola è $p(x)=x^2-2x+3$, e infatti $p(4)=16-8+3=11$.
 @ **Backwards.** $c_2=1$, $c_1=1-3=-2$, $c_0=2+2-1=3$. The parabola is $p(x)=x^2-2x+3$, and indeed $p(4)=16-8+3=11$.
 :::
-::: esempio Un circuito con due maglie ¦ A circuit with two loops
+::: esempio Circuito a due maglie ¦ Two-loop circuit
 Una pila da $10$ volt alimenta una resistenza da $2$ ohm, dopo la quale la corrente $I_1$ si divide in $I_2$, attraverso $4$ ohm, e $I_3$, attraverso $4$ ohm. Trovare le correnti.
 @ A $10$ volt battery feeds a $2$ ohm resistor, after which the current $I_1$ splits into $I_2$, through $4$ ohms, and $I_3$, through $4$ ohms. Find the currents.
 **Le equazioni.** Il nodo dà $I_1=I_2+I_3$. Lungo la prima maglia le cadute sommano a $10$: $2I_1+4I_2=10$. Lungo la seconda, $4I_2-4I_3=0$.
@@ -134,21 +134,21 @@ Una pila da $10$ volt alimenta una resistenza da $2$ ohm, dopo la quale la corre
 :::
 
 # errori
-::: errore Cambiare verso a metà strada ¦ Changing direction halfway
+::: errore Verso dei collegamenti modificato durante il calcolo ¦ Link direction changed during the computation
 Il verso di ogni collegamento si fissa all'inizio e vale in tutti i bilanci. Se una strada è positiva quando esce da un incrocio, nell'incrocio successivo entra. Decidere il segno ogni volta in base a ciò che sembra plausibile produce un sistema incoerente. Un verso sbagliato, purché tenuto sempre uguale, è innocuo: il risultato esce negativo e avverte da solo.
 @ The direction of every link is fixed at the start and holds in all the balances. If a street is positive when it leaves one crossroads, it enters the next. Deciding the sign each time according to what seems plausible produces an inconsistent system. A wrong direction, as long as it is kept the same throughout, is harmless: the result comes out negative and gives its own warning.
 :::
-::: errore Scartare un sistema con infinite soluzioni ¦ Discarding a system with infinitely many solutions
+::: errore Sistema indeterminato scartato ¦ Indeterminate system discarded
 Nei problemi reali un parametro libero è un'informazione. Nel quartiere dice che serve un altro sensore; nella reazione, che conta soltanto la proporzione fra i coefficienti.
 @ In real problems a free parameter is information. In the neighbourhood it says that another sensor is needed; in the reaction, that only the proportion among the coefficients matters.
 :::
-::: errore Accettare il risultato senza guardarlo ¦ Accepting the result without looking at it
+::: errore Risultato privo di controllo fisico ¦ Result without a physical check
 Un flusso di $-30$ auto su una strada a senso unico, $2{,}5$ molecole o una quantità negativa di metallo sono soluzioni del sistema e risposte sbagliate al problema. Le equazioni ignorano i vincoli che nessuno ha scritto.
 @ A flow of $-30$ cars on a one-way street, $2.5$ molecules or a negative quantity of metal are solutions of the system and wrong answers to the problem. The equations ignore the constraints nobody wrote down.
 :::
 
 # esercizi
-::: esercizio Il quinto sensore ¦ The fifth sensor [base]
+::: esercizio Rete con un sensore aggiuntivo ¦ Network with an additional sensor [base]
 Nel quartiere del problema un sensore conta $120$ auto l'ora sulla strada $x_4$. Trova gli altri tre flussi.
 @ In the neighbourhood of the problem a sensor counts $120$ cars an hour on street $x_4$. Find the other three flows.
 >>> soluzione
@@ -161,7 +161,7 @@ Nel quartiere del problema un sensore conta $120$ auto l'ora sulla strada $x_4$.
 **Un controllo.** Nel terzo incrocio arrivano $270+300=570$ auto, tante quante ripartono.
 @ **A check.** At the third crossroads $270+300=570$ cars arrive, as many as depart.
 :::
-::: esercizio Una lega ¦ An alloy [base]
+::: esercizio Composizione di una lega ¦ Composition of an alloy [base]
 Si hanno due leghe, una con il $60\%$ di rame e una con l'$85\%$. Quanti grammi di ciascuna servono per $500$ grammi di lega al $70\%$?
 @ We have two alloys, one with $60\%$ copper and one with $85\%$. How many grams of each are needed for $500$ grams of a $70\%$ alloy?
 >>> soluzione
@@ -174,7 +174,7 @@ Si hanno due leghe, una con il $60\%$ di rame e una con l'$85\%$. Quanti grammi 
 **Il controllo.** $180+170=350$ grammi di rame, il $70\%$ di $500$.
 @ **The check.** $180+170=350$ grams of copper, $70\%$ of $500$.
 :::
-::: esercizio Bilanciare con una matrice ¦ Balancing with a matrix [medio]
+::: esercizio Ossidazione del ferro ¦ Oxidation of iron [medio]
 Bilancia $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 @ Balance $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 >>> soluzione
@@ -187,7 +187,7 @@ Bilancia $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 **Numeri interi.** Il più piccolo $t$ che elimina la frazione è $2$: $4\,\mathrm{Fe}+3\,\mathrm{O_2}\to 2\,\mathrm{Fe_2O_3}$.
 @ **Whole numbers.** The smallest $t$ that removes the fraction is $2$: $4\,\mathrm{Fe}+3\,\mathrm{O_2}\to 2\,\mathrm{Fe_2O_3}$.
 :::
-::: esercizio Una cubica con quattro condizioni ¦ A cubic with four conditions [medio]
+::: esercizio Interpolazione cubica di Hermite ¦ Cubic Hermite interpolation [medio]
 Trova il polinomio $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ con $p(0)=1$, $p'(0)=0$, $p(1)=0$, $p'(1)=0$, usato per raccordare due tratti di una curva.
 @ Find the polynomial $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ with $p(0)=1$, $p'(0)=0$, $p(1)=0$, $p'(1)=0$, used to join two pieces of a curve.
 >>> soluzione
@@ -203,7 +203,7 @@ Trova il polinomio $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ con $p(0)=1$, $p'(0)=0$, $p(1)=
 **La lettura.** Anche le condizioni sulla derivata sono lineari nei coefficienti: è ciò che rende trattabili le curve usate nel disegno al calcolatore.
 @ **The reading.** Conditions on the derivative too are linear in the coefficients: this is what makes the curves used in computer drawing tractable.
 :::
-::: esercizio Un sensore di troppo ¦ One sensor too many [avanzato]
+::: esercizio Misure sovrabbondanti ¦ Redundant measurements [avanzato]
 Nel quartiere si contano ora $450$ auto in uscita dal quarto incrocio e $260$ dal secondo, mentre in entrata restano $400$ e $300$. Che cosa dice il sistema? Da dove può venire l'incoerenza?
 @ In the neighbourhood the counters now read $450$ cars leaving the fourth crossroads and $260$ the second, while $400$ and $300$ still enter. What does the system say? Where can the inconsistency come from?
 >>> soluzione
@@ -221,7 +221,7 @@ Nel quartiere si contano ora $450$ auto in uscita dal quarto incrocio e $260$ da
 :::
 
 # domande
-::: domanda Il bilancio ripetuto ¦ The repeated balance
+::: domanda Dipendenza dei bilanci in una rete chiusa ¦ Dependence of balances in a closed network
 In una rete chiusa ogni collegamento va da un nodo a un altro. Perché le equazioni dei nodi sono sempre dipendenti?
 @ In a closed network every link goes from one node to another. Why are the node equations always dependent?
 (x) Perché ogni collegamento compare una volta con $+1$ e una con $-1$, e la somma di tutte le righe è nulla. | Ciò che esce da un nodo entra in un altro: sommando su tutti i nodi i flussi interni si cancellano.
@@ -231,7 +231,7 @@ In una rete chiusa ogni collegamento va da un nodo a un altro. Perché le equazi
 ( ) Perché i nodi sono pari ai collegamenti. | La somma delle righe è nulla con qualunque numero di nodi e di collegamenti.
 @ Because there are as many nodes as links. | The sum of the rows is zero for any number of nodes and links.
 :::
-::: domanda Che cosa è lineare ¦ What is linear
+::: domanda Linearità rispetto ai coefficienti ¦ Linearity in the coefficients
 Si cercano $A$ e $B$ tali che $A\sin t+B\cos t$ assuma due valori dati in due istanti dati. Il sistema è lineare?
 @ We look for $A$ and $B$ such that $A\sin t+B\cos t$ takes two given values at two given instants. Is the system linear?
 ( ) Mai, perché seno e coseno sono funzioni curve. | Gli istanti sono dati, quindi $\sin t$ e $\cos t$ sono numeri: fanno da coefficienti.
@@ -241,7 +241,7 @@ Si cercano $A$ e $B$ tali che $A\sin t+B\cos t$ assuma due valori dati in due is
 ( ) Soltanto se i due istanti sono uguali. | Con istanti uguali le due righe sarebbero uguali, e resterebbe un'equazione sola.
 @ Only if the two instants are the same. | With equal instants the two rows would be the same, and a single equation would remain.
 :::
-::: domanda Troppi punti ¦ Too many points
+::: domanda Interpolazione sovradeterminata ¦ Overdetermined interpolation
 Si vuole una parabola che passi per cinque punti scelti a caso. Che cosa ci si aspetta?
 @ We want a parabola through five points chosen at random. What should we expect?
 ( ) Infinite parabole. | Le incognite sono tre e le condizioni cinque: abbondano le condizioni, mancano le libertà.

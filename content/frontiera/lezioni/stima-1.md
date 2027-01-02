@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanti taxi ha la città
+::: problema Numero di taxi di una città
 Sei appena arrivato in una città i cui taxi sono numerati da $1$ in poi, senza salti. Nella prima ora ne vedi passare quattro: il $19$, il $40$, il $42$ e il $60$. Quanti taxi ci sono in tutto? Sessanta è il minimo possibile. Ti serve un numero solo, il migliore che riesci a dare.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre risposte
+::: previsione Confronto fra tre stimatori
 Chi vede $19,40,42,60$ propone tre ricette. Prima: il numero più grande visto. Seconda: il doppio della media, meno uno, perché la media di $1,\dots,N$ è $\tfrac{N+1}2$. Terza: il più grande, allargato di un tratto pari alla distanza media fra i numeri. Quale sbaglierà di meno, usata molte volte?
 ( ) La prima, perché usa un numero visto davvero.
 ( ) La seconda, perché usa tutti i dati.
@@ -83,7 +83,7 @@ $$\parte{n}{\hat N}=\parte{x}{60}+\parte{g}{\left(\frac{60}4-1\right)}=60+\parte
 
 La distorsione da sola inganna in entrambi i versi. Il doppio della media è centrato ed è il peggiore dei tre. Il massimo semplice è molto distorto e batte comunque il doppio della media, perché è meno disperso.
 
-::: approfondimento Contare i carri armati da lontano
+::: approfondimento Problema dei carri armati tedeschi
 Durante la seconda guerra mondiale gli Alleati volevano sapere quanti carri armati produceva la Germania. Le spie parlavano di circa $1400$ al mese. Un gruppo di statistici studiò i numeri di serie stampati sui pezzi dei carri catturati e, con il metodo di questa lezione, ne stimò circa $250$. Dopo la guerra i registri tedeschi diedero ragione agli statistici, con uno scarto di pochi carri. La lezione vale anche per chi pubblica numeri in fila: gli identificativi progressivi di ordini, fatture o utenti raccontano a chiunque quanto è grande un'azienda.
 :::
 
@@ -99,7 +99,7 @@ $$E(M)=N-\frac{N-n}{n+1}=\frac{n(N+1)}{n+1}.\qquad\square$$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una risposta più piccola di un dato
+::: esempio Stima inferiore a un valore osservato
 Si vedono i taxi $2$, $5$, $8$ e $57$. Che cosa rispondono i tre stimatori?
 
 **Il massimo.** $57$.
@@ -111,7 +111,7 @@ Si vedono i taxi $2$, $5$, $8$ e $57$. Che cosa rispondono i tre stimatori?
 **La lettura.** La media usa tutti i dati e li usa male. Per questo problema tutta l'informazione su $N$ sta nel numero di dati e nel più grande.
 :::
 
-::: esempio Un termometro che sbaglia di mezzo grado
+::: esempio Distorsione e dispersione di due strumenti
 Due termometri misurano la stessa temperatura. Il primo legge in media $0{,}5$ gradi in più, con deviazione $0{,}2$. Il secondo è centrato, con deviazione $1$. Quale conviene con una lettura sola? E facendo la media di $25$ letture?
 
 **Una lettura.** Errori tipici: $\sqrt{0{,}2^2+0{,}5^2}\approx 0{,}54$ contro $1$. Meglio il primo.
@@ -150,21 +150,21 @@ Le colonne sono la risposta con i quattro taxi visti, la media delle ventimila s
 
 ## Gli errori tipici {#errori}
 
-::: errore Giudicare uno stimatore da una stima
+::: errore Stimatore giudicato da una sola stima
 «Il doppio della media ha dato $101$, quindi è ottimo.» Una freccia fortunata. La qualità sta nella legge campionaria, che si calcola o si simula.
 :::
 
-::: errore Chiedere per prima cosa l'assenza di distorsione
+::: errore Assenza di distorsione come primo criterio
 Uno stimatore centrato può essere pessimo, uno poco distorto ottimo. Conta l'errore complessivo, e la distorsione è una delle sue due parti.
 :::
 
-::: errore Dimenticare come sono arrivati i dati
+::: errore Meccanismo di raccolta ignorato
 Se i taxi con numero alto lavorano soprattutto di notte, chi li osserva di giorno sottostima il totale, qualunque formula usi. Il calcolo suppone che ogni taxi abbia la stessa probabilità di passare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Biglietti di una lotteria [base]
+::: esercizio Stima del numero di biglietti [base]
 I biglietti sono numerati da $1$ a $N$. Ne vedi cinque: $12,31,58,77,120$. Calcola le tre stime di $N$.
 >>> soluzione
 **Il massimo.** $120$.
@@ -174,7 +174,7 @@ I biglietti sono numerati da $1$ a $N$. Ne vedi cinque: $12,31,58,77,120$. Calco
 **Il massimo allargato.** $120\cdot 1{,}2-1=143$.
 :::
 
-::: esercizio Due parti di un errore [base]
+::: esercizio Scomposizione dell'errore quadratico [base]
 Uno stimatore ha varianza $9$ e distorsione $-4$. Quanto vale l'errore tipico? E quello di uno stimatore centrato con varianza $16$?
 >>> soluzione
 **Il primo.** $\sqrt{9+16}=5$.
@@ -182,7 +182,7 @@ Uno stimatore ha varianza $9$ e distorsione $-4$. Quanto vale l'errore tipico? E
 **Il secondo.** $\sqrt{16}=4$: sbaglia meno, benché sia più disperso.
 :::
 
-::: esercizio Quanto conviene aspettare [medio]
+::: esercizio Numerosità per un errore relativo assegnato [medio]
 La varianza del massimo allargato è $\dfrac{(N+1)(N-n)}{n(n+2)}$. Calcola l'errore tipico per $N=100$ con $n=4$ e con $n=16$. Di quanto migliora quadruplicando i dati? Confrontalo con il miglioramento di una media.
 >>> soluzione
 **Con quattro.** $\tfrac{101\cdot 96}{24}=404$, radice $20{,}1$.
@@ -192,7 +192,7 @@ La varianza del massimo allargato è $\dfrac{(N+1)(N-n)}{n(n+2)}$. Calcola l'err
 **Il confronto.** L'errore si divide per $3{,}7$, quasi quattro. Quello di una media si divide per $\sqrt4=2$. Il massimo impara come $\tfrac1n$ perché il bordo di una popolazione si trova più in fretta del suo centro.
 :::
 
-::: esercizio La varianza del doppio della media [medio]
+::: esercizio Varianza del doppio della media [medio]
 Un numero estratto a caso fra $1$ e $N$ ha varianza $\tfrac{N^2-1}{12}$. Per estrazioni con ripetizione calcola la varianza di $2\bar X-1$ e l'errore tipico con $N=100$, $n=4$. Perché la tabella dice $28{,}4$, un po' meno?
 >>> soluzione
 **La varianza.** $4\cdot\tfrac{N^2-1}{12n}=\tfrac{N^2-1}{3n}$.
@@ -202,7 +202,7 @@ Un numero estratto a caso fra $1$ e $N$ ha varianza $\tfrac{N^2-1}{12}$. Per est
 **La differenza.** Senza ripetizione la varianza va moltiplicata per $\tfrac{N-n}{N-1}=\tfrac{96}{99}$: $\sqrt{\tfrac{101\cdot 96}{12}}\approx 28{,}4$. Chi è già passato non può ripassare, e ogni taxi nuovo porta un po' più d'informazione.
 :::
 
-::: esercizio Sbagliare di proposito [avanzato]
+::: esercizio Distorsione vantaggiosa [avanzato]
 Nel caso continuo, $X_1,\dots,X_n$ uniformi fra $0$ e $\theta$, il massimo $M$ ha $E(M)=\tfrac{n}{n+1}\theta$ ed $E(M^2)=\tfrac{n}{n+2}\theta^2$. Fra gli stimatori $cM$ trova quello con errore quadratico minimo. È centrato?
 >>> soluzione
 **L'errore.** $E((cM-\theta)^2)=\theta^2\left(\tfrac{c^2n}{n+2}-\tfrac{2cn}{n+1}+1\right)$.
@@ -216,21 +216,21 @@ Nel caso continuo, $X_1,\dots,X_n$ uniformi fra $0$ e $\theta$, il massimo $M$ h
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa è casuale
+::: domanda Casualità dello stimatore
 «Lo stimatore $\hat N$ è una variabile casuale.» Che cosa cambia a caso?
 (x) Il campione, e con lui il risultato della ricetta. | Un'altra ora di osservazione darebbe altri quattro numeri e un'altra stima.
 ( ) Il numero vero di taxi. | È fisso: lo ignoriamo, e resta lo stesso.
 ( ) La formula. | È decisa prima e resta uguale per ogni campione.
 :::
 
-::: domanda Perché allargare il massimo
+::: domanda Correzione del massimo campionario
 Perché il numero più grande visto sottostima quasi sempre il totale?
 ( ) Perché i taxi con numero alto sono di meno. | Ogni numero compare una volta sola, alto o basso che sia.
 (x) Uguaglia il totale soltanto se fra i pochi visti c'è proprio l'ultimo. | In tutti gli altri casi resta sotto, e mai sopra.
 ( ) Perché quattro dati sono pochi per calcolare un massimo. | Il massimo si calcola con qualunque numero di dati; la distorsione diminuisce al crescere di $n$ e resta negativa.
 :::
 
-::: domanda Due laboratori
+::: domanda Confronto fra laboratori
 Il laboratorio A è centrato con deviazione $3$. Il laboratorio B ha distorsione $1$ e deviazione $2$. Ti serve una misura sola. Quale scegli?
 ( ) A, perché è centrato. | Il suo errore tipico è $3$.
 (x) B. | $\sqrt{2^2+1^2}\approx 2{,}24$ è minore di $3$.

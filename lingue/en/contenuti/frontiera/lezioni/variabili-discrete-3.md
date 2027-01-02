@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The sticker album
+::: problema Coupon collector's problem
 Every packet of biscuits contains a sticker, chosen at random among six. How many packets must be bought, on average, to complete the set? Six is the minimum. Twelve? Twenty?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A hundred hats
+::: previsione Mean number of fixed points
 A hundred guests leave their hats at the entrance. On the way out the hats are returned completely at random. How many guests, on average, get their own?
 ( ) Almost zero.
 (x) One.
@@ -80,7 +80,7 @@ From $N$ objects, $K$ of them special, $n$ are drawn without replacement. The nu
 
 The mean is the same as that of the binomial with $p=\tfrac KN$: the indicators say so, since they ignore the dependence. The variance is smaller by the factor $\tfrac{N-n}{N-1}$, because every draw removes a possibility from the next ones. With $n=N$ everything is drawn, and the uncertainty disappears.
 
-::: approfondimento Counting the absent
+::: approfondimento Counting the absent elements
 Indicators also solve problems in which the object to count is an absence. How many different stickers do we have after $m$ packets? Each sticker is missing with probability $\left(\tfrac56\right)^m$, so on average we have $6\left(1-\left(\tfrac56\right)^m\right)$: with twelve packets about $5.3$. The same calculation says how many bird species have been seen after a certain number of sightings, how many different words a text contains, how many places of a table stay empty. Ecologists use it in reverse: from the number of species seen only once they estimate how many remain to be discovered.
 :::
 
@@ -94,7 +94,7 @@ Indicators also solve problems in which the object to count is an absence. How m
 
 ## Worked examples {#esempi}
 
-::: esempio Changes of face
+::: esempio Mean number of alternations
 A fair coin is tossed ten times. On average, how many times does the result change with respect to the previous toss?
 
 **The switches.** One for each pair of neighbouring tosses: there are nine.
@@ -104,7 +104,7 @@ A fair coin is tossed ten times. On average, how many times does the result chan
 **The mean.** $\tfrac92=4.5$. People who invent a “random” sequence usually put in six or seven, and give themselves away.
 :::
 
-::: esempio A pair at the Italian lottery
+::: esempio Probability of a two-number match
 On each wheel of the Italian lottery $5$ numbers are drawn from $90$. Whoever plays two numbers wins if both come up, and receives $250$ times the stake. How likely is it, and what does one euro return on average?
 
 **The distribution.** Hypergeometric: $\binom52$ winning pairs out of $\binom{90}{2}$. $\tfrac{10}{4005}=\tfrac1{400.5}$.
@@ -114,7 +114,7 @@ On each wheel of the Italian lottery $5$ numbers are drawn from $90$. Whoever pl
 **The comparison.** Roulette returns $0.97$. A large rare prize hides a loss better.
 :::
 
-::: esempio Inspecting a batch
+::: esempio Hypergeometric distribution for an inspection
 In a batch of $50$ parts $4$ are defective. Five are inspected. How likely is it to find none?
 
 **Exact.** $\dfrac{\binom{46}{5}}{\binom{50}{5}}=\dfrac{46\cdot45\cdot44\cdot43\cdot42}{50\cdot49\cdot48\cdot47\cdot46}\approx 0.647$.
@@ -153,21 +153,21 @@ An album of a hundred stickers takes more than five hundred packets on average. 
 
 ## Common mistakes {#errori}
 
-::: errore Looking for the distribution when the mean is enough
+::: errore Full distribution computed unnecessarily
 If the question asks only for a mean number, indicators avoid almost all the work. The full distribution is needed for questions such as “how likely is it to exceed twenty?”.
 :::
 
-::: errore Using indicators for the variance without the mixed terms
+::: errore Covariances omitted from the variance
 $\operatorname{Var}(N)=\sum\operatorname{Var}(I_i)$ holds for independent events. In the other cases we add the terms with the pairs, as in the calculation of the hats.
 :::
 
-::: errore Forgetting what is fixed
+::: errore Fixed quantity and random quantity
 “Ten tosses, how many heads?” and “how many tosses for ten heads?” look alike. In the first the number of trials is fixed, in the second the number of successes, and the distributions differ.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four situations [base]
+::: esercizio Recognition of four distributions [base]
 Name the distribution. (a) Telephone calls in an hour to a small office. (b) Aces in five cards from a pack of $52$. (c) Penalties scored out of eight, each with probability $0.75$. (d) Competitions entered until one is won.
 >>> soluzione
 **(a)** Poisson: many people, each with a small probability of calling.
@@ -177,7 +177,7 @@ Name the distribution. (a) Telephone calls in an hour to a small office. (b) Ace
 **(c)** Binomial with $n=8$, if the shots are independent. **(d)** Geometric, if the probability stays the same.
 :::
 
-::: esercizio Pairs of birthdays [base]
+::: esercizio Pairs with the same birthday [base]
 In a class of $30$ people, how many pairs on average celebrate on the same day?
 >>> soluzione
 **The switches.** One per pair: $\binom{30}{2}=435$, each on with probability $\tfrac1{365}$.
@@ -185,7 +185,7 @@ In a class of $30$ people, how many pairs on average celebrate on the same day?
 **The mean.** $\tfrac{435}{365}\approx 1.19$.
 :::
 
-::: esercizio How much disorder [medio]
+::: esercizio Mean number of inversions [medio]
 Ten numbered books are lined up at random. An inversion is a pair in which the larger number comes before the smaller. How many are there on average?
 >>> soluzione
 **The pairs.** $\binom{10}{2}=45$, and each is inverted with probability $\tfrac12$.
@@ -195,7 +195,7 @@ Ten numbered books are lined up at random. An inversion is a pair in which the l
 **The use.** It is the mean number of neighbour swaps that insertion sort makes: in general $\tfrac{n(n-1)}4$.
 :::
 
-::: esercizio Half an album [medio]
+::: esercizio Cost of half a collection [medio]
 An album has $100$ stickers. How many packets are needed on average to have $50$ different ones? And for the other $50$? Use $1+\tfrac12+\dots+\tfrac1{100}\approx 5.187$ and $1+\tfrac12+\dots+\tfrac1{50}\approx 4.499$.
 >>> soluzione
 **The first half.** The missing ones go from $100$ to $51$: $100\,(5.187-4.499)\approx 69$ packets.
@@ -205,7 +205,7 @@ An album has $100$ stickers. How many packets are needed on average to have $50$
 **The comparison.** More than six times as many for the same number of stickers.
 :::
 
-::: esercizio The maximum of a list [avanzato]
+::: esercizio Updates of the maximum in a list [avanzato]
 A program runs through a list of $n$ different numbers in random order and keeps the maximum found so far. How many times does it update it, on average, counting the first? Calculate the value for $n=1000$, knowing that $1+\tfrac12+\dots+\tfrac1{1000}\approx 7.485$.
 >>> soluzione
 **The switch.** At place $k$ there is an update if the number is the largest among the first $k$.
@@ -219,21 +219,21 @@ A program runs through a list of $n$ different numbers in random order and keeps
 
 ## Did you get it? {#domande}
 
-::: domanda Is independence needed?
+::: domanda Linearity without independence
 Does the formula $E(N)=\sum P(A_i)$ require the events to be independent?
 ( ) Yes, otherwise we count twice. | The risk of counting twice concerns the probability of the union; here we want precisely the number of events.
 (x) No, it always holds. | It comes from linearity, which has no assumptions.
 ( ) Only if they are disjoint. | If they were disjoint $N$ would be at most one.
 :::
 
-::: domanda Drawing without replacement
+::: domanda Draws without replacement
 From an urn with $10$ balls, $5$ white, five are drawn. Compared with drawing with replacement, the number of white balls has:
 ( ) The same mean and a larger variance. | Every white ball drawn makes the next one less likely, and this curbs the extremes.
 ( ) A smaller mean. | Every draw, taken alone, gives a white ball with probability $\tfrac12$.
 (x) The same mean and a smaller variance. | The factor is $\tfrac{N-n}{N-1}=\tfrac59$.
 :::
 
-::: domanda One more sticker
+::: domanda Waiting for the last sticker
 A single sticker out of six is missing. Ten useless packets have already been bought. How many more are needed on average?
 (x) Six. | The geometric wait has no memory.
 ( ) Fewer than six, because by now it must come up. | The packets ignore those already opened.

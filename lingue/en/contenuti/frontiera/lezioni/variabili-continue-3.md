@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The computer has only one die
+::: problema Generation of variables with a given distribution
 A computer produces random numbers uniform between zero and one, and nothing else. A traffic simulator needs exponential waits, a video game normal heights, a physicist directions in space. How are they obtained from that single source?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The square of a random number
+::: previsione Distribution of the square of a uniform variable
 $U$ is uniform between $0$ and $1$. How likely is $U^2$ to be less than $0.25$?
 ( ) $0.25$, because $U^2$ too lies between $0$ and $1$.
 (x) $0.5$.
@@ -79,7 +79,7 @@ $$\parte{x}{x}=F^{-1}(\parte{u}{u})=-\parte{m}{m}\,\ln(1-\parte{u}{u})$$
 
 The “random” numbers of the computer come in fact from a deterministic formula: starting from an initial value, the seed, each number is obtained from the previous one. The same seed gives back the same sequence, and this makes it possible to repeat an experiment and to look for a mistake. For simulations and games it is enough that the sequence passes many statistical tests. Cryptographic keys need more: whoever observes some numbers must be unable to predict the next ones, and different generators are used.
 
-::: approfondimento Two normals from a circle
+::: approfondimento Box-Muller method
 The normal cumulative function has no simple inverse, and in 1958 George Box and Mervin Muller found a shortcut. Two independent normals, seen as coordinates of a point of the plane, have a density that depends only on the distance from the centre. The direction is therefore uniform, and the square of the distance is exponential with mean $2$. From two uniform numbers we build the distance, $\sqrt{-2\ln(1-U_1)}$, and the angle, $2\pi U_2$; going back to Cartesian coordinates we obtain two independent standard normals. It is one of the cases in which the problem in two dimensions is easier than the one in one. The laboratory of joint variables draws its clouds in this way.
 :::
 
@@ -93,7 +93,7 @@ The normal cumulative function has no simple inverse, and in 1958 George Box and
 
 ## Worked examples {#esempi}
 
-::: esempio The density of the square
+::: esempio Density of $U^2$
 $U$ is uniform between $0$ and $1$ and $Y=U^2$. Find the density and mean of $Y$.
 
 **The cumulative function.** $P(U^2\le y)=P(U\le\sqrt y)=\sqrt y$.
@@ -103,7 +103,7 @@ $U$ is uniform between $0$ and $1$ and $Y=U^2$. Find the density and mean of $Y$
 **The mean.** Without going through the density: $E(U^2)=\int_0^1u^2du=\tfrac13$. For a mean it is enough to integrate $g(u)$ with the starting density.
 :::
 
-::: esempio Mean speed, mean time
+::: esempio Mean time at random speed
 A route of $120$ km is covered at a speed uniform between $60$ and $120$ km per hour. How long does the trip take on average?
 
 **The temptation.** Mean speed $90$, time $\tfrac{120}{90}\approx 1.33$ hours.
@@ -113,7 +113,7 @@ A route of $120$ km is covered at a speed uniform between $60$ and $120$ km per 
 **The reading.** Three minutes more: the slow trips weigh more than the fast ones recover. For a curved function the mean of the function and the function of the mean are different.
 :::
 
-::: esempio Random points in a circle
+::: esempio Uniform points in a disc
 We want uniform points in a circle of radius $1$. How is the distance from the centre generated?
 
 **The cumulative function.** In proportion to the area, $F(r)=r^2$.
@@ -149,25 +149,25 @@ We use $1-U$ instead of $U$ because many generators can return zero, and the log
 
 ## Common mistakes {#errori}
 
-::: errore Transforming only the argument
+::: errore Omitted transformation factor
 Substituting $x=g^{-1}(y)$ into $f_X$ and leaving out $\left|\tfrac{dx}{dy}\right|$ gives a curve whose area differs from one. The area is the quickest check.
 :::
 
-::: errore Swapping the mean with the function
+::: errore Exchange of mean and function
 $E(g(X))=g(E(X))$ holds for linear functions. For the reciprocal, the square, the logarithm the difference can be large.
 :::
 
-::: errore Forgetting a branch
+::: errore Omitted branch in a transformation
 With $Y=X^2$ and $X$ also negative, $P(Y\le y)=P(-\sqrt y\le X\le\sqrt y)$. The two branches both contribute to the density.
 :::
 
-::: errore Reusing the same number twice
+::: errore Reuse of the same random number
 The distance and angle of a random point need two different numbers. With the same $U$ for both, the points line up on a spiral.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two recipes [base]
+::: esercizio Transformations of a uniform variable [base]
 From $U$ uniform between $0$ and $1$ build a number uniform between $5$ and $8$ and an event of probability $0.35$. What do they give for $U=0.2$?
 >>> soluzione
 **The number.** $5+3U$, which for $U=0.2$ is $5.6$.
@@ -175,7 +175,7 @@ From $U$ uniform between $0$ and $1$ build a number uniform between $5$ and $8$ 
 **The event.** $U<0.35$: with $0.2$ it happens.
 :::
 
-::: esercizio Reading the cumulative function in reverse [base]
+::: esercizio Inversion method [base]
 $X$ has cumulative function $F(x)=\tfrac{x^2}{16}$ between $0$ and $4$. Write the recipe for generating it and the value obtained from $U=0.25$.
 >>> soluzione
 **The inverse.** $u=\tfrac{x^2}{16}$ gives $x=4\sqrt u$.
@@ -183,7 +183,7 @@ $X$ has cumulative function $F(x)=\tfrac{x^2}{16}$ between $0$ and $4$. Write th
 **The value.** $4\cdot 0.5=2$, the point below which a quarter of the area lies.
 :::
 
-::: esercizio The logarithm [medio]
+::: esercizio Exponential of an exponential variable [medio]
 $X$ is exponential with rate $1$. Find the density of $Y=e^X$. Does its expected value exist?
 >>> soluzione
 **The tail.** For $y\ge 1$, $P(Y>y)=P(X>\ln y)=e^{-\ln y}=\tfrac1y$.
@@ -193,7 +193,7 @@ $X$ is exponential with rate $1$. Find the density of $Y=e^X$. Does its expected
 **The mean.** $\int_1^\infty y\cdot\tfrac1{y^2}dy=\int_1^\infty\tfrac{dy}y$ diverges: there is no expected value. The exponential of an ordinary wait already produces a heavy tail.
 :::
 
-::: esercizio The square of a normal [medio]
+::: esercizio Chi-squared distribution with one degree of freedom [medio]
 $Z$ is standard normal and $Y=Z^2$. Calculate $P(Y\le 1)$, $P(Y\le 4)$ and $E(Y)$.
 >>> soluzione
 **The probabilities.** $P(-1\le Z\le 1)\approx 0.683$ and $P(-2\le Z\le 2)\approx 0.954$.
@@ -203,7 +203,7 @@ $Z$ is standard normal and $Y=Z^2$. Calculate $P(Y\le 1)$, $P(Y\le 4)$ and $E(Y)
 **The name.** It is the chi-square distribution with one degree of freedom, widely used in statistical tests.
 :::
 
-::: esercizio Generating by trial [avanzato]
+::: esercizio Rejection method [avanzato]
 We want the density $f(x)=6x(1-x)$ between $0$ and $1$, which is at most $\tfrac32$. We draw $x$ uniform between $0$ and $1$ and a height $h$ uniform between $0$ and $\tfrac32$; if $h\le f(x)$ we keep $x$, otherwise we start again. Why does it work? How many attempts are needed on average?
 >>> soluzione
 **The picture.** $(x,h)$ is a random point in a rectangle of area $\tfrac32$, and we keep the points under the curve.
@@ -217,21 +217,21 @@ We want the density $f(x)=6x(1-x)$ between $0$ and $1$, which is at most $\tfrac
 
 ## Did you get it? {#domande}
 
-::: domanda Changing units
+::: domanda Density after a change of units
 $X$ in metres has density $f$. In centimetres, $Y=100X$, the density at $y$ is:
 ( ) $f\!\left(\tfrac y{100}\right)$. | The factor is missing: the area would become $100$.
 ( ) $100\,f(100y)$. | This is the opposite change, from centimetres to metres.
 (x) $\tfrac1{100}f\!\left(\tfrac y{100}\right)$. | The stretch is a hundred times longer, the height a hundred times lower.
 :::
 
-::: domanda From uniform to exponential
+::: domanda Values that generate long waits
 Applying $-m\ln(1-U)$, from which values of $U$ do the longest waits come?
 (x) From the values near $1$. | There $1-U$ is tiny and the logarithm very negative.
 ( ) From the values near $0$. | With $U=0$ the wait is zero.
 ( ) From all of them equally. | The function is increasing: every larger $U$ gives a longer wait.
 :::
 
-::: domanda Mean of a reciprocal
+::: domanda Jensen's inequality for the reciprocal
 $X$ is positive and varies. Compared with $\tfrac1{E(X)}$, the value of $E\!\left(\tfrac1X\right)$ is:
 ( ) Equal. | This holds only if $X$ is constant.
 (x) Greater. | The curve $\tfrac1x$ is convex: the small values of $X$ raise the mean more than the large ones lower it.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The spinning wheel
+::: problema Indefinite waiting for a program
 A program has been working for ten minutes and a little wheel spins on the screen. Is it slow, or is it stuck in an endless loop? Another program would be handy, a **judge**, which reads the text of the first and its data and answers in a finite time: "it will halt" or "it will run for ever". Nobody has ever written it. Are the ideas missing, or is the possibility missing?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The cautious judge
+::: previsione Decider with a step limit
 A programmer proposes this judge: run the program for a billion steps; if it has halted answer "it halts", otherwise "it runs for ever". What is wrong?
 ( ) Nothing: a billion steps are always enough.
 ( ) It can be wrong when it answers "it halts".
@@ -76,7 +76,7 @@ There is nothing strange about giving a program its own text. A compiler can com
 
 **What the theorem leaves possible.** For very many programs we can prove that they halt, or that they run. The theorem excludes a **single and automatic** method that succeeds with all of them. $H$ too has a sentry: the [universal machine](unit:macchine-di-turing-3), which runs and waits.
 
-::: approfondimento A letter to Doctor Turing
+::: approfondimento Christopher Strachey and halting
 In $1965$ Christopher Strachey, a pioneer of programming languages, sent a journal a letter half a page long. He told how, in $1953$, Turing had explained to him in person, in a railway carriage, why the judge is impossible, more or less with the three lines of the program $D$. Strachey, who was already writing programs to play draughts, had reconstructed them from memory. The expression "halting problem" is instead absent from Turing's writings, which in $1936$ spoke of machines that print for ever: it came into use in the nineteen-fifties.
 :::
 
@@ -99,7 +99,7 @@ The proof is **constructive**: whoever brings you a judge also gives you, in thr
 
 ## Worked examples {#esempi}
 
-::: esempio A halt that is worth a theorem
+::: esempio Halting and Goldbach's conjecture
 The program looks, among the even numbers $4,6,8,\dots$, for one that is **not** the sum of two primes, and halts when it finds it.
 
 **What it means if it halts.** It has found a counterexample to the Goldbach conjecture, proposed in $1742$.
@@ -141,21 +141,21 @@ The scheme works with any judge, even with one a million lines long written tomo
 
 ## Common mistakes {#errori}
 
-::: errore "Nobody knows whether a program halts"
+::: errore Undecidability extended to the single program
 For `print(1)` we all know. The theorem speaks of **one** method for **all** programs. For a given program there may be a proof, and often there is.
 :::
 
-::: errore Blaming finite memory
+::: errore Undecidability attributed to finite memory
 A real computer has a finite quantity of states, and in principle one could see whether it repeats one. With $8$ billion bytes the states are $2^{64\,000\,000\,000}$: a method that waits for their repetition is as useless as an impossible one.
 :::
 
-::: errore Correcting the judge on the wrong case
+::: errore Correction of the decider on a single case
 We can add to the judge "if they give you $d$, answer the opposite". Now it is **another** judge, with another contrarian, built with the same scheme.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Judging three programs [base]
+::: esercizio Halting of three programs [base]
 For which integers $n\ge0$ do these halt: (a) `while n != 0: n = n - 2`; (b) `while n > 0: n = n - 2`; (c) `while n > 0: n = n + 1`? And for negative $n$?
 >>> soluzione
 **(a)** With even $n$ it reaches zero and halts. With odd $n$ it passes from $1$ to $-1$ and goes down for ever. With negative $n$ it always runs.
@@ -165,7 +165,7 @@ For which integers $n\ge0$ do these halt: (a) `while n != 0: n = n - 2`; (b) `wh
 **(c)** It halts only if at the start $n\le0$.
 :::
 
-::: esercizio The judge with the threshold [base]
+::: esercizio Counterexample to a threshold decider [base]
 For the judge that runs a thousand steps and then gives up, write a program of a few lines on which it is wrong. Which of the two answers is reliable?
 >>> soluzione
 **The program.** It counts up to two thousand and halts: `i = 0`, then `while i < 2000: i = i + 1`.
@@ -173,7 +173,7 @@ For the judge that runs a thousand steps and then gives up, write a program of a
 **The reliable answer.** "It halts", because it has seen it happen. The other only means "not yet".
 :::
 
-::: esercizio A single input [medio]
+::: esercizio Halting on empty input [medio]
 Perhaps the trouble comes from being able to choose the input. Prove that even deciding whether a program **without data** halts is impossible, by showing that a judge for this case would give a judge for $H$.
 >>> soluzione
 **The transformation.** Given $P$ and $x$, we write the program $P_x$: "put $x$ in a variable, then do what $P$ would do on that variable". It is a text that is built at once, without running anything.
@@ -183,7 +183,7 @@ Perhaps the trouble comes from being able to choose the input. Prove that even d
 **The conclusion.** A judge for programs without data, applied to $P_x$, would decide $H$. Impossible. The transport of an impossibility from one problem to another is called [reduction](unit:indecidibilita-e-riduzioni-3).
 :::
 
-::: esercizio A language that always halts [medio]
+::: esercizio Languages with guaranteed termination [medio]
 In a language L the loops have the form "repeat $n$ times", with $n$ calculated before entering and untouchable inside, and recursion is forbidden. Prove that every program halts. What is lost?
 >>> soluzione
 **They halt.** Induction on how many loops lie one inside another. Without loops a program is a finite row of instructions. A loop repeats a finite number of times a body that, by induction, halts.
@@ -193,7 +193,7 @@ In a language L the loops have the form "repeat $n$ times", with $n$ calculated 
 **The price.** Some computable functions stay out. For example "run program number $n$ of L on the input $n$ and add $1$": if it were a program of L, number $k$, on its own number it would give $L_k(k)+1=L_k(k)$. A language in which everything halts cannot contain its own interpreter.
 :::
 
-::: esercizio The judge that can say "I don't know" [avanzato]
+::: esercizio Partial deciders [avanzato]
 A cautious judge $G'$ always halts and answers "halts", "runs" or "I don't know", and when it says "halts" or "runs" it is right. Prove that a program on which it answers "I don't know" can be **built**, and that this program in reality runs or halts, as you choose.
 >>> soluzione
 **The contrarian.** $D(x)$: if $G'(x,x)$ says "halts" run for ever; if it says "runs" halt; if it says "I don't know" do what we want, for example halt.
@@ -205,21 +205,21 @@ A cautious judge $G'$ always halts and answers "halts", "runs" or "I don't know"
 
 ## Did you get it? {#domande}
 
-::: domanda What the theorem says
+::: domanda Correct statement of the theorem
 Which sentence sums up Turing's theorem on halting?
 ( ) For every program it is impossible to know whether it halts. | For very many it is easily proved.
 (x) No program answers always, and always correctly, the question "does P halt on x?". | On some case every program is wrong or silent.
 ( ) Today's computers are too slow to answer. | Speed has nothing to do with the proof.
 :::
 
-::: domanda The role of its own text
+::: domanda Self-reference in the proof
 Why does $D$ receive its own text in the proof?
 ( ) Because a program can read only itself. | It can receive any datum.
 ( ) Because otherwise $D$ would not halt. | $D$ can be run on any text.
 (x) Because in this way the judge's prediction concerns precisely the program that contradicts it. | $G(d,d)$ speaks of $D$ on $d$, and $D$ on $d$ does the opposite.
 :::
 
-::: domanda The judge that runs
+::: domanda Limit of simulation
 A judge runs $P$ and answers "it halts" as soon as $P$ halts. Why is it only a sentry?
 (x) Because when $P$ runs for ever it waits for ever too. | The "no" never arrives.
 ( ) Because it may answer "it halts" by mistake. | When it answers it has seen the halt.

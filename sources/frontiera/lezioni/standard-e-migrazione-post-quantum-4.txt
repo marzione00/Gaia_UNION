@@ -1,0 +1,314 @@
+unit: standard-e-migrazione-post-quantum-4
+titolo: Scambi ibridi e piano di migrazione ¦ Hybrid exchanges and migration plan
+sottotitolo: Due segreti di origine diversa in una chiave sola, il loro peso sulla rete, e l'ordine in cui cambiare ¦ Two secrets of different origin in a single key, their weight on the network, and the order in which to change
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Scelta fra un sistema vecchio e uno giovane ¦ Choice between an old system and a young one
+Le curve ellittiche hanno quarant'anni di esami alle spalle, e cadranno con la [macchina quantistica](unit:standard-e-migrazione-post-quantum-1). ML-KEM resiste a quella macchina, per quanto si sa, e ha pochi anni di vita. Nel luglio del $2022$ un altro candidato dello stesso concorso, SIKE, fu infranto in un'ora su un calcolatore qualunque, dopo undici anni di studi favorevoli. Ada deve scegliere oggi la serratura per dati da custodire vent'anni. Quale?
+@ Elliptic curves have forty years of examinations behind them, and will fall to the [quantum machine](unit:standard-e-migrazione-post-quantum-1). ML-KEM resists that machine, as far as is known, and is only a few years old. In July $2022$ another candidate of the same competition, SIKE, was broken in an hour on an ordinary computer, after eleven years of favourable studies. Ada must choose today the lock for data to be kept for twenty years. Which one?
+:::
+Tutte e due. Si fanno due scambi, si ricavano due segreti e si mescolano in una chiave sola. Chi vuole la chiave deve infrangerli **entrambi**. È la forma che ha preso la navigazione in rete, e resta da vedere quanto costa.
+@ Both. Two exchanges are made, two secrets are obtained and mixed into a single key. Whoever wants the key must break them **both**. It is the form that web browsing has taken, and it remains to be seen how much it costs.
+
+# idea
+::: idea Due corde di fabbriche diverse ¦ Two ropes from different makers
+Un alpinista si lega a due corde. Una è di un tipo collaudato da generazioni, e si sa che cede al gelo. L'altra è di una fibra nuova, che al gelo resiste, e che nessuno ha ancora visto invecchiare. Le due corde passano per ancoraggi diversi. Finché una delle due tiene, l'alpinista resta appeso. Il rischio di cadere è il rischio che cedano insieme, per ragioni che nulla hanno in comune.
+@ A climber ties on to two ropes. One is of a type tested by generations, and is known to give way in frost. The other is made of a new fibre, which resists frost, and which nobody has yet seen grow old. The two ropes pass through different anchors. As long as one of the two holds, the climber stays hanging. The risk of falling is the risk that they give way together, for reasons that have nothing in common.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una corda che si sfilaccia si vede, e si torna a valle. Una serratura infranta tace, e chi la usa continua.
+@ A fraying rope can be seen, and one goes back down. A broken lock is silent, and whoever uses it carries on.
+- Due corde legate allo stesso moschettone valgono un moschettone. Il punto in cui i due segreti si uniscono va costruito con la stessa cura.
+@ Two ropes tied to the same carabiner are worth one carabiner. The point where the two secrets join must be built with the same care.
+
+# esperimento
+Il laboratorio pesa una **stretta di mano**, cioè i messaggi con cui un programma e un servizio si accordano prima di scambiarsi dati. Ogni casella è un pacchetto di rete. Le caselle gialle superano la quantità che il servizio può spedire prima di ricevere una conferma.
+@ The laboratory weighs a **handshake**, that is the messages with which a program and a service agree before exchanging data. Every box is a network packet. The yellow boxes exceed the quantity that the service can send before receiving a confirmation.
+::: previsione Ritardo di uno scambio ibrido ¦ Delay of a hybrid exchange
+Lo scambio ibrido aggiunge $2272$ byte a una stretta di mano. Su una linea da $10$ megabit al secondo, con $80$ millisecondi fra andata e ritorno, di quanto si allunga l'apertura di una pagina?
+@ The hybrid exchange adds $2272$ bytes to a handshake. On a line of $10$ megabits per second, with $80$ milliseconds there and back, by how much does the opening of a page lengthen?
+( ) Di $80$ millisecondi: serve un viaggio in più.
+@ By $80$ milliseconds: an extra journey is needed.
+( ) Raddoppia.
+@ It doubles.
+(x) Di circa due millisecondi.
+@ By about two milliseconds.
+( ) Di circa mezzo secondo.
+@ By about half a second.
+>>> esito
+$2272\cdot8$ bit a $10$ megabit al secondo sono $1{,}8$ millisecondi. Tutto entra nel primo invio, e i viaggi restano gli stessi. Lo scambio di chiavi è la parte facile della migrazione; il peso vero sta nelle firme.
+@ $2272\cdot8$ bits at $10$ megabits per second are $1.8$ milliseconds. Everything fits in the first sending, and the journeys stay the same. The key exchange is the easy part of the migration; the real weight lies in the signatures.
+:::
+::: laboratorio migrazione
+{"vista":"misto","viaggio":80,"scelte":[{"nome":"⟦oggi, prima del passaggio¦today, before the change⟧","scambio":"X25519","firma":"ECDSA P-256"},{"nome":"⟦scambio ibrido¦hybrid exchange⟧","scambio":"X25519MLKEM768","firma":"ECDSA P-256"},{"nome":"⟦scambio ibrido e firme nuove¦hybrid exchange and new signatures⟧","scambio":"X25519MLKEM768","firma":"ML-DSA-44"}]}
+---
+Passa dalla prima situazione alla seconda e guarda le due luci: che cosa diventa verde, e che cosa resta rosso? Poi cambia le firme: quante caselle gialle compaiono, e quanto cresce l'attesa? Prova infine SLH-DSA.
+@ Go from the first situation to the second and look at the two lights: what turns green, and what stays red? Then change the signatures: how many yellow boxes appear, and how much does the wait grow? Finally try SLH-DSA.
+:::
+Con ML-DSA-44 i byte del servizio diventano $16\,844$ e superano il primo invio, di $14\,600$: il servizio si ferma ad aspettare, e l'attesa passa da $80$ a $160$ millisecondi.
+@ With ML-DSA-44 the bytes of the service become $16\,844$ and exceed the first sending, of $14\,600$: the service stops to wait, and the delay goes from $80$ to $160$ milliseconds.
+
+# formalismo
+::: definizione Scambio ibrido ¦ Hybrid exchange
+Si eseguono due scambi di chiavi indipendenti, che danno i segreti $K_1$ e $K_2$, e si ricava la chiave di lavoro
+@ Two independent key exchanges are performed, which give the secrets $K_1$ and $K_2$, and the working key is derived
+= $$K=H(K_1\,\Vert\,K_2\,\Vert\,\text{⟦messaggi scambiati¦messages exchanged⟧}),$$
+dove $H$ è una funzione d'impronta e $\Vert$ significa «di seguito».
+@ where $H$ is a hash function and $\Vert$ means "followed by".
+:::
+::: legge Sicurezza di uno scambio ibrido ¦ Security of a hybrid exchange
+Se almeno uno dei due scambi è sicuro, e $H$ si comporta come una funzione scelta a sorte, allora $K$ è indistinguibile da una chiave casuale.
+@ If at least one of the two exchanges is secure, and $H$ behaves like a function chosen by lot, then $K$ is indistinguishable from a random key.
+:::
+::: lettura Combinazione di due segreti ¦ Combination of two secrets
+{{fig:duesegretiunachiave}}
+---
+$$\parte{c}{K}=H(\parte{k}{K_{\text{ML-KEM}}}\,\Vert\,\parte{x}{K_{\text{X25519}}}\,\Vert\,\dots)$$
+[x] $K_{\text{X25519}}$ : solido contro le macchine ordinarie, perduto con quella quantistica
+@ solid against ordinary machines, lost with the quantum one
+[k] $K_{\text{ML-KEM}}$ : pensato per resistere a entrambe, e giovane
+@ designed to resist both, and young
+[c] $K$ : richiede di conoscere tutti e due i segreti
+@ requires knowing both secrets
+:::
+Nella navigazione in rete il gruppo si chiama **X25519MLKEM768**. Il programma spedisce $1184+32=1216$ byte, il servizio risponde con $1088+32=1120$. Nell'agosto del $2026$ è diventato una norma tecnica della rete, l'RFC $10024$, quando i programmi più diffusi lo usavano già da tempo.
+@ In web browsing the group is called **X25519MLKEM768**. The program sends $1184+32=1216$ bytes, the service answers with $1088+32=1120$. In August $2026$ it became a technical standard of the network, RFC $10024$, when the most widespread programs had already been using it for some time.
+**Le firme pesano di più.** Una stretta di mano contiene un solo scambio di chiavi, e di solito cinque firme e due chiavi pubbliche: quelle dei certificati, quelle dei registri che li sorvegliano, e quella che il servizio fa sul momento. Il conto è del laboratorio, che aggiunge una parte fissa di $250$ e $1000$ byte:
+@ **The signatures weigh more.** A handshake contains a single key exchange, and usually five signatures and two public keys: those of the certificates, those of the logs that watch over them, and the one the service makes on the spot. The count is the laboratory's, which adds a fixed part of $250$ and $1000$ bytes:
+= | ⟦Scambio¦Exchange⟧ | ⟦Firme¦Signatures⟧ | ⟦Byte dal servizio¦Bytes from the service⟧ | ⟦Viaggi¦Journeys⟧ |
+= |---|---|---|---|
+= | X25519 | ECDSA P-256 | $1480$ | $1$ |
+= | X25519MLKEM768 | ECDSA P-256 | $2568$ | $1$ |
+= | X25519MLKEM768 | ML-DSA-44 | $16\,844$ | $2$ |
+= | X25519MLKEM768 | SLH-DSA-128s | $41\,464$ | $2$ |
+::: legge Soglia del primo invio ¦ Threshold of the first sending
+All'inizio di un collegamento un servizio può spedire circa dieci pacchetti, $14\,600$ byte, prima di ricevere una conferma. Oltre quella soglia l'attesa cresce di un intero viaggio di andata e ritorno.
+@ At the beginning of a connection a service can send about ten packets, $14\,600$ bytes, before receiving a confirmation. Beyond that threshold the wait grows by a whole journey there and back.
+:::
+Per questo le firme si migrano dopo, e si studiano modi per spedirne meno: un [albero di Merkle](unit:standard-e-migrazione-post-quantum-3) che riassuma molti certificati in una radice sola, o certificati già noti al programma.
+@ This is why signatures are migrated later, and ways of sending fewer of them are being studied: a [Merkle tree](unit:standard-e-migrazione-post-quantum-3) that summarises many certificates in a single root, or certificates already known to the program.
+::: metodo Piano di migrazione ¦ Migration plan
+1. **Inventario.** Si elencano programmi, apparecchi e contratti che usano RSA o curve ellittiche, comprese le librerie nascoste in altri prodotti.
+@ 1. **Inventory.** List the programs, devices and contracts that use RSA or elliptic curves, including the libraries hidden in other products.
+2. **Priorità.** Si ordinano secondo la [durata del segreto e il tempo di sostituzione](unit:standard-e-migrazione-post-quantum-1).
+@ 2. **Priorities.** Sort them by [duration of the secret and time of replacement](unit:standard-e-migrazione-post-quantum-1).
+3. **Scambi di chiavi.** Si attiva la forma ibrida dove programmi e servizi la offrono già: spesso basta un aggiornamento.
+@ 3. **Key exchanges.** Activate the hybrid form where programs and services already offer it: often an update is enough.
+4. **Firme longeve.** Programmi di avvio, documenti d'archivio, radici di fiducia.
+@ 4. **Long-lived signatures.** Start-up programs, archive documents, roots of trust.
+5. **Firme ordinarie.** Certificati e autenticazione, quando i formati nuovi sono disponibili.
+@ 5. **Ordinary signatures.** Certificates and authentication, when the new formats are available.
+6. **Ritiro.** Si spengono i sistemi vecchi, e si verifica che nessuno li accetti ancora per ripiego.
+@ 6. **Retirement.** Switch off the old systems, and check that nobody still accepts them as a fallback.
+:::
+::: definizione Agilità crittografica ¦ Cryptographic agility
+Un sistema è **agile** quando l'algoritmo si può sostituire senza riscrivere il resto: il nome dell'algoritmo viaggia con i dati, i formati ammettono lunghezze diverse, la scelta sta in un punto solo.
+@ A system is **agile** when the algorithm can be replaced without rewriting the rest: the name of the algorithm travels with the data, the formats allow different lengths, the choice sits in a single place.
+:::
+Oggi si prepara la migrazione presente, e anche la prossima.
+@ Today one prepares the present migration, and also the next one.
+::: approfondimento Caduta di SIKE ¦ Fall of SIKE
+SIKE proteggeva le chiavi con percorsi fra curve ellittiche. Aveva le chiavi più corte del concorso, ed era arrivato fra i finalisti di riserva. Wouter Castryck e Thomas Decru usarono un teorema di geometria del $1997$ e lo aprirono con un solo processore. Tre anni prima due grandi aziende della rete lo avevano provato con milioni di utenti, in forma **ibrida** con una curva ordinaria: il giorno dell'annuncio nessuna di quelle conversazioni risultò leggibile. L'episodio spiega perché l'agenzia francese e quella tedesca raccomandino la forma ibrida. Altre, come quella statunitense per le reti di sicurezza nazionale, la ritengono facoltativa, perché due sistemi sono anche due programmi in cui sbagliare.
+@ SIKE protected keys with paths between elliptic curves. It had the shortest keys of the competition, and had reached the reserve finalists. Wouter Castryck and Thomas Decru used a theorem of geometry of $1997$ and opened it with a single processor. Three years earlier two large network companies had tried it with millions of users, in **hybrid** form with an ordinary curve: on the day of the announcement none of those conversations turned out to be readable. The episode explains why the French and the German agencies recommend the hybrid form. Others, like the United States one for national security networks, consider it optional, because two systems are also two programs in which to make mistakes.
+:::
+
+# dimostrazione
+**Con la somma.** Prendiamo la combinazione più semplice, $K=K_1\oplus K_2$, e supponiamo che chi attacca conosca $K_1$. Se $K_2$ è uniforme e ignoto, $K$ è il risultato di un [cifrario a uso unico](unit:distribuzione-di-chiavi-bb84-1) con chiave $K_2$: uniforme anch'esso, qualunque sia $K_1$. I ruoli sono simmetrici. $\square$
+@ **With the sum.** Take the simplest combination, $K=K_1\oplus K_2$, and suppose the attacker knows $K_1$. If $K_2$ is uniform and unknown, $K$ is the result of a [one-time pad](unit:distribuzione-di-chiavi-bb84-1) with key $K_2$: uniform too, whatever $K_1$ is. The roles are symmetric. $\square$
+**Perché si usa l'impronta.** La somma protegge da chi ascolta. Chi può anche **modificare** i messaggi altera quello dello scambio infranto, e osserva come cambia $K$: con la somma cambia in modo prevedibile. Con $K=H(K_1\Vert K_2\Vert\text{messaggi})$ ogni modifica, anche di un bit, dà una chiave senza relazione con la precedente. Se $H$ è una funzione a sorte, chi ignora $K_2$ non ha mai chiesto il suo valore in quel punto, e $K$ gli appare casuale. $\square$
+@ **Why the hash is used.** The sum protects from whoever listens. Whoever can also **alter** the messages modifies that of the broken exchange, and observes how $K$ changes: with the sum it changes predictably. With $K=H(K_1\Vert K_2\Vert\text{messages})$ every change, even of one bit, gives a key unrelated to the previous one. If $H$ is a random function, whoever does not know $K_2$ has never asked for its value at that point, and $K$ appears random to them. $\square$
+
+# esempi
+::: esempio Dimensioni dello scambio ibrido ¦ Size of the hybrid exchange
+Ricava i byte delle due parti di X25519MLKEM768 dalle [misure di ML-KEM](unit:crittografia-su-reticoli-4). Quanti pacchetti da $1460$ byte occupa il primo messaggio del programma, che ne contiene altri $250$?
+@ Derive the bytes of the two parts of X25519MLKEM768 from the [sizes of ML-KEM](unit:crittografia-su-reticoli-4). How many packets of $1460$ bytes does the first message of the program take, which contains another $250$?
+**Le parti.** Chiave pubblica e punto della curva: $1184+32=1216$. Messaggio cifrato e punto: $1088+32=1120$.
+@ **The parts.** Public key and point of the curve: $1184+32=1216$. Ciphertext and point: $1088+32=1120$.
+**I pacchetti.** $250+1216=1466$: due, per sei byte. Alcuni apparecchi di rete, abituati a un primo messaggio in un pacchetto solo, all'inizio interrompevano il collegamento.
+@ **The packets.** $250+1216=1466$: two, by six bytes. Some network devices, used to a first message in a single packet, at first broke the connection.
+:::
+::: esempio Firme e viaggi ¦ Signatures and journeys
+Con ML-DSA-44 chiave e firma occupano $1312$ e $2420$ byte. Conta i byte del servizio e i viaggi.
+@ With ML-DSA-44 key and signature take $1312$ and $2420$ bytes. Count the bytes of the service and the journeys.
+**I byte.** $1000+1120+2\cdot1312+5\cdot2420=16\,844$.
+@ **The bytes.** $1000+1120+2\cdot1312+5\cdot2420=16\,844$.
+**I viaggi.** $16\,844>14\,600$: due. Su una rete mobile da $80$ millisecondi l'attesa raddoppia.
+@ **The journeys.** $16\,844>14\,600$: two. On a mobile network of $80$ milliseconds the wait doubles.
+:::
+::: esempio Piano per uno studio medico ¦ Plan for a medical practice
+Uno studio ha un sito per prenotare, un archivio di cartelle presso un fornitore, la posta elettronica, tessere per aprire le porte. In quale ordine interviene?
+@ A practice has a booking website, an archive of records with a provider, e-mail, cards for opening the doors. In which order does it act?
+**Primo.** Il collegamento con l'archivio: segreti di trent'anni. Si chiede al fornitore lo scambio ibrido, per iscritto.
+@ **First.** The link with the archive: secrets of thirty years. The provider is asked for the hybrid exchange, in writing.
+**Secondo.** Posta e sito: di solito un aggiornamento dei programmi.
+@ **Second.** Mail and website: usually an update of the programs.
+**Ultimo.** Le tessere: firme verificate sul momento, da cambiare alla prossima sostituzione.
+@ **Last.** The cards: signatures verified on the spot, to be changed at the next replacement.
+:::
+```python Chiave combinata e peso delle strette di mano ¦ Combined key and weight of the handshakes
+from hashlib import sha256
+from math import ceil
+
+def ⟦combina¦combine⟧(k1, k2, ⟦messaggi¦messages⟧):
+    return sha256(k1 + k2 + ⟦messaggi¦messages⟧).hexdigest()[:24]
+
+⟦curva¦curve⟧, ⟦reticolo¦lattice⟧, ⟦detti¦said⟧ = b"\x11" * 32, b"\x22" * 32, b"⟦ciao¦hello⟧"
+print("⟦chiave¦key⟧                       ", ⟦combina¦combine⟧(⟦reticolo¦lattice⟧, ⟦curva¦curve⟧, ⟦detti¦said⟧))
+print("⟦un bit diverso nel primo segreto  ¦one bit different in first secret ⟧", ⟦combina¦combine⟧(b"\x23" + ⟦reticolo¦lattice⟧[1:], ⟦curva¦curve⟧, ⟦detti¦said⟧)[:24])
+print("⟦un messaggio ritoccato            ¦a retouched message               ⟧", ⟦combina¦combine⟧(⟦reticolo¦lattice⟧, ⟦curva¦curve⟧, ⟦detti¦said⟧ + b"!")[:24])
+
+⟦scambi¦exchanges⟧ = {"X25519": (32, 32), "X25519MLKEM768": (1216, 1120), "SecP384r1MLKEM1024": (1665, 1665)}
+⟦firme¦signatures⟧ = {"ECDSA P-256": (64, 64), "ML-DSA-44": (1312, 2420), "ML-DSA-65": (1952, 3309), "SLH-DSA-128s": (32, 7856)}
+print(f"\n{'⟦scambio¦exchange⟧':20}{'⟦firma¦signature⟧':14}{'⟦cliente¦client⟧':>8}{'⟦servizio¦service⟧':>10}  ⟦pacchetti  viaggi¦packets  journeys⟧")
+for s, (⟦va¦out⟧, ⟦torna¦back⟧) in ⟦scambi¦exchanges⟧.items():
+    for f, (⟦chiave¦key⟧, ⟦segno¦mark⟧) in ⟦firme¦signatures⟧.items():
+        ⟦cliente¦client⟧, ⟦servizio¦service⟧ = 250 + ⟦va¦out⟧, 1000 + ⟦torna¦back⟧ + 2 * ⟦chiave¦key⟧ + 5 * ⟦segno¦mark⟧
+        ⟦viaggi¦journeys⟧, ⟦finestra¦window⟧, ⟦resta¦left⟧ = 1, 14600, ⟦servizio¦service⟧
+        while ⟦resta¦left⟧ > ⟦finestra¦window⟧:                         # ⟦a ogni conferma il servizio può spedire il doppio¦at every confirmation the service can send twice as much⟧
+            ⟦viaggi¦journeys⟧, ⟦resta¦left⟧, ⟦finestra¦window⟧ = ⟦viaggi¦journeys⟧ + 1, ⟦resta¦left⟧ - ⟦finestra¦window⟧, 2 * ⟦finestra¦window⟧
+        print(f"{s:20}{f:14}{⟦cliente¦client⟧:8}{⟦servizio¦service⟧:10}{ceil(⟦servizio¦service⟧ / 1460):11}{⟦viaggi¦journeys⟧:8}")
+>>> uscita
+⟦chiave                        5182d301ccd923c1ca35167f¦key                        e5b3f57ef4f5300c90d02bd4⟧
+⟦un bit diverso nel primo segreto   d6eda24bc34553a76fa79036¦one bit different in first secret  a7cfd5b80a01f0493af0d0e5⟧
+⟦un messaggio ritoccato             8cb60c652284fa44eb5c85bf¦a retouched message                b7f8a3168bc29becf2816c35⟧
+
+⟦scambio             firma          cliente  servizio  pacchetti  viaggi¦exchange            signature       client   service  packets  journeys⟧
+X25519              ECDSA P-256        282      1480          2       1
+X25519              ML-DSA-44          282     15756         11       2
+X25519              ML-DSA-65          282     21481         15       2
+X25519              SLH-DSA-128s       282     40376         28       2
+X25519MLKEM768      ECDSA P-256       1466      2568          2       1
+X25519MLKEM768      ML-DSA-44         1466     16844         12       2
+X25519MLKEM768      ML-DSA-65         1466     22569         16       2
+X25519MLKEM768      SLH-DSA-128s      1466     41464         29       2
+SecP384r1MLKEM1024  ECDSA P-256       1915      3113          3       1
+SecP384r1MLKEM1024  ML-DSA-44         1915     17389         12       2
+SecP384r1MLKEM1024  ML-DSA-65         1915     23114         16       2
+SecP384r1MLKEM1024  SLH-DSA-128s      1915     42009         29       2
+```
+Cambiare lo scambio sposta appena i numeri. Cambiare le firme li moltiplica per sei, o per sedici.
+@ Changing the exchange barely moves the numbers. Changing the signatures multiplies them by six, or by sixteen.
+
+# errori
+::: errore Scelta fra i due scambi ¦ Choice between the two exchanges
+Offrire al programma **uno** dei due scambi, a seconda di quello che conosce, dà la sicurezza del peggiore: un intruso sulla linea può cancellare dall'elenco quello nuovo. Ibrido significa eseguirli entrambi, sempre.
+@ Offering the program **one** of the two exchanges, depending on which it knows, gives the security of the worse one: an intruder on the line can erase the new one from the list. Hybrid means performing them both, always.
+:::
+::: errore Migrazione limitata allo scambio di chiavi ¦ Migration limited to key exchange
+Con lo scambio ibrido le conversazioni sono protette, e il servizio si presenta ancora con una firma vecchia. Il giorno della macchina un intruso potrà fingersi quel servizio. Il lavoro finisce quando le firme vecchie vengono rifiutate.
+@ With the hybrid exchange the conversations are protected, and the service still introduces itself with an old signature. On the day of the machine an intruder will be able to pose as that service. The work ends when the old signatures are refused.
+:::
+::: errore Realizzazione propria di un algoritmo ¦ In-house implementation of an algorithm
+La matematica di ML-KEM sta in una pagina, e un programma che la esegue in tempi leggermente diversi secondo il segreto lo rivela a chi cronometra. Si usano librerie esaminate da molti, e si controllano con gli esempi ufficiali.
+@ The mathematics of ML-KEM fits on a page, and a program that performs it in slightly different times depending on the secret reveals it to whoever holds a stopwatch. One uses libraries examined by many, and checks them against the official examples.
+:::
+
+# esercizi
+::: esercizio Gruppo di categoria cinque ¦ Group of category five [base]
+Il gruppo SecP384r1MLKEM1024 unisce ML-KEM-1024 a una curva i cui punti occupano $97$ byte. Quanti byte spediscono le due parti?
+@ The group SecP384r1MLKEM1024 joins ML-KEM-1024 with a curve whose points take $97$ bytes. How many bytes do the two parties send?
+>>> soluzione
+**Il programma.** $1568+97=1665$.
+@ **The program.** $1568+97=1665$.
+---
+**Il servizio.** Anche il messaggio cifrato è di $1568$ byte: di nuovo $1665$.
+@ **The service.** The ciphertext too is $1568$ bytes: again $1665$.
+:::
+::: esercizio Sensore su una linea lenta ¦ Sensor on a slow line [base]
+Un sensore trasmette a $5$ kilobit al secondo. Quanto dura lo scambio con X25519, $64$ byte in tutto? E con X25519MLKEM768, $2336$ byte? Che cosa si può fare per renderlo sopportabile?
+@ A sensor transmits at $5$ kilobits per second. How long does the exchange with X25519 last, $64$ bytes in all? And with X25519MLKEM768, $2336$ bytes? What can be done to make it bearable?
+>>> soluzione
+**I tempi.** $\tfrac{64\cdot8}{5000}=0{,}10$ secondi e $\tfrac{2336\cdot8}{5000}=3{,}7$ secondi.
+@ **The times.** $\tfrac{64\cdot8}{5000}=0.10$ seconds and $\tfrac{2336\cdot8}{5000}=3.7$ seconds.
+---
+**Il rimedio.** Fare lo scambio di rado e ricavare da una chiave molte chiavi, oppure scriverne una segreta in fabbrica: i cifrari a chiave segreta reggono, e pesano poco.
+@ **The remedy.** Making the exchange rarely and deriving many keys from one, or writing a secret one in the factory: secret-key ciphers hold, and weigh little.
+:::
+::: esercizio Rischio di tre scelte ¦ Risk of three choices [medio]
+Per dati da custodire vent'anni si stima, a occhio, un rischio del $5\%$ che ML-KEM ceda a un attacco nuovo, e del $50\%$ che arrivi la macchina quantistica. I due eventi si suppongono indipendenti. Quale rischio si corre con ciascun sistema e con l'ibrido? Quando l'indipendenza è dubbia?
+@ For data to be kept for twenty years one estimates, by eye, a risk of $5\%$ that ML-KEM gives way to a new attack, and of $50\%$ that the quantum machine arrives. The two events are supposed independent. Which risk does one run with each system and with the hybrid? When is the independence doubtful?
+>>> soluzione
+**I rischi.** ML-KEM da solo $5\%$, la curva da sola $50\%$, l'ibrido $0{,}05\cdot0{,}5=2{,}5\%$.
+@ **The risks.** ML-KEM alone $5\%$, the curve alone $50\%$, the hybrid $0.05\cdot0.5=2.5\%$.
+---
+**Il dubbio.** Se l'attacco nuovo a ML-KEM fosse quantistico, richiederebbe la stessa macchina che abbatte la curva: i due eventi cadrebbero insieme, e l'ibrido non aggiungerebbe nulla. Contro gli attacchi ordinari, invece, il guadagno resta.
+@ **The doubt.** If the new attack on ML-KEM were quantum, it would require the same machine that brings down the curve: the two events would fall together, and the hybrid would add nothing. Against ordinary attacks, instead, the gain remains.
+:::
+::: esercizio Firme nel primo invio ¦ Signatures in the first sending [medio]
+Con lo scambio ibrido, due chiavi pubbliche e la parte fissa, quante firme ML-DSA-44 entrano nei $14\,600$ byte? E se i certificati fossero riassunti da un albero, con una firma sola, una chiave e $700$ byte di cammino?
+@ With the hybrid exchange, two public keys and the fixed part, how many ML-DSA-44 signatures fit in the $14\,600$ bytes? And if the certificates were summarised by a tree, with a single signature, one key and $700$ bytes of path?
+>>> soluzione
+**Lo spazio.** $14\,600-1000-1120-2\cdot1312=9856$ byte, e $\tfrac{9856}{2420}=4{,}07$: quattro firme. Ne servono cinque.
+@ **The space.** $14\,600-1000-1120-2\cdot1312=9856$ bytes, and $\tfrac{9856}{2420}=4.07$: four signatures. Five are needed.
+---
+**Con l'albero.** $1000+1120+1312+2420+700=6552$ byte: cinque pacchetti, un solo viaggio.
+@ **With the tree.** $1000+1120+1312+2420+700=6552$ bytes: five packets, a single journey.
+:::
+::: esercizio Ritorno forzato al sistema vecchio ¦ Forced return to the old system [avanzato]
+Un intruso sulla linea cancella X25519MLKEM768 dall'elenco degli scambi proposti, per spingere le parti su X25519 e registrare. Alla fine della stretta di mano le parti si scambiano un'impronta di tutti i messaggi, calcolata con la chiave appena ottenuta. Basta a fermarlo oggi? E quando avrà una macchina quantistica?
+@ An intruder on the line erases X25519MLKEM768 from the list of proposed exchanges, to push the parties onto X25519 and record. At the end of the handshake the parties exchange a fingerprint of all the messages, computed with the key just obtained. Is it enough to stop him today? And when he has a quantum machine?
+>>> soluzione
+**Oggi.** Le due parti hanno visto elenchi diversi, e le impronte non coincidono. Per falsificarle l'intruso dovrebbe conoscere la chiave di X25519 in quel momento: gli manca. Il collegamento si interrompe.
+@ **Today.** The two parties have seen different lists, and the fingerprints do not match. To forge them the intruder would need to know the X25519 key at that moment: he lacks it. The connection is broken off.
+---
+**Con la macchina.** Se la ricava in pochi secondi, mentre le parti aspettano, può fabbricare le impronte e farsi passare per entrambe. Il controllo cade insieme allo scambio vecchio.
+@ **With the machine.** If he obtains it in a few seconds, while the parties wait, he can fabricate the fingerprints and pass himself off as both. The check falls together with the old exchange.
+---
+**La conseguenza.** Prima di quel giorno il sistema vecchio va **spento** del tutto: finché una parte lo accetta come ripiego, l'intruso può chiederlo. $\square$
+@ **The consequence.** Before that day the old system must be **switched off** completely: as long as one party accepts it as a fallback, the intruder can ask for it. $\square$
+:::
+
+# domande
+::: domanda Protezione offerta dall'ibrido ¦ Protection offered by the hybrid
+In uno scambio X25519MLKEM768 qualcuno trova un modo di infrangere ML-KEM con un calcolatore ordinario. Che cosa succede alle conversazioni registrate?
+@ In an X25519MLKEM768 exchange someone finds a way of breaking ML-KEM with an ordinary computer. What happens to the recorded conversations?
+(x) Restano protette finché manca la macchina quantistica. | Regge ancora la curva ellittica.
+@ They stay protected as long as the quantum machine is missing. | The elliptic curve still holds.
+( ) Diventano leggibili subito. | Manca ancora il segreto della curva.
+@ They become readable at once. | The secret of the curve is still missing.
+( ) Restano protette per sempre. | La curva cadrà con l'algoritmo di Shor.
+@ They stay protected for ever. | The curve will fall to Shor's algorithm.
+:::
+::: domanda Parte più onerosa della migrazione ¦ Most demanding part of the migration
+In una stretta di mano, perché le firme nuove pesano più dello scambio nuovo?
+@ In a handshake, why do the new signatures weigh more than the new exchange?
+(x) Lo scambio è uno, le firme sono di solito cinque, e portano con sé le chiavi per verificarle. | Insieme superano il primo invio.
+@ The exchange is one, the signatures are usually five, and bring with them the keys to verify them. | Together they exceed the first sending.
+( ) I reticoli sono inadatti a firmare. | ML-DSA è una firma su reticoli.
+@ Lattices are unsuited to signing. | ML-DSA is a signature on lattices.
+( ) Una firma nuova è sempre più lunga di una chiave nuova. | Conta soprattutto quante ce ne sono.
+@ A new signature is always longer than a new key. | What matters most is how many there are.
+:::
+::: domanda Primo passo di un'azienda ¦ First step of a company
+Un'azienda vuole cominciare la migrazione domani. Da che cosa parte?
+@ A company wants to start the migration tomorrow. Where does it begin?
+( ) Dalla sostituzione di AES con un cifrario nuovo. | AES regge.
+@ From replacing AES with a new cipher. | AES holds.
+(x) Dall'inventario di dove usa crittografia a chiave pubblica. | Senza elenco mancano le priorità, e si dimentica l'anello debole.
+@ From the inventory of where it uses public-key cryptography. | Without a list there are no priorities, and the weak link is forgotten.
+( ) Dall'acquisto di una linea di distribuzione quantistica. | Risolve un caso particolare, e richiede firme comunque.
+@ From buying a quantum distribution line. | It solves a particular case, and requires signatures anyway.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Uno scambio ibrido mescola con un'impronta due segreti di origine diversa: per leggerlo bisogna infrangerli entrambi.
+@ A hybrid exchange mixes with a hash two secrets of different origin: to read it one must break them both.
+- X25519MLKEM768 aggiunge circa due chilobyte e pochi millisecondi.
+@ X25519MLKEM768 adds about two kilobytes and a few milliseconds.
+- Le firme pesano di più, perché in una stretta di mano sono molte: oltre $14\,600$ byte serve un viaggio in più.
+@ Signatures weigh more, because in a handshake there are many: beyond $14\,600$ bytes an extra journey is needed.
+- Il piano va dall'inventario al ritiro dei sistemi vecchi, che finisce quando nessuno li accetta più.
+@ The plan goes from the inventory to the retirement of the old systems, which ends when nobody accepts them any more.
+- Un sistema agile permette di cambiare ancora, quando servirà.
+@ An agile system makes it possible to change again, when needed.
+:::
+**Prima di questa lezione**: [Firme basate su impronte](unit:standard-e-migrazione-post-quantum-3); [Reticoli a moduli e ML-KEM](unit:crittografia-su-reticoli-4).
+@ **Before this lesson**: [Hash-based signatures](unit:standard-e-migrazione-post-quantum-3); [Module lattices and ML-KEM](unit:crittografia-su-reticoli-4).
+**Dopo questa lezione**: [Teorema di non clonazione](unit:misura-e-regola-di-born-4), per rileggere con altri occhi da dove viene la sicurezza di una linea.
+@ **After this lesson**: [The no-cloning theorem](unit:misura-e-regola-di-born-4), to reread with other eyes where the security of a line comes from.
+**Per approfondire**: IETF, RFC 10024, sui gruppi ibridi per TLS 1.3, 2026; W. Castryck, T. Decru, «An efficient key recovery attack on SIDH», *Eurocrypt*, 2023; NIST, *Recommendations for Key-Encapsulation Mechanisms*, SP 800-227, 2025.
+@ **Further reading**: IETF, RFC 10024, on hybrid groups for TLS 1.3, 2026; W. Castryck, T. Decru, “An efficient key recovery attack on SIDH”, *Eurocrypt*, 2023; NIST, *Recommendations for Key-Encapsulation Mechanisms*, SP 800-227, 2025.

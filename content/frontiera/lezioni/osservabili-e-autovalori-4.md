@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un'onda debole che capovolge un qubit
+::: problema Controllo di un qubit con un campo debole
 In un processore quantistico cento qubit stanno sullo stesso pezzo di silicio, a pochi centimetri da un cavo. Dal cavo parte un'onda radio debolissima, per venti miliardesimi di secondo. Il qubit numero $17$ passa da $\ket0$ a $\ket1$. Gli altri novantanove restano dove sono. Che cosa ha di speciale, per loro, quell'onda?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 L'onda ha forza $1$ megahertz: vuol dire che, con la frequenza giusta, il qubit fa un'andata e ritorno in un microsecondo.
 
-::: previsione Sbagliare di poco la frequenza
+::: previsione Spinta fuori risonanza
 La frequenza del qubit è $5000$ megahertz, quella dell'onda $5001{,}5$. Qual è, più o meno, la probabilità più alta che si riesce a raggiungere?
 ( ) $100\%$, basta aspettare un po' di più.
 ( ) Quasi il $100\%$: l'errore è di tre parti su diecimila.
@@ -88,7 +88,7 @@ $$P_1(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\ \sin^2\!\Bigl(\pi\sqrt{\Omega^2+\De
 
 Rotazioni attorno a $x$ e a $y$, più le rotazioni attorno a $z$ che si ottengono aspettando, bastano per qualunque porta su un qubit. La stazione sulle porte a un qubit partirà da qui.
 
-::: approfondimento Da Rabi all'ospedale
+::: approfondimento Risonanza magnetica nucleare
 Nel $1938$ Isidor Rabi capovolse i nuclei di un fascio di molecole con un'onda radio, e vide la probabilità salire e scendere al variare del campo. Otto anni dopo la stessa risonanza fu trovata nell'acqua e nella paraffina. In una macchina per risonanza magnetica il campo cambia un poco da punto a punto, e quindi cambia la frequenza dei nuclei di idrogeno: ogni frequenza racconta un posto diverso del corpo. L'onda usata ha fotoni più di cento miliardi di volte meno energetici dei raggi X.
 :::
 
@@ -106,7 +106,7 @@ Con l'asse inclinato il cerchio manca il polo sud, e per questo con la frequenza
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una porta in venti nanosecondi
+::: esempio Forza necessaria per una porta $X$
 Si vuole una porta $X$ lunga $20$ nanosecondi. Quale forza serve? Un qubit vicino ha frequenza diversa di $200$ megahertz: quanto lo disturba, al massimo, la stessa onda?
 
 **La forza.** $\Omega=\tfrac1{2t}=\tfrac1{4\cdot10^{-8}}=25$ megahertz.
@@ -116,7 +116,7 @@ Si vuole una porta $X$ lunga $20$ nanosecondi. Quale forza serve? Un qubit vicin
 **La lettura.** Troppo, per un calcolo lungo. I rimedi sono spinte che salgono e scendono dolcemente, frequenze più distanti, porte più lente. Ognuno costa qualcosa.
 :::
 
-::: esempio Perché così freddo?
+::: esempio Temperatura e popolazione termica
 Un circuito superconduttore ha $f=5$ gigahertz. A quale temperatura il calore ha l'energia $hf$ di un salto? Quanto spesso il qubit sarebbe in $\ket1$ da solo, a $20$ millikelvin e a temperatura ambiente? La costante di Boltzmann è $1{,}38\cdot10^{-23}\ \text{J/K}$.
 
 **La temperatura.** $\tfrac{6{,}63\cdot10^{-34}\cdot5\cdot10^9}{1{,}38\cdot10^{-23}}\approx 0{,}24$ kelvin.
@@ -126,7 +126,7 @@ Un circuito superconduttore ha $f=5$ gigahertz. A quale temperatura il calore ha
 **La lettura.** I frigoriferi dei processori quantistici servono a cominciare ogni calcolo da $\ket0$.
 :::
 
-::: esempio Ascoltare l'acqua del corpo
+::: esempio Frequenza di risonanza dell'idrogeno
 Un nucleo di idrogeno in un campo di $1$ tesla ha frequenza $42{,}6$ megahertz. In una macchina da $1{,}5$ tesla, quale onda serve? Se il campo cresce di $10$ millitesla per metro, quanto differiscono le frequenze di due punti distanti un millimetro?
 
 **L'onda.** $42{,}6\cdot1{,}5\approx 63{,}9$ megahertz, poco sotto le radio in modulazione di frequenza.
@@ -166,21 +166,21 @@ Il programma conosce soltanto l'equazione: a ogni passo aggiorna le due ampiezze
 
 ## Gli errori tipici {#errori}
 
-::: errore Un qubit lasciato in pace resta fermo
+::: errore Stato libero creduto immobile
 Resta fermo in $\ket0$ o in $\ket1$. In una sovrapposizione gira attorno all'asse $z$ miliardi di volte al secondo. Chi programma non lo nota, perché l'elettronica conta i giri e regola la fase di ogni onda seguente.
 :::
 
-::: errore Aumentare la forza per correggere la frequenza
+::: errore Forza maggiore al posto della frequenza giusta
 Con $\Omega$ molto maggiore di $\Delta$ l'errore pesa meno, ed è vero. Ma la gobba si allarga, e l'onda comincia a muovere anche i qubit vicini. Accordare la frequenza costa meno.
 :::
 
-::: errore Più a lungo, più lontano
+::: errore Durata eccessiva della spinta
 Una spinta doppia di quella giusta riporta il qubit in $\ket0$. La probabilità oscilla, e il tempo va dosato: un errore del $5\%$ sulla durata lascia lo $0{,}6\%$ di probabilità nel posto sbagliato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Mezza spinta [base]
+::: esercizio Porta di mezza rotazione [base]
 Con $\Omega=2$ megahertz e frequenza giusta, quanto dura una porta $X$? Dopo un terzo di quel tempo, quanto vale $P_1$?
 >>> soluzione
 **La durata.** $\tfrac1{2\cdot2}=0{,}25$ microsecondi.
@@ -188,7 +188,7 @@ Con $\Omega=2$ megahertz e frequenza giusta, quanto dura una porta $X$? Dopo un 
 **A un terzo.** La rotazione è di $60°$ sulla sfera, e $P_1=\sin^230°=0{,}25$.
 :::
 
-::: esercizio Errore uguale alla forza [base]
+::: esercizio Scarto di frequenza uguale alla forza [base]
 Se $\Delta=\Omega=1$ megahertz, qual è la massima $P_1$? Dopo quanto tempo la si raggiunge la prima volta?
 >>> soluzione
 **Il massimo.** $\tfrac1{1+1}=0{,}5$.
@@ -196,7 +196,7 @@ Se $\Delta=\Omega=1$ megahertz, qual è la massima $P_1$? Dopo quanto tempo la s
 **Il tempo.** $\Omega'=\sqrt2$, e il seno vale $1$ per $t=\tfrac1{2\sqrt2}\approx 0{,}354$ microsecondi, prima che con la frequenza giusta.
 :::
 
-::: esercizio Trovare la frequenza di un qubit [medio]
+::: esercizio Spettroscopia di un qubit [medio]
 Un qubit appena costruito ha frequenza ignota. Si mandano spinte di forza $0{,}1$ megahertz e durata $5$ microsecondi, cambiando la frequenza a ogni serie. Che cosa si osserva? Quanto è larga la gobba, a metà altezza, più o meno? E con spinte dieci volte più deboli e più lunghe?
 >>> soluzione
 **Il segnale.** $P_1$ resta vicina a zero tranne vicino alla frequenza del qubit, dove sale fino a $1$, perché $\Omega t=\tfrac12$.
@@ -206,7 +206,7 @@ Un qubit appena costruito ha frequenza ignota. Si mandano spinte di forza $0{,}1
 **Dieci volte più lunghe** la stringono di dieci volte. Conviene cominciare con spinte forti, per trovare la zona, e poi indebolirle.
 :::
 
-::: esercizio Girare aspettando [medio]
+::: esercizio Precessione libera [medio]
 Un qubit con $f=5$ gigahertz è in $\ket+$. In quale stato si trova dopo $50$ picosecondi? E dopo $100$? Quanto deve essere preciso un orologio per sapere la fase entro un grado?
 >>> soluzione
 **Il giro.** Un giro completo dura $\tfrac1{5\cdot10^9}=200$ picosecondi.
@@ -216,7 +216,7 @@ Un qubit con $f=5$ gigahertz è in $\ket+$. In quale stato si trova dopo $50$ pi
 **L'orologio.** $\tfrac{200}{360}\approx0{,}56$ picosecondi per grado.
 :::
 
-::: esercizio Una piccola imprecisione sulla durata [avanzato]
+::: esercizio Sensibilità all'errore di durata [avanzato]
 Con frequenza giusta una spinta dura $(1+\varepsilon)$ volte il tempo della porta $X$. Mostra che la probabilità di restare in $\ket0$ è circa $\tfrac{\pi^2\varepsilon^2}4$. Quanto vale per $\varepsilon=1\%$? Quante porte così si possono mettere in fila prima che l'errore, sommandosi in ampiezza sempre nello stesso verso, arrivi al $10\%$?
 >>> soluzione
 **La probabilità.** $P_0=\cos^2\bigl(\tfrac\pi2(1+\varepsilon)\bigr)=\sin^2\tfrac{\pi\varepsilon}2\approx\tfrac{\pi^2\varepsilon^2}4$.
@@ -228,21 +228,21 @@ Con frequenza giusta una spinta dura $(1+\varepsilon)$ volte il tempo della port
 
 ## Hai capito? {#domande}
 
-::: domanda Una fase per tutti
+::: domanda Traslazione comune dei livelli
 Si aumentano di $1$ joule entrambi i livelli di un qubit. Che cosa cambia nei suoi esperimenti?
 (x) Nulla: conta soltanto la differenza fra i livelli. | Si aggiunge una fase comune, invisibile.
 ( ) Passa in $\ket1$ da solo. | Un livello stazionario resta dov'è.
 ( ) Gira più in fretta. | La frequenza è la differenza delle energie, che resta uguale.
 :::
 
-::: domanda Spinta doppia
+::: domanda Spinta di durata doppia
 Una spinta lunga $t$ porta $\ket0$ in $\ket1$. Che cosa fa una spinta lunga $2t$?
 ( ) Porta in $\ket1$ con più sicurezza. | A $t$ la sicurezza era già completa.
 (x) Riporta in $\ket0$. | È un giro completo sulla sfera.
 ( ) Distrugge il qubit. | L'energia in gioco è quella di un fotone di microonde.
 :::
 
-::: domanda Il ritmo e la forza
+::: domanda Rapporto fra scarto e forza
 Un'onda sbaglia frequenza di $2$ megahertz. Con quale forza disturba di più un qubit?
 (x) Con $10$ megahertz. | $\tfrac{100}{100+4}$, cioè il $96\%$.
 ( ) La forza è indifferente: conta solo la frequenza. | Conta il rapporto fra le due.

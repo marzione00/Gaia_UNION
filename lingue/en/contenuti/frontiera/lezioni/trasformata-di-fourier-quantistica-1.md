@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Drumbeats at random
+::: problema Period with unknown origin
 A drum always beats at the same interval: for example at seconds $3,10,17,24,\dots$ You can hear a single beat, chosen at random, and then the recording is erased. Another arrives with the same step and a different start, and there too you hear a single beat. After how many recordings do you know the step?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the register has $5$ qubits, that is $32$ places. At the top there are the probabilities of reading each place before the transform, at the bottom after. The sliders change the step of the rhythm and its first beat.
 
-::: previsione Moving the first beat
+::: previsione Invariance of the readings under translation
 The step is $4$. You move the first beat from $1$ to $2$. What happens to the peaks below?
 ( ) They too move by one.
 ( ) They move by $8$.
@@ -83,7 +83,7 @@ If $r$ divides $N$, a state with equal amplitudes at the places $x_0,x_0+r,x_0+2
 
 **If $r$ does not divide $N$.** The peaks fall near the multiples of $\tfrac Nr$, which are now fractional, and spread over the neighbouring columns. With a long enough register they stay narrow, and from the reading we go back to the step with a fraction. This is what happens in Shor's algorithm.
 
-::: approfondimento Why the phases turn
+::: approfondimento Eigenstates of the translation
 The states $\mathrm{QFT}\ket x$ have a property that sets them apart from all others: shifting the register by one place, $\ket y\to\ket{y+1}$ with the last going back to the first, each of them stays equal to itself up to a phase, $e^{-2\pi ix/N}$. They are the still states of the shift. A rhythm is a state that stays identical when shifted by $r$ places: written with these states it contains only those for which $r$ shifts make a whole number of turns. Those are the peaks.
 :::
 
@@ -99,7 +99,7 @@ The hands advance by $\varphi=\tfrac ym$, and $m\varphi=y$ is an integer: the su
 
 ## Worked examples {#esempi}
 
-::: esempio Sixteen places, step four
+::: esempio Period four in sixteen places
 The register has $N=16$ places and the state is $\tfrac12\bigl(\ket3+\ket7+\ket{11}+\ket{15}\bigr)$. What is read after the transform?
 
 **The peaks.** $\tfrac Nr=4$: the possible readings are $0$, $4$, $8$, $12$, each with probability $\tfrac14$.
@@ -109,7 +109,7 @@ The register has $N=16$ places and the state is $\tfrac12\bigl(\ket3+\ket7+\ket{
 **The reading.** If $12$ and then $8$ come out, the greatest common divisor of $12$, $8$ and $16$ is $4$, and the step is $\tfrac{16}4=4$.
 :::
 
-::: esempio An unlucky reading
+::: esempio Period reduced by a common divisor
 The step is $r=8$ in a register of $N=64$ places. The readings are multiples of $8$. Which of them, alone, reveal $r$?
 
 **The calculation.** From the reading $8k$ we compute $\tfrac{8k}{64}=\tfrac k8$ and reduce the fraction. The denominator is $8$ if $k$ is odd.
@@ -119,7 +119,7 @@ The step is $r=8$ in a register of $N=64$ places. The readings are multiples of 
 **The remedy.** Two readings. The least common multiple of the two denominators is $8$ if at least one $k$ is odd: three times out of four.
 :::
 
-::: esempio How much work
+::: esempio Cost of the classical transform
 A register of $30$ qubits has a billion amplitudes. How many operations does an ordinary computer do to transform them? How many gates does the quantum machine need?
 
 **The ordinary one.** With the fast algorithm about $N\log_2N=2^{30}\cdot30\approx3.2\cdot10^{10}$ operations.
@@ -170,21 +170,21 @@ With start $0$ and with start $5$ the readings are identical. With step $6$ the 
 
 ## Common mistakes {#errori}
 
-::: errore Believing we get the transform of a list
+::: errore Expected access to all the amplitudes
 The transformed state contains all the amplitudes, and only one configuration of it is read. To reconstruct the spectrum of a sound millions of preparations would be needed, and before that a way to load the sound into the amplitudes.
 :::
 
-::: errore Confusing the reading with the step
+::: errore Reading confused with the period
 The reading is a multiple of $\tfrac Nr$. With $N=64$ and reading $24$ the step is obtained by reducing $\tfrac{24}{64}=\tfrac38$: it is $8$, or a multiple of it.
 :::
 
-::: errore Transforming a state already read
+::: errore Transform after the measurement
 If we measure first, only $\ket x$ is left. Its transform has all the probabilities equal to $\tfrac1N$, and the rhythm is lost.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Where the peaks fall [base]
+::: esercizio Position of the maxima [base]
 $N=128$, step $r=16$, start $9$. Which readings are possible, and with what probability?
 >>> soluzione
 **The distance.** $\tfrac{128}{16}=8$: readings $0,8,16,\dots,120$.
@@ -192,7 +192,7 @@ $N=128$, step $r=16$, start $9$. Which readings are possible, and with what prob
 **The probabilities.** There are $16$ readings with probability $\tfrac1{16}$. The start $9$ does not appear.
 :::
 
-::: esercizio Three readings [base]
+::: esercizio Period from three readings [base]
 With $N=256$ the readings $96$, $160$ and $32$ come out. What is the most likely step?
 >>> soluzione
 **The common divisor.** $\gcd(96,160,32,256)=32$.
@@ -200,7 +200,7 @@ With $N=256$ the readings $96$, $160$ and $32$ come out. What is the most likely
 **The step.** $\tfrac{256}{32}=8$. It could also be a multiple of $8$, if the readings had all been unlucky; another reading makes it clear.
 :::
 
-::: esercizio How many readings are good [medio]
+::: esercizio Fraction of useful readings [medio]
 A reading $k\tfrac Nr$ reveals $r$ alone if $k$ and $r$ have no common factors. What is the probability for $r=7$, $r=12$ and $r=16$?
 >>> soluzione
 **Seven.** $1,\dots,6$ are fine: $\tfrac67\approx86\%$.
@@ -210,7 +210,7 @@ A reading $k\tfrac Nr$ reveals $r$ alone if $k$ and $r$ have no common factors. 
 **Sixteen.** The odd ones: $\tfrac8{16}=50\%$. What counts is how many different prime factors $r$ has, and how small they are.
 :::
 
-::: esercizio A rhythm with two beats [medio]
+::: esercizio Superposition of two positions [medio]
 The state is $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in a register of $N$ places. Compute the probability of the reading $y$. What is read for $d=\tfrac N2$?
 >>> soluzione
 **The amplitude.** $\tfrac1{\sqrt{2N}}\bigl(1+e^{2\pi i\,dy/N}\bigr)$.
@@ -220,7 +220,7 @@ The state is $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in a register of $N$ plac
 **With $d=\tfrac N2$.** $\cos^2\tfrac{\pi y}2$ is $1$ for even $y$ and $0$ for odd $y$: only the even ones come out.
 :::
 
-::: esercizio The shift and the phases [avanzato]
+::: esercizio Translation and phases [avanzato]
 Prove that shifting any state by $s$ places, $\ket x\to\ket{x+s}$ wrapping around, multiplies the transformed amplitude of $\ket y$ by $e^{2\pi i\,sy/N}$. What follows for the probabilities?
 >>> soluzione
 **The calculation.** If the amplitudes are $a_x$, the shifted ones are $a_{x-s}$. The transformed amplitude is $\tfrac1{\sqrt N}\sum_xa_{x-s}e^{2\pi i\,xy/N}$.
@@ -232,21 +232,21 @@ Prove that shifting any state by $s$ places, $\ket x\to\ket{x+s}$ wrapping aroun
 
 ## Did you get it? {#domande}
 
-::: domanda What disappears
+::: domanda Information lost about the origin
 Which information about the rhythm is lost by reading after the transform?
 ( ) The step. | The step decides where the peaks are.
 (x) The position of the first beat. | It ends up in the phases, which probabilities ignore.
 ( ) None: the transform can be inverted. | It can be inverted as long as nobody measures.
 :::
 
-::: domanda A denser rhythm
+::: domanda Distance between the maxima and period
 The step of the rhythm is halved. What happens to the peaks?
 ( ) They stay the same, only higher. | The place where they are changes too.
 ( ) They double, at half the distance. | That is what happens to the beats.
 (x) They become half as many, at twice the distance. | The distance is $\tfrac Nr$, and the possible readings are $r$.
 :::
 
-::: domanda The comparison with the computer
+::: domanda Nature of the quantum advantage
 In what sense is the quantum transform faster than the ordinary one?
 (x) It transforms the amplitudes of a state with very few gates, and offers one random reading. | It is useful when one reading is enough, as for finding a step.
 ( ) In none, because $N$ gates are needed anyway. | About $\tfrac{n^2}2$ are enough.

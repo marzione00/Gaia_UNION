@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Indovinare un numero ¦ Guessing a number
+::: problema Domande binarie e logaritmo ¦ Binary questions and logarithm
 Penso un numero fra $1$ e $100$ e rispondo soltanto sì o no. Quante domande ti servono, nel caso peggiore? E se sapessi che nove volte su dieci penso il $7$, che cosa chiederesti per prima?
 @ I am thinking of a number between $1$ and $100$ and I answer only yes or no. How many questions do you need, in the worst case? And if you knew that nine times out of ten I think of $7$, what would you ask first?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Surprise depends on the reader. The probabilities describe what an observer knows, and for whoever has already heard the news the surprise is zero.
 
 # esperimento
-::: previsione Una moneta truccata ¦ A biased coin
+::: previsione Informazione di una moneta sbilanciata ¦ Information of a biased coin
 Una moneta dà testa nove volte su dieci, e tu lo sai. Quanta informazione porta in media ogni lancio, rispetto a una moneta equa che ne porta un bit?
 @ A coin gives heads nine times out of ten, and you know it. How much information does each toss carry on average, compared with a fair coin that carries one bit?
 ( ) Un bit: i risultati possibili sono sempre due.
@@ -86,7 +86,7 @@ Due fatti orientano ogni calcolo. L'entropia è compresa fra zero e $\log_2n$, d
 @ | rain in a desert, $1\%$ | $2$ | $0.08$ |
 La tabella mostra la differenza fra sorpresa ed entropia. Nel deserto la pioggia, quando arriva, sorprende di $6{,}6$ bit. La previsione del tempo laggiù, in media, insegna pochissimo.
 @ The table shows the difference between surprise and entropy. In the desert rain, when it comes, surprises by $6.6$ bits. The weather forecast there, on average, teaches very little.
-::: approfondimento Da dove viene la parola ¦ Where the word comes from
+::: approfondimento Origine del termine entropia ¦ Origin of the term entropy
 Claude Shannon introdusse questa misura nel 1948, studiando i telefoni della Bell. La stessa formula era comparsa settant'anni prima nella fisica di Boltzmann e di Gibbs, dove conta i modi microscopici in cui può presentarsi un gas: da lì il nome. Il legame è sostanziale. L'entropia di un gas, divisa per una costante, è l'informazione che manca a chi ne conosce soltanto temperatura, volume e pressione. Shannon ci aggiunse una lettura operativa, sorprendente per i fisici: quel numero è la quantità minima di cifre con cui descrivere il risultato, e la terza lezione della stazione lo dimostra.
 @ Claude Shannon introduced this measure in 1948, while studying Bell's telephones. The same formula had appeared seventy years earlier in the physics of Boltzmann and Gibbs, where it counts the microscopic ways in which a gas can present itself: hence the name. The link is substantial. The entropy of a gas, divided by a constant, is the information missing to someone who knows only its temperature, volume and pressure. Shannon added an operational reading, surprising for physicists: that number is the smallest quantity of digits with which to describe the result, and the third lesson of the station proves it.
 :::
@@ -98,7 +98,7 @@ Claude Shannon introdusse questa misura nel 1948, studiando i telefoni della Bel
 @ **The minimum number of questions in the worst case.** With $k$ yes-or-no answers the possible sequences are at most $2^k$. If two different numbers produce the same sequence, the questions confuse them. Hence $2^k\ge n$, that is $k\ge\log_2n$. For $n=100$ we have $\log_2100\approx 6.64$, and $7$ questions are needed. $\square$
 
 # esempi
-::: esempio Otto macchine, un guasto ¦ Eight machines, one fault
+::: esempio Ricerca di un guasto con il minor numero di prove ¦ Fault search with the fewest tests
 Uno di otto calcolatori si è guastato. L'esperienza dà probabilità $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac1{16}$ ai primi quattro e $\tfrac1{64}$ a ciascuno degli altri. Quante verifiche servono in media, se ogni verifica può escludere un gruppo intero?
 @ One of eight computers has broken down. Experience gives probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac1{16}$ to the first four and $\tfrac1{64}$ to each of the others. How many checks are needed on average, if each check can rule out a whole group?
 **Senza usare l'esperienza.** Otto casi, tre dimezzamenti: sempre $3$ verifiche.
@@ -108,7 +108,7 @@ Uno di otto calcolatori si è guastato. L'esperienza dà probabilità $\tfrac12$
 **La strategia.** Si controlla il primo, poi il secondo, il terzo, il quarto; se sono tutti sani restano quattro casi uguali, e bastano altre due verifiche. Media: $2$. Sapere dove si rompono le macchine fa risparmiare un terzo del lavoro.
 @ **The strategy.** We check the first, then the second, the third, the fourth; if they are all healthy four equal cases remain, and two more checks are enough. Mean: $2$. Knowing where machines break saves a third of the work.
 :::
-::: esempio Dodici monete e una bilancia ¦ Twelve coins and a balance
+::: esempio Problema delle dodici monete ¦ Twelve-coin problem
 Fra dodici monete identiche una è falsa, più leggera o più pesante. Con una bilancia a due piatti, quante pesate servono almeno?
 @ Among twelve identical coins one is false, lighter or heavier. With a two-pan balance, how many weighings are needed at least?
 **Che cosa si cerca.** Dodici monete per due possibilità: $24$ casi, $\log_224\approx 4{,}58$ bit.
@@ -147,21 +147,21 @@ La frase usa alcune lettere più di altre e resta sotto il massimo. La seconda r
 @ The sentence uses some letters more than others and stays below the maximum. The second line is almost predictable, the third reaches four bits.
 
 # errori
-::: errore Confondere entropia e disordine ¦ Confusing entropy with disorder
+::: errore Entropia confusa con disordine ¦ Entropy confused with disorder
 Una scrivania sommersa di carte può avere entropia bassissima per chi sa dove si trova ogni foglio. La grandezza appartiene a una distribuzione di probabilità, cioè a uno stato di conoscenza.
 @ A desk buried in paper can have very low entropy for someone who knows where every sheet is. The quantity belongs to a probability distribution, that is to a state of knowledge.
 :::
-::: errore Contare i casi e fermarsi lì ¦ Counting the cases and stopping there
+::: errore Logaritmo del numero di casi ¦ Logarithm of the number of cases
 $\log_2n$ vale soltanto con casi equiprobabili. Con probabilità diverse è un limite superiore, spesso molto lontano: una moneta che dà testa novantanove volte su cento ha due casi e $0{,}08$ bit.
 @ $\log_2n$ holds only with equally likely cases. With different probabilities it is an upper bound, often very far away: a coin that gives heads ninety-nine times out of a hundred has two cases and $0.08$ bits.
 :::
-::: errore Scambiare i bit con le cifre di un file ¦ Mistaking bits for the digits of a file
+::: errore Bit di informazione e cifre binarie ¦ Bits of information and binary digits
 Un file può occupare otto milioni di cifre binarie e contenere poca informazione, per esempio un'immagine tutta nera. La stessa parola indica una cifra e una unità di misura.
 @ A file can take up eight million binary digits and contain little information, for example an all-black image. The same word denotes a digit and a unit of measurement.
 :::
 
 # esercizi
-::: esercizio Tre sorprese ¦ Three surprises [base]
+::: esercizio Informazione di tre eventi ¦ Information of three events [base]
 Quanti bit di sorpresa portano eventi di probabilità $\tfrac18$, $\tfrac1{1000}$ e $1$?
 @ How many bits of surprise are carried by events of probability $\tfrac18$, $\tfrac1{1000}$ and $1$?
 >>> soluzione
@@ -171,7 +171,7 @@ Quanti bit di sorpresa portano eventi di probabilità $\tfrac18$, $\tfrac1{1000}
 **Un riferimento utile.** Mille è quasi $2^{10}$: ogni fattore mille vale circa dieci bit.
 @ **A useful reference.** A thousand is almost $2^{10}$: every factor of a thousand is worth about ten bits.
 :::
-::: esercizio Il bollettino meteo ¦ The weather bulletin [base]
+::: esercizio Entropia di una previsione meteorologica ¦ Entropy of a weather forecast [base]
 Sole, nuvole, pioggia e neve hanno probabilità $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. Calcola l'entropia e trova una strategia di domande che la raggiunga.
 @ Sun, clouds, rain and snow have probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. Calculate the entropy and find a questioning strategy that reaches it.
 >>> soluzione
@@ -181,7 +181,7 @@ Sole, nuvole, pioggia e neve hanno probabilità $\tfrac12$, $\tfrac14$, $\tfrac1
 **Le domande.** «C'è il sole?», «è nuvoloso?», «piove?». Ognuna divide in due parti ugualmente probabili ciò che resta, e la media è $1{,}75$.
 @ **The questions.** “Is it sunny?”, “is it cloudy?”, “is it raining?”. Each splits what remains into two equally likely parts, and the mean is $1.75$.
 :::
-::: esercizio Nove monete ¦ Nine coins [medio]
+::: esercizio Ricerca di una moneta falsa fra nove ¦ Search for a false coin among nine [medio]
 Fra nove monete una è falsa e più leggera. Quante pesate servono almeno? Trova la strategia.
 @ Among nine coins one is false and lighter. How many weighings are needed at least? Find the strategy.
 >>> soluzione
@@ -194,7 +194,7 @@ Fra nove monete una è falsa e più leggera. Quante pesate servono almeno? Trova
 **La seconda.** Una moneta contro una, dentro il terzetto trovato.
 @ **The second.** One coin against one, within the group found.
 :::
-::: esercizio Domande per un dado ¦ Questions for a die [medio]
+::: esercizio Strategia ottimale di domande per un dado ¦ Optimal question strategy for a die [medio]
 Un dado ha entropia $2{,}585$ bit. Trova la strategia di domande con la media più bassa e confrontala con l'entropia. Perché resta uno scarto?
 @ A die has entropy $2.585$ bits. Find the questioning strategy with the lowest mean and compare it with the entropy. Why does a gap remain?
 >>> soluzione
@@ -204,7 +204,7 @@ Un dado ha entropia $2{,}585$ bit. Trova la strategia di domande con la media pi
 **Lo scarto.** Tre facce uguali si dividono soltanto in una e due: la domanda è sbilanciata e porta meno di un bit. Indovinando molti dadi insieme lo scarto per dado si riduce quanto si vuole.
 @ **The gap.** Three equal faces can only be split into one and two: the question is unbalanced and carries less than one bit. Guessing many dice together, the gap per die shrinks as much as we like.
 :::
-::: esercizio Aspettare una testa ¦ Waiting for heads [avanzato]
+::: esercizio Entropia di una legge geometrica ¦ Entropy of a geometric distribution [avanzato]
 Si lancia una moneta fino alla prima testa, e si vuole sapere quanti lanci sono serviti. Calcola l'entropia per una moneta equa. Poi, per una moneta con probabilità di testa $0{,}1$, trova la prima domanda più utile.
 @ A coin is tossed until the first heads, and we want to know how many tosses were needed. Calculate the entropy for a fair coin. Then, for a coin with probability of heads $0.1$, find the most useful first question.
 >>> soluzione
@@ -222,7 +222,7 @@ Si lancia una moneta fino alla prima testa, e si vuole sapere quanti lanci sono 
 :::
 
 # domande
-::: domanda La domanda migliore ¦ The best question
+::: domanda Domanda di massima informazione ¦ Question of maximum information
 Fra le domande da sì o no, quale insegna di più in media?
 @ Among yes-or-no questions, which teaches the most on average?
 ( ) Quella con una risposta quasi certamente «no». | Il «sì» sorprenderebbe molto e capita di rado: la media è bassa.
@@ -232,7 +232,7 @@ Fra le domande da sì o no, quale insegna di più in media?
 ( ) Quella che riguarda più valori possibili. | Conta la probabilità totale di quei valori, qualunque sia il loro numero.
 @ The one that concerns more possible values. | What counts is the total probability of those values, whatever their number.
 :::
-::: domanda Raddoppiare i casi ¦ Doubling the cases
+::: domanda Entropia e numero di casi ¦ Entropy and number of cases
 Un'urna passa da $64$ a $128$ palline tutte diverse. L'entropia dell'estrazione:
 @ An urn goes from $64$ to $128$ balls, all different. The entropy of the draw:
 ( ) Raddoppia. | Passa da $6$ a $7$: il logaritmo trasforma i raddoppi in somme.
@@ -242,7 +242,7 @@ Un'urna passa da $64$ a $128$ palline tutte diverse. L'entropia dell'estrazione:
 (x) Cresce di un bit. | Serve una domanda in più per dimezzare una volta in più.
 @ Grows by one bit. | One more question is needed to halve once more.
 :::
-::: domanda Chi è più sorpreso ¦ Who is more surprised
+::: domanda Dipendenza dalle conoscenze iniziali ¦ Dependence on prior knowledge
 Due persone aspettano lo stesso risultato. Una conosce i dati dell'ultimo mese, l'altra no. Per chi l'entropia è maggiore?
 @ Two people are waiting for the same result. One knows last month's data, the other does not. For whom is the entropy greater?
 (x) Di solito per chi sa meno. | In media i dati riducono l'incertezza; le probabilità descrivono la conoscenza di ciascuno.

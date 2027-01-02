@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'esagono che misura zero ¦ The hexagon that measures zero
+::: problema Caso non previsto in una catena di scelte ¦ Unhandled case in a chain of conditionals
 Un programma di disegno conosce cinque figure. Dodici funzioni cominciano allo stesso modo: «se è un cerchio fai questo, se è un quadrato fai quest'altro…». Si aggiunge l'esagono, e bisogna ritoccare tutte e dodici. Undici sono a posto. Nella dodicesima, quella che calcola il costo della vernice, nessuno si è ricordato: per mesi gli esagoni escono dal conto con un'area di $0$. Si poteva chiedere l'area **alla figura**?
 @ A drawing program knows five shapes. Twelve functions start in the same way: "if it is a circle do this, if it is a square do that…". The hexagon is added, and all twelve must be touched up. Eleven are fine. In the twelfth, the one that computes the cost of the paint, nobody remembered: for months hexagons leave the calculation with an area of $0$. Could the area have been asked **of the shape**?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ Someone who sits among the violins and plays the drum has answered the gesture, and has ruined the concert. Having a method with the right name is too little: it must keep what the others expect.
 
 # esperimento
-::: previsione Una chiamata dentro l'altra ¦ One call inside another
+::: previsione Invio dinamico all'interno di una classe ¦ Dynamic dispatch within a class
 La classe Figura ha due metodi: `area`, che restituisce $0$, e `descrivi`, che stampa «area» seguito da ciò che restituisce `self.area()`. Quadrato discende da Figura e scrive una sua `area`, con il lato al quadrato; `descrivi` la eredita. Un quadrato di lato $3$ riceve `descrivi()`. Che cosa stampa?
 @ The class Shape has two methods: `area`, which returns $0$, and `describe`, which prints "area" followed by what `self.area()` returns. Square descends from Shape and writes its own `area`, the side squared; `describe` it inherits. A square of side $3$ receives `describe()`. What does it print?
 ( ) «area 0», perché `descrivi` è scritto dentro Figura.
@@ -75,7 +75,7 @@ $S$ chiede al più ciò che chiede $T$, e garantisce almeno ciò che garantisce 
 :::
 **È, oppure ha.** Un quadrato **è** una figura: discendere ha senso. Un'automobile **ha** un motore: il motore sta in un campo, e l'automobile gli passa le richieste. Questo secondo modo si chiama **composizione**. È più libero, perché il motore si può cambiare anche a programma avviato, e per riusare un pezzo di codice è quasi sempre la scelta giusta.
 @ **Is, or has.** A square **is** a shape: descending makes sense. A car **has** an engine: the engine sits in a field, and the car passes requests on to it. This second way is called **composition**. It is freer, because the engine can be changed even while the program is running, and for reusing a piece of code it is almost always the right choice.
-::: approfondimento Quanto costa scegliere all'ultimo momento ¦ What it costs to choose at the last moment
+::: approfondimento Costo di una chiamata virtuale ¦ Cost of a virtual call
 In C++ e in Java il compilatore prepara per ogni classe una **tabella** di indirizzi, uno per metodo, sempre nello stesso ordine: `area` sta, per esempio, al posto $1$ in tutte le figure. Ogni oggetto porta l'indirizzo della tabella della sua classe. Chiamare `f.area()` vuol dire leggere quell'indirizzo, leggere il posto $1$ e [saltare lì](unit:istruzioni-e-assembly-3): due letture in memoria e un salto. La ricerca verso l'alto è già stata fatta, una volta per tutte, durante la compilazione. In Python le classi si possono cambiare mentre il programma gira, e la ricerca passa da dizionari; l'interprete ricorda l'ultima risposta trovata in ogni punto del programma e la riusa se la classe è la stessa.
 @ In C++ and in Java the compiler prepares for every class a **table** of addresses, one per method, always in the same order: `area` sits, for example, in place $1$ for all shapes. Every object carries the address of its class's table. Calling `f.area()` means reading that address, reading place $1$ and [jumping there](unit:istruzioni-e-assembly-3): two memory reads and one jump. The climb has already been done, once and for all, during compilation. In Python classes can be changed while the program runs, and the search goes through dictionaries; the interpreter remembers the last answer found at each point of the program and reuses it if the class is the same.
 :::
@@ -87,7 +87,7 @@ In C++ e in Java il compilatore prepara per ogni classe una **tabella** di indir
 @ **A square in a tight fit.** A Rectangle has `set_base(b)`, which guarantees: the base becomes $b$ **and the height stays as it was**. A program writes: base $5$, height $4$, area $20$, and this is proved. Square descends from Rectangle, and to stay square its `set_base` also moves the height. After the same two lines the base is $4$ and the area $16$: the proof of the program was correct, and it is the second implication that has failed. In geometry every square is a rectangle; among objects that **change**, a square keeps fewer promises. If the methods that change the sides are missing, the problem vanishes. $\square$
 
 # esempi
-::: esempio Tre canali e un tentativo in più ¦ Three channels and one more try
+::: esempio Interfaccia comune per tre canali ¦ Common interface for three channels
 Un negozio avvisa i clienti per posta elettronica, per messaggio o sul telefono, in quattro occasioni: ordine, spedizione, consegna, reso.
 @ A shop notifies its customers by e-mail, by text message or on the phone, on four occasions: order, shipping, delivery, return.
 **Con le domande.** In ognuna delle quattro occasioni c'è un «se è posta, se è messaggio, se è telefono»: $4\cdot3=12$ rami. Un canale nuovo ne aggiunge quattro, sparsi in quattro punti.
@@ -148,21 +148,21 @@ Il quadrato eredita `area` dal rettangolo, e la sua `descrivi` allunga quella di
 @ The square inherits `area` from the rectangle, and its `describe` extends that of Shape through `super`: three classes have collaborated on one line. The hand-written function chooses every time the same class that Python chooses, and for `rotate` it reaches the top without finding anyone.
 
 # errori
-::: errore Chiedere il tipo invece di chiamare ¦ Asking the type instead of calling
+::: errore Controllo esplicito del tipo ¦ Explicit type check
 Una catena di `if type(f) == Cerchio` ripetuta in più punti dice che manca un metodo. Il giorno in cui arriva un tipo nuovo, ogni catena va ritrovata a mano, e quella dimenticata tace. Con un metodo mancante, invece, il programma si ferma e dice il nome.
 @ A chain of `if type(f) == Circle` repeated in several places says that a method is missing. The day a new type arrives, every chain must be found by hand, and the forgotten one stays silent. With a missing method, instead, the program stops and says its name.
 :::
-::: errore Discendere per risparmiare righe ¦ Descending to save lines
+::: errore Ereditarietà per riuso del codice ¦ Inheritance for code reuse
 Una Pila che discende da `list` ha gratis `append` e `pop`, e con loro `insert`, che infila un elemento in mezzo: la [promessa della pila](unit:strutture-dati-1) è già rotta. Una Pila che **contiene** una lista offre soltanto i metodi che vuole.
 @ A Stack that descends from `list` gets `append` and `pop` for free, and with them `insert`, which slips an element into the middle: the [promise of the stack](unit:strutture-dati-1) is already broken. A Stack that **contains** a list offers only the methods it wants.
 :::
-::: errore Credere che dentro la classe madre si resti nella classe madre ¦ Believing that inside the parent class one stays in the parent class
+::: errore Invio statico presunto nella classe madre ¦ Static dispatch presumed in the parent class
 Chi scrive `self.area()` in Figura chiama la versione dell'oggetto, che forse sarà scritta fra dieci anni da un altro. È il punto di forza del meccanismo e la sua fragilità: riscrivere un metodo può cambiare il comportamento di altri che lo chiamano.
 @ Whoever writes `self.area()` in Shape calls the version of the object, which may be written ten years from now by someone else. It is the strength of the mechanism and its fragility: overriding one method can change the behaviour of others that call it.
 :::
 
 # esercizi
-::: esercizio Tre generazioni ¦ Three generations [base]
+::: esercizio Risoluzione su tre generazioni ¦ Resolution over three generations [base]
 A ha i metodi `f` e `g`; B discende da A e riscrive `g`; C discende da B e riscrive `f`. Il metodo `f` di A chiama `self.g()`. Chi risponde a: (a) `f` su un oggetto B; (b) `g` su un oggetto C; (c) la `g` chiamata da `f` su un oggetto B?
 @ A has the methods `f` and `g`; B descends from A and overrides `g`; C descends from B and overrides `f`. The method `f` of A calls `self.g()`. Who answers to: (a) `f` on an object B; (b) `g` on an object C; (c) the `g` called by `f` on an object B?
 >>> soluzione
@@ -175,7 +175,7 @@ A ha i metodi `f` e `g`; B discende da A e riscrive `g`; C discende da B e riscr
 **(c)** Si riparte dalla classe dell'oggetto, B: risponde B, anche se la chiamata è scritta in A.
 @ **(c)** We start again from the class of the object, B: B answers, even though the call is written in A.
 :::
-::: esercizio È oppure ha ¦ Is or has [base]
+::: esercizio Ereditarietà e composizione ¦ Inheritance and composition [base]
 Discendere o contenere? (a) Gatto e Animale; (b) Playlist e lista di brani; (c) Ascensore e Porta; (d) FileCompresso e File, se tutto ciò che si fa con un file si può fare con uno compresso.
 @ Descend or contain? (a) Cat and Animal; (b) Playlist and list of tracks; (c) Lift and Door; (d) CompressedFile and File, if everything one does with a file can be done with a compressed one.
 >>> soluzione
@@ -188,7 +188,7 @@ Discendere o contenere? (a) Gatto e Animale; (b) Playlist e lista di brani; (c) 
 **(c)** Contenere: anzi, ne ha una per piano. **(d)** Discendere va bene, perché la condizione è proprio quella della sostituzione.
 @ **(c)** Contain: indeed, it has one per floor. **(d)** Descending is fine, because the condition is exactly that of substitution.
 :::
-::: esercizio Chi può sostituire ¦ Who can stand in [medio]
+::: esercizio Contratti compatibili con la sostituzione ¦ Contracts compatible with substitution [medio]
 Il metodo `radice(x)` di T chiede $x\ge0$ e garantisce $|r^2-x|\le0{,}01$. Quali classi possono stare al posto di T? $S_1$ chiede $x\ge0$ e garantisce $|r^2-x|\le0{,}001$. $S_2$ chiede $x\ge1$ e garantisce $|r^2-x|\le0{,}01$. $S_3$ accetta ogni $x$, garantisce $|r^2-x|\le0{,}01$ se $x\ge0$ e restituisce $0$ altrimenti.
 @ The method `root(x)` of T asks $x\ge0$ and guarantees $|r^2-x|\le0.01$. Which classes can stand in for T? $S_1$ asks $x\ge0$ and guarantees $|r^2-x|\le0.001$. $S_2$ asks $x\ge1$ and guarantees $|r^2-x|\le0.01$. $S_3$ accepts every $x$, guarantees $|r^2-x|\le0.01$ if $x\ge0$ and returns $0$ otherwise.
 >>> soluzione
@@ -201,7 +201,7 @@ Il metodo `radice(x)` di T chiede $x\ge0$ e garantisce $|r^2-x|\le0{,}01$. Quali
 **$S_3$ sì.** Chiede meno, e per ogni $x$ che T avrebbe accettato garantisce lo stesso. Il comportamento sui numeri negativi è in più, e chi conosce soltanto T non lo vede.
 @ **$S_3$ yes.** It asks less, and for every $x$ that T would have accepted it guarantees the same. The behaviour on negative numbers is extra, and whoever knows only T does not see it.
 :::
-::: esercizio Due madri ¦ Two parents [medio]
+::: esercizio Ereditarietà multipla e linearizzazione ¦ Multiple inheritance and linearisation [medio]
 In Python una classe può discendere da due. A è in cima; B e C discendono da A; D si dichiara `class D(B, C)`. Python cerca nell'ordine D, B, C, A. Se `m` è scritto in A e in C, chi risponde a un oggetto D? Che cosa succederebbe con l'ordine D, B, A, C, e perché sarebbe scomodo?
 @ In Python a class can descend from two. A is at the top; B and C descend from A; D is declared `class D(B, C)`. Python searches in the order D, B, C, A. If `m` is written in A and in C, who answers for an object D? What would happen with the order D, B, A, C, and why would it be inconvenient?
 >>> soluzione
@@ -214,7 +214,7 @@ In Python una classe può discendere da due. A è in cima; B e C discendono da A
 **La regola.** Una classe viene sempre dopo tutte quelle che discendono da lei: A aspetta sia B sia C. È un [ordine compatibile con le frecce](unit:insiemi-e-relazioni-4) del disegno.
 @ **The rule.** A class always comes after all those that descend from it: A waits for both B and C. It is an [order compatible with the arrows](unit:insiemi-e-relazioni-4) of the drawing.
 :::
-::: esercizio Contare due volte ¦ Counting twice [avanzato]
+::: esercizio Classe base fragile ¦ Fragile base class [avanzato]
 Un Insieme ha `aggiungi(x)` e `aggiungi_tutti(v)`; il secondo chiama `self.aggiungi` per ogni elemento. Una sottoclasse vuole contare quante aggiunte sono state chieste: riscrive `aggiungi` (conta uno e chiama `super`) e `aggiungi_tutti` (conta la lunghezza di `v` e chiama `super`). Si aggiungono tre elementi con `aggiungi_tutti`. Quanto vale il contatore? Perché chi scrive la sottoclasse non può accorgersene leggendo l'interfaccia? Proponi una soluzione che resti giusta comunque sia scritta la classe madre.
 @ A Set has `add(x)` and `add_all(v)`; the second calls `self.add` for each element. A subclass wants to count how many additions have been requested: it overrides `add` (counts one and calls `super`) and `add_all` (counts the length of `v` and calls `super`). Three elements are added with `add_all`. What is the value of the counter? Why can't whoever writes the subclass notice it by reading the interface? Propose a solution that stays right however the parent class is written.
 >>> soluzione
@@ -229,7 +229,7 @@ Un Insieme ha `aggiungi(x)` e `aggiungi_tutti(v)`; il secondo chiama `self.aggiu
 :::
 
 # domande
-::: domanda Da dove si comincia a cercare ¦ Where the search starts
+::: domanda Punto di partenza della ricerca di un metodo ¦ Starting point of method lookup
 Un metodo scritto nella classe madre chiama `self.colore()`. Quale versione risponde?
 @ A method written in the parent class calls `self.colour()`. Which version answers?
 ( ) Quella della classe madre, perché la chiamata è scritta lì. | Succederebbe se la scelta fosse fatta prima di eseguire.
@@ -239,7 +239,7 @@ Un metodo scritto nella classe madre chiama `self.colore()`. Quale versione risp
 ( ) Quella scritta per ultima nel file. | L'ordine nel file è indifferente.
 @ The one written last in the file. | The order in the file is irrelevant.
 :::
-::: domanda Una promessa più debole ¦ A weaker promise
+::: domanda Garanzia indebolita in una sottoclasse ¦ Weakened guarantee in a subclass
 Un metodo di T garantisce una lista ordinata. Il metodo di S, che discende da T, restituisce gli stessi elementi in disordine e ci mette metà del tempo. S può sostituire T?
 @ A method of T guarantees a sorted list. The method of S, which descends from T, returns the same elements in disorder and takes half the time. Can S replace T?
 (x) No: chi si fida dell'ordine si troverebbe con risultati sbagliati. | Garantisce meno di T.
@@ -249,7 +249,7 @@ Un metodo di T garantisce una lista ordinata. Il metodo di S, che discende da T,
 ( ) Sì, perché è più veloce. | Una risposta sbagliata in fretta resta sbagliata.
 @ Yes, because it is faster. | A wrong answer given quickly is still wrong.
 :::
-::: domanda Aggiungere un tipo ¦ Adding a type
+::: domanda Estensione con un tipo nuovo ¦ Extension with a new type
 Dodici funzioni chiamano `f.area()` su figure qualunque. Si aggiunge la classe Esagono, con la sua `area`. Quante delle dodici vanno cambiate?
 @ Twelve functions call `f.area()` on arbitrary shapes. The class Hexagon is added, with its own `area`. How many of the twelve must be changed?
 ( ) Dodici. | Succede quando ogni funzione chiede il tipo.

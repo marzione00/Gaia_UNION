@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La frase che si morde la coda ¦ The sentence that bites its tail
+::: problema Generazione di testo per estrazioni successive ¦ Text generation by successive sampling
 Un modello sa dire, per ogni inizio di frase, quanto è probabile ogni parola seguente. Per fargli scrivere un testo sembra ovvio prendere ogni volta la più probabile. Prova: con un modello nato da ventiquattro lezioni di statistica si ottiene «la lettura. la lettura. la lettura.», all'infinito. Che cosa è andato storto?
 @ A model can say, for every beginning of a sentence, how probable each next word is. To make it write a text it seems obvious to take the most probable each time. Try it: with a model born from twenty-four statistics lessons we get “the reading. the reading. the reading.”, for ever. What went wrong?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The actor knows when they are inventing. From the shares alone nothing tells a memory from a well-built invention.
 
 # esperimento
-::: previsione Guardare più indietro ¦ Looking further back
+::: previsione Lunghezza del contesto in un modello a conteggi ¦ Context length in a count-based model
 Il modello del laboratorio conta quali parole seguono le ultime che ha scritto. Se passa da guardare una parola indietro a guardarne tre, che cosa succede su un testo **nuovo**?
 @ The laboratory's model counts which words follow the last ones it has written. If it goes from looking one word back to looking three back, what happens on a **new** text?
 ( ) Prevede molto meglio: ha più informazioni.
@@ -95,7 +95,7 @@ Un modello addestrato a prevedere il pezzo seguente impara ciò che **suona** pl
 :::
 Rimedi parziali: dare al modello le fonti da consultare e chiedergli di citarle, fargli usare una calcolatrice per i conti, premiarlo quando dichiara di non sapere. Chi legge controlla comunque ciò che conta.
 @ Partial remedies: give the model sources to consult and ask it to cite them, let it use a calculator for sums, reward it when it declares that it does not know. Whoever reads still checks what matters.
-::: approfondimento Quanto grande, quanto letto ¦ How large, how well read
+::: approfondimento Leggi di scala dei modelli linguistici ¦ Scaling laws of language models
 Nel $1948$ Claude Shannon mostrò testi inglesi composti a sorte: prima lettere con le frequenze giuste, poi parole scelte guardando la precedente. Aveva fatto il lavoro a mano, aprendo libri a caso. Nel $2020$ un gruppo guidato da Jared Kaplan osservò che la sorpresa media cala con regolarità quando crescono insieme pesi, testi e conti. Nel $2022$ Jordan Hoffmann e colleghi trovarono che molti modelli erano troppo grandi per ciò che avevano letto: con lo stesso calcolo, settanta miliardi di pesi e $1400$ miliardi di pezzi facevano meglio di modelli quattro volte più grandi. Circa venti pezzi letti per ogni peso.
 @ In $1948$ Claude Shannon showed English texts composed by chance: first letters with the right frequencies, then words chosen by looking at the previous one. He had done the work by hand, opening books at random. In $2020$ a group led by Jared Kaplan observed that the mean surprise falls regularly when weights, texts and calculations grow together. In $2022$ Jordan Hoffmann and colleagues found that many models were too large for what they had read: with the same computation, seventy billion weights and $1400$ billion tokens did better than models four times larger. About twenty tokens read for every weight.
 :::
@@ -111,7 +111,7 @@ Nel $1948$ Claude Shannon mostrò testi inglesi composti a sorte: prima lettere 
 @ **The perplexity of the indifferent.** If every word receives $\tfrac1V$, the mean surprise is $\ln V$ and the perplexity $V$. A model that learns goes below $V$; below that of the author of the text, on average, nobody can go. $\square$
 
 # esempi
-::: esempio La probabilità di una frase ¦ The probability of a sentence
+::: esempio Probabilità e perplessità di una frase ¦ Probability and perplexity of a sentence
 Un modello dà $P(\text{⟦il¦the⟧})=0{,}1$, $P(\text{⟦mare¦sea⟧}\mid\text{⟦il¦the⟧})=0{,}02$, $P(\text{⟦luccica¦shines⟧}\mid\text{⟦il mare¦the sea⟧})=0{,}05$. Quanto vale la probabilità della frase, e quanto la perplessità?
 @ A model gives $P(\text{the})=0.1$, $P(\text{sea}\mid\text{the})=0.02$, $P(\text{shines}\mid\text{the sea})=0.05$. What is the probability of the sentence, and what is the perplexity?
 **La probabilità.** $0{,}1\cdot0{,}02\cdot0{,}05=0{,}0001$.
@@ -121,7 +121,7 @@ Un modello dà $P(\text{⟦il¦the⟧})=0{,}1$, $P(\text{⟦mare¦sea⟧}\mid\te
 **La lettura.** Ogni testo preciso è improbabilissimo. Si confrontano perplessità, che tolgono l'effetto della lunghezza.
 @ **The reading.** Every precise text is extremely improbable. We compare perplexities, which remove the effect of length.
 :::
-::: esempio Raffreddare e tagliare ¦ Cooling and cutting
+::: esempio Temperatura e troncamento della distribuzione ¦ Temperature and truncation of the distribution
 Le quote sono $0{,}4$, $0{,}25$, $0{,}18$, $0{,}12$, $0{,}05$. Calcola quelle con $T=\tfrac12$, con il taglio alle prime tre, e con il taglio di massa all'$80\%$.
 @ The shares are $0.4$, $0.25$, $0.18$, $0.12$, $0.05$. Calculate those with $T=\tfrac12$, with the cut at the first three, and with the mass cut at $80\%$.
 **Con $T=\tfrac12$** si fanno i quadrati: $0{,}16$; $0{,}0625$; $0{,}0324$; $0{,}0144$; $0{,}0025$, somma $0{,}2718$. Quote $59\%$, $23\%$, $12\%$, $5\%$, $1\%$.
@@ -131,7 +131,7 @@ Le quote sono $0{,}4$, $0{,}25$, $0{,}18$, $0{,}12$, $0{,}05$. Calcola quelle co
 **Massa $80\%$.** $0{,}4+0{,}25=0{,}65$ è poco, con la terza si arriva a $0{,}83$: di nuovo tre parole. Se la prima avesse avuto $0{,}85$ ne sarebbe bastata una.
 @ **Mass $80\%$.** $0.4+0.25=0.65$ is too little, with the third we reach $0.83$: three words again. If the first had had $0.85$ one would have been enough.
 :::
-::: esempio Quanto costa un addestramento ¦ What a training run costs
+::: esempio Costo di un addestramento ¦ Cost of a training run
 Un modello ha $70$ miliardi di pesi e legge $1400$ miliardi di pezzi. Per ogni pezzo servono circa $6$ operazioni per peso, fra andata e ritorno. Quante operazioni in tutto? Quanto tempo con mille schede da $10^{15}$ operazioni al secondo, usate a metà?
 @ A model has $70$ billion weights and reads $1400$ billion tokens. For every token about $6$ operations per weight are needed, forwards and backwards. How many operations in all? How long with a thousand cards of $10^{15}$ operations per second, used at half?
 **Le operazioni.** $6\cdot7\cdot10^{10}\cdot1{,}4\cdot10^{12}=5{,}88\cdot10^{23}$.
@@ -174,21 +174,21 @@ Il primo attore prende sempre la parola più frequente e gira in tondo. Il secon
 @ The first actor always takes the most frequent word and goes round in circles. The second follows the shares. The third flattens them, and chooses almost evenly among the possible words.
 
 # errori
-::: errore Scambiare sicurezza e verità ¦ Mistaking confidence for truth
+::: errore Probabilità elevata scambiata per verità ¦ High probability mistaken for truth
 Una quota del $95\%$ sulla parola seguente dice che nei testi, dopo quell'inizio, viene quasi sempre quella parola. Se i testi ripetono un errore, il modello lo ripete con sicurezza.
 @ A share of $95\%$ on the next word says that in the texts, after that beginning, that word almost always follows. If the texts repeat a mistake, the model repeats it with confidence.
 :::
-::: errore Confrontare perplessità diverse ¦ Comparing different perplexities
+::: errore Perplessità con vocabolari diversi ¦ Perplexity with different vocabularies
 La perplessità conta i pezzi. Due modelli con vocabolari diversi tagliano lo stesso testo in un numero diverso di pezzi, e i loro valori non si confrontano direttamente. Si passa ai bit per carattere.
 @ Perplexity counts tokens. Two models with different vocabularies cut the same text into a different number of tokens, and their values cannot be compared directly. We switch to bits per character.
 :::
-::: errore Credere che ricordi la conversazione ¦ Believing that it remembers the conversation
+::: errore Memoria attribuita al modello ¦ Memory attributed to the model
 A ogni passo il modello rilegge tutto il testo che gli si dà, e nient'altro. Se una conversazione supera la lunghezza massima, l'inizio esce dalla finestra e per lui è come se mancasse, a meno che un programma attorno glielo riporti.
 @ At every step the model rereads all the text it is given, and nothing else. If a conversation exceeds the maximum length, the beginning falls out of the window and for it is as if it were missing, unless a program around it brings it back.
 :::
 
 # esercizi
-::: esercizio Temperatura a mano ¦ Temperature by hand [base]
+::: esercizio Effetto della temperatura su tre parole ¦ Effect of temperature on three words [base]
 Tre parole hanno quote $0{,}5$, $0{,}3$, $0{,}2$. Trova le quote con $T=0{,}5$ e con la sola prima coppia.
 @ Three words have shares $0.5$, $0.3$, $0.2$. Find the shares with $T=0.5$ and with only the first pair.
 >>> soluzione
@@ -198,7 +198,7 @@ Tre parole hanno quote $0{,}5$, $0{,}3$, $0{,}2$. Trova le quote con $T=0{,}5$ e
 **Prime due.** $\tfrac{0{,}5}{0{,}8}=62{,}5\%$ e $37{,}5\%$.
 @ **First two.** $\tfrac{0.5}{0.8}=62.5\%$ and $37.5\%$.
 :::
-::: esercizio Quante terne ¦ How many triples [base]
+::: esercizio Numero di coppie e di terne ¦ Number of pairs and triples [base]
 Un vocabolario ha $20\,000$ parole. Quante coppie e quante terne diverse sono possibili? Se una biblioteca contiene un miliardo di parole, quale quota delle terne può contenere al massimo?
 @ A vocabulary has $20\,000$ words. How many different pairs and triples are possible? If a library contains a billion words, what share of the triples can it contain at most?
 >>> soluzione
@@ -208,7 +208,7 @@ Un vocabolario ha $20\,000$ parole. Quante coppie e quante terne diverse sono po
 **La quota.** $\tfrac{10^9}{8\cdot10^{12}}\approx 0{,}01\%$. Molte terne mancanti sono comunque frasi sensate.
 @ **The share.** $\tfrac{10^9}{8\cdot10^{12}}\approx 0.01\%$. Many of the missing triples are sensible phrases all the same.
 :::
-::: esercizio La frase migliore ¦ The best sentence [medio]
+::: esercizio Ricerca a fascio e scelta avida ¦ Beam search and greedy choice [medio]
 Dopo l'inizio, un modello dà: «rosso» $0{,}5$, «verde» $0{,}3$, «blu» $0{,}2$. Dopo «rosso»: due seguiti da $0{,}5$. Dopo «verde»: uno da $0{,}9$ e uno da $0{,}1$. Dopo «blu»: uno da $1$. Quale coppia è la più probabile? Quale si ottiene scegliendo sempre la più probabile? E tenendo aperte le **due** strade migliori a ogni passo?
 @ After the beginning, a model gives: “red” $0.5$, “green” $0.3$, “blue” $0.2$. After “red”: two continuations of $0.5$. After “green”: one of $0.9$ and one of $0.1$. After “blue”: one of $1$. Which pair is the most probable? Which do we get by always choosing the most probable? And by keeping the **two** best paths open at every step?
 >>> soluzione
@@ -221,7 +221,7 @@ Dopo l'inizio, un modello dà: «rosso» $0{,}5$, «verde» $0{,}3$, «blu» $0{
 **Due strade aperte.** Si tengono «rosso» e «verde», e al passo dopo si trova $0{,}27$. È una ricerca a fascio: utile per tradurre, meno per raccontare, perché le frasi più probabili sono anche le più scontate.
 @ **Two paths open.** We keep “red” and “green”, and at the next step we find $0.27$. It is a beam search: useful for translating, less for storytelling, because the most probable sentences are also the most predictable.
 :::
-::: esercizio Riconoscere la copia ¦ Recognising the copy [medio]
+::: esercizio Riconoscimento di un testo copiato ¦ Recognition of a copied text [medio]
 Nel laboratorio, con tre parole di contesto, il 95% degli inizi visti ha una sola continuazione (93% in inglese). Che cosa ne segue per i testi che il modello scrive? Come controlleresti se un modello molto più grande sta ricopiando?
 @ In the laboratory, with three words of context, 93% of the beginnings seen have a single continuation (95% in Italian). What follows for the texts the model writes? How would you check whether a much larger model is copying?
 >>> soluzione
@@ -231,7 +231,7 @@ Nel laboratorio, con tre parole di contesto, il 95% degli inizi visti ha una sol
 **Il controllo.** Si cercano nel testo di addestramento le sequenze lunghe scritte dal modello, per esempio dodici parole di fila uguali. Oppure gli si dà l'inizio di un testo noto e si guarda se lo continua alla lettera.
 @ **The check.** We search the training text for long sequences written by the model, for example twelve identical words in a row. Or we give it the beginning of a known text and see whether it continues it to the letter.
 :::
-::: esercizio Il limite di chi prevede ¦ The limit of whoever predicts [avanzato]
+::: esercizio Entropia come limite della perdita ¦ Entropy as the limit of the loss [avanzato]
 Un autore scrive estraendo ogni parola da una distribuzione $p$. Un modello la crede $q$. Mostra che la sorpresa media del modello supera quella dell'autore di una quantità mai negativa, e di' quale. Che cosa significa per un modello con perplessità $12$ su un testo la cui perplessità vera è $10$?
 @ An author writes drawing every word from a distribution $p$. A model believes it is $q$. Show that the model's mean surprise exceeds the author's by a quantity that is never negative, and say which. What does it mean for a model with perplexity $12$ on a text whose true perplexity is $10$?
 >>> soluzione
@@ -246,7 +246,7 @@ Un autore scrive estraendo ogni parola da una distribuzione $p$. Un modello la c
 :::
 
 # domande
-::: domanda Una citazione perfetta ¦ A perfect quotation
+::: domanda Verifica di una citazione generata ¦ Check of a generated citation
 Un modello ti dà una citazione con autore, titolo, anno e pagina. Che cosa ne sai?
 @ A model gives you a quotation with author, title, year and page. What do you know about it?
 ( ) Che esiste: nessuno inventerebbe un numero di pagina. | Un numero di pagina è facilissimo da comporre, ha la forma giusta.
@@ -256,7 +256,7 @@ Un modello ti dà una citazione con autore, titolo, anno e pagina. Che cosa ne s
 (x) Che ha la forma di una citazione; se esiste va controllato. | Il modello produce sequenze plausibili, e la forma delle citazioni è regolare.
 @ That it has the form of a quotation; whether it exists must be checked. | The model produces plausible sequences, and the form of quotations is regular.
 :::
-::: domanda Temperatura zero ¦ Temperature zero
+::: domanda Affidabilità a temperatura zero ¦ Reliability at zero temperature
 Con la temperatura quasi nulla un modello diventa più affidabile?
 @ With almost zero temperature does a model become more reliable?
 ( ) No, perché sceglie a caso. | A temperatura quasi nulla il caso sparisce.
@@ -266,7 +266,7 @@ Con la temperatura quasi nulla un modello diventa più affidabile?
 (x) Diventa ripetibile: dà sempre la risposta che ritiene più probabile, giusta o sbagliata. | La temperatura cambia la scelta, le quote restano quelle.
 @ It becomes repeatable: it always gives the answer it considers most probable, right or wrong. | The temperature changes the choice, the shares stay the same.
 :::
-::: domanda Contesti nuovi ¦ New contexts
+::: domanda Generalizzazione a contesti mai visti ¦ Generalisation to unseen contexts
 Perché un transformer prevede bene dopo un inizio di cento parole mai visto, mentre un modello a conteggi fallisce già con tre?
 @ Why does a transformer predict well after a beginning of a hundred words never seen, while a counting model already fails with three?
 ( ) Perché guarda soltanto l'ultima parola. | Le guarda tutte, con pesi che dipendono dal contenuto.

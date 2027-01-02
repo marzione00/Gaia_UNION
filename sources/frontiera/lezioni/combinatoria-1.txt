@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Le targhe finiranno? ¦ Will the number plates run out?
+::: problema Numero di targhe disponibili ¦ Number of available number plates
 Una targa italiana ha due lettere, tre cifre e altre due lettere. Le lettere permesse sono $22$, perché I, O, Q, U sono escluse. In Italia circolano circa $40$ milioni di automobili. Quante targhe si possono fare?
 @ An Italian number plate has two letters, three digits and two more letters. The permitted letters are $22$, because I, O, Q, U are excluded. About $40$ million cars circulate in Italy. How many plates can be made?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ An irregular tree must be counted branch by branch. Multiplication holds when the number of choices stays constant at each level.
 
 # esperimento
-::: previsione Le strette di mano ¦ The handshakes
+::: previsione Coppie non ordinate ¦ Unordered pairs
 Dieci persone si salutano, e ognuna stringe la mano a tutte le altre. Quante strette di mano in tutto?
 @ Ten people greet one another, and each shakes hands with all the others. How many handshakes in all?
 ( ) $90$
@@ -92,7 +92,7 @@ La domanda decisiva è sempre la stessa: **due costruzioni diverse danno oggetti
 @ | diagonals of a polygon with $n$ sides | $n(n-3)$ ordered endpoints, each twice | $\tfrac{n(n-3)}2$ |
 La terza riga mostra il valore del complementare. «Almeno una» costringerebbe a distinguere una ripetizione, due, tre, e i casi si intrecciano. Il contrario, «nessuna», è un caso solo.
 @ The third row shows the value of the complement. "At least one" would force us to distinguish one repetition, two, three, and the cases intertwine. The opposite, "none", is a single case.
-::: approfondimento Contare per ragionare sulla fisica ¦ Counting in order to reason about physics
+::: approfondimento Meccanica statistica di Boltzmann ¦ Boltzmann's statistical mechanics
 Nella seconda metà dell'Ottocento Ludwig Boltzmann ebbe un'idea audace: l'entropia di un gas è, a meno di una costante, il logaritmo del numero di disposizioni microscopiche compatibili con ciò che si osserva. Mettiamo $100$ molecole in una scatola divisa a metà. Le disposizioni sono $2^{100}$, una scelta fra destra e sinistra per ciascuna. Quella con tutte a sinistra è una sola; quelle con $50$ da ogni parte sono circa $10^{29}$. Il gas si distribuisce in modo uniforme senza che alcuna forza lo spinga: le disposizioni equilibrate sono immensamente più numerose. Con un numero di molecole realistico, un $1$ seguito da ventitré zeri, la differenza diventa certezza. Il secondo principio della termodinamica, visto così, è un teorema sul contare.
 @ In the second half of the nineteenth century Ludwig Boltzmann had a bold idea: the entropy of a gas is, up to a constant, the logarithm of the number of microscopic arrangements compatible with what is observed. Put $100$ molecules in a box divided in half. The arrangements are $2^{100}$, a choice between right and left for each. The one with all of them on the left is a single one; those with $50$ on each side are about $10^{29}$. The gas spreads out evenly without any force pushing it: the balanced arrangements are immensely more numerous. With a realistic number of molecules, a $1$ followed by twenty-three zeros, the difference becomes certainty. The second law of thermodynamics, seen this way, is a theorem about counting.
 :::
@@ -106,7 +106,7 @@ Dalla dimostrazione si vede dove sta l'ipotesi: ogni classe deve avere **la stes
 @ The proof shows where the hypothesis lies: every class must have **the same** size. If some have fewer, dividing gives a wrong number, sometimes even with a decimal part, which is a useful alarm bell.
 
 # esempi
-::: esempio Un percorso in città ¦ A route in the city
+::: esempio Percorsi su un reticolo ¦ Lattice paths
 Per andare a scuola si percorrono $4$ isolati verso est e $3$ verso nord, senza mai tornare indietro. Quanti percorsi?
 @ To go to school one walks $4$ blocks east and $3$ north, never going back. How many routes?
 **La costruzione.** Un percorso è una parola di $7$ lettere con quattro E e tre N. Basta dire in quali posti stanno le N.
@@ -116,7 +116,7 @@ Per andare a scuola si percorrono $4$ isolati verso est e $3$ verso nord, senza 
 **Il risultato.** $210:6=35$, la casella $k=3$ della riga $7$ del triangolo.
 @ **The result.** $210:6=35$, box $k=3$ of row $7$ of the triangle.
 :::
-::: esempio Gli anagrammi ¦ The anagrams
+::: esempio Anagrammi con lettere ripetute ¦ Anagrams with repeated letters
 Quante parole, anche senza senso, si ottengono riordinando le lettere di MATEMATICA?
 @ How many words, even meaningless ones, are obtained by rearranging the letters of MATEMATICA?
 **Come se fossero diverse.** Dieci lettere: $10\cdot9\cdots1=3\,628\,800$ file.
@@ -126,7 +126,7 @@ Quante parole, anche senza senso, si ottengono riordinando le lettere di MATEMAT
 **Il risultato.** $3\,628\,800:24=151\,200$.
 @ **The result.** $3\,628\,800:24=151\,200$.
 :::
-::: esempio Una perla e una collana ¦ A bead and a necklace
+::: esempio Collane e lemma di Burnside ¦ Necklaces and Burnside's lemma
 Si infilano $3$ perle, ciascuna bianca o nera, in un anello che può ruotare. Quante collane diverse?
 @ $3$ beads, each white or black, are threaded on a ring that can rotate. How many different necklaces?
 **Il conto affrettato.** Le file sono $2^3=8$, le rotazioni $3$: $\tfrac83$ è impossibile.
@@ -163,21 +163,21 @@ Per le collane il programma sceglie un rappresentante per ogni classe, la rotazi
 @ For the necklaces the program chooses a representative for each class, the rotation that comes first in alphabetical order. It is the safest way to count objects "up to" something, as long as the list is short.
 
 # errori
-::: errore Moltiplicare scelte che si ostacolano ¦ Multiplying choices that obstruct each other
+::: errore Prodotto di scelte dipendenti ¦ Product of dependent choices
 «Un numero pari di tre cifre diverse: $5$ scelte per l'ultima, $9$ per la prima, $8$ per la seconda.» Se l'ultima è $0$ la prima ha $9$ scelte, altrimenti ne ha $8$. Si separano i due casi: $1\cdot9\cdot8+4\cdot8\cdot8=328$.
 @ "An even number of three different digits: $5$ choices for the last, $9$ for the first, $8$ for the second." If the last is $0$ the first has $9$ choices, otherwise it has $8$. Separate the two cases: $1\cdot9\cdot8+4\cdot8\cdot8=328$.
 :::
-::: errore Contare «almeno» fissando un esempio ¦ Counting "at least" by fixing an example
+::: errore Conteggio di «almeno uno» con un elemento fissato ¦ Counting «at least one» with a fixed element
 Parole di $3$ lettere, da un alfabeto di $26$, con almeno una A: scegliere il posto della A e riempire gli altri dà $3\cdot26^2=2028$, e conta AAB due volte. Il complementare dà $26^3-25^3=1951$.
 @ Words of $3$ letters, from an alphabet of $26$, with at least one A: choosing the place of the A and filling the others gives $3\cdot26^2=2028$, and counts AAB twice. The complement gives $26^3-25^3=1951$.
 :::
-::: errore Dividere senza controllare le classi ¦ Dividing without checking the classes
+::: errore Quoziente con classi di dimensione diversa ¦ Quotient with classes of different size
 La regola del quoziente chiede classi tutte uguali. Quando qualche oggetto ha una simmetria, come la collana di un colore solo, i casi speciali si contano a parte.
 @ The quotient rule requires classes that are all equal. When some object has a symmetry, like the necklace of a single colour, the special cases are counted separately.
 :::
 
 # esercizi
-::: esercizio Prodotti e somme ¦ Products and sums [base]
+::: esercizio Regola del prodotto e regola della somma ¦ Product rule and sum rule [base]
 Un menu ha $4$ primi, $5$ secondi e $3$ dolci. Quanti pasti completi? Quanti pasti con un piatto solo? Quanti con primo e secondo, e il dolce facoltativo?
 @ A menu has $4$ first courses, $5$ second courses and $3$ desserts. How many full meals? How many meals of a single dish? How many with first and second course, and an optional dessert?
 >>> soluzione
@@ -190,7 +190,7 @@ Un menu ha $4$ primi, $5$ secondi e $3$ dolci. Quanti pasti completi? Quanti pas
 **Dolce facoltativo.** «Niente dolce» è una quarta possibilità: $4\cdot5\cdot4=80$.
 @ **Optional dessert.** "No dessert" is a fourth possibility: $4\cdot5\cdot4=80$.
 :::
-::: esercizio Password corte ¦ Short passwords [base]
+::: esercizio Numero di password brevi ¦ Number of short passwords [base]
 Quante password di $4$ caratteri si formano con le $26$ lettere minuscole e le $10$ cifre? E quante contengono almeno una cifra?
 @ How many passwords of $4$ characters are formed with the $26$ lower-case letters and the $10$ digits? And how many contain at least one digit?
 >>> soluzione
@@ -216,7 +216,7 @@ Quanti rettangoli, quadrati compresi, si vedono in una scacchiera $8\times8$?
 **Il prodotto.** $36^2=1296$. I quadrati sono molti meno: $1+4+9+\dots+64=204$.
 @ **The product.** $36^2=1296$. The squares are far fewer: $1+4+9+\dots+64=204$.
 :::
-::: esercizio Attorno a un tavolo ¦ Around a table [medio]
+::: esercizio Disposizioni attorno a un tavolo ¦ Arrangements around a table [medio]
 In quanti modi $6$ persone si siedono a un tavolo rotondo, se contano soltanto i vicini di destra e di sinistra? E se anche la destra e la sinistra si possono scambiare?
 @ In how many ways do $6$ people sit at a round table, if only the right and left neighbours matter? And if right and left can be swapped too?
 >>> soluzione
@@ -229,7 +229,7 @@ In quanti modi $6$ persone si siedono a un tavolo rotondo, se contano soltanto i
 **Anche lo specchio.** Si divide ancora per $2$: $60$. È il conto giusto anche per i braccialetti di sei perle diverse.
 @ **The mirror too.** Divide again by $2$: $60$. It is also the right count for bracelets of six different beads.
 :::
-::: esercizio Regioni e triangoli ¦ Regions and triangles [avanzato]
+::: esercizio Intersezioni delle diagonali di un poligono ¦ Intersections of the diagonals of a polygon [avanzato]
 In un poligono convesso con $n$ vertici, dove tre diagonali non passano mai per lo stesso punto interno, quanti sono i punti d'incontro fra diagonali? E quanti triangoli hanno i vertici fra quelli del poligono e **nessun** lato in comune con esso?
 @ In a convex polygon with $n$ vertices, where no three diagonals pass through the same interior point, how many meeting points of diagonals are there? And how many triangles have their vertices among those of the polygon and **no** side in common with it?
 >>> soluzione
@@ -247,7 +247,7 @@ In un poligono convesso con $n$ vertici, dove tre diagonali non passano mai per 
 :::
 
 # domande
-::: domanda Moltiplicare o sommare ¦ Multiply or add
+::: domanda Scelta fra somma e prodotto ¦ Choice between sum and product
 Da Roma a Milano ci sono $3$ treni e $5$ voli che vanno bene. Per l'andata e il ritorno, con mezzi scelti liberamente, le possibilità sono:
 @ From Rome to Milan there are $3$ suitable trains and $5$ suitable flights. For the outward and return journeys, with freely chosen means, the possibilities are:
 ( ) $16$ | È la somma di due andate: le scelte successive si moltiplicano.
@@ -257,7 +257,7 @@ Da Roma a Milano ci sono $3$ treni e $5$ voli che vanno bene. Per l'andata e il 
 (x) $64$ | $(3+5)$ per l'andata, altrettante per il ritorno.
 @ $64$ | $(3+5)$ for the outward journey, as many for the return.
 :::
-::: domanda Quando si divide ¦ When to divide
+::: domanda Condizione per la regola del quoziente ¦ Condition for the quotient rule
 Tre medaglie uguali si assegnano a tre persone diverse scelte fra $10$. Si calcola $10\cdot9\cdot8$ e poi:
 @ Three equal medals are given to three different people chosen from $10$. We calculate $10\cdot9\cdot8$ and then:
 ( ) Si lascia così. | Andrebbe bene con oro, argento e bronzo.
@@ -267,7 +267,7 @@ Tre medaglie uguali si assegnano a tre persone diverse scelte fra $10$. Si calco
 (x) Si divide per $6$. | Ogni terzetto è uscito $3\cdot2\cdot1$ volte: $120$.
 @ We divide by $6$. | Every trio has come out $3\cdot2\cdot1$ times: $120$.
 :::
-::: domanda Il campanello d'allarme ¦ The alarm bell
+::: domanda Risultato non intero di un conteggio ¦ Non-integer result of a count
 Un conto per quoziente dà $\tfrac{25}2$. Che cosa significa?
 @ A count by quotient gives $\tfrac{25}2$. What does it mean?
 ( ) Che si arrotonda a $12$. | Un conteggio sbagliato resta sbagliato anche arrotondato.

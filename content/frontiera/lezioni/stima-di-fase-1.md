@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una porta che sembra ferma
+::: problema Misura della fase di un autostato
 Un laboratorio ha costruito una porta $U$. Applicata a un certo stato $\ket u$ lo restituisce identico, a parte una fase: $U\ket u=e^{2\pi i\varphi}\ket u$. Le misure prima e dopo la porta danno gli stessi risultati, sempre. Come si scopre quanto vale $\varphi$?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la porta ha una fase $\varphi$, misurata in giri. A sinistra la lancetta del controllo, a destra la probabilità di leggere $0$ per ogni fase possibile. La linea tratteggiata mostra tutte le fasi che danno la stessa probabilità.
 
-::: previsione Ripetere la porta
+::: previsione Amplificazione della fase con le potenze
 La fase vale $0{,}2$. Invece di applicare la porta una volta, la applichi quattro volte fra le due $H$. Che cosa si guadagna, e che cosa si perde?
 ( ) La probabilità diventa quattro volte più grande.
 (x) Una piccola differenza di fase si vede meglio, e più fasi diverse danno la stessa probabilità.
@@ -83,7 +83,7 @@ lo stesso per ogni $\varphi$. Una cifra decimale in più costa cento volte più 
 
 La soluzione è combinare: potenze piccole per sapere dove si è, potenze grandi per vedere i dettagli. È la [prossima lezione](unit:stima-di-fase-2).
 
-::: approfondimento Orologi veri
+::: approfondimento Orologi atomici
 Un orologio al cesio funziona così. Un impulso mette ogni atomo in una sovrapposizione di due livelli, come una $H$. L'atomo viaggia libero per circa mezzo secondo, e la fase fra i livelli gira oltre nove miliardi di volte al secondo. Un secondo impulso confronta quella fase con l'oscillatore del laboratorio, e la frazione di atomi trovati in un livello dice se l'oscillatore va corretto. Più lungo è il volo, più ripida è la curva: è la potenza $U^m$. Il metodo si deve a Norman Ramsey, e la definizione del secondo si appoggia a questa misura.
 :::
 
@@ -99,7 +99,7 @@ perché i due ultimi termini sono coniugati. Con $S^\dagger$ prima dell'ultima $
 
 ## Esempi svolti {#esempi}
 
-::: esempio La fase di una T
+::: esempio Probabilità per la porta $T$
 La porta è $T$ e lo stato proprio è $\ket1$. Quali probabilità dà la prova, con e senza il quarto di giro?
 
 **La fase.** $T\ket1=e^{i\pi/4}\ket1$: $\varphi=\tfrac18$.
@@ -109,7 +109,7 @@ La porta è $T$ e lo stato proprio è $\ket1$. Quali probabilità dà la prova, 
 **La lettura.** La prima, da sola, è compatibile con $\tfrac18$ e con $\tfrac78$. La seconda con $\tfrac18$ e con $\tfrac38$. Insieme resta $\tfrac18$.
 :::
 
-::: esempio Tre cifre a caro prezzo
+::: esempio Costo di una precisione di un millesimo
 Vuoi conoscere $\varphi$ con un errore tipico di un millesimo di giro. Quante esecuzioni servono con una porta sola? E con sedici porte in fila?
 
 **Una porta.** $\tfrac1{2\pi\sqrt n}=0{,}001$ dà $n=\bigl(\tfrac{1000}{2\pi}\bigr)^2\approx25\,300$.
@@ -119,7 +119,7 @@ Vuoi conoscere $\varphi$ con un errore tipico di un millesimo di giro. Quante es
 **La lettura.** Sedici volte meno porte. Restano però sedici intervalli possibili, e bisogna sapere già in quale ci si trova.
 :::
 
-::: esempio Uno stato qualunque
+::: esempio Bersaglio in sovrapposizione di autostati
 La porta è $Z$ e il bersaglio è $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$. Che cosa misura la prova di Hadamard?
 
 **Il valore medio.** $\langle\psi|Z|\psi\rangle=\cos^2\tfrac\theta2-\sin^2\tfrac\theta2=\cos\theta$.
@@ -169,21 +169,21 @@ Ogni volta che le esecuzioni si moltiplicano per cento, si guadagna una cifra. L
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare la fase misurando il bersaglio
+::: errore Fase cercata sul bersaglio
 Il bersaglio esce identico in ogni caso. La fase è passata sul controllo, ed è quello che va letto.
 :::
 
-::: errore Dimenticare la seconda fase possibile
+::: errore Ambiguità di segno della fase
 $\varphi$ e $1-\varphi$ hanno lo stesso coseno. Serve la seconda prova, con $S^\dagger$, per sapere in quale verso gira la lancetta.
 :::
 
-::: errore Trascurare la fase comune di U
+::: errore Fase globale sotto controllo
 Sotto controllo $U$ ed $e^{i\alpha}U$ sono porte diverse, e la prova legge fasi diverse. Prima di fidarsi del risultato bisogna sapere quale delle due il circuito esegue davvero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla probabilità alla fase [base]
+::: esercizio Fasi compatibili con una probabilità [base]
 La prova dà $P(0)=0{,}75$. Quali fasi sono possibili? Con il quarto di giro si trova $P(0)\approx0{,}067$: quale resta?
 >>> soluzione
 **Il coseno.** $\cos2\pi\varphi=0{,}5$: $2\pi\varphi=60°$ oppure $300°$, cioè $\varphi=\tfrac16$ oppure $\tfrac56$.
@@ -191,7 +191,7 @@ La prova dà $P(0)=0{,}75$. Quali fasi sono possibili? Con il quarto di giro si 
 **Il seno.** $\sin2\pi\varphi=2\cdot0{,}067-1\approx-0{,}866$: la lancetta è in basso, $\varphi=\tfrac56$.
 :::
 
-::: esercizio Tre porte note [base]
+::: esercizio Fasi di tre porte note [base]
 Trova la fase dello stato proprio $\ket1$ per $Z$, $S$ e $T^\dagger$, e la probabilità di leggere $0$ nella prova semplice.
 >>> soluzione
 **Le fasi.** $\tfrac12$, $\tfrac14$, $-\tfrac18$ cioè $\tfrac78$.
@@ -199,7 +199,7 @@ Trova la fase dello stato proprio $\ket1$ per $Z$, $S$ e $T^\dagger$, e la proba
 **Le probabilità.** $0$, $\tfrac12$, $0{,}854$. $T$ e $T^\dagger$ danno lo stesso numero.
 :::
 
-::: esercizio Quante porte per una cifra [medio]
+::: esercizio Porte necessarie per una cifra in più [medio]
 Vuoi passare da un errore di $0{,}01$ a uno di $0{,}001$ giri. Partendo da $n$ esecuzioni con una porta ciascuna, confronta due modi: aumentare $n$, oppure usare $U^{10}$. Quante porte in più, in proporzione?
 >>> soluzione
 **Più esecuzioni.** L'errore scende come $\tfrac1{\sqrt n}$: servono $100n$ esecuzioni, cento volte le porte.
@@ -209,7 +209,7 @@ Vuoi passare da un errore di $0{,}01$ a uno di $0{,}001$ giri. Partendo da $n$ e
 **La condizione.** Il circuito è dieci volte più lungo, e la macchina deve restare coerente per tutto quel tempo.
 :::
 
-::: esercizio Un controllo che perde la fase [medio]
+::: esercizio Effetto della perdita di coerenza [medio]
 Durante la prova il controllo viene disturbato, e con probabilità $q$ la sua fase diventa casuale. Quanto vale $P(0)$? Con $q=0{,}2$ e $\varphi=0$, quale fase dedurrebbe chi ignora il guasto?
 >>> soluzione
 **La media.** Con fase casuale $P(0)=\tfrac12$. In tutto $P(0)=(1-q)\tfrac{1+\cos2\pi\varphi}2+\tfrac q2=\tfrac12\bigl(1+(1-q)\cos2\pi\varphi\bigr)$.
@@ -219,7 +219,7 @@ Durante la prova il controllo viene disturbato, e con probabilità $q$ la sua fa
 **Il rimedio.** Usando seno e coseno insieme, il rumore accorcia la lancetta e lascia giusta la direzione.
 :::
 
-::: esercizio La traccia di un circuito [avanzato]
+::: esercizio Stima della traccia di un circuito [avanzato]
 Il bersaglio è un registro di $n$ qubit in una configurazione scelta a caso, diversa a ogni esecuzione. Dimostra che la prova di Hadamard dà in media $\tfrac12\bigl(1+\operatorname{Re}\tfrac{\operatorname{tr}U}{2^n}\bigr)$, dove $\operatorname{tr}U$ è la somma dei numeri sulla diagonale.
 >>> soluzione
 **Una configurazione.** Con bersaglio $\ket x$ la probabilità è $\tfrac12\bigl(1+\operatorname{Re}U_{xx}\bigr)$, perché $\langle x|U|x\rangle$ è il numero sulla diagonale nel posto $x$.
@@ -231,21 +231,21 @@ Il bersaglio è un registro di $n$ qubit in una configurazione scelta a caso, di
 
 ## Hai capito? {#domande}
 
-::: domanda Perché serve il controllo
+::: domanda Necessità della porta controllata
 Applicando $U$ direttamente a $\ket u$, senza controllo, la fase resta nascosta. Che cosa cambia con il controllo?
 ( ) La porta controllata gira di un angolo doppio. | L'angolo è lo stesso, e compare altrove.
 ( ) Il controllo misura il bersaglio senza disturbarlo. | Nessuno misura il bersaglio.
 (x) La porta agisce in un ramo soltanto, e la fase diventa una differenza fra i due rami. | Una differenza di fase si può trasformare in probabilità.
 :::
 
-::: domanda Il quarto di giro
+::: domanda Determinazione del segno del seno
 A che cosa serve ripetere la prova con una $S^\dagger$ prima dell'ultima $H$?
 (x) A distinguere $\varphi$ da $1-\varphi$. | La seconda prova legge il seno, che cambia segno.
 ( ) A ridurre l'errore statistico. | Quello scende aumentando le esecuzioni.
 ( ) A correggere la fase della porta. | La porta resta la stessa.
 :::
 
-::: domanda La porta ripetuta
+::: domanda Ambiguità introdotta dalle potenze
 Con $U^8$ la prova dice che $8\varphi$ ha parte frazionaria $0{,}4$. Quanto vale $\varphi$?
 ( ) $3{,}2$. | Una fase sta fra $0$ e $1$ giro.
 ( ) $0{,}05$. | È una delle possibilità.

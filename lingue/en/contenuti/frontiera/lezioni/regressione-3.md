@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The fertiliser that does harm
+::: problema Apparent effect of a fertiliser
 In ten plots fertiliser and harvest are measured. The line goes down: more fertiliser, less harvest. The supplier protests. Looking more closely, five plots are in a rich field, where the farmers use little, and five in a poor field, where they use plenty. How much does a kilo of fertiliser really yield?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Adding the field
+::: previsione Coefficient at fixed field
 With the fertiliser column alone the slope is $-0.45$ quintals per kilo. Adding the column “poor field”, what does it become?
 ( ) It stays $-0.45$: the fertiliser is the same.
 ( ) About zero: everything was due to the field.
@@ -82,7 +82,7 @@ The bias disappears in two cases: $z$ has no influence on $y$, or it is unconnec
 
 The table requires knowing how the phenomenon works. No calculation on the data alone can fill it in.
 
-::: approfondimento A footnote of 1899
+::: approfondimento Udny Yule and English pauperism
 The first great use of regression with several variables in the social sciences is by George Udny Yule. In $1899$ he studied whether in England the relief given outside the workhouses made the number of assisted poor grow, taking into account the population and the share of the elderly. He found a strong effect and wrote it in firm words. In a footnote he added that, strictly speaking, where he had written “due to” the reader should understand “associated with”. More than a century has passed, the columns have become hundreds, and that footnote should still be printed under many tables.
 :::
 
@@ -96,7 +96,7 @@ The first great use of regression with several variables in the social sciences 
 
 ## Worked examples {#esempi}
 
-::: esempio The formula put to the test
+::: esempio Computation of the bias of a slope
 Rebuild the slope $-0.45$ of the single line from the coefficients $0.63$ and $-6.46$.
 
 **The line of $g$ on $x$.** The $x$ have mean $5$ and $S_{xx}=60$. The sum of the products with $g$ is $0+1+2+3+4=10$, so $d=\tfrac16$.
@@ -106,7 +106,7 @@ Rebuild the slope $-0.45$ of the single line from the coefficients $0.63$ and $-
 **The reading.** Every extra kilo brings with it, on average, a sixth of “poor field”. The single line adds the effect of the kilo and that of the field that comes with it.
 :::
 
-::: esempio One control too many
+::: esempio Control for a mediating variable
 We study whether running makes people lose weight. The minutes of running and the calories burned in a day enter the model. The coefficient of running turns out almost zero. Is running useless?
 
 **What it measures.** The effect of running more for the same calories burned, that is burning fewer in other ways.
@@ -152,21 +152,21 @@ The last number of each row is the sum of the squared residuals. The field makes
 
 ## Common mistakes {#errori}
 
-::: errore “We controlled for everything”
+::: errore Complete control presumed
 We control for what was measured, and in the form in which it was put in. An unknown cause, or a badly measured one, lets part of the confusion through.
 :::
 
-::: errore Comparing coefficients with different units
+::: errore Comparison of coefficients in different units
 $0.63$ per kilo and $-6.46$ per field measure different things. To compare them we ask by how much $y$ changes for a realistic variation of each.
 :::
 
-::: errore Removing a column because it has a high p
+::: errore Variable removed because of its $p$-value
 If two columns resemble each other, both may have enormous errors, and together be indispensable. We look at the $F$ of the two together and at what they mean.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading three coefficients [base]
+::: esercizio Interpretation of three coefficients [base]
 Monthly salary $=1200+40\times$ years of work $+300\times$ diploma, with diploma $0$ or $1$. How much does someone with ten years and the diploma earn on average? What does the $300$ say?
 >>> soluzione
 **The prediction.** $1200+400+300=1900$.
@@ -174,7 +174,7 @@ Monthly salary $=1200+40\times$ years of work $+300\times$ diploma, with diploma
 **The $300$.** The mean difference between those with the diploma and those without, for the same years of work. In the model it is the same for every seniority, because the interaction is missing.
 :::
 
-::: esercizio Four seasons [base]
+::: esercizio Indicator variables for the seasons [base]
 How many indicator columns are needed for the season? If winter is the reference, what are the coefficients? What changes by choosing summer?
 >>> soluzione
 **The columns.** Three.
@@ -184,7 +184,7 @@ How many indicator columns are needed for the season? If winter is the reference
 **The reference.** The numbers change, the predictions and the differences between seasons stay the same.
 :::
 
-::: esercizio The sign of the bias [medio]
+::: esercizio Sign of a bias [medio]
 The effect of the hours of study on the mark is estimated ignoring the initial preparation. Those who start worse study more, and preparation helps the mark. Is the effect found too large or too small? And if those who start better studied more?
 >>> soluzione
 **The signs.** $b_2>0$ and $d<0$: the term $b_2d$ is negative, and the effect turns out too small, perhaps negative.
@@ -192,7 +192,7 @@ The effect of the hours of study on the mark is estimated ignoring the initial p
 **The other case.** $d>0$: the effect of study is exaggerated, because it takes the credit for the preparation.
 :::
 
-::: esercizio Two rulers [medio]
+::: esercizio Collinearity [medio]
 The height measured in the morning and that measured in the evening enter the model, with correlation $0.99$. By how much does the standard error of each grow compared with unconnected columns? Do the predictions get worse? What would you do?
 >>> soluzione
 **The inflation.** $\tfrac1{1-0.9801}\approx 50$: the error is about $7$ times larger.
@@ -202,7 +202,7 @@ The height measured in the morning and that measured in the evening enter the mo
 **The remedy.** Use the mean of the two measurements, or only one.
 :::
 
-::: esercizio Reading an interaction [avanzato]
+::: esercizio Interaction term [avanzato]
 $y=10+2x+3g+1.5\,gx$, with $g=1$ for the treated. Find the slope in the two groups, the effect of the treatment at $x=0$ and at $x=4$. How must $x$ be rewritten for the coefficient of $g$ to be the effect at $x=4$?
 >>> soluzione
 **The slopes.** $2$ in the controls, $3.5$ in the treated.
@@ -214,21 +214,21 @@ $y=10+2x+3g+1.5\,gx$, with $g=1$ for the treated. Find the slope in the two grou
 
 ## Did you get it? {#domande}
 
-::: domanda Equal in what
+::: domanda Meaning of a conditional coefficient
 In a model with area and number of rooms, the coefficient of the rooms is negative. What does it mean?
 ( ) Houses with more rooms cost less. | In general they cost more, because they are larger.
 ( ) There is an error in the data. | The sign is entirely plausible, once the condition is read.
 (x) For the same area, dividing into more rooms lowers the mean price. | The comparison is between equally large houses.
 :::
 
-::: domanda The power of the draw
+::: domanda Random assignment and control variables
 In an experiment the fertiliser is assigned by lot. Is the column of the field still needed?
 ( ) No, it is forbidden to add it. | It is legitimate, if decided beforehand, and often worthwhile.
 ( ) Yes, otherwise the estimate is biased. | The draw makes fertiliser and field unconnected on average.
 (x) For correctness no; for precision yes. | It removes a large part of the variety from the residuals.
 :::
 
-::: domanda A suspicious column
+::: domanda Post-treatment variable
 We study whether a course improves the final marks. Which column is it better to leave out?
 ( ) The age. | It may affect the mark, and removing it from the residuals helps.
 (x) The self-confidence measured after the course. | It is a consequence of the course: keeping it fixed hides part of the effect.

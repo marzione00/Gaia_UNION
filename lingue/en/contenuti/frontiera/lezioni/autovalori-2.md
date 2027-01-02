@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Reading a figure is not enough
+::: problema Algebraic search for the invariant directions
 In the previous lesson the eigendirections were found by eye, by rotating a vector. With the matrix
 
 $$M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$$
@@ -39,7 +39,7 @@ The analogy has two limits.
 
 The lab starts from the matrix $\begin{pmatrix}1&1\\1&1\end{pmatrix}$, which has two perpendicular eigendirections. We shall change a single number, the one at the bottom left, which we call $c$.
 
-::: previsione What the two directions do
+::: previsione Eigenvectors as a parameter varies
 The number $c$ goes down from $1$ to $-1$, passing through $0$, while the other three stay equal to $1$. What happens to the two eigendirections?
 ( ) They rotate together, staying perpendicular.
 ( ) They move apart until they lie on the axes.
@@ -129,13 +129,13 @@ By the induction hypothesis the $k-1$ remaining vectors are independent, so ever
 
 The most useful consequence is immediate: an $n\times n$ matrix with $n$ distinct eigenvalues has a basis of eigenvectors. The [next lesson](unit:autovalori-3) rests on this fact.
 
-::: approfondimento Why the geometric multiplicity is the smaller one
+::: approfondimento Inequality between the two multiplicities
 Let $g$ be the dimension of the eigenspace of $\lambda_0$. We take a basis of the eigenspace, made of $g$ eigenvectors, and complete it to a basis of the whole space. In this basis the first $g$ columns of the matrix of the transformation contain $\lambda_0$ on the diagonal and zeros elsewhere. The determinant of that matrix minus $\lambda I$ then contains the factor $(\lambda_0-\lambda)^g$. The characteristic polynomial is the same in every basis, so $\lambda_0$ is a root repeated at least $g$ times.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio The matrix of the problem
+::: esempio Eigenvalues and eigenspaces of a matrix
 Find the eigenvalues and eigenspaces of $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$.
 
 **The polynomial.** The trace is $4+1=5$, the determinant is $4\cdot 1-(-2)\cdot 1=6$. So $p(\lambda)=\lambda^2-5\lambda+6$.
@@ -153,7 +153,7 @@ The two rows give the same condition, $x-2y=0$. This is what we should expect: $
 **The answer to the problem.** The direction of $(1,1)$ lies at exactly $45°$. That of $(2,1)$ has slope $\tfrac12$ and forms with the $x$ axis an angle of $\arctan\tfrac12\approx 26.6°$.
 :::
 
-::: esempio A repeated solution
+::: esempio Eigenvalue of multiplicity two
 Find the eigenvalues and multiplicities of $T=\begin{pmatrix}2&1&0\\0&2&0\\0&0&5\end{pmatrix}$.
 
 **The polynomial.** The matrix $T-\lambda I$ has only zeros below the diagonal, and the determinant of a triangular matrix is the product of the numbers on the diagonal: $p(\lambda)=(2-\lambda)^2(5-\lambda)$. The eigenvalues are $2$, with algebraic multiplicity $2$, and $5$, with algebraic multiplicity $1$.
@@ -171,21 +171,21 @@ we get $y=0$ and $z=0$, while $x$ stays free. The eigenspace is the line of $(1,
 
 ## Common mistakes {#errori}
 
-::: errore Subtracting $\lambda$ from every number
+::: errore Subtraction of $\lambda$ from every entry
 Writing $A-\lambda$ tempts one to take $\lambda$ away from every element of the matrix. The correct expression is $A-\lambda I$, and the matrix $\lambda I$ has zeros off the diagonal: $\lambda$ is subtracted from the numbers on the diagonal alone.
 :::
 
-::: errore Cancelling the vector
+::: errore Cancellation of the vector
 From $A\vect{v}=\lambda\vect{v}$ some conclude $A=\lambda$, as if one could divide by $\vect{v}$. Division by a vector has no meaning, and the conclusion would put a number in the place of a matrix. The equality holds for that particular $\vect{v}$ and for its multiples.
 :::
 
-::: errore Reducing the matrix before looking for the eigenvalues
+::: errore Row reduction before the computation
 Gaussian elimination preserves the solutions of a system, so it looks harmless. The eigenvalues, however, change. The matrix $\begin{pmatrix}1&1\\1&1\end{pmatrix}$ has eigenvalues $0$ and $2$. Subtracting the first row from the second gives $\begin{pmatrix}1&1\\0&0\end{pmatrix}$, which has eigenvalues $1$ and $0$. Elimination is used afterwards, to solve $(A-\lambda I)\vect{v}=\vect{0}$ once $\lambda$ is known.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The complete procedure [base]
+::: esercizio Complete computation for a symmetric matrix [base]
 Find the eigenvalues and eigenspaces of $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 >>> soluzione
 **The polynomial.** Trace $7$, determinant $5\cdot 2-2\cdot 2=6$. So $p(\lambda)=\lambda^2-7\lambda+6$.
@@ -197,7 +197,7 @@ Find the eigenvalues and eigenspaces of $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$
 **The eigenspace of $1$.** The matrix $S-I=\begin{pmatrix}4&2\\2&1\end{pmatrix}$ gives $y=-2x$: the multiples of $(1,-2)$. The two directions are perpendicular, as happens with symmetric matrices.
 :::
 
-::: esercizio Reading the diagonal [base]
+::: esercizio Eigenvalues of a triangular matrix [base]
 Write the characteristic polynomial and the eigenvalues of $\begin{pmatrix}3&7&-1\\0&-2&4\\0&0&3\end{pmatrix}$ without expanding the determinant.
 >>> soluzione
 **The observation.** Below the diagonal there are only zeros. Subtracting $\lambda I$ the matrix stays triangular.
@@ -207,7 +207,7 @@ Write the characteristic polynomial and the eigenvalues of $\begin{pmatrix}3&7&-
 **The eigenvalues.** They are $3$, with algebraic multiplicity $2$, and $-2$, with algebraic multiplicity $1$. The sum $3+3-2=4$ agrees with the trace.
 :::
 
-::: esercizio The boundary value [medio]
+::: esercizio Condition for coincident eigenvalues [medio]
 For which value of $k$ does the matrix $\begin{pmatrix}1&k\\1&3\end{pmatrix}$ have a double eigenvalue? How many eigendirections does it have in that case?
 >>> soluzione
 **The polynomial.** Trace $4$, determinant $3-k$, so $p(\lambda)=\lambda^2-4\lambda+3-k$.
@@ -219,7 +219,7 @@ For which value of $k$ does the matrix $\begin{pmatrix}1&k\\1&3\end{pmatrix}$ ha
 **The directions.** The matrix $\begin{pmatrix}1&-1\\1&3\end{pmatrix}-2I=\begin{pmatrix}-1&-1\\1&1\end{pmatrix}$ gives $x+y=0$. There is a single eigendirection, that of $(1,-1)$: the algebraic multiplicity is $2$, the geometric one $1$.
 :::
 
-::: esercizio Three eigenvalues from two clues [medio]
+::: esercizio Eigenvalues from trace and determinant [medio]
 A $3\times 3$ matrix has trace $6$, determinant $6$ and an eigenvalue equal to $1$. Find the other two.
 >>> soluzione
 **The sum.** The trace is the sum of the eigenvalues: $1+\lambda_2+\lambda_3=6$, so $\lambda_2+\lambda_3=5$.
@@ -229,7 +229,7 @@ A $3\times 3$ matrix has trace $6$, determinant $6$ and an eigenvalue equal to $
 **The equation.** Two numbers with sum $5$ and product $6$ solve $t^2-5t+6=0$, that is, $t=2$ and $t=3$. The eigenvalues are $1$, $2$ and $3$.
 :::
 
-::: esercizio The rotation by any angle [avanzato]
+::: esercizio Complex eigenvalues of a rotation [avanzato]
 The rotation by an angle $\theta$ has matrix $R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$. Find the eigenvalues and verify that $(1,-i)$ is a complex eigenvector.
 >>> soluzione
 **The polynomial.** Trace $2\cos\theta$, determinant $\cos^2\theta+\sin^2\theta=1$. So $p(\lambda)=\lambda^2-2\cos\theta\,\lambda+1$.
@@ -243,21 +243,21 @@ The rotation by an angle $\theta$ has matrix $R=\begin{pmatrix}\cos\theta&-\sin\
 
 ## Did you get it? {#domande}
 
-::: domanda Trace and determinant
+::: domanda Nature of the eigenvalues from trace and determinant
 A real $2\times 2$ matrix has trace $4$ and determinant $5$. How many directions of the real plane does it preserve?
 ( ) Two, because the characteristic equation is quadratic. | The degree gives the maximum number of real solutions. Here $\Delta=16-20=-4$ is negative.
 (x) None. | The equation $\lambda^2-4\lambda+5=0$ has $\Delta=-4$ and solutions $2\pm i$. Without real eigenvalues there are no real eigendirections.
 ( ) One, that of the double eigenvalue $2$. | A double eigenvalue requires $\Delta=0$, that is, determinant $4$ with trace $4$.
 :::
 
-::: domanda Distinct eigenvalues
+::: domanda Consequences of distinct eigenvalues
 A $3\times 3$ matrix has eigenvalues $1$, $2$ and $3$. Which statement is certainly true?
 ( ) The matrix is symmetric. | Triangular matrices with $1$, $2$, $3$ on the diagonal have these eigenvalues and may have any numbers above the diagonal.
 (x) There is a basis of the space made of eigenvectors. | Eigenvectors belonging to distinct eigenvalues are independent, and three independent vectors form a basis of three-dimensional space.
 ( ) The determinant is $3$, the largest eigenvalue. | The determinant is the product of the eigenvalues, here $1\cdot 2\cdot 3=6$.
 :::
 
-::: domanda When the two multiplicities differ
+::: domanda Different algebraic and geometric multiplicity
 An eigenvalue has algebraic multiplicity $2$ and geometric multiplicity $1$. What follows?
 ( ) The characteristic equation was solved wrongly. | The two multiplicities can differ without any mistake: the shear is the simplest example.
 ( ) The eigenvalue is complex. | The difference between the two multiplicities also occurs with real eigenvalues, such as $1$ for the shear.

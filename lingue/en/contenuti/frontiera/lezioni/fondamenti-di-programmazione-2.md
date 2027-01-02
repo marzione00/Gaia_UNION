@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Nine years of error
+::: problema Hidden error in binary search
 Searching a sorted list by always opening it in the middle is an idea as old as dictionaries. The Java language had a version written by an expert, used by millions of programs, tested for years. In $2006$ it was discovered that on very long lists it stopped with an error: the sum of two places, calculated before dividing by two, went outside thirty-two bits. The tests had all gone well. How can one be **sure** of a program, if trying it out is not enough?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which sentence holds
+::: previsione Recognition of an invariant
 The loop adds the numbers: `s = 0`, `i = 0`, and as long as `i < n` it runs `s = s + i`, `i = i + 1`. Which sentence is true **every** time the condition is looked at?
 ( ) $s=n(n-1)/2$.
 ( ) $s=i(i+1)/2$.
@@ -73,7 +73,7 @@ A loop is correct if we find an **invariant** $I$ and a **variant** $t$, an inte
 
 In a real program the invariant can be written as an `assert`: the machine checks it at every round and stops at the first lie. It is a test, stricter than the others, because it denounces the mistake **where it is born**.
 
-::: approfondimento Assigning a meaning
+::: approfondimento Floyd-Hoare logic
 In $1967$ Robert Floyd proposed attaching to every arrow of a diagram a proposition, true every time the execution passes there. Two years later Tony Hoare turned it into a small system of rules, one for each construct, and wrote that a program can be treated as a mathematical object. For years it looked like a blackboard exercise: the proofs were longer than the programs, and who guaranteed the proofs? The turning point came when other programs checked them. Today kernels of operating systems, compilers, security protocols, the controls of driverless railway lines are proved correct. They are few, and expensive. For all the others the legacy is a way of thinking: before writing a loop, say in words what stays true.
 :::
 
@@ -87,7 +87,7 @@ In $1967$ Robert Floyd proposed attaching to every arrow of a diagram a proposit
 
 ## Worked examples {#esempi}
 
-::: esempio Fast powers, explained by their invariant
+::: esempio Invariant of fast exponentiation
 To calculate $x^n$ we start from `r = 1`, `b = x`, `e = n`; as long as `e > 0`, if `e` is odd `r = r * b`, then `b = b * b` and `e = e // 2`. Why does it work? Follow it for $3^{13}$.
 
 **The invariant.** $r\cdot b^e=x^n$. At the beginning it is $1\cdot x^n$.
@@ -97,7 +97,7 @@ To calculate $x^n$ we start from `r = 1`, `b = x`, `e = n`; as long as `e > 0`, 
 **The values.** $e$: $13,6,3,1,0$. $b$: $3,9,81,6561,\dots$ $r$: $1,3,3,243,1\,594\,323$. On leaving $e=0$ and $r=x^n$. Four rounds in place of twelve multiplications.
 :::
 
-::: esempio The integer square root, built from the invariant
+::: esempio Integer square root
 We look for the largest integer $a$ with $a^2\le n$. Write the loop starting from the sentence that must stay true.
 
 **The sentence.** $a^2\le n<b^2$: the answer lies between $a$, included, and $b$, excluded. At the beginning $a=0$, $b=n+1$ will do.
@@ -153,21 +153,21 @@ The sum of the two places goes outside thirty-two bits and the middle place beco
 
 ## Common mistakes {#errori}
 
-::: errore A true and useless invariant
+::: errore Invariant too weak
 $0\le i\le n$ stays true at every round of the sum, and on leaving it says $i=n$: nothing about $s$. An invariant must be **strong** enough to give, together with the exit, what we want.
 :::
 
-::: errore Forgetting to get to the end
+::: errore Termination not proved
 A loop can keep its promise forever without ever ending. Invariant and variant are two different proofs, and both are needed.
 :::
 
-::: errore Apologising afterwards
+::: errore Precondition not respected
 A function that receives an unsorted list and searches by halves returns a wrong answer, and the fault lies with the caller. The contract must be written where the caller reads it: in the first line of the function, in words.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reasoning backwards [base]
+::: esercizio Weakest precondition [base]
 Which condition before `x = 2 * x + 1` guarantees $x>9$ after? And which, before `x = x + y`, guarantees $x=10$? And before `x = 5`, to have $x>3$?
 >>> soluzione
 **The first.** $2x+1>9$, that is $x>4$.
@@ -177,7 +177,7 @@ Which condition before `x = 2 * x + 1` guarantees $x>9$ after? And which, before
 **The third.** $5>3$, always true: any initial state will do.
 :::
 
-::: esercizio The sentence of the maximum [base]
+::: esercizio Invariant of the maximum search [base]
 The program starts from `m = v[0]`, `i = 1`, and as long as `i < len(v)` it updates `m` if `v[i] > m` and increases `i`. Write the invariant and check that it gives the postcondition.
 >>> soluzione
 **The sentence.** `m` is the maximum of the first $i$ elements, and $i\le n$. At the beginning it is the maximum of a single element.
@@ -185,7 +185,7 @@ The program starts from `m = v[0]`, `i = 1`, and as long as `i < len(v)` it upda
 **On leaving.** $i\ge n$ and $i\le n$ give $i=n$: `m` is the maximum of all. The precondition is that the list has at least one element.
 :::
 
-::: esercizio Adding by counting [medio]
+::: esercizio Correctness of addition by increments [medio]
 With `x = a`, `y = b`, as long as `y > 0` we run `x = x + 1`, `y = y - 1`. Find the invariant and the variant. For which $a,b$ does the program calculate $a+b$? What does it return for the others?
 >>> soluzione
 **The two sentences.** Invariant: $x+y=a+b$. Variant: $y$.
@@ -195,7 +195,7 @@ With `x = a`, `y = b`, as long as `y > 0` we run `x = x + 1`, `y = y - 1`. Find 
 **The other cases.** If $b<0$ the loop does not make even one round and $x=a$ remains. The precondition $b\ge0$ is necessary, and is needed in the invariant too: $y\ge0$.
 :::
 
-::: esercizio A polynomial without powers [medio]
+::: esercizio Horner's scheme [medio]
 To calculate $c_0x^n+c_1x^{n-1}+\dots+c_n$ we start from `r = 0` and for every coefficient `c`, from the first, we run `r = r * x + c`. Find the invariant. Calculate $2x^3-x+5$ for $x=3$. How many multiplications are needed?
 >>> soluzione
 **The sentence.** After the first $k$ coefficients, $r=c_0x^{k-1}+c_1x^{k-2}+\dots+c_{k-1}$. The next round multiplies everything by $x$, which raises every exponent by one, and adds the new term.
@@ -205,7 +205,7 @@ To calculate $c_0x^n+c_1x^{n-1}+\dots+c_n$ we start from `r = 0` and for every c
 **How many.** One per coefficient after the first: $n$. Calculating every power from scratch they would be about $\tfrac{n^2}2$.
 :::
 
-::: esercizio Going down stairs with landings [avanzato]
+::: esercizio Termination by lexicographic order [avanzato]
 A program has two integers $m,n\ge0$. As long as $m>0$ or $n>0$: if $n>0$ it takes $1$ from $n$; otherwise it takes $1$ from $m$ and puts in $n$ **any** number, chosen by somebody else. Prove that it always ends. Why is it impossible to say beforehand how many rounds it will make?
 >>> soluzione
 **The right order.** The pairs are compared like words in a dictionary: $(m',n')<(m,n)$ if $m'<m$, or $m'=m$ and $n'<n$. Every round leads to a smaller pair.
@@ -217,21 +217,21 @@ A program has two integers $m,n\ge0$. As long as $m>0$ or $n>0$: if $n>0$ it tak
 
 ## Did you get it? {#domande}
 
-::: domanda When it must hold
+::: domanda Points at which an invariant holds
 At which moments must an invariant be true?
 (x) Every time the condition of the loop is looked at. | On arrival and after every round, including the last.
 ( ) After every single line of the program. | Inside the block it may be broken, provided it is repaired.
 ( ) Only at the end of the loop. | At the end it is needed, and we get there because it held at every round.
 :::
 
-::: domanda Ten thousand successful tests
+::: domanda Testing and proof
 A program gives the right answer on ten thousand randomly chosen inputs. What can be concluded?
 ( ) That it is correct. | The inputs are infinitely many, and the tests touch ten thousand of them.
 (x) That any mistakes concern rare cases, and remain possible. | The error of the problem appeared only with more than a billion elements.
 ( ) That random tests are useless. | They soon find the frequent mistakes, and that is a lot.
 :::
 
-::: domanda A piece is missing
+::: domanda Partial and total correctness
 Of a loop it has been proved that it preserves $I$ and that $I\wedge\lnot c$ gives the desired result. What is missing?
 ( ) A test on a large example. | An example adds little to a complete proof.
 (x) That $I$ holds at the beginning, and that the loop ends. | They are the base and the end of the induction.

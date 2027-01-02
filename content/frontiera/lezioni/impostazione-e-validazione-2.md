@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dieci squadre, dieci curve
+::: problema Variabilità fra campioni diversi
 Dieci squadre ripetono lo stesso esperimento, ognuna con dodici misure proprie, e adattano una curva. Con le rette le dieci risposte quasi coincidono, e sono tutte lontane dal vero. Con i polinomi di grado sette il vero sta nel mezzo, e le dieci curve sono una diversa dall'altra. Quale metodo sceglieresti, potendo fare l'esperimento una volta sola?
 :::
 
@@ -29,7 +29,7 @@ L'immagine della rosa ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove sta il minimo
+::: previsione Grado di errore minimo
 Nel laboratorio duecento squadre adattano polinomi alla stessa onda, con dodici punti e parecchio rumore. Passando dal grado $1$ al grado $7$, che cosa fanno distorsione e varianza?
 ( ) Calano entrambe, perché la curva è sempre più adatta.
 ( ) La distorsione sale e la varianza cala.
@@ -90,7 +90,7 @@ Il secondo pezzo svanisce con molte regole, il primo resta. Conviene quindi rend
 | freno $\lambda$ | grande | zero |
 | profondità dell'albero | poca | molta |
 
-::: approfondimento Il paradosso di Stein
+::: approfondimento Paradosso di Stein
 Nel $1956$ Charles Stein dimostrò una cosa che molti statistici faticarono a credere. Se si devono stimare almeno tre quantità senza alcun legame fra loro, ciascuna misurata una volta con lo stesso errore, usare le misure così come sono è una scelta che si può battere: esiste una ricetta con errore totale medio più piccolo, qualunque siano i valori veri. Con Willard James, nel $1961$, la scrisse in modo esplicito: basta tirare tutte le misure verso uno stesso punto, tanto di più quanto più sono vicine a quel punto. Ogni singola quantità può andarci peggio. L'insieme ci guadagna sempre, perché la varianza tolta supera la distorsione aggiunta.
 :::
 
@@ -104,7 +104,7 @@ Nel $1956$ Charles Stein dimostrò una cosa che molti statistici faticarono a cr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere la tabella del laboratorio
+::: esempio Scomposizione dell'errore atteso
 Con dodici punti equidistanti sull'onda e rumore $\sigma=0{,}4$, rifacendo l'esperimento quattrocento volte si trovano questi valori medi.
 
 | Grado | Distorsione² | Varianza | Rumore | Totale |
@@ -118,7 +118,7 @@ Con dodici punti equidistanti sull'onda e rumore $\sigma=0{,}4$, rifacendo l'esp
 **Le cure.** Per la retta serve un'altra forma. Per il grado $7$ servono altri dati, oppure un freno.
 :::
 
-::: esempio Quanti vicini ascoltare
+::: esempio Numero ottimale di vicini
 Vicino a $x=0$ la verità è $g(x)=x^2$. Gli esempi stanno a distanza $0{,}1$ uno dall'altro, simmetrici attorno a zero, con rumore $\sigma=0{,}3$. La regola è la media dei $k$ più vicini. Quale $k$, fra $1$, $5$ e $15$?
 
 **La distorsione.** La media dei quadrati delle posizioni è $0{,}01\cdot\tfrac{k^2-1}{12}$: vale $0$, $0{,}02$ e $0{,}187$.
@@ -128,7 +128,7 @@ Vicino a $x=0$ la verità è $g(x)=x^2$. Gli esempi stanno a distanza $0{,}1$ un
 **La somma.** Distorsione al quadrato più varianza: $0{,}090$, $0{,}018$, $0{,}041$. Vince $k=5$.
 :::
 
-::: esempio Dieci regole che si somigliano
+::: esempio Media di regole correlate
 Ogni regola ha varianza $1$. Quanto vale la varianza della media di dieci regole, se fra loro sono scorrelate, e se hanno correlazione $0{,}6$? E con cento?
 
 **Dieci.** $0{,}10$ se sono scorrelate, $0{,}6+\tfrac{0{,}4}{10}=0{,}64$ se si somigliano.
@@ -174,21 +174,21 @@ Un esperimento così si può fare solo dove la verità è nota, perché la si è
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare a ogni costo una stima centrata
+::: errore Assenza di distorsione come unico obiettivo
 Una stima centrata con varianza enorme sbaglia di molto quasi ogni volta, e la sua media corretta consola poco chi ha un campione solo. Ciò che conta è la somma dei due pezzi.
 :::
 
-::: errore Chiamare varianza il rumore
+::: errore Varianza confusa con rumore
 Il rumore $\sigma^2$ appartiene al mondo, e nessun metodo lo toglie. La varianza appartiene alla regola: cala con più dati, con un freno, con una media.
 :::
 
-::: errore Frenare colonne con unità diverse
+::: errore Penalità su variabili non standardizzate
 Il freno $\lambda\sum b_j^2$ confronta coefficienti fra loro. Se una lunghezza passa da metri a millimetri il suo coefficiente si divide per mille e il freno smette di vederlo. Prima si divide ogni colonna per la sua deviazione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quale pezzo [base]
+::: esercizio Effetto di una modifica sulle tre componenti [base]
 Di' se ognuna di queste mosse agisce soprattutto su distorsione, varianza o rumore: (a) raccogliere il doppio dei dati; (b) aggiungere il quadrato di una colonna che serve; (c) usare uno strumento di misura migliore per $y$; (d) alzare $\lambda$.
 >>> soluzione
 **(a)** Varianza: la regola oscilla meno. **(b)** Distorsione: la famiglia contiene una forma più vicina al vero, e la varianza sale un poco.
@@ -196,7 +196,7 @@ Di' se ognuna di queste mosse agisce soprattutto su distorsione, varianza o rumo
 **(c)** Rumore, e con lui anche la varianza, che gli è proporzionale. **(d)** Varianza in giù, distorsione in su.
 :::
 
-::: esercizio Tre metodi a confronto [base]
+::: esercizio Confronto fra tre metodi [base]
 Con rumore $\sigma^2=1$, tre metodi hanno in un punto distorsione e varianza: A $(0,\,0{,}9)$, B $(0{,}5,\,0{,}3)$, C $(1{,}2,\,0{,}05)$. Ordina i loro errori medi.
 >>> soluzione
 **I totali.** A: $1+0+0{,}9=1{,}9$. B: $1+0{,}25+0{,}3=1{,}55$. C: $1+1{,}44+0{,}05=2{,}49$.
@@ -204,7 +204,7 @@ Con rumore $\sigma^2=1$, tre metodi hanno in un punto distorsione e varianza: A 
 **L'ordine.** B, A, C. Il metodo centrato arriva secondo.
 :::
 
-::: esercizio Quanto tirare indietro [medio]
+::: esercizio Fattore di contrazione ottimale [medio]
 Una stima centrata di $\theta=2$ ha varianza $1$. Trova il fattore $c$ migliore, l'errore che ne risulta e il guadagno rispetto a $c=1$. Che cosa succede con $c=0{,}5$?
 >>> soluzione
 **Il migliore.** $c=\tfrac45=0{,}8$, con errore $\tfrac{4\cdot1}{5}=0{,}8$: il $20\%$ in meno.
@@ -212,7 +212,7 @@ Una stima centrata di $\theta=2$ ha varianza $1$. Trova il fattore $c$ migliore,
 **Con un mezzo.** $0{,}25\cdot4+0{,}25\cdot1=1{,}25$: peggio che lasciarla stare. Il freno va dosato.
 :::
 
-::: esercizio Il freno su una colonna [medio]
+::: esercizio Regressione ridge con una variabile [medio]
 Con una colonna sola e senza costante, trova il $b$ che rende minima $\sum(y_i-bx_i)^2+\lambda b^2$. Mostra che è la stima dei minimi quadrati moltiplicata per $\tfrac{S}{S+\lambda}$, con $S=\sum x_i^2$. Con $S=20$ e $\lambda=5$, di quanto si accorcia?
 >>> soluzione
 **La derivata.** $-2\sum x_i(y_i-bx_i)+2\lambda b=0$, cioè $b(S+\lambda)=\sum x_iy_i$.
@@ -222,7 +222,7 @@ Con una colonna sola e senza costante, trova il $b$ che rende minima $\sum(y_i-b
 **I numeri.** $\tfrac{20}{25}=0{,}8$: il $20\%$ in meno. Con più dati $S$ cresce e il freno si sente meno.
 :::
 
-::: esercizio Il freno lungo gli assi [avanzato]
+::: esercizio Regressione ridge lungo gli assi principali [avanzato]
 Sia $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, con $V$ ortogonale. Scrivi $b_\lambda$ nelle coordinate $a=V^{\mathsf T}b$ e di' quali direzioni il freno accorcia di più. Che cosa succede se una $d_j$ è quasi zero?
 >>> soluzione
 **Le coordinate.** $X^{\mathsf T}X+\lambda I=V\operatorname{diag}(d_j+\lambda)V^{\mathsf T}$, quindi $a_{\lambda,j}=\tfrac{d_j}{d_j+\lambda}\,a_j$.
@@ -234,21 +234,21 @@ Sia $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, con $V$ o
 
 ## Hai capito? {#domande}
 
-::: domanda Raddoppiare i dati
+::: domanda Quantità di dati ed errore di modello
 Una retta è adattata a dati che seguono una curva. Raddoppiando i dati, sparsi allo stesso modo, che cosa succede?
 ( ) Distorsione e varianza si dimezzano entrambe. | La distorsione dipende dalla forma scelta, e la forma è rimasta una retta.
 ( ) La distorsione si dimezza, la varianza resta. | È il contrario: i dati fermano la regola, senza piegarla.
 (x) La varianza circa si dimezza, la distorsione resta. | Molte squadre con più dati darebbero rette più simili fra loro, tutte lontane dalla curva.
 :::
 
-::: domanda Il pavimento
+::: domanda Errore irriducibile
 Sui casi nuovi la regola migliore che conosci ha errore quadratico medio $0{,}17$, e due misure ripetute dello stesso caso differiscono con varianza $0{,}32$. C'è ancora molto da guadagnare?
 (x) Quasi nulla: il rumore vale $0{,}16$. | La differenza di due misure ha varianza $2\sigma^2$.
 ( ) Sì, si può scendere fino a zero con una regola abbastanza libera. | Sui casi nuovi il rumore resta, qualunque sia la regola.
 ( ) È impossibile: l'errore dovrebbe essere almeno $0{,}32$. | $0{,}32$ è la varianza di una differenza, doppia di quella di una misura.
 :::
 
-::: domanda Fare la media
+::: domanda Media di regole con la stessa distorsione
 Cento regole molto rigide sbagliano tutte nello stesso verso. Che cosa si ottiene facendone la media?
 (x) Lo stesso errore di prima, o quasi. | La media toglie varianza, e qui il difetto è la distorsione.
 ( ) Una regola quasi perfetta, perché gli errori si compensano. | Si compensano gli errori di segno diverso, e qui il segno è lo stesso.

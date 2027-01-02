@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A post that loses letters
+::: problema Reliability over an unreliable network
 The network throws a packet away when a node is full, and warns nobody. At times it delivers two in the wrong order, at times the same one twice. And yet a one-gigabyte file, seven hundred thousand packets, arrives whole, in order, without an extra byte. Who puts the pieces back together, and how do they notice what is **missing**?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How long we wait
+::: previsione Sending time with acknowledgements
 A packet takes $3$ instants to arrive, the acknowledgement another $3$. One can be sent per instant. Waiting every time for the acknowledgement before sending the next, what share of the channel is used?
 ( ) Half.
 ( ) A third.
@@ -77,7 +77,7 @@ If transmitting a packet lasts $1$ and the round trip $R$, with window $W$ and w
 
 **The timeout.** Too short it resends healthy packets, too long it wastes time. TCP measures every round trip $r$, keeps a moving average $m\leftarrow\tfrac78m+\tfrac18r$ and one of the deviation $s\leftarrow\tfrac34s+\tfrac14|r-m|$, and waits $m+4s$. If it expires, it doubles the wait.
 
-::: approfondimento Two generals
+::: approfondimento Two generals' problem
 Two allied armies are on two hills, with the enemy in between. They win only if they attack together. They communicate by messengers who can be captured. The first general sends "tomorrow at dawn". Will he attack? Only if he knows that the message arrived. The second answers "received". But the second will attack only if he knows that **his** answer arrived, and an acknowledgement of the acknowledgement is needed, and so on. It can be proved that no protocol, however long, gives both the certainty. It is the reason why a perfect closing of a connection is impossible, and why an online purchase carries an order number: if the answer is lost one can ask again, and the shop recognises that it is the same purchase.
 :::
 
@@ -89,7 +89,7 @@ Two allied armies are on two hills, with the enemy in between. They win only if 
 
 ## Worked examples {#esempi}
 
-::: esempio An intercontinental window
+::: esempio Window for an intercontinental link
 Between Europe and the United States the round trip lasts $90$ ms, on a $1$ Gbit/s line. How many data are in flight? What rate is obtained with a $64$ KiB window, the limit of the original TCP?
 
 **In flight.** $10^9\cdot0.09=9\cdot10^7$ bits, a little more than $11$ MB.
@@ -97,7 +97,7 @@ Between Europe and the United States the round trip lasts $90$ ms, on a $1$ Gbit
 **With $64$ KiB.** One window for every round trip: $65\,536\cdot8/0.09\approx5.8$ Mbit/s. $0.6\%$ of the line. This is why TCP added a scale factor, and today windows reach a gigabyte.
 :::
 
-::: esempio Why enough numbers are needed
+::: esempio Ambiguity of sequence numbers
 The sequence numbers have $2$ bits: $0,1,2,3,0,1,\dots$ With "resend the missing one" a window of $3$ is used. $0,1,2$ are sent; all three arrive; all three acknowledgements are lost. What happens?
 
 **The receiver.** It has had $0,1,2$ and expects $3,0,1$, where $0$ and $1$ are the **new** packets.
@@ -149,21 +149,21 @@ The second number of the first line is zero: adding the data and their summary a
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the timeout means "lost"
+::: errore Timeout interpreted as certain loss
 It may be late, the acknowledgement may have been lost. The sender resends anyway, and the receiver must be able to recognise duplicates. An operation such as "charge ten euros" must be made repeatable with a number that identifies it.
 :::
 
-::: errore Increasing the line's rate and leaving the window
+::: errore Bandwidth increased with an unchanged window
 If the window is the limit, a line ten times faster transfers the file in the same time. First compare the window with the data in flight.
 :::
 
-::: errore Demanding certainty even when it is useless
+::: errore Reliability demanded of a voice call
 In a phone call a word that arrives half a second late is worse than a missing word. Voice, games and live video often use UDP, which sends and no more, and cover the gaps in another way.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Filling the channel [base]
+::: esercizio Window size and link utilisation [base]
 A packet of $1500$ bytes on a $100$ Mbit/s line, with a round trip of $24$ ms. What share of the channel is used with one packet at a time? Which window fills it?
 >>> soluzione
 **The time of a packet.** $12\,000/10^8=0.12$ ms. In these units $R=24/0.12=200$.
@@ -173,7 +173,7 @@ A packet of $1500$ bytes on a $100$ Mbit/s line, with a round trip of $24$ ms. W
 **The window.** $201$ packets, about $300$ kB.
 :::
 
-::: esercizio Reading the acknowledgements [base]
+::: esercizio Interpretation of cumulative acknowledgements [base]
 The receiver acknowledges "I have everything up to". $0,1,3,4,2,5$ arrive in this order. Which acknowledgements does it send if it keeps those out of place? And if it throws them away?
 >>> soluzione
 **If it keeps them.** $0,1,1,1,4,5$: with the arrival of $2$ the gap closes and the acknowledgement jumps to $4$.
@@ -181,7 +181,7 @@ The receiver acknowledges "I have everything up to". $0,1,3,4,2,5$ arrive in thi
 **If it throws them away.** $0,1,1,1,2,2$: $3$, $4$ and $5$ will have to be resent.
 :::
 
-::: esercizio One at a time, with losses [medio]
+::: esercizio Mean number of transmissions with losses [medio]
 With one packet at a time every attempt succeeds with probability $q$, counting the way out and the way back, and lasts $1+R$ if the timeout is well chosen. How many attempts are needed on average? What share of the channel is used? Calculate for $R=6$ and a loss of $10\%$ in each direction.
 >>> soluzione
 **The attempts.** It is a geometric distribution: on average $\tfrac1q$.
@@ -191,7 +191,7 @@ With one packet at a time every attempt succeeds with probability $q$, counting 
 **The numbers.** $q=0.9\cdot0.9=0.81$, and $0.81/7\approx11.6\%$.
 :::
 
-::: esercizio What escapes the check [medio]
+::: esercizio Limits of the checksum [medio]
 The checksum adds $16$-bit words. Find two faults that it lets through. Why is the check of the link envelope, calculated with a division between polynomials, stricter? Why are both kept?
 >>> soluzione
 **The invisible faults.** Exchanging two words: the sum does not depend on the order. Or increasing one word by one and decreasing another by one.
@@ -201,7 +201,7 @@ The checksum adds $16$-bit words. Find two faults that it lets through. Why is t
 **Both.** The link one protects one hop at a time. A datum ruined **inside** a router, between one hop and the next, is discovered only by the end-to-end check.
 :::
 
-::: esercizio Half of the numbers [avanzato]
+::: esercizio Maximum window in selective repeat [avanzato]
 With "resend the missing one" and sequence numbers from $0$ to $N-1$, prove that the window $W\le N/2$ is enough to avoid any confusion, and that $W=\lfloor N/2\rfloor+1$ can fail.
 >>> soluzione
 **Who can be in flight.** Let $b$ be the first packet the recipient still expects. It has acknowledged all the previous ones, and the sender may not know it: the sender's window begins between $b-W$ and $b$. The packets in flight are therefore between $b-W$ and $b+W-1$.
@@ -213,21 +213,21 @@ With "resend the missing one" and sequence numbers from $0$ to $N-1$, prove that
 
 ## Did you get it? {#domande}
 
-::: domanda A duplicate
+::: domanda Recognition of duplicates
 A packet arrives, its acknowledgement is lost, the timeout passes. What happens right after?
 ( ) Nothing: the sender knows that the packet arrived. | From its point of view the two losses are identical.
 ( ) The receiver resends the acknowledgement on its own. | It answers only when something arrives.
 (x) The packet is resent, and the receiver recognises from the number that it already has it. | It throws it away and acknowledges again.
 :::
 
-::: domanda A window too small
+::: domanda Limit imposed by the window
 A line has $10$ MB of data in flight and the window is of $1$ MB. What limits the rate?
 ( ) The line, which is full. | It is one tenth occupied.
 ( ) The losses. | Even without losses we would wait nine tenths of the time.
 (x) The wait for the acknowledgements. | We send a window and stand still until the first answer.
 :::
 
-::: domanda An excellent line
+::: domanda Choice of the retransmission strategy
 On a line almost free of losses does "resend everything from there" or "resend the missing one" pay?
 (x) They are almost equivalent, and the first is simpler. | The receiver can do without keeping the pieces out of place.
 ( ) The first, because it uses larger windows. | The size of the window is chosen separately.

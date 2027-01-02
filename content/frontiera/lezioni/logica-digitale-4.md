@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un semaforo a chiamata
+::: problema Semaforo pedonale a chiamata
 Davanti a una scuola le auto hanno il verde. Quando qualcuno preme il pulsante viene il giallo, poi il rosso con il via ai pedoni, poi di nuovo il verde. Con quante memorie e quante porte si costruisce? E che cosa succede se un disturbo elettrico porta le memorie in una combinazione che nessuno aveva previsto?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un contatore che si ferma
+::: previsione Contatore con abilitazione
 Un contatore a tre memorie avanza di uno a ogni colpo quando l'ingresso `on` è acceso, e resta fermo quando è spento. Parte da $0$ e riceve $1,1,0,1,1,1,1,1,1$. Quale numero mostra dopo questi nove colpi?
 ( ) $9$, uno per colpo.
 ( ) $8$, uno per ogni ingresso acceso.
@@ -87,7 +87,7 @@ Dentro, i quattro risultati si calcolano tutti insieme e una scelta a quattro in
 
 Mettendo insieme un registro, un'unità di calcolo e una memoria che contiene i codici $o$, si ottiene una macchina che esegue un elenco di operazioni. Un contatore dice a quale riga si è arrivati. Quell'elenco è un **programma**.
 
-::: approfondimento Da duemilatrecento a cento miliardi
+::: approfondimento Evoluzione dei processori integrati
 Nel 1971 la Intel mise in vendita il 4004, un processore intero su un solo pezzo di silicio, con circa $2300$ transistor e numeri di quattro bit. Sei anni prima Gordon Moore, che della Intel sarebbe stato fra i fondatori, aveva osservato che il numero di componenti per circuito raddoppiava ogni anno; nel 1975 corresse la previsione a ogni due. In mezzo secolo i raddoppi sono stati circa venticinque, e $2300\cdot2^{25}\approx7{,}7\cdot10^{10}$: i circuiti più grandi di oggi passano i cento miliardi. La «legge» di Moore è un'osservazione economica, diventata un obiettivo comune dell'industria. Dal 2005 circa la frequenza degli orologi ha quasi smesso di crescere, perché il calore era troppo, e i transistor in più servono a mettere più processori sullo stesso pezzo.
 :::
 
@@ -99,7 +99,7 @@ Nel 1971 la Intel mise in vendita il 4004, un processore intero su un solo pezzo
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il semaforo davanti alla scuola
+::: esempio Sintesi del controllo di un semaforo
 Costruisci il circuito del problema, con il pulsante $p$ come ingresso.
 
 **Gli stati.** Verde $00$, giallo $01$, rosso $10$: tre stati, due memorie $q_1q_0$.
@@ -111,7 +111,7 @@ Costruisci il circuito del problema, con il pulsante $p$ come ingresso.
 **La combinazione avanzata.** Da $11$ le formule danno $d_1=1$, $d_0=0$: rosso, poi verde. Un disturbo si ripara da solo in due colpi, passando per il rosso.
 :::
 
-::: esempio Una memoria da mille byte
+::: esempio Organizzazione di una memoria da $1024$ byte
 Una memoria conserva $1024$ byte. Quanti fili di indirizzo ha? Quante uscite ha il decodificatore? Come si riducono?
 
 **In colonna.** $1024=2^{10}$: dieci fili di indirizzo, un decodificatore con $1024$ uscite, $8$ celle per riga.
@@ -155,21 +155,21 @@ Il primo giro parte dal verde, aspetta il pulsante e fa il giro. Nella seconda p
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere stato e uscita
+::: errore Stato confuso con uscita
 Due stati possono accendere le stesse lampade e avere futuri diversi: il rosso «appena scattato» e il rosso «che sta per finire». Lo stato è ciò che serve a decidere il seguito, e un'uscita uguale può nasconderne molti.
 :::
 
-::: errore Lasciare al caso le combinazioni avanzate
+::: errore Codici di stato non utilizzati
 Con cinque stati e tre memorie avanzano tre combinazioni. Se due di loro si rimandano a vicenda, un disturbo può intrappolare il circuito per sempre. Il controllo richiede pochi minuti, e va fatto prima di costruire.
 :::
 
-::: errore Leggere un pulsante così com'è
+::: errore Rimbalzo dei contatti
 Il contatto di un pulsante rimbalza per qualche millesimo di secondo, e un contatore veloce conta decine di pressioni. Inoltre il segnale arriva senza rispetto per l'orologio. Lo si fa passare per due memorie, poi si accetta il valore soltanto se resta uguale per qualche millesimo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quante memorie [base]
+::: esercizio Numero di memorie per gli stati [base]
 Quante memorie servono per una macchina con $5$ stati? E per un contatore che arriva a $59$? Quante combinazioni avanzano in ciascun caso?
 >>> soluzione
 **Cinque stati.** $2^2<5\le2^3$: tre memorie, tre combinazioni in più.
@@ -177,7 +177,7 @@ Quante memorie servono per una macchina con $5$ stati? E per un contatore che ar
 **Fino a $59$.** I valori sono $60$, e $2^5<60\le2^6$: sei memorie, quattro in più.
 :::
 
-::: esercizio Eseguire una tavola [base]
+::: esercizio Esecuzione di una tavola degli stati [base]
 Il semaforo dell'esempio parte dal verde e riceve $p=1,1,1,1,1,1$. Quali colori si susseguono? Quanto dura al minimo il verde fra due chiamate?
 >>> soluzione
 **I colori.** Giallo, rosso, verde, giallo, rosso, verde.
@@ -185,7 +185,7 @@ Il semaforo dell'esempio parte dal verde e riceve $p=1,1,1,1,1,1$. Quali colori 
 **Il verde.** Un colpo solo: con il pulsante bloccato le auto passerebbero pochissimo. In un semaforo vero il verde ha una durata minima, e servono altri stati per contarla.
 :::
 
-::: esercizio Riconoscere una successione [medio]
+::: esercizio Riconoscitore di una sequenza [medio]
 Una macchina riceve un bit per colpo e accende l'uscita quando gli ultimi tre sono stati $1,1,0$. Trova gli stati e la tavola.
 >>> soluzione
 **Che cosa ricordare.** Quanto della parola è già arrivato: $N$, nulla; $A$, un $1$; $B$, due o più $1$ di seguito; $T$, trovata.
@@ -195,7 +195,7 @@ Una macchina riceve un bit per colpo e accende l'uscita quando gli ultimi tre so
 **Una prova.** $1,1,1,0,1,1,0$: gli stati sono $A,B,B,T,A,B,T$. Due ritrovamenti, corretti.
 :::
 
-::: esercizio Contare fino a sei [medio]
+::: esercizio Contatore modulo sei [medio]
 Un contatore a tre cifre $q_2q_1q_0$ deve fare $0,1,2,3,4,5$ e tornare a $0$. Trova la formula che riconosce l'ultimo valore, e di' come usarla per ricominciare. Che cosa accade se all'accensione il contatore si trova in $6$ o in $7$?
 >>> soluzione
 **Riconoscere cinque.** $101$: $f=q_2\land q_0$, perché $q_1$ è superfluo fra i valori usati.
@@ -205,7 +205,7 @@ Un contatore a tre cifre $q_2q_1q_0$ deve fare $0,1,2,3,4,5$ e tornare a $0$. Tr
 **Le combinazioni avanzate.** Da $6=110$ si ha $f=0$ e si passa a $7$. Da $7=111$ si ha $f=1$ e si torna a $0$. In due colpi al più il contatore rientra nel giro.
 :::
 
-::: esercizio Che cosa una macchina non può contare [avanzato]
+::: esercizio Limite di una macchina a stati finiti [avanzato]
 Una macchina con $n$ memorie legge parentesi aperte e chiuse, una per colpo, e alla fine deve accendere l'uscita se sono bilanciate. Dimostra che sbaglia su qualche ingresso, per quanto grande sia $n$. Perché allora un computer vero controlla le parentesi di un programma senza difficoltà?
 >>> soluzione
 **Due inizi confusi.** Si considerino gli ingressi fatti di $0,1,\dots,2^n$ parentesi aperte. Sono $2^n+1$ e gli stati $2^n$: due inizi diversi, con $i<j$ aperte, portano allo stesso stato.
@@ -217,21 +217,21 @@ Una macchina con $n$ memorie legge parentesi aperte e chiuse, una per colpo, e a
 
 ## Hai capito? {#domande}
 
-::: domanda Che cos'è uno stato
+::: domanda Stati di un distributore automatico
 Un distributore vende bibite da un euro e accetta monete da $20$ e $50$ centesimi. Che cosa deve contenere il suo stato?
 ( ) Il numero di monete. | Due da $20$ e due da $50$ si confonderebbero.
 ( ) L'elenco delle monete nell'ordine in cui sono entrate. | Funziona, e ricorda più del necessario.
 (x) La somma inserita finora. | Basta a decidere il seguito, comunque ci si sia arrivati.
 :::
 
-::: domanda A che cosa serve il codice
+::: domanda Selezione dell'operazione
 In un'unità di calcolo il codice dell'operazione arriva a una scelta. Che cosa fa la scelta?
 (x) Lascia passare uno dei risultati già calcolati. | I bit del codice sono i suoi comandi.
 ( ) Ordina le operazioni una dopo l'altra. | L'ordine lo decide il programma, riga per riga.
 ( ) Accende i circuiti dell'operazione voluta e spegne gli altri. | Nel disegno semplice tutti calcolano sempre.
 :::
 
-::: domanda Una memoria più grande
+::: domanda Capacità e fili di indirizzo
 A una memoria si aggiunge un filo di indirizzo. Che cosa cambia?
 ( ) Si aggiunge una riga. | Ogni indirizzo di prima ne genera due.
 ( ) Ogni cella contiene un bit in più. | La larghezza di una riga dipende dai fili dei dati.

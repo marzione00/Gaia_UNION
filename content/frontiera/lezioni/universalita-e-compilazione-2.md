@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una sola porta per due qubit
+::: problema Porte controllate da un solo tipo di CNOT
 La tua macchina sa fare qualunque giro su un qubit e, fra due qubit, soltanto il CNOT. Un algoritmo chiede una $\sqrt X$ controllata, un altro un giro di $7°$ controllato, un terzo una porta con due controlli. Riesci a costruirle tutte? E se il controllo è a $0$, come fai a garantire che non accada proprio nulla?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio una porta controllata è smontata in tre pezzi, C, B e A, separati da due CNOT. Si avanza un passo alla volta. Il punto pieno segue il bersaglio, il cerchio segna dove lo manderebbe la porta intera.
 
-::: previsione Il controllo a zero
+::: previsione Azione con il controllo nullo
 Con il controllo a $0$ i CNOT tacciono. Dove si trova il bersaglio alla fine?
 ( ) Nel cerchio, come con il controllo a $1$.
 ( ) A metà strada.
@@ -96,7 +96,7 @@ Sono cinque porte a due qubit. Smontando a loro volta le $V$ controllate e cance
 
 Con venti qubit una porta scelta a caso è già fuori portata. Gli algoritmi utili sono le eccezioni, con circuiti corti per ragioni che vanno scoperte una per una.
 
-::: approfondimento Gli errori si sommano e basta
+::: approfondimento Additività degli errori
 Sostituire molte porte con versioni approssimate fa temere una valanga. La [distanza](unit:universalita-e-compilazione-1) dà una garanzia: se ogni porta $V_k$ dista $\varepsilon_k$ da quella voluta $U_k$, il circuito intero dista al più $\varepsilon_1+\varepsilon_2+\cdots$. Nessuna porta successiva può ingrandire un errore, perché le porte conservano le lunghezze.
 :::
 
@@ -114,7 +114,7 @@ $$A\,(XBX)\,C=R_z(\varphi)\,R_y(\theta)\,R_z\bigl(\tfrac{\varphi+\lambda}2+\tfra
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un giro attorno a y, controllato
+::: esempio Rotazione controllata attorno a $y$
 Scrivi $R_y(60°)$ controllata con CNOT e giri a un qubit.
 
 **Gli angoli.** $\varphi=\lambda=0$, $\theta=60°$, nessuna fase.
@@ -126,7 +126,7 @@ Scrivi $R_y(60°)$ controllata con CNOT e giri a un qubit.
 **Il controllo.** A $0$: $-30°+30°=0°$. A $1$ il primo giro si rovescia: $30°+30°=60°$.
 :::
 
-::: esempio Una fase controllata
+::: esempio Porta di fase controllata
 $P(\alpha)$ controllata moltiplica per $e^{i\alpha}$ la sola configurazione $\ket{11}$. Scrivila con due CNOT e tre porte $P$.
 
 **L'idea.** Per due bit vale $x+y-(x\oplus y)=2xy$. Una fase proporzionale a $xy$ si ottiene quindi da fasi su $x$, su $y$ e sulla loro differenza.
@@ -136,7 +136,7 @@ $P(\alpha)$ controllata moltiplica per $e^{i\alpha}$ la sola configurazione $\ke
 **La lettura.** Con $\alpha=90°$ le tre porte sono $T$, $T$ e $T^\dagger$: una $S$ controllata costa tre $T$.
 :::
 
-::: esempio Il preventivo di una somma
+::: esempio Costo di un sommatore
 Un sommatore usa $60$ Toffoli e $100$ CNOT. Quanti CNOT e quante $T$ diventano?
 
 **I CNOT.** $60\cdot6+100=460$.
@@ -190,21 +190,21 @@ L'ampiezza vale $1$ in tutte le righe, quindi il circuito è proprio la Toffoli,
 
 ## Gli errori tipici {#errori}
 
-::: errore Controllare i pezzi invece dei CNOT
+::: errore Controllo applicato alle porte locali
 $A$, $B$ e $C$ agiscono sempre, senza bisogno del controllo. Chi li controlla tutti e tre si ritrova con tre porte controllate al posto di una.
 :::
 
-::: errore Dimenticare la fase comune
+::: errore Fase omessa sul controllo
 Senza $P(\alpha)$ sul controllo il circuito realizza $e^{-i\alpha}U$ controllata. La tabella dei bit è uguale, le interferenze no. Per $H$ controllata, che ha $\alpha=90°$, manca una $S$.
 :::
 
-::: errore Pensare che ogni porta abbia un circuito corto
+::: errore Circuiti brevi attesi per ogni porta
 «Universale» promette un circuito e tace sulla lunghezza. Per quasi tutte le porte su $20$ qubit servirebbero centinaia di miliardi di CNOT.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un giro controllato attorno a z [base]
+::: esercizio Rotazione controllata attorno a $z$ [base]
 Scrivi $R_z(80°)$ controllata con due CNOT e due giri. Verifica i due valori del controllo.
 >>> soluzione
 **Il circuito.** $R_z(40°)$, CNOT, $R_z(-40°)$, CNOT.
@@ -212,7 +212,7 @@ Scrivi $R_z(80°)$ controllata con due CNOT e due giri. Verifica i due valori de
 **La verifica.** Con il controllo a $0$: $40°-40°=0°$. A $1$ la $X$ rovescia il secondo giro: $40°+40°=80°$.
 :::
 
-::: esercizio Un controllo a zero [base]
+::: esercizio CNOT con controllo negato [base]
 Vuoi un CNOT che agisca quando il controllo è a $0$. Come lo costruisci? E una Toffoli che agisca quando i controlli sono $a=1$ e $b=0$?
 >>> soluzione
 **Il CNOT.** $X$ sul controllo, CNOT, $X$ sul controllo.
@@ -220,7 +220,7 @@ Vuoi un CNOT che agisca quando il controllo è a $0$. Come lo costruisci? E una 
 **La Toffoli.** $X$ soltanto su $b$, prima e dopo.
 :::
 
-::: esercizio Una S controllata [medio]
+::: esercizio Porta $S$ controllata [medio]
 Scrivi il circuito di $S$ controllata con due CNOT e tre porte fra $T$ e $T^\dagger$, e segui la fase per le quattro configurazioni.
 >>> soluzione
 **Il circuito.** $T$ su entrambi; CNOT; $T^\dagger$ sul bersaglio; CNOT.
@@ -230,7 +230,7 @@ Scrivi il circuito di $S$ controllata con due CNOT e tre porte fra $T$ e $T^\dag
 **Il risultato.** Solo $\ket{11}$ riceve $90°$, cioè il fattore $i$: è $S$ controllata.
 :::
 
-::: esercizio Quanta precisione per ogni porta? [medio]
+::: esercizio Ripartizione dell'errore fra le porte [medio]
 Un circuito ha $2000$ porte approssimate, tutte con la stessa distanza $\varepsilon$ da quelle ideali. Si vuole che nessuna probabilità finale cambi più di $0{,}01$. Quale $\varepsilon$ è sufficiente?
 >>> soluzione
 **Il circuito intero.** La distanza totale è al più $2000\,\varepsilon$, e la probabilità cambia al più del doppio: $4000\,\varepsilon$.
@@ -240,7 +240,7 @@ Un circuito ha $2000$ porte approssimate, tutte con la stessa distanza $\varepsi
 **L'osservazione.** È il caso peggiore, in cui tutti gli errori spingono dalla stessa parte. Di solito va molto meglio.
 :::
 
-::: esercizio Tre controlli [avanzato]
+::: esercizio Porta $X$ con tre controlli [avanzato]
 Costruisci una porta $X$ con tre controlli $a$, $b$, $c$ in due modi: con un qubit di servizio a $\ket0$ e tre Toffoli; e senza qubit di servizio, imitando il circuito della Toffoli. Di quale porta hai bisogno nel secondo caso?
 >>> soluzione
 **Con il servizio.** Toffoli da $a,b$ a $s$; Toffoli da $s,c$ al bersaglio; Toffoli da $a,b$ a $s$, che lo ripulisce.
@@ -252,21 +252,21 @@ Costruisci una porta $X$ con tre controlli $a$, $b$, $c$ in due modi: con un qub
 
 ## Hai capito? {#domande}
 
-::: domanda Il ruolo delle due X
+::: domanda Rimozione di un CNOT dalla scomposizione
 Nel circuito con $A$, $B$ e $C$, che cosa succede se si toglie il secondo CNOT?
 ( ) Nulla: il primo ha già rovesciato $B$. | $B$ si rovescia solo se la $X$ compare da entrambe le parti.
 (x) Con il controllo a $1$ resta una $X$ di troppo, e la porta è sbagliata. | $XBX$ rovescia i giri di $B$; $BX$ da sola aggiunge mezzo giro.
 ( ) Con il controllo a $0$ i pezzi smettono di annullarsi. | A $0$ i CNOT non agiscono, e $ABC=I$ resta vero.
 :::
 
-::: domanda La stessa tabella di bit
+::: domanda Equivalenza sui soli stati di base
 Un circuito porta ogni configurazione dove la porta la Toffoli. Si può usare al suo posto dentro un algoritmo?
 ( ) Sì, sempre. | La tabella dei bit ignora i segni e le fasi.
 (x) Solo dopo aver controllato anche le fasi. | Un segno su una riga cambia le interferenze.
 ( ) No, mai. | Se anche le fasi sono uguali è la stessa porta.
 :::
 
-::: domanda Una porta a caso
+::: domanda Costo di una porta arbitraria su molti qubit
 Qualcuno propone di realizzare una porta scelta a caso su $20$ qubit. Qual è l'ostacolo principale?
 ( ) Con CNOT e giri a un qubit alcune porte sono irraggiungibili. | L'insieme è universale: il circuito esiste.
 (x) Servirebbe un numero smisurato di CNOT. | Almeno $2{,}7\cdot10^{11}$, contando i parametri.

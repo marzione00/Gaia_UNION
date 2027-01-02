@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two interlocking crescents
+::: problema Clusters of non-convex shape
 You look at two crescents of points, one embraced by the other. For the eye the groups are two, and obvious. The means cut them with a line and send $26$ points out of $110$ to the wrong side. What does the eye see that the means ignore?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two points in the middle
+::: previsione Effect of two isolated points
 Three compact groups of six points, plus two isolated points standing between two of them, like stones in a ford. We merge the groups measuring the distance between the **nearest** points. What happens?
 ( ) The three groups stay separate until the end.
 (x) The two groups joined by the stones merge early, as if they were one.
@@ -84,7 +84,7 @@ Asking for $m$ neighbours serves to break the bridges: two stones in a ford have
 | isolated points | forced into a group | assigned, late | left out |
 | work | $nk$ per round | $n^2$ distances | $n^2$, less with an index |
 
-::: approfondimento The tree of life, and a prize after eighteen years
+::: approfondimento Numerical taxonomy and DBSCAN
 At the end of the fifties Robert Sokal, first with Charles Michener and then with Peter Sneath, proposed classifying living beings by counting the similarities and merging the most similar: average linkage was born there, for biology. Today's evolutionary trees use more refined methods, because species that change at different speeds fool the distances. The density method, DBSCAN, is of $1996$, the work of Martin Ester, Hans-Peter Kriegel, Jörg Sander and Xiaowei Xu. In $2014$ it received a prize for having stood the test of time: with geographical data, where groups have the shapes of rivers and roads, it is still among the first to try.
 :::
 
@@ -98,7 +98,7 @@ If they are together, every merger has added a bridge between two points at dist
 
 ## Worked examples {#esempi}
 
-::: esempio Five numbers, three trees
+::: esempio Comparison of three linkage criteria
 Merge $0,1,3,7,8$ with the three linkages. At which heights do the mergers happen?
 
 **The first two steps** are the same: $\{0,1\}$ and $\{7,8\}$, at height $1$.
@@ -110,7 +110,7 @@ Merge $0,1,3,7,8$ with the three linkages. At which heights do the mergers happe
 **The reading.** The groups are the same, the heights differ. The largest jump is always the last: two groups.
 :::
 
-::: esempio The crescents, with three methods
+::: esempio Comparison of three methods on the crescents
 On the laboratory's crescents single linkage separates the two shapes without an error, average and complete mix them. Density with $m=4$ gives two whole groups for a radius between $0.8$ and $1.0$. What happens outside that interval?
 
 **Radius $0.3$.** Eleven little groups and $44$ points left out.
@@ -120,7 +120,7 @@ On the laboratory's crescents single linkage separates the two shapes without an
 **The reading.** The good interval is narrow. It is found by drawing, for every point, the distance from the fourth neighbour in increasing order, and looking for the elbow.
 :::
 
-::: esempio Internal, edge, noise
+::: esempio Classification of the points in DBSCAN
 Points $0,\,0.5,\,1,\,1.8,\,5$ with $\varepsilon=1$ and $m=3$. Classify them.
 
 **The neighbourhoods.** $0$: $\{0,0.5,1\}$. $0.5$: $\{0,0.5,1\}$. $1$: $\{0,0.5,1,1.8\}$. $1.8$: $\{1,1.8\}$. $5$: only itself.
@@ -174,21 +174,21 @@ As the radius grows the fragments join, the two crescents emerge, and in the end
 
 ## Common mistakes {#errori}
 
-::: errore Reading the distances horizontally
+::: errore Distances read horizontally
 In a dendrogram two leaves close on paper may be far apart in the data: every node can be turned without changing anything. What counts is the height at which their branches meet.
 :::
 
-::: errore One radius for different densities
+::: errore Single radius for different densities
 A dense group and a sparse one ask for different radii. With the small one the sparse group becomes noise, with the large one the dense group swallows its neighbours.
 :::
 
-::: errore Throwing the noise away
+::: errore Removal of the noise points
 The points left out are often the most interesting: a strange transaction, a broken instrument, a new species. They should be looked at, before removing them.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A tree by hand [base]
+::: esercizio Construction of a dendrogram [base]
 Merge $1,2,6,9$ with single and complete linkage. Write the heights. With which cut do we have two groups, in the two cases?
 >>> soluzione
 **Single.** $\{1,2\}$ at $1$; $\{6,9\}$ at $3$; all at $4$. Cut between $3$ and $4$.
@@ -196,7 +196,7 @@ Merge $1,2,6,9$ with single and complete linkage. Write the heights. With which 
 **Complete.** $1$; $3$; $8$. Cut between $3$ and $8$.
 :::
 
-::: esercizio Three kinds of points [base]
+::: esercizio Types of point as $m$ varies [base]
 Points $0,1,2,3,7,8$ with $\varepsilon=1$. Classify them for $m=3$ and for $m=2$.
 >>> soluzione
 **With $m=3$.** Internal $1$ and $2$; edge $0$ and $3$; noise $7$ and $8$, which have two points each.
@@ -204,7 +204,7 @@ Points $0,1,2,3,7,8$ with $\varepsilon=1$. Classify them for $m=3$ and for $m=2$
 **With $m=2$.** All internal: groups $\{0,1,2,3\}$ and $\{7,8\}$.
 :::
 
-::: esercizio The chain [medio]
+::: esercizio Chaining effect [medio]
 A hundred points on a line, at distance $1$ from each other. At what height, with single and with complete linkage, is the whole chain joined? What does each see, if the chain joins two compact clouds?
 >>> soluzione
 **Single.** Everything merges at height $1$. **Complete.** The last merger is at $99$.
@@ -212,7 +212,7 @@ A hundred points on a line, at distance $1$ from each other. At what height, wit
 **The clouds.** Single linkage sees a single thing, clouds and chain together. Complete linkage breaks the chain into pieces and keeps the clouds distinct.
 :::
 
-::: esercizio Updating the distances [medio]
+::: esercizio Lance-Williams update formula [medio]
 After merging $A$ and $B$, show that the average distance between $A\cup B$ and $C$ is $\tfrac{|A|\,\bar d(A,C)+|B|\,\bar d(B,C)}{|A|+|B|}$. Why does this formula save a lot of work?
 >>> soluzione
 **The calculation.** The sum of the distances between $A\cup B$ and $C$ is $|A||C|\bar d(A,C)+|B||C|\bar d(B,C)$. We divide by $(|A|+|B|)|C|$.
@@ -220,7 +220,7 @@ After merging $A$ and $B$, show that the average distance between $A\cup B$ and 
 **The saving.** The distances between the points are calculated once. Then every merger updates one row of the table.
 :::
 
-::: esercizio The order of the points [avanzato]
+::: esercizio Independence of the order of the data [avanzato]
 In the density method show that the groups of internal points depend only on $\varepsilon$ and $m$, while an edge point may change group according to the order in which the data are read. Build an example on a line.
 >>> soluzione
 **The internal ones.** Being internal depends on the distances. The groups of internal points are the connected parts of the graph that joins them at distance $\le\varepsilon$: no order appears there.
@@ -232,21 +232,21 @@ In the density method show that the groups of internal points depend only on $\v
 
 ## Did you get it? {#domande}
 
-::: domanda Without saying how many
+::: domanda Recognition of the absence of clusters
 Which method can answer “there are no groups here, only scattered points”?
 ( ) $k$-means. | It always returns $k$ groups, even in a uniform cloud.
 ( ) The tree, cut at any height. | It puts every point in a group, perhaps alone, and it is up to the viewer to decide.
 (x) Density. | If no point has enough neighbours, all are noise.
 :::
 
-::: domanda A long jump
+::: domanda Cutting level of a dendrogram
 In a dendrogram the mergers happen at $0.4$, $0.5$, $0.6$, $0.7$, $3.1$. How many groups does it suggest?
 ( ) Five, as many as the mergers. | The mergers are always one fewer than the points.
 ( ) One, because in the end everything merges. | It happens in every tree. What counts is at what price.
 (x) Two: between $0.7$ and $3.1$ nothing happens. | Cutting in that gap a single merger is missing.
 :::
 
-::: domanda The houses along the river
+::: domanda Choice of the method for geographical data
 You want to find the villages from the position of the houses. The villages follow valleys and coasts, and there are isolated farmhouses. Where do you begin?
 ( ) From single linkage, and nothing else. | A few farmhouses in a row are enough to join two villages.
 (x) From density. | Any shape, unknown number, isolated points to leave out: it is its ground.

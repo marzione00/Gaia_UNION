@@ -131,7 +131,7 @@ For the chain of two spins with $h=0.7$ the circuit gives $E(a,b)=-\cos^2b-\sin 
 **The check.** $\partial_aE=-\cos a\sin^2b+1.4\sin a\sin b=0.1118+0.3683=0.4801$. The two values agree in all the digits.
 :::
 
-::: esempio One parameter on two gates
+::: esempio Parameter shared by two gates
 Two qubits start from $\ket{00}$ and receive the same turn $R_y(b)$. We have $\langle ZZ\rangle=\cos^2b$. Derive the derivative by shifting one gate at a time, then both together.
 
 **One at a time.** With different angles $\langle ZZ\rangle=\cos b_1\cos b_0$. Shifting $b_1$: $\tfrac{-\sin b\cos b-\sin b\cos b}2=-\sin b\cos b$. The same for $b_0$. The sum is $-2\sin b\cos b=-\sin2b$, the right derivative.

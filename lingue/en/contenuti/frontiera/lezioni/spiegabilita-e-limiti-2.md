@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The taxi bill
+::: problema Division of a shared cost
 Three friends go home in the same taxi. One lives nearby, one halfway, the third far away. At the end the meter says $42$ euros. How much should each pay, so that none feels cheated?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 A model estimates the probability of surviving for each of the $2201$ people aboard the Titanic, from class, sex and age. On average it answers $32.3\%$. For an adult woman in third class it answers $44.9\%$.
 
-::: previsione How much third class takes away
+::: previsione Contribution dependent on the order
 If the first thing we learn is “third class”, the estimate falls by $9.3$ points. And if we already know she is a woman, by how much does it fall on learning the class?
 ( ) Again by $9.3$: the class is the same.
 ( ) By less, because the women survived.
@@ -78,7 +78,7 @@ There is only one way of dividing $v(\text{all})-v(\varnothing)$ that respects f
 - **A straight line nearby.** We try the model on many cases similar to the given one and fit a line to those answers: its coefficients are the explanation.
 - **The derivative.** For a network we compute how much the answer would change by moving every input slightly, and on an image we draw a map of it.
 
-::: approfondimento From a game to machines
+::: approfondimento Lloyd Shapley and predictive models
 The mathematician Lloyd Shapley found the formula in $1953$, studying games in which the participants form alliances. In $2012$ he received the Nobel prize in economics, for another work, the one on stable matching. The idea of using his value to explain models spread after $2017$. In the meantime it had served to divide the costs of a runway among aircraft of different sizes, and to measure the power of a state in a voting council.
 :::
 
@@ -94,7 +94,7 @@ The mathematician Lloyd Shapley found the formula in $1953$, studying games in w
 
 ## Worked examples {#esempi}
 
-::: esempio The taxi, at last
+::: esempio Shapley values of a shared ride
 On their own the three friends would pay $6$, $12$ and $42$ euros, and the houses are on the same road. How is the bill of $42$ divided?
 
 **By stretches of road.** The first stretch, worth $6$, serves all three: $2$ each. The second, another $6$, serves two: $3$ each. The last, worth $30$, only one.
@@ -104,7 +104,7 @@ On their own the three friends would pay $6$, $12$ and $42$ euros, and the house
 **The reading.** The mean over the six orders gives the same numbers. Each pays an equal share of what she uses.
 :::
 
-::: esempio The class, from the eight values
+::: esempio Contribution of class for a passenger
 For the third-class woman: $v(\varnothing)=32.3$; class only $23.0$; sex only $75.4$; class and sex $45.4$; age only $31.4$; class and age $22.6$; sex and age $74.9$; everything $44.9$. How much credit does the class get?
 
 **The steps of the class.** $-9.3$ if it comes first; $-30.0$ after the sex; $-8.8$ after the age; $-30.0$ last.
@@ -114,7 +114,7 @@ For the third-class woman: $v(\varnothing)=32.3$; class only $23.0$; sex only $7
 **The reading.** The sex gets $+32.8$ points and the age $-0.6$: the sum, $12.6$, takes us from $32.3$ to $44.9$.
 :::
 
-::: esempio Neither of the two alone
+::: esempio Contributions in the presence of interaction
 An alarm rings only if there is smoke **and** heat. The model is $1$ with both, $0$ otherwise, and usually both are missing. Today there are both: how is the credit divided?
 
 **The values.** $v(\varnothing)=0$, smoke $0$, heat $0$, together $1$.
@@ -163,21 +163,21 @@ The first two lines are exact. The last ones estimate the share of the first, si
 
 ## Common mistakes {#errori}
 
-::: errore Taking credit for a cause
+::: errore Contribution interpreted as a cause
 A credit of $+32.8$ to the sex says how the model went from the mean to the answer. Why the women survived is told by history: the order to board women and children first, and those who enforced it.
 :::
 
-::: errore Forgetting whom we compare with
+::: errore Neglected reference population
 Credits measure the distance from a mean. If the mean is over all passengers the sex counts a lot; if it is over the women alone its credit is zero. A chart of credits without the comparison group is incomplete.
 :::
 
-::: errore Believing innocent what has zero credit
+::: errore Zero contribution and indirect discrimination
 A model that ignores a person's origin and uses the neighbourhood will give zero credit to origin. If almost only one group lives in the neighbourhood, the decision depends on origin all the same.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two partners [base]
+::: esercizio Shapley values for two partners [base]
 On their own two craftspeople earn $10$ and $20$ a day, together $50$. How are the earnings divided according to Shapley? Why does dividing in proportion to what they earn alone give a different result?
 >>> soluzione
 **The steps.** For the first $10$ if they arrive first, $50-20=30$ if they arrive second: mean $20$. For the second $20$ and $40$: mean $30$.
@@ -185,7 +185,7 @@ On their own two craftspeople earn $10$ and $20$ a day, together $50$. How are t
 **In proportion** it would be $16.7$ and $33.3$. Shapley splits in half the extra $20$ that arise only from being together.
 :::
 
-::: esercizio A linear model [base]
+::: esercizio Shapley values of a linear model [base]
 $f(x)=2+3x_1-x_2$, with means $\bar x_1=1$ and $\bar x_2=4$. For the case $(3;2)$ find the average answer, the two credits and the answer. Does the sum add up?
 >>> soluzione
 **The mean.** $2+3-4=1$. **The credits.** $3(3-1)=6$ and $-1(2-4)=2$.
@@ -193,7 +193,7 @@ $f(x)=2+3x_1-x_2$, with means $\bar x_1=1$ and $\bar x_2=4$. For the case $(3;2)
 **The answer.** $2+9-2=9=1+6+2$.
 :::
 
-::: esercizio Four on the same road [medio]
+::: esercizio Division among four people [medio]
 Four people, on their own, would pay $4$, $8$, $14$ and $20$. How much does each pay? Check the sum. What happens if a fifth person lives next to the first?
 >>> soluzione
 **By stretches.** $\tfrac44=1$; then $1+\tfrac43\approx 2.33$; then $2.33+\tfrac62=5.33$; finally $5.33+6=11.33$. The sum is $20$.
@@ -201,7 +201,7 @@ Four people, on their own, would pay $4$, $8$, $14$ and $20$. How much does each
 **The fifth** divides the first stretch in five: they pay $0.8$ like the first, and all the others pay $0.2$ less.
 :::
 
-::: esercizio Whom you compare with [medio]
+::: esercizio Dependence on the reference [medio]
 A model gives $f=20+50s-20c$, with $s=1$ for a woman and $c=1$ for third class. Among all passengers $\bar s=0.2$ and $\bar c=0.5$; among women alone $\bar s=1$ and $\bar c=0.4$. Find base and credits for a third-class woman in the two comparisons.
 >>> soluzione
 **With everyone.** Base $20+10-10=20$; sex $50\cdot0.8=40$; class $-20\cdot0.5=-10$. Total $50$.
@@ -211,7 +211,7 @@ A model gives $f=20+50s-20c$, with $s=1$ for a woman and $c=1$ for third class. 
 **The reading.** The answer is the same, and the story told is another: “she survived because she was a woman” or “she was at greater risk than the others because she was in third class”.
 :::
 
-::: esercizio How many orders are enough [avanzato]
+::: esercizio Estimation with random orders [avanzato]
 With $n=20$ measurements how many sets are there? If the steps of a measurement have deviation $10$ points among the orders, how many random orders are needed for a typical error of $0.5$ points? How many answers of the model does that cost, if every $v(S)$ requires $100$ people of comparison? How is the number reduced for measurements that count little?
 >>> soluzione
 **The sets.** $2^{20}=1\,048\,576$.
@@ -223,21 +223,21 @@ With $n=20$ measurements how many sets are there? If the steps of a measurement 
 
 ## Did you get it? {#domande}
 
-::: domanda What adds up to what
+::: domanda Sum of the contributions
 The credits of all the measurements for one person, added up, give…
 (x) the difference between their answer and the average answer. | We start from the mean and arrive at the person.
 ( ) the answer of the model for that person. | The starting point is missing.
 ( ) one. | They are points of the answer, and may be negative.
 :::
 
-::: domanda Negative credit
+::: domanda Interpretation of a negative contribution
 The age has credit $-0.6$ for the third-class woman. It means that…
 ( ) age counts little for everyone. | For a girl of the same class the credit is $+16.7$.
 ( ) if she were younger she would certainly survive. | The credit speaks of this person compared with the mean, and of a tiny effect.
 (x) knowing that she is an adult lowers the estimate very slightly, on average over the orders. | Almost everyone aboard was an adult: the news shifts little.
 :::
 
-::: domanda Why the mean of the orders
+::: domanda Reason for averaging over the orders
 Why not choose a single order, for example from the most important measurement to the least important?
 ( ) Because the sum would be wrong. | The sum adds up in every order.
 ( ) Because it costs more. | It would cost much less.

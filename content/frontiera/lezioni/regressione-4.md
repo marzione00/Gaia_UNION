@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sei punti e una conclusione
+::: problema Influenza di un solo punto
 Cinque misure stanno quasi in fila, con pendenza $1$. La sesta è lontana, a destra, e più bassa di quanto ci si aspettava. Con sei punti la pendenza scende a $0{,}13$ e il test la dichiara compatibile con zero. Un punto su sei ha cancellato una legge evidente. Come ci si accorge che è successo?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Trovare il colpevole
+::: previsione Residui mascherati da un punto influente
 Nei sei punti del problema si guarda la lista dei residui. Quello del sesto punto, che ha rovinato la retta, sarà
 ( ) di gran lunga il più grande.
 (x) nella media: più piccolo di quelli di due punti innocenti.
@@ -80,7 +80,7 @@ $$e=y-\hat y\qquad\parte{o}{\operatorname{Var}(e_i)\approx\sigma^2}\quad\parte{c
 | residui vicini che si somigliano | gli errori standard, troppo piccoli | tenere conto del [tempo](unit:serie-temporali-1) |
 | code pesanti | gli intervalli con pochi dati | ripescare, o stimatori robusti |
 
-::: approfondimento La notte prima del lancio
+::: approfondimento Dati precedenti al lancio del Challenger
 Il $27$ gennaio $1986$ gli ingegneri che avevano costruito i razzi dello Shuttle Challenger chiesero di rimandare il lancio: era prevista una temperatura vicina allo zero, e temevano per le guarnizioni di gomma. Mostrarono un elenco dei voli in cui le guarnizioni si erano danneggiate, e in quell'elenco la temperatura sembrava ininfluente: danni a $12$ gradi e danni a $24$. Mancavano dal grafico i voli senza danni, giudicati privi d'informazione. La commissione d'inchiesta li rimise al loro posto. Sotto i $18$ gradi circa tutti e quattro i voli avevano avuto danni; sopra, tre su una ventina. Il lancio partì a circa $2$ gradi, molto fuori dai dati, e lo Shuttle si spezzò dopo $73$ secondi. I dati per dubitare esistevano, scelti nel modo sbagliato.
 :::
 
@@ -94,7 +94,7 @@ Il $27$ gennaio $1986$ gli ingegneri che avevano costruito i razzi dello Shuttle
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un R² bellissimo e una forma sbagliata
+::: esempio Residui di un modello incurvato
 Otto punti hanno $x=1,\dots,8$ e $y=1{,}5;\ 3;\ 5{,}5;\ 9;\ 13{,}5;\ 19;\ 25{,}5;\ 33$. La retta è $-6{,}5+4{,}5x$ con $R^2=0{,}95$. Va bene?
 
 **I residui.** $3{,}5;\ 0{,}5;\ -1{,}5;\ -2{,}5;\ -2{,}5;\ -1{,}5;\ 0{,}5;\ 3{,}5$: un arco perfetto.
@@ -104,7 +104,7 @@ Otto punti hanno $x=1,\dots,8$ e $y=1{,}5;\ 3;\ 5{,}5;\ 9;\ 13{,}5;\ 19;\ 25{,}5
 **Il danno.** In $x=12$ la retta prevede $47{,}5$ e la legge vera dà $73$. Il $5\%$ di varianza rimasto fuori conteneva tutta la forma.
 :::
 
-::: esempio Che cosa fare di un punto lontano
+::: esempio Trattamento di un punto influente
 Un'analisi ha un'osservazione con $D=3$. Quali strade sono oneste?
 
 **Risalire alla fonte.** Un errore di trascrizione si corregge; uno strumento guasto si esclude, dicendolo.
@@ -151,21 +151,21 @@ Le colonne sono $x$, la leva, il residuo, l'errore senza quel dato secondo la fo
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare i punti influenti fra i residui grandi
+::: errore Influenza cercata fra i residui grandi
 Un punto molto influente nasconde il proprio residuo. Si guardano la leva e la distanza di Cook, oppure i residui con il dato tolto.
 :::
 
-::: errore Fidarsi di R²
+::: errore Affidamento al solo $R^2$
 $R^2=0{,}95$ convive con una forma sbagliata, e $R^2=0{,}10$ con un modello corretto in un mondo rumoroso. Il grafico dei residui distingue i due casi in un'occhiata.
 :::
 
-::: errore Vedere forme in dieci punti
+::: errore Strutture apparenti in pochi residui
 Con pochi residui l'occhio trova archi e ventagli ovunque. Prima di cambiare modello conviene guardare qualche nuvola simulata con vero rumore, per sapere quanto è strana la propria.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere tre nuvole [base]
+::: esercizio Interpretazione di tre grafici dei residui [base]
 Che cosa suggerisce ognuno di questi grafici dei residui? (a) Negativi a sinistra, positivi al centro, negativi a destra. (b) Fra $-1$ e $1$ per previsioni piccole, fra $-20$ e $20$ per quelle grandi. (c) Un residuo di $9$, gli altri fra $-1$ e $1$.
 >>> soluzione
 **(a)** Una curvatura verso il basso: aggiungere $x^2$ o trasformare.
@@ -175,7 +175,7 @@ Che cosa suggerisce ognuno di questi grafici dei residui? (a) Negativi a sinistr
 **(c)** Un'osservazione da controllare alla fonte. Se la sua leva è piccola la pendenza è salva, mentre $s$ risulta gonfiata.
 :::
 
-::: esercizio Quattro leve [base]
+::: esercizio Calcolo delle leve [base]
 Per $x=0,1,2,9$ calcola le leve di una retta e verifica che la somma sia $2$.
 >>> soluzione
 **La base.** $\bar x=3$, scarti $-3,-2,-1,6$, $S_{xx}=50$.
@@ -185,7 +185,7 @@ Per $x=0,1,2,9$ calcola le leve di una retta e verifica che la somma sia $2$.
 **La somma.** $2{,}00$. Il quarto punto decide quasi da solo: la retta gli passa a un trentesimo della distanza che lo separerebbe da lei senza di lui.
 :::
 
-::: esercizio Buona leva e cattiva leva [medio]
+::: esercizio Leva elevata e bassa influenza [medio]
 Nei sei punti, metti il sesto a $12{,}9$, dove lo vorrebbe la retta degli altri cinque, $1{,}05+0{,}99x$. Di quanto migliora l'errore della pendenza rispetto ai cinque punti soli, a parità di $\sigma$? Usa $S_{xx}=10$ e $S_{xx}=77{,}5$.
 >>> soluzione
 **Il rapporto.** $\sqrt{\tfrac{77{,}5}{10}}\approx 2{,}8$: l'errore diventa quasi tre volte più piccolo.
@@ -193,7 +193,7 @@ Nei sei punti, metti il sesto a $12{,}9$, dove lo vorrebbe la retta degli altri 
 **La lettura.** La leva è la stessa di prima, $0{,}89$. In accordo con gli altri è un regalo, in disaccordo un allarme.
 :::
 
-::: esercizio Prevedere togliendo [medio]
+::: esercizio Residui di validazione incrociata [medio]
 Un modello con $p=2$ e $n=5$ ha residui $1,-2,0,2,-1$ e leve $0{,}6;\ 0{,}3;\ 0{,}2;\ 0{,}3;\ 0{,}6$. Calcola la somma dei quadrati dei residui e quella degli errori con il dato tolto. Che cosa dice il confronto?
 >>> soluzione
 **I residui.** $1+4+0+4+1=10$.
@@ -203,7 +203,7 @@ Un modello con $p=2$ e $n=5$ ha residui $1,-2,0,2,-1$ e leve $0{,}6;\ 0{,}3;\ 0{
 **Il confronto.** Su dati nuovi il modello sbaglia molto di più di quanto dicono i residui: con cinque punti e due coefficienti ogni dato aiuta a prevedere se stesso.
 :::
 
-::: esercizio Quando la dispersione cresce [avanzato]
+::: esercizio Trasformazione per varianza crescente [avanzato]
 La deviazione di $y$ è proporzionale alla media: $\sigma_y=c\,\mu$. Usando $g(y)\approx g(\mu)+g'(\mu)(y-\mu)$ trova una trasformazione $g$ che renda costante la dispersione. E se $\sigma_y=c\sqrt\mu$, come per i conteggi di Poisson?
 >>> soluzione
 **La regola.** La deviazione di $g(y)$ è circa $|g'(\mu)|\,\sigma_y$.
@@ -215,21 +215,21 @@ La deviazione di $y$ è proporzionale alla media: $\sigma_y=c\,\mu$. Usando $g(y
 
 ## Hai capito? {#domande}
 
-::: domanda Il residuo più piccolo
+::: domanda Residuo nullo di un punto isolato
 Un punto lontano da tutti gli altri ha residuo quasi zero. Che cosa ne deduci?
 (x) Ancora niente: va calcolata la previsione fatta senza di lui. | Il residuo da solo confonde accordo e prepotenza.
 ( ) Che conferma il modello. | Potrebbe averlo piegato a sé.
 ( ) Che si può togliere senza conseguenze. | Con una leva grande toglierlo può cambiare tutto.
 :::
 
-::: domanda Il grafico giusto
+::: domanda Verifica di un modello con $R^2$ elevato
 Un modello ha $R^2=0{,}98$. Quale verifica può ancora smentirlo?
 ( ) Nessuna: un valore così alto basta. | L'esempio della parabola aveva $0{,}95$ con la forma sbagliata.
 (x) Il grafico dei residui contro le previsioni. | Una forma riconoscibile indica una legge diversa, per piccola che sia.
 ( ) Un $p$ più piccolo di $0{,}001$ sulla pendenza. | Direbbe soltanto che la pendenza è diversa da zero.
 :::
 
-::: domanda I voli senza danni
+::: domanda Casi senza eventi omessi
 Perché nel caso del Challenger era importante mostrare anche i voli andati bene?
 (x) Perché quasi tutti erano a temperature alte: il legame sta nel confronto fra danni e assenza di danni. | Scegliendo i dati in base al risultato il legame sparisce.
 ( ) Per dimostrare che le guarnizioni di solito tenevano. | Era noto, e lasciava aperta la domanda sul freddo.

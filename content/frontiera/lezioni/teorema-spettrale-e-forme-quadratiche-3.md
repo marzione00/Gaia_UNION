@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che curva è questa?
+::: problema Riconoscimento di una conica
 L'equazione $5x^2-4xy+8y^2=36$ descrive una curva. Senza il termine $-4xy$ si riconoscerebbe subito un'ellisse con gli assi lungo $x$ e $y$. Con quel termine la curva è girata. Di quanto? Quanto sono lunghi i suoi assi? E come si fa la stessa domanda per una superficie in dieci dimensioni, dove nessuno può disegnarla?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Assi dell'ellisse
+::: previsione Lunghezza dei semiassi
 La matrice di $5x^2-4xy+8y^2$ è $\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$, con autovalori $4$ e $9$. La curva è $q=36$. Quanto misurano i semiassi?
 ( ) $4$ e $9$
 ( ) $2$ e $3$, con quello lungo in direzione dell'autovalore $9$
@@ -83,7 +83,7 @@ Sia $\Delta_k$ il determinante del quadrato $k\times k$ in alto a sinistra di $A
 | quali sono gli assi, quanto sono lunghi? | autovalori e autovettori |
 | qual è il massimo sulla sfera? | autovalore più grande |
 
-::: approfondimento Come li trova un calcolatore
+::: approfondimento Metodo di Jacobi
 Per matrici grandi nessuno scrive il polinomio caratteristico: i suoi coefficienti sono troppo sensibili agli arrotondamenti. Un metodo antico e robusto, dovuto a Jacobi, ragiona così. Si cerca l'elemento più grande fuori dalla diagonale, si ruota il piano delle due coordinate coinvolte in modo da annullarlo, e si ripete. Ogni rotazione può far ricomparire piccoli numeri dove prima c'era zero, e però la somma dei quadrati fuori dalla diagonale diminuisce sempre. Dopo pochi giri la matrice è diagonale entro la precisione del calcolatore, e il prodotto delle rotazioni contiene gli assi.
 :::
 
@@ -103,7 +103,7 @@ Viceversa, sia $A$ definita positiva. Il quadrato $k\times k$ in alto a sinistra
 
 ## Esempi svolti {#esempi}
 
-::: esempio La curva del problema
+::: esempio Assi principali di un'ellisse
 Trovare gli assi di $5x^2-4xy+8y^2=36$.
 
 **Gli autovalori.** $\lambda^2-13\lambda+36=0$: $4$ e $9$.
@@ -113,7 +113,7 @@ Trovare gli assi di $5x^2-4xy+8y^2=36$.
 **La curva.** $4u^2+9v^2=36$: ellisse con semiassi $3$ e $2$, asse maggiore lungo $(2,1)$, inclinato di circa $26{,}6°$. Un vertice è $\tfrac{3}{\sqrt5}(2,1)$, e sostituendo: $\tfrac95(20-8+8)=36$.
 :::
 
-::: esempio Una curva con il centro altrove
+::: esempio Conica con centro traslato
 Riconoscere $x^2-4xy+y^2+2x+2y=5$.
 
 **Il centro.** $2x-4y+2=0$ e $-4x+2y+2=0$: $x=1$, $y=1$. Lì il primo membro vale $1-4+1+2+2=2$.
@@ -123,7 +123,7 @@ Riconoscere $x^2-4xy+y^2+2x+2y=5$.
 **La curva.** $3u^2-v^2=3$, cioè $u^2-\tfrac{v^2}{3}=1$: un'iperbole con centro $(1,1)$ e vertici a distanza $1$ dal centro, nella direzione $(1,-1)$.
 :::
 
-::: esempio Tre variabili, senza autovalori
+::: esempio Criterio di Sylvester in tre variabili
 Dire se $\begin{pmatrix}4&2&0\\2&5&3\\0&3&6\end{pmatrix}$ è definita positiva.
 
 **Con Sylvester.** $\Delta_1=4$, $\Delta_2=20-4=16$, $\Delta_3=4(30-9)-2(12-0)=60$. Tutti positivi: sì.
@@ -169,21 +169,21 @@ AQ = QΛ: True
 
 ## Gli errori tipici {#errori}
 
-::: errore Associare l'asse lungo all'autovalore grande
+::: errore Corrispondenza fra autovalori e semiassi
 Il semiasse di $q=k$ lungo $\vect{q}_i$ è $\sqrt{k/\lambda_i}$: autovalore grande, asse corto. Per le nuvole di dati, dove la matrice misura la dispersione, accade il contrario, e conviene sempre chiedersi che cosa rappresenti la matrice.
 :::
 
-::: errore Controllare soltanto il determinante in tre variabili
+::: errore Criterio limitato al determinante
 La matrice diagonale con elementi $1,-1,-1$ ha determinante $1$ e descrive una forma indefinita. Servono tutti i $\Delta_k$.
 :::
 
-::: errore Usare Sylvester con il «maggiore o uguale»
+::: errore Sylvester con disuguaglianze deboli
 $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ ha $\Delta_1=0$ e $\Delta_2=0$, ed è semidefinita negativa. Per le forme semidefinite positive vanno controllati tutti i quadrati disposti lungo la diagonale, scelti in ogni modo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un'ellisse a quarantacinque gradi [base]
+::: esercizio Ellisse ruotata di 45 gradi [base]
 Riconosci $3x^2+2xy+3y^2=8$ e trova i semiassi.
 >>> soluzione
 **Gli autovalori.** $\begin{pmatrix}3&1\\1&3\end{pmatrix}$: $4$ lungo $(1,1)$, $2$ lungo $(1,-1)$.
@@ -191,7 +191,7 @@ Riconosci $3x^2+2xy+3y^2=8$ e trova i semiassi.
 **La curva.** $4u^2+2v^2=8$: ellisse con semiassi $\sqrt2$ lungo $(1,1)$ e $2$ lungo $(1,-1)$.
 :::
 
-::: esercizio Sylvester con un parametro [base]
+::: esercizio Definitezza al variare di un parametro [base]
 Per quali $k$ è definita positiva $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$?
 >>> soluzione
 **I primi due.** $\Delta_1=1$, $\Delta_2=2-1=1$: positivi.
@@ -201,7 +201,7 @@ Per quali $k$ è definita positiva $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatr
 **La risposta.** Per $k>2$. Con $k=2$ la forma è semidefinita: le ultime due righe diventano uguali.
 :::
 
-::: esercizio L'angolo di rotazione [medio]
+::: esercizio Angolo di rotazione degli assi [medio]
 Trova di quanto ruotare gli assi per $7x^2-6\sqrt3\,xy+13y^2=16$ e scrivi la curva.
 >>> soluzione
 **L'angolo.** $a=7$, $c=13$, $b=-3\sqrt3$: $\tan2\theta=\tfrac{-6\sqrt3}{-6}=\sqrt3$, quindi $\theta=30°$.
@@ -211,7 +211,7 @@ Trova di quanto ruotare gli assi per $7x^2-6\sqrt3\,xy+13y^2=16$ e scrivi la cur
 **La curva.** $4u^2+16v^2=16$, cioè $\tfrac{u^2}{4}+v^2=1$: ellisse con semiassi $2$ e $1$.
 :::
 
-::: esercizio Contare salite e discese [medio]
+::: esercizio Segnatura dai pivot [medio]
 Senza calcolare gli autovalori, trova quanti sono positivi e quanti negativi per $\begin{pmatrix}1&2&0\\2&1&1\\0&1&1\end{pmatrix}$.
 >>> soluzione
 **L'eliminazione.** Primo pivot $1$. Con $R_2\leftarrow R_2-2R_1$ la seconda riga è $(0,-3,1)$: secondo pivot $-3$.
@@ -221,7 +221,7 @@ Senza calcolare gli autovalori, trova quanti sono positivi e quanti negativi per
 **Il conteggio.** Due positivi e uno negativo. Controllo: il determinante è $1\cdot(-3)\cdot\tfrac43=-4$, negativo come deve essere con un solo autovalore negativo.
 :::
 
-::: esercizio Gli elementi più grandi stanno sulla diagonale [avanzato]
+::: esercizio Elementi di una matrice definita positiva [avanzato]
 $A$ è definita positiva. Dimostra che $a_{ii}>0$, che $a_{ij}^2<a_{ii}a_{jj}$ per $i\neq j$, e che l'elemento più grande in valore assoluto sta sulla diagonale.
 >>> soluzione
 **La diagonale.** $a_{ii}=\vect{e}_i^{\mathsf T}A\vect{e}_i>0$.
@@ -235,21 +235,21 @@ $A$ è definita positiva. Dimostra che $a_{ii}>0$, che $a_{ij}^2<a_{ii}a_{jj}$ p
 
 ## Hai capito? {#domande}
 
-::: domanda Pivot e autovalori
+::: domanda Legge di inerzia di Sylvester
 I pivot di una matrice simmetrica sono $2,\,5,\,-1$. Che cosa si sa degli autovalori?
 ( ) Sono $2$, $5$ e $-1$. | I valori in generale differiscono; coincidono i segni e il prodotto.
 (x) Due sono positivi e uno negativo, con prodotto $-10$. | La legge di inerzia conserva i segni, e il determinante è il prodotto di entrambi i gruppi.
 ( ) La loro somma è $6$. | La somma degli autovalori è la traccia della matrice di partenza, che i pivot non conservano.
 :::
 
-::: domanda Tre determinanti
+::: domanda Minori di una matrice definita negativa
 Per una matrice simmetrica $3\times 3$ si trova $\Delta_1=-2$, $\Delta_2=3$, $\Delta_3=-1$. Di che tipo è la forma?
 ( ) Indefinita, perché i segni sono diversi. | Per il caso negativo i segni devono proprio alternarsi, cominciando dal meno.
 (x) Definita negativa. | I pivot sono $-2,\,-\tfrac32,\,-\tfrac13$, tutti negativi.
 ( ) Definita positiva. | Servirebbero tre determinanti positivi.
 :::
 
-::: domanda L'asse di un'ellisse
+::: domanda Semiassi dagli autovalori
 Un'ellisse $\vect{x}^{\mathsf T}A\vect{x}=1$ ha autovalori $\tfrac1{25}$ e $\tfrac14$. Quanto è lunga da un capo all'altro nella direzione maggiore?
 ( ) $5$ | È il semiasse, $\tfrac{1}{\sqrt{1/25}}$.
 (x) $10$ | Il doppio del semiasse $5$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un occhio grande tre quadretti
+::: problema Campo recettivo di un filtro
 Un filtro di lato tre vede tre quadretti per tre. In una foto un volto ne occupa centinaia. Come può una rete fatta di sguardi così corti riconoscere un volto intero, senza usare filtri enormi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanto vede l'ultimo strato
+::: previsione Campo recettivo di quattro strati
 Quattro strati di filtri $3\times3$, uno dopo l'altro, vedono una zona di $9\times9$ quadretti. Se fra uno strato e l'altro la mappa si dimezza, quanto diventa larga la zona vista dall'ultimo?
 ( ) $9$, come prima: i filtri sono gli stessi.
 ( ) Circa $18$, il doppio.
@@ -87,7 +87,7 @@ La rete con cui nel $1998$ si leggevano gli assegni, su immagini $32\times32$ a 
 
 In tutto $61\,706$ pesi, e quasi tutti stanno negli strati densi. La versione originale collegava alcuni filtri soltanto a una parte delle mappe, e ne aveva un po' meno. Le reti più recenti sostituiscono gli strati densi con una media su ogni mappa.
 
-::: approfondimento Più profonde, anno dopo anno
+::: approfondimento Da AlexNet a ResNet
 Nel $2012$ una rete di otto strati, di Alex Krizhevsky, Ilya Sutskever e Geoffrey Hinton, vinse la gara ImageNet con un errore del $15{,}3\%$ sulle prime cinque risposte, contro il $26{,}2\%$ della seconda classificata. Aveva imparato su due schede grafiche da gioco. Nel $2014$ Karen Simonyan e Andrew Zisserman mostrarono che conviene usare solo filtri $3\times3$, in reti di $16$ o $19$ strati. L'anno dopo, con le scorciatoie, si arrivò a $152$.
 :::
 
@@ -101,7 +101,7 @@ Nel $2012$ una rete di otto strati, di Alex Krizhevsky, Ilya Sutskever e Geoffre
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro strati, due modi
+::: esempio Campo recettivo con e senza dimezzamenti
 Calcola la zona vista da quattro strati $3\times3$ di fila, e da quattro strati $3\times3$ con un dimezzamento $2\times2$ dopo ciascuno dei primi tre.
 
 **Di fila.** $1+4\cdot2=9$.
@@ -111,7 +111,7 @@ Calcola la zona vista da quattro strati $3\times3$ di fila, e da quattro strati 
 **La lettura.** Anche il riquadro del massimo allarga lo sguardo: legge due quadretti vicini della mappa.
 :::
 
-::: esempio Raddoppiare i filtri quando si dimezza il lato
+::: esempio Operazioni e numero di canali
 Uno strato lavora su mappe $56\times56$ con $64$ canali in entrata e $64$ filtri $3\times3$. Il seguente su mappe $28\times28$ con $128$ e $128$. Confronta pesi e moltiplicazioni.
 
 **I pesi**, senza soglie: $9\cdot64\cdot64=36\,864$ e $9\cdot128\cdot128=147\,456$.
@@ -121,7 +121,7 @@ Uno strato lavora su mappe $56\times56$ con $64$ canali in entrata e $64$ filtri
 **La lettura.** La memoria per i pesi si concentra negli ultimi strati, quella per le mappe nei primi.
 :::
 
-::: esempio Un imbuto da un quadretto
+::: esempio Blocco a collo di bottiglia
 Uno strato riceve $256$ mappe e deve produrne $256$ con filtri $3\times3$. Confronta la strada diretta con: ridurre a $64$ con filtri $1\times1$, lavorare con $64$ filtri $3\times3$, tornare a $256$ con filtri $1\times1$.
 
 **Diretta.** $9\cdot256\cdot256=589\,824$ pesi.
@@ -167,21 +167,21 @@ Per ogni strato: misure della mappa, pesi, larghezza della zona vista. Otto stra
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimezzare troppo presto
+::: errore Riduzione prematura della risoluzione
 Un oggetto di otto quadretti dopo tre dimezzamenti è un punto solo. Se la rete deve trovare cose piccole, le prime mappe vanno tenute grandi, oppure le si richiama in seguito accanto a quelle ridotte.
 :::
 
-::: errore Credere che la zona vista basti
+::: errore Campo recettivo ampio ma insufficiente
 Che un'uscita possa dipendere da tutta l'immagine è necessario per riconoscere un oggetto grande. Che ne dipenda davvero lo decidono i pesi, e di solito il centro conta molto più dei margini.
 :::
 
-::: errore Contare i pesi e dimenticare le mappe
+::: errore Memoria delle mappe trascurata
 Durante l'addestramento si conservano tutte le mappe, per il ritorno. Con foto grandi le prime mappe occupano più memoria di tutti i pesi insieme.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Cinque strati [base]
+::: esercizio Campo recettivo di cinque strati [base]
 Quanto vedono cinque strati $3\times3$ con passo $1$? E due strati $5\times5$? Quanti strati $3\times3$ servono per vedere $21$ quadretti?
 >>> soluzione
 **Cinque di lato tre.** $1+5\cdot2=11$. **Due di lato cinque.** $1+2\cdot4=9$.
@@ -189,7 +189,7 @@ Quanto vedono cinque strati $3\times3$ con passo $1$? E due strati $5\times5$? Q
 **Per vedere $21$.** $1+2L=21$, quindi $L=10$.
 :::
 
-::: esercizio Riquadri a mano [base]
+::: esercizio Riduzione a riquadri $2\times2$ [base]
 Riduci a riquadri $2\times2$, con il massimo e con la media, la mappa con righe $(1,3,0,0)$, $(5,7,0,4)$, $(2,2,1,1)$, $(2,2,1,9)$.
 >>> soluzione
 **Il massimo.** $(7,4)$ e $(2,9)$.
@@ -197,7 +197,7 @@ Riduci a riquadri $2\times2$, con il massimo e con la media, la mappa con righe 
 **La media.** $(4,1)$ e $(2,3)$. Il $9$ isolato resta intero nel primo caso, e nel secondo si diluisce.
 :::
 
-::: esercizio Tre piccoli o uno grande [medio]
+::: esercizio Filtri piccoli in sequenza e filtro grande [medio]
 Con $16$ canali in entrata e in uscita confronta pesi, soglie comprese, e moltiplicazioni per quadretto di tre strati $3\times3$ e di uno $7\times7$.
 >>> soluzione
 **I pesi.** Tre strati: $3\cdot16\cdot(9\cdot16+1)=6960$. Uno: $16\cdot(49\cdot16+1)=12\,560$.
@@ -205,7 +205,7 @@ Con $16$ canali in entrata e in uscita confronta pesi, soglie comprese, e moltip
 **Le moltiplicazioni per quadretto.** $3\cdot9\cdot256=6912$ contro $49\cdot256=12\,544$: circa il $45\%$ in meno.
 :::
 
-::: esercizio Progettare all'indietro [medio]
+::: esercizio Progetto di una rete per oggetti di dimensione nota [medio]
 Devi riconoscere segnali stradali che nelle foto sono larghi fra $16$ e $60$ quadretti. Usi blocchi formati da uno strato $3\times3$ e un dimezzamento. Quanti blocchi servono perché un'uscita veda un segnale intero? Quanto è largo allora sull'ultima mappa il segnale più piccolo?
 >>> soluzione
 **La zona vista.** Ogni blocco aggiunge $3\cdot2^{i-1}$: dopo $B$ blocchi $R=1+3(2^B-1)$, cioè $4$, $10$, $22$, $46$, $94$. Ne servono cinque.
@@ -215,7 +215,7 @@ Devi riconoscere segnali stradali che nelle foto sono larghi fra $16$ e $60$ qua
 **Il rimedio.** Decidere su due mappe: quella dopo tre blocchi per i segnali piccoli, l'ultima per i grandi.
 :::
 
-::: esercizio Finestre bucate [avanzato]
+::: esercizio Filtri dilatati [avanzato]
 Un filtro **dilatato** di fattore $d$ legge tre quadretti distanti $d$ fra loro. Quanto vede uno strato? Quanto vedono $L$ strati con $d=1,2,4,\dots,2^{L-1}$ e passo $1$? Quale vantaggio ha rispetto al dimezzare?
 >>> soluzione
 **Uno strato.** Fra il primo e l'ultimo quadretto ci sono $2d$ passi: vede $2d+1$.
@@ -227,21 +227,21 @@ Un filtro **dilatato** di fattore $d$ legge tre quadretti distanti $d$ fra loro.
 
 ## Hai capito? {#domande}
 
-::: domanda Un'uscita troppo miope
+::: domanda Campo recettivo insufficiente
 Una rete ha tre strati $3\times3$ con passo $1$ e poi decide quadretto per quadretto. Riconosce bene i mattoni di un muro e mai le case. Perché?
 ( ) Ha pochi filtri per strato. | Più filtri darebbero più tipi di notizie, sempre sulla stessa zona piccola.
 (x) Ogni uscita vede solo sette quadretti per sette. | Un mattone ci sta, una casa no.
 ( ) Mancano gli strati densi, senza i quali un oggetto intero resta invisibile. | Basta allargare la zona vista, con più strati o con dimezzamenti.
 :::
 
-::: domanda Dove stanno i pesi
+::: domanda Distribuzione dei pesi fra gli strati
 Nella rete classica della tabella quale scelta ridurrebbe di più il numero dei pesi?
 (x) Una media su ogni mappa prima del primo strato denso. | I suoi ingressi passano da $400$ a $16$, e i $48\,120$ pesi diventano $2040$.
 ( ) Immagini di partenza più grandi. | Aumenterebbero gli ingressi del primo strato denso, e i suoi pesi.
 ( ) Filtri $3\times3$ al posto dei $5\times5$. | I filtri hanno in tutto $2572$ pesi su più di sessantamila.
 :::
 
-::: domanda Il filtro di lato uno
+::: domanda Funzione del filtro $1\times1$
 A che cosa serve un filtro $1\times1$?
 ( ) A nulla: moltiplicare ogni quadretto per un numero lascia la mappa com'era. | Accadrebbe con un canale solo; con molti canali li combina.
 ( ) Ad allargare la zona vista. | La sua finestra è di un quadretto: la zona resta uguale.

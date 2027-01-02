@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The island of knights and knaves
+::: problema Knights and knaves
 On the island knights always tell the truth and knaves always lie. Ada says: "Bruno and Carla are of the same type". Bruno: "At least one of Ada and Carla is a knave". Carla: "Ada is a knight". Who is who?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Sixty switches
+::: previsione Exponential growth of the cases
 A program tries one million combinations per second. With $30$ switches it takes about $18$ minutes to try them all. How long does it take with $60$?
 ( ) Twice as long, $36$ minutes.
 ( ) About a day.
@@ -79,7 +79,7 @@ Of the eight assignments only one was examined in full, and four were discarded 
 
 The opposite direction, from the table to the formula, is equally useful. For every row in which the output is true write the "and" of the literals of that row, and join them with "or": it is the **disjunctive normal form**. A circuit designer usually starts from there: describes in a table what must happen, obtains the formula, and simplifies it to use fewer gates.
 
-::: approfondimento Where the hard formulas hide
+::: approfondimento Phase transition in satisfiability
 Take at random clauses of three literals on $n$ letters. With few clauses a solution is found at once, because the constraints are loose. With very many we soon discover that satisfying them is impossible. The formulas that make programs struggle lie in the middle, around $4.27$ clauses per letter, where the probability of having a solution collapses from almost one to almost zero. The passage becomes sharper as $n$ grows, like ice melting at a precise temperature, and physicists of disordered matter have helped to study it with their methods. The formulas that arise in practice are different from random ones: they have a structure, and modern programs exploit it to solve enormous ones, with millions of clauses, in a few minutes. The missing guarantee remains: a small, nasty formula can block them for years.
 :::
 
@@ -91,7 +91,7 @@ Take at random clauses of three literals on $n$ letters. With few clauses a solu
 
 ## Worked examples {#esempi}
 
-::: esempio The knaves, by reasoning
+::: esempio Formalisation of three statements
 The three sentences of the problem become $a\leftrightarrow(b\leftrightarrow c)$, $b\leftrightarrow(\lnot a\lor\lnot c)$, $c\leftrightarrow a$.
 
 **The simplest first.** The third says that $a$ and $c$ have the same value.
@@ -101,7 +101,7 @@ The three sentences of the problem become $a\leftrightarrow(b\leftrightarrow c)$
 **Case $a$ and $c$ false.** The second gives $b$ true. The first requires $b\leftrightarrow c$ false, and it is. Unique solution: only Bruno is a knight.
 :::
 
-::: esempio A majority vote
+::: esempio Majority circuit
 Three sensors monitor a valve, and we act when at least two agree. Which formula realises the circuit?
 
 **The table.** The output is true in four rows out of eight: three with two sensors on, one with all three.
@@ -111,7 +111,7 @@ Three sensors monitor a valve, and we act when at least two agree. Which formula
 **The simplification.** Every pair that is on is enough: $(a\land b)\lor(a\land c)\lor(b\land c)$. Five operations instead of fourteen, and one faulty sensor alone leaves the output as it was.
 :::
 
-::: esempio An exam timetable
+::: esempio Exam timetable as a constraint problem
 Mathematics and physics have students in common, and so do physics and computer science, mathematics and computer science. Are two days enough?
 
 **The letters.** $m,f,i$: true if the exam is on the first day, false if on the second.
@@ -161,21 +161,21 @@ The first result confirms the reasoning: letters $1$ and $3$, Ada and Carla, are
 
 ## Common mistakes {#errori}
 
-::: errore Translating what someone says as what is
+::: errore Wrong translation of a statement
 If Ada says $F$, the formula is $a\leftrightarrow F$. Writing only $a\to F$ uses half of the rule, that of the knights, and leaves the knaves free to tell the truth.
 :::
 
-::: errore Forgetting an obvious constraint
+::: errore Omitted implicit constraint
 Whoever writes the timetable knows that every exam must take place. The formula does not know it as long as the clause "day 1 or day 2 or day 3" is missing, and the most convenient solution becomes scheduling no exam at all. A machine solves what is written.
 :::
 
-::: errore Believing that unsatisfiable means false
+::: errore Unsatisfiability confused with falsity
 A formula may be false with today's values and true with others. Unsatisfiable means false with **all** values, and it is much stronger information: the negation is a tautology.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two inhabitants [base]
+::: esercizio Deduction about two inhabitants [base]
 Ada says: "I am a knave or Bruno is a knight". What are they?
 >>> soluzione
 **The formula.** $a\leftrightarrow(\lnot a\lor b)$.
@@ -185,7 +185,7 @@ Ada says: "I am a knave or Bruno is a knight". What are they?
 **Case $a$ true.** $\lnot a\lor b$ must be true, hence $b$ true. They are both knights.
 :::
 
-::: esercizio In the form of clauses [base]
+::: esercizio Conjunctive normal form [base]
 Bring to conjunctive normal form: $p\to(q\land r)$; $(p\lor q)\to r$.
 >>> soluzione
 **The first.** $\lnot p\lor(q\land r)\equiv(\lnot p\lor q)\land(\lnot p\lor r)$.
@@ -193,7 +193,7 @@ Bring to conjunctive normal form: $p\to(q\land r)$; $(p\lor q)\to r$.
 **The second.** $\lnot(p\lor q)\lor r\equiv(\lnot p\land\lnot q)\lor r\equiv(\lnot p\lor r)\land(\lnot q\lor r)$.
 :::
 
-::: esercizio A search by hand [medio]
+::: esercizio Manual search for an assignment [medio]
 Find a solution of $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\land(p\lor\lnot r)$, starting with $p$ true. Then say whether solutions with $p$ false exist.
 >>> soluzione
 **With $p$ true.** What remains is $r$ and $\lnot q\lor\lnot r$. The unit clause forces $r$ true, then $q$ false. Solution: $p,r$ true, $q$ false.
@@ -201,7 +201,7 @@ Find a solution of $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\land(
 **With $p$ false.** What remains is $q$, $\lnot q\lor\lnot r$, $\lnot r$: $q$ true and $r$ false, everything satisfied. A second solution exists.
 :::
 
-::: esercizio From the table to the circuit [medio]
+::: esercizio Switches and exclusive disjunction [medio]
 A light has two switches: pressing either one changes its state. It is off when both are down. Write the table with $a,b$ true for "up", the disjunctive form, and the corresponding connective.
 >>> soluzione
 **The table.** Both down: off. Only one up: on. Both up: off, because the second press changes the state again.
@@ -211,7 +211,7 @@ A light has two switches: pressing either one changes its state. It is off when 
 **The connective.** $a\oplus b$. With three switches the same idea gives $a\oplus b\oplus c$.
 :::
 
-::: esercizio A pocket sudoku [avanzato]
+::: esercizio Sudoku as a propositional formula [avanzato]
 A $2\times2$ grid is to be filled with $1$ and $2$ so that rows and columns have different numbers. At the top left there is $1$. Write the problem as clauses, solve it, and count the letters and clauses of a $9\times9$ sudoku using one letter for each triple row, column, number.
 >>> soluzione
 **The letters.** With only two numbers one per cell is enough: $a,b$ above, $c,d$ below, true if there is $1$.
@@ -225,21 +225,21 @@ A $2\times2$ grid is to be filled with $1$ and $2$ so that rows and columns have
 
 ## Did you get it? {#domande}
 
-::: domanda The unit clause
+::: domanda Unit propagation
 During a search the clauses $\lnot q$, $p\lor q$, $\lnot p\lor r$ remain. What can be derived without guessing?
 (x) $q$ false, $p$ true, $r$ true. | Every simplification produces a new unit clause.
 ( ) Only $q$ false. | Once $q$ is removed from the second, $p$ remains, which is a unit clause.
 ( ) That the formula is unsatisfiable. | No clause becomes empty.
 :::
 
-::: domanda What the islander says
+::: domanda Conclusion from a false statement
 An inhabitant asserts $F$, and we know that $F$ is false. What do we conclude?
 ( ) Nothing, there may have been a mistake. | On the island a knight always tells the truth.
 ( ) They are a knight. | A knight asserts only true sentences.
 (x) They are a knave. | $a\leftrightarrow F$ with $F$ false gives $a$ false.
 :::
 
-::: domanda A formula with many letters
+::: domanda Actual difficulty and number of variables
 For a formula with $300$ letters a solver answers "unsatisfiable" in one second. Is this credible?
 ( ) No, it would have to try $2^{300}$ rows. | One move can discard an enormous quantity of them.
 (x) Yes, if the dead ends come early. | The tree visited can be tiny.

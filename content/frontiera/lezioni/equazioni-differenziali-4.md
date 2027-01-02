@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Rompete il passo
+::: problema Risonanza di un ponte
 Nel 1831 una compagnia di soldati attraversò marciando il ponte sospeso di Broughton, vicino a Manchester. Il ponte cominciò a ondeggiare al ritmo dei passi, i soldati si divertirono ad assecondarlo, e il ponte cedette. Da allora le truppe attraversano i ponti fuori passo. Ogni spinta era troppo debole per fare danni. Come può una forza piccola, ripetuta, distruggere ciò che una forza grande e ferma non scalfisce?
 :::
 
@@ -31,7 +31,7 @@ L'analogia dell'altalena ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un attrito dieci volte più piccolo
+::: previsione Smorzamento e ampiezza di risonanza
 Si spinge un oscillatore esattamente alla sua frequenza. Se lo smorzamento diventa dieci volte più piccolo, l'ampiezza a regime:
 ( ) resta uguale, perché la spinta è la stessa
 ( ) aumenta del $10\%$
@@ -87,7 +87,7 @@ Tutto si legge nella seconda equazione. $I$ cresce se $R_0S>1$. All'inizio $S\ap
 
 Questi numeri descrivono il modello, che suppone una popolazione rimescolata, senza cambi di comportamento. Una città vera ha famiglie, scuole, prudenza: il modello serve a capire il meccanismo e a confrontare interventi, e per prevedere servono dati e versioni più ricche.
 
-::: approfondimento Che cosa abbatté davvero il ponte di Tacoma
+::: approfondimento Crollo del ponte di Tacoma
 Il 7 novembre 1940 il ponte di Tacoma, nello stato di Washington, si torse per più di un'ora sotto un vento costante di circa $65$ chilometri all'ora e crollò. Molti libri lo citano come esempio di risonanza forzata, con il vento nel ruolo dei soldati. Le analisi successive raccontano una storia diversa: il vento era costante, privo di un ritmo proprio, ed era il ponte stesso, torcendosi, a modificare il flusso d'aria e a ricavarne energia. Nell'equazione è come se lo smorzamento $\gamma$ diventasse negativo oltre una certa velocità del vento: la soluzione contiene $e^{|\gamma|t}$ e cresce da sola. Si chiama instabilità aeroelastica, e da allora i ponti si provano in galleria del vento. Due equazioni simili possono avere cause e rimedi differenti.
 :::
 
@@ -101,7 +101,7 @@ $$|z|=\frac F{|(\omega^2-\Omega^2)+2i\gamma\Omega|}=\frac F{\sqrt{(\omega^2-\Ome
 
 ## Esempi svolti {#esempi}
 
-::: esempio La strada sconnessa
+::: esempio Sospensione su una strada sconnessa
 Ogni ruota di un'automobile porta $400$ kg su una molla da $40\,000$ N/m. La strada ha una gobba ogni $5$ metri. A quale velocità il viaggio è peggiore?
 
 **La frequenza propria.** $\omega=\sqrt{\tfrac km}=\sqrt{100}=10$ rad/s, cioè $1{,}6$ oscillazioni al secondo.
@@ -111,7 +111,7 @@ Ogni ruota di un'automobile porta $400$ kg su una molla da $40\,000$ N/m. La str
 **Il rimedio.** Gli ammortizzatori alzano $\gamma$ e abbassano il picco. Superata la velocità critica le ruote seguono le gobbe e la carrozzeria quasi le ignora. Sulle piste dei deserti chi guida sa che conviene andare più forte.
 :::
 
-::: esempio Quanti vaccini servono
+::: esempio Soglia di copertura vaccinale
 Una malattia ha $R_0=3$, e i malati restano contagiosi in media $10$ giorni. Che cosa cambia vaccinando metà della popolazione?
 
 **I parametri.** $g=0{,}1$ al giorno, $\beta=0{,}3$ al giorno.
@@ -160,21 +160,21 @@ Dimezzare i contatti e vaccinare metà delle persone rallentano il contagio allo
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere la frequenza della spinta con quella propria
+::: errore Frequenza forzante e frequenza propria
 A regime l'oscillatore vibra con la frequenza della spinta. La sua frequenza propria si sente soltanto nel transitorio iniziale, che poi si spegne.
 :::
 
-::: errore Prolungare una crescita esponenziale
+::: errore Estrapolazione della crescita esponenziale
 All'inizio di un'epidemia $I$ cresce come $e^{(\beta-g)t}$. Estrapolando si supera in poche settimane il numero degli abitanti. La crescita rallenta appena $S$ comincia a calare.
 :::
 
-::: errore Prendere il picco per la fine
+::: errore Picco scambiato per fine dell'epidemia
 Al picco $S=\tfrac1{R_0}$ e i contagiosi sono al massimo: da lì calano, e intanto continuano a contagiare. Con $R_0=3$ al picco si è ammalato circa il $67\%$, alla fine il $94\%$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Sintonizzare una stazione [base]
+::: esercizio Sintonia di un circuito LC [base]
 Un circuito ha $L=0{,}1\ \mu$H. Quale capacità lo mette in risonanza a $100$ MHz?
 >>> soluzione
 **La formula.** $\omega=2\pi f=\tfrac1{\sqrt{LC}}$, quindi $C=\tfrac1{(2\pi f)^2L}$.
@@ -182,7 +182,7 @@ Un circuito ha $L=0{,}1\ \mu$H. Quale capacità lo mette in risonanza a $100$ MH
 **Il numero.** $\tfrac1{(6{,}28\cdot10^8)^2\cdot10^{-7}}=2{,}5\cdot10^{-11}$ F, cioè $25$ picofarad.
 :::
 
-::: esercizio Quanto si amplifica [base]
+::: esercizio Ampiezza vicino alla risonanza [base]
 Con $\omega=1$, $\gamma=0{,}05$ e $F=1$ calcola l'ampiezza per $\Omega=0{,}5$, $1$ e $2$.
 >>> soluzione
 **Sotto la risonanza.** $\tfrac1{\sqrt{0{,}75^2+0{,}05^2}}=1{,}33$.
@@ -192,7 +192,7 @@ Con $\omega=1$, $\gamma=0{,}05$ e $F=1$ calcola l'ampiezza per $\Omega=0{,}5$, $
 **Sopra.** $\tfrac1{\sqrt{9+0{,}04}}=0{,}33$: l'oscillatore si muove un terzo di quanto farebbe con una spinta ferma.
 :::
 
-::: esercizio La soglia di gruppo [medio]
+::: esercizio Immunità di gruppo con un vaccino imperfetto [medio]
 Una malattia si diffonde con $R_0=5$ e un vaccino efficace nel $90\%$ dei casi. Quale parte della popolazione va vaccinata perché il contagio non parta?
 >>> soluzione
 **Gli immuni necessari.** $1-\tfrac15=80\%$.
@@ -200,7 +200,7 @@ Una malattia si diffonde con $R_0=5$ e un vaccino efficace nel $90\%$ dei casi. 
 **I vaccinati.** $0{,}9\,v=0{,}8$, quindi $v=89\%$. Con un vaccino efficace al $75\%$ servirebbe più del $100\%$: da solo sarebbe insufficiente.
 :::
 
-::: esercizio I battimenti [medio]
+::: esercizio Battimenti [medio]
 Senza attrito, $x''+\omega^2x=F\cos\Omega t$ con $x(0)=x'(0)=0$ e $\Omega\neq\omega$. Trova $x(t)$ e scrivila come prodotto di due seni.
 >>> soluzione
 **La soluzione.** Particolare $\tfrac F{\omega^2-\Omega^2}\cos\Omega t$; con le condizioni, $x=\tfrac F{\omega^2-\Omega^2}(\cos\Omega t-\cos\omega t)$.
@@ -210,7 +210,7 @@ Senza attrito, $x''+\omega^2x=F\cos\Omega t$ con $x(0)=x'(0)=0$ e $\Omega\neq\om
 **La lettura.** Il secondo seno è l'oscillazione rapida, il primo un involucro lento, di durata $\tfrac{2\pi}{|\omega-\Omega|}$. Per $\Omega\to\omega$ il prodotto tende a $\tfrac{Ft}{2\omega}\sin\omega t$: la crescita lineare della risonanza.
 :::
 
-::: esercizio Prede e predatori [avanzato]
+::: esercizio Modello di Lotka e Volterra [avanzato]
 $x'=x-0{,}1xy$, $y'=0{,}075xy-1{,}5y$ descrivono lepri e linci. Trova l'equilibrio e linearizza vicino a esso. Che moto prevedi?
 >>> soluzione
 **L'equilibrio.** $1-0{,}1y=0$ e $0{,}075x-1{,}5=0$: $y=10$, $x=20$.
@@ -222,21 +222,21 @@ $x'=x-0{,}1xy$, $y'=0{,}075xy-1{,}5y$ descrivono lepri e linci. Trova l'equilibr
 
 ## Hai capito? {#domande}
 
-::: domanda Abbassare il picco
+::: domanda Riduzione delle vibrazioni
 Un macchinario vibra molto perché lavora alla frequenza propria del pavimento. Quale intervento è inutile?
 ( ) Cambiare la velocità di rotazione. | Allontana la spinta dalla risonanza, e aiuta.
 ( ) Aggiungere ammortizzatori. | Alza $\gamma$, che in risonanza è l'unico limite all'ampiezza.
 (x) Aspettare che il transitorio finisca. | Il transitorio passa, e ciò che resta è proprio l'oscillazione ampia.
 :::
 
-::: domanda Il picco di un'epidemia
+::: domanda Suscettibili al picco dell'epidemia
 In un modello SIR con $R_0=4$, quale frazione è ancora suscettibile nel giorno in cui i contagiosi sono al massimo?
 (x) Un quarto. | $I'=0$ quando $R_0S=1$.
 ( ) Metà. | Varrebbe per $R_0=2$.
 ( ) Quasi zero. | Così basso $S$ arriva, semmai, alla fine.
 :::
 
-::: domanda La stessa equazione
+::: domanda Analogia fra circuito e oscillatore
 In un circuito RLC quale grandezza ha il ruolo dell'attrito?
 ( ) L'induttanza. | Si oppone alle variazioni di corrente, come una massa alle variazioni di velocità.
 ( ) La capacità. | Accumula energia e la restituisce, come una molla.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Scambiare senza un terzo posto
+::: problema Scambio di due bit senza memoria aggiuntiva
 Due caselle contengono un bit ciascuna. Vuoi scambiare i contenuti, e manca una terza casella in cui appoggiarne uno. L'unica mossa permessa è questa: se una casella contiene $1$, cambia il bit dell'altra. Ci riesci? Con quante mosse?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio ogni riga è una configurazione dei due bit, scritta con il qubit $1$ a sinistra e il qubit $0$ a destra. Ogni porta sposta alcune configurazioni. «CNOT 1 0» vuol dire: controllo $1$, bersaglio $0$.
 
-::: previsione Quante mosse per lo scambio?
+::: previsione Numero di CNOT in uno scambio
 Lo scambio deve portare $01$ in $10$ e viceversa, e lasciare ferme $00$ e $11$. Con i soli CNOT, quanti ne servono almeno?
 ( ) Uno, con il controllo giusto.
 ( ) Due, uno per verso.
@@ -86,7 +86,7 @@ $$\mathrm{CNOT}_{10}\,(\alpha\ket0+\beta\ket1)\ket0=\alpha\ket{00}+\beta\ket{11}
 
 Il bersaglio è cambiato in un termine ed è rimasto fermo nell'altro. Il risultato, se $\alpha$ e $\beta$ sono entrambi diversi da zero, è uno stato [intrecciato](unit:sistemi-composti-ed-entanglement-2). La porta ha «deciso» in due modi insieme, e la decisione è rimasta scritta nel legame fra i due qubit.
 
-::: approfondimento Il filo che si sdoppia
+::: approfondimento Differenza fra CNOT e diramazione di un filo
 In un circuito elettrico un filo si divide in due, e il bit è copiato gratis. In un circuito quantistico i fili non si dividono, perché dividersi vorrebbe dire copiare. Un CNOT con il bersaglio a $0$ ne prende il posto: copia $\ket0$ e $\ket1$, e intreccia tutto il resto, come spiega la lezione su [copie e banconote](unit:misura-e-regola-di-born-4).
 :::
 
@@ -98,7 +98,7 @@ In un circuito elettrico un filo si divide in due, e il bit è copiato gratis. I
 
 ## Esempi svolti {#esempi}
 
-::: esempio Contare in tondo
+::: esempio Contatore modulo quattro
 Trova un circuito che porti $00\to01\to10\to11\to00$, cioè che aggiunga $1$ a un numero di due bit.
 
 **Il bit di sinistra.** Deve cambiare quando quello di destra è a $1$, perché allora c'è il riporto: $\mathrm{CNOT}_{01}$.
@@ -108,7 +108,7 @@ Trova un circuito che porti $00\to01\to10\to11\to00$, cioè che aggiunga $1$ a u
 **L'ordine.** Prima il CNOT, perché il riporto dipende dal valore di partenza. Con l'ordine inverso si otterrebbe il conto alla rovescia.
 :::
 
-::: esempio Tre bit in uno solo
+::: esempio Parità di tre bit
 Scrivi nel qubit $0$ la somma senza riporto dei tre bit $x_2$, $x_1$, $x_0$, senza cambiare gli altri due.
 
 **Il circuito.** $\mathrm{CNOT}_{20}$ e $\mathrm{CNOT}_{10}$, in qualunque ordine: il qubit $0$ diventa $x_0\oplus x_2\oplus x_1$.
@@ -118,7 +118,7 @@ Scrivi nel qubit $0$ la somma senza riporto dei tre bit $x_2$, $x_1$, $x_0$, sen
 **La lettura.** Questa somma si chiama **parità**: dice se gli $1$ sono in numero dispari. Un solo bit riassume una proprietà di tutti, senza rivelarne nessuno: è lo strumento base per [scoprire gli errori](unit:gruppi-anelli-e-campi-finiti-4).
 :::
 
-::: esempio Una catena che propaga
+::: esempio Preparazione di uno stato GHZ
 Tre qubit partono da $\ket{000}$. Si applicano $H$ al qubit $2$, poi $\mathrm{CNOT}_{21}$ e $\mathrm{CNOT}_{10}$. Quale stato si ottiene?
 
 **Dopo H.** $\tfrac1{\sqrt2}(\ket{000}+\ket{100})$.
@@ -162,21 +162,21 @@ Ogni riga dà il numero di bit, le tabelle raggiunte e tutte quelle possibili. I
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che il CNOT legga il controllo
+::: errore CNOT inteso come lettura del controllo
 Se lo leggesse, il controllo passerebbe da $\alpha\ket0+\beta\ket1$ a uno dei due valori, e il risultato sarebbe $\ket{00}$ oppure $\ket{11}$. La porta conserva entrambi i termini, con le loro ampiezze.
 :::
 
-::: errore Scambiare controllo e bersaglio nel leggere i numeri
+::: errore Scambio fra controllo e bersaglio
 In $\mathrm{CNOT}_{10}$ il primo indice è il controllo. Nei disegni il controllo è il pallino pieno, il bersaglio il cerchio con la croce. Con l'ordine opposto le configurazioni che si scambiano sono $01$ e $11$, invece di $10$ e $11$.
 :::
 
-::: errore Disfare un circuito nello stesso ordine
+::: errore Inversione di un circuito nello stesso ordine
 Ogni CNOT è il contrario di se stesso. Un circuito di più CNOT si disfa dall'ultimo al primo, come si tolgono le scarpe prima dei calzini.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire una configurazione [base]
+::: esercizio Evoluzione di una configurazione [base]
 Un registro di tre qubit è in $\ket{110}$. Si applicano $\mathrm{CNOT}_{21}$ e poi $\mathrm{CNOT}_{10}$. Dove finisce? E se l'ordine delle porte fosse l'opposto?
 >>> soluzione
 **Nell'ordine dato.** Il qubit $2$ vale $1$: il qubit $1$ passa da $1$ a $0$, e si ha $\ket{100}$. Ora il qubit $1$ vale $0$: il secondo CNOT tace. Risultato $\ket{100}$.
@@ -184,7 +184,7 @@ Un registro di tre qubit è in $\ket{110}$. Si applicano $\mathrm{CNOT}_{21}$ e 
 **Nell'ordine opposto.** Prima il qubit $1$, che vale $1$, cambia il qubit $0$: $\ket{111}$. Poi il qubit $2$ cambia il qubit $1$: $\ket{101}$.
 :::
 
-::: esercizio Una lettura e la sua conseguenza [base]
+::: esercizio Lettura del controllo dopo un CNOT [base]
 Il controllo è in $\tfrac35\ket0+\tfrac45\ket1$ e il bersaglio in $\ket0$. Dopo un CNOT si misura il bersaglio. Con quale probabilità esce $1$? In quale stato resta il controllo?
 >>> soluzione
 **Lo stato.** $\tfrac35\ket{00}+\tfrac45\ket{11}$.
@@ -192,7 +192,7 @@ Il controllo è in $\tfrac35\ket0+\tfrac45\ket1$ e il bersaglio in $\ket0$. Dopo
 **La lettura.** $1$ esce con probabilità $\tfrac{16}{25}=64\%$, e allora il controllo è in $\ket1$. Con il restante $36\%$ è in $\ket0$. Leggere il bersaglio equivale a leggere il controllo.
 :::
 
-::: esercizio Il circuito contrario [medio]
+::: esercizio Circuito inverso [medio]
 Un circuito esegue $\mathrm{CNOT}_{10}$, poi $X$ sul qubit $1$, poi $\mathrm{CNOT}_{01}$. Scrivi il circuito che lo disfa, e controllalo sulla configurazione $00$.
 >>> soluzione
 **Il contrario.** Le tre porte sono il contrario di se stesse; si rovescia l'ordine: $\mathrm{CNOT}_{01}$, $X$ sul qubit $1$, $\mathrm{CNOT}_{10}$.
@@ -202,7 +202,7 @@ Un circuito esegue $\mathrm{CNOT}_{10}$, poi $X$ sul qubit $1$, poi $\mathrm{CNO
 **Il ritorno.** $10\to10\to00\to00$.
 :::
 
-::: esercizio Quali CNOT si possono scambiare? [medio]
+::: esercizio Commutatività fra CNOT [medio]
 Due CNOT si applicano uno dopo l'altro. In quali di questi casi l'ordine è indifferente? (a) Stesso controllo, bersagli diversi. (b) Stesso bersaglio, controlli diversi. (c) Il bersaglio del primo è il controllo del secondo.
 >>> soluzione
 **(a) e (b).** Nel primo caso il controllo non cambia mai, quindi le due decisioni sono indipendenti. Nel secondo al bersaglio si aggiungono due bit, e l'ordine di una somma è indifferente.
@@ -210,7 +210,7 @@ Due CNOT si applicano uno dopo l'altro. In quali di questi casi l'ordine è indi
 **(c).** L'ordine conta: lo mostra il primo esercizio, dove $\ket{110}$ finisce in $\ket{100}$ oppure in $\ket{101}$.
 :::
 
-::: esercizio Da dove viene 1344 [avanzato]
+::: esercizio Numero di circuiti affini su tre bit [avanzato]
 Con i soli CNOT su tre bit ogni uscita è una somma di ingressi. Il circuito è descritto da tre righe di tre bit, che dicono quali ingressi entrano in ogni uscita. Quante scelte sono possibili, se il circuito si deve poter disfare? E aggiungendo $X$?
 >>> soluzione
 **La prima riga.** Qualunque riga diversa da $000$: $7$ scelte.
@@ -224,21 +224,21 @@ Con i soli CNOT su tre bit ogni uscita è una somma di ingressi. Il circuito è 
 
 ## Hai capito? {#domande}
 
-::: domanda Due volte la stessa porta
+::: domanda Involutività del CNOT
 Si applica due volte di seguito lo stesso CNOT a uno stato qualunque di due qubit. Che cosa succede?
 ( ) I due qubit si scambiano. | Per lo scambio servono tre CNOT con i controlli alternati.
 (x) Lo stato torna quello di partenza. | Il bersaglio riceve due volte lo stesso bit, e $x\oplus x=0$; per linearità vale per ogni stato.
 ( ) I due qubit restano intrecciati. | Il secondo CNOT scioglie il legame creato dal primo.
 :::
 
-::: domanda Le due righe della matrice
+::: domanda Matrice del CNOT
 Con le configurazioni in ordine $00,01,10,11$, quali scambia $\mathrm{CNOT}_{01}$, cioè controllo $0$ e bersaglio $1$?
 ( ) $01$ e $10$. | È lo scambio dei due qubit.
 (x) $01$ e $11$. | Il bit di destra vale $1$ in entrambe, e quello di sinistra cambia.
 ( ) $10$ e $11$. | È $\mathrm{CNOT}_{10}$, con il controllo a sinistra.
 :::
 
-::: domanda Che cosa manca
+::: domanda Limiti dei circuiti lineari
 Con $X$ e CNOT, su tre bit, quale di questi compiti è impossibile?
 ( ) Cambiare il terzo bit quando i primi due sono diversi. | È la somma dei primi due: due CNOT.
 ( ) Scambiare il primo bit con il terzo. | Bastano tre CNOT fra quei due.

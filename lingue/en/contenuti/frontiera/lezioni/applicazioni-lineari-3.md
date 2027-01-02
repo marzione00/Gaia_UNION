@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Being reflected in a tilted mirror
+::: problema Reflection in an inclined mirror
 A plane mirror lies along the line $y=\tfrac12x$. Where does the image of an object at $(4,-1)$ appear? We can calculate it with trigonometry, with projections, with perpendiculars. Is there a way that avoids almost all of the calculation?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The matrix in the right basis
+::: previsione Matrix in an adapted basis
 The mirror follows the direction $\vect{b}_1=(2,1)$; the perpendicular is $\vect{b}_2=(-1,2)$. A point has coordinates $(3,5)$ with respect to this basis. What are the coordinates of the image, in the same basis?
 ( ) $(5,3)$
 ( ) $(-3,5)$
@@ -95,7 +95,7 @@ $$\parte{A}{A}\vect{x}=\parte{P}{P}\,\parte{M}{M}\,\parte{i}{P^{-1}}\,\vect{x}$$
 
 The quantities that stay the same belong to the transformation, the others to the basis chosen to describe it. When a formula gives a result that changes with the basis, we are measuring the point of view.
 
-::: approfondimento Keeping track of the bases with labels
+::: approfondimento Notation with source and target bases
 In long calculations it is best to write beside each matrix from which basis it takes the coordinates and in which it returns them. A matrix $M$ that goes from $\mathcal B$ to $\mathcal C$ can be multiplied on the left only by one that starts from $\mathcal C$. If the labels match the product makes sense, if one is out of tune a translation has been forgotten. It is the same check made in physics with units of measurement: it gives no guarantee about the result and reveals mix-ups at once. In a robot with seven joints, where each segment has its own coordinate system, it is the only way to keep one's bearings.
 :::
 
@@ -109,7 +109,7 @@ In long calculations it is best to write beside each matrix from which basis it 
 
 ## Worked examples {#esempi}
 
-::: esempio The matrix of the mirror
+::: esempio Matrix of a reflection
 Write the reflection across $y=\tfrac12x$ in the usual coordinates.
 
 **The ingredients.** $P=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, $P^{-1}=\tfrac15\begin{pmatrix}2&1\\-1&2\end{pmatrix}$, $M=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
@@ -119,7 +119,7 @@ Write the reflection across $y=\tfrac12x$ in the usual coordinates.
 **The checks.** $A(2,1)=(2,1)$: the mirror stays still. $A(4,-1)=\tfrac15(8,19)=(1.6,\;3.8)$, as in the laboratory. Trace $0$ and determinant $-1$, the same as those of $M$.
 :::
 
-::: esempio The derivative as a matrix
+::: esempio Matrix of the derivative between polynomials
 Write the matrix of $D:\mathcal P_3\to\mathcal P_2$ with respect to the bases $1,x,x^2,x^3$ and $1,x,x^2$.
 
 **The images.** $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, $D(x^3)=3x^2$.
@@ -129,7 +129,7 @@ Write the matrix of $D:\mathcal P_3\to\mathcal P_2$ with respect to the bases $1
 **A test.** For $5-x+4x^3$ the coordinates are $(5,-1,0,4)$, and the product gives $(-1,0,12)$, that is $-1+12x^2$: the right derivative.
 :::
 
-::: esempio A projection in space
+::: esempio Orthogonal projection onto a plane
 Find the matrix of the perpendicular projection onto the plane $x+y+z=0$.
 
 **The idea.** The direction $\vect{n}=(1,1,1)$ is perpendicular to the plane. From every vector we remove its part along $\vect{n}$, which is $\tfrac{x+y+z}{3}\,\vect{n}$.
@@ -139,7 +139,7 @@ Find the matrix of the perpendicular projection onto the plane $x+y+z=0$.
 **The matrix.** $\tfrac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$. Trace $2$, as much as the dimension of the plane: in a suitable basis the projection has $1,1,0$ on the diagonal.
 :::
 
-::: esempio A projection with slanted rays
+::: esempio Projection along an oblique direction
 The light arrives in the direction $(1,-2)$ and projects the points of the plane onto the line $y=0$. Write the matrix.
 
 **The convenient directions.** The points of the line stay still: $\vect{b}_1=(1,0)$. The vectors parallel to the rays are reduced to zero: $\vect{b}_2=(1,-2)$. In the chosen basis $M=\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
@@ -151,21 +151,21 @@ The light arrives in the direction $(1,-2)$ and projects the points of the plane
 
 ## Common mistakes {#errori}
 
-::: errore Swapping $P$ and $P^{-1}$
+::: errore Swap of $P$ and $P^{-1}$
 The rightmost factor acts first, and the first task is to read the convenient coordinates: next to $\vect{x}$ goes $P^{-1}$. A quick check: $A\vect{b}_1$ must give what $T$ really does to $\vect{b}_1$.
 :::
 
-::: errore Writing the images in the wrong basis
+::: errore Images expressed in the wrong basis
 If the arrival basis is $\mathcal C$, the columns must contain the coordinates with respect to $\mathcal C$. Copying the usual components is correct only if $\mathcal C$ is the basis $\vect{e}_1,\dots,\vect{e}_m$.
 :::
 
-::: errore Deducing similarity from determinant and trace
+::: errore Similarity inferred from determinant and trace
 Similar matrices have the same determinant and the same trace. The converse is false: $I$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ have them equal, and the only matrix similar to $I$ is $I$, because $P^{-1}IP=I$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A matrix to build [base]
+::: esercizio Matrix in the standard bases [base]
 Write the matrix of $T(x,y,z)=(2x-z,\;x+3y)$ in the usual bases.
 >>> soluzione
 **The images.** $T(\vect{e}_1)=(2,1)$, $T(\vect{e}_2)=(0,3)$, $T(\vect{e}_3)=(-1,0)$.
@@ -173,7 +173,7 @@ Write the matrix of $T(x,y,z)=(2x-z,\;x+3y)$ in the usual bases.
 **The matrix.** $\begin{pmatrix}2&0&-1\\1&3&0\end{pmatrix}$. The rows contain the coefficients of the two formulas.
 :::
 
-::: esercizio Differentiating in another basis [base]
+::: esercizio Derivative in a different basis [base]
 Write the matrix of the derivative $D:\mathcal P_2\to\mathcal P_2$ in the basis $1,\,x-1,\,(x-1)^2$ at the start and at the arrival.
 >>> soluzione
 **The images.** $D(1)=0$, $D(x-1)=1$, $D((x-1)^2)=2(x-1)$.
@@ -181,7 +181,7 @@ Write the matrix of the derivative $D:\mathcal P_2\to\mathcal P_2$ in the basis 
 **The matrix.** $\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$, the same we get with $1,x,x^2$: the derivative ignores shifts.
 :::
 
-::: esercizio In the suggested basis [medio]
+::: esercizio Diagonalisation in a given basis [medio]
 Find the matrix of $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ in the basis $(1,1)$, $(2,1)$.
 >>> soluzione
 **The images.** $A(1,1)=(2,2)=2(1,1)$ and $A(2,1)=(6,3)=3(2,1)$.
@@ -191,7 +191,7 @@ Find the matrix of $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ in the basis $(1,1)
 **The matrix.** $M=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Check: trace $5$ and determinant $6$ for both.
 :::
 
-::: esercizio Stretching diagonally [medio]
+::: esercizio Stretching along an oblique direction [medio]
 A rubber sheet is stretched to three times its length along the direction $(1,1)$ and stays the same along $(1,-1)$. Write the usual matrix and find where $(1,0)$ goes.
 >>> soluzione
 **The ingredients.** $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $P^{-1}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $M=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
@@ -201,7 +201,7 @@ A rubber sheet is stretched to three times its length along the direction $(1,1)
 **The image.** $(1,0)$ goes to $(2,1)$. The sheet stretches diagonally, and the horizontal arrow is dragged upwards.
 :::
 
-::: esercizio Rotating about a tilted axis [avanzato]
+::: esercizio Rotation about an inclined axis [avanzato]
 Find the matrix of the rotation by $120°$ about the line of $(1,1,1)$ that takes $\vect{e}_1$ to $\vect{e}_2$. What is its cube?
 >>> soluzione
 **The symmetry.** The three arrows form equal angles with the axis and with one another. A rotation by a third of a turn permutes them: $\vect{e}_1\to\vect{e}_2\to\vect{e}_3\to\vect{e}_1$.
@@ -215,21 +215,21 @@ Find the matrix of the rotation by $120°$ about the line of $(1,1,1)$ that take
 
 ## Did you get it? {#domande}
 
-::: domanda A basis of eigenvectors
+::: domanda Meaning of a diagonal matrix
 In the basis $\mathcal B$ the matrix of $T$ is diagonal. What do the vectors of $\mathcal B$ tell us?
 ( ) That $T$ leaves them all still. | This happens only if all the elements of the diagonal equal $1$.
 (x) That $T$ sends each to a multiple of itself. | Column $j$ has a single element, in place $j$: $T(\vect{b}_j)=\lambda_j\vect{b}_j$. They are eigenvectors.
 ( ) That they are perpendicular to one another. | A diagonal matrix imposes no angle on the vectors of the basis.
 :::
 
-::: domanda What is preserved
+::: domanda Similarity invariants
 Two similar matrices always have the same:
 ( ) First column. | The first column depends on the basis.
 (x) Determinant. | $\det(P^{-1}AP)=\det A$: the factor by which areas change belongs to the transformation.
 ( ) Sum of all the elements. | The sum of the diagonal is preserved; with $\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ and $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ the total sums are $4$ and $5$.
 :::
 
-::: domanda The order of the factors
+::: domanda Order of the factors in a change of basis
 You know $M$, the simple matrix in the basis of the columns of $P$. How do you obtain the usual matrix?
 (x) $PMP^{-1}$ | First $P^{-1}$ translates, then $M$ acts, finally $P$ translates back.
 ( ) $P^{-1}MP$ | It is the opposite direction: it goes from the usual matrix to the one in the new basis.

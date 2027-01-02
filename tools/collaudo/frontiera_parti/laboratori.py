@@ -6,6 +6,7 @@ from .laboratori_algoritmi_quantistici import TUTTI as SUGLI_ALGORITMI_QUANTISTI
 from .laboratori_applicazioni import TUTTI as APPLICATI
 from .laboratori_apprendimento import TUTTI as DI_APPRENDIMENTO
 from .laboratori_circuiti import TUTTI as SUI_CIRCUITI
+from .laboratori_comunicazione import TUTTI as DI_COMUNICAZIONE
 from .laboratori_neurali import TUTTI as DI_NEURALI
 from .laboratori_quantistica import TUTTI as DI_QUANTISTICA
 from .laboratori_rumore import TUTTI as SUL_RUMORE
@@ -602,4 +603,5 @@ TUTTI = [
     *SUGLI_ALGORITMI_QUANTISTICI,
     *SUL_RUMORE,
     *APPLICATI,
+    *DI_COMUNICAZIONE,
 ]

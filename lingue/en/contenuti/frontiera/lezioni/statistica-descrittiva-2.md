@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema From the mouse to the giraffe
+::: problema Logarithmic scale for very different masses
 You want to compare the mass of three groups of mammals: rodents, carnivores, ungulates. Between a mouse and a giraffe there is a factor of sixty thousand. If you draw the masses on a common axis, the rodents become a single point squashed against zero. If you give mean and standard deviation, the deviation exceeds the mean, and it looks as if there were animals of negative mass. How do we describe such a distribution?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A typing error
+::: previsione Effect of a typing error
 In a list of a hundred heights, a person of $172$ centimetres is typed as $1720$. Which summary stays practically the same?
 ( ) The mean.
 ( ) The standard deviation.
@@ -80,7 +80,7 @@ The **standard score** of a datum is $z_i=\dfrac{x_i-\bar x}{s}$, how many stand
 
 Many quantities arise from multiplications: masses, incomes, times, concentrations. For them the natural scale is that of logarithms, where a factor becomes a distance. The natural centre is the **geometric mean** $\sqrt[n]{x_1x_2\cdots x_n}$, that is, the exponential of the mean of the logarithms.
 
-::: approfondimento Five numbers by hand
+::: approfondimento John Tukey and exploratory analysis
 In $1977$ John Tukey published *Exploratory Data Analysis*, a book of methods to be done with paper and pencil. Its thesis: before asking the data to confirm an idea we must let them speak, with quick drawings that also show what we were not looking for. The box with whiskers comes from there. Tukey was also an excellent inventor of words: the first time “bit” appeared in a published text, an article by Shannon, it was credited to him.
 :::
 
@@ -94,7 +94,7 @@ In $1977$ John Tukey published *Exploratory Data Analysis*, a book of methods to
 
 ## Worked examples {#esempi}
 
-::: esempio The quartiles of six masses
+::: esempio Computation of the quartiles
 The masses of the carnivores are $0.07;\ 4;\ 6;\ 40;\ 190;\ 450$ kilograms. Calculate quartiles, mean and geometric mean.
 
 **The positions.** With $n=6$: $h=1+5p$, that is $2.25$, $3.5$ and $4.75$.
@@ -104,7 +104,7 @@ The masses of the carnivores are $0.07;\ 4;\ 6;\ 40;\ 190;\ 450$ kilograms. Calc
 **The means.** The arithmetic one is $115$ kilograms, more than four species out of six. The geometric one is about $13.4$, close to the centre of the queue.
 :::
 
-::: esempio The rarer mark
+::: esempio Comparison of standardised scores
 Anna gets $28$ in an exam with mean $24$ and standard deviation $2$. Bruno gets $29$ in an exam with mean $26$ and standard deviation $3$. Who stood out more with respect to their own course?
 
 **The scores.** Anna: $z=\tfrac{28-24}2=2$. Bruno: $z=\tfrac{29-26}3=1$.
@@ -138,21 +138,21 @@ The first two columns are mean and standard deviation, the others median, interq
 
 ## Common mistakes {#errori}
 
-::: errore Deleting the isolated points
+::: errore Removal of outliers
 The whisker rule flags, and leaves the decision to us. A far value may be a typing error, a failure of the instrument or the most interesting discovery of the collection. We check where it comes from, and we write down what was done.
 :::
 
-::: errore Using mean plus or minus two standard deviations with asymmetric data
+::: errore Symmetric interval for skewed data
 For the carnivores it would give an interval from about $-240$ to $470$ kilograms. For positive quantities with a long tail we use quantiles, or we move to logarithms.
 :::
 
-::: errore Comparing percentiles as if they were measurements
+::: errore Percentiles treated as measurements
 Going from the fiftieth to the sixtieth percentile may take one centimetre, from the ninetieth to the hundredth twenty. Differences between places in the queue are worth different distances at different points.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A box by hand [base]
+::: esercizio Box-and-whisker plot [base]
 Draw the box with whiskers of $3,5,6,7,8,9,10,12,25$. Is there an isolated value?
 >>> soluzione
 **The quartiles.** $n=9$, positions $3$, $5$, $7$: $Q_1=6$, $Q_2=8$, $Q_3=10$.
@@ -162,7 +162,7 @@ Draw the box with whiskers of $3,5,6,7,8,9,10,12,25$. Is there an isolated value
 **The drawing.** The whiskers go from $3$ to $12$; $25$ is drawn on its own.
 :::
 
-::: esercizio Scores and back [base]
+::: esercizio Standard scores and values [base]
 In a test the mean is $500$ and the standard deviation $100$. What is the standard score of someone who gets $630$? What score did someone get who lies $1.5$ standard deviations below the mean?
 >>> soluzione
 **Forwards.** $z=\tfrac{630-500}{100}=1.3$.
@@ -170,7 +170,7 @@ In a test the mean is $500$ and the standard deviation $100$. What is the standa
 **Backwards.** $500-1.5\cdot 100=350$.
 :::
 
-::: esercizio Returns that multiply [medio]
+::: esercizio Geometric mean of returns [medio]
 An investment grows by $50\%$ in the first year and loses $40\%$ in the second. What is the mean yearly growth? Compare it with the arithmetic mean of the percentages.
 >>> soluzione
 **The factors.** The capital is multiplied by $1.5$ and then by $0.6$, in all $0.9$.
@@ -180,7 +180,7 @@ An investment grows by $50\%$ in the first year and loses $40\%$ in the second. 
 **The comparison.** The arithmetic mean, $+5\%$, promises a gain to someone who has lost $10\%$ of the capital.
 :::
 
-::: esercizio How many isolated points [medio]
+::: esercizio Fraction of outliers in a normal distribution [medio]
 For a normal law $Q_1$ and $Q_3$ lie at $\pm 0.674\,\sigma$ from the mean. Where do the limits of Tukey's rule fall? How many isolated points do you expect in a sample of a thousand data?
 >>> soluzione
 **The limits.** The range is $1.349\,\sigma$. The upper limit is $0.674+1.5\cdot 1.349\approx 2.70$ standard deviations.
@@ -190,7 +190,7 @@ For a normal law $Q_1$ and $Q_3$ lie at $\pm 0.674\,\sigma$ from the mean. Where
 **The reading.** In a large sample the small circles beyond the whiskers are expected, and their number grows with $n$.
 :::
 
-::: esercizio The median absolute deviation of a bell [avanzato]
+::: esercizio Median absolute deviation of a normal distribution [avanzato]
 Prove that for a normal law the median absolute deviation equals $q\,\sigma$ with $\Phi(q)=0.75$. Derive the factor $1.4826$ of the program.
 >>> soluzione
 **The median.** By symmetry it is $\mu$. The median absolute deviation is the number $d$ for which $P(|X-\mu|\le d)=\tfrac12$.
@@ -202,21 +202,21 @@ Prove that for a normal law the median absolute deviation equals $q\,\sigma$ wit
 
 ## Did you get it? {#domande}
 
-::: domanda The median of the logarithms
+::: domanda Median and monotone transformations
 Nine concentrations have median $100$. What is the median of their base-ten logarithms?
 ( ) All the data are needed. | They would be needed for the mean; the median depends only on the central value.
 (x) $2$ | The fifth value of the queue stays the fifth after the logarithm too.
 ( ) $\log_{10}$ of the mean. | The mean of the data and their median are different things.
 :::
 
-::: domanda A lopsided box
+::: domanda Skewness read from a box plot
 In a box with whiskers the median is close to $Q_1$ and the right whisker is very long. What shape do the data have?
 ( ) Symmetric, with few data on the right. | In a symmetric distribution the median lies in the centre of the box.
 ( ) With two humps. | The box would hide it: to see it we must draw the data.
 (x) Skewed, with the long tail on the right. | Each quarter of the data towards the right takes up a longer stretch than the previous one.
 :::
 
-::: domanda Which measure for a faulty sensor
+::: domanda Resistant measures for a faulty sensor
 A sensor now and then gives absurd values, at most in one case out of ten. Which pair best describes the good measurements?
 ( ) Minimum and maximum. | They are the first to be occupied by the absurd values.
 (x) Median and median absolute deviation. | They hold as long as the absurd values are fewer than half.

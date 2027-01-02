@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The ranking that keeps changing
+::: problema Continuously updated ranking
 An online game has a million players. Every second thousands of scores change, and every player wants to know who is just above and just below. A sorted list answers the questions quickly and suffers at every insertion, because it moves half a million elements. A hash table inserts at once and ignores the order. Can we have everything together?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Seven keys in a row
+::: previsione Insertion of sorted keys
 The keys $10,20,30,40,50,60,70$ are inserted, in this order, in a search tree without corrections. How many levels does it have at the end?
 ( ) $3$, the minimum for seven nodes.
 ( ) $4$.
@@ -86,7 +86,7 @@ With a million keys they are at most $28$ levels, against the $20$ of a perfect 
 
 The numbers are orders of magnitude, and $r$ is how many keys are returned.
 
-::: approfondimento Two initials and the colour of a printer
+::: approfondimento Origin of AVL and red-black trees
 In $1962$ Georgy Adelson-Velsky and Evgenii Landis, mathematicians in Moscow, published four pages with the first structure that stays balanced by itself. Adelson-Velsky was also looking for a way of making a machine play chess, and a few years later the program of his group won a match by telegraph against an American one. The AVL tree is strict, and a deletion can cost it a rotation at every level. In $1978$ Leonidas Guibas and Robert Sedgewick described a more tolerant rule, with nodes of two colours. Red was chosen, Sedgewick has told, because it was the best looking that came out of the laboratory's new printer. **Red-black** trees are today behind the ordered maps of C++ and Java, and in the kernel of Linux they keep in line the processes waiting for their turn.
 :::
 
@@ -104,7 +104,7 @@ Setting $M(h)=N(h)+1$ we have $M(h)=M(h-1)+M(h-2)$, with $M(1)=2$, $M(2)=3$: the
 
 ## Worked examples {#esempi}
 
-::: esempio A double rotation
+::: esempio Double rotation in an AVL tree
 Into an empty AVL tree go $30$, $10$, $20$. What happens? Why is a single rotation useless?
 
 **The shape.** $30$ on top, $10$ on the left, $20$ to the right of $10$: an elbow. The left branch of $30$ has height $2$, the right $0$.
@@ -114,7 +114,7 @@ Into an empty AVL tree go $30$, $10$, $20$. What happens? Why is a single rotati
 **Two.** First $20$ is lifted above $10$: the line $30,20,10$ is straight. Then $20$ is lifted above $30$. $20$ remains on top, with $10$ and $30$ at the sides.
 :::
 
-::: esempio Who is in place a thousand
+::: esempio Order-statistic trees
 The ranking must also say **in what place** a player is. What is added to the nodes? How much does it cost to keep it up to date?
 
 **The extra datum.** Every node remembers how many nodes its branch has, itself included.
@@ -184,21 +184,21 @@ With keys in order the tree without corrections has two thousand levels, the one
 
 ## Common mistakes {#errori}
 
-::: errore Checking only the children
+::: errore Local check of the search property
 A tree in which every left child is smaller than its parent and every right one is larger can be wrong: $50$, on the left $30$, to the right of $30$ the number $60$. The rule holds for **the whole branch**. The right check carries with it an interval of admitted values.
 :::
 
-::: errore Trusting the average
+::: errore Mean height with sorted insertions
 "On average a random tree is low" is true for random keys. Dates, invoice numbers, names from a list arrive in order. The worst case here is the everyday case.
 :::
 
-::: errore Using a tree when a table is enough
+::: errore Tree used in place of a hash table
 If only "is it there?" and "add" are needed, the hash table costs less. The tree has a price, and is chosen for the order: successor, intervals, places.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Building and reading [base]
+::: esercizio Construction and traversal of a tree [base]
 Insert $50,30,70,20,40,60,80$ in a tree without corrections. How many levels does it have? Which nodes are read when looking for $60$? And looking for $45$?
 >>> soluzione
 **The shape.** $50$ on top; $30$ and $70$; $20,40,60,80$. Three levels: perfect.
@@ -206,7 +206,7 @@ Insert $50,30,70,20,40,60,80$ in a tree without corrections. How many levels doe
 **The searches.** $60$: $50,70,60$. $45$: $50,30,40$, then the right branch of $40$ is empty and the key is missing.
 :::
 
-::: esercizio The successor [base]
+::: esercizio Successor of a key [base]
 In the previous tree which key comes right after $40$? And after $50$? Give a rule to find it without reading everything.
 >>> soluzione
 **After $50$.** $60$: we go right once, then left as long as we can.
@@ -214,7 +214,7 @@ In the previous tree which key comes right after $40$? And after $50$? Give a ru
 **After $40$.** $50$. The right branch of $40$ is empty: the successor is the last node, going down from the root, at which we turned **left**.
 :::
 
-::: esercizio Rotations by hand [medio]
+::: esercizio Rotations with increasing keys [medio]
 In an AVL tree $1,2,3,4,5,6$ are inserted. Draw the shape after every rotation. How many rotations in all?
 >>> soluzione
 **$3$ arrives.** $1$ is out of balance: $2$ goes up, with $1$ and $3$ at the sides.
@@ -224,7 +224,7 @@ In an AVL tree $1,2,3,4,5,6$ are inserted. Draw the shape after every rotation. 
 **$6$ arrives.** The right branch of $2$ has height $3$, the left $1$. $4$ goes up: on the left $2$ with $1$ and $3$, on the right $5$ with $6$. Node $3$ has changed parent. Three rotations in all.
 :::
 
-::: esercizio A thin tree [medio]
+::: esercizio Minimum number of nodes of an AVL tree [medio]
 How many nodes at least does an AVL tree of height $5$ have? And of height $10$? With a thousand keys, what maximum height is possible? Use $N(h)=F_{h+2}-1$.
 >>> soluzione
 **Height $5$.** $N$: $1,2,4,7,12$. Twelve nodes, against the $31$ of the full tree.
@@ -234,7 +234,7 @@ How many nodes at least does an AVL tree of height $5$ have? And of height $10$?
 **A thousand keys.** $F_{15}-1=609$, height $13$; $F_{16}-1=986$, height $14$; $F_{17}-1=1596$ is too much. At most $14$ levels, against the $10$ of a perfect tree.
 :::
 
-::: esercizio How deep is a random tree [avanzato]
+::: esercizio Mean height of a random tree [avanzato]
 The keys $1,\dots,n$ enter in random order into a tree without corrections. Prove that $j$ is an ancestor of $i$ with probability $\tfrac1{|i-j|+1}$. Deduce that on average a search reads fewer than $2\ln n+3$ nodes. What is it worth for a million?
 >>> soluzione
 **The ancestors.** Consider the keys from $i$ to $j$, ends included: they are $|i-j|+1$. As long as none has entered, all would follow the same descent. The first to enter divides them. If it is $j$, $i$ will end up below it. If it is $i$, $i$ will be above $j$. If it is one in between, $i$ and $j$ go into different branches. Hence $j$ is an ancestor of $i$ exactly when it enters first, and each has the same probability of doing so. $\square$
@@ -250,21 +250,21 @@ The limit asked for is respected with room to spare.
 
 ## Did you get it? {#domande}
 
-::: domanda What a rotation preserves
+::: domanda Invariants of a rotation
 After a rotation what has stayed the same?
 ( ) The height of every branch. | We rotate precisely to change it.
 ( ) The root of the tree. | If we rotate at the top, the root changes.
 (x) The order of the keys read from left to right. | Only the family relations change.
 :::
 
-::: domanda Thirty or three hundred
+::: domanda Height and number of keys
 An AVL tree goes from a million to a billion keys. How much does the maximum number of levels grow?
 ( ) It doubles. | To double, a thousand billion keys would be needed.
 (x) By about $14$: from $28$ to $42$. | $1.44\cdot\log_2 1000\approx14.4$.
 ( ) A thousand times. | The height follows the logarithm of the keys.
 :::
 
-::: domanda Which structure
+::: domanda Choice of the structure for a diary
 An electronic diary must add appointments and show those between two dates. What pays?
 (x) A balanced search tree. | We go down to the first date and carry on in order.
 ( ) A hash table with the date as key. | The interval would force us to read it all.

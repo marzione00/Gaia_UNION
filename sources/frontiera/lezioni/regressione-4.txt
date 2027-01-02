@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Sei punti e una conclusione ¦ Six points and a conclusion
+::: problema Influenza di un solo punto ¦ Influence of a single point
 Cinque misure stanno quasi in fila, con pendenza $1$. La sesta è lontana, a destra, e più bassa di quanto ci si aspettava. Con sei punti la pendenza scende a $0{,}13$ e il test la dichiara compatibile con zero. Un punto su sei ha cancellato una legge evidente. Come ci si accorge che è successo?
 @ Five measurements lie almost in a row, with slope $1$. The sixth is far away, on the right, and lower than expected. With six points the slope falls to $0.13$ and the test declares it compatible with zero. One point out of six has deleted an evident law. How do we realise that it has happened?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ Whoever weighs on the seesaw disturbs the game. A point that is far away and in agreement with the others is precious, because it sharpens the slope more than any other.
 
 # esperimento
-::: previsione Trovare il colpevole ¦ Finding the culprit
+::: previsione Residui mascherati da un punto influente ¦ Residuals masked by an influential point
 Nei sei punti del problema si guarda la lista dei residui. Quello del sesto punto, che ha rovinato la retta, sarà
 @ In the six points of the problem we look at the list of residuals. That of the sixth point, which ruined the line, will be
 ( ) di gran lunga il più grande.
@@ -88,7 +88,7 @@ $$e=y-\hat y\qquad\parte{o}{\operatorname{Var}(e_i)\approx\sigma^2}\quad\parte{c
 @ | nearby residuals that resemble each other | the standard errors, too small | take [time](unit:serie-temporali-1) into account |
 | code pesanti | gli intervalli con pochi dati | ripescare, o stimatori robusti |
 @ | heavy tails | the intervals with few data | resample, or robust estimators |
-::: approfondimento La notte prima del lancio ¦ The night before the launch
+::: approfondimento Dati precedenti al lancio del Challenger ¦ Data before the Challenger launch
 Il $27$ gennaio $1986$ gli ingegneri che avevano costruito i razzi dello Shuttle Challenger chiesero di rimandare il lancio: era prevista una temperatura vicina allo zero, e temevano per le guarnizioni di gomma. Mostrarono un elenco dei voli in cui le guarnizioni si erano danneggiate, e in quell'elenco la temperatura sembrava ininfluente: danni a $12$ gradi e danni a $24$. Mancavano dal grafico i voli senza danni, giudicati privi d'informazione. La commissione d'inchiesta li rimise al loro posto. Sotto i $18$ gradi circa tutti e quattro i voli avevano avuto danni; sopra, tre su una ventina. Il lancio partì a circa $2$ gradi, molto fuori dai dati, e lo Shuttle si spezzò dopo $73$ secondi. I dati per dubitare esistevano, scelti nel modo sbagliato.
 @ On $27$ January $1986$ the engineers who had built the rockets of the Shuttle Challenger asked for the launch to be postponed: a temperature close to zero was forecast, and they feared for the rubber seals. They showed a list of the flights in which the seals had been damaged, and in that list the temperature seemed irrelevant: damage at $12$ degrees and damage at $24$. The flights without damage were missing from the chart, judged to carry no information. The commission of inquiry put them back in their place. Below about $18$ degrees all four flights had suffered damage; above, three out of about twenty. The launch took place at about $2$ degrees, far outside the data, and the Shuttle broke up after $73$ seconds. The data for doubting existed, chosen in the wrong way.
 :::
@@ -102,7 +102,7 @@ Il $27$ gennaio $1986$ gli ingegneri che avevano costruito i razzi dello Shuttle
 @ **The removed datum.** Let $\tilde y_i$ be the prediction for datum $i$ made without it. Replace $y_i$ with $\tilde y_i$ and redo the regression with all the data: the line calculated without $i$ stays the best, because now $i$ lies exactly on it. The prediction is linear in the data, and changing $y_i$ into $\tilde y_i$ it moves by $h_i(\tilde y_i-y_i)$. So $\tilde y_i=\hat y_i+h_i(\tilde y_i-y_i)$. Subtracting from $y_i$, $y_i-\tilde y_i=e_i+h_i(y_i-\tilde y_i)$, that is $y_i-\tilde y_i=\tfrac{e_i}{1-h_i}$. $\square$
 
 # esempi
-::: esempio Un R² bellissimo e una forma sbagliata ¦ A beautiful R² and a wrong shape
+::: esempio Residui di un modello incurvato ¦ Residuals of a curved model
 Otto punti hanno $x=1,\dots,8$ e $y=1{,}5;\ 3;\ 5{,}5;\ 9;\ 13{,}5;\ 19;\ 25{,}5;\ 33$. La retta è $-6{,}5+4{,}5x$ con $R^2=0{,}95$. Va bene?
 @ Eight points have $x=1,\dots,8$ and $y=1.5;\ 3;\ 5.5;\ 9;\ 13.5;\ 19;\ 25.5;\ 33$. The line is $-6.5+4.5x$ with $R^2=0.95$. Is it all right?
 **I residui.** $3{,}5;\ 0{,}5;\ -1{,}5;\ -2{,}5;\ -2{,}5;\ -1{,}5;\ 0{,}5;\ 3{,}5$: un arco perfetto.
@@ -112,7 +112,7 @@ Otto punti hanno $x=1,\dots,8$ e $y=1{,}5;\ 3;\ 5{,}5;\ 9;\ 13{,}5;\ 19;\ 25{,}5
 **Il danno.** In $x=12$ la retta prevede $47{,}5$ e la legge vera dà $73$. Il $5\%$ di varianza rimasto fuori conteneva tutta la forma.
 @ **The damage.** At $x=12$ the line predicts $47.5$ and the true law gives $73$. The $5\%$ of variance left outside contained all the shape.
 :::
-::: esempio Che cosa fare di un punto lontano ¦ What to do with a far point
+::: esempio Trattamento di un punto influente ¦ Handling of an influential point
 Un'analisi ha un'osservazione con $D=3$. Quali strade sono oneste?
 @ An analysis has an observation with $D=3$. Which ways are honest?
 **Risalire alla fonte.** Un errore di trascrizione si corregge; uno strumento guasto si esclude, dicendolo.
@@ -158,21 +158,21 @@ Le colonne sono $x$, la leva, il residuo, l'errore senza quel dato secondo la fo
 @ The columns are $x$, the leverage, the residual, the error without that datum according to the formula, the same calculated by redoing the line, and the slope without that datum. The two central columns coincide, and only the last row changes the slope from $0.1$ to $1$.
 
 # errori
-::: errore Cercare i punti influenti fra i residui grandi ¦ Looking for influential points among the large residuals
+::: errore Influenza cercata fra i residui grandi ¦ Influence sought among the large residuals
 Un punto molto influente nasconde il proprio residuo. Si guardano la leva e la distanza di Cook, oppure i residui con il dato tolto.
 @ A very influential point hides its own residual. We look at the leverage and Cook's distance, or at the residuals with the datum removed.
 :::
-::: errore Fidarsi di R² ¦ Trusting R²
+::: errore Affidamento al solo $R^2$ ¦ Reliance on $R^2$ alone
 $R^2=0{,}95$ convive con una forma sbagliata, e $R^2=0{,}10$ con un modello corretto in un mondo rumoroso. Il grafico dei residui distingue i due casi in un'occhiata.
 @ $R^2=0.95$ lives together with a wrong shape, and $R^2=0.10$ with a correct model in a noisy world. The chart of the residuals distinguishes the two cases at a glance.
 :::
-::: errore Vedere forme in dieci punti ¦ Seeing shapes in ten points
+::: errore Strutture apparenti in pochi residui ¦ Apparent structures in few residuals
 Con pochi residui l'occhio trova archi e ventagli ovunque. Prima di cambiare modello conviene guardare qualche nuvola simulata con vero rumore, per sapere quanto è strana la propria.
 @ With few residuals the eye finds arcs and fans everywhere. Before changing the model it is best to look at a few clouds simulated with true noise, to know how strange one's own is.
 :::
 
 # esercizi
-::: esercizio Leggere tre nuvole ¦ Reading three clouds [base]
+::: esercizio Interpretazione di tre grafici dei residui ¦ Interpretation of three residual plots [base]
 Che cosa suggerisce ognuno di questi grafici dei residui? (a) Negativi a sinistra, positivi al centro, negativi a destra. (b) Fra $-1$ e $1$ per previsioni piccole, fra $-20$ e $20$ per quelle grandi. (c) Un residuo di $9$, gli altri fra $-1$ e $1$.
 @ What does each of these charts of residuals suggest? (a) Negative on the left, positive in the middle, negative on the right. (b) Between $-1$ and $1$ for small predictions, between $-20$ and $20$ for large ones. (c) One residual of $9$, the others between $-1$ and $1$.
 >>> soluzione
@@ -185,7 +185,7 @@ Che cosa suggerisce ognuno di questi grafici dei residui? (a) Negativi a sinistr
 **(c)** Un'osservazione da controllare alla fonte. Se la sua leva è piccola la pendenza è salva, mentre $s$ risulta gonfiata.
 @ **(c)** An observation to be checked at the source. If its leverage is small the slope is safe, while $s$ turns out inflated.
 :::
-::: esercizio Quattro leve ¦ Four leverages [base]
+::: esercizio Calcolo delle leve ¦ Computation of the leverages [base]
 Per $x=0,1,2,9$ calcola le leve di una retta e verifica che la somma sia $2$.
 @ For $x=0,1,2,9$ calculate the leverages of a line and check that the sum is $2$.
 >>> soluzione
@@ -198,7 +198,7 @@ Per $x=0,1,2,9$ calcola le leve di una retta e verifica che la somma sia $2$.
 **La somma.** $2{,}00$. Il quarto punto decide quasi da solo: la retta gli passa a un trentesimo della distanza che lo separerebbe da lei senza di lui.
 @ **The sum.** $2.00$. The fourth point decides almost alone: the line passes at a thirtieth of the distance that would separate it from the line without it.
 :::
-::: esercizio Buona leva e cattiva leva ¦ Good leverage and bad leverage [medio]
+::: esercizio Leva elevata e bassa influenza ¦ High leverage and low influence [medio]
 Nei sei punti, metti il sesto a $12{,}9$, dove lo vorrebbe la retta degli altri cinque, $1{,}05+0{,}99x$. Di quanto migliora l'errore della pendenza rispetto ai cinque punti soli, a parità di $\sigma$? Usa $S_{xx}=10$ e $S_{xx}=77{,}5$.
 @ In the six points, put the sixth at $12.9$, where the line of the other five, $1.05+0.99x$, would like it. By how much does the error of the slope improve compared with the five points alone, for the same $\sigma$? Use $S_{xx}=10$ and $S_{xx}=77.5$.
 >>> soluzione
@@ -208,7 +208,7 @@ Nei sei punti, metti il sesto a $12{,}9$, dove lo vorrebbe la retta degli altri 
 **La lettura.** La leva è la stessa di prima, $0{,}89$. In accordo con gli altri è un regalo, in disaccordo un allarme.
 @ **The reading.** The leverage is the same as before, $0.89$. In agreement with the others it is a gift, in disagreement an alarm.
 :::
-::: esercizio Prevedere togliendo ¦ Predicting by removing [medio]
+::: esercizio Residui di validazione incrociata ¦ Cross-validation residuals [medio]
 Un modello con $p=2$ e $n=5$ ha residui $1,-2,0,2,-1$ e leve $0{,}6;\ 0{,}3;\ 0{,}2;\ 0{,}3;\ 0{,}6$. Calcola la somma dei quadrati dei residui e quella degli errori con il dato tolto. Che cosa dice il confronto?
 @ A model with $p=2$ and $n=5$ has residuals $1,-2,0,2,-1$ and leverages $0.6;\ 0.3;\ 0.2;\ 0.3;\ 0.6$. Calculate the sum of the squares of the residuals and that of the errors with the datum removed. What does the comparison say?
 >>> soluzione
@@ -221,7 +221,7 @@ Un modello con $p=2$ e $n=5$ ha residui $1,-2,0,2,-1$ e leve $0{,}6;\ 0{,}3;\ 0{
 **Il confronto.** Su dati nuovi il modello sbaglia molto di più di quanto dicono i residui: con cinque punti e due coefficienti ogni dato aiuta a prevedere se stesso.
 @ **The comparison.** On new data the model is wrong by much more than the residuals say: with five points and two coefficients every datum helps to predict itself.
 :::
-::: esercizio Quando la dispersione cresce ¦ When the spread grows [avanzato]
+::: esercizio Trasformazione per varianza crescente ¦ Transformation for increasing variance [avanzato]
 La deviazione di $y$ è proporzionale alla media: $\sigma_y=c\,\mu$. Usando $g(y)\approx g(\mu)+g'(\mu)(y-\mu)$ trova una trasformazione $g$ che renda costante la dispersione. E se $\sigma_y=c\sqrt\mu$, come per i conteggi di Poisson?
 @ The standard deviation of $y$ is proportional to the mean: $\sigma_y=c\,\mu$. Using $g(y)\approx g(\mu)+g'(\mu)(y-\mu)$ find a transformation $g$ that makes the spread constant. And if $\sigma_y=c\sqrt\mu$, as for Poisson counts?
 >>> soluzione
@@ -236,7 +236,7 @@ La deviazione di $y$ è proporzionale alla media: $\sigma_y=c\,\mu$. Usando $g(y
 :::
 
 # domande
-::: domanda Il residuo più piccolo ¦ The smallest residual
+::: domanda Residuo nullo di un punto isolato ¦ Zero residual of an isolated point
 Un punto lontano da tutti gli altri ha residuo quasi zero. Che cosa ne deduci?
 @ A point far from all the others has a residual of almost zero. What do you deduce?
 (x) Ancora niente: va calcolata la previsione fatta senza di lui. | Il residuo da solo confonde accordo e prepotenza.
@@ -246,7 +246,7 @@ Un punto lontano da tutti gli altri ha residuo quasi zero. Che cosa ne deduci?
 ( ) Che si può togliere senza conseguenze. | Con una leva grande toglierlo può cambiare tutto.
 @ That it can be removed without consequences. | With great leverage removing it may change everything.
 :::
-::: domanda Il grafico giusto ¦ The right chart
+::: domanda Verifica di un modello con $R^2$ elevato ¦ Check of a model with high $R^2$
 Un modello ha $R^2=0{,}98$. Quale verifica può ancora smentirlo?
 @ A model has $R^2=0.98$. Which check can still refute it?
 ( ) Nessuna: un valore così alto basta. | L'esempio della parabola aveva $0{,}95$ con la forma sbagliata.
@@ -256,7 +256,7 @@ Un modello ha $R^2=0{,}98$. Quale verifica può ancora smentirlo?
 ( ) Un $p$ più piccolo di $0{,}001$ sulla pendenza. | Direbbe soltanto che la pendenza è diversa da zero.
 @ A $p$ smaller than $0.001$ on the slope. | It would only say that the slope is different from zero.
 :::
-::: domanda I voli senza danni ¦ The flights without damage
+::: domanda Casi senza eventi omessi ¦ Omitted cases without events
 Perché nel caso del Challenger era importante mostrare anche i voli andati bene?
 @ Why, in the case of the Challenger, was it important to show the flights that went well too?
 (x) Perché quasi tutti erano a temperature alte: il legame sta nel confronto fra danni e assenza di danni. | Scegliendo i dati in base al risultato il legame sparisce.

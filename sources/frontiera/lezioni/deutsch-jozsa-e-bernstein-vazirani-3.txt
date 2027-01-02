@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La cassaforte che risponde pari o dispari ¦ The safe that answers even or odd
+::: problema Stringa segreta e risposte di parità ¦ Secret string and parity answers
 Una cassaforte contiene un numero segreto $a$ di $n$ bit. Le si può mostrare un numero $x$, e lei risponde con un bit solo: quanti dei posti accesi in $x$ sono accesi anche in $a$, pari o dispari? Quante domande servono per conoscere $a$?
 @ A safe contains a secret number $a$ of $n$ bits. You can show it a number $x$, and it answers with a single bit: how many of the places that are on in $x$ are on in $a$ too, even or odd? How many questions are needed to know $a$?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio tiene un segreto di quattro bit. A sinistra si fanno le domande ordinarie, scegliendo $x$ e guardando la risposta: l'elenco dei segreti ancora possibili si accorcia. Poi si chiede una volta con la macchina quantistica.
 @ The laboratory keeps a secret of four bits. On the left the ordinary questions are asked, choosing $x$ and looking at the answer: the list of secrets still possible gets shorter. Then we ask once with the quantum machine.
-::: previsione Dimezzare ogni volta ¦ Halving each time
+::: previsione Informazione di una risposta binaria ¦ Information in a binary answer
 I segreti possibili sono $16$. Con domande ordinarie ben scelte, quanti ne restano dopo tre risposte?
 @ The possible secrets are $16$. With well-chosen ordinary questions, how many are left after three answers?
 ( ) Nessuno, con un po' di fortuna.
@@ -82,7 +82,7 @@ Le due spiegazioni parlano dello stesso circuito. La prima fa pensare a $2^n$ ca
 @ The two explanations speak of the same circuit. The first suggests $2^n$ simultaneous computations, the second $n$ switches that click. Neither is truer; the second has the merit of recalling that the gate was linear and simple from the start.
 **Una costante in più.** Se $f(x)=a\cdot x\oplus b$, il bit $b$ aggiunge un segno comune. La lettura è ancora $a$, e $b$ resta sconosciuto. Con una domanda ordinaria in $x=0$ si trova anche quello.
 @ **An extra constant.** If $f(x)=a\cdot x\oplus b$, the bit $b$ adds a common sign. The reading is still $a$, and $b$ stays unknown. With one ordinary question at $x=0$ we find that too.
-::: approfondimento Imparare con risposte sbagliate ¦ Learning with wrong answers
+::: approfondimento Parità con risposte rumorose ¦ Parity with noisy answers
 Se la cassaforte sbaglia ogni tanto, il problema ordinario diventa durissimo: ricostruire $a$ da parità di domande casuali, alcune false, è alla base di cifrari pensati per resistere anche alle macchine quantistiche. Chi può invece interrogare la scatola in sovrapposizione se la cava ancora con poche domande, perché gli errori lasciano comunque su $\ket a$ un'ampiezza grande. La differenza sta nel **modo di accesso**: una raccolta di risposte già scritte su carta non si può interrogare in sovrapposizione.
 @ If the safe errs now and then, the ordinary problem becomes very hard: rebuilding $a$ from parities of random questions, some of them false, is the basis of ciphers designed to resist quantum machines too. Whoever can question the box in superposition, on the other hand, still manages with few questions, because the errors leave a large amplitude on $\ket a$ anyway. The difference lies in the **mode of access**: a collection of answers already written on paper cannot be questioned in superposition.
 :::
@@ -96,7 +96,7 @@ Se la cassaforte sbaglia ogni tanto, il problema ordinario diventa durissimo: ri
 @ **The ordinary limit.** A method that asks $k$ questions and then answers depends only on the $k$ answers. The sequences of $k$ bits are $2^k$, so the secrets the method can declare are at most $2^k$. To have $2^n$ of them we need $k\ge n$. With random choices and a secret chosen at random, $k$ questions guess with probability at most $2^{k-n}$. $\square$
 
 # esempi
-::: esempio Tre bit a mano ¦ Three bits by hand
+::: esempio Esecuzione su tre bit ¦ Execution on three bits
 Il segreto è $a=110$. Scrivi i segni dopo la scatola e controlla l'ampiezza di $\ket{110}$ e di $\ket{100}$.
 @ The secret is $a=110$. Write the signs after the box and check the amplitudes of $\ket{110}$ and $\ket{100}$.
 **I segni.** $a\cdot x=x_2\oplus x_1$: meno per $010,011,100,101$, più per $000,001,110,111$.
@@ -106,7 +106,7 @@ Il segreto è $a=110$. Scrivi i segni dopo la scatola e controlla l'ampiezza di 
 **Verso $100$.** Le ultime $H$ cambiano segno agli $x$ con $x_2=1$. I prodotti sono $+,+,-,-,+,+,-,-$: media $0$.
 @ **Towards $100$.** The last $H$ change the sign of the $x$ with $x_2=1$. The products are $+,+,-,-,+,+,-,-$: average $0$.
 :::
-::: esempio Domande ordinarie qualunque ¦ Any ordinary questions
+::: esempio Ricostruzione classica della stringa ¦ Classical reconstruction of the string
 Per un segreto di tre bit hai le risposte $f(110)=1$, $f(011)=1$, $f(111)=0$. Quanto vale $a$?
 @ For a secret of three bits you have the answers $f(110)=1$, $f(011)=1$, $f(111)=0$. What is $a$?
 **Le equazioni.** $a_2\oplus a_1=1$, $a_1\oplus a_0=1$, $a_2\oplus a_1\oplus a_0=0$.
@@ -116,7 +116,7 @@ Per un segreto di tre bit hai le risposte $f(110)=1$, $f(011)=1$, $f(111)=0$. Qu
 **La lettura.** Conta che le domande siano indipendenti, cioè che nessuna sia la somma senza riporto delle altre. È il solito [sistema lineare](unit:sistemi-lineari-3), con due sole cifre.
 @ **The reading.** What matters is that the questions are independent, that is that none is the sum without carry of the others. It is the usual [linear system](unit:sistemi-lineari-3), with only two digits.
 :::
-::: esempio Quanto è grande il circuito ¦ How big the circuit is
+::: esempio Dimensione del circuito per $100$ bit ¦ Circuit size for $100$ bits
 Un segreto di $100$ bit ha $50$ posti accesi. Quante porte ha il circuito quantistico? E quante ne servono, in tutto, a chi fa le domande ordinarie con la stessa scatola?
 @ A secret of $100$ bits has $50$ places on. How many gates does the quantum circuit have? And how many are needed, in all, by someone asking ordinary questions with the same box?
 **Quantistico.** $101$ porte $H$ prima, $100$ dopo, una $X$, $50$ CNOT: $252$ porte.
@@ -163,21 +163,21 @@ La scatola riceve il segreto e gli altri passi no: il programma `Leggi` lo ritro
 @ The box receives the secret and the other steps do not: the program `Read` finds it again with one call, for four bits and for eight.
 
 # errori
-::: errore Dimenticare le H sull'uscita ¦ Forgetting the H on the output
+::: errore Porte di Hadamard omesse sull'uscita ¦ Hadamard gates omitted on the output
 Con l'uscita in $\ket1$ la scatola intreccia ingressi e uscita. Dopo le ultime $H$ si legge $a$ metà delle volte, e $0\cdots0$ l'altra metà. Il programma sembra guasto a intermittenza, e la causa è una porta mancante.
 @ With the output in $\ket1$ the box entangles inputs and output. After the last $H$ we read $a$ half of the time, and $0\cdots0$ the other half. The program seems to fail intermittently, and the cause is a missing gate.
 :::
-::: errore Applicare il metodo a una funzione qualunque ¦ Applying the method to any function
+::: errore Applicazione a funzioni non lineari ¦ Application to non-linear functions
 La lettura è un segreto soltanto se $f$ è una parità. Per una funzione diversa escono stringhe varie, con le probabilità della trasformata di Walsh, e nessuna è «la» risposta.
 @ The reading is a secret only if $f$ is a parity. For a different function various strings come out, with the probabilities of the Walsh transform, and none is “the” answer.
 :::
-::: errore Leggere il segreto nell'ordine sbagliato ¦ Reading the secret in the wrong order
+::: errore Ordine dei bit nella lettura ¦ Order of the bits in the reading
 Il qubit $0$ porta il bit meno significativo. I conteggi di Qiskit lo scrivono a destra, gli elenchi di Q# lo mettono per primo. Con un segreto palindromo come $1001$ l'errore passa inosservato: conviene provare con uno asimmetrico.
 @ Qubit $0$ carries the least significant bit. Qiskit's counts write it on the right, Q# lists put it first. With a palindromic secret such as $1001$ the error goes unnoticed: it is wise to try with an asymmetric one.
 :::
 
 # esercizi
-::: esercizio Parità a mano ¦ Parity by hand [base]
+::: esercizio Calcolo di parità ¦ Computation of parities [base]
 Il segreto è $a=1011$. Quanto vale $f$ per $x=1111$, $x=0110$, $x=1010$?
 @ The secret is $a=1011$. What is $f$ for $x=1111$, $x=0110$, $x=1010$?
 >>> soluzione
@@ -187,7 +187,7 @@ Il segreto è $a=1011$. Quanto vale $f$ per $x=1111$, $x=0110$, $x=1010$?
 **Un controllo.** $1111\oplus0110=1001$, e $f(1001)=1\oplus1=0$: i posti in comune sono infatti due.
 @ **A check.** $1111\oplus0110=1001$, and $f(1001)=1\oplus1=0$: the shared places are in fact two.
 :::
-::: esercizio Disegnare la scatola ¦ Drawing the box [base]
+::: esercizio Circuito dell'oracolo di parità ¦ Circuit of the parity oracle [base]
 Quali CNOT compongono la scatola di $a=10010$, con l'uscita sul qubit $u$? E la scatola di $f(x)=a\cdot x\oplus1$?
 @ Which CNOT gates make up the box of $a=10010$, with the output on qubit $u$? And the box of $f(x)=a\cdot x\oplus1$?
 >>> soluzione
@@ -197,7 +197,7 @@ Quali CNOT compongono la scatola di $a=10010$, con l'uscita sul qubit $u$? E la 
 **Con la costante.** Si aggiunge una $X$ sull'uscita. Su $\ket-$ produce soltanto un segno comune, e la lettura è ancora $10010$.
 @ **With the constant.** We add an $X$ on the output. On $\ket-$ it only produces a common sign, and the reading is still $10010$.
 :::
-::: esercizio Due segreti a scelta ¦ One of two secrets [medio]
+::: esercizio Discriminazione fra due stringhe ¦ Discrimination between two strings [medio]
 Sai che il segreto di sei bit è uno fra $a=110100$ e $b=011100$. Quante domande ordinarie bastano? Quali $x$ vanno bene?
 @ You know that the six-bit secret is either $a=110100$ or $b=011100$. How many ordinary questions suffice? Which $x$ are suitable?
 >>> soluzione
@@ -210,7 +210,7 @@ Sai che il segreto di sei bit è uno fra $a=110100$ e $b=011100$. Quante domande
 **Il conto.** Una domanda basta. Il limite di $n$ domande vale quando tutti i $2^n$ segreti sono possibili.
 @ **The count.** One question is enough. The limit of $n$ questions holds when all the $2^n$ secrets are possible.
 :::
-::: esercizio Una scatola che dorme ¦ A box that sleeps [medio]
+::: esercizio Oracolo inattivo con probabilità assegnata ¦ Oracle inactive with a given probability [medio]
 Con probabilità $q=0{,}3$ la scatola non agisce affatto. Che cosa si legge in quel caso? Quante esecuzioni servono, per un segreto diverso da zero, perché la probabilità di non averlo mai letto scenda sotto l'$1\%$?
 @ With probability $q=0.3$ the box does not act at all. What do we read in that case? How many runs are needed, for a nonzero secret, for the probability of never having read it to fall below $1\%$?
 >>> soluzione
@@ -223,7 +223,7 @@ Con probabilità $q=0{,}3$ la scatola non agisce affatto. Che cosa si legge in q
 **La regola.** Appena esce una stringa diversa da zero, quella è il segreto. Se escono soltanto zeri, o il segreto è zero o la scatola ha dormito sempre.
 @ **The rule.** As soon as a nonzero string comes out, that is the secret. If only zeros come out, either the secret is zero or the box has slept every time.
 :::
-::: esercizio Sette bit da otto? ¦ Seven bits out of eight? [avanzato]
+::: esercizio Ricostruzione da interrogazioni casuali ¦ Reconstruction from random queries [avanzato]
 Un metodo ordinario fa $k$ domande a un segreto di $n$ bit scelto a caso e poi dichiara una stringa. Dimostra che indovina con probabilità al più $2^{k-n}$. Quanto vale per $n=8$ e $k=7$?
 @ An ordinary method asks $k$ questions about a secret of $n$ bits chosen at random and then declares a string. Prove that it guesses with probability at most $2^{k-n}$. What is it for $n=8$ and $k=7$?
 >>> soluzione
@@ -238,7 +238,7 @@ Un metodo ordinario fa $k$ domande a un segreto di $n$ bit scelto a caso e poi d
 :::
 
 # domande
-::: domanda Il ruolo delle H ¦ The role of the H
+::: domanda Ruolo delle porte di Hadamard ¦ Role of the Hadamard gates
 Nella spiegazione con i CNOT, che cosa fanno le porte $H$?
 @ In the explanation with the CNOT gates, what do the $H$ gates do?
 (x) Scambiano i ruoli di controllo e bersaglio in ogni CNOT. | L'uscita, che vale $1$, accende i fili giusti.
@@ -248,7 +248,7 @@ Nella spiegazione con i CNOT, che cosa fanno le porte $H$?
 ( ) Provano tutti i segreti possibili. | I segreti stanno nella scatola, e gli ingressi sono altri numeri.
 @ They try all the possible secrets. | The secrets are in the box, and the inputs are other numbers.
 :::
-::: domanda Una costante nascosta ¦ A hidden constant
+::: domanda Effetto di una costante additiva ¦ Effect of an additive constant
 Per $f(x)=a\cdot x\oplus1$ l'algoritmo dà la lettura $a$. Dove finisce l'$1$?
 @ For $f(x)=a\cdot x\oplus1$ the algorithm gives the reading $a$. Where does the $1$ end up?
 ( ) In un errore, che si presenta metà delle volte. | La lettura è $a$ sempre.
@@ -258,7 +258,7 @@ Per $f(x)=a\cdot x\oplus1$ l'algoritmo dà la lettura $a$. Dove finisce l'$1$?
 (x) In un segno meno davanti a tutto lo stato. | Una fase comune è invisibile.
 @ In a minus sign in front of the whole state. | A common phase is invisible.
 :::
-::: domanda Una domanda, n bit ¦ One question, n bits
+::: domanda Confronto fra bit ricevuti e interrogazioni ¦ Comparison of received bits and queries
 Una risposta ordinaria porta un bit. Come può una sola esecuzione della scatola rivelarne $n$?
 @ An ordinary answer carries one bit. How can a single run of the box reveal $n$?
 ( ) La macchina esegue la scatola $n$ volte di nascosto. | La esegue una volta sola.

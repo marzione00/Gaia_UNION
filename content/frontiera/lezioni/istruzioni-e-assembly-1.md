@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che cosa vede il processore
+::: problema Traduzione di una formula in istruzioni
 In un programma c'è scritto $y=3x+z$. Il processore che lo esegue ignora le lettere, il segno di uguale e perfino la moltiplicazione scritta così. Riceve otto byte: `48 8D 04 7F 48 01 F0 C3`. Che cosa dicono? E chi li ha scritti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre righe
+::: previsione Esecuzione di tre istruzioni
 Il registro `rax` contiene $10$ e `rbx` contiene $3$. Si eseguono in ordine: `mov rax, rbx`, poi `add rbx, rax`, poi `sub rax, 1`. Che cosa contengono alla fine? Nella notazione di questa lezione la destinazione è scritta per prima.
 ( ) `rax` $=9$, `rbx` $=13$
 (x) `rax` $=2$, `rbx` $=6$
@@ -81,7 +81,7 @@ $$\parte{o}{\texttt{add}}\;\;\parte{d}{\texttt{rax}},\;\parte{s}{\texttt{rsi}}\q
 
 Il primo byte, `48`, dice che si lavora su $64$ bit. Il programma che traduce ogni riga nei suoi byte si chiama **assemblatore**. Le istruzioni x86-64 occupano da uno a quindici byte, e i valori più comuni costano meno: `mov eax, 1` ne prende cinque, `xor eax, eax`, che azzera il registro, due.
 
-::: approfondimento Un contratto lungo sessant'anni
+::: approfondimento Architettura e compatibilità
 Nei primi anni Sessanta ogni computer nuovo aveva istruzioni nuove, e i programmi si riscrivevano a ogni acquisto. Il 7 aprile 1964 la IBM annunciò il System/360: macchine piccole e grandi, costruite in modi diversissimi, con lo **stesso** elenco di istruzioni. Un programma scritto per una girava sulle altre. L'elenco era diventato un contratto fra chi fabbrica i processori e chi scrive programmi, e si chiama **architettura**. Quella dei nostri portatili discende da un chip del 1978, l'8086, e ne conserva ancora le istruzioni. Dentro il processore tutto è cambiato molte volte; il contratto, no. Oggi esiste anche un'architettura aperta, RISC-V, nata all'università di Berkeley nel 2010: chiunque può costruire un processore che la rispetta senza chiedere permessi.
 :::
 
@@ -93,7 +93,7 @@ Nei primi anni Sessanta ogni computer nuovo aveva istruzioni nuove, e i programm
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il messaggio del problema
+::: esempio Decodifica di codice macchina
 Decifra `48 8D 04 7F`, `48 01 F0`, `C3`, sapendo che $x$ sta in `rdi`, $z$ in `rsi` e il risultato va in `rax`.
 
 **La prima.** `8D` è `lea`. Gli altri due byte dicono: destinazione `rax`, base `rdi`, più due volte `rdi`. In assembly `lea rax, [rdi + 2*rdi]`: $3x$.
@@ -103,7 +103,7 @@ Decifra `48 8D 04 7F`, `48 01 F0`, `C3`, sapendo che $x$ sta in `rdi`, $z$ in `r
 **La terza.** `C3` è `ret`, il ritorno. Il compilatore ha evitato la moltiplicazione, che è più lenta di una somma.
 :::
 
-::: esempio Una media fra due voti
+::: esempio Media di due interi in assembly
 Calcola la media di due interi in `rdi` e `rsi`, arrotondata verso il basso.
 
 **La somma.** `lea rax, [rdi + rsi]` calcola e copia in una mossa sola, senza toccare gli ingressi.
@@ -130,21 +130,21 @@ Con $c=25$ si ha $225$, poi $45$, poi $77$. Cinque istruzioni, meno di dieci mil
 
 ## Gli errori tipici {#errori}
 
-::: errore Invertire destinazione e sorgente
+::: errore Destinazione e sorgente scambiate
 `mov rax, rbx` scrive in `rax`. Nella notazione Intel la destinazione viene prima, come in $a=b$. Esiste anche la notazione AT&T, usata da molti strumenti Unix, che la mette per ultima e scrive `%` davanti ai registri. Prima di leggere un listato si guarda quale delle due è in uso.
 :::
 
-::: errore Dimenticare che un registro si sovrascrive
+::: errore Registro sovrascritto prima dell'uso
 Per calcolare $x-z$ e $x+z$ con `sub rdi, rsi` e `add rdi, rsi`, la seconda riga lavora su $x-z$ e restituisce $x$. Il valore originale va copiato prima, oppure si usa `lea`, che scrive altrove.
 :::
 
-::: errore Dividere con un vecchio valore in `rdx`
+::: errore Divisione con `rdx` non inizializzato
 `idiv` usa anche `rdx`. Se contiene qualcosa rimasto da prima, il numero da dividere è un altro, enorme, e il programma si ferma con un errore o dà un risultato assurdo. Prima della divisione va sempre `cqo`.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Eseguire a mano [base]
+::: esercizio Esecuzione manuale di una sequenza [base]
 All'inizio `rax` $=5$ e `rbx` $=2$. Che cosa contengono dopo `add rax, rbx`, `imul rbx, rax`, `sub rbx, 4`, `mov rax, rbx`?
 >>> soluzione
 **Riga per riga.** `rax` $=7$. `rbx` $=2\cdot7=14$. `rbx` $=10$. `rax` $=10$.
@@ -152,7 +152,7 @@ All'inizio `rax` $=5$ e `rbx` $=2$. Che cosa contengono dopo `add rax, rbx`, `im
 **Alla fine.** Tutti e due valgono $10$.
 :::
 
-::: esercizio Tradurre una formula [base]
+::: esercizio Istruzioni per $a-b+c$ [base]
 Scrivi le istruzioni per $y=a-b+c$, con $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` e il risultato in `rax`, lasciando intatti gli ingressi.
 >>> soluzione
 **Le righe.** `mov rax, rdi`, `sub rax, rsi`, `add rax, rdx`.
@@ -160,7 +160,7 @@ Scrivi le istruzioni per $y=a-b+c$, con $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` e i
 **Perché la prima.** Senza la copia il risultato distruggerebbe $a$.
 :::
 
-::: esercizio Per dieci senza moltiplicare [medio]
+::: esercizio Moltiplicazione per dieci con `lea` [medio]
 Con due sole istruzioni, e senza `imul`, calcola $10x$ in `rax` da $x$ in `rdi`. Poi fai $7x$.
 >>> soluzione
 **Dieci.** `lea rax, [rdi + 4*rdi]` dà $5x$, poi `add rax, rax` raddoppia.
@@ -168,7 +168,7 @@ Con due sole istruzioni, e senza `imul`, calcola $10x$ in `rax` da $x$ in `rdi`.
 **Sette.** `lea rax, [8*rdi]` dà $8x$, poi `sub rax, rdi`.
 :::
 
-::: esercizio Decifrare tre byte [medio]
+::: esercizio Codifica dei registri [medio]
 I registri `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` hanno i numeri da $0$ a $7$. L'operazione `01` è la somma, `29` la sottrazione. Che istruzioni sono `48 01 D8` e `48 29 F7`? Quali byte ha `add rsi, rax`?
 >>> soluzione
 **La prima.** `D8` $=11\,011\,000$: sorgente $3$, `rbx`, destinazione $0$, `rax`. È `add rax, rbx`.
@@ -178,7 +178,7 @@ I registri `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` hanno i numeri
 **L'ultima.** Sorgente `rax` $=000$, destinazione `rsi` $=110$: $11\,000\,110=$ `C6`. I byte sono `48 01 C6`.
 :::
 
-::: esercizio Quante ciotole servono [avanzato]
+::: esercizio Registri necessari per un'espressione [avanzato]
 Una formula è un albero: le foglie sono valori da caricare in un registro, i nodi operazioni fra i due rami, che lasciano il risultato in uno dei due registri. Sia $r(t)$ il minimo di registri per calcolare l'albero $t$. Dimostra che se i due rami ne richiedono $p$ e $q$ con $p\neq q$, allora $r=\max(p,q)$, e se $p=q$ ne serve uno in più. Quanti ne vuole $(a+b)\cdot(c+d)$?
 >>> soluzione
 **Rami diversi.** Sia $p>q$. Si calcola prima il ramo da $p$; resta occupato un registro per il risultato, e ne sono liberi $p-1\ge q$ per l'altro ramo. Bastano $p$, e meno è impossibile.
@@ -190,21 +190,21 @@ Una formula è un albero: le foglie sono valori da caricare in un registro, i no
 
 ## Hai capito? {#domande}
 
-::: domanda Dopo una copia
+::: domanda Effetto di `mov` sulla sorgente
 Dopo `mov rcx, rdx`, che cosa contiene `rdx`?
 ( ) Zero. | Spostare un valore, qui, vuol dire copiarlo.
 ( ) Il vecchio valore di `rcx`. | Sarebbe uno scambio, che richiede altre istruzioni.
 (x) Quello che conteneva prima. | Cambia soltanto la destinazione, `rcx`.
 :::
 
-::: domanda Il contratto
+::: domanda Stabilità dell'insieme di istruzioni
 Un programma compilato dieci anni fa per x86-64 gira su un processore uscito oggi della stessa famiglia. Perché?
 ( ) Perché i circuiti interni sono rimasti gli stessi. | Sono cambiati molte volte.
 (x) Perché l'elenco delle istruzioni e il loro effetto sono rimasti validi. | È ciò che si chiama architettura.
 ( ) Perché il sistema operativo lo traduce di nuovo. | I suoi byte vengono eseguiti così come sono.
 :::
 
-::: domanda Il lavoro di `lea`
+::: domanda Funzione dell'istruzione `lea`
 Che cosa fa `lea rax, [rbx + 4*rcx]`?
 ( ) Copia in `rax` ciò che si trova in memoria all'indirizzo $b+4c$. | Lo farebbe `mov` con le stesse parentesi.
 (x) Mette in `rax` il numero $b+4c$. | Calcola l'indirizzo e si ferma lì, senza aprire la memoria.

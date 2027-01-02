@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An answer that no longer holds
+::: problema Alternating measurements along perpendicular axes
 A beam of atoms crosses a vertical magnet. You keep only those that went up: if you send them into a second vertical magnet, they all go up. Now between the two you put a horizontal one. The atoms split right and left, as expected. At the third magnet, vertical, half go down. They were all “up” a moment before. Who wiped out the answer?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Three instruments in a row: $A$, $B$, again $A$. The axis of $B$ forms an angle with that of $A$, on the sphere.
 
-::: previsione A disturbance at sixty degrees
+::: previsione Disturbance from an axis at 60 degrees
 With $B$ at $90°$ from $A$ the third answer contradicts the first half of the time. With $B$ at $60°$?
 ( ) $50\%$
 ( ) $25\%$
@@ -94,7 +94,7 @@ It pays to keep apart two statements that are often confused.
 - **Preparation.** No state makes the deviations of two incompatible quantities small together, measured on **different copies**. This is the relation above.
 - **Disturbance.** Measuring $B$ on one copy changes the answer $A$ would give afterwards, on the **same** copy. This is the row of three instruments.
 
-::: approfondimento Why atoms do not collapse
+::: approfondimento Stability of atoms
 An electron attracted by the nucleus should fall onto it. But if it is shut in a small space, $\Delta x$ is small, $\Delta p$ large, and the energy of motion grows as $\tfrac1{\Delta x^2}$. The attraction gains only as $\tfrac1{\Delta x}$. There is a size at which the total is smallest, and it is that of the hydrogen atom. The solidity of a table begins here.
 :::
 
@@ -108,7 +108,7 @@ An electron attracted by the nucleus should fall onto it. But if it is shut in a
 
 ## Worked examples {#esempi}
 
-::: esempio A limit reached and a trivial one
+::: esempio Saturation of the Robertson inequality
 On the state $\ket0$ compute $\Delta X$, $\Delta Y$, their product and the limit. Do the same for $X$ and $Z$.
 
 **$X$ and $Y$.** Both axes are perpendicular to the state: $\Delta X=\Delta Y=1$. The limit is $|\langle Z\rangle|=1$. It is reached.
@@ -118,7 +118,7 @@ On the state $\ket0$ compute $\Delta X$, $\Delta Y$, their product and the limit
 **The reading.** For qubits the sum says more: $(\Delta X)^2+(\Delta Y)^2+(\Delta Z)^2=3-1=2$ for any pure state.
 :::
 
-::: esempio The slit that widens the beam
+::: esempio Diffraction and momentum uncertainty
 The electrons of the first lesson have $\lambda=50$ picometres and go through a slit of $62$ nanometres. How much does the beam widen after $24$ centimetres, according to Heisenberg?
 
 **The position.** Evenly spread over $62$ nanometres it has deviation $\tfrac{62}{\sqrt{12}}\approx 17.9$ nanometres.
@@ -128,7 +128,7 @@ The electrons of the first lesson have $\lambda=50$ picometres and go through a 
 **The widening.** The angle is $2.2\cdot10^{-4}$ radians, and after $0.24$ metres it makes at least $53$ micrometres: a thousand times the slit. A narrower slit would make a wider patch.
 :::
 
-::: esempio Two questions that disagree, their products that agree
+::: esempio Commutativity of tensor products
 $X$ and $Z$ do not commute. What can be said of $X\otimes X$ and $Z\otimes Z$ on two qubits?
 
 **The calculation.** $ZX=-XZ$. So $(Z\otimes Z)(X\otimes X)=ZX\otimes ZX=(-XZ)\otimes(-XZ)=(X\otimes X)(Z\otimes Z)$.
@@ -172,21 +172,21 @@ Without $B$ the contradictions are zero, as for any repeated question. With $B$ 
 
 ## Common mistakes {#errori}
 
-::: errore Blaming clumsy instruments
+::: errore Uncertainty attributed to the instruments
 Heisenberg illustrated his idea with a microscope that knocks the electron. The image is useful, and hides the essential point: even measuring the two quantities on different copies, with neither disturbing the other, the two deviations respect the limit. It is the state that lacks two precise values.
 :::
 
-::: errore “Everything is uncertain”
+::: errore Uncertainty extended to every quantity
 A single quantity can be known with absolute precision: it is enough to prepare an eigenstate of it. And compatible quantities, such as the energy of an atom and one component of its momentum, are known together.
 :::
 
-::: errore Confusing compatible and independent
+::: errore Confusion between compatibility and independence
 Two compatible questions may give linked answers. On $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ the quantities $Z\otimes I$ and $I\otimes Z$ commute, and always give the same number.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Forty-five degrees [base]
+::: esercizio Repetition after a measurement at 45 degrees [base]
 The axes of $A$ and $B$ form $45°$ on the sphere. How often, in the row $A$, $B$, $A$, does the third answer contradict the first? And if between the two $A$ there are two equal instruments $B$?
 >>> soluzione
 **The share.** $\tfrac12\sin^245°=\tfrac14$.
@@ -194,7 +194,7 @@ The axes of $A$ and $B$ form $45°$ on the sphere. How often, in the row $A$, $B
 **Two $B$.** The second repeats the first and leaves the state as it is: again $\tfrac14$.
 :::
 
-::: esercizio Who gets along with whom? [base]
+::: esercizio Computation of commutators [base]
 Which pairs commute: $Z$ and $3Z+7I$; $X$ and $Z$; $Z\otimes I$ and $I\otimes Z$; $Z\otimes I$ and $X\otimes I$; $X\otimes I$ and $X\otimes Z$?
 >>> soluzione
 **Commuting** are the first, because they have the same eigenvectors; the third, because they touch different qubits; the fifth, because on the first qubit both act with $X$ and on the second one does nothing.
@@ -202,7 +202,7 @@ Which pairs commute: $Z$ and $3Z+7I$; $X$ and $Z$; $Z\otimes I$ and $I\otimes Z$
 **Disturbing each other** are the second and the fourth, where $X$ and $Z$ act on the same qubit.
 :::
 
-::: esercizio The uncertain marble [medio]
+::: esercizio Uncertainty for a macroscopic body [medio]
 A marble of one gram is located within one micrometre. What is the minimum uncertainty of its speed? How long would it take, at that speed, to move by one atom, $10^{-10}$ metres?
 >>> soluzione
 **The speed.** $\Delta v\ge\tfrac\hbar{2m\,\Delta x}=\tfrac{1.05\cdot10^{-34}}{2\cdot10^{-3}\cdot10^{-6}}\approx 5.3\cdot10^{-26}\ \text{m/s}$.
@@ -210,7 +210,7 @@ A marble of one gram is located within one micrometre. What is the minimum uncer
 **The time.** $\tfrac{10^{-10}}{5.3\cdot10^{-26}}\approx 1.9\cdot10^{15}$ seconds: sixty million years.
 :::
 
-::: esercizio The price of squeezing an electron [medio]
+::: esercizio Confinement energy of an electron [medio]
 An electron is in a region with $\Delta x=5\cdot10^{-11}$ metres. Estimate $\Delta p$ and the energy of motion $\tfrac{(\Delta p)^2}{2m}$, with $m=9.1\cdot10^{-31}\ \text{kg}$, in electronvolts. What happens to the energy on halving $\Delta x$?
 >>> soluzione
 **The momentum.** $\Delta p\ge\tfrac{1.05\cdot10^{-34}}{10^{-10}}=1.05\cdot10^{-24}\ \text{kg m/s}$.
@@ -220,7 +220,7 @@ An electron is in a region with $\Delta x=5\cdot10^{-11}$ metres. Estimate $\Del
 **On halving** $\Delta x$, $\Delta p$ doubles and the energy becomes four times larger.
 :::
 
-::: esercizio Four states for two questions [avanzato]
+::: esercizio Common eigenstates of two observables [avanzato]
 Find the four states of two qubits in which both $X\otimes X$ and $Z\otimes Z$ have a certain answer. Write the two values for each. Why do they form a basis? How uncertain is $Z\otimes I$ in each?
 >>> soluzione
 **$Z\otimes Z=+1$** requires combinations of $\ket{00}$ and $\ket{11}$. $X\otimes X$ swaps them, so its eigenvectors are $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$, with values $\pm1$.
@@ -234,21 +234,21 @@ Find the four states of two qubits in which both $X\otimes X$ and $Z\otimes Z$ h
 
 ## Did you get it? {#domande}
 
-::: domanda The magnet in the middle
+::: domanda Removal of the intermediate magnet
 In the row vertical, horizontal, vertical, the plate recording the answers of the horizontal magnet is removed, letting the two branches recombine perfectly. What happens at the third?
 ( ) They all come out down. | Nothing has flipped the state.
 (x) The atoms all come out up again. | With no trace no measurement took place, and the state recomposes.
 ( ) Half still come out down. | A trace of the branch taken would be needed.
 :::
 
-::: domanda Precision at will
+::: domanda Limits on state preparation
 Is it possible to prepare an electron with $\Delta x$ as small as desired?
 ( ) No, the uncertainty principle forbids it. | It only forbids both from being small.
 ( ) Yes, with no consequences. | The momentum becomes very uncertain.
 (x) Yes, paying with a large $\Delta p$. | The limit concerns the product.
 :::
 
-::: domanda Zero commutator
+::: domanda Consequences of a zero commutator
 Two quantities commute. Which statement is true?
 (x) There is a basis of states in which both are certain. | The common eigenvectors.
 ( ) They always give the same number. | They may have completely different values.

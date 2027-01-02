@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un nome nell'elenco sbagliato ¦ A name in the wrong directory
+::: problema Ricerca in un elenco non ordinato ¦ Search in an unordered list
 Hai un numero di telefono e un elenco ordinato per cognome, con un milione di voci. Vuoi sapere di chi è il numero. L'ordine è di un altro tipo, e ogni riga può essere quella giusta quanto le altre. Quante righe devi guardare?
 @ You have a phone number and a directory sorted by surname, with a million entries. You want to know whose number it is. The order is of another kind, and every line is as likely as the others to be the right one. How many lines must you look at?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo ha due tempi: la scatola cambia segno alla soluzione, poi tutte le colonne si ribaltano attorno alla loro media, la linea tratteggiata. Il secondo tempo si chiama **inversione rispetto alla media**.
 @ The laboratory shows the amplitudes of sixteen cases, one column per case. A step has two times: the box changes the sign of the solution, then all the columns flip about their average, the dashed line. The second time is called **inversion about the mean**.
-::: previsione Troppi passi ¦ Too many steps
+::: previsione Eccesso di iterazioni ¦ Excess of iterations
 Con sedici casi e una soluzione, dopo tre passi si legge la soluzione con probabilità $96\%$. Che cosa accade facendone altri tre?
 @ With sixteen cases and one solution, after three steps we read the solution with probability $96\%$. What happens if we do three more?
 ( ) La probabilità sale ancora un po'.
@@ -83,7 +83,7 @@ Una sola soluzione fra $N$ casi. Si parte da $H^{\otimes n}\ket{0\cdots0}$ e si 
 = $$R=H^{\otimes n}\bigl(2\ket{0\cdots0}\bra{0\cdots0}-I\bigr)H^{\otimes n}.$$
 Il segno su tutto spento si costruisce con $X$ su ogni filo, una $Z$ con $n-1$ controlli, e ancora $X$ su ogni filo. Produce il segno opposto, cioè meno su $\ket{0\cdots0}$ soltanto, e la differenza è una fase comune.
 @ The sign on all-off is built with $X$ on every wire, a $Z$ with $n-1$ controls, and $X$ on every wire again. It produces the opposite sign, that is minus on $\ket{0\cdots0}$ only, and the difference is a common phase.
-::: approfondimento L'elenco del telefono, onestamente ¦ The phone directory, honestly
+::: approfondimento Limiti dell'esempio della base di dati ¦ Limits of the database example
 L'esempio dell'elenco si trova ovunque, e inganna. La scatola deve rispondere anche quando $x$ è una sovrapposizione di tutte le righe, quindi l'elenco intero deve stare in una memoria leggibile da porte quantistiche. Caricarlo richiede un milione di operazioni, e a quel punto tanto vale cercare durante il caricamento. L'algoritmo serve quando $f(x)$ si **calcola**: «questa chiave decifra il messaggio?», «questo orario rispetta tutti i vincoli?». Lì i casi esistono soltanto come numeri, e nessun elenco va caricato.
 @ The example of the directory is found everywhere, and it misleads. The box must also answer when $x$ is a superposition of all the lines, so the whole directory must be in a memory readable by quantum gates. Loading it takes a million operations, and at that point one might as well search while loading. The algorithm is useful when $f(x)$ is **computed**: “does this key decrypt the message?”, “does this timetable satisfy all the constraints?”. There the cases exist only as numbers, and no list has to be loaded.
 :::
@@ -98,7 +98,7 @@ L'esempio dell'elenco si trova ovunque, e inganna. La scatola deve rispondere an
 @ **How much the solution rises.** After the change of sign the average is $m=\tfrac1N\bigl((N-1)a_x-a_s\bigr)$, where $a_x$ is the common amplitude of the others. As long as $a_s\le\tfrac12$ we have $a_x\ge\sqrt{\tfrac{3}{4(N-1)}}$, and so for large $N$ $2m\gtrsim\tfrac{1.7}{\sqrt N}$: each step raises the solution by at least this amount, and in fewer than $\tfrac{\sqrt N}3$ steps the probability exceeds $\tfrac14$. $\square$
 
 # esempi
-::: esempio Quattro casi, un passo ¦ Four cases, one step
+::: esempio Ricerca fra quattro casi ¦ Search among four cases
 Con $N=4$ e una soluzione, segui le ampiezze per un passo.
 @ With $N=4$ and one solution, follow the amplitudes for one step.
 **La partenza.** Tutte $\tfrac12$.
@@ -110,7 +110,7 @@ Con $N=4$ e una soluzione, segui le ampiezze per un passo.
 **La lettura.** Una domanda sola, e la risposta è certa. Con carte coperte ne servono in media $2{,}25$.
 @ **The reading.** A single question, and the answer is certain. With face-down cards $2.25$ are needed on average.
 :::
-::: esempio Otto casi ¦ Eight cases
+::: esempio Ricerca fra otto casi ¦ Search among eight cases
 Con $N=8$, quale probabilità si ha dopo uno, due e tre passi?
 @ With $N=8$, what probability do we have after one, two and three steps?
 **Primo passo.** Ampiezza iniziale $a=\tfrac1{\sqrt8}$, media dopo il segno $\tfrac{7a-a}8=\tfrac34a$. La soluzione va in $\tfrac32a+a=\tfrac52a$, gli altri in $\tfrac32a-a=\tfrac12a$. Probabilità $\tfrac{25}4\cdot\tfrac18=\tfrac{25}{32}\approx78\%$.
@@ -120,7 +120,7 @@ Con $N=8$, quale probabilità si ha dopo uno, due e tre passi?
 **Terzo passo.** Gli altri valgono $\tfrac14a-\tfrac12a=-\tfrac14a$, e la media dopo il segno è $\tfrac{-7/4-11/4}8a=-\tfrac9{16}a$. La soluzione va in $\tfrac{11}4a-\tfrac98a=\tfrac{13}8a$: probabilità $\tfrac{169}{512}\approx33\%$. Conveniva fermarsi a due.
 @ **Third step.** The others are $\tfrac14a-\tfrac12a=-\tfrac14a$, and the average after the sign is $\tfrac{-7/4-11/4}8a=-\tfrac9{16}a$. The solution goes to $\tfrac{11}4a-\tfrac98a=\tfrac{13}8a$: probability $\tfrac{169}{512}\approx33\%$. It was better to stop at two.
 :::
-::: esempio Un codice di sei cifre ¦ A six-digit code
+::: esempio Ricerca di un codice di sei cifre ¦ Search for a six-digit code
 Un programma controlla se un codice di sei cifre è valido, e uno solo lo è. Quante esecuzioni del controllo servono, nei due modi?
 @ A program checks whether a six-digit code is valid, and only one is. How many runs of the check are needed, in the two ways?
 **Ordinario.** Un milione di codici: in media $500\,000$ prove.
@@ -168,21 +168,21 @@ Le probabilità dei primi passi sono quelle dell'esempio, $\tfrac{25}{32}$, $\tf
 @ The probabilities of the first steps are those of the example, $\tfrac{25}{32}$, $\tfrac{121}{128}$ and $\tfrac{169}{512}$. After four steps the solution has almost vanished, and at the fifth it starts rising again.
 
 # errori
-::: errore Fare qualche passo in più per sicurezza ¦ Doing a few more steps to be safe
+::: errore Iterazioni aggiunte per prudenza ¦ Iterations added for safety
 Una ricerca ordinaria migliora con ogni tentativo. Qui la probabilità sale e poi scende: il numero di passi va calcolato prima di partire.
 @ An ordinary search improves with every attempt. Here the probability rises and then falls: the number of steps must be computed before starting.
 :::
-::: errore Misurare a ogni passo per vedere se è finita ¦ Measuring at every step to see whether it is over
+::: errore Misura dopo ogni iterazione ¦ Measurement after every iteration
 La lettura distrugge lo stato, e si riparte da capo. Leggendo dopo ogni singolo passo si ha ogni volta circa $\tfrac9N$ di probabilità: servono di nuovo un numero di domande proporzionale a $N$.
 @ The reading destroys the state, and we start over. Reading after every single step gives each time a probability of about $\tfrac9N$: again a number of questions proportional to $N$ is needed.
 :::
-::: errore Pensare che la scatola contenga la soluzione ¦ Thinking that the box contains the solution
+::: errore Oracolo ritenuto depositario della soluzione ¦ Oracle believed to hold the solution
 La scatola sa **riconoscere**. Chi scrive il programma che controlla un sudoku ignora la soluzione, e il programma la riconosce quando la vede.
 @ The box can **recognise**. Whoever writes the program that checks a sudoku does not know the solution, and the program recognises it when it sees it.
 :::
 
 # esercizi
-::: esercizio Ribaltare quattro numeri ¦ Flipping four numbers [base]
+::: esercizio Inversione rispetto alla media ¦ Inversion about the mean [base]
 Le ampiezze sono $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. Che cosa diventano dopo il ribaltamento attorno alla media? E ribaltando ancora?
 @ The amplitudes are $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. What do they become after the flip about the mean? And flipping again?
 >>> soluzione
@@ -192,7 +192,7 @@ Le ampiezze sono $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. Che cosa diventano dop
 **Di nuovo.** La media è ancora zero, e si torna alla partenza. Con metà dei casi buoni la ricerca è inutile, perché la probabilità resta $\tfrac12$ a ogni passo.
 @ **Again.** The average is still zero, and we go back to the start. With half of the cases good the search is useless, because the probability stays $\tfrac12$ at every step.
 :::
-::: esercizio Quanti passi ¦ How many steps [base]
+::: esercizio Numero di iterazioni e dimensione ¦ Number of iterations and size [base]
 Stima i passi $\tfrac\pi4\sqrt N$ per $n=10$, $n=30$ e $n=40$ qubit. Di quanto crescono aggiungendo due qubit?
 @ Estimate the steps $\tfrac\pi4\sqrt N$ for $n=10$, $n=30$ and $n=40$ qubits. By how much do they grow when two qubits are added?
 >>> soluzione
@@ -202,7 +202,7 @@ Stima i passi $\tfrac\pi4\sqrt N$ per $n=10$, $n=30$ e $n=40$ qubit. Di quanto c
 **Due qubit in più.** I casi si moltiplicano per quattro, i passi per due.
 @ **Two more qubits.** The cases are multiplied by four, the steps by two.
 :::
-::: esercizio Quattro soluzioni su sedici ¦ Four solutions out of sixteen [medio]
+::: esercizio Iterazione con quattro soluzioni ¦ Iteration with four solutions [medio]
 Con $N=16$ e quattro soluzioni, calcola le ampiezze dopo un passo. Che cosa hanno in comune questo caso e quello con $N=4$?
 @ With $N=16$ and four solutions, compute the amplitudes after one step. What do this case and the one with $N=4$ have in common?
 >>> soluzione
@@ -215,7 +215,7 @@ Con $N=16$ e quattro soluzioni, calcola le ampiezze dopo un passo. Che cosa hann
 **In comune.** La quota di soluzioni, un quarto. I passi dipendono da quella, qualunque sia il numero di casi.
 @ **In common.** The share of solutions, a quarter. The steps depend on that, whatever the number of cases.
 :::
-::: esercizio Leggere dopo ogni passo ¦ Reading after every step [medio]
+::: esercizio Strategie con misure intermedie ¦ Strategies with intermediate measurements [medio]
 Confronta, per $N=10^6$ e una soluzione, due strategie: ripetere «un passo e una lettura» finché si trova, oppure fare $785$ passi e una lettura. Quante domande in media? Dopo un passo la probabilità è circa $\tfrac9N$.
 @ Compare, for $N=10^6$ and one solution, two strategies: repeating “one step and one reading” until the solution is found, or doing $785$ steps and one reading. How many questions on average? After one step the probability is about $\tfrac9N$.
 >>> soluzione
@@ -225,7 +225,7 @@ Confronta, per $N=10^6$ e una soluzione, due strategie: ripetere «un passo e un
 **Tutti insieme.** $785$ domande, e la probabilità di fallire è circa uno su un milione. Le ampiezze si sommano soltanto finché nessuno guarda.
 @ **All together.** $785$ questions, and the probability of failing is about one in a million. Amplitudes add up only as long as nobody looks.
 :::
-::: esercizio Un passo riporta indietro? ¦ Does a step lead back? [avanzato]
+::: esercizio Inversa dell'iterazione di Grover ¦ Inverse of the Grover iteration [avanzato]
 Sia $G=RO$ un passo di ricerca. Trova il circuito che lo disfa. Poi spiega perché $G$ non è mai l'inverso di sé stesso, se la quota di soluzioni è diversa da $0$, da $\tfrac12$ e da $1$.
 @ Let $G=RO$ be a search step. Find the circuit that undoes it. Then explain why $G$ is never its own inverse, if the share of solutions differs from $0$, $\tfrac12$ and $1$.
 >>> soluzione
@@ -240,7 +240,7 @@ Sia $G=RO$ un passo di ricerca. Trova il circuito che lo disfa. Poi spiega perch
 :::
 
 # domande
-::: domanda Che cosa fa crescere la soluzione ¦ What makes the solution grow
+::: domanda Amplificazione tramite la media ¦ Amplification through the mean
 Dopo la scatola la soluzione ha ampiezza negativa. Perché il ribaltamento la fa salire?
 @ After the box the solution has a negative amplitude. Why does the flip raise it?
 (x) Perché è sotto la media, e finisce sopra di altrettanto. | Va in $2m+a_s$, più di prima.
@@ -250,7 +250,7 @@ Dopo la scatola la soluzione ha ampiezza negativa. Perché il ribaltamento la fa
 ( ) Perché il ribaltamento toglie tutti i segni. | Un'ampiezza sopra il doppio della media diventa negativa.
 @ Because the flip removes all the signs. | An amplitude above twice the average becomes negative.
 :::
-::: domanda Due qubit in più ¦ Two more qubits
+::: domanda Scala del costo con il numero di bit ¦ Scaling of the cost with the number of bits
 Un problema passa da $20$ a $22$ bit, con una sola soluzione. Come cambiano le domande?
 @ A problem goes from $20$ to $22$ bits, with a single solution. How do the questions change?
 ( ) Restano quasi uguali per la macchina quantistica. | Crescono come la radice di $N$.
@@ -260,7 +260,7 @@ Un problema passa da $20$ a $22$ bit, con una sola soluzione. Come cambiano le d
 (x) Quattro volte tante per l'ordinaria, due volte per la quantistica. | $N$ si moltiplica per quattro, $\sqrt N$ per due.
 @ Four times as many for the ordinary one, twice for the quantum one. | $N$ is multiplied by four, $\sqrt N$ by two.
 :::
-::: domanda Quale problema si presta ¦ Which problem is suitable
+::: domanda Problemi adatti alla ricerca quantistica ¦ Problems suited to quantum search
 Per quale compito la ricerca di Grover è adatta?
 @ For which task is Grover's search suitable?
 ( ) Trovare una parola in un libro di carta. | Il libro andrebbe prima copiato in una memoria quantistica.

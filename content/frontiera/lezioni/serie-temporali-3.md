@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanti posti sull'aereo
+::: problema Previsione dei passeggeri aerei
 Siamo alla fine del $1953$. Una compagnia aerea conosce il numero dei passeggeri internazionali di ogni mese degli ultimi cinque anni e deve decidere quanti voli programmare a gennaio. Un consulente propone un metodo molto elaborato, che riproduce i sessanta mesi passati quasi alla perfezione. Basta per fidarsi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La gara dei passeggeri
+::: previsione Confronto fra metodi di previsione
 I passeggeri crescono anno dopo anno e hanno un picco ogni estate. Si prevede un mese alla volta. Quale di questi metodi sbaglia di più?
 ( ) Ripetere l'ultimo mese.
 ( ) Ripetere lo stesso mese dell'anno prima.
@@ -76,7 +76,7 @@ $$\parte{m}{\pm1{,}96\,\sigma\sqrt{\tfrac{1-\varphi^{2h}}{1-\varphi^2}}}\qquad\p
 
 Una previsione senza fascia è metà di una risposta. La fascia calcolata suppone anche che il modello sia giusto e che il mondo resti com'è: quella vera è più larga.
 
-::: approfondimento Mille serie e una sorpresa
+::: approfondimento Competizioni di Makridakis
 Nel $1982$ Spyros Makridakis pubblicò i risultati di una gara: ventiquattro metodi di previsione messi alla prova su $1001$ serie vere, di economia, industria e popolazione, senza far vedere i valori finali. I metodi più raffinati non batterono quelli semplici, e il lisciamento esponenziale si comportò benissimo. Unire le previsioni di più metodi dava spesso risultati migliori di ognuno. Alcuni statistici si offesero. La gara è stata ripetuta più volte con decine di migliaia di serie; i metodi complessi hanno cominciato a vincere soltanto quando hanno potuto imparare da moltissime serie insieme. La regola di fondo è rimasta: prima si batte il metodo pigro, poi se ne parla.
 :::
 
@@ -90,7 +90,7 @@ Nel $1982$ Spyros Makridakis pubblicò i risultati di una gara: ventiquattro met
 
 ## Esempi svolti {#esempi}
 
-::: esempio Lisciare quattro valori
+::: esempio Lisciamento esponenziale di quattro valori
 I valori sono $10,12,11,13$. Con $\alpha=0{,}5$ e livello iniziale $10$, trovare le previsioni a un passo, i loro errori e la previsione finale.
 
 **I livelli.** Dopo $12$: $10+0{,}5\cdot 2=11$. Dopo $11$: $11$. Dopo $13$: $12$.
@@ -100,7 +100,7 @@ I valori sono $10,12,11,13$. Con $\alpha=0{,}5$ e livello iniziale $10$, trovare
 **Il confronto.** Il metodo ingenuo sbaglia di $2,1,2$: $1{,}67$. Il prossimo valore previsto è $12$, contro $13$.
 :::
 
-::: esempio Quanto lontano si può vedere
+::: esempio Orizzonte di previsione
 Una serie ha $\varphi=0{,}8$, media zero, $\sigma=1$, e oggi vale $4$. Dare previsione e fascia al $95\%$ dopo uno, due e dieci passi.
 
 **Un passo.** $3{,}2\pm 1{,}96$.
@@ -139,21 +139,21 @@ La prima colonna è l'errore medio, la seconda la previsione per gennaio $1954$.
 
 ## Gli errori tipici {#errori}
 
-::: errore Giudicare un metodo dai dati su cui è stato adattato
+::: errore Metodo valutato sui dati di adattamento
 Un polinomio di grado abbastanza alto passa per tutti i sessanta mesi e prevede per gennaio un numero assurdo. L'errore che conta è quello su dati che il metodo ignorava.
 :::
 
-::: errore Dare un numero solo
+::: errore Previsione priva di intervallo
 «A gennaio $224$ mila passeggeri.» Per decidere quanti aerei preparare serve sapere se il vero valore può essere $200$. Si danno sempre i due estremi.
 :::
 
-::: errore Prevedere lontano con una memoria corta
+::: errore Previsione oltre la memoria della serie
 Oltre poche volte la durata della memoria, ogni metodo onesto risponde con la media e la varietà abituale. Una previsione dettagliata a lungo termine descrive il modello, e poco il futuro.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Lisciare a mano [base]
+::: esercizio Livello e previsione [base]
 Valori $20,24,22,30$, livello iniziale $20$. Trova la previsione finale con $\alpha=0{,}25$ e con $\alpha=1$. Quale metodo è il secondo?
 >>> soluzione
 **Con $0{,}25$.** $20+1=21$; $21+0{,}25=21{,}25$; $21{,}25+2{,}19\approx 23{,}44$.
@@ -161,7 +161,7 @@ Valori $20,24,22,30$, livello iniziale $20$. Trova la previsione finale con $\al
 **Con $1$.** $30$: il metodo ingenuo.
 :::
 
-::: esercizio Un confronto onesto [base]
+::: esercizio Errore assoluto medio di due metodi [base]
 Per la serie $5,7,6,9,8$ calcola l'errore assoluto medio, dal secondo valore in poi, del metodo ingenuo e di quello che usa la media dei valori precedenti.
 >>> soluzione
 **Ingenuo.** $2,1,3,1$: media $1{,}75$.
@@ -171,7 +171,7 @@ Per la serie $5,7,6,9,8$ calcola l'errore assoluto medio, dal secondo valore in 
 **La lettura.** La media vince di poco. Con quattro prove la differenza vale quanto il lancio di una moneta.
 :::
 
-::: esercizio L'età dei dati [medio]
+::: esercizio Età media dei dati nel lisciamento [medio]
 Nel lisciamento il dato di $k$ passi fa pesa $\alpha(1-\alpha)^k$. Mostra che i pesi hanno somma uno e che l'età media dei dati è $\tfrac{1-\alpha}\alpha$. Quale $\alpha$ ha la stessa età media di una media mobile degli ultimi $N$ valori?
 >>> soluzione
 **La somma.** $\alpha\sum(1-\alpha)^k=\alpha\cdot\tfrac1\alpha=1$.
@@ -181,7 +181,7 @@ Nel lisciamento il dato di $k$ passi fa pesa $\alpha(1-\alpha)^k$. Mostra che i 
 **Il confronto.** La media mobile ha età $\tfrac{N-1}2$. Uguagliando, $\alpha=\tfrac2{N+1}$: con $N=9$, $\alpha=0{,}2$.
 :::
 
-::: esercizio Una passeggiata lunga un anno [medio]
+::: esercizio Intervallo per una passeggiata casuale [medio]
 Il prezzo di una merce si comporta come una passeggiata a caso con scosse giornaliere di deviazione $1\%$. Quanto è larga la fascia al $95\%$ dopo $4$, $25$ e $250$ giorni? Quale previsione si dà?
 >>> soluzione
 **Le fasce.** $\pm1{,}96\%\sqrt h$: $\pm3{,}9\%$, $\pm9{,}8\%$, $\pm31\%$.
@@ -189,7 +189,7 @@ Il prezzo di una merce si comporta come una passeggiata a caso con scosse giorna
 **La previsione.** Il prezzo di oggi, sempre. Di utile c'è soltanto la larghezza della fascia.
 :::
 
-::: esercizio Unire due previsioni [avanzato]
+::: esercizio Combinazione di previsioni [avanzato]
 Due metodi hanno errori con media zero, uguale varianza $v$ e correlazione $r$. Trova la varianza dell'errore della media delle due previsioni. Quando unire conviene? Che cosa accade con $r=0{,}5$?
 >>> soluzione
 **La varianza.** $\tfrac14(v+v+2rv)=\tfrac{1+r}2\,v$.
@@ -201,21 +201,21 @@ Due metodi hanno errori con media zero, uguale varianza $v$ e correlazione $r$. 
 
 ## Hai capito? {#domande}
 
-::: domanda Un consulente brillante
+::: domanda Errore di adattamento ed errore di previsione
 Un metodo riproduce i dati passati con errore medio $2$. Alla prova a origine mobile ha errore $19$, e il metodo ingenuo $15{,}5$. Che cosa si conclude?
 (x) Ha imparato il rumore del passato, e per prevedere conviene il metodo ingenuo. | L'errore basso sui dati visti è il segno che li ha imitati.
 ( ) È eccellente, e la prova è stata sfortunata. | Su decine di previsioni la fortuna si media.
 ( ) I due metodi si equivalgono. | L'errore è superiore di oltre il $20\%$.
 :::
 
-::: domanda Scegliere la prontezza
+::: domanda Parametro di lisciamento vicino a uno
 Su una serie il lisciamento con errore minore ha $\alpha=0{,}98$. Che cosa dice della serie?
 ( ) Che ha una stagione forte. | Il lisciamento semplice la ignora, qualunque sia $\alpha$.
 ( ) Che è rumore attorno a un livello fisso. | In quel caso vincerebbe un $\alpha$ molto piccolo.
 (x) Che vaga: quasi tutta l'informazione utile sta nell'ultimo valore. | Il metodo si riduce a quello ingenuo.
 :::
 
-::: domanda La fascia che si ferma
+::: domanda Ampiezza limite della fascia
 Per una serie stazionaria la fascia di previsione smette di allargarsi. Perché?
 (x) Perché le scosse vecchie si dimenticano mentre ne arrivano di nuove. | La fascia raggiunge la varietà abituale della serie.
 ( ) Perché dopo un po' la previsione diventa precisa. | È il contrario: la previsione ha smesso di sapere qualcosa di speciale.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A sheet that contradicts itself
+::: problema Redundancy and update anomalies
 A school office keeps the exams in a single sheet: id, name, course, room, grade. The physics room changes, and somebody corrects the row in front of them. The other two hundred stay as they were. A newly created course, still without exams, has no place. The only exam of a course is deleted, and with it the room disappears. The data were all right. What was wrong?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which columns are enough
+::: previsione Closure and keys
 We know that the id determines the name, the course determines the room, and id and course together determine the grade. Which group of columns is enough to identify a whole row?
 ( ) The id.
 ( ) Id and name.
@@ -79,7 +79,7 @@ $$\parte{s}{\text{id}\to\text{name}}\qquad\parte{c}{\text{course}\to\text{room}}
 
 Tables are usually born earlier, from a drawing of the **things** and their **relationships**. Students and courses are things, and each becomes a table. A "one to many" relationship, such as a department with its employees, becomes a column on the side of the many. A "many to many" relationship, such as students and courses, becomes a table of its own with the two keys, and it is there that the information about the relationship is written.
 
-::: approfondimento When the perfect shape costs something
+::: approfondimento Boyce-Codd form and lost dependencies
 A table says which teacher of which course each student follows. Every teacher gives one course only, hence "teacher $\to$ course". And a student has one teacher per course, hence "student, course $\to$ teacher". The first arrow violates the normal form. Splitting into (teacher, course) and (student, teacher) the repetitions disappear, and yet the **second** rule can no longer be checked in a single table: nothing prevents assigning two physics teachers to a student. There is a slightly more permissive form, the **third**, which tolerates arrows pointing at columns of some key: it can always be reached keeping every rule within a table. The choice between the two is between zero repetitions and zero cross checks.
 :::
 
@@ -93,7 +93,7 @@ Without the dependency the join can **invent** rows. With student, sport, langua
 
 ## Worked examples {#esempi}
 
-::: esempio Finding keys and flaws
+::: esempio Normalisation of a library
 A library notes: code of the book, title, publisher, city of the publisher, reader, date of the loan. The following hold: code $\to$ title, publisher; publisher $\to$ city; code, date $\to$ reader. Find the key and split.
 
 **The key.** Code and date: they give title and publisher, then the city, then the reader. No arrow reaches code or date, hence every key contains them: it is the only one.
@@ -103,7 +103,7 @@ A library notes: code of the book, title, publisher, city of the publisher, read
 **The splitting.** Publishers (publisher, city). Books (code, title, publisher). Loans (code, date, reader). Three different facts, three tables.
 :::
 
-::: esempio The rules entrusted to the machine
+::: esempio Constraints declared in the tables
 Declared keys become automatic checks. The three tables of the exams, with one right row and three wrong ones.
 :::
 
@@ -181,21 +181,21 @@ The last line is the case of the box above, with $S$ student, $C$ course, $I$ in
 
 ## Common mistakes {#errori}
 
-::: errore Reading the dependencies from the data at hand
+::: errore Dependencies inferred from present data
 In a list of ten people no surname is repeated, and one concludes that the surname determines the person. At the eleventh the program breaks. The dependencies are asked of whoever knows the subject; the data can only refute them.
 :::
 
-::: errore Putting a list in a box
+::: errore List in a single cell
 A column `courses` containing "physics, logic" prevents searching, counting and linking. A relationship with many elements wants a table of its own, with one row for each.
 :::
 
-::: errore Using as a key something that changes
+::: errore Key subject to change
 An e-mail address or a telephone number seem unique. When they change all the references must be corrected. A code without meaning stays valid for ever.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Calculating closures [base]
+::: esercizio Computation of closures and keys [base]
 With $A\to B$, $\;BC\to D$, $\;D\to E$, find $A^+$, $\;AC^+$ and all the keys of $ABCDE$.
 >>> soluzione
 **The closures.** $A^+=AB$. $\;AC^+=ACBDE$, everything.
@@ -203,7 +203,7 @@ With $A\to B$, $\;BC\to D$, $\;D\to E$, find $A^+$, $\;AC^+$ and all the keys of
 **The keys.** No arrow reaches $A$ or $C$: every key contains them, and together they are enough. The only one is $AC$.
 :::
 
-::: esercizio Recognising the repetition [base]
+::: esercizio Dependency causing a repetition [base]
 A table has postcode, city, street, number, inhabitant. With the rules postcode $\to$ city, and street, number, postcode $\to$ inhabitant, which fact is repeated? How is it split?
 >>> soluzione
 **The repetition.** The city is rewritten for every house with the same postcode: the arrow postcode $\to$ city starts from a part of the key.
@@ -211,7 +211,7 @@ A table has postcode, city, street, number, inhabitant. With the rules postcode 
 **The splitting.** (postcode, city) and (postcode, street, number, inhabitant).
 :::
 
-::: esercizio From the story to the tables [medio]
+::: esercizio Design of the tables of a cinema [medio]
 A cinema has halls with a number of seats, films with title and length, screenings of a film in a hall at a certain time, and tickets for a screening, each with a seat. Which tables, keys and references are needed? How is selling the same seat twice prevented?
 >>> soluzione
 **The tables.** Halls (**hall**, seats). Films (**film**, title, length). Screenings (**screening**, film, hall, time). Tickets (**screening, seat**, price).
@@ -221,7 +221,7 @@ A cinema has halls with a number of seats, films with title and length, screenin
 **The prohibition.** The key of the tickets is the pair screening and seat: a second sale is rejected. In the same way, hall and time together must be declared unique among the screenings.
 :::
 
-::: esercizio A split that lies [medio]
+::: esercizio Lossy decomposition [medio]
 The table (student, sport, language) contains (Ada, sailing, English) and (Ada, swimming, Greek). It is split into (student, sport) and (student, language). What do we get putting them together again? In which real situation would the split instead be correct?
 >>> soluzione
 **Putting together.** Four rows: sailing and swimming, each with English and Greek. Two are invented, and which were true is lost.
@@ -229,7 +229,7 @@ The table (student, sport, language) contains (Ada, sailing, English) and (Ada, 
 **When it is correct.** If sports and languages are **independent** facts, and the single row meant only "Ada practises this and studies that". Then the initial table should have contained all four combinations, and the split removes the repetition. If instead the row meant "Ada sails with an English coach", the two values must be kept together.
 :::
 
-::: esercizio Tables with two columns [avanzato]
+::: esercizio Normal form of binary tables [avanzato]
 Prove that every table with only two columns is in Boyce–Codd normal form, whatever the dependencies. Deduce that the splitting method always ends. Why then not split everything into two-column tables?
 >>> soluzione
 **Two columns.** Let them be $A$ and $B$. A non-trivial dependency is $A\to B$ or $B\to A$. If $A\to B$ holds, then $A^+=AB$ and $A$ is a superkey; the same for the other. An empty starting point would mean a constant column, a case treated separately. No arrow violates the rule.
@@ -241,21 +241,21 @@ Prove that every table with only two columns is in Boyce–Codd normal form, wha
 
 ## Did you get it? {#domande}
 
-::: domanda What a dependency is
+::: domanda Meaning of a functional dependency
 In a table course $\to$ room holds. What can be said?
 ( ) The course is a key of the table. | It is so only if it determines all the columns.
 (x) Two rows with the same course have the same room. | It is the definition, read on the rows.
 ( ) Every room hosts one course only. | It would be the opposite arrow.
 :::
 
-::: domanda The symptom
+::: domanda Signs of a table to be split
 Which signal indicates that a table should be split?
 (x) To correct one fact many rows must be modified. | That fact depends on something that is repeated in the table.
 ( ) It has many columns. | A hundred columns that all depend on the key are fine together.
 ( ) It has millions of rows. | Quantity concerns indexes and disks.
 :::
 
-::: domanda Many to many
+::: domanda Many-to-many relationship
 An actor plays in many films, a film has many actors. Where is the name of the character written?
 ( ) In the table of actors. | An actor has a different character for every film.
 (x) In a table with actor and film as references. | The character depends on the pair.

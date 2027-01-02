@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il caffè dimenticato ¦ The forgotten coffee
+::: problema Legge di raffreddamento di Newton ¦ Newton's law of cooling
 Un caffè esce a $90$ gradi in una stanza a $20$. Dopo cinque minuti è a $70$. Dopo dieci sarà a $50$? E quando arriverà a $40$, la temperatura a cui si beve volentieri? Nessuno conosce in anticipo la formula della temperatura. Si conosce soltanto una regola: più il caffè è caldo rispetto alla stanza, più in fretta si raffredda.
 @ A coffee comes out at $90$ degrees in a room at $20$. After five minutes it is at $70$. After ten will it be at $50$? And when will it reach $40$, the temperature at which it is pleasant to drink? Nobody knows the formula for the temperature in advance. Only a rule is known: the hotter the coffee compared with the room, the faster it cools.
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ In a river the water mixes and two leaves can meet. Under mild hypotheses two solutions of the same equation never touch, and the next lesson explains why.
 
 # esperimento
-::: previsione Partire troppo in alto ¦ Starting too high
+::: previsione Popolazione iniziale sopra l'equilibrio ¦ Initial population above equilibrium
 $y'=y(1-y)$ descrive una popolazione che cresce fino a riempire lo spazio disponibile, qui uguale a $1$. Che cosa succede se si parte da $1{,}5$?
 @ $y'=y(1-y)$ describes a population growing until it fills the available space, here equal to $1$. What happens if we start from $1.5$?
 ( ) continua a crescere
@@ -95,7 +95,7 @@ Le equazioni si scrivono traducendo una frase. Il metodo più sicuro è un bilan
 @ | mass times acceleration equals force | $m\,x''=F(x,x')$ |
 Dal disegno si può anche calcolare. Partendo da un punto si segue la pendenza per un tratto $h$, si rilegge la pendenza nel punto raggiunto, si prosegue: $y_{n+1}=y_n+h\,f(x_n,y_n)$. È il **metodo di Eulero**, e il laboratorio lo mostra spuntando «Passi di Eulero».
 @ From the drawing we can also calculate. Starting from a point we follow the slope for a stretch $h$, read the slope again at the point reached, and go on: $y_{n+1}=y_n+h\,f(x_n,y_n)$. It is **Euler's method**, and the laboratory shows it by ticking “Euler steps”.
-::: approfondimento Un anagramma per una scoperta ¦ An anagram for a discovery
+::: approfondimento Anagramma di Newton a Leibniz ¦ Newton's anagram to Leibniz
 Nel 1676 Newton scrisse a Leibniz una lunga lettera, in cui dichiarava di possedere un metodo potente senza svelarlo. Per garantirsi la priorità inserì un anagramma: una fila di lettere, `6accdae13eff7i3l…`, che riordinate danno una frase latina. Tradotta liberamente, dice che è utile risolvere equazioni che contengono quantità e i loro ritmi di variazione. Era il cuore della sua fisica: le leggi del moto fissano le derivate, e il moto dei pianeti si trova risolvendo. Tre secoli dopo le previsioni del tempo, le orbite delle sonde e i modelli di un'epidemia partono dalla stessa idea, con il calcolatore al posto della penna.
 @ In 1676 Newton wrote Leibniz a long letter, in which he declared that he possessed a powerful method without revealing it. To secure priority he inserted an anagram: a row of letters, `6accdae13eff7i3l…`, which rearranged give a Latin sentence. Freely translated, it says that it is useful to solve equations containing quantities and their rates of change. It was the heart of his physics: the laws of motion fix the derivatives, and the motion of the planets is found by solving. Three centuries later weather forecasts, the orbits of probes and the models of an epidemic start from the same idea, with the computer in place of the pen.
 :::
@@ -107,7 +107,7 @@ Nel 1676 Newton scrisse a Leibniz una lunga lettera, in cui dichiarava di possed
 @ **How fast.** With $u=y-\bar y$, the Taylor expansion gives $u'=f(\bar y+u)\approx f'(\bar y)\,u$. Near the equilibrium the deviation behaves like $e^{f'(\bar y)\,x}$: the derivative of $f$ is also the speed of return.
 
 # esempi
-::: esempio Quando bere il caffè ¦ When to drink the coffee
+::: esempio Tempo per una temperatura assegnata ¦ Time to reach a given temperature
 $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 @ $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 **La soluzione.** $T=20+70e^{-kt}$: si verifica derivando, $T'=-70ke^{-kt}=-k(T-20)$, e $T(0)=90$.
@@ -117,7 +117,7 @@ $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 **Le risposte.** Dopo dieci minuti è a $55{,}7$ gradi: nel secondo intervallo ha perso $14{,}3$ gradi, meno dei $20$ del primo. Arriva a $40$ quando $e^{-kt}=\tfrac27$, cioè dopo $18{,}6$ minuti.
 @ **The answers.** After ten minutes it is at $55.7$ degrees: in the second interval it has lost $14.3$ degrees, less than the $20$ of the first. It reaches $40$ when $e^{-kt}=\tfrac27$, that is after $18.6$ minutes.
 :::
-::: esempio Dal rubinetto all'equazione ¦ From the tap to the equation
+::: esempio Miscelazione in un serbatoio ¦ Mixing in a tank
 Un serbatoio contiene $100$ litri di acqua pura. Entrano $2$ litri al minuto con $30$ grammi di sale per litro, la miscela resta omogenea, e ne escono $2$ litri al minuto. Quanto sale c'è dopo molto tempo?
 @ A tank contains $100$ litres of pure water. $2$ litres per minute come in with $30$ grams of salt per litre, the mixture stays uniform, and $2$ litres per minute go out. How much salt is there after a long time?
 **Il bilancio.** Entrano $60$ grammi al minuto. Escono $2\cdot\tfrac Q{100}=\tfrac Q{50}$. Quindi $Q'=60-\tfrac Q{50}$.
@@ -154,21 +154,21 @@ Dimezzando il passo l'errore si dimezza: Eulero è un metodo di ordine $1$. La s
 @ Halving the step halves the error: Euler's is a method of order $1$. The estimate is always below, because every tangent ignores the fact that the cooling slows down.
 
 # errori
-::: errore Cercare un numero ¦ Looking for a number
+::: errore Soluzione intesa come numero ¦ Solution understood as a number
 La soluzione di $y'=2y$ è una funzione, $Ce^{2x}$. Mettere $y'=0$ e trovare $y=0$ dà soltanto l'equilibrio, una delle infinite soluzioni.
 @ The solution of $y'=2y$ is a function, $Ce^{2x}$. Setting $y'=0$ and finding $y=0$ gives only the equilibrium, one of infinitely many solutions.
 :::
-::: errore Trattare il ritmo come costante ¦ Treating the rate as constant
+::: errore Ritmo di variazione creduto costante ¦ Rate of change believed constant
 Il caffè perde $20$ gradi in cinque minuti, e con una proporzione sarebbe a $-10$ dopo venticinque. Il ritmo cambia insieme alla temperatura, e la proporzione vale soltanto per tempi brevissimi.
 @ The coffee loses $20$ degrees in five minutes, and by proportion it would be at $-10$ after twenty-five. The rate changes together with the temperature, and the proportion holds only for very short times.
 :::
-::: errore Dimenticare una condizione iniziale ¦ Forgetting an initial condition
+::: errore Condizione iniziale omessa ¦ Omitted initial condition
 Un'equazione da sola descrive una famiglia. Per un'equazione del secondo ordine servono due dati: di un sasso lanciato occorre sapere dove parte e con quale velocità.
 @ An equation alone describes a family. For a second order equation two data are needed: of a thrown stone we must know where it starts and with what velocity.
 :::
 
 # esercizi
-::: esercizio Verificare ¦ Checking [base]
+::: esercizio Verifica di una soluzione ¦ Verification of a solution [base]
 Verifica che $y=\tfrac1{1+Ce^{-x}}$ risolve $y'=y(1-y)$ e trova $C$ se $y(0)=\tfrac1{10}$.
 @ Check that $y=\tfrac1{1+Ce^{-x}}$ solves $y'=y(1-y)$ and find $C$ if $y(0)=\tfrac1{10}$.
 >>> soluzione
@@ -181,7 +181,7 @@ Verifica che $y=\tfrac1{1+Ce^{-x}}$ risolve $y'=y(1-y)$ e trova $C$ se $y(0)=\tf
 **La costante.** $1+C=10$, quindi $C=9$. È la curva di partenza del laboratorio.
 @ **The constant.** $1+C=10$, hence $C=9$. It is the starting curve of the laboratory.
 :::
-::: esercizio Equilibri e frecce ¦ Equilibria and arrows [base]
+::: esercizio Equilibri e stabilità ¦ Equilibria and stability [base]
 Trova gli equilibri di $y'=y^2-4$, di' quali sono stabili e descrivi che cosa fa chi parte da $1$ e chi parte da $3$.
 @ Find the equilibria of $y'=y^2-4$, say which are stable and describe what happens to those starting from $1$ and from $3$.
 >>> soluzione
@@ -191,7 +191,7 @@ Trova gli equilibri di $y'=y^2-4$, di' quali sono stabili e descrivi che cosa fa
 **Le due storie.** Da $1$ la pendenza è $-3$: si scende verso $-2$. Da $3$ è $5$, e la crescita accelera senza fine.
 @ **The two stories.** From $1$ the slope is $-3$: we go down towards $-2$. From $3$ it is $5$, and the growth accelerates without end.
 :::
-::: esercizio La velocità limite ¦ The limiting speed [medio]
+::: esercizio Velocità limite di un paracadutista ¦ Terminal velocity of a parachutist [medio]
 Un paracadutista di $80$ kg cade con resistenza dell'aria $c\,v^2$, $c=0{,}25$ kg/m. Scrivi l'equazione per $v$ e trova la velocità limite.
 @ A parachutist of $80$ kg falls with air resistance $c\,v^2$, $c=0.25$ kg/m. Write the equation for $v$ and find the limiting speed.
 >>> soluzione
@@ -204,7 +204,7 @@ Un paracadutista di $80$ kg cade con resistenza dell'aria $c\,v^2$, $c=0{,}25$ k
 **La stabilità.** Il secondo membro decresce per $v>0$: chi va più piano accelera, chi va più forte rallenta. Aprendo il paracadute $c$ aumenta, e l'equilibrio si sposta in basso.
 @ **The stability.** The right-hand side decreases for $v>0$: whoever goes slower accelerates, whoever goes faster slows down. Opening the parachute increases $c$, and the equilibrium moves down.
 :::
-::: esercizio Un passo a mano ¦ One step by hand [medio]
+::: esercizio Due passi del metodo di Eulero ¦ Two steps of Euler's method [medio]
 Per $y'=x-y$ con $y(0)=2$, fai due passi di Eulero con $h=0{,}5$ e confronta con la soluzione $y=x-1+3e^{-x}$ in $x=1$.
 @ For $y'=x-y$ with $y(0)=2$, take two Euler steps with $h=0.5$ and compare with the solution $y=x-1+3e^{-x}$ at $x=1$.
 >>> soluzione
@@ -217,7 +217,7 @@ Per $y'=x-y$ con $y(0)=2$, fai due passi di Eulero con $h=0{,}5$ e confronta con
 **Il confronto.** Il valore esatto è $3e^{-1}=1{,}104$. L'errore è $0{,}35$, grande: con passi così lunghi la pendenza iniziale viene usata troppo a lungo.
 @ **The comparison.** The exact value is $3e^{-1}=1.104$. The error is $0.35$, large: with such long steps the initial slope is used for too long.
 :::
-::: esercizio Pescare troppo ¦ Fishing too much [avanzato]
+::: esercizio Prelievo massimo sostenibile ¦ Maximum sustainable harvest [avanzato]
 Una popolazione di pesci segue $y'=y(1-y)-c$, dove $c$ è il prelievo. Studia gli equilibri al variare di $c$. Che cosa succede a $c=\tfrac14$?
 @ A fish population follows $y'=y(1-y)-c$, where $c$ is the harvest. Study the equilibria as $c$ varies. What happens at $c=\tfrac14$?
 >>> soluzione
@@ -232,7 +232,7 @@ Una popolazione di pesci segue $y'=y(1-y)-c$, dove $c$ è il prelievo. Studia gl
 :::
 
 # domande
-::: domanda Leggere un campo ¦ Reading a field
+::: domanda Campo di pendenze di un'equazione autonoma ¦ Slope field of an autonomous equation
 In un campo di pendenze tutti i trattini sulla stessa orizzontale sono paralleli. Che cosa si deduce?
 @ In a slope field all the segments on the same horizontal are parallel. What do we deduce?
 ( ) La pendenza dipende soltanto da $x$. | In quel caso sarebbero paralleli i trattini sulla stessa verticale.
@@ -242,7 +242,7 @@ In un campo di pendenze tutti i trattini sulla stessa orizzontale sono paralleli
 ( ) Le soluzioni sono rette. | La pendenza cambia salendo o scendendo, e la curva piega.
 @ The solutions are straight lines. | The slope changes going up or down, and the curve bends.
 :::
-::: domanda Il finale senza la formula ¦ The ending without the formula
+::: domanda Comportamento asintotico senza formula ¦ Asymptotic behaviour without a formula
 $y'=3-y$ con $y(0)=10$. Per $x\to\infty$ la soluzione tende a:
 @ $y'=3-y$ with $y(0)=10$. For $x\to\infty$ the solution tends to:
 ( ) $10$ | È il punto di partenza, dove la pendenza è $-7$.
@@ -252,7 +252,7 @@ $y'=3-y$ con $y(0)=10$. Per $x\to\infty$ la soluzione tende a:
 ( ) $0$ | In $0$ la pendenza è $3$: di lì si riparte salendo.
 @ $0$ | At $0$ the slope is $3$: from there we go up again.
 :::
-::: domanda Tradurre una frase ¦ Translating a sentence
+::: domanda Modello matematico di una diffusione ¦ Mathematical model of a diffusion
 «Una voce si diffonde in proporzione agli incontri fra chi la sa e chi la ignora.» Con $y$ la frazione di chi la sa:
 @ “A rumour spreads in proportion to the encounters between those who know it and those who do not.” With $y$ the fraction of those who know it:
 ( ) $y'=ky$ | Manca chi la ignora: quando tutti sanno, la diffusione deve fermarsi.

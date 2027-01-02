@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Fermo alle tre di notte
+::: problema Errore di tipo durante l'esecuzione
 Un programma controlla le prenotazioni di un albergo da undici mesi. Una notte si ferma: in un ramo mai percorso prima, qualcuno aveva sommato il **nome** di un cliente al numero delle notti. L'errore era lì dal primo giorno, scritto in chiaro. Per trovarlo si è dovuto aspettare che succedesse. Si poteva scoprirlo **senza eseguire** il programma?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La forma di «due volte»
+::: previsione Tipo della doppia applicazione
 $\lambda f\,x.\;f\,(f\,x)$ riceve una funzione e la applica due volte. Che cosa si può dire di $f$, guardando soltanto il termine?
 ( ) Che va da numeri a numeri.
 (x) Che la sua uscita ha la stessa forma del suo ingresso.
@@ -72,7 +72,7 @@ Per **dedurre** un tipo si dà un'incognita a ogni pezzo, si scrive un'equazione
 
 La seconda promessa ha un prezzo. Se ogni termine arriva, il [termine $Y$](unit:lambda-calcolo-tipi-e-correttezza-2) è senza tipo, e con lui la ricorsione libera. I linguaggi veri la aggiungono come ingrediente a parte, e rinunciano alla garanzia di arrivare.
 
-::: approfondimento Un programma è una dimostrazione
+::: approfondimento Corrispondenza di Curry e Howard
 Leggi $A\to B$ come «se $A$ allora $B$». La regola dell'applicazione diventa: da «se $A$ allora $B$» e da $A$ si deduce $B$, il ragionamento più antico della logica. La regola della funzione è: per dimostrare «se $A$ allora $B$» supponi $A$ e ricava $B$. Haskell Curry notò la somiglianza negli anni Trenta e William Howard la completò nel $1969$. Un tipo è una frase, e un programma di quel tipo è una sua dimostrazione. Su questa idea sono costruiti gli assistenti alla dimostrazione, come Coq (oggi Rocq) e Lean, in cui verificare un teorema vuol dire controllare un tipo. Nel $1978$ Robin Milner portò la deduzione dei tipi nei linguaggi di uso comune, con uno slogan rimasto famoso: i programmi ben tipati «non possono andare storti».
 :::
 
@@ -86,7 +86,7 @@ Leggi $A\to B$ come «se $A$ allora $B$». La regola dell'applicazione diventa: 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dedurre a mano il tipo di S
+::: esempio Inferenza del tipo di $S$
 $S=\lambda x\,y\,z.\;x\;z\;(y\;z)$.
 
 **Le incognite.** $z:a$. Poi $y$ riceve $z$: $y:a\to b$. Infine $x$ riceve $z$ e poi $y\;z:b$, quindi $x:a\to b\to c$.
@@ -171,21 +171,21 @@ I primi tre tipi sono i più generali possibili: ogni uso concreto si ottiene me
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che un programma ben tipato sia corretto
+::: errore Buona tipizzazione confusa con correttezza
 Somma e sottrazione hanno lo stesso tipo, $\text{Num}\to\text{Num}\to\text{Num}$. Il tipo esclude gli incastri impossibili; per sapere che il risultato è quello voluto serve una [dimostrazione](unit:lambda-calcolo-tipi-e-correttezza-4), o almeno qualche prova.
 :::
 
-::: errore Credere che un programma rifiutato sia sempre sbagliato
+::: errore Programmi innocui rifiutati
 `(1 if True else "ciao") + 2` darebbe sempre $3$, e viene rifiutato lo stesso. Il controllo guarda le forme e ignora quale ramo si percorre: per il teorema di Rice, un controllo che accetti **tutti** i programmi innocui è impossibile.
 :::
 
-::: errore Raggruppare le frecce a sinistra
+::: errore Frecce associate a sinistra
 $A\to B\to C$ riceve un $A$ e poi un $B$. $(A\to B)\to C$ riceve una **funzione**. La freccia si raggruppa a destra, l'applicazione a sinistra, e così vanno d'accordo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere e assegnare [base]
+::: esercizio Tipo più generale di tre termini [base]
 Trova il tipo più generale di: (a) $\lambda x\,y.\,x$; (b) $\lambda x\,y.\,y$; (c) $\lambda x.\,\text{succ}\,(\text{succ}\;x)$.
 >>> soluzione
 **(a)** $a\to b\to a$. **(b)** $a\to b\to b$.
@@ -193,7 +193,7 @@ Trova il tipo più generale di: (a) $\lambda x\,y.\,x$; (b) $\lambda x\,y.\,y$; 
 **(c)** $\text{succ}$ accetta e restituisce numeri: $\text{Num}\to\text{Num}$.
 :::
 
-::: esercizio Accettare o rifiutare [base]
+::: esercizio Termini tipizzabili e non tipizzabili [base]
 Quali hanno un tipo? (a) $\text{pari}\,(\text{pari}\;\text{zero})$; (b) $\lambda g.\,\text{succ}\,(g\;\text{vero})$; (c) $\lambda x.\;x\;(x\;\text{zero})$.
 >>> soluzione
 **(a)** Rifiutato: la parte interna è un Bool, e fuori serve un Num.
@@ -203,7 +203,7 @@ Quali hanno un tipo? (a) $\text{pari}\,(\text{pari}\;\text{zero})$; (b) $\lambda
 **(c)** Accettato. $x:\text{Num}\to a$, e il risultato rientra in $x$, quindi $a=\text{Num}$: $(\text{Num}\to\text{Num})\to\text{Num}$.
 :::
 
-::: esercizio Comporre [medio]
+::: esercizio Tipo della composizione [medio]
 Deduci il tipo di $\lambda f\,g\,x.\,f\,(g\,x)$ scrivendo le equazioni. Quale legge della logica esprime?
 >>> soluzione
 **Le equazioni.** Con $x:a$: $g:a\to b$, perché riceve $x$. $f$ riceve $g\,x:b$, quindi $f:b\to c$.
@@ -213,7 +213,7 @@ Deduci il tipo di $\lambda f\,g\,x.\,f\,(g\,x)$ scrivendo le equazioni. Quale le
 **La logica.** Se $b$ implica $c$ e $a$ implica $b$, allora $a$ implica $c$: la catena delle implicazioni.
 :::
 
-::: esercizio Una frase senza programma [medio]
+::: esercizio Tipo privo di termini [medio]
 Scrivi un termine di tipo $a\to(a\to b)\to b$. Poi spiega perché nessun termine ha tipo $a\to b$ con $a$ e $b$ qualunque.
 >>> soluzione
 **Il termine.** $\lambda x\,f.\;f\;x$.
@@ -223,7 +223,7 @@ Scrivi un termine di tipo $a\to(a\to b)\to b$. Poi spiega perché nessun termine
 **La lettura pratica.** Si riceve qualcosa di forma ignota e si deve produrre una forma del tutto diversa, senza ingredienti: niente nel termine può avere tipo $b$. La ricorsione senza fine, invece, lo permetterebbe: ecco perché nei sistemi per dimostrare teoremi è vietata.
 :::
 
-::: esercizio Contare i programmi di un tipo [avanzato]
+::: esercizio Abitanti di un tipo polimorfo [avanzato]
 Dimostra che le forme normali di tipo $a\to a\to a$, con $a$ qualunque e senza variabili libere, sono esattamente due. E quelle di tipo $(a\to a)\to a\to a$?
 >>> soluzione
 **La forma.** Una forma normale di tipo $a\to a\to a$ comincia con due lambda, $\lambda x\,y.\,t$, con $t:a$. (Una che si fermi a una lambda si completa: $\lambda x.\,s=\lambda x\,y.\,s\,y$.)
@@ -235,21 +235,21 @@ Dimostra che le forme normali di tipo $a\to a\to a$, con $a$ qualunque e senza v
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si è controllato
+::: domanda Garanzie di un sistema di tipi
 Un linguaggio con i tipi accetta il tuo programma. Che cosa è garantito?
 ( ) Che il risultato è quello che volevi. | Una somma al posto di una differenza passa il controllo.
 (x) Che nessuna funzione riceverà mai un argomento della forma sbagliata. | È la famiglia di guasti esclusa dai tipi.
 ( ) Che il programma è veloce. | Il tipo tace sui passi.
 :::
 
-::: domanda L'equazione impossibile
+::: domanda Tipo infinito nell'autoapplicazione
 Perché $\lambda x.\,x\;x$ è rifiutato?
 ( ) Perché usa $x$ due volte. | $\lambda x.\,\text{somma}\;x\;x$ la usa due volte e va bene.
 (x) Perché $x$ dovrebbe avere un tipo che contiene sé stesso. | $A=A\to B$ è senza soluzione.
 ( ) Perché ridotto gira per sempre. | È già in forma normale; gira quando lo si applica a sé stesso.
 :::
 
-::: domanda Tipi e frasi
+::: domanda Programmi e dimostrazioni
 Nella lettura logica dei tipi, che cosa corrisponde a un programma di tipo $A\to B$?
 (x) Una dimostrazione che da $A$ segue $B$. | Trasforma ogni prova di $A$ in una prova di $B$.
 ( ) La frase «$A$ è vera». | Il programma aspetta $A$ e non la fornisce.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una sala, troppe richieste
+::: problema Selezione di attività compatibili
 Una sala prove riceve venti richieste per sabato, ciascuna con un'ora di inizio e una di fine. Molte si sovrappongono. Il gestore vuole accontentare **più gruppi possibile**. Provare tutte le combinazioni significa esaminarne oltre un milione, e con quaranta richieste mille miliardi. Esiste una regola semplice, da applicare guardando una richiesta alla volta, che dia sempre il massimo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Monete antiche
+::: previsione Scelta golosa delle monete
 In un paese esistono monete da $1$, $10$ e $25$. Per dare $30$ di resto, il metodo goloso quante monete usa? E quante ne bastano?
 ( ) $3$, e sono il minimo.
 (x) $6$, e ne bastano $3$.
@@ -73,7 +73,7 @@ La tecnica dello **scambio** è il modo standard di dimostrare un goloso. Si pre
 
 **Per smentire un goloso** basta un caso. Conviene cercarlo piccolo, con due o tre oggetti in cui la scelta attraente ne blocca due decenti.
 
-::: approfondimento Quando la golosità è una virtù
+::: approfondimento Matroidi
 Nel $1935$ Hassler Whitney notò che le colonne indipendenti di una matrice e gli insiemi di lati senza cicli di un grafo obbediscono alle stesse regole, in particolare a una: se un insieme indipendente è più piccolo di un altro, si può sempre allungarlo prendendo qualcosa dall'altro. Chiamò **matroide** qualunque famiglia con questa proprietà. Molti anni dopo Richard Rado e Jack Edmonds scoprirono che è proprio la proprietà che rende giusto il metodo goloso: su un matroide, prendere ogni volta l'oggetto di maggior peso che resta ammissibile dà l'ottimo **per qualunque scelta dei pesi**, e se la proprietà manca esistono pesi che lo ingannano. È la ragione comune dietro l'albero di costo minimo di un grafo e la base più pesante di uno spazio. Gli impegni in una sala restano fuori da questa teoria, e si salvano con uno scambio fatto su misura.
 :::
 
@@ -85,7 +85,7 @@ Nel $1935$ Hassler Whitney notò che le colonne indipendenti di una matrice e gl
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quante sale servono
+::: esempio Numero minimo di sale
 Ora tutte le richieste vanno accettate, e si vuole il minor numero di sale. Impegni: $1$–$4$, $2$–$5$, $3$–$7$, $4$–$6$, $6$–$9$.
 
 **Il pavimento.** Alle $3{,}5$ ne sono in corso tre: servono almeno $3$ sale.
@@ -95,7 +95,7 @@ Ora tutte le richieste vanno accettate, e si vuole il minor numero di sale. Impe
 **Perché è ottimo.** Si apre la sala $s$ soltanto quando le altre $s-1$ sono occupate, cioè quando $s$ impegni sono in corso insieme. Qui la dimostrazione è un **limite dal basso** raggiunto.
 :::
 
-::: esempio Consegne con scadenza
+::: esempio Lavori con scadenza
 Un artigiano ha lavori lunghi $3,2,1$ giorni con scadenze ai giorni $6,3,4$. Uno alla volta. Vuole che il ritardo più grande sia il minore possibile.
 
 **La regola.** Prima chi scade prima: $2$ giorni (scade a $3$), $1$ (a $4$), $3$ (a $6$). Fini: $2,3,6$. Nessun ritardo.
@@ -155,21 +155,21 @@ La regola della durata indovina quasi sempre, e «quasi sempre» è proprio il p
 
 ## Gli errori tipici {#errori}
 
-::: errore Fidarsi degli esempi riusciti
+::: errore Correttezza dedotta da esempi
 Un goloso sbagliato di solito va bene nei casi facili. Serve una dimostrazione, oppure la caccia sistematica al controesempio confrontandolo con la forza bruta su casi piccoli.
 :::
 
-::: errore Cambiare il problema e tenere la regola
+::: errore Regola invariata per un problema pesato
 Se ogni impegno porta un guadagno diverso e si vuole il massimo incasso, «chi finisce prima» smette di funzionare: può preferire due prove da dieci euro a un concerto da mille. Servono i metodi della prossima lezione.
 :::
 
-::: errore Dimenticare di dire chi vince a pari merito
+::: errore Parità non specificate
 A volte l'ordine fra uguali è indifferente, a volte decide. Nella dimostrazione si controlla: qui due impegni con la stessa fine sono intercambiabili.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una giornata da riempire [base]
+::: esercizio Massimo numero di impegni in una giornata [base]
 Impegni: $A$ $9$–$11$, $B$ $10$–$12$, $C$ $11$–$13$, $D$ $12$–$15$, $E$ $13$–$14$, $F$ $14$–$16$. Applica la regola della fine.
 >>> soluzione
 **L'ordine.** $A$ (11), $B$ (12), $C$ (13), $E$ (14), $D$ (15), $F$ (16).
@@ -177,7 +177,7 @@ Impegni: $A$ $9$–$11$, $B$ $10$–$12$, $C$ $11$–$13$, $D$ $12$–$15$, $E$ 
 **Le scelte.** $A$; $B$ si sovrappone; $C$; $E$; $D$ si sovrappone; $F$. Quattro impegni, dalle $9$ alle $16$ senza buchi.
 :::
 
-::: esercizio Un sistema di monete infido [base]
+::: esercizio Sistema di monete non canonico [base]
 Con monete da $1$, $7$, $10$ quante ne usa il goloso per $14$? Qual è il minimo? Trova un altro importo sotto $30$ in cui sbaglia.
 >>> soluzione
 **Il goloso.** $10+1+1+1+1$: cinque.
@@ -185,7 +185,7 @@ Con monete da $1$, $7$, $10$ quante ne usa il goloso per $14$? Qual è il minimo
 **Il minimo.** $7+7$: due. Un altro caso è $15=7+7+1$, tre invece di sei; anche $16$, $24$, $25$, $26$.
 :::
 
-::: esercizio La fila allo sportello [medio]
+::: esercizio Ordine di servizio e attesa totale [medio]
 Quattro clienti richiedono $8,3,10,1$ minuti a un solo sportello. In che ordine conviene servirli perché l'attesa totale, dall'arrivo alla fine del proprio servizio, sia minima? Quanto vale? E nell'ordine dato? Dimostra la regola con uno scambio.
 >>> soluzione
 **La regola.** Prima i più brevi: $1,3,8,10$. Fini $1,4,12,22$: totale $39$.
@@ -195,7 +195,7 @@ Quattro clienti richiedono $8,3,10,1$ minuti a un solo sportello. In che ordine 
 **Lo scambio.** Se due clienti vicini hanno tempi $x>y$ in quest'ordine, scambiandoli il primo finisce $y$ minuti più tardi e il secondo $x$ minuti prima, e gli altri restano com'erano. Il totale cala di $x-y>0$. Un ordine diverso dal crescente ha sempre una coppia così. $\square$
 :::
 
-::: esercizio Uno zaino di sabbia [medio]
+::: esercizio Zaino frazionario [medio]
 Uno zaino porta $10$ kg. Ci sono sacchi di sabbia: oro $4$ kg per $400$, argento $6$ kg per $300$, rame $5$ kg per $200$ euro. Si può prendere anche una **parte** di un sacco. Qual è la scelta migliore? E con oggetti interi da $6$ kg per $300$ e due da $5$ kg per $200$?
 >>> soluzione
 **Al chilo.** Oro $100$, argento $50$, rame $40$. Si prende tutto l'oro, poi l'argento finché ci sta: $4+6=10$ kg, $700$ euro.
@@ -205,7 +205,7 @@ Uno zaino porta $10$ kg. Ci sono sacchi di sabbia: oro $4$ kg per $400$, argento
 **Con oggetti interi.** Il goloso al chilo prende quello da $6$ kg, $300$ euro, e poi è fermo. I due da $5$ kg ne danno $400$. Quando si può soltanto prendere o lasciare, serve altro.
 :::
 
-::: esercizio Perché l'euro funziona [avanzato]
+::: esercizio Ottimalità del sistema dell'euro [avanzato]
 Dimostra che con monete da $1$, $2$, $5$, $10$ il metodo goloso usa sempre il minimo numero di monete. Suggerimento: quante monete da $1$, $2$, $5$ può contenere un pagamento **ottimo**?
 >>> soluzione
 **I limiti.** In un pagamento ottimo c'è al più una moneta da $1$, perché due si cambiano con un $2$. Al più due da $2$: tre fanno $6=5+1$, una in meno. Due da $2$ e una da $1$ insieme fanno $5$: vietate. Al più una da $5$.
@@ -217,21 +217,21 @@ Dimostra che con monete da $1$, $2$, $5$, $10$ il metodo goloso usa sempre il mi
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa rende goloso un algoritmo
+::: domanda Definizione di algoritmo goloso
 Quale descrizione corrisponde a un metodo goloso?
 (x) Fa la scelta migliore del momento e la mantiene. | Senza ripensamenti: per questo è veloce.
 ( ) Divide il problema in due metà uguali. | È divide et impera.
 ( ) Prova tutte le possibilità e tiene la migliore. | È la forza bruta.
 :::
 
-::: domanda Come si dimostra
+::: domanda Significato dell'argomento dello scambio
 Che cosa mostra l'argomento dello scambio?
 (x) Che esiste una soluzione ottima con dentro la prima scelta golosa. | Poi si ripete sul problema rimasto.
 ( ) Che il goloso trova tutte le soluzioni ottime. | Ne trova una, e altre possono esistere.
 ( ) Che ogni soluzione è ottima. | Le due regole che perdono dicono il contrario.
 :::
 
-::: domanda Una regola sospetta
+::: domanda Regola golosa da verificare
 Qualcuno propone: «scegli l'impegno che si sovrappone a meno altri». Come lo valuti?
 ( ) È sbagliata, perché è lenta da calcolare. | La velocità è un'altra questione.
 ( ) È giusta, perché è la più prudente. | La prudenza è un'intuizione, e qui inganna.

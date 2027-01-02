@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due strade per lo stesso numero
+::: problema Costo di due algoritmi per il determinante
 Un programma calcola il determinante di una matrice $20\times 20$ sviluppandolo lungo la prima riga, come si impara nei primi esercizi. Un altro usa l'eliminazione. Il primo, su un calcolatore che esegue un miliardo di moltiplicazioni al secondo, impiegherebbe circa settantasette anni. Il secondo finisce in qualche milionesimo di secondo. Com'è possibile, se il risultato è lo stesso?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Per trovare un'inversa si affianca alla matrice l'identità e si eseguono le mosse sull'intera tabella. Quando a sinistra compare l'identità, a destra c'è l'inversa.
 
-::: previsione Che cosa resta a destra
+::: previsione Metodo di Gauss-Jordan
 La tabella di partenza è $(A\mid I)$ con $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$. Quale numero comparirà in basso a destra, alla fine?
 ( ) $\tfrac13$, l'inverso di $3$.
 (x) $2$
@@ -91,7 +91,7 @@ Se $\det A\neq 0$, la soluzione di $A\vect{x}=\vect{b}$ ha componenti $x_j=\dfra
 
 La regola di Cramer è elegante e lenta: chiede $n+1$ determinanti dove l'eliminazione risolve tutto con il lavoro di uno solo. Vale la pena di usarla con sistemi $2\times 2$, con coefficienti letterali, oppure quando interessa una sola incognita.
 
-::: approfondimento Quasi mai serve davvero l'inversa
+::: approfondimento Inversa esplicita e soluzione di sistemi
 Per risolvere $A\vect{x}=\vect{b}$ viene spontaneo calcolare $A^{-1}$ e poi moltiplicare. Con i numeri conviene evitarlo: trovare l'inversa costa circa tre volte l'eliminazione, e gli arrotondamenti si accumulano di più. I programmi di calcolo hanno per questo una funzione apposita, che risolve il sistema senza passare per l'inversa. L'inversa resta utile nei ragionamenti, e quando interessano proprio i suoi elementi, per esempio per sapere quanto cambia ogni incognita al variare di ogni termine noto.
 :::
 
@@ -107,7 +107,7 @@ dove $\vect{a}_k$ sta al posto $j$. Se $k\neq j$ la colonna $\vect{a}_k$ compare
 
 ## Esempi svolti {#esempi}
 
-::: esempio Lo stesso determinante in due modi
+::: esempio Determinante per sviluppo e per eliminazione
 Calcolare $\det A$ con $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 
 **Con lo sviluppo.** Lungo la prima riga, dove c'è uno zero: $2(3\cdot 5-(-1)\cdot 2)-0+1(1\cdot 2-3\cdot 4)=2\cdot 17-10=24$.
@@ -117,7 +117,7 @@ Calcolare $\det A$ con $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 **Il prodotto dei pivot.** $-(1\cdot(-6)\cdot 4)=24$. I due conti si confermano a vicenda.
 :::
 
-::: esempio Un'inversa tre per tre
+::: esempio Inversa di una matrice di ordine tre
 Invertire $A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&2\end{pmatrix}$ con il metodo di Gauss-Jordan.
 
 **La discesa.** Si parte da $(A\mid I)$. Con $R_3\leftarrow R_3-R_1$ e poi $R_3\leftarrow R_3+R_2$:
@@ -131,7 +131,7 @@ $$A^{-1}=\frac13\begin{pmatrix}2&-2&1\\1&2&-1\\-1&1&1\end{pmatrix}.$$
 **Il controllo.** Prima riga di $A$ per le tre colonne: $\tfrac13(2+1,\;-2+2,\;1-1)=(1,0,0)$. Le altre due righe tornano allo stesso modo. Il determinante è il prodotto dei pivot, $1\cdot 1\cdot 3=3$, e spiega il denominatore.
 :::
 
-::: esempio Una sola incognita, con lettere
+::: esempio Regola di Cramer con parametri
 Un partitore elettrico dà il sistema $(R_1+R_2)i_1-R_2i_2=E$, $-R_2i_1+(R_2+R_3)i_2=0$. Interessa soltanto la corrente $i_2$.
 
 **Il determinante.** $(R_1+R_2)(R_2+R_3)-R_2^2=R_1R_2+R_1R_3+R_2R_3$. È una somma di prodotti di resistenze, quindi è sempre positivo: il circuito ha una soluzione unica qualunque siano i valori.
@@ -191,21 +191,21 @@ for n in (3, 6, 8):
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la scacchiera dei segni
+::: errore Segni dei cofattori
 Nello sviluppo lungo la prima riga il secondo addendo ha il segno meno. Sommando i tre prodotti con segno più, per la matrice identica con le prime due righe scambiate si trova $1$ al posto di $-1$.
 :::
 
-::: errore Usare la regola di Sarrus oltre l'ordine tre
+::: errore Regola di Sarrus oltre l'ordine tre
 Lo schema con le diagonali, che si ripete copiando le prime due colonne, vale soltanto per le matrici $3\times 3$. Per una $4\times 4$ gli addendi sono $24$, e le diagonali ne danno $8$.
 :::
 
-::: errore Moltiplicare una riga senza tenerne conto
+::: errore Riga moltiplicata senza compensazione
 Per evitare le frazioni si scrive spesso $R_2\leftarrow 3R_2-R_1$. La mossa è lecita per risolvere un sistema, mentre il determinante si moltiplica per $3$, e alla fine bisogna dividere. La mossa neutra è $R_2\leftarrow R_2-kR_1$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Scegliere la riga giusta [base]
+::: esercizio Scelta della riga per lo sviluppo [base]
 Calcola $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 >>> soluzione
 **La scelta.** La seconda riga ha due zeri: resta un solo addendo.
@@ -215,7 +215,7 @@ Calcola $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 **Il conto.** $3\,(4\cdot 6-(-2)\cdot 1)=3\cdot 26=78$.
 :::
 
-::: esercizio Cramer in due incognite [base]
+::: esercizio Regola di Cramer in due incognite [base]
 Risolvi con la regola di Cramer $3x+2y=7$, $x-4y=-7$.
 >>> soluzione
 **Il denominatore.** $\det A=3\cdot(-4)-2\cdot 1=-14$.
@@ -225,7 +225,7 @@ Risolvi con la regola di Cramer $3x+2y=7$, $x-4y=-7$.
 **La soluzione.** $x=1$, $y=2$. Controllo: $3+4=7$ e $1-8=-7$.
 :::
 
-::: esercizio Un determinante quattro per quattro [medio]
+::: esercizio Determinante di ordine quattro [medio]
 Calcola $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ con l'eliminazione.
 >>> soluzione
 **Prima colonna.** $R_2\leftarrow R_2-2R_1$ dà $(0,0,1,-1)$, $R_4\leftarrow R_4-R_1$ dà $(0,0,1,3)$.
@@ -237,7 +237,7 @@ Calcola $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ con
 **Il risultato.** Pivot $1$, $1$, $1$, $4$ e uno scambio: $\det=-4$.
 :::
 
-::: esercizio Un'inversa con un parametro [medio]
+::: esercizio Inversa di una matrice con parametro [medio]
 Per quali $t$ la matrice $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ è invertibile? Scrivi l'inversa e spiega che cosa succede quando $t$ si avvicina a $1$.
 >>> soluzione
 **La condizione.** $\det A=1-t^2$, diverso da zero per $t\neq\pm 1$.
@@ -247,7 +247,7 @@ Per quali $t$ la matrice $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ è invertibile
 **Vicino a $1$.** Per $t=0{,}99$ il fattore davanti è circa $50$: un piccolo errore sui termini noti viene ingrandito. Il sistema è ancora risolubile, e si dice **mal condizionato**.
 :::
 
-::: esercizio Una matrice che cresce [avanzato]
+::: esercizio Determinante di una matrice tridiagonale [avanzato]
 Sia $D_n$ il determinante della matrice $n\times n$ con $2$ sulla diagonale, $-1$ subito sopra e subito sotto, $0$ altrove. Trova una relazione fra $D_n$, $D_{n-1}$, $D_{n-2}$ e calcola $D_n$.
 >>> soluzione
 **I primi valori.** $D_1=2$ e $D_2=4-1=3$.
@@ -261,21 +261,21 @@ Sia $D_n$ il determinante della matrice $n\times n$ con $2$ sulla diagonale, $-1
 
 ## Hai capito? {#domande}
 
-::: domanda Il metodo adatto
+::: domanda Scelta del metodo per matrici grandi
 Serve il determinante di una matrice $50\times 50$ di numeri decimali. Come conviene calcolarlo?
 ( ) Con lo sviluppo lungo la riga che ha più zeri. | Anche con qualche zero il numero di addendi resta enorme: $50!$ ha $65$ cifre.
 (x) Con l'eliminazione, moltiplicando i pivot. | Bastano circa $\tfrac13\cdot 50^3\approx 42\,000$ moltiplicazioni.
 ( ) Con la regola di Cramer. | Cramer serve per i sistemi e chiede a sua volta di calcolare determinanti.
 :::
 
-::: domanda Il conto degli scambi
+::: domanda Segno del determinante e scambi di righe
 Nell'eliminazione sono serviti tre scambi, e i pivot sono $2$, $-1$, $3$. Quanto vale il determinante?
 ( ) $-6$ | È il prodotto dei pivot. Tre scambi cambiano segno tre volte, quindi una volta in tutto.
 (x) $6$ | $(-1)^3\cdot 2\cdot(-1)\cdot 3=6$.
 ( ) $4$ | I pivot si moltiplicano; $4$ è la loro somma.
 :::
 
-::: domanda La tabella affiancata
+::: domanda Riduzione di una matrice singolare
 Riducendo $(A\mid I)$ a sinistra compare una riga di zeri. Che cosa significa?
 ( ) Che c'è stato un errore di calcolo. | Può succedere senza alcun errore: è il modo in cui il procedimento segnala un rango minore di $n$.
 ( ) Che l'inversa ha una riga di zeri. | Una matrice con una riga nulla ha determinante zero, e l'inversa di una matrice è sempre invertibile.

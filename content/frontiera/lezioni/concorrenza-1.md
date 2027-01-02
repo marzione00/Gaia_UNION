@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Le visite che mancano
+::: problema Aggiornamenti perduti di un contatore
 Un sito conta le visite con una variabile. Per reggere il traffico due parti del programma lavorano insieme, e ciascuna fa `visite = visite + 1` centomila volte. A fine prova il contatore dovrebbe dire $200\,000$. Dice $163\,482$. Si riprova: $171\,095$. La riga è giusta, nessuno ha cambiato niente, e il numero è diverso ogni volta. Dove sono finite le visite?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante alternanze contano giusto?
+::: previsione Numero di alternanze corrette
 Due fili eseguono ciascuno tre righe: leggi `x`, aggiungi uno alla copia, riscrivi `x`. Si parte da $0$, e il risultato giusto è $2$. Le righe dei due si possono alternare in $20$ modi. In quanti il risultato è $2$?
 ( ) In tutti, tranne qualche caso raro.
 ( ) In dieci, la metà.
@@ -69,7 +69,7 @@ Con due fili di tre azioni sono $\binom63=20$. Con due di trenta sono $\binom{60
 
 Un risultato si considera corretto se è uguale a quello di **qualche** esecuzione in fila, un filo tutto intero e poi l'altro. È lo stesso criterio delle [transazioni](unit:basi-di-dati-4).
 
-::: approfondimento Un allarme che tace
+::: approfondimento Interruzione elettrica del 2003
 Il $14$ agosto $2003$ un'interruzione di corrente lasciò al buio circa cinquanta milioni di persone fra gli Stati Uniti nordorientali e il Canada. Fra le cause ci fu un programma: nella sala di controllo di una compagnia dell'Ohio il sistema degli allarmi si era fermato da oltre un'ora, e gli operatori guardavano schermi che sembravano tranquilli. Dopo settimane di analisi si trovò una corsa fra parti del programma che scrivevano nella stessa struttura di dati nello stesso momento. Il sistema aveva funzionato per milioni di ore. La finestra di tempo in cui il guasto poteva accadere era di millesimi di secondo, e quel giorno gli allarmi erano molti più del solito.
 :::
 
@@ -85,7 +85,7 @@ Il $14$ agosto $2003$ un'interruzione di corrente lasciò al buio circa cinquant
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due prelievi da ottanta euro
+::: esempio Prelievi simultanei da un conto
 Un conto ha $100$ euro. Due sportelli chiedono insieme $80$ euro. Ciascuno legge il saldo, controlla che basti, consegna i soldi, scrive il saldo nuovo.
 
 **In fila.** Il primo legge $100$, consegna, scrive $20$. Il secondo legge $20$ e rifiuta. Usciti $80$, rimasti $20$.
@@ -136,21 +136,21 @@ Nella prima riga il conto giusto compare due volte su venti. Nella seconda, da $
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che una riga sia indivisibile
+::: errore Atomicità attribuita a una riga di codice
 `x += 1` è una riga di testo e più istruzioni. Che un linguaggio la esegua tutta intera può capitare, è un dettaglio dell'interprete che si ha in quel momento, e la versione successiva può cambiarlo.
 :::
 
-::: errore Fidarsi di mille prove riuscite
+::: errore Correttezza dedotta da molte prove
 Mille prove guardano mille alternanze, spesso sempre le stesse. Una corsa si esclude con un ragionamento sulle variabili comuni: chi le tocca, chi le scrive, che cosa mette in ordine le due cose.
 :::
 
-::: errore Aggiungere una pausa
+::: errore Pausa usata come rimedio
 Una pausa di un millisecondo rende l'incidente più raro, quindi più difficile da ritrovare. Il programma sbagliato resta sbagliato, con l'aggiunta della lentezza.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare le alternanze [base]
+::: esercizio Conteggio delle alternanze [base]
 In quanti modi si alternano: (a) due fili di due azioni; (b) un filo di quattro e uno di due; (c) tre fili di due azioni?
 >>> soluzione
 **(a)** $\binom42=6$. **(b)** $\binom62=15$.
@@ -158,7 +158,7 @@ In quanti modi si alternano: (a) due fili di due azioni; (b) un filo di quattro 
 **(c)** $6!/(2!)^3=720/8=90$.
 :::
 
-::: esercizio Sei casi soltanto [base]
+::: esercizio Esiti di due incrementi [base]
 Due fili eseguono ciascuno `leggi x` e poi `scrivi x + 1`, da $0$. Elenca le sei alternanze, scrivendo 1 e 2 per dire di chi è il turno, e di' quali danno $2$.
 >>> soluzione
 **L'elenco.** 1122, 1212, 1221, 2112, 2121, 2211.
@@ -166,7 +166,7 @@ Due fili eseguono ciascuno `leggi x` e poi `scrivi x + 1`, da $0$. Elenca le sei
 **I risultati.** Danno $2$ soltanto 1122 e 2211, in cui la seconda lettura viene dopo la prima scrittura. Nelle altre quattro le due letture precedono tutte e due le scritture, e il risultato è $1$.
 :::
 
-::: esercizio Trovare le corse [medio]
+::: esercizio Individuazione delle corse critiche [medio]
 Due fili lavorano su `v`, `w`, `s`. Il primo: `s = v + 1`, poi `t = w`. Il secondo: `w = v * 2`, poi `u = s`. Ogni nome diverso da `v`, `w`, `s` è privato. Su quali variabili c'è una corsa? E se il secondo filo partisse soltanto quando il primo ha finito?
 >>> soluzione
 **`v`** è letta da tutti e due e scritta da nessuno: niente corsa.
@@ -176,7 +176,7 @@ Due fili lavorano su `v`, `w`, `s`. Il primo: `s = v + 1`, poi `t = w`. Il secon
 **In fila.** «Il secondo parte quando il primo ha finito» mette in ordine ogni coppia di azioni. Le corse spariscono, e con loro il vantaggio di avere due fili.
 :::
 
-::: esercizio Uno somma, l'altro raddoppia [medio]
+::: esercizio Somma e raddoppio concorrenti [medio]
 Da $x=3$, un filo fa `a = x`, `a = a + 1`, `x = a`; l'altro `b = x`, `b = 2 * b`, `x = b`. Quali finali sono possibili? Quali sono accettabili? Dai un'alternanza per ciascuno dei valori sbagliati.
 >>> soluzione
 **In fila.** $8$ se prima si somma, $7$ se prima si raddoppia: accettabili tutti e due.
@@ -186,7 +186,7 @@ Da $x=3$, un filo fa `a = x`, `a = a + 1`, `x = a`; l'altro `b = x`, `b = 2 * b`
 **Due esempi.** 121212: tutti e due leggono $3$, e l'ultimo a scrivere è il secondo, $6$. 212121: l'ultimo è il primo, $4$.
 :::
 
-::: esercizio Due incrementi a testa [avanzato]
+::: esercizio Due incrementi per filo [avanzato]
 Due fili fanno ciascuno due incrementi, ognuno fatto di una lettura e di una scrittura, da $x=0$. (a) Quante alternanze ci sono? (b) Scrivi una che dia $2$, seguendo la dimostrazione. (c) Quante danno $4$? (d) Il risultato $1$ è impossibile: dove cade la dimostrazione se ogni filo fa un incremento solo?
 >>> soluzione
 **(a)** Quattro azioni a testa: $\binom84=70$.
@@ -200,21 +200,21 @@ Due fili fanno ciascuno due incrementi, ognuno fatto di una lettura e di una scr
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa serve per una corsa
+::: domanda Condizioni per una corsa critica
 Due fili leggono la stessa lista e nessuno la modifica. C'è una corsa?
 (x) No, perché manca una scrittura. | In qualunque ordine leggano, vedono la stessa cosa.
 ( ) Sì, perché la lista è in comune. | Dividere un dato fermo è innocuo.
 ( ) Dipende da quanto è lunga la lista. | La lunghezza cambia la durata, e il risultato resta lo stesso.
 :::
 
-::: domanda Un errore che va e viene
+::: domanda Errore intermittente
 Un programma con più fili sbaglia una volta su diecimila. Qual è la spiegazione più probabile?
 ( ) Un errore di arrotondamento. | Gli arrotondamenti si ripetono identici a ogni esecuzione.
 (x) Una corsa: poche alternanze danno il risultato sbagliato. | L'orario in cui si danno il cambio varia da un'esecuzione all'altra.
 ( ) Un difetto del processore. | Accade, ed è incomparabilmente più raro di un difetto del programma.
 :::
 
-::: domanda Controllare e poi agire
+::: domanda Controllo e azione non atomici
 Due clienti comprano insieme l'ultimo biglietto, e il programma controlla `if posti > 0` prima di vendere. Perché può venderne due?
 ( ) Perché `posti` diventa negativo. | È una conseguenza, e arriva dopo la vendita.
 (x) Perché fra il controllo e la vendita l'altro può infilarsi. | Tutti e due hanno visto un posto libero, ed era vero.

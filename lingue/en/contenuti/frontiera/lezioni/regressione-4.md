@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Six points and a conclusion
+::: problema Influence of a single point
 Five measurements lie almost in a row, with slope $1$. The sixth is far away, on the right, and lower than expected. With six points the slope falls to $0.13$ and the test declares it compatible with zero. One point out of six has deleted an evident law. How do we realise that it has happened?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Finding the culprit
+::: previsione Residuals masked by an influential point
 In the six points of the problem we look at the list of residuals. That of the sixth point, which ruined the line, will be
 ( ) by far the largest.
 (x) average: smaller than those of two innocent points.
@@ -80,7 +80,7 @@ $$e=y-\hat y\qquad\parte{o}{\operatorname{Var}(e_i)\approx\sigma^2}\quad\parte{c
 | nearby residuals that resemble each other | the standard errors, too small | take [time](unit:serie-temporali-1) into account |
 | heavy tails | the intervals with few data | resample, or robust estimators |
 
-::: approfondimento The night before the launch
+::: approfondimento Data before the Challenger launch
 On $27$ January $1986$ the engineers who had built the rockets of the Shuttle Challenger asked for the launch to be postponed: a temperature close to zero was forecast, and they feared for the rubber seals. They showed a list of the flights in which the seals had been damaged, and in that list the temperature seemed irrelevant: damage at $12$ degrees and damage at $24$. The flights without damage were missing from the chart, judged to carry no information. The commission of inquiry put them back in their place. Below about $18$ degrees all four flights had suffered damage; above, three out of about twenty. The launch took place at about $2$ degrees, far outside the data, and the Shuttle broke up after $73$ seconds. The data for doubting existed, chosen in the wrong way.
 :::
 
@@ -94,7 +94,7 @@ On $27$ January $1986$ the engineers who had built the rockets of the Shuttle Ch
 
 ## Worked examples {#esempi}
 
-::: esempio A beautiful R² and a wrong shape
+::: esempio Residuals of a curved model
 Eight points have $x=1,\dots,8$ and $y=1.5;\ 3;\ 5.5;\ 9;\ 13.5;\ 19;\ 25.5;\ 33$. The line is $-6.5+4.5x$ with $R^2=0.95$. Is it all right?
 
 **The residuals.** $3.5;\ 0.5;\ -1.5;\ -2.5;\ -2.5;\ -1.5;\ 0.5;\ 3.5$: a perfect arc.
@@ -104,7 +104,7 @@ Eight points have $x=1,\dots,8$ and $y=1.5;\ 3;\ 5.5;\ 9;\ 13.5;\ 19;\ 25.5;\ 33
 **The damage.** At $x=12$ the line predicts $47.5$ and the true law gives $73$. The $5\%$ of variance left outside contained all the shape.
 :::
 
-::: esempio What to do with a far point
+::: esempio Handling of an influential point
 An analysis has an observation with $D=3$. Which ways are honest?
 
 **Going back to the source.** A transcription error is corrected; a faulty instrument is excluded, saying so.
@@ -151,21 +151,21 @@ The columns are $x$, the leverage, the residual, the error without that datum ac
 
 ## Common mistakes {#errori}
 
-::: errore Looking for influential points among the large residuals
+::: errore Influence sought among the large residuals
 A very influential point hides its own residual. We look at the leverage and Cook's distance, or at the residuals with the datum removed.
 :::
 
-::: errore Trusting R²
+::: errore Reliance on $R^2$ alone
 $R^2=0.95$ lives together with a wrong shape, and $R^2=0.10$ with a correct model in a noisy world. The chart of the residuals distinguishes the two cases at a glance.
 :::
 
-::: errore Seeing shapes in ten points
+::: errore Apparent structures in few residuals
 With few residuals the eye finds arcs and fans everywhere. Before changing the model it is best to look at a few clouds simulated with true noise, to know how strange one's own is.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading three clouds [base]
+::: esercizio Interpretation of three residual plots [base]
 What does each of these charts of residuals suggest? (a) Negative on the left, positive in the middle, negative on the right. (b) Between $-1$ and $1$ for small predictions, between $-20$ and $20$ for large ones. (c) One residual of $9$, the others between $-1$ and $1$.
 >>> soluzione
 **(a)** A downward curvature: add $x^2$ or transform.
@@ -175,7 +175,7 @@ What does each of these charts of residuals suggest? (a) Negative on the left, p
 **(c)** An observation to be checked at the source. If its leverage is small the slope is safe, while $s$ turns out inflated.
 :::
 
-::: esercizio Four leverages [base]
+::: esercizio Computation of the leverages [base]
 For $x=0,1,2,9$ calculate the leverages of a line and check that the sum is $2$.
 >>> soluzione
 **The basis.** $\bar x=3$, deviations $-3,-2,-1,6$, $S_{xx}=50$.
@@ -185,7 +185,7 @@ For $x=0,1,2,9$ calculate the leverages of a line and check that the sum is $2$.
 **The sum.** $2.00$. The fourth point decides almost alone: the line passes at a thirtieth of the distance that would separate it from the line without it.
 :::
 
-::: esercizio Good leverage and bad leverage [medio]
+::: esercizio High leverage and low influence [medio]
 In the six points, put the sixth at $12.9$, where the line of the other five, $1.05+0.99x$, would like it. By how much does the error of the slope improve compared with the five points alone, for the same $\sigma$? Use $S_{xx}=10$ and $S_{xx}=77.5$.
 >>> soluzione
 **The ratio.** $\sqrt{\tfrac{77.5}{10}}\approx 2.8$: the error becomes almost three times smaller.
@@ -193,7 +193,7 @@ In the six points, put the sixth at $12.9$, where the line of the other five, $1
 **The reading.** The leverage is the same as before, $0.89$. In agreement with the others it is a gift, in disagreement an alarm.
 :::
 
-::: esercizio Predicting by removing [medio]
+::: esercizio Cross-validation residuals [medio]
 A model with $p=2$ and $n=5$ has residuals $1,-2,0,2,-1$ and leverages $0.6;\ 0.3;\ 0.2;\ 0.3;\ 0.6$. Calculate the sum of the squares of the residuals and that of the errors with the datum removed. What does the comparison say?
 >>> soluzione
 **The residuals.** $1+4+0+4+1=10$.
@@ -203,7 +203,7 @@ A model with $p=2$ and $n=5$ has residuals $1,-2,0,2,-1$ and leverages $0.6;\ 0.
 **The comparison.** On new data the model is wrong by much more than the residuals say: with five points and two coefficients every datum helps to predict itself.
 :::
 
-::: esercizio When the spread grows [avanzato]
+::: esercizio Transformation for increasing variance [avanzato]
 The standard deviation of $y$ is proportional to the mean: $\sigma_y=c\,\mu$. Using $g(y)\approx g(\mu)+g'(\mu)(y-\mu)$ find a transformation $g$ that makes the spread constant. And if $\sigma_y=c\sqrt\mu$, as for Poisson counts?
 >>> soluzione
 **The rule.** The standard deviation of $g(y)$ is about $|g'(\mu)|\,\sigma_y$.
@@ -215,21 +215,21 @@ The standard deviation of $y$ is proportional to the mean: $\sigma_y=c\,\mu$. Us
 
 ## Did you get it? {#domande}
 
-::: domanda The smallest residual
+::: domanda Zero residual of an isolated point
 A point far from all the others has a residual of almost zero. What do you deduce?
 (x) Nothing yet: the prediction made without it must be calculated. | The residual alone confuses agreement and bullying.
 ( ) That it confirms the model. | It may have bent it to itself.
 ( ) That it can be removed without consequences. | With great leverage removing it may change everything.
 :::
 
-::: domanda The right chart
+::: domanda Check of a model with high $R^2$
 A model has $R^2=0.98$. Which check can still refute it?
 ( ) None: a value this high is enough. | The example of the parabola had $0.95$ with the wrong shape.
 (x) The chart of the residuals against the predictions. | A recognisable shape indicates a different law, however small it is.
 ( ) A $p$ smaller than $0.001$ on the slope. | It would only say that the slope is different from zero.
 :::
 
-::: domanda The flights without damage
+::: domanda Omitted cases without events
 Why, in the case of the Challenger, was it important to show the flights that went well too?
 (x) Because almost all were at high temperatures: the link lies in the comparison between damage and absence of damage. | By choosing the data according to the result the link disappears.
 ( ) To prove that the seals usually held. | It was known, and left the question about the cold open.

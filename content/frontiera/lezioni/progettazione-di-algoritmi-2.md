@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il correttore e le parole simili
+::: problema Distanza di modifica fra parole
 Scrivi «gelatto» e il telefono propone «gelato». Per farlo misura **quanto** le due parole si somigliano: il minimo numero di lettere da aggiungere, togliere o cambiare per passare dall'una all'altra. Fra due parole di dieci lettere i modi di trasformare la prima nella seconda sono più di otto milioni, e fra due pagine un numero con migliaia di cifre. Il telefono risponde per ogni parola del vocabolario in un istante. Come fa a trovare il migliore senza provarli?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due oggetti o tre
+::: previsione Zaino con oggetti interi
 Uno zaino porta $8$ kg. Oggetti: tenda $4$ kg, valore $10$; fornello $3$ kg, $7$; corda $5$ kg, $11$; libro $2$ kg, $3$. Quale scelta vale di più?
 ( ) Tenda e fornello.
 (x) Corda e fornello.
@@ -80,7 +80,7 @@ con il secondo termine soltanto se $p_i\le c$, e $V(0,c)=0$.
 
 Le caselle sono $(n+1)(C+1)$. **Attenzione al parametro $C$**: è un numero, e scriverlo richiede soltanto $\log_{10}C$ cifre. Aggiungere una cifra alla capienza moltiplica il lavoro per dieci. Con pesi piccoli il metodo è ottimo; con pesi di venti cifre è inutilizzabile.
 
-::: approfondimento Un nome scelto per un ministro
+::: approfondimento Origine del nome programmazione dinamica
 Negli anni Cinquanta Richard Bellman studiava decisioni in più passi per un centro di ricerca militare. Il responsabile della Difesa, ha raccontato, provava una paura e un odio patologici per la parola «ricerca», e a maggior ragione per la parola «matematica». Gli serviva un nome che nessuno potesse contestare. «Programmazione» voleva dire pianificazione, e suonava pratico. «Dinamica» aveva un senso fisico preciso, e aveva scoperto che è impossibile usarla in modo spregiativo. Così nacque un termine che da allora confonde gli studenti: con la scrittura di programmi c'entra poco. Vladimir Levenshtein definì la distanza fra parole nel $1965$, pensando agli errori di trasmissione, e la stessa tabella dal $1970$ confronta sequenze di proteine e di DNA.
 :::
 
@@ -94,7 +94,7 @@ Tolta l'ultima colonna resta un affiancamento di due parole più corte, e deve e
 
 ## Esempi svolti {#esempi}
 
-::: esempio Da gatto a gelato, a mano
+::: esempio Tabella delle distanze fra due parole
 Riempi la tabella per $x=$ «gatto» e $y=$ «gelato» e trova le modifiche.
 
 **La tabella.** Righe g, a, t, t, o; colonne g, e, l, a, t, o.
@@ -113,7 +113,7 @@ Riempi la tabella per $x=$ «gatto» e $y=$ «gelato» e trova le modifiche.
 **La risposta.** In basso a destra c'è $3$. Risalendo: si aggiungono «e» e «l», si toglie una «t».
 :::
 
-::: esempio Lo zaino, riga per riga
+::: esempio Tabella dello zaino
 Oggetti: tenda $(4,10)$, fornello $(3,7)$, corda $(5,11)$, con capienza $8$. Riempi le righe e risali.
 
 | capienza | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
@@ -181,21 +181,21 @@ Le parole giuste arrivano per prime, e lo zaino elenca anche che cosa portare. I
 
 ## Gli errori tipici {#errori}
 
-::: errore Sottoproblemi che dimenticano qualcosa
+::: errore Stato incompleto di un sottoproblema
 «Il miglior valore con i primi $i$ oggetti», senza dire quanto spazio resta, impedisce di scrivere la ricorrenza. Se una casella non sa ciò che serve per decidere, si aggiunge un parametro.
 :::
 
-::: errore Tenere una tabella dove basta una riga
+::: errore Tabella intera al posto di due righe
 Se serve soltanto il valore finale, due righe bastano: quella corrente e la precedente. Con parole di un milione di lettere è la differenza fra qualche megabyte e mille miliardi di caselle. Per ricostruire le scelte la tabella intera serve, oppure un metodo più furbo.
 :::
 
-::: errore Usarla quando i sottoproblemi sono tutti diversi
+::: errore Tabella senza sottoproblemi ripetuti
 Nell'ordinamento per fusione nessun pezzo si ripete: conservare i risultati occupa memoria e fa risparmiare zero. Il guadagno viene dalle **ripetizioni**.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre vicine [base]
+::: esercizio Aggiornamento di una casella [base]
 Una casella ha sopra $4$, a sinistra $3$, in diagonale $3$. Quanto vale se le lettere sono uguali? E se sono diverse? Quali modifiche racconta, nei due casi?
 >>> soluzione
 **Uguali.** $\min(5,4,3)=3$: si passa in diagonale, gratis.
@@ -203,7 +203,7 @@ Una casella ha sopra $4$, a sinistra $3$, in diagonale $3$. Quanto vale se le le
 **Diverse.** $\min(5,4,4)=4$: a pari merito, cambiare la lettera oppure aggiungerne una. Le trasformazioni ottime possono essere più d'una.
 :::
 
-::: esercizio Mai due vicine [base]
+::: esercizio Somma massima senza elementi adiacenti [base]
 In una fila di vasi con valori $5,1,2,9,4$ se ne scelgono alcuni, mai due vicini, per il valore massimo. Scrivi la ricorrenza per $M(i)$, il meglio con i primi $i$, e calcola.
 >>> soluzione
 **La ricorrenza.** L'ultimo si lascia o si prende: $M(i)=\max\{M(i-1),\,M(i-2)+x_i\}$, con $M(0)=0$, $M(1)=x_1$.
@@ -211,7 +211,7 @@ In una fila di vasi con valori $5,1,2,9,4$ se ne scelgono alcuni, mai due vicini
 **I valori.** $5$; $\max(5,1)=5$; $\max(5,7)=7$; $\max(7,14)=14$; $\max(14,11)=14$. Si prendono $5$ e $9$.
 :::
 
-::: esercizio La salita più lunga [medio]
+::: esercizio Sottosequenza crescente più lunga [medio]
 Nella fila $3,1,4,1,5,9,2,6$ si cancellano dei numeri perché i rimasti crescano strettamente. Quanti ne possono restare al massimo? Definisci $L(i)$, la salita più lunga che **finisce** in $x_i$, scrivi la ricorrenza e calcola. Quanto costa?
 >>> soluzione
 **La ricorrenza.** $L(i)=1+\max\{L(j):j<i,\ x_j<x_i\}$, con massimo $0$ se nessun $j$ va bene.
@@ -221,7 +221,7 @@ Nella fila $3,1,4,1,5,9,2,6$ si cancellano dei numeri perché i rimasti crescano
 **Il costo.** $n$ caselle, ognuna guarda le precedenti: $\Theta(n^2)$. La parola «finisce» nella definizione è ciò che rende possibile la ricorrenza.
 :::
 
-::: esercizio Una riga sola [medio]
+::: esercizio Zaino con una sola riga [medio]
 Lo zaino si può risolvere con una riga $V[0..C]$, aggiornata per ogni oggetto. Perché la capienza va percorsa **dall'alto in basso**? Prova con un solo oggetto da $3$ kg, valore $7$, capienza $6$, nei due versi. Che cosa risolve il verso «sbagliato»?
 >>> soluzione
 **Dall'alto.** $V[6]=\max(0,V[3]+7)=7$, con $V[3]$ ancora $0$. Poi $V[5]=V[4]=V[3]=7$. L'oggetto è usato una volta.
@@ -231,7 +231,7 @@ Lo zaino si può risolvere con una riga $V[0..C]$, aggiornata per ogni oggetto. 
 **Che cosa risolve.** Lo zaino con **copie illimitate** di ogni oggetto, lo stesso problema delle monete. La direzione decide se la casella letta appartiene alla riga vecchia o alla nuova.
 :::
 
-::: esercizio Il concerto e le prove [avanzato]
+::: esercizio Selezione di attività pesate [avanzato]
 Ora ogni impegno ha un guadagno, e si vuole il massimo totale. In ordine di fine: $1$–$4$ vale $5$; $3$–$5$, $1$; $0$–$6$, $8$; $4$–$7$, $4$; $3$–$8$, $6$; $5$–$9$, $3$; $6$–$10$, $2$; $8$–$11$, $4$. Trova la ricorrenza e la soluzione. Quanto costa per $n$ impegni?
 >>> soluzione
 **La ricorrenza.** Sia $q(k)$ l'ultimo impegno che finisce entro l'inizio del $k$-esimo. $G(k)=\max\{G(k-1),\,v_k+G(q(k))\}$.
@@ -245,21 +245,21 @@ Ora ogni impegno ha un guadagno, e si vuole il massimo totale. In ordine di fine
 
 ## Hai capito? {#domande}
 
-::: domanda Quando conviene
+::: domanda Condizione per la programmazione dinamica
 Che cosa rende utile una tabella di sottoproblemi?
 ( ) Il problema ha una sola soluzione. | Può averne molte, e se ne trova una ottima.
 (x) Gli stessi sottoproblemi compaiono molte volte. | Si calcolano una volta, e poi si leggono.
 ( ) I sottoproblemi sono tutti diversi. | Allora ricordarli è inutile.
 :::
 
-::: domanda Una cifra in più
+::: domanda Costo pseudopolinomiale
 Nello zaino la capienza passa da $1000$ a $10\,000$. Che cosa succede al lavoro della tabella?
 ( ) Aumenta di una cifra, quindi di poco. | Una cifra in più nel dato vale dieci volte le colonne.
 ( ) Resta uguale: gli oggetti sono gli stessi. | Le colonne sono tante quante i chili.
 (x) Si moltiplica per dieci. | Le caselle sono $(n+1)(C+1)$.
 :::
 
-::: domanda Pezzi ottimi
+::: domanda Principio di ottimalità
 Che cosa dice il principio di ottimalità?
 (x) Che ogni pezzo di una soluzione ottima è ottimo per il suo sottoproblema. | Altrimenti lo si sostituirebbe, migliorando il tutto.
 ( ) Che la scelta migliore del momento è sempre giusta. | È la speranza dei golosi, e a volte è vana.

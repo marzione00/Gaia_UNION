@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'autobus delle quattro virgola zero ¦ The bus at four point zero
+::: problema Attesa uniforme a una fermata ¦ Uniform waiting time at a stop
 Un autobus passa ogni dieci minuti esatti. Arrivi alla fermata senza guardare l'orologio. Quanto è probabile che l'attesa sia di quattro minuti? Quattro minuti precisi, fino all'ultimo decimale?
 @ A bus passes exactly every ten minutes. You reach the stop without looking at the clock. How likely is it that the wait is four minutes? Four minutes precisely, to the last decimal?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The thickness of a wire has a limit, the density can exceed one, ten, a thousand. What is limited is the area.
 
 # esperimento
-::: previsione Fra tre e cinque minuti ¦ Between three and five minutes
+::: previsione Probabilità di un intervallo ¦ Probability of an interval
 Autobus ogni dieci minuti, arrivo a caso. Quanto è probabile un'attesa fra tre e cinque minuti? E una di quattro minuti esatti?
 @ A bus every ten minutes, random arrival. How likely is a wait between three and five minutes? And one of exactly four minutes?
 (x) $20\%$ e zero.
@@ -86,7 +86,7 @@ La **legge uniforme** su $[a,b]$ ha densità $\tfrac1{b-a}$, media $\tfrac{a+b}2
 @ The **uniform distribution** on $[a,b]$ has density $\tfrac1{b-a}$, mean $\tfrac{a+b}2$ and variance $\tfrac{(b-a)^2}{12}$. The bus has a mean wait of five minutes and a standard deviation of $\tfrac{10}{\sqrt{12}}\approx 2.9$.
 Per scegliere una densità si parte da ciò che si sa. Se conta soltanto l'intervallo dei valori, l'uniforme è la scelta più prudente. Se si hanno molti dati, un istogramma con colonne di area uno ne mostra la forma, e la curva si adatta alle colonne.
 @ To choose a density we start from what we know. If only the range of the values is known, the uniform is the most cautious choice. If there are many data, a histogram with columns of total area one shows its shape, and the curve is fitted to the columns.
-::: approfondimento Probabilità zero e impossibile ¦ Zero probability and impossible
+::: approfondimento Eventi di probabilità nulla ¦ Events of zero probability
 Ogni attesa precisa ha probabilità zero, e una di esse accadrà. «Probabilità zero» vuol dire quindi qualcosa di più debole di «impossibile»: indica un insieme così sottile da non pesare. Accade anche in geometria, dove un segmento ha area zero e contiene infiniti punti. Nella pratica il paradosso svanisce, perché ogni strumento ha una risoluzione. Un cronometro che segna $4{,}00$ dichiara un intervallo largo un centesimo, e quell'intervallo ha probabilità positiva. La densità serve proprio a questo: sapere quanto pesa un intervallo prima di aver deciso la risoluzione dello strumento.
 @ Every precise wait has probability zero, and one of them will happen. “Probability zero” therefore means something weaker than “impossible”: it indicates a set so thin as to weigh nothing. The same happens in geometry, where a segment has zero area and contains infinitely many points. In practice the paradox vanishes, because every instrument has a resolution. A stopwatch that shows $4.00$ declares an interval one hundredth wide, and that interval has positive probability. This is exactly what the density is for: knowing how much an interval weighs before having decided the resolution of the instrument.
 :::
@@ -100,7 +100,7 @@ Ogni attesa precisa ha probabilità zero, e una di esse accadrà. «Probabilità
 @ **The uniform.** With $m=\tfrac{a+b}2$ and $\ell=b-a$, moving the origin to $m$ the mean is zero by symmetry and the variance equals $\tfrac1\ell\int_{-\ell/2}^{\ell/2}u^2\,du=\tfrac1\ell\cdot\tfrac23\cdot\tfrac{\ell^3}{8}=\tfrac{\ell^2}{12}$. $\square$
 
 # esempi
-::: esempio Il triangolo per intero ¦ The triangle in full
+::: esempio Studio di una densità triangolare ¦ Study of a triangular density
 $X$ ha densità $f(x)=\tfrac x8$ fra $0$ e $4$. Controllare che sia una densità e trovare ripartizione, media e mediana.
 @ $X$ has density $f(x)=\tfrac x8$ between $0$ and $4$. Check that it is a density and find the cumulative function, the mean and the median.
 **L'area.** Il triangolo ha base $4$ e altezza $\tfrac12$: area $1$.
@@ -112,7 +112,7 @@ $X$ ha densità $f(x)=\tfrac x8$ fra $0$ e $4$. Controllare che sia una densità
 **La mediana.** $\tfrac{x^2}{16}=\tfrac12$ dà $x=2\sqrt2\approx 2{,}83$, più a destra della media: la coda verso sinistra trascina il fulcro.
 @ **The median.** $\tfrac{x^2}{16}=\tfrac12$ gives $x=2\sqrt2\approx 2.83$, further right than the mean: the tail towards the left drags the pivot.
 :::
-::: esempio Freccette ¦ Darts
+::: esempio Distanza dal centro di un bersaglio ¦ Distance from the centre of a target
 Una freccetta cade in un punto a caso di un bersaglio circolare di raggio $1$. Quanto dista in media dal centro?
 @ A dart falls at a random point of a circular target of radius $1$. What is its mean distance from the centre?
 **La ripartizione.** «A caso» significa in proporzione all'area: $P(R\le r)=\tfrac{\pi r^2}{\pi}=r^2$.
@@ -122,7 +122,7 @@ Una freccetta cade in un punto a caso di un bersaglio circolare di raggio $1$. Q
 **La media.** $\int_0^1 2r^2dr=\tfrac23$. Metà delle freccette cade oltre $\tfrac1{\sqrt2}\approx 0{,}71$.
 @ **The mean.** $\int_0^1 2r^2dr=\tfrac23$. Half of the darts fall beyond $\tfrac1{\sqrt2}\approx 0.71$.
 :::
-::: esempio Una densità maggiore di uno ¦ A density greater than one
+::: esempio Densità con valori maggiori di uno ¦ Density with values greater than one
 Un segnale arriva in un istante a caso fra $0$ e $0{,}2$ secondi. Quanto vale la densità, e quanto è probabile che arrivi nei primi $50$ millisecondi?
 @ A signal arrives at a random instant between $0$ and $0.2$ seconds. What is the density, and how likely is it to arrive in the first $50$ milliseconds?
 **La densità.** $\tfrac1{0{,}2}=5$ per secondo.
@@ -132,7 +132,7 @@ Un segnale arriva in un istante a caso fra $0$ e $0{,}2$ secondi. Quanto vale la
 **L'unità.** Misurando in millisecondi la densità diventa $0{,}005$, e la probabilità $0{,}005\cdot 50$ è ancora $0{,}25$. La densità dipende dall'unità di misura, la probabilità no.
 @ **The unit.** Measuring in milliseconds the density becomes $0.005$, and the probability $0.005\cdot 50$ is still $0.25$. The density depends on the unit of measurement, the probability does not.
 :::
-::: esempio Il costo di un'attesa ¦ The cost of a wait
+::: esempio Valore atteso di una funzione a tratti ¦ Expected value of a piecewise function
 L'autobus passa ogni dieci minuti e tu arrivi a caso. I primi sei minuti si sopportano; ogni minuto oltre il sesto costa un euro in taxi condiviso, che si paga in proporzione al tempo. Quanto costa in media la mattina?
 @ The bus passes every ten minutes and you arrive at random. The first six minutes are bearable; every minute beyond the sixth costs one euro in a shared taxi, paid in proportion to the time. What does the morning cost on average?
 **La funzione.** Il costo è $g(x)=0$ se $x\le 6$ e $g(x)=x-6$ altrimenti.
@@ -144,25 +144,25 @@ L'autobus passa ogni dieci minuti e tu arrivi a caso. I primi sei minuti si sopp
 :::
 
 # errori
-::: errore Leggere $f(x)$ come una probabilità ¦ Reading $f(x)$ as a probability
+::: errore Densità letta come probabilità ¦ Density read as a probability
 $f(4)=0{,}1$ vuol dire che un intervallo piccolo di larghezza $h$ attorno a $4$ pesa circa $0{,}1\,h$. Il valore da solo è uno spessore.
 @ $f(4)=0.1$ means that a small interval of width $h$ around $4$ weighs about $0.1\,h$. The value alone is a thickness.
 :::
-::: errore Dimenticare dove la densità è zero ¦ Forgetting where the density is zero
+::: errore Ripartizione fuori dal supporto ¦ Distribution function outside the support
 $F(x)=\tfrac{x^2}{16}$ vale fra $0$ e $4$. Oltre $4$ la ripartizione resta $1$: calcolare $F(5)=\tfrac{25}{16}$ produce una probabilità maggiore di uno.
 @ $F(x)=\tfrac{x^2}{16}$ holds between $0$ and $4$. Beyond $4$ the cumulative function stays $1$: calculating $F(5)=\tfrac{25}{16}$ produces a probability greater than one.
 :::
-::: errore Dire «a caso» senza dire rispetto a che cosa ¦ Saying “at random” without saying with respect to what
+::: errore Scelta casuale priva di una legge dichiarata ¦ Random choice without a stated distribution
 Scegliere a caso il raggio della freccetta fra $0$ e $1$ è un esperimento diverso dallo scegliere a caso un punto del cerchio: i punti si affollerebbero al centro.
 @ Choosing the radius of the dart at random between $0$ and $1$ is a different experiment from choosing a random point of the disc: the points would crowd at the centre.
 :::
-::: errore Aspettarsi che la media cada a metà dell'area ¦ Expecting the mean to fall at half of the area
+::: errore Media confusa con mediana ¦ Mean confused with median
 A metà dell'area sta la mediana. La media è il punto di equilibrio, e una coda lunga la trascina dalla propria parte. Coincidono quando la curva è simmetrica.
 @ Half of the area is where the median lies. The mean is the point of balance, and a long tail drags it to its own side. They coincide when the curve is symmetric.
 :::
 
 # esercizi
-::: esercizio Una parabola ¦ A parabola [base]
+::: esercizio Normalizzazione di una densità parabolica ¦ Normalisation of a parabolic density [base]
 $f(x)=c\,x(1-x)$ fra $0$ e $1$. Trova $c$ e la probabilità di $X\le\tfrac12$.
 @ $f(x)=c\,x(1-x)$ between $0$ and $1$. Find $c$ and the probability of $X\le\tfrac12$.
 >>> soluzione
@@ -172,7 +172,7 @@ $f(x)=c\,x(1-x)$ fra $0$ e $1$. Trova $c$ e la probabilità di $X\le\tfrac12$.
 **La probabilità.** La curva è simmetrica attorno a $\tfrac12$: $\tfrac12$.
 @ **The probability.** The curve is symmetric about $\tfrac12$: $\tfrac12$.
 :::
-::: esercizio Fra due e dieci ¦ Between two and ten [base]
+::: esercizio Legge uniforme su un intervallo ¦ Uniform distribution on an interval [base]
 $X$ è uniforme su $[2,10]$. Calcola $P(X>7)$, la media e la deviazione standard.
 @ $X$ is uniform on $[2,10]$. Calculate $P(X>7)$, the mean and the standard deviation.
 >>> soluzione
@@ -182,7 +182,7 @@ $X$ è uniforme su $[2,10]$. Calcola $P(X>7)$, la media e la deviazione standard
 **Media e deviazione.** $6$ e $\tfrac{8}{\sqrt{12}}\approx 2{,}31$.
 @ **Mean and standard deviation.** $6$ and $\tfrac{8}{\sqrt{12}}\approx 2.31$.
 :::
-::: esercizio Arrotondare cento volte ¦ Rounding a hundred times [medio]
+::: esercizio Somma di errori di arrotondamento ¦ Sum of rounding errors [medio]
 Arrotondando all'intero più vicino si commette un errore uniforme fra $-0{,}5$ e $0{,}5$. Sommando cento numeri arrotondati, quanto vale la deviazione standard dell'errore totale, se gli errori sono indipendenti?
 @ Rounding to the nearest whole number we make an error uniform between $-0.5$ and $0.5$. Adding a hundred rounded numbers, what is the standard deviation of the total error, if the errors are independent?
 >>> soluzione
@@ -195,7 +195,7 @@ Arrotondando all'intero più vicino si commette un errore uniforme fra $-0{,}5$ 
 **Il confronto.** Il caso peggiore sarebbe $50$. La compensazione lo rende praticamente irraggiungibile.
 @ **The comparison.** The worst case would be $50$. Compensation makes it practically unreachable.
 :::
-::: esercizio La più piccola di due ¦ The smaller of two [medio]
+::: esercizio Minimo di due variabili uniformi ¦ Minimum of two uniform variables [medio]
 $U$ e $V$ sono uniformi su $[0,1]$ e indipendenti. Trova la densità e la media di $M=\min(U,V)$.
 @ $U$ and $V$ are uniform on $[0,1]$ and independent. Find the density and the mean of $M=\min(U,V)$.
 >>> soluzione
@@ -208,7 +208,7 @@ $U$ e $V$ sono uniformi su $[0,1]$ e indipendenti. Trova la densità e la media 
 **La media.** $\int_0^12x(1-x)dx=\tfrac13$. Il massimo ha media $\tfrac23$: due punti a caso dividono in media il segmento in tre parti uguali.
 @ **The mean.** $\int_0^12x(1-x)dx=\tfrac13$. The maximum has mean $\tfrac23$: two random points on average divide the segment into three equal parts.
 :::
-::: esercizio Un incontro ¦ A meeting [avanzato]
+::: esercizio Probabilità di un incontro con attesa limitata ¦ Probability of meeting with limited waiting [avanzato]
 Due amici arrivano al bar in istanti a caso, indipendenti, fra le $17$ e le $18$, e ciascuno aspetta quindici minuti. Quanto è probabile che si incontrino?
 @ Two friends arrive at the café at random independent instants between $5$ and $6$ in the afternoon, and each waits fifteen minutes. How likely are they to meet?
 >>> soluzione
@@ -226,7 +226,7 @@ Due amici arrivano al bar in istanti a caso, indipendenti, fra le $17$ e le $18$
 :::
 
 # domande
-::: domanda Può valere tre? ¦ Can it equal three?
+::: domanda Valori ammessi per una densità ¦ Admissible values of a density
 Una densità vale $3$ in un punto. Che cosa si può dire?
 @ A density equals $3$ at a point. What can we say?
 ( ) È un errore, perché le probabilità sono al massimo uno. | La densità è una probabilità per unità di lunghezza, e può superare uno.
@@ -236,7 +236,7 @@ Una densità vale $3$ in un punto. Che cosa si può dire?
 ( ) Quel valore è tre volte più probabile degli altri. | Ogni singolo valore ha probabilità zero.
 @ That value is three times as likely as the others. | Every single value has probability zero.
 :::
-::: domanda Estremi compresi ¦ Ends included
+::: domanda Estremi di un intervallo ¦ Endpoints of an interval
 Per una variabile continua, $P(2<X<3)$ e $P(2\le X\le 3)$:
 @ For a continuous variable, $P(2<X<3)$ and $P(2\le X\le 3)$:
 (x) Sono uguali. | I due estremi hanno probabilità zero.
@@ -246,7 +246,7 @@ Per una variabile continua, $P(2<X<3)$ e $P(2\le X\le 3)$:
 ( ) Dipendono dalla densità in $2$ e in $3$. | Qualunque altezza, moltiplicata per una larghezza nulla, dà zero.
 @ Depend on the density at $2$ and at $3$. | Any height, multiplied by zero width, gives zero.
 :::
-::: domanda Leggere la ripartizione ¦ Reading the cumulative function
+::: domanda Pendenza della funzione di ripartizione ¦ Slope of the distribution function
 La curva $F$ è molto ripida attorno a $x=5$. Che cosa significa?
 @ The curve $F$ is very steep around $x=5$. What does it mean?
 ( ) Che $5$ è il valore massimo. | La ripartizione arriva a uno al valore massimo, e può essere ripida altrove.

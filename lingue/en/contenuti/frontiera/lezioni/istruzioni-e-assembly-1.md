@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema What the processor sees
+::: problema Translation of a formula into instructions
 In a program we read $y=3x+z$. The processor that executes it ignores the letters, the equals sign and even the multiplication written in this way. It receives eight bytes: `48 8D 04 7F 48 01 F0 C3`. What do they say? And who wrote them?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three lines
+::: previsione Execution of three instructions
 Register `rax` contains $10$ and `rbx` contains $3$. In order we execute: `mov rax, rbx`, then `add rbx, rax`, then `sub rax, 1`. What do they contain at the end? In the notation of this lesson the destination is written first.
 ( ) `rax` $=9$, `rbx` $=13$
 (x) `rax` $=2$, `rbx` $=6$
@@ -81,7 +81,7 @@ $$\parte{o}{\texttt{add}}\;\;\parte{d}{\texttt{rax}},\;\parte{s}{\texttt{rsi}}\q
 
 The first byte, `48`, says that we work on $64$ bits. The program that translates every line into its bytes is called an **assembler**. x86-64 instructions take from one to fifteen bytes, and the most common cases cost less: `mov eax, 1` takes five, `xor eax, eax`, which clears the register, two.
 
-::: approfondimento A sixty-year contract
+::: approfondimento Architecture and compatibility
 In the early Sixties every new computer had new instructions, and programs were rewritten at every purchase. On 7 April 1964 IBM announced System/360: small and large machines, built in very different ways, with the **same** list of instructions. A program written for one ran on the others. The list had become a contract between those who make processors and those who write programs, and it is called an **architecture**. That of our laptops descends from a chip of 1978, the 8086, and still keeps its instructions. Inside the processor everything has changed many times; the contract has stayed. Today there is also an open architecture, RISC-V, born at the University of Berkeley in 2010: anyone can build a processor that respects it without asking permission.
 :::
 
@@ -93,7 +93,7 @@ In the early Sixties every new computer had new instructions, and programs were 
 
 ## Worked examples {#esempi}
 
-::: esempio The message of the problem
+::: esempio Decoding of machine code
 Decipher `48 8D 04 7F`, `48 01 F0`, `C3`, knowing that $x$ is in `rdi`, $z$ in `rsi` and the result goes into `rax`.
 
 **The first.** `8D` is `lea`. The other two bytes say: destination `rax`, base `rdi`, plus twice `rdi`. In assembly `lea rax, [rdi + 2*rdi]`: $3x$.
@@ -103,7 +103,7 @@ Decipher `48 8D 04 7F`, `48 01 F0`, `C3`, knowing that $x$ is in `rdi`, $z$ in `
 **The third.** `C3` is `ret`, the return. The compiler has avoided the multiplication, which is slower than an addition.
 :::
 
-::: esempio An average of two marks
+::: esempio Mean of two integers in assembly
 Calculate the average of two integers in `rdi` and `rsi`, rounded down.
 
 **The sum.** `lea rax, [rdi + rsi]` calculates and copies in a single move, without touching the inputs.
@@ -130,21 +130,21 @@ With $c=25$ we have $225$, then $45$, then $77$. Five instructions, less than te
 
 ## Common mistakes {#errori}
 
-::: errore Swapping destination and source
+::: errore Swapped destination and source
 `mov rax, rbx` writes into `rax`. In Intel notation the destination comes first, as in $a=b$. There is also the AT&T notation, used by many Unix tools, which puts it last and writes `%` before the registers. Before reading a listing we look at which of the two is in use.
 :::
 
-::: errore Forgetting that a register is overwritten
+::: errore Register overwritten before use
 To calculate $x-z$ and $x+z$ with `sub rdi, rsi` and `add rdi, rsi`, the second line works on $x-z$ and returns $x$. The original value must be copied first, or `lea` is used, which writes elsewhere.
 :::
 
-::: errore Dividing with an old value in `rdx`
+::: errore Division with `rdx` uninitialised
 `idiv` also uses `rdx`. If it contains something left from before, the number to be divided is another, enormous, and the program stops with an error or gives an absurd result. Before the division `cqo` always goes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Executing by hand [base]
+::: esercizio Manual execution of a sequence [base]
 At the start `rax` $=5$ and `rbx` $=2$. What do they contain after `add rax, rbx`, `imul rbx, rax`, `sub rbx, 4`, `mov rax, rbx`?
 >>> soluzione
 **Line by line.** `rax` $=7$. `rbx` $=2\cdot7=14$. `rbx` $=10$. `rax` $=10$.
@@ -152,7 +152,7 @@ At the start `rax` $=5$ and `rbx` $=2$. What do they contain after `add rax, rbx
 **At the end.** Both are worth $10$.
 :::
 
-::: esercizio Translating a formula [base]
+::: esercizio Instructions for $a-b+c$ [base]
 Write the instructions for $y=a-b+c$, with $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` and the result in `rax`, leaving the inputs intact.
 >>> soluzione
 **The lines.** `mov rax, rdi`, `sub rax, rsi`, `add rax, rdx`.
@@ -160,7 +160,7 @@ Write the instructions for $y=a-b+c$, with $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` 
 **Why the first.** Without the copy the result would destroy $a$.
 :::
 
-::: esercizio Times ten without multiplying [medio]
+::: esercizio Multiplication by ten with `lea` [medio]
 With two instructions only, and without `imul`, calculate $10x$ in `rax` from $x$ in `rdi`. Then do $7x$.
 >>> soluzione
 **Ten.** `lea rax, [rdi + 4*rdi]` gives $5x$, then `add rax, rax` doubles.
@@ -168,7 +168,7 @@ With two instructions only, and without `imul`, calculate $10x$ in `rax` from $x
 **Seven.** `lea rax, [8*rdi]` gives $8x$, then `sub rax, rdi`.
 :::
 
-::: esercizio Deciphering three bytes [medio]
+::: esercizio Encoding of the registers [medio]
 Registers `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` have the numbers from $0$ to $7$. Operation `01` is addition, `29` subtraction. Which instructions are `48 01 D8` and `48 29 F7`? Which bytes does `add rsi, rax` have?
 >>> soluzione
 **The first.** `D8` $=11\,011\,000$: source $3$, `rbx`, destination $0$, `rax`. It is `add rax, rbx`.
@@ -178,7 +178,7 @@ Registers `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` have the number
 **The last.** Source `rax` $=000$, destination `rsi` $=110$: $11\,000\,110=$ `C6`. The bytes are `48 01 C6`.
 :::
 
-::: esercizio How many bowls are needed [avanzato]
+::: esercizio Registers needed for an expression [avanzato]
 A formula is a tree: the leaves are values to be loaded into a register, the nodes operations between the two branches, which leave the result in one of the two registers. Let $r(t)$ be the minimum number of registers to calculate the tree $t$. Prove that if the two branches require $p$ and $q$ with $p\neq q$, then $r=\max(p,q)$, and if $p=q$ one more is needed. How many does $(a+b)\cdot(c+d)$ want?
 >>> soluzione
 **Different branches.** Let $p>q$. First calculate the branch of $p$; one register stays occupied by the result, and $p-1\ge q$ are free for the other branch. $p$ are enough, and fewer is impossible.
@@ -190,21 +190,21 @@ A formula is a tree: the leaves are values to be loaded into a register, the nod
 
 ## Did you get it? {#domande}
 
-::: domanda After a copy
+::: domanda Effect of `mov` on the source
 After `mov rcx, rdx`, what does `rdx` contain?
 ( ) Zero. | Moving a value, here, means copying it.
 ( ) The old value of `rcx`. | It would be an exchange, which requires other instructions.
 (x) What it contained before. | Only the destination, `rcx`, changes.
 :::
 
-::: domanda The contract
+::: domanda Stability of the instruction set
 A program compiled ten years ago for x86-64 runs on a processor of the same family released today. Why?
 ( ) Because the internal circuits have stayed the same. | They have changed many times.
 (x) Because the list of instructions and their effect have remained valid. | It is what is called an architecture.
 ( ) Because the operating system translates it again. | Its bytes are executed as they are.
 :::
 
-::: domanda The work of `lea`
+::: domanda Function of the `lea` instruction
 What does `lea rax, [rbx + 4*rcx]` do?
 ( ) It copies into `rax` what is in memory at address $b+4c$. | `mov` with the same brackets would do that.
 (x) It puts the number $b+4c$ into `rax`. | It calculates the address and stops there, without opening memory.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La garanzia sull'ultima cifra ¦ The guarantee on the last digit
+::: problema Errore garantito di un'approssimazione ¦ Guaranteed error of an approximation
 Chi scrive la libreria di un calcolatore deve promettere che $\sin x$ è giusto fino alla nona cifra, per ogni $x$ fra $0$ e $\tfrac\pi4$. Il valore vero gli manca: è proprio ciò che sta calcolando. Come può garantire l'errore di un risultato senza avere quello giusto con cui confrontarlo?
 @ Whoever writes the library of a computer must promise that $\sin x$ is right to the ninth digit, for every $x$ between $0$ and $\tfrac\pi4$. The true value is missing: it is exactly what is being calculated. How can one guarantee the error of a result without having the right one to compare it with?
 :::
@@ -27,7 +27,7 @@ L'analogia dell'auto ha due limiti.
 @ The ceiling must hold along the whole route. Knowing the speed at the toll gate, that is the derivative at the centre, leaves open everything that happens afterwards.
 
 # esperimento
-::: previsione Dimezzare la distanza ¦ Halving the distance
+::: previsione Dipendenza del resto dalla distanza ¦ Dependence of the remainder on the distance
 Il polinomio di grado $3$ del seno in $x=1$ sbaglia di $0{,}0081$. Quanto sbaglia in $x=0{,}5$?
 @ The polynomial of degree $3$ of the sine at $x=1$ is wrong by $0.0081$. How wrong is it at $x=0.5$?
 ( ) circa la metà, $0{,}004$
@@ -91,7 +91,7 @@ Per usarla si seguono tre passi: scegliere il centro, trovare $M$ sull'intervall
 @ | $\sqrt{1+x}$, degree $2$ | $\tfrac38$ | for $x\ge0$ |
 Una seconda forma del resto rinuncia ai numeri e tiene soltanto l'ordine di grandezza: $R_n(x)=o\big((x-c)^n\big)$, cioè il resto diviso per $(x-c)^n$ tende a zero. È il **resto di Peano**, e la prossima lezione vive di questa forma.
 @ A second form of the remainder gives up the numbers and keeps only the order of magnitude: $R_n(x)=o\big((x-c)^n\big)$, that is the remainder divided by $(x-c)^n$ tends to zero. It is **Peano's remainder**, and the next lesson lives on this form.
-::: approfondimento Una macchina che sapeva soltanto sommare ¦ A machine that could only add
+::: approfondimento Macchina alle differenze di Babbage ¦ Babbage's difference engine
 Nell'Ottocento navigazione e astronomia dipendevano da tavole di logaritmi e di seni calcolate a mano, piene di errori. Charles Babbage progettò una macchina che le producesse da sola. L'idea: dividere la tavola in tratti brevi e su ciascuno sostituire la funzione con un polinomio, scelto in modo che il resto fosse più piccolo dell'ultima cifra stampata. Un polinomio tabulato a passi uguali si costruisce con sole addizioni, a partire dalle differenze, e le addizioni si fanno con ruote dentate. Il secondo progetto, degli anni attorno al 1848, usava polinomi di settimo grado e trentuno cifre. Babbage non lo vide mai costruito; il Museo della Scienza di Londra lo realizzò nel 1991, e la macchina calcola come previsto. Il suo principio, tratti brevi e un resto sotto controllo, è lo stesso delle librerie di oggi.
 @ In the nineteenth century navigation and astronomy depended on tables of logarithms and sines calculated by hand, full of errors. Charles Babbage designed a machine that would produce them on its own. The idea: divide the table into short stretches and on each replace the function with a polynomial, chosen so that the remainder was smaller than the last printed digit. A polynomial tabulated at equal steps is built with additions alone, starting from the differences, and additions are done with toothed wheels. The second design, from the years around 1848, used polynomials of seventh degree and thirty-one digits. Babbage never saw it built; the Science Museum in London made it in 1991, and the machine calculates as planned. Its principle, short stretches and a remainder under control, is the same as that of today's libraries.
 :::
@@ -107,7 +107,7 @@ La derivata di ordine $n+1$ di $P_n$ è zero, quella di $K(t-c)^{n+1}$ è $K(n+1
 @ **Sine, cosine and exponential equal their series.** For a fixed $x$ we have $|R_n(x)|\le\tfrac{M|x|^{n+1}}{(n+1)!}$, with $M$ staying the same for every $n$. The factorial grows more than any power, and the remainder tends to zero. $\square$
 
 # esempi
-::: esempio La libreria del calcolatore ¦ The computer's library
+::: esempio Grado sufficiente per il calcolo del seno ¦ Sufficient degree for computing the sine
 Quale grado garantisce $\sin x$ con errore sotto $10^{-9}$ per $0\le x\le\tfrac\pi4$?
 @ Which degree guarantees $\sin x$ with error below $10^{-9}$ for $0\le x\le\tfrac\pi4$?
 **Il tetto.** Tutte le derivate del seno stanno fra $-1$ e $1$: $M=1$. Il polinomio di grado $n$ dispari coincide con quello di grado $n+1$, quindi $|R|\le\tfrac{x^{n+2}}{(n+2)!}$.
@@ -117,7 +117,7 @@ Quale grado garantisce $\sin x$ con errore sotto $10^{-9}$ per $0\le x\le\tfrac\
 **Il risultato.** Basta il grado $11$, cioè sei termini, per tutti gli $x$ dell'intervallo. Gli altri angoli si riportano qui con le simmetrie del cerchio.
 @ **The result.** Degree $11$, that is six terms, is enough for all the $x$ of the interval. The other angles are brought back here with the symmetries of the circle.
 :::
-::: esempio Sei decimali di e ¦ Six decimals of e
+::: esempio Sei decimali del numero $e$ ¦ Six decimals of the number $e$
 Quanti termini di $1+1+\tfrac12+\tfrac16+\dots$ servono per avere $e$ con errore sotto $10^{-6}$?
 @ How many terms of $1+1+\tfrac12+\tfrac16+\dots$ are needed to have $e$ with error below $10^{-6}$?
 **Il tetto.** Su $[0,1]$ la derivata di $e^x$ arriva a $e<3$: $|R_n(1)|\le\tfrac3{(n+1)!}$.
@@ -154,21 +154,21 @@ Più ci si allontana dal centro, più termini servono: grado $4$ a un decimo, gr
 @ The farther we go from the centre, the more terms are needed: degree $4$ at one tenth, degree $25$ at five. In the last case the guarantee is very cautious, because $M=3^5$ is almost twice $e^5$ and almost everywhere the derivative is smaller.
 
 # errori
-::: errore Prendere M nel centro ¦ Taking M at the centre
+::: errore Massimo delle derivate calcolato nel centro ¦ Maximum of the derivatives taken at the centre
 Il tetto deve valere su tutto il tratto fra $c$ e $x$. Per $e^x$ in $x=2$ la derivata nel centro è $1$, e in fondo al tratto supera $7$: usando $1$ la garanzia diventa falsa.
 @ The ceiling must hold on the whole stretch between $c$ and $x$. For $e^x$ at $x=2$ the derivative at the centre is $1$, and at the far end of the stretch exceeds $7$: using $1$ the guarantee becomes false.
 :::
-::: errore Confondere il tetto con l'errore ¦ Confusing the ceiling with the error
+::: errore Stima del resto scambiata per errore effettivo ¦ Remainder bound mistaken for the actual error
 Un tetto di $10^{-3}$ assicura che l'errore è al massimo quello. Può essere mille volte più piccolo. Chi ha bisogno del valore vero dell'errore deve calcolare altri termini.
 @ A ceiling of $10^{-3}$ ensures that the error is at most that. It can be a thousand times smaller. Whoever needs the true value of the error must calculate more terms.
 :::
-::: errore Contare sul resto oltre il confine ¦ Relying on the remainder beyond the border
+::: errore Aumento del grado oltre il raggio ¦ Raising the degree beyond the radius
 Per $\ln(1+x)$ il tetto delle derivate cresce come un fattoriale e cancella quello al denominatore: resta $\tfrac{x^{n+1}}{n+1}$, che per $x>1$ esplode. Aumentare il grado allora è inutile.
 @ For $\ln(1+x)$ the ceiling of the derivatives grows like a factorial and cancels the one in the denominator: what remains is $\tfrac{x^{n+1}}{n+1}$, which for $x>1$ blows up. Raising the degree is then useless.
 :::
 
 # esercizi
-::: esercizio Il grado per una radice di e ¦ The degree for a root of e [base]
+::: esercizio Grado sufficiente per $\sqrt e$ ¦ Sufficient degree for $\sqrt e$ [base]
 Con quale grado il polinomio di $e^x$ in zero garantisce $\sqrt e=e^{0{,}5}$ con errore sotto $10^{-4}$? Usa $M=2$.
 @ With which degree does the polynomial of $e^x$ at zero guarantee $\sqrt e=e^{0.5}$ with error below $10^{-4}$? Use $M=2$.
 >>> soluzione
@@ -178,7 +178,7 @@ Con quale grado il polinomio di $e^x$ in zero garantisce $\sqrt e=e^{0{,}5}$ con
 **Il controllo.** Con grado $5$ la somma è $1{,}648698$, contro $1{,}648721$: errore $2{,}3\cdot10^{-5}$.
 @ **The check.** With degree $5$ the sum is $1.648698$, against $1.648721$: error $2.3\cdot10^{-5}$.
 :::
-::: esercizio Una radice garantita ¦ A guaranteed root [base]
+::: esercizio Stima garantita di $\sqrt{1{,}1}$ ¦ Guaranteed estimate of $\sqrt{1.1}$ [base]
 Stima $\sqrt{1{,}1}$ con il grado $2$ e dai un tetto all'errore con la tabella.
 @ Estimate $\sqrt{1.1}$ with degree $2$ and give a ceiling on the error with the table.
 >>> soluzione
@@ -188,7 +188,7 @@ Stima $\sqrt{1{,}1}$ con il grado $2$ e dai un tetto all'errore con la tabella.
 **Il tetto.** $\tfrac38\cdot\tfrac{0{,}1^3}{3!}=6{,}25\cdot10^{-5}$. Il valore vero è $1{,}048809$, con errore $5{,}9\cdot10^{-5}$: il tetto è quasi raggiunto.
 @ **The ceiling.** $\tfrac38\cdot\tfrac{0.1^3}{3!}=6.25\cdot10^{-5}$. The true value is $1.048809$, with error $5.9\cdot10^{-5}$: the ceiling is almost reached.
 :::
-::: esercizio Fin dove il seno è l'angolo ¦ How far the sine is the angle [medio]
+::: esercizio Validità dell'approssimazione $\sin x\approx x$ ¦ Validity of the approximation $\sin x\approx x$ [medio]
 Fino a quale angolo $\sin x\approx x$ sbaglia di meno dell'$1\%$?
 @ Up to which angle is $\sin x\approx x$ wrong by less than $1\%$?
 >>> soluzione
@@ -201,7 +201,7 @@ Fino a quale angolo $\sin x\approx x$ sbaglia di meno dell'$1\%$?
 **L'uso.** È il motivo per cui le leggi del pendolo e delle lenti sottili si enunciano «per piccoli angoli»: sotto i $14°$ l'errore è dell'ordine dell'uno per cento.
 @ **The use.** It is why the laws of the pendulum and of thin lenses are stated “for small angles”: below $14°$ the error is of the order of one per cent.
 :::
-::: esercizio Un'area senza primitiva ¦ An area without an antiderivative [medio]
+::: esercizio Integrale della funzione gaussiana ¦ Integral of the Gaussian function [medio]
 Calcola $\int_0^1e^{-x^2}\,dx$ integrando il polinomio di grado $4$ in $u=-x^2$, e stima l'errore.
 @ Calculate $\int_0^1e^{-x^2}\,dx$ by integrating the polynomial of degree $4$ in $u=-x^2$, and estimate the error.
 >>> soluzione
@@ -214,7 +214,7 @@ Calcola $\int_0^1e^{-x^2}\,dx$ integrando il polinomio di grado $4$ in $u=-x^2$,
 **Il tetto.** Per $u\le0$ si ha $|e^u-P_4(u)|\le\tfrac{|u|^5}{120}$; integrando $\tfrac{x^{10}}{120}$ si ottiene $\tfrac1{1320}=7{,}6\cdot10^{-4}$. Il valore vero è $0{,}74682$, con errore $6{,}6\cdot10^{-4}$.
 @ **The ceiling.** For $u\le0$ we have $|e^u-P_4(u)|\le\tfrac{|u|^5}{120}$; integrating $\tfrac{x^{10}}{120}$ we obtain $\tfrac1{1320}=7.6\cdot10^{-4}$. The true value is $0.74682$, with error $6.6\cdot10^{-4}$.
 :::
-::: esercizio Il numero e è irrazionale ¦ The number e is irrational [avanzato]
+::: esercizio Irrazionalità del numero $e$ ¦ Irrationality of the number $e$ [avanzato]
 Supponi $e=\tfrac pq$ con $p,q$ interi e $q\ge2$. Usa il resto di grado $q$ per arrivare a una contraddizione.
 @ Suppose $e=\tfrac pq$ with $p,q$ integers and $q\ge2$. Use the remainder of degree $q$ to reach a contradiction.
 >>> soluzione
@@ -229,7 +229,7 @@ Supponi $e=\tfrac pq$ con $p,q$ interi e $q\ge2$. Usa il resto di grado $q$ per 
 :::
 
 # domande
-::: domanda Che cosa serve per garantire ¦ What is needed for a guarantee
+::: domanda Ipotesi per la stima del resto ¦ Assumptions for the remainder estimate
 Per stimare l'errore del polinomio di grado $3$ di $f$ attorno a $c$ in un punto $x$ serve conoscere:
 @ To estimate the error of the polynomial of degree $3$ of $f$ around $c$ at a point $x$ we need to know:
 ( ) Il valore vero $f(x)$. | Con quello l'errore si misura, e il polinomio diventa superfluo.
@@ -239,7 +239,7 @@ Per stimare l'errore del polinomio di grado $3$ di $f$ attorno a $c$ in un punto
 ( ) Il valore di $f^{(3)}(c)$. | È già dentro il polinomio, e riguarda un punto solo.
 @ The value of $f^{(3)}(c)$. | It is already inside the polynomial, and concerns a single point.
 :::
-::: domanda Dieci volte più vicino ¦ Ten times closer
+::: domanda Ordine del resto ¦ Order of the remainder
 Un polinomio di grado $4$ ha un errore di circa $10^{-3}$ a distanza $0{,}1$ dal centro. A distanza $0{,}01$ l'errore è circa:
 @ A polynomial of degree $4$ has an error of about $10^{-3}$ at distance $0.1$ from the centre. At distance $0.01$ the error is about:
 ( ) $10^{-4}$ | Varrebbe per una costante, che ha errore proporzionale alla distanza.
@@ -249,7 +249,7 @@ Un polinomio di grado $4$ ha un errore di circa $10^{-3}$ a distanza $0{,}1$ dal
 (x) $10^{-8}$ | L'errore va come la quinta potenza: si divide per $10^5$.
 @ $10^{-8}$ | The error goes like the fifth power: it is divided by $10^5$.
 :::
-::: domanda Un tetto che non aiuta ¦ A ceiling that does not help
+::: domanda Stima valida e poco precisa ¦ Valid but loose bound
 Qualcuno trova il tetto $0{,}5$ per un errore che in realtà è $0{,}001$. Che cosa si può dire?
 @ Someone finds the ceiling $0.5$ for an error that is really $0.001$. What can be said?
 (x) La stima è corretta e poco utile: con un $M$ più stretto o un grado in più migliora. | Un tetto promette di stare sopra l'errore, e questo lo fa.

@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Il laboratorio disegna un grafo e, accanto, la probabilità di ogni numero di archi tagliati. Le colonne grigie descrivono la scelta a caso, quelle colorate il circuito.
 
-::: previsione Un solo strato su un anello
+::: previsione QAOA a uno strato su un anello
 Sei nodi in cerchio, sei archi. Alternando i gruppi si tagliano tutti. A caso se ne tagliano in media tre. Quanti ne taglia in media il circuito con un solo strato e gli angoli migliori?
 ( ) Tre: uno strato solo non basta a imparare qualcosa.
 (x) Quattro e mezzo.
@@ -206,7 +206,7 @@ Sul cubo il taglio massimo esce nel $18{,}6\%$ dei casi con uno strato e nell'$8
 **La conclusione.** Qui conviene andare in profondità. Con un errore dieci volte peggiore i tre strati terminano intatti nel $2{,}5\%$ dei casi, e vince lo strato solo.
 :::
 
-::: esercizio Un problema con pesi [medio]
+::: esercizio Taglio massimo pesato [medio]
 Gli archi hanno pesi $w_{ab}$ e si vuole tagliare il peso più grande. Come cambiano $C$ e il circuito? Con pesi $1$ e $\sqrt2$, la probabilità è ancora periodica in $\gamma$?
 >>> soluzione
 **Costo e circuito.** $C=\sum w_{ab}\tfrac{1-Z_aZ_b}2$, e ogni arco riceve $R_{zz}(-w_{ab}\gamma)$. Il numero delle porte è lo stesso.

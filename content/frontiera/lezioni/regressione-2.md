@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'anno dei pianeti
+::: problema Terza legge di Keplero
 Di otto pianeti conosci la distanza dal Sole e la durata dell'anno. Il grafico è una curva che sale sempre più in fretta. I minimi quadrati, fin qui, hanno adattato rette. Serve un metodo nuovo per ogni curva?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Lo stesso numero di dati, più vicini
+::: previsione Precisione della pendenza e ampiezza di $x$
 Si misurano dieci valori di $y$ con $x$ fra $0$ e $10$, poi altri dieci con $x$ fra $2{,}5$ e $7{,}5$. Il rumore è uguale. Che cosa succede all'errore standard della pendenza?
 ( ) Resta uguale, perché $n$ è lo stesso.
 ( ) Si dimezza, perché i punti sono più ravvicinati.
@@ -81,7 +81,7 @@ sarebbe vicino a $1$, con una legge nota che porta il nome di Fisher. Con una co
 
 **Il prezzo di una colonna.** $R^2$ sale sempre, anche con una colonna di numeri a caso. L'$R^2$ corretto, $1-(1-R^2)\tfrac{n-1}{n-p}$, fa pagare ogni colonna e scende quando il guadagno è inferiore al caso.
 
-::: approfondimento L'elefante di von Neumann
+::: approfondimento Elefante di von Neumann
 Nel $1953$ il giovane Freeman Dyson andò a Chicago a mostrare a Enrico Fermi dei calcoli che riproducevano bene i suoi esperimenti. Fermi chiese quanti parametri liberi avesse usato. Quattro, rispose Dyson. Fermi ricordò una battuta dell'amico John von Neumann: con quattro parametri era capace di disegnare un elefante, e con cinque gli faceva muovere la proboscide. Il colloquio finì lì, e Dyson raccontò di essergli stato grato per tutta la vita, perché quella teoria era davvero sbagliata. Un accordo vale poco se il modello era libero di piegarsi in ogni direzione.
 :::
 
@@ -99,7 +99,7 @@ Sulla diagonale $DD^{\mathsf T}$ ha somme di quadrati: ogni varianza cresce o re
 
 ## Esempi svolti {#esempi}
 
-::: esempio La terza legge, dai dati
+::: esempio Regressione in scala logaritmica
 Per gli otto pianeti si adatta $\ln T=b_0+b_1\ln d$, con la distanza in unità astronomiche e il periodo in anni. Il programma qui sotto dà $b_1=1{,}4998$ con errore $0{,}0001$. Che legge è?
 
 **L'esponente.** $T\propto d^{1{,}5}$, cioè $T^2\propto d^3$: la terza legge di Keplero.
@@ -109,7 +109,7 @@ Per gli otto pianeti si adatta $\ln T=b_0+b_1\ln d$, con la distanza in unità a
 **La lettura.** Il modello lineare trova l'esponente senza che nessuno glielo suggerisca. Il motivo di quell'esponente è un altro discorso, e lo diede Newton.
 :::
 
-::: esempio Un'onda con tre colonne
+::: esempio Regressione armonica
 Dodici temperature medie mensili seguono un'onda con periodo di dodici mesi. Con le colonne $1$, $\sin\tfrac{2\pi t}{12}$, $\cos\tfrac{2\pi t}{12}$ i minimi quadrati danno i coefficienti $13$, $-5$, $-8$. Quanto vale l'escursione, e in quale mese cade il minimo?
 
 **L'ampiezza.** $\sqrt{5^2+8^2}\approx 9{,}4$ gradi: la temperatura va da circa $3{,}6$ a $22{,}4$.
@@ -119,7 +119,7 @@ Dodici temperature medie mensili seguono un'onda con periodo di dodici mesi. Con
 **La lettura.** Ampiezza e ritardo sono incogniti e compaiono dentro il coseno, un problema curvo. Scritti come somma di seno e coseno diventano due coefficienti lineari.
 :::
 
-::: esempio Una colonna in più
+::: esempio Aggiunta di una variabile e $R^2$ corretto
 Con venti osservazioni e due spiegazioni $R^2=0{,}50$. Aggiungendo una terza colonna $R^2=0{,}505$. Conviene?
 
 **Prima.** $1-0{,}5\cdot\tfrac{19}{17}\approx 0{,}44$.
@@ -155,21 +155,21 @@ L'ultima riga prevede l'anno di Cerere, un corpo fuori dall'elenco: il valore os
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che «lineare» voglia dire «retta»
+::: errore Linearità nei coefficienti
 $y=b_0+b_1x+b_2x^2$ è lineare nei coefficienti ed è una parabola. $y=\tfrac{a\,x}{c+x}$ è fuori dalla famiglia: $c$ sta al denominatore, e il minimo va cercato per passi.
 :::
 
-::: errore Scegliere il modello con R² più alto
+::: errore Scelta del modello con $R^2$ massimo
 Vince sempre quello con più colonne. Il confronto si fa sull'$R^2$ corretto, sull'$F$ delle colonne aggiunte, o meglio su dati lasciati da parte.
 :::
 
-::: errore Dimenticare che il logaritmo cambia gli scarti
+::: errore Errori relativi nella scala logaritmica
 Adattando $\ln y$ si rendono minimi gli errori relativi: il $10\%$ in più pesa uguale su $5$ e su $5000$. Se gli errori di misura sono assoluti, i dati piccoli finiscono per contare troppo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Lineare o no [base]
+::: esercizio Riconoscimento di modelli lineari [base]
 Quali modelli si adattano con i minimi quadrati lineari, anche dopo una trasformazione? (a) $y=a+\tfrac bx$; (b) $y=a\,e^{bx}$; (c) $y=a+b\ln x$; (d) $y=a+e^{bx}$.
 >>> soluzione
 **I primi tre.** (a) con la colonna $\tfrac1x$; (b) passando a $\ln y$; (c) con la colonna $\ln x$.
@@ -177,7 +177,7 @@ Quali modelli si adattano con i minimi quadrati lineari, anche dopo una trasform
 **Il quarto.** La somma impedisce al logaritmo di separare i due pezzi: resta fuori.
 :::
 
-::: esercizio Una crescita [base]
+::: esercizio Modello di crescita esponenziale [base]
 Per una coltura di batteri $\ln y=2{,}0+0{,}10\,x$, con $x$ in ore. Di quanto cresce ogni ora, in percentuale? In quanto tempo raddoppia?
 >>> soluzione
 **Ogni ora.** Il fattore è $e^{0{,}10}\approx 1{,}105$: il $10{,}5\%$.
@@ -185,7 +185,7 @@ Per una coltura di batteri $\ln y=2{,}0+0{,}10\,x$, con $x$ in ore. Di quanto cr
 **Il raddoppio.** $\tfrac{\ln2}{0{,}10}\approx 6{,}9$ ore.
 :::
 
-::: esercizio Dal triangolo ai numeri [medio]
+::: esercizio Scomposizione delle somme dei quadrati [medio]
 Per i cinque punti $(1,2),(2,4),(3,5),(4,4),(5,5)$ la retta è $2{,}2+0{,}6x$. Verifica la relazione fra le tre somme di quadrati, calcola $R^2$, $F$ e confronta $F$ con $t^2$.
 >>> soluzione
 **Le somme.** Totale: $4+0+1+0+1=6$. Spiegata: $0{,}6^2\cdot 10=3{,}6$. Residui: $2{,}4$.
@@ -195,7 +195,7 @@ Per i cinque punti $(1,2),(2,4),(3,5),(4,4),(5,5)$ la retta è $2{,}2+0{,}6x$. V
 **Il confronto.** $t=\tfrac{0{,}6}{0{,}283}\approx 2{,}12$, e $2{,}12^2\approx 4{,}5$.
 :::
 
-::: esercizio Quattro prove per due effetti [medio]
+::: esercizio Disegno fattoriale con quattro prove [medio]
 Un cuoco vuole stimare l'effetto di sale e forno con quattro prove. Codifica $-1$ e $1$ i due livelli. Schema A: $(-1,-1),(-1,1),(1,-1),(1,1)$. Schema B: due prove con tutto a $-1$, una con il solo sale a $1$, una con il solo forno a $1$. Trova la varianza dell'effetto del sale nei due schemi, con $c_{jj}=\tfrac38$ nel secondo.
 >>> soluzione
 **Lo schema A.** Le tre colonne sono perpendicolari: $X^{\mathsf T}X=4I$ e la varianza è $\tfrac{\sigma^2}4=0{,}25\,\sigma^2$.
@@ -205,7 +205,7 @@ Un cuoco vuole stimare l'effetto di sale e forno con quattro prove. Codifica $-1
 **La lettura.** Cambiare una cosa alla volta sembra più ordinato e spreca informazione. Nello schema A ogni prova lavora per entrambi gli effetti.
 :::
 
-::: esercizio Dati di qualità diversa [avanzato]
+::: esercizio Minimi quadrati pesati [avanzato]
 Ogni $y_i$ è la media di $m_i$ misure, quindi ha varianza $\tfrac{\sigma^2}{m_i}$. Mostra che moltiplicando la riga $i$ di $X$ e di $y$ per $\sqrt{m_i}$ si torna alle ipotesi del teorema, e scrivi la somma che si rende minima.
 >>> soluzione
 **Gli scarti.** $\sqrt{m_i}\,\varepsilon_i$ ha varianza $m_i\cdot\tfrac{\sigma^2}{m_i}=\sigma^2$, uguale per tutti.
@@ -217,21 +217,21 @@ Ogni $y_i$ è la media di $m_i$ misure, quindi ha varianza $\tfrac{\sigma^2}{m_i
 
 ## Hai capito? {#domande}
 
-::: domanda Una colonna di numeri a caso
+::: domanda Variabile priva di relazione con $y$
 Aggiungi al modello una colonna di numeri estratti a sorte. Che cosa fanno $R^2$ e l'errore di previsione su dati nuovi?
 ( ) Restano uguali entrambi, perché la colonna è inutile. | Uguali lo sarebbero soltanto se il suo coefficiente fosse esattamente zero.
 (x) $R^2$ sale un poco, l'errore di solito peggiora. | La colonna insegue il rumore dei dati visti.
 ( ) $R^2$ scende, l'errore sale. | $R^2$ non può scendere aggiungendo una colonna.
 :::
 
-::: domanda Le ipotesi del teorema
+::: domanda Ipotesi del teorema di Gauss-Markov
 Che cosa serve perché i minimi quadrati siano i migliori fra gli stimatori lineari centrati?
 ( ) Che gli scarti siano normali. | Serve per i test con pochi dati, e il teorema ne fa a meno.
 (x) Che gli scarti abbiano media zero, uguale varianza e nessun legame fra loro. | Se una cade, i pesi giusti sono altri.
 ( ) Che le colonne siano perpendicolari. | È comodo, e basta che siano indipendenti.
 :::
 
-::: domanda Un esponente
+::: domanda Interpretazione di un esponente
 Per gli animali si trova $\ln(\text{consumo})=b_0+0{,}75\,\ln(\text{massa})$. Se la massa si moltiplica per $16$, il consumo si moltiplica per
 ( ) $16$ | Accadrebbe con esponente $1$.
 ( ) $12$ | È $0{,}75\cdot 16$: in una potenza l'esponente non moltiplica.

@@ -560,5 +560,21 @@
  "Codifica dei dati": "Data encoding",
  "Kernel quantistici": "Quantum kernels",
  "Ricarica dei dati e serie di Fourier": "Data re-uploading and Fourier series",
- "Concentrazione e vantaggio quantistico": "Concentration and quantum advantage"
+ "Concentrazione e vantaggio quantistico": "Concentration and quantum advantage",
+ "Codifica superdensa": "Superdense coding",
+ "Teletrasporto di uno stato": "Teleportation of a state",
+ "Fedeltà e distillazione": "Fidelity and distillation",
+ "Scambio di entanglement e ripetitori": "Entanglement swapping and repeaters",
+ "Protocollo BB84": "The BB84 protocol",
+ "Intercettazione e tasso di errore": "Interception and error rate",
+ "Riconciliazione e amplificazione della riservatezza": "Reconciliation and privacy amplification",
+ "Impulsi deboli, perdite e stati esca": "Weak pulses, losses and decoy states",
+ "Reticoli e basi": "Lattices and bases",
+ "Apprendimento con errori": "Learning with errors",
+ "Cifrario di Regev": "Regev’s cipher",
+ "Reticoli a moduli e ML-KEM": "Module lattices and ML-KEM",
+ "Minaccia quantistica e tempi di migrazione": "Quantum threat and migration times",
+ "Livelli di sicurezza e costo degli attacchi": "Security levels and cost of the attacks",
+ "Firme basate su impronte": "Hash-based signatures",
+ "Scambi ibridi e piano di migrazione": "Hybrid exchanges and migration plan"
 }

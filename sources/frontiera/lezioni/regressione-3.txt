@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il concime che fa male ¦ The fertiliser that does harm
+::: problema Effetto apparente del concime ¦ Apparent effect of a fertiliser
 In dieci parcelle si misurano concime e raccolto. La retta scende: più concime, meno raccolto. Il fornitore protesta. Guardando meglio, cinque parcelle stanno in un campo ricco, dove i contadini ne usano poco, e cinque in un campo povero, dove abbondano. Quanto rende davvero un chilo di concime?
 @ In ten plots fertiliser and harvest are measured. The line goes down: more fertiliser, less harvest. The supplier protests. Looking more closely, five plots are in a rich field, where the farmers use little, and five in a poor field, where they use plenty. How much does a kilo of fertiliser really yield?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Taking away the wind is always legitimate. Taking away a consequence of the effect under study deletes precisely the effect.
 
 # esperimento
-::: previsione Aggiungere il campo ¦ Adding the field
+::: previsione Coefficiente a parità di campo ¦ Coefficient at fixed field
 Con la sola colonna del concime la pendenza è $-0{,}45$ quintali per chilo. Aggiungendo la colonna «campo povero», quanto diventa?
 @ With the fertiliser column alone the slope is $-0.45$ quintals per kilo. Adding the column “poor field”, what does it become?
 ( ) Resta $-0{,}45$: il concime è lo stesso.
@@ -90,7 +90,7 @@ La distorsione sparisce in due casi: $z$ è ininfluente su $y$, oppure è scolle
 @ | consequence of $x$ and of $y$ | no: it creates a false link |
 La tabella richiede di sapere come funziona il fenomeno. Nessun calcolo sui soli dati può riempirla.
 @ The table requires knowing how the phenomenon works. No calculation on the data alone can fill it in.
-::: approfondimento Una nota a piè di pagina del 1899 ¦ A footnote of 1899
+::: approfondimento Udny Yule e la povertà inglese ¦ Udny Yule and English pauperism
 Il primo grande uso della regressione con più variabili nelle scienze sociali è di George Udny Yule. Nel $1899$ studiò se in Inghilterra i sussidi dati fuori dagli ospizi facessero crescere il numero dei poveri assistiti, tenendo conto della popolazione e della quota di anziani. Trovò un effetto forte e lo scrisse con parole decise. In una nota aggiunse che, a rigore, dove aveva scritto «dovuto a» il lettore doveva intendere «associato a». È passato più di un secolo, le colonne sono diventate centinaia, e quella nota andrebbe ancora stampata sotto molte tabelle.
 @ The first great use of regression with several variables in the social sciences is by George Udny Yule. In $1899$ he studied whether in England the relief given outside the workhouses made the number of assisted poor grow, taking into account the population and the share of the elderly. He found a strong effect and wrote it in firm words. In a footnote he added that, strictly speaking, where he had written “due to” the reader should understand “associated with”. More than a century has passed, the columns have become hundreds, and that footnote should still be printed under many tables.
 :::
@@ -104,7 +104,7 @@ Il primo grande uso della regressione con più variabili nelle scienze sociali �
 @ **The inflation.** From the first point $\operatorname{Var}(b_j)=\tfrac{\sigma^2}{\sum\tilde x_i^2}$, and $\sum\tilde x_i^2=(1-R_j^2)\,S_{jj}$ by definition of $R_j^2$. $\square$
 
 # esempi
-::: esempio La formula alla prova ¦ The formula put to the test
+::: esempio Calcolo della distorsione di una pendenza ¦ Computation of the bias of a slope
 Ricostruire la pendenza $-0{,}45$ della retta unica dai coefficienti $0{,}63$ e $-6{,}46$.
 @ Rebuild the slope $-0.45$ of the single line from the coefficients $0.63$ and $-6.46$.
 **La retta di $g$ su $x$.** Le $x$ hanno media $5$ e $S_{xx}=60$. La somma dei prodotti con $g$ è $0+1+2+3+4=10$, quindi $d=\tfrac16$.
@@ -114,7 +114,7 @@ Ricostruire la pendenza $-0{,}45$ della retta unica dai coefficienti $0{,}63$ e 
 **La lettura.** Ogni chilo in più porta con sé, in media, un sesto di «campo povero». La retta unica somma l'effetto del chilo e quello del campo che lo accompagna.
 @ **The reading.** Every extra kilo brings with it, on average, a sixth of “poor field”. The single line adds the effect of the kilo and that of the field that comes with it.
 :::
-::: esempio Il controllo di troppo ¦ One control too many
+::: esempio Controllo per una variabile intermedia ¦ Control for a mediating variable
 Si studia se correre fa dimagrire. Nel modello entrano i minuti di corsa e le calorie consumate in un giorno. Il coefficiente della corsa risulta quasi zero. La corsa è inutile?
 @ We study whether running makes people lose weight. The minutes of running and the calories burned in a day enter the model. The coefficient of running turns out almost zero. Is running useless?
 **Che cosa misura.** L'effetto di correre di più a parità di calorie consumate, cioè consumandone meno in altro modo.
@@ -159,21 +159,21 @@ L'ultimo numero di ogni riga è la somma dei residui al quadrato. Il campo la fa
 @ The last number of each row is the sum of the squared residuals. The field makes it collapse; the fourth column leaves it where it was.
 
 # errori
-::: errore «Abbiamo controllato per tutto» ¦ “We controlled for everything”
+::: errore Controllo completo presunto ¦ Complete control presumed
 Si controlla per ciò che si è misurato, e nella forma in cui lo si è messo. Una causa ignota, o misurata male, lascia passare parte della confusione.
 @ We control for what was measured, and in the form in which it was put in. An unknown cause, or a badly measured one, lets part of the confusion through.
 :::
-::: errore Confrontare coefficienti con unità diverse ¦ Comparing coefficients with different units
+::: errore Confronto di coefficienti in unità diverse ¦ Comparison of coefficients in different units
 $0{,}63$ per chilo e $-6{,}46$ per campo misurano cose diverse. Per confrontarli si chiede di quanto cambia $y$ per una variazione realistica di ognuna.
 @ $0.63$ per kilo and $-6.46$ per field measure different things. To compare them we ask by how much $y$ changes for a realistic variation of each.
 :::
-::: errore Eliminare una colonna perché ha p alto ¦ Removing a column because it has a high p
+::: errore Variabile eliminata per il valore $p$ ¦ Variable removed because of its $p$-value
 Se due colonne si somigliano, entrambe possono avere errori enormi, e insieme essere indispensabili. Si guarda l'$F$ delle due insieme e che cosa significano.
 @ If two columns resemble each other, both may have enormous errors, and together be indispensable. We look at the $F$ of the two together and at what they mean.
 :::
 
 # esercizi
-::: esercizio Leggere tre coefficienti ¦ Reading three coefficients [base]
+::: esercizio Interpretazione di tre coefficienti ¦ Interpretation of three coefficients [base]
 Stipendio mensile $=1200+40\times$ anni di lavoro $+300\times$ diploma, con diploma $0$ o $1$. Quanto guadagna in media chi ha dieci anni e il diploma? Che cosa dice il $300$?
 @ Monthly salary $=1200+40\times$ years of work $+300\times$ diploma, with diploma $0$ or $1$. How much does someone with ten years and the diploma earn on average? What does the $300$ say?
 >>> soluzione
@@ -183,7 +183,7 @@ Stipendio mensile $=1200+40\times$ anni di lavoro $+300\times$ diploma, con dipl
 **Il $300$.** La differenza media fra chi ha il diploma e chi non lo ha, a parità di anni di lavoro. Nel modello è la stessa per ogni anzianità, perché manca l'interazione.
 @ **The $300$.** The mean difference between those with the diploma and those without, for the same years of work. In the model it is the same for every seniority, because the interaction is missing.
 :::
-::: esercizio Quattro stagioni ¦ Four seasons [base]
+::: esercizio Variabili indicatrici per le stagioni ¦ Indicator variables for the seasons [base]
 Quante colonne indicatrici servono per la stagione? Se l'inverno fa da riferimento, che cosa sono i coefficienti? Che cosa cambia scegliendo l'estate?
 @ How many indicator columns are needed for the season? If winter is the reference, what are the coefficients? What changes by choosing summer?
 >>> soluzione
@@ -196,7 +196,7 @@ Quante colonne indicatrici servono per la stagione? Se l'inverno fa da riferimen
 **Il riferimento.** Cambiano i numeri, restano uguali le previsioni e le differenze fra stagioni.
 @ **The reference.** The numbers change, the predictions and the differences between seasons stay the same.
 :::
-::: esercizio Il segno della distorsione ¦ The sign of the bias [medio]
+::: esercizio Segno di una distorsione ¦ Sign of a bias [medio]
 Si stima l'effetto delle ore di studio sul voto ignorando la preparazione iniziale. Chi parte peggio studia di più, e la preparazione aiuta il voto. L'effetto trovato è troppo grande o troppo piccolo? E se studiasse di più chi parte meglio?
 @ The effect of the hours of study on the mark is estimated ignoring the initial preparation. Those who start worse study more, and preparation helps the mark. Is the effect found too large or too small? And if those who start better studied more?
 >>> soluzione
@@ -206,7 +206,7 @@ Si stima l'effetto delle ore di studio sul voto ignorando la preparazione inizia
 **L'altro caso.** $d>0$: l'effetto dello studio viene esagerato, perché si prende il merito della preparazione.
 @ **The other case.** $d>0$: the effect of study is exaggerated, because it takes the credit for the preparation.
 :::
-::: esercizio Due righelli ¦ Two rulers [medio]
+::: esercizio Collinearità ¦ Collinearity [medio]
 Nel modello entrano la statura misurata al mattino e quella misurata alla sera, con correlazione $0{,}99$. Di quanto cresce l'errore standard di ognuna rispetto a colonne scollegate? Le previsioni peggiorano? Che cosa faresti?
 @ The height measured in the morning and that measured in the evening enter the model, with correlation $0.99$. By how much does the standard error of each grow compared with unconnected columns? Do the predictions get worse? What would you do?
 >>> soluzione
@@ -219,7 +219,7 @@ Nel modello entrano la statura misurata al mattino e quella misurata alla sera, 
 **Il rimedio.** Usare la media delle due misure, o una sola.
 @ **The remedy.** Use the mean of the two measurements, or only one.
 :::
-::: esercizio Leggere un'interazione ¦ Reading an interaction [avanzato]
+::: esercizio Termine di interazione ¦ Interaction term [avanzato]
 $y=10+2x+3g+1{,}5\,gx$, con $g=1$ per i trattati. Trova la pendenza nei due gruppi, l'effetto del trattamento per $x=0$ e per $x=4$. Come va riscritta $x$ perché il coefficiente di $g$ sia l'effetto in $x=4$?
 @ $y=10+2x+3g+1.5\,gx$, with $g=1$ for the treated. Find the slope in the two groups, the effect of the treatment at $x=0$ and at $x=4$. How must $x$ be rewritten for the coefficient of $g$ to be the effect at $x=4$?
 >>> soluzione
@@ -234,7 +234,7 @@ $y=10+2x+3g+1{,}5\,gx$, con $g=1$ per i trattati. Trova la pendenza nei due grup
 :::
 
 # domande
-::: domanda A parità di che cosa ¦ Equal in what
+::: domanda Significato di un coefficiente condizionato ¦ Meaning of a conditional coefficient
 In un modello con superficie e numero di stanze, il coefficiente delle stanze è negativo. Che cosa significa?
 @ In a model with area and number of rooms, the coefficient of the rooms is negative. What does it mean?
 ( ) Le case con più stanze costano meno. | In generale costano di più, perché sono più grandi.
@@ -244,7 +244,7 @@ In un modello con superficie e numero di stanze, il coefficiente delle stanze è
 (x) A parità di superficie, dividere in più stanze abbassa il prezzo medio. | Il confronto è fra case ugualmente grandi.
 @ For the same area, dividing into more rooms lowers the mean price. | The comparison is between equally large houses.
 :::
-::: domanda Il potere del sorteggio ¦ The power of the draw
+::: domanda Assegnazione casuale e variabili di controllo ¦ Random assignment and control variables
 In un esperimento il concime è assegnato per sorteggio. Serve ancora la colonna del campo?
 @ In an experiment the fertiliser is assigned by lot. Is the column of the field still needed?
 ( ) No, è vietato aggiungerla. | È lecito, se decisa prima, e spesso conviene.
@@ -254,7 +254,7 @@ In un esperimento il concime è assegnato per sorteggio. Serve ancora la colonna
 (x) Per la correttezza no; per la precisione sì. | Toglie dai residui una parte grande della varietà.
 @ For correctness no; for precision yes. | It removes a large part of the variety from the residuals.
 :::
-::: domanda Una colonna sospetta ¦ A suspicious column
+::: domanda Variabile successiva al trattamento ¦ Post-treatment variable
 Si studia se un corso migliora i voti finali. Quale colonna conviene lasciare fuori?
 @ We study whether a course improves the final marks. Which column is it better to leave out?
 ( ) L'età. | Può influire sul voto, e toglierla dai residui aiuta.

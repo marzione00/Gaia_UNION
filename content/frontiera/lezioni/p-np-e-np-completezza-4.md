@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Installare un programma
+::: problema Risoluzione delle dipendenze di un programma
 Premi «installa». Il programma vuole la libreria A dalla versione $2$ in su, A vuole B sotto la $5$, un altro programma già presente vuole B almeno $4$, e così via per migliaia di pezzi. Trovare versioni che vadano tutte d'accordo è un problema **NP-completo**. Eppure dopo un secondo è fatto. Dov'è finita la difficoltà?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove si fatica
+::: previsione Transizione di fase di 3-SAT
 Si prendono formule a caso con $20$ variabili e tre letterali per clausola, e si aumenta il numero delle clausole. Quando la ricerca incontra più vicoli ciechi?
 ( ) Con pochissime clausole.
 ( ) Con moltissime clausole.
@@ -78,7 +78,7 @@ $$\text{passi}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{m}$$
 In una formula a caso con $n$ variabili e $m$ clausole da tre letterali, il numero medio di soluzioni è $2^n\left(\tfrac78\right)^m$. Se $\tfrac mn>5{,}2$, al crescere di $n$ la probabilità che esista una soluzione tende a zero.
 :::
 
-::: approfondimento Una dimostrazione da duecento terabyte
+::: approfondimento Terne pitagoriche e risolutori SAT
 Si possono colorare i numeri interi con due colori in modo che nessuna terna come $3,4,5$, con $a^2+b^2=c^2$, sia di un solo colore? Nel $2016$ Marijn Heule, Oliver Kullmann e Victor Marek tradussero la domanda in una formula e la affidarono a un programma per SAT, per due giorni, su ottocento processori. Fino a $7824$ una colorazione esiste. Con $7825$ è impossibile, e la prova di quel «no» occupava duecento terabyte, controllati da un secondo programma. Il segreto di questi programmi, dagli anni Novanta, è **imparare dagli errori**: davanti a un vicolo cieco ricavano una nuova clausola che ne spiega il motivo, e in quel vicolo non entrano più.
 :::
 
@@ -96,7 +96,7 @@ La probabilità che ce ne sia almeno una è al più questa media. La parentesi �
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dodici telecamere in duecento sale
+::: esempio Albero di ricerca limitato
 Un museo con $200$ sale e $300$ corridoi vuole sapere se bastano $12$ telecamere.
 
 **A tappeto.** I gruppi di $12$ sale sono $\binom{200}{12}\approx6{,}1\cdot10^{18}$: a un miliardo al secondo, quasi due secoli.
@@ -154,21 +154,21 @@ Nelle prime quattro righe il grafo diventa otto volte più grande e le chiamate 
 
 ## Gli errori tipici {#errori}
 
-::: errore Arrendersi alla parola «NP-completo»
+::: errore Rinuncia davanti alla NP-completezza
 È una frase sul caso peggiore, al crescere di $n$ senza limite. Con $n=30$ si prova tutto; con $n=10\,000$ e una buona struttura spesso si risolve lo stesso. Prima di rinunciare si guardano i dati veri.
 :::
 
-::: errore Scambiare una buona abitudine per una garanzia
+::: errore Euristica scambiata per garanzia
 Un metodo che finora ha dato buone risposte è un'**euristica**: può fallire domani. Un algoritmo di approssimazione porta con sé una dimostrazione che il fallimento è limitato. In una relazione tecnica la differenza va scritta.
 :::
 
-::: errore Fondare un segreto su un problema NP-completo qualunque
+::: errore Crittografia fondata su un problema NP-completo
 Alla crittografia serve che siano difficili i casi **estratti a caso** quando si crea una chiave. Molti problemi NP-completi hanno casi tipici facili, e i primi sistemi basati sullo zaino furono violati in pochi anni.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Scegliere la strada [base]
+::: esercizio Scelta della strategia [base]
 Che cosa consiglieresti? (a) Assegnare $9$ turni una volta all'anno. (b) Decidere ogni mattina il giro di $400$ consegne. (c) Invitare più dipendenti possibile a una cena, senza che ci siano insieme un capo e un suo diretto sottoposto.
 >>> soluzione
 **(a)** Provare tutto: $9!=362\,880$ ordini, meno di un secondo.
@@ -178,7 +178,7 @@ Che cosa consiglieresti? (a) Assegnare $9$ turni una volta all'anno. (b) Decider
 **(c)** La struttura: i rapporti fra capi e sottoposti formano un albero, e sugli alberi l'insieme indipendente è facile (esercizio $3$).
 :::
 
-::: esercizio Due modi di essere esponenziali [base]
+::: esercizio Esponenziale nel parametro e nella dimensione [base]
 Una rete ha $n=1000$ nodi e $m=1000$ archi, e si cerca una copertura con $k=20$ nodi. A un miliardo di operazioni al secondo, quanto impiega l'algoritmo da $2^k\,m$ passi? E provare tutti i gruppi, che sono $3{,}4\cdot10^{41}$?
 >>> soluzione
 **Con il parametro.** $2^{20}\cdot1000\approx1{,}05\cdot10^9$: un secondo.
@@ -186,7 +186,7 @@ Una rete ha $n=1000$ nodi e $m=1000$ archi, e si cerca una copertura con $k=20$ 
 **A tappeto.** Contando un'operazione per gruppo, $3{,}4\cdot10^{32}$ secondi, circa $10^{25}$ anni.
 :::
 
-::: esercizio La cena aziendale [medio]
+::: esercizio Insieme indipendente in un albero [medio]
 In un albero, per ogni nodo $v$ sia $s(v)$ il massimo numero di invitati nel sottoalbero di $v$ se $v$ viene, e $a(v)$ se $v$ resta a casa. Scrivi le due regole e risolvi per un capo con due sottoposti, ciascuno con tre sottoposti.
 >>> soluzione
 **Le regole.** Se $v$ viene, i figli restano a casa: $s(v)=1+\sum a(f)$. Se manca, ognuno può fare come conviene: $a(v)=\sum\max(s(f),a(f))$.
@@ -196,7 +196,7 @@ In un albero, per ogni nodo $v$ sia $s(v)$ il massimo numero di invitati nel sot
 **Il capo.** $s=1+3+3=7$, $a=3+3=6$. Si invitano il capo e i sei in fondo: sette persone. Il lavoro è proporzionale al numero dei nodi.
 :::
 
-::: esercizio I nodi obbligati [medio]
+::: esercizio Nodi obbligati e riduzione a nucleo [medio]
 Cerchi una copertura con al più $k$ nodi. Dimostra che un nodo con più di $k$ archi va preso per forza. Dopo aver preso tutti i nodi di questo tipo, resta un budget $k'$: mostra che, se restano più di $k\,k'$ archi, la risposta è no.
 >>> soluzione
 **Il nodo obbligato.** Lasciandolo fuori, servono tutti i suoi vicini, che sono più di $k$.
@@ -206,7 +206,7 @@ Cerchi una copertura con al più $k$ nodi. Dimostra che un nodo con più di $k$ 
 **La conseguenza.** Dopo una pulizia veloce, il problema si riduce a un **nocciolo** con al più $k^2$ archi, qualunque fosse la grandezza del grafo. $\square$
 :::
 
-::: esercizio Clausole più lunghe [avanzato]
+::: esercizio Soglia per clausole più lunghe [avanzato]
 Ripeti il ragionamento sul numero medio di soluzioni per clausole con $q$ letterali. Dimostra che oltre $2^q\ln2$ clausole per variabile le formule a caso sono quasi sempre senza soluzione. Usa $\ln(1-t)\le-t$.
 >>> soluzione
 **La media.** Una clausola è falsa con probabilità $2^{-q}$: il numero medio è $2^n(1-2^{-q})^{m}$.
@@ -218,21 +218,21 @@ Ripeti il ragionamento sul numero medio di soluzioni per clausole con $q$ letter
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa promette la NP-completezza
+::: domanda Conclusioni lecite dalla NP-completezza
 Il problema delle versioni compatibili è NP-completo, e il tuo computer lo risolve in un secondo. Come stanno insieme le due cose?
 (x) La difficoltà riguarda i casi peggiori, e quelli veri hanno di solito una struttura favorevole. | Il programma la sfrutta con deduzioni obbligate.
 ( ) Il computer usa un algoritmo segreto per P uguale NP. | Nessuno ne conosce uno.
 ( ) La risposta trovata è soltanto approssimata. | Le versioni scelte rispettano tutti i vincoli.
 :::
 
-::: domanda Il parametro giusto
+::: domanda Trattabilità a parametro fissato
 Due algoritmi per lo stesso problema impiegano $2^k\,n$ e $n^k$ passi. Con $n=10^6$ e $k=10$, quale scegli?
 ( ) Il secondo, perché è un polinomio in $n$. | L'esponente cresce con $k$: $10^{60}$ passi.
 ( ) Sono equivalenti, dato che $k$ è fissato. | Differiscono di cinquantuno ordini di grandezza.
 (x) Il primo: circa un miliardo di passi. | $2^{10}\cdot10^6\approx10^9$, contro $10^{60}$.
 :::
 
-::: domanda Dopo la soglia
+::: domanda Facilità oltre la soglia
 Con otto clausole per variabile quasi nessuna formula a caso ha soluzione. Perché la ricerca trova meno fatica che vicino a cinque?
 ( ) Perché ci sono più soluzioni. | Sono sparite quasi tutte.
 (x) Perché ogni scelta sbagliata si scopre prima. | Tanti vincoli producono presto una contraddizione.

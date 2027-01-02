@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Perché undici oppure ventidue ¦ Why eleven or twenty-two
+::: problema Ordini possibili modulo $23$ ¦ Possible orders modulo $23$
 Le potenze di un numero modulo $23$ tornano a $1$ dopo $1$, $2$, $11$ oppure $22$ passi. Provando tutte le basi, nessuna torna dopo $5$, dopo $7$ o dopo $10$. Che cosa vieta gli altri numeri?
 @ The powers of a number modulo $23$ return to $1$ after $1$, $2$, $11$ or $22$ steps. Trying all the bases, none returns after $5$, after $7$ or after $10$. What forbids the other numbers?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A divisor of the number of elements is a candidate, without promises. A group of $12$ elements may lack a subgroup of $6$.
 
 # esperimento
-::: previsione Un sottogruppo di quattro ¦ A subgroup of four
+::: previsione Dimensione di un sottogruppo ¦ Size of a subgroup
 Un gruppo ha $18$ elementi. Può contenere un sottogruppo con $4$ elementi?
 @ A group has $18$ elements. Can it contain a subgroup with $4$ elements?
 ( ) Sì, $4$ è minore di $18$.
@@ -100,7 +100,7 @@ In un campo si risolvono le equazioni di primo grado, si fa l'eliminazione di Ga
 @ In a field we can solve first-degree equations, do Gaussian elimination, and a polynomial of degree $n$ has at most $n$ roots. In $\mathbb Z_8$, which is only a ring, $x^2=1$ has four: $1,3,5,7$.
 Due gruppi con la stessa tabella, a meno dei nomi, si dicono **isomorfi**. I resti modulo $6$ con la somma e gli invertibili modulo $7$ con il prodotto lo sono: a $k$ si associa $3^k$, e $3^{h+k}=3^h3^k$ trasforma somme in prodotti. È lo stesso servizio che i logaritmi rendono ai numeri reali.
 @ Two groups with the same table, up to names, are called **isomorphic**. The remainders modulo $6$ with addition and the invertible elements modulo $7$ with multiplication are: to $k$ associate $3^k$, and $3^{h+k}=3^h3^k$ turns sums into products. It is the same service that logarithms render to the real numbers.
-::: approfondimento Che cosa si guadagna dimenticando ¦ What is gained by forgetting
+::: approfondimento Vantaggi dell'astrazione ¦ Advantages of abstraction
 A prima vista una definizione che ignora che cosa siano gli elementi sembra una perdita. Emmy Noether, negli anni Venti, mostrò il contrario. Molti teoremi su numeri, polinomi e curve avevano dimostrazioni lunghe, diverse caso per caso. Mettendo in evidenza quali proprietà servivano davvero, dimostrazioni di pagine diventavano di righe e valevano per tutti insieme. Aveva già fatto qualcosa di simile per la fisica: un suo teorema del 1918 collega ogni simmetria continua delle leggi a una quantità conservata. Se le leggi sono le stesse oggi e domani, si conserva l'energia; se sono le stesse qui e più in là, la quantità di moto. Noether insegnò a lungo a Gottinga senza stipendio, perché donna, e nel 1933 fu allontanata perché ebrea. L'algebra che si studia oggi ha in gran parte la forma che le diede lei.
 @ At first sight a definition that ignores what the elements are seems a loss. Emmy Noether, in the 1920s, showed the opposite. Many theorems about numbers, polynomials and curves had long proofs, different case by case. By bringing out which properties were really needed, proofs of pages became proofs of lines and held for all together. She had already done something similar for physics: a theorem of hers from 1918 links every continuous symmetry of the laws to a conserved quantity. If the laws are the same today and tomorrow, energy is conserved; if they are the same here and further away, momentum. Noether taught for a long time in Göttingen without a salary, because she was a woman, and in 1933 she was removed because she was Jewish. The algebra studied today largely has the form that she gave it.
 :::
@@ -114,7 +114,7 @@ A prima vista una definizione che ignora che cosa siano gli elementi sembra una 
 @ **In a field a zero product has a zero factor.** If $ab=0$ and $a\neq0$, multiplying by $a^{-1}$ gives $b=0$. $\square$
 
 # esempi
-::: esempio Gli ordini modulo tredici ¦ The orders modulo thirteen
+::: esempio Ordini degli elementi modulo tredici ¦ Orders of the elements modulo thirteen
 Quali ordini sono possibili per gli elementi di $\mathbb Z_{13}$ diversi da zero? $2$ è un generatore?
 @ Which orders are possible for the non-zero elements of $\mathbb Z_{13}$? Is $2$ a generator?
 **Lagrange.** Il gruppo ha $12$ elementi: gli ordini stanno fra $1,2,3,4,6,12$.
@@ -124,7 +124,7 @@ Quali ordini sono possibili per gli elementi di $\mathbb Z_{13}$ diversi da zero
 **La conclusione.** $2$ genera tutto. Sono bastati due calcoli, invece di dodici.
 @ **The conclusion.** $2$ generates everything. Two calculations were enough, instead of twelve.
 :::
-::: esempio Un gruppo con un numero primo di elementi ¦ A group with a prime number of elements
+::: esempio Gruppi di ordine primo ¦ Groups of prime order
 Che cosa si può dire di un gruppo di $7$ elementi, senza sapere altro?
 @ What can be said of a group of $7$ elements, knowing nothing else?
 **Gli ordini.** Dividono $7$: sono $1$ o $7$.
@@ -134,7 +134,7 @@ Che cosa si può dire di un gruppo di $7$ elementi, senza sapere altro?
 **La conclusione.** Il gruppo è ciclico, commutativo, e uguale all'orologio di $7$ ore a meno dei nomi. Nessun altro è possibile.
 @ **The conclusion.** The group is cyclic, commutative, and equal to the clock of $7$ hours up to names. No other is possible.
 :::
-::: esempio Risolvere un sistema in un campo finito ¦ Solving a system in a finite field
+::: esempio Sistema lineare in un campo finito ¦ Linear system over a finite field
 In $\mathbb Z_5$: $\;x+2y=3$, $\;3x+y=2$.
 @ In $\mathbb Z_5$: $\;x+2y=3$, $\;3x+y=2$.
 **Eliminazione.** Alla seconda si toglie tre volte la prima: $y-6y=2-9$, cioè $-5y=-7$. Modulo $5$: $0\cdot y=3$.
@@ -176,21 +176,21 @@ Per ogni modulo primo i generatori ci sono sempre, un teorema di Gauss. Per i mo
 @ For every prime modulus there are always generators, a theorem of Gauss. For composite moduli, like $12$ and $15$, they are usually missing.
 
 # errori
-::: errore Invertire il teorema di Lagrange ¦ Reversing Lagrange's theorem
+::: errore Inversione del teorema di Lagrange ¦ Converse of Lagrange's theorem
 Se $H$ è un sottogruppo, $|H|$ divide $|G|$. Che a ogni divisore corrisponda un sottogruppo è vero per i gruppi ciclici, e falso in generale.
 @ If $H$ is a subgroup, $|H|$ divides $|G|$. That to every divisor there corresponds a subgroup is true for cyclic groups, and false in general.
 :::
-::: errore Prendere $\mathbb Z_4$ per un campo ¦ Taking $\mathbb Z_4$ for a field
+::: errore $\mathbb Z_4$ scambiato per un campo ¦ $\mathbb Z_4$ mistaken for a field
 $2\cdot2\equiv0$ e il $2$ manca di inverso. Un campo con $4$ elementi esiste, e la prossima lezione lo costruisce in un altro modo.
 @ $2\cdot2\equiv0$ and $2$ has no inverse. A field with $4$ elements exists, and the next lesson builds it in another way.
 :::
-::: errore Confondere ordine e valore ¦ Confusing order and value
+::: errore Ordine confuso con valore ¦ Order confused with value
 L'ordine di un elemento conta dopo quante ripetizioni si torna al neutro. In $\mathbb Z_{12}$ con la somma l'ordine di $8$ è $3$, perché $8+8+8=24\equiv0$.
 @ The order of an element counts after how many repetitions we return to the identity. In $\mathbb Z_{12}$ with addition the order of $8$ is $3$, because $8+8+8=24\equiv0$.
 :::
 
 # esercizi
-::: esercizio Ordini su un orologio ¦ Orders on a clock [base]
+::: esercizio Ordini in $\mathbb Z_{12}$ ¦ Orders in $\mathbb Z_{12}$ [base]
 In $\mathbb Z_{12}$ con la somma trova l'ordine di $1,2,3,4,6,9$ e tutti i generatori.
 @ In $\mathbb Z_{12}$ with addition find the order of $1,2,3,4,6,9$ and all the generators.
 >>> soluzione
@@ -200,7 +200,7 @@ In $\mathbb Z_{12}$ con la somma trova l'ordine di $1,2,3,4,6,9$ e tutti i gener
 **I generatori.** Quelli di ordine $12$: $1,5,7,11$. Sono gli stessi numeri invertibili rispetto al prodotto.
 @ **The generators.** Those of order $12$: $1,5,7,11$. They are the same numbers that are invertible with respect to multiplication.
 :::
-::: esercizio Campo o soltanto anello ¦ Field or only ring [base]
+::: esercizio Classificazione di anelli e campi ¦ Classification of rings and fields [base]
 Quali fra $\mathbb Z_9$, $\mathbb Z_{11}$, i numeri $a+b\sqrt2$ con $a,b$ interi, i numeri $a+b\sqrt2$ con $a,b$ razionali sono campi?
 @ Which of $\mathbb Z_9$, $\mathbb Z_{11}$, the numbers $a+b\sqrt2$ with $a,b$ integers, the numbers $a+b\sqrt2$ with $a,b$ rational are fields?
 >>> soluzione
@@ -216,7 +216,7 @@ Quali fra $\mathbb Z_9$, $\mathbb Z_{11}$, i numeri $a+b\sqrt2$ con $a,b$ interi
 **Con razionali.** Campo: $\dfrac1{a+b\sqrt2}=\dfrac{a-b\sqrt2}{a^2-2b^2}$, con denominatore diverso da zero perché $\sqrt2$ è irrazionale.
 @ **With rationals.** A field: $\dfrac1{a+b\sqrt2}=\dfrac{a-b\sqrt2}{a^2-2b^2}$, with denominator different from zero because $\sqrt2$ is irrational.
 :::
-::: esercizio I sottogruppi del quadrato ¦ The subgroups of the square [medio]
+::: esercizio Sottogruppi del gruppo diedrale $D_4$ ¦ Subgroups of the dihedral group $D_4$ [medio]
 Elenca i sottogruppi di $D_4$ con $2$ elementi e quelli con $4$. Che cosa dice Lagrange sugli altri?
 @ List the subgroups of $D_4$ with $2$ elements and those with $4$. What does Lagrange say about the others?
 >>> soluzione
@@ -229,7 +229,7 @@ Elenca i sottogruppi di $D_4$ con $2$ elementi e quelli con $4$. Che cosa dice L
 **Gli altri.** Le grandezze possibili sono $1,2,4,8$. Restano $\{1\}$ e tutto il gruppo: in tutto dieci.
 @ **The others.** The possible sizes are $1,2,4,8$. $\{1\}$ and the whole group remain: ten in all.
 :::
-::: esercizio Due gruppi uguali? ¦ Two equal groups? [medio]
+::: esercizio Isomorfismo fra gruppi di ordine quattro ¦ Isomorphism between groups of order four [medio]
 Gli invertibili modulo $5$ e gli invertibili modulo $8$ hanno entrambi quattro elementi. Sono isomorfi?
 @ The invertible elements modulo $5$ and those modulo $8$ both have four elements. Are they isomorphic?
 >>> soluzione
@@ -242,7 +242,7 @@ Gli invertibili modulo $5$ e gli invertibili modulo $8$ hanno entrambi quattro e
 **Il confronto.** Un isomorfismo conserva gli ordini, quindi è impossibile. Il primo è la rotazione delle gomme, il secondo il materasso.
 @ **The comparison.** An isomorphism preserves orders, hence it is impossible. The first is the rotation of the tyres, the second the mattress.
 :::
-::: esercizio Quante soluzioni ha una potenza ¦ How many solutions a power has [avanzato]
+::: esercizio Radici dell'unità in un campo finito ¦ Roots of unity in a finite field [avanzato]
 In un campo finito con $q$ elementi, dimostra che per $d$ divisore di $q-1$ l'equazione $x^d=1$ ha al più $d$ soluzioni, e che se il gruppo moltiplicativo è ciclico ne ha esattamente $d$.
 @ In a finite field with $q$ elements, prove that for $d$ a divisor of $q-1$ the equation $x^d=1$ has at most $d$ solutions, and that if the multiplicative group is cyclic it has exactly $d$.
 >>> soluzione
@@ -260,7 +260,7 @@ In un campo finito con $q$ elementi, dimostra che per $d$ divisore di $q-1$ l'eq
 :::
 
 # domande
-::: domanda Un ordine impossibile ¦ An impossible order
+::: domanda Ordine incompatibile con il gruppo ¦ Order incompatible with the group
 In un gruppo di $20$ elementi quale ordine è impossibile per un elemento?
 @ In a group of $20$ elements which order is impossible for an element?
 ( ) $5$ | Divide $20$, quindi Lagrange lo permette.
@@ -270,7 +270,7 @@ In un gruppo di $20$ elementi quale ordine è impossibile per un elemento?
 ( ) $4$ | Divide $20$.
 @ $4$ | It divides $20$.
 :::
-::: domanda Che cosa rende campo ¦ What makes a field
+::: domanda Ostacolo alla struttura di campo ¦ Obstacle to the field structure
 Perché $\mathbb Z_{15}$ manca di essere un campo?
 @ Why does $\mathbb Z_{15}$ fail to be a field?
 ( ) Perché è finito. | Esistono campi finiti, per esempio $\mathbb Z_{13}$.
@@ -280,7 +280,7 @@ Perché $\mathbb Z_{15}$ manca di essere un campo?
 (x) Perché $3$ e $5$ sono senza inverso. | $3\cdot5\equiv0$, e un elemento invertibile non può annullare altri elementi diversi da zero.
 @ Because $3$ and $5$ have no inverse. | $3\cdot5\equiv0$, and an invertible element cannot annihilate other non-zero elements.
 :::
-::: domanda Le classi laterali ¦ The cosets
+::: domanda Numero di classi laterali ¦ Number of cosets
 Un sottogruppo $H$ ha $6$ elementi in un gruppo di $24$. Le sue classi laterali sono:
 @ A subgroup $H$ has $6$ elements in a group of $24$. Its cosets are:
 (x) Quattro, disgiunte, da $6$ elementi ciascuna. | Coprono il gruppo senza sovrapporsi.

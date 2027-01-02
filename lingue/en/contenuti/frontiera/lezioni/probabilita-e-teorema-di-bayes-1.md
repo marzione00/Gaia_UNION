@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The test is positive
+::: problema Probability of disease after a positive test
 A disease affects one person in a hundred. The test for detecting it recognises ninety ill people in a hundred, and is wrong with five healthy ones in a hundred, declaring them positive. A person chosen at random takes the test and is positive. How likely is it that they are ill?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Before counting
+::: previsione Intuitive estimate and base rate
 Ill people, one in a hundred; positive, ninety ill in a hundred and five healthy in a hundred. How likely is the disease after a positive test?
 ( ) About $90\%$.
 ( ) About $50\%$.
@@ -81,7 +81,7 @@ The square has area one and contains everybody. The result of the test keeps onl
 
 Read by rows the table says how good the test is; read by columns it says how much to trust the result. The two readings have different denominators, and this is the whole secret of the problem.
 
-::: approfondimento Counting people helps us reason
+::: approfondimento Natural frequencies
 The same problem can be put with percentages or with people: “ten in a thousand are ill, nine of them test positive, another fifty are positive although healthy”. The research of Gerd Gigerenzer and Ulrich Hoffrage, in the 1990s, showed that with the second form the correct answers increase markedly, even among doctors. One reason is that whole numbers carry with them the size of the groups, while percentages hide it. When a problem of this kind is confusing, it helps to choose a crowd of a thousand or ten thousand cases and count. Bayes' theorem is the same count, written for a crowd of size one.
 :::
 
@@ -95,7 +95,7 @@ The same problem can be put with percentages or with people: “ten in a thousan
 
 ## Worked examples {#esempi}
 
-::: esempio What a negative test says
+::: esempio Predictive value of a negative test
 With the same numbers, how likely is the disease after a negative test?
 
 **The group.** The negatives are $10+9405=9415$, and the ill among them $10$.
@@ -105,7 +105,7 @@ With the same numbers, how likely is the disease after a negative test?
 **The reading.** The probability drops from one in a hundred to one in a thousand. The same test is weak at confirming and strong at ruling out, and this is why it is used as a first check on many people.
 :::
 
-::: esempio Two positive tests
+::: esempio Repetition of a positive test
 All the $585$ positives repeat the test, and the errors of the second are independent of those of the first. How likely is the disease for those who are positive again?
 
 **The ill.** Of $90$, those positive again are $0.9\cdot 90=81$.
@@ -115,7 +115,7 @@ All the $585$ positives repeat the test, and the errors of the second are indepe
 **The share.** $\tfrac{81}{81+24.75}=\tfrac{81}{105.75}\approx 76.6\%$, as in the laboratory.
 :::
 
-::: esempio The defective part
+::: esempio Origin of a defective part
 Machine A makes $60\%$ of the parts, with two defective in a hundred; machine B the rest, with five defective in a hundred. A part is defective. Which machine does it more probably come from?
 
 **The crowd.** Out of $1000$ parts, A makes $600$, of which $12$ defective; B makes $400$, of which $20$ defective.
@@ -127,21 +127,21 @@ Machine A makes $60\%$ of the parts, with two defective in a hundred; machine B 
 
 ## Common mistakes {#errori}
 
-::: errore Swapping the two conditionals
+::: errore Exchange of conditional probabilities
 $P(+\mid M)$ and $P(M\mid +)$ have the same numerator and different denominators. Almost all top-division footballers have two legs, and very few people with two legs play in the top division.
 :::
 
-::: errore Neglecting the starting frequency
+::: errore Neglected base rate
 “The test is wrong in only five per cent of cases” describes the test. Confidence in the result also requires the frequency of the disease in the group the person comes from.
 :::
 
-::: errore Counting the same clue twice
+::: errore Dependent evidence counted twice
 Repeating a test is useful if the second error can go differently from the first. If a drug always alters the result, the second positive repeats the first and adds very little.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A die and a clue [base]
+::: esercizio Conditioning on an even outcome [base]
 A die has been thrown and the result is even. How likely is it to be $6$? And if the clue were “greater than $3$”?
 >>> soluzione
 **Even.** What remains is $2,4,6$: the probability is $\tfrac13$.
@@ -151,7 +151,7 @@ A die has been thrown and the result is even. How likely is it to be $6$? And if
 **Both together.** What remains is $4$ and $6$: $\tfrac12$.
 :::
 
-::: esercizio The same test in a ward [base]
+::: esercizio Test in a high-prevalence ward [base]
 In a ward twenty people in a hundred are ill. The test still recognises ninety ill in a hundred and is wrong with five healthy in a hundred. What is a positive worth?
 >>> soluzione
 **The crowd.** Out of $1000$: $200$ ill, $180$ positive; $800$ healthy, $40$ positive.
@@ -159,7 +159,7 @@ In a ward twenty people in a hundred are ill. The test still recognises ninety i
 **The share.** $\tfrac{180}{220}\approx 81.8\%$.
 :::
 
-::: esercizio How precise it must be [medio]
+::: esercizio Required false-positive rate [medio]
 With one ill person in a hundred and a sensitivity of $90\%$, what false positive rate is needed for a positive to be worth $50\%$?
 >>> soluzione
 **The condition.** The two coloured regions must have the same area: $0.9\cdot 0.01=f\cdot 0.99$.
@@ -169,7 +169,7 @@ With one ill person in a hundred and a sensitivity of $90\%$, what false positiv
 **The rule.** For rare events the false positives must be as rare as the event itself.
 :::
 
-::: esercizio Three drawers [medio]
+::: esercizio Bertrand's box paradox [medio]
 Three drawers contain two coins each: two gold in the first, two silver in the second, one gold and one silver in the third. A drawer is opened at random and a coin drawn at random: it is gold. How likely is it that the other coin in the same drawer is gold?
 >>> soluzione
 **The coins.** The three gold coins are equally likely to be the one drawn: two are in the first drawer, one in the third.
@@ -179,7 +179,7 @@ Three drawers contain two coins each: two gold in the first, two silver in the s
 **With the theorem.** $\dfrac{1\cdot\frac13}{1\cdot\frac13+0\cdot\frac13+\frac12\cdot\frac13}=\dfrac{\frac13}{\frac12}=\tfrac23$. Narrowing down to the possible drawers and saying $\tfrac12$ forgets that the first drawer produces gold twice as often.
 :::
 
-::: esercizio When errors repeat [avanzato]
+::: esercizio Correlated errors in two tests [avanzato]
 The false positives are five in a hundred. In four cases out of ten the cause is permanent, and the same person will also test positive the second time; in the other cases the second test errs like the first, with probability $5\%$. With one ill person in a hundred and a sensitivity of $90\%$, independent in the two tests, what are two positives worth?
 >>> soluzione
 **The healthy positive twice.** $0.05\cdot(0.4+0.6\cdot 0.05)=0.05\cdot 0.43=0.0215$, against the $0.0025$ of independent errors.
@@ -193,21 +193,21 @@ The false positives are five in a hundred. In four cases out of ten the cause is
 
 ## Did you get it? {#domande}
 
-::: domanda What is missing
+::: domanda Data needed to invert a conditional probability
 “Ninety-five per cent of fires set off the alarm.” The alarm goes off. What is needed to estimate the probability of a fire?
 ( ) Nothing: the probability is $95\%$. | That number says how many fires set off the alarm, and the question asks the reverse.
 ( ) Only the frequency of fires. | Without knowing how many alarms go off for nothing the denominator stays unknown.
 (x) The frequency of fires and that of false alarms. | With the two we build the two coloured regions of the square.
 :::
 
-::: domanda Two populations
+::: domanda Effect of the tested population
 The same test is used for a check on all the citizens and in a ward where thirty people in a hundred are ill. Where is a positive more reliable?
 (x) In the ward. | The column of the ill is wider, and its coloured region weighs more.
 ( ) Among the citizens, because there are more people. | The number of people changes the counts and leaves the shares equal.
 ( ) It is the same, because the test is the same. | The heights of the coloured regions are the same; the widths change.
 :::
 
-::: domanda The negative
+::: domanda Information from a negative result
 One ill person in a hundred, sensitivity $90\%$, false positives $5\%$. After a negative test the probability of being ill is about:
 ( ) $10\%$, because the test misses ten ill people in a hundred. | Ten in a hundred is the share of the ill who test negative, and here we ask for the share of the negatives who are ill.
 ( ) zero. | Some ill people test negative, ten out of ten thousand people.

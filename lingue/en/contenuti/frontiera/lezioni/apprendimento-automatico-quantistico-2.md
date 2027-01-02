@@ -87,7 +87,7 @@ With $N$ runs the estimate of $k$ has standard deviation $\sqrt{\tfrac{k(1-k)}N}
 
 **When a quantum machine is really needed.** If the encoding produces product states, the kernel is a product of $n$ numbers and is computed by hand. Circuits are needed that entangle the qubits in a way that is hard to simulate, like the one proposed in $2019$ by a group at IBM, which alternates $H$ on every qubit and phases $e^{i\varphi(\vect x)Z_aZ_b}$ on the pairs. The difficulty of computation is a necessary condition. Whether it suffices depends on the data: a kernel that is hard to compute and unrelated to the problem classifies badly.
 
-::: approfondimento A proven advantage
+::: approfondimento Proven advantage of a quantum kernel
 In $2021$ Yunchao Liu, Srinivasan Arunachalam and Kristan Temme built a data set on which the quantum kernel wins with mathematical certainty. The classes depend on the [discrete logarithm](unit:algoritmo-di-shor-4): a number $x$ belongs to the first if its logarithm lies in one half of the interval. To those who cannot compute that logarithm the labels seem drawn by lot, while a quantum encoding makes them ordered. The result proves that an advantage **can** exist. The data are built on purpose, and nobody has yet found a natural problem with the same property.
 :::
 

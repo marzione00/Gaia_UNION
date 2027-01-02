@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Ten teams, ten curves
+::: problema Variability between different samples
 Ten teams repeat the same experiment, each with twelve measurements of its own, and fit a curve. With lines the ten answers almost coincide, and are all far from the truth. With polynomials of degree seven the truth lies in the middle, and the ten curves all differ from one another. Which method would you choose, if you could run the experiment only once?
 :::
 
@@ -29,7 +29,7 @@ The picture of the scatter has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where the minimum lies
+::: previsione Degree of minimum error
 In the laboratory two hundred teams fit polynomials to the same wave, with twelve points and plenty of noise. Going from degree $1$ to degree $7$, what do bias and variance do?
 ( ) Both fall, because the curve is ever more suitable.
 ( ) The bias rises and the variance falls.
@@ -104,7 +104,7 @@ In $1956$ Charles Stein proved something that many statisticians found hard to b
 
 ## Worked examples {#esempi}
 
-::: esempio Reading the laboratory's table
+::: esempio Decomposition of the expected error
 With twelve equally spaced points on the wave and noise $\sigma=0.4$, repeating the experiment four hundred times gives these average values.
 
 | Degree | Bias² | Variance | Noise | Total |
@@ -118,7 +118,7 @@ With twelve equally spaced points on the wave and noise $\sigma=0.4$, repeating 
 **The cures.** The line needs another shape. Degree $7$ needs more data, or a brake.
 :::
 
-::: esempio How many neighbours to listen to
+::: esempio Optimal number of neighbours
 Near $x=0$ the truth is $g(x)=x^2$. The examples are $0.1$ apart, symmetric around zero, with noise $\sigma=0.3$. The rule is the mean of the $k$ nearest. Which $k$, among $1$, $5$ and $15$?
 
 **The bias.** The mean of the squares of the positions is $0.01\cdot\tfrac{k^2-1}{12}$: it is $0$, $0.02$ and $0.187$.
@@ -128,7 +128,7 @@ Near $x=0$ the truth is $g(x)=x^2$. The examples are $0.1$ apart, symmetric arou
 **The sum.** Squared bias plus variance: $0.090$, $0.018$, $0.041$. The winner is $k=5$.
 :::
 
-::: esempio Ten rules that resemble one another
+::: esempio Mean of correlated rules
 Every rule has variance $1$. What is the variance of the mean of ten rules, if they are uncorrelated, and if they have correlation $0.6$? And with a hundred?
 
 **Ten.** $0.10$ if they are uncorrelated, $0.6+\tfrac{0.4}{10}=0.64$ if they are alike.
@@ -174,21 +174,21 @@ An experiment like this can be done only where the truth is known, because we wr
 
 ## Common mistakes {#errori}
 
-::: errore Seeking an unbiased estimate at any cost
+::: errore Unbiasedness as the only goal
 An unbiased estimate with an enormous variance is far off almost every time, and its correct mean is little comfort to someone with a single sample. What matters is the sum of the two pieces.
 :::
 
-::: errore Calling the noise variance
+::: errore Variance confused with noise
 The noise $\sigma^2$ belongs to the world, and no method removes it. The variance belongs to the rule: it falls with more data, with a brake, with a mean.
 :::
 
-::: errore Braking columns with different units
+::: errore Penalty on non-standardised variables
 The brake $\lambda\sum b_j^2$ compares coefficients with one another. If a length goes from metres to millimetres its coefficient is divided by a thousand and the brake stops seeing it. First we divide every column by its deviation.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Which piece [base]
+::: esercizio Effect of a change on the three components [base]
 Say whether each of these moves acts mainly on bias, variance or noise: (a) collecting twice the data; (b) adding the square of a column that is needed; (c) using a better measuring instrument for $y$; (d) raising $\lambda$.
 >>> soluzione
 **(a)** Variance: the rule swings less. **(b)** Bias: the family contains a shape closer to the truth, and the variance rises slightly.
@@ -196,7 +196,7 @@ Say whether each of these moves acts mainly on bias, variance or noise: (a) coll
 **(c)** Noise, and with it the variance too, which is proportional to it. **(d)** Variance down, bias up.
 :::
 
-::: esercizio Three methods compared [base]
+::: esercizio Comparison of three methods [base]
 With noise $\sigma^2=1$, three methods have at one point bias and variance: A $(0,\,0.9)$, B $(0.5,\,0.3)$, C $(1.2,\,0.05)$. Order their average errors.
 >>> soluzione
 **The totals.** A: $1+0+0.9=1.9$. B: $1+0.25+0.3=1.55$. C: $1+1.44+0.05=2.49$.
@@ -204,7 +204,7 @@ With noise $\sigma^2=1$, three methods have at one point bias and variance: A $(
 **The order.** B, A, C. The unbiased method comes second.
 :::
 
-::: esercizio How far to pull back [medio]
+::: esercizio Optimal shrinkage factor [medio]
 An unbiased estimate of $\theta=2$ has variance $1$. Find the best factor $c$, the resulting error and the gain with respect to $c=1$. What happens with $c=0.5$?
 >>> soluzione
 **The best.** $c=\tfrac45=0.8$, with error $\tfrac{4\cdot1}{5}=0.8$: $20\%$ less.
@@ -212,7 +212,7 @@ An unbiased estimate of $\theta=2$ has variance $1$. Find the best factor $c$, t
 **With one half.** $0.25\cdot4+0.25\cdot1=1.25$: worse than leaving it alone. The brake must be measured out.
 :::
 
-::: esercizio The brake on one column [medio]
+::: esercizio Ridge regression with one variable [medio]
 With a single column and no constant, find the $b$ that minimises $\sum(y_i-bx_i)^2+\lambda b^2$. Show that it is the least-squares estimate multiplied by $\tfrac{S}{S+\lambda}$, with $S=\sum x_i^2$. With $S=20$ and $\lambda=5$, how much does it shrink?
 >>> soluzione
 **The derivative.** $-2\sum x_i(y_i-bx_i)+2\lambda b=0$, that is $b(S+\lambda)=\sum x_iy_i$.
@@ -222,7 +222,7 @@ With a single column and no constant, find the $b$ that minimises $\sum(y_i-bx_i
 **The numbers.** $\tfrac{20}{25}=0.8$: $20\%$ less. With more data $S$ grows and the brake is felt less.
 :::
 
-::: esercizio The brake along the axes [avanzato]
+::: esercizio Ridge regression along the principal axes [avanzato]
 Let $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, with $V$ orthogonal. Write $b_\lambda$ in the coordinates $a=V^{\mathsf T}b$ and say which directions the brake shortens most. What happens if some $d_j$ is almost zero?
 >>> soluzione
 **The coordinates.** $X^{\mathsf T}X+\lambda I=V\operatorname{diag}(d_j+\lambda)V^{\mathsf T}$, so $a_{\lambda,j}=\tfrac{d_j}{d_j+\lambda}\,a_j$.
@@ -234,21 +234,21 @@ Let $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, with $V$ 
 
 ## Did you get it? {#domande}
 
-::: domanda Doubling the data
+::: domanda Amount of data and model error
 A line is fitted to data that follow a curve. If we double the data, spread in the same way, what happens?
 ( ) Bias and variance both halve. | The bias depends on the shape chosen, and the shape is still a line.
 ( ) The bias halves, the variance stays. | It is the other way round: the data steady the rule, without bending it.
 (x) The variance roughly halves, the bias stays. | Many teams with more data would give lines more alike, all far from the curve.
 :::
 
-::: domanda The floor
+::: domanda Irreducible error
 On new cases the best rule you know has mean squared error $0.17$, and two repeated measurements of the same case differ with variance $0.32$. Is there still much to gain?
 (x) Almost nothing: the noise is $0.16$. | The difference of two measurements has variance $2\sigma^2$.
 ( ) Yes, we can go down to zero with a free enough rule. | On new cases the noise remains, whatever the rule.
 ( ) It is impossible: the error should be at least $0.32$. | $0.32$ is the variance of a difference, twice that of one measurement.
 :::
 
-::: domanda Taking the mean
+::: domanda Mean of rules with the same bias
 A hundred very rigid rules all err in the same direction. What do we get by taking their mean?
 (x) The same error as before, or almost. | The mean removes variance, and here the defect is the bias.
 ( ) An almost perfect rule, because the errors cancel. | Errors of different sign cancel, and here the sign is the same.

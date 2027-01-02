@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A surprising sum
+::: problema Rounding error in a sum
 In almost every programming language `0.1 + 0.2 == 0.3` answers “false”. Is the computer wrong? And if such a simple calculation gives an error, how can we trust a weather forecast?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Adding one to an enormous number
+::: previsione Absorption of a small addend
 With the double precision used by almost all programs, what is $(10^{16}+1)-10^{16}$?
 ( ) $1$
 (x) $0$
@@ -79,7 +79,7 @@ $$\parte{a}{3}+\parte{b}{4\,e^{i\pi/3}}=\parte{c}{6.08\,e^{i\,34.7°}}$$
 
 Differentiating with respect to time means multiplying by $i\omega$, that is a quarter turn and a stretch. The equations of a circuit thus become divisions between complex numbers.
 
-::: approfondimento A tenth of a second
+::: approfondimento Accumulation of errors in the Dhahran case
 In February 1991 an anti-missile battery at Dhahran missed its target, and twenty-eight people died. The clock of the system counted tenths of a second and multiplied them by $\tfrac1{10}$, cut off at twenty-three binary digits after the point. The error on every tenth was $9.5\cdot 10^{-8}$ seconds. After a hundred hours of operation, three million six hundred thousand tenths, the delay was $0.34$ seconds, and in that time a missile covers more than half a kilometre. The inquiry also pointed to the other half of the cause: one part of the program had been corrected and another had been left as it was, so that the two errors no longer cancelled. In the final reckoning a tiny rounding, repeated without anyone following its sum, had become a distance.
 :::
 
@@ -93,7 +93,7 @@ In February 1991 an anti-missile battery at Dhahran missed its target, and twent
 
 ## Worked examples {#esempi}
 
-::: esempio A root that loses its digits
+::: esempio Numerical cancellation in a quadratic equation
 Solve $x^2-10^8x+1=0$ in double precision.
 
 **The usual formula.** The roots are $\tfrac{10^8\pm\sqrt{10^{16}-4}}2$. The large one comes out right, $10^8$. The small one comes out as $7.45\cdot 10^{-9}$.
@@ -103,7 +103,7 @@ Solve $x^2-10^8x+1=0$ in double precision.
 **The remedy.** We calculate the large root first, then the small one as $\tfrac1{x_1}$. All the digits are right.
 :::
 
-::: esempio Two loudspeakers out of step
+::: esempio Sum of waves with phasors
 Two waves of the same frequency have amplitudes $3$ and $4$, and the second is ahead by $60°$. What is heard?
 
 **The phasors.** $3+4\left(\tfrac12+i\tfrac{\sqrt3}2\right)=5+2\sqrt3\,i$.
@@ -113,7 +113,7 @@ Two waves of the same frequency have amplitudes $3$ and $4$, and the second is a
 **The phase.** $\arctan\tfrac{2\sqrt3}5\approx 34.7°$. Without complex numbers we need three addition formulas and a system.
 :::
 
-::: esempio A filter
+::: esempio Response of a filter
 A signal of angular frequency $\omega$ passes through a filter that multiplies it by $\tfrac1{1+i\omega\tau}$, with $\tau=1$ ms. What happens at $\omega=1000$ and at $\omega=10\,000$ radians per second?
 
 **The first.** $\omega\tau=1$: $\tfrac1{1+i}$ has modulus $\tfrac1{\sqrt2}\approx 0.71$ and angle $-45°$.
@@ -150,21 +150,21 @@ x = 1e15  correct digits: fragile  0, stable 16
 
 ## Common mistakes {#errori}
 
-::: errore Comparing two machine numbers with equality
+::: errore Exact equality between machine numbers
 We ask whether they are close: `abs(a - b) <= 1e-9 * max(abs(a), abs(b))`. In Python there is `math.isclose`. Exact equality is fine for integers.
 :::
 
-::: errore Keeping money in floating point
+::: errore Monetary amounts in floating point
 Ten cents have infinitely many digits in base two. A million charges of $0.10$ euros, added in the machine, give $100\,000.0000013$. Accounting programs use whole numbers of cents or decimal numbers.
 :::
 
-::: errore Adding the amplitudes of waves
+::: errore Direct sum of the amplitudes
 Two waves of amplitude $3$ and $4$ can give any amplitude between $1$ and $7$. The arrows are added, and the length depends on the angle.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How many digits [base]
+::: esercizio Significant decimal digits [base]
 How many significant decimal digits correspond to $53$ binary digits? And what is the largest $N$ for which all integers up to $N$ are represented exactly?
 >>> soluzione
 **The digits.** $53\log_{10}2\approx 15.95$: almost sixteen.
@@ -172,7 +172,7 @@ How many significant decimal digits correspond to $53$ binary digits? And what i
 **The integers.** $2^{53}=9\,007\,199\,254\,740\,992$. The next one falls between two marks.
 :::
 
-::: esercizio Three phasors [base]
+::: esercizio Three-phase system [base]
 Three voltages of equal amplitude have phases $0°$, $120°$ and $240°$. What is their sum at every instant?
 >>> soluzione
 **The phasors.** They are the three cube roots of unity, multiplied by the amplitude: the sum is zero.
@@ -180,7 +180,7 @@ Three voltages of equal amplitude have phases $0°$, $120°$ and $240°$. What i
 **The use.** It is the reason why a balanced three-phase power line can do without the return wire.
 :::
 
-::: esercizio Rewriting to save the digits [medio]
+::: esercizio Reformulation against cancellation [medio]
 For $x=10^{-8}$ the formula $\tfrac{1-\cos x}{x^2}$ in double precision gives $0$. What is its true value? Find a stable form.
 >>> soluzione
 **Why zero.** $\cos x=1-5\cdot 10^{-17}$, and the nearest mark below $1$ is $1.1\cdot 10^{-16}$ away: the result is rounded to $1$.
@@ -190,7 +190,7 @@ For $x=10^{-8}$ the formula $\tfrac{1-\cos x}{x^2}$ in double precision gives $0
 **The value.** Practically $\tfrac12$.
 :::
 
-::: esercizio The best step [medio]
+::: esercizio Optimal step for a numerical derivative [medio]
 To estimate a derivative we use $\tfrac{f(x+h)-f(x)}h$. The error of the formula is about $h$, that of rounding about $\tfrac uh$ with $u=10^{-16}$. Which $h$ is best, and how many digits do we get?
 >>> soluzione
 **The balance.** $h+\tfrac uh$ is least for $h=\sqrt u=10^{-8}$.
@@ -200,7 +200,7 @@ To estimate a derivative we use $\tfrac{f(x+h)-f(x)}h$. The error of the formula
 **The surprise.** With $h=10^{-13}$ the error climbs back to one thousandth: a smaller step makes the result worse.
 :::
 
-::: esercizio The order of a sum [avanzato]
+::: esercizio Order of the addends and error [avanzato]
 $n$ positive numbers are added in the machine. Prove that, with the same numbers, it pays to start from the smallest, and explain the role of pairwise summation.
 >>> soluzione
 **The error of one step.** Every partial sum $s_k$ is rounded with error at most $u\,s_k$. In total, neglecting terms in $u^2$, at most $u(s_2+s_3+\dots+s_n)$.
@@ -212,21 +212,21 @@ $n$ positive numbers are added in the machine. Prove that, with the same numbers
 
 ## Did you get it? {#domande}
 
-::: domanda Why one tenth is awkward
+::: domanda Fractions representable in base two
 Why is $0.1$ rounded in the machine and $0.375$ is not?
 ( ) Because $0.375$ has more digits. | What counts are the digits in base two.
 (x) Because $0.375=\tfrac38$ has a power of two as denominator. | $0.1=\tfrac1{10}$ in base two is periodic.
 ( ) Because $0.1$ is too small. | Much smaller numbers, such as $2^{-100}$, are exact.
 :::
 
-::: domanda Where digits are lost
+::: domanda Operations at risk of cancellation
 Which operation can destroy almost all the correct digits at a stroke?
 ( ) Multiplying two very large numbers. | The relative error of a product is about the sum of the two: it stays small.
 ( ) Dividing by a very small number. | In a quotient too the relative errors only add up.
 (x) Subtracting two almost equal numbers. | The common digits disappear, and the error keeps its former size.
 :::
 
-::: domanda The derivative of a wave
+::: domanda Derivative of a phasor
 A wave has phasor $Z$. The phasor of its derivative is:
 (x) $i\omega Z$ | Differentiating $e^{i\omega t}$ brings out the factor $i\omega$: a quarter turn ahead, amplitude times $\omega$.
 ( ) $\omega Z$ | The change of phase is missing: the cosine becomes minus sine.

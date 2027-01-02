@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il paese più malato d'Italia
+::: problema Tassi estremi nei comuni piccoli
 Un giornale pubblica la classifica dei comuni con la più alta frequenza di una malattia rara. In testa ci sono dieci paesi minuscoli di montagna, e l'articolo si chiede che cosa abbiano nell'acqua. Una lettrice scorre la classifica al contrario: anche i dieci comuni più sani sono paesi minuscoli di montagna. I numeri sono tutti corretti. Che cosa sta mostrando davvero la classifica?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quattro gruppi, stessi numeri
+::: previsione Quartetto di Anscombe
 Quattro gruppi di undici coppie $(x,y)$ hanno la stessa media di $x$ e di $y$, le stesse deviazioni standard, la stessa correlazione e la stessa retta dei minimi quadrati, fino alla seconda cifra. Quanto si somigliano i quattro disegni?
 ( ) Sono quasi identici.
 ( ) Differiscono per qualche punto spostato di poco.
@@ -86,7 +86,7 @@ I tassi di popolazioni piccole oscillano molto. Con probabilità $p$ e $n$ abita
 | Perché comincia in quell'anno? | un punto di partenza scelto con cura |
 | Che cosa manca? | i gruppi che raccontano il contrario |
 
-::: approfondimento La rosa di Florence Nightingale
+::: approfondimento Diagramma di Florence Nightingale
 Durante la guerra di Crimea Florence Nightingale raccolse le cause di morte negli ospedali militari inglesi. Nel $1858$ le pubblicò in un diagramma a spicchi, uno per mese, con l'area proporzionale ai decessi. Lo spicchio delle malattie prevenibili copriva quasi tutto; quello delle ferite era una striscia. Il disegno, mandato a ministri e generali, sosteneva una riforma igienica, e la riforma arrivò. Nello stesso anno Nightingale fu la prima donna ammessa nella società statistica di Londra. Un grafico onesto può essere anche un argomento potente.
 :::
 
@@ -102,7 +102,7 @@ Ogni famiglia con quote di spesa diverse ha quindi un'inflazione diversa dallo s
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due città e un denominatore
+::: esempio Conteggi e tassi
 La città A ha avuto $900$ furti con $600\,000$ abitanti, la città B $200$ con $80\,000$. Dove si ruba di più?
 
 **I conteggi.** A ne ha più del quadruplo.
@@ -112,7 +112,7 @@ La città A ha avuto $900$ furti con $600\,000$ abitanti, la città B $200$ con 
 **La lettura.** Il denominatore ribalta il confronto. Resta da chiedersi se sia quello giusto: una città turistica ha molte più persone dei suoi abitanti.
 :::
 
-::: esempio Un paniere di tre beni
+::: esempio Indice dei prezzi di un paniere
 Una famiglia spende $600$ euro di affitto, $300$ di cibo e $100$ di trasporti. In un anno l'affitto sale del $2\%$, il cibo del $10\%$, i trasporti del $5\%$. Qual è la sua inflazione? E per chi vive in una casa di proprietà, con le altre due voci uguali?
 
 **Con l'affitto.** $0{,}6\cdot 2+0{,}3\cdot 10+0{,}1\cdot 5=4{,}7\%$.
@@ -147,21 +147,21 @@ Le colonne sono il tasso minimo e massimo del gruppo, ogni mille abitanti, e qua
 
 ## Gli errori tipici {#errori}
 
-::: errore Due assi verticali per suggerire un legame
+::: errore Doppio asse verticale
 Con due scale scelte a piacere, due curve qualunque si possono sovrapporre. Per confrontare gli andamenti si parte entrambe da $100$ nello stesso anno, oppure si disegnano in due riquadri.
 :::
 
-::: errore Confondere punti percentuali e percentuali
+::: errore Punti percentuali confusi con percentuali
 Un tasso che passa dal $4\%$ al $5\%$ cresce di un punto percentuale e del $25\%$. Entrambe le frasi sono corrette, e chi ne sceglie una sceglie anche l'effetto.
 :::
 
-::: errore Dare un rischio relativo senza quello di partenza
+::: errore Rischio relativo privo di riferimento
 «Raddoppia il rischio» può voler dire da uno a due su un milione, oppure da uno a due su dieci. Accanto a ogni rapporto servono i due valori.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Misurare l'esagerazione [base]
+::: esercizio Fattore di distorsione di un grafico [base]
 Due barre rappresentano $48$ e $52$, con l'asse che parte da $44$. Quanto vale l'esagerazione?
 >>> soluzione
 **Nei dati.** $\tfrac{52-48}{48}\approx 8{,}3\%$.
@@ -171,7 +171,7 @@ Due barre rappresentano $48$ e $52$, con l'asse che parte da $44$. Quanto vale l
 **Il rapporto.** $12$, come dice la formula $\tfrac a{a-t}=\tfrac{48}4$.
 :::
 
-::: esercizio Monete disegnate [base]
+::: esercizio Aree e volumi in un'infografica [base]
 Un'infografica rappresenta un consumo triplicato con una moneta di diametro triplo. Di quanto cresce l'area? Quale diametro sarebbe corretto?
 >>> soluzione
 **L'area.** $3^2=9$ volte.
@@ -179,7 +179,7 @@ Un'infografica rappresenta un consumo triplicato con una moneta di diametro trip
 **Il diametro giusto.** $\sqrt3\approx 1{,}73$ volte quello di partenza.
 :::
 
-::: esercizio Quale mezzo è più sicuro [medio]
+::: esercizio Scelta del denominatore di un rischio [medio]
 Un mezzo X ha $2$ incidenti gravi ogni miliardo di chilometri e viaggia in media $1000$ chilometri per tragitto. Un mezzo Y ne ha $6$ ogni miliardo di chilometri e viaggia $10$ chilometri per tragitto. Confronta il rischio per chilometro e per tragitto.
 >>> soluzione
 **Per chilometro.** X è tre volte più sicuro.
@@ -189,7 +189,7 @@ Un mezzo X ha $2$ incidenti gravi ogni miliardo di chilometri e viaggia in media
 **La scelta.** Per lo stesso viaggio conta il chilometro. Per decidere quante volte uscire di casa conta il tragitto. Il denominatore dipende dalla domanda.
 :::
 
-::: esercizio Un indice che cambia base [medio]
+::: esercizio Dipendenza dell'indice dalla base [medio]
 I prezzi di due prodotti sono $P=(10,20)$ nel primo anno e $(20,20)$ nel secondo. Calcola la media semplice degli indici con base il primo anno, poi con base il secondo. Quale paradosso compare?
 >>> soluzione
 **Base il primo anno.** Gli indici del secondo sono $200$ e $100$, media $150$: i prezzi sarebbero saliti del $50\%$.
@@ -199,7 +199,7 @@ I prezzi di due prodotti sono $P=(10,20)$ nel primo anno e $(20,20)$ nel secondo
 **La ragione.** La media aritmetica dei rapporti dipende dalla base. Quella geometrica dà $\sqrt2$ in un verso e $\tfrac1{\sqrt2}$ nell'altro, coerenti fra loro.
 :::
 
-::: esercizio Una mappa che tenga conto dei piccoli [avanzato]
+::: esercizio Correzione dei tassi in comuni piccoli [avanzato]
 Un comune di $n=500$ abitanti ha $10$ casi di una malattia che nel paese colpisce l'$1\%$. Quante deviazioni standard dista dal valore atteso? Con quattrocento comuni uguali, quanti ne aspetti così lontani per caso, usando la legge di Poisson, per cui $P(X\ge 10)\approx 0{,}032$ con media $5$?
 >>> soluzione
 **La distanza.** Attesi $5$, deviazione $\sqrt{500\cdot 0{,}01\cdot 0{,}99}\approx 2{,}22$: $z\approx 2{,}25$.
@@ -213,21 +213,21 @@ Un comune di $n=500$ abitanti ha $10$ casi di una malattia che nel paese colpisc
 
 ## Hai capito? {#domande}
 
-::: domanda Barre che partono da novanta
+::: domanda Asse troncato in un grafico a barre
 Un grafico a barre confronta due reparti con $92$ e $96$ pezzi buoni su cento, con l'asse da $90$ a $100$. Che cosa vede chi lo guarda in fretta?
 ( ) Una differenza di circa il quattro per cento. | È la differenza vera, che il taglio dell'asse nasconde.
 ( ) Due reparti uguali. | Il taglio dell'asse ingrandisce la differenza.
 (x) Un reparto che produce il triplo dell'altro. | Le barre sono alte $2$ e $6$, e l'occhio confronta le altezze.
 :::
 
-::: domanda Le scuole migliori
+::: domanda Classifiche e numerosità dei gruppi
 In una classifica di mille scuole per voto medio, le prime venti sono quasi tutte piccole. Qual è la spiegazione da controllare per prima?
 ( ) Le scuole grandi hanno studenti meno bravi. | Le grandi stanno al centro della classifica, in entrambe le direzioni.
 (x) Le medie di pochi studenti oscillano di più. | Allora le piccole abbondano anche in fondo alla classifica.
 ( ) Le scuole piccole insegnano meglio. | Se fosse così, fra le ultime venti ce ne sarebbero poche: va controllato.
 :::
 
-::: domanda Quale numero manca
+::: domanda Rischio assoluto mancante
 «Con il nuovo farmaco gli infarti calano del $30\%$.» Che cosa serve per capire quanto conta?
 ( ) Un grafico con l'asse che parte da zero. | Aiuta a vedere il confronto, a patto di avere già i due valori.
 ( ) Il nome dell'azienda. | Può suggerire cautela, e lascia ignota la dimensione dell'effetto.

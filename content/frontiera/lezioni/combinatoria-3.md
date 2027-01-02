@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre linguaggi, un'aula
+::: problema Cardinalità dell'unione di tre insiemi
 Fra gli iscritti a un corso, $42$ conoscono Python, $35$ Java, $30$ il C. Quindici conoscono Python e Java, dodici Python e C, dieci Java e C, sei tutti e tre. Quanti conoscono almeno un linguaggio?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Multipli di due, di tre, di cinque
+::: previsione Multipli di almeno un numero assegnato
 Fra i numeri da $1$ a $100$, quanti sono divisibili per almeno uno fra $2$, $3$ e $5$?
 ( ) $103$
 ( ) $71$
@@ -78,7 +78,7 @@ Contare in due modi produce identità. Ognuna delle seguenti si legge come due d
 
 Un'altra forma dello stesso spirito è il **principio dei cassetti** generalizzato. Se $N$ oggetti stanno in $m$ cassetti, la media è $\tfrac Nm$, e almeno un cassetto ne contiene $\lceil N/m\rceil$: se tutti stessero sotto la media, il totale sarebbe minore di $N$. Sulla testa crescono meno di $200\,000$ capelli. In una città con $1{,}4$ milioni di abitanti ce ne sono dunque almeno sette con lo stesso numero di capelli, e nessuno saprà mai chi.
 
-::: approfondimento Uguaglianze che si vedono
+::: approfondimento Dimostrazioni per doppio conteggio
 Una dimostrazione algebrica di $\sum_kk\binom nk=n2^{n-1}$ occupa qualche riga di semplificazioni, e alla fine si è convinti senza sapere perché. La dimostrazione con il capitano si racconta a voce: a sinistra si sceglie una squadra di $k$ persone e poi il suo capitano; a destra si sceglie il capitano e poi, per ciascuna delle altre $n-1$ persone, se farne parte. Le squadre con capitano sono le stesse. I matematici chiamano **biiettive** le dimostrazioni di questo tipo, e le cercano anche per formule già dimostrate, perché rivelano una ragione. Alcune mancano ancora: ci sono identità vere da decenni, verificate con l'algebra o al calcolatore, di cui nessuno ha trovato una corrispondenza che le renda evidenti.
 :::
 
@@ -90,7 +90,7 @@ Una dimostrazione algebrica di $\sum_kk\binom nk=n2^{n-1}$ occupa qualche riga d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Contare i numeri primi fino a cento
+::: esempio Numero dei primi minori di cento
 Un numero composto minore o uguale a $100$ ha un divisore primo al più $10$: uno fra $2,3,5,7$.
 
 **Le somme.** $S_1=50+33+20+14=117$, $S_2=16+10+7+6+4+2=45$, $S_3=3+2+1+0=6$, $S_4=0$.
@@ -100,7 +100,7 @@ Un numero composto minore o uguale a $100$ ha un divisore primo al più $10$: un
 **Le correzioni.** Restano $22$ numeri. Fra essi c'è $1$, da togliere; mancano $2,3,5,7$, da aggiungere: $22-1+4=25$ primi.
 :::
 
-::: esempio Tutti ricevono qualcosa
+::: esempio Numero di funzioni suriettive
 $5$ regali diversi a $3$ bambini, e nessuno deve restare senza. In quanti modi?
 
 **Senza vincolo.** Ogni regalo sceglie il bambino: $3^5=243$.
@@ -110,7 +110,7 @@ $5$ regali diversi a $3$ bambini, e nessuno deve restare senza. In quanti modi?
 **Il risultato.** $243-96+3=150$. Sono le funzioni suriettive da $5$ a $3$ elementi.
 :::
 
-::: esempio Somme lungo una diagonale
+::: esempio Identità della mazza da hockey
 Calcolare $\binom22+\binom32+\binom42+\dots+\binom{10}2$ senza sommare.
 
 **L'insieme.** I terzetti di numeri fra $1$ e $11$.
@@ -151,21 +151,21 @@ Con divisori che hanno fattori comuni, come $4,6,10$, l'intersezione si trova co
 
 ## Gli errori tipici {#errori}
 
-::: errore Fermarsi alle coppie
+::: errore Inclusione ed esclusione interrotta alle coppie
 $|A|+|B|+|C|$ meno le tre intersezioni toglie il centro del tutto. Il controllo elemento per elemento lo rivela: saldo $3-3=0$.
 :::
 
-::: errore Confondere «soltanto» con «anche»
+::: errore Intersezione esclusiva e intersezione piena
 «Quindici conoscono Python e Java» comprende chi conosce anche il C. Le zone del disegno con esattamente due linguaggi sono più piccole: $15-6=9$.
 :::
 
-::: errore Due conti di insiemi diversi
+::: errore Doppio conteggio di insiemi diversi
 Prima di scrivere l'uguaglianza si controlla che i due conti descrivano **gli stessi** oggetti. Contare le squadre a sinistra e le squadre con capitano a destra produce un'identità falsa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due insiemi [base]
+::: esercizio Unione di due insiemi [base]
 In un gruppo di $80$ persone $50$ parlano inglese, $30$ francese e $12$ nessuna delle due lingue. Quante le parlano entrambe? Quante soltanto l'inglese?
 >>> soluzione
 **Almeno una.** $80-12=68$.
@@ -175,7 +175,7 @@ In un gruppo di $80$ persone $50$ parlano inglese, $30$ francese e $12$ nessuna 
 **Soltanto inglese.** $50-12=38$.
 :::
 
-::: esercizio Cassetti [base]
+::: esercizio Principio dei cassetti [base]
 Quante persone servono per essere certi che almeno due compiano gli anni nello stesso mese? E almeno quattro?
 >>> soluzione
 **Almeno due.** $13$, uno più dei mesi.
@@ -183,7 +183,7 @@ Quante persone servono per essere certi che almeno due compiano gli anni nello s
 **Almeno quattro.** Con $36$ persone possono essere tre per mese. Ne servono $37$.
 :::
 
-::: esercizio Password con tutti i tipi [medio]
+::: esercizio Parole con almeno un simbolo di ogni tipo [medio]
 Quante parole di $4$ simboli dall'alfabeto $\{a,b,c,1,2\}$ contengono almeno una lettera e almeno una cifra? E quante contengono ciascuna delle tre lettere almeno una volta?
 >>> soluzione
 **La prima.** Tutte $5^4=625$; senza lettere $2^4=16$; senza cifre $3^4=81$; senza nulla $0$: $625-97=528$.
@@ -193,7 +193,7 @@ Quante parole di $4$ simboli dall'alfabeto $\{a,b,c,1,2\}$ contengono almeno una
 **Il saldo.** $625-768+243-16=84$. Il controllo: una lettera doppia, $3\cdot\tfrac{4!}{2!}=36$, oppure una cifra, $2\cdot4!=48$.
 :::
 
-::: esercizio Un'identità da raccontare [medio]
+::: esercizio Dimostrazione combinatoria di un'identità [medio]
 Dimostra, contando in due modi, che $\binom{2n}2=2\binom n2+n^2$. Poi trova la formula analoga per $\binom{3n}2$.
 >>> soluzione
 **L'insieme.** Le coppie fra $2n$ persone, divise in $n$ con la maglia rossa e $n$ con la blu.
@@ -203,7 +203,7 @@ Dimostra, contando in due modi, che $\binom{2n}2=2\binom n2+n^2$. Poi trova la f
 **Con tre colori.** $3\binom n2+3n^2$: tre gruppi, e tre coppie di gruppi.
 :::
 
-::: esercizio Coppie che si odiano [avanzato]
+::: esercizio Disposizioni senza coppie adiacenti [avanzato]
 Tre coppie si siedono in fila su $6$ sedie. In quanti modi nessuno sta accanto al proprio compagno?
 >>> soluzione
 **Gli insiemi.** $A_i$: la coppia $i$ è vicina. Una coppia vicina si tratta come un blocco, che si può girare in $2$ modi.
@@ -217,21 +217,21 @@ Tre coppie si siedono in fila su $6$ sedie. In quanti modi nessuno sta accanto a
 
 ## Hai capito? {#domande}
 
-::: domanda Il saldo di un elemento
+::: domanda Conteggio di un elemento comune a quattro insiemi
 Un elemento sta in esattamente quattro insiemi. Quante volte è contato in $S_2$?
 ( ) $4$ | È il conto in $S_1$.
 ( ) $2$ | $2$ è il numero di insiemi per intersezione.
 (x) $6$ | Le coppie di insiemi che lo contengono: $\binom42$.
 :::
 
-::: domanda Dati impossibili
+::: domanda Coerenza di dati campionari
 Un sondaggio su $100$ persone dichiara: $70$ usano il treno, $60$ l'autobus, $20$ entrambi. Che cosa se ne deduce?
 (x) I dati contengono un errore. | L'unione avrebbe $110$ persone, più del totale.
 ( ) Tutti usano almeno un mezzo. | Servirebbe un'unione di $100$.
 ( ) $10$ persone non usano nulla. | $70+60-20$ supera $100$: il conto va oltre il totale.
 :::
 
-::: domanda Perché vale l'identità
+::: domanda Somma dei coefficienti binomiali
 $\binom n0+\binom n1+\dots+\binom nn=2^n$ perché:
 ( ) I coefficienti raddoppiano da una riga all'altra. | Raddoppia la somma; i singoli no.
 ( ) Ogni coefficiente è una potenza di due. | $\binom42=6$ la smentisce.

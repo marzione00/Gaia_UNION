@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How many files are in this folder
+::: problema Counting files in nested folders
 A folder contains files and other folders, which in turn contain files and folders, and so on. How many files are there altogether?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 The first lab runs the factorial, the product of the numbers from $1$ to $n$: $4!=4\cdot 3\cdot 2\cdot 1=24$. The function multiplies $n$ by the factorial of $n-1$.
 
-::: previsione The first multiplication
+::: previsione Order of the multiplications in the factorial
 The function is called with $n=4$. When is the first multiplication performed?
 ( ) At once: $4\cdot 3$.
 ( ) At the second call.
@@ -53,7 +53,7 @@ Move one step at a time. On the left the line being executed, on the right the *
 
 The descent opens the calls, the ascent closes them. The turning point is the case with $n=0$. Each call keeps its own value of $n$: the five variables have the same name and live separately, one for each open call.
 
-::: previsione When there are two questions
+::: previsione Double recursion of Fibonacci
 Fibonacci numbers are obtained by adding the two previous ones: $0,1,1,2,3,5,\dots$ The function for the number in place $n$ calls itself twice, with $n-1$ and with $n-2$, and answers at once for $n=0$ and $n=1$. How many calls are needed in all for $n=4$?
 ( ) Five, one for each number from $0$ to $4$.
 ( ) Eight.
@@ -123,7 +123,7 @@ The proof retraces the function: the base case of the program is the base of the
 
 ## Worked examples {#esempi}
 
-::: esempio The files in the folder
+::: esempio Counting function on a folder tree
 Write a function that counts the files in a folder with subfolders.
 
 **The representation.** We describe a folder with a dictionary: each name corresponds to a size, if it is a file, or to another dictionary, if it is a folder.
@@ -157,7 +157,7 @@ print(count_files(course))
 The four files are `notes.txt`, `a.py`, `b.py` and `c.py`. The function has gone through three levels, and the code contains a single loop.
 :::
 
-::: esempio The sum of the digits
+::: esempio Recursive sum of the digits
 Write a function that adds up the digits of a positive integer, for instance $4725\to 18$.
 
 **The smaller problem.** Removing the last digit leaves a shorter number: $472$. The sum we want is that of $472$ plus the last digit, $5$.
@@ -182,7 +182,7 @@ print(digit_sum(4725))
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the base case
+::: errore Omitted base case
 If no case answers directly, the chain of calls goes on until the memory reserved for the stack runs out. Python stops the program with the error `RecursionError`.
 
 ```python Without a base case
@@ -198,17 +198,17 @@ stack exhausted
 ```
 :::
 
-::: errore Approaching the base case without reaching it
+::: errore Unreachable base case
 The base case may exist and remain out of reach. The function `factorial` called with $-1$ goes to $-2$, $-3$ and so on, moving away from $0$. With $2.5$ it goes to $1.5$, $0.5$, $-0.5$ and skips zero. It is wise to check the argument before starting, or to write the condition so that no value can slip through.
 :::
 
-::: errore Losing the answer
+::: errore Returned value not used
 A recursive call returns a value, and that value must be used. Writing `digit_sum(n // 10)` on a line of its own, without `return` and without an assignment, performs the calculation and throws its result away. The mistake is insidious because the program terminates normally and returns `None`.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following a function [base]
+::: esercizio Trace of a recursive function [base]
 What does `f(3)` return, and how many calls are opened?
 
 ```python A function to follow
@@ -229,7 +229,7 @@ print(f(10))
 **The calls.** There are four: the arguments $3$, $2$, $1$, $0$. The function adds up the numbers from $1$ to $n$: for $n=10$ it indeed gives $55$.
 :::
 
-::: esercizio For which numbers it terminates [base]
+::: esercizio Termination domain [base]
 A function `g` returns $1$ if $n=1$, otherwise $n\cdot g(n-2)$. For which integers $n$ does it terminate? What does it compute when it terminates?
 >>> soluzione
 **The positive odd numbers.** Starting from $7$ we pass through $5$, $3$ and $1$: the base case is reached. This happens for every positive odd $n$.
@@ -239,7 +239,7 @@ A function `g` returns $1$ if $n=1$, otherwise $n\cdot g(n-2)$. For which intege
 **What it computes.** The product of the odd numbers up to $n$: $g(7)=7\cdot 5\cdot 3\cdot 1=105$. To include the even numbers it is enough to add a second base case, for instance $g(0)=1$.
 :::
 
-::: esercizio Before or after the call [medio]
+::: esercizio Order of printing and calling [medio]
 Two functions differ only in the position of `print`. What do they print with $n=3$?
 
 ```python Two positions for the same line
@@ -268,7 +268,7 @@ after(5)
 **The rule.** What comes before the recursive call happens in the order of opening, what comes after it in the order of closing. It is the same reason why the multiplications of the factorial begin from the smallest number.
 :::
 
-::: esercizio A word backwards [medio]
+::: esercizio Recursive reversal of a string [medio]
 Write a recursive function that reverses a string, and follow its execution with `"star"`.
 >>> soluzione
 **The smaller problem.** If we know how to reverse the string without its first character, it is enough to add that character at the end.
@@ -291,7 +291,7 @@ rats
 **The trace.** The calls receive `star`, `tar`, `ar`, `r` and the empty string. On the way back they form `r`, `ra`, `rat`, `rats`.
 :::
 
-::: esercizio The ways to climb a staircase [avanzato]
+::: esercizio Ways to climb a staircase by ones and twos [avanzato]
 A staircase has $n$ steps, and each stride covers one or two of them. In how many ways can we reach the top? Find a recursive definition and compute the result for $n=5$.
 >>> soluzione
 **The last stride.** To reach step $n$ we start from step $n-1$, with a stride of one, or from step $n-2$, with a stride of two. The two cases exclude each other and cover all the possibilities.
@@ -305,21 +305,21 @@ A staircase has $n$ steps, and each stride covers one or two of them. In how man
 
 ## Did you get it? {#domande}
 
-::: domanda What the base case is for
+::: domanda Consequences of removing the base case
 What happens if the base case is removed from a correct recursive function?
 ( ) The result becomes wrong by one. | There is no result at all: without a call that answers on its own no answer can come back.
 (x) Calls keep opening until the stack runs out. | The base case is the only point at which the descent stops. Without it every call opens another.
 ( ) The function becomes slower and gives the same result. | Time is the lesser matter: the function no longer terminates.
 :::
 
-::: domanda The stack at its deepest point
+::: domanda Maximum depth of the stack
 While the factorial of $5$ is being computed, how many calls are open at the moment the base case is reached?
 ( ) One, because the previous ones have already finished. | The previous ones are waiting for the answer of the next: they all stay open.
 ( ) Five. | The call of the base case would be missing. The arguments go from $5$ to $0$, and there are six of them.
 (x) Six. | The calls with argument $5$, $4$, $3$, $2$, $1$ and $0$ are open. The depth is $n+1$.
 :::
 
-::: domanda The names of the variables
+::: domanda Local environment of each call
 While `factorial(4)` is running there are several calls with a variable named `n`. How do they stay distinct?
 (x) Each call has its own activation record, with its own `n`. | The name is the same, the memory space is different. When a call closes, the one below finds its own value intact.
 ( ) The value of `n` is overwritten and then recomputed on the way back. | If that were so, after the return of `factorial(0)` all calls would have $n=0$ and the product would be zero.

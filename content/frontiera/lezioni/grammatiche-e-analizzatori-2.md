@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto fa 8 − 4 − 2
+::: problema Ambiguità di un'espressione aritmetica
 «Ho visto un uomo con il binocolo»: chi lo teneva in mano, io o lui? La frase è una, le letture sono due. A un calcolatore succede lo stesso con `8-4-2`: può valere $2$, oppure $6$, a seconda di quale sottrazione si raggruppa per prima. Fra persone il dubbio si scioglie con il buon senso. Un programma ha bisogno di una regola scritta **dentro** la grammatica. Come si riconosce una grammatica che ammette due letture, e come si corregge?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante letture ha una somma lunga
+::: previsione Numero di alberi di una somma
 Con le regole $E\to E+E\mid E-E\mid n$, quanti alberi diversi ha un'espressione con **quattro** operazioni, come `8-4-2+1-3`?
 ( ) Due.
 ( ) Quattro, uno per operazione.
@@ -80,7 +80,7 @@ Per togliere l'ambiguità delle espressioni si decide prima che cosa si vuole. D
 
 Può andare peggio. Il linguaggio $\{a^ib^jc^k: i=j\text{ oppure }j=k\}$ è **ambiguo per natura**: ogni grammatica che lo genera dà due alberi a certe parole $a^nb^nc^n$. E nessun programma sa dire, davanti a una grammatica qualunque, se è ambigua: lo dimostreremo con le [riduzioni](unit:indecidibilita-e-riduzioni-3).
 
-::: approfondimento L'altrimenti di nessuno
+::: approfondimento Ambiguità del ramo altrimenti
 Nel $1960$ il rapporto su ALGOL permetteva di scrivere: se piove, se fa freddo, prendi il cappotto, altrimenti esci in maglietta. A quale «se» appartiene l'«altrimenti»? Con il primo, chi esce con la pioggia e il caldo non riceve istruzioni; con il secondo le riceve. La grammatica dava due alberi, e se ne accorsero dopo la pubblicazione. Il C scelse una regola a voce: l'«altrimenti» va con il «se» più vicino. Python la rese visibile con i rientri, altri linguaggi con una parola che chiude. È lo stesso difetto di `8-4-2`, e costa ancora errori: chi legge si fida dell'impaginazione, il compilatore dell'albero.
 :::
 
@@ -96,7 +96,7 @@ La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogn
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere 2 · 3 + 4 · 5 con le regole a piani
+::: esempio Analisi con una grammatica stratificata
 **La prima scelta.** Fuori dalle parentesi c'è un $+$: si parte da $E\Rightarrow E+T$.
 
 **A sinistra.** $E\Rightarrow T\Rightarrow T\cdot F\Rightarrow F\cdot F\Rightarrow2\cdot3$, che vale $6$.
@@ -106,7 +106,7 @@ La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogn
 **In cima.** $6+20=26$. Leggere $2\cdot(3+4)\cdot5=70$ chiederebbe una $T$ con un $+$ scoperto dentro: impossibile senza parentesi.
 :::
 
-::: esempio La potenza si raggruppa da destra
+::: esempio Associatività a destra della potenza
 Per convenzione $2^{3^2}=2^9=512$, mentre $(2^3)^2=64$. Come si scrive la regola?
 
 **Un piano in più.** La potenza lega più del prodotto: $T\to T\cdot P\mid P$ e $P\to F\uparrow P\mid F$.
@@ -151,21 +151,21 @@ Quattordici alberi, e sei valori diversi per la stessa scritta. L'ultima riga co
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimostrare l'ambiguità con due derivazioni qualunque
+::: errore Derivazioni diverse con lo stesso albero
 $E\Rightarrow E+E\Rightarrow1+E\Rightarrow1+2$ e $E\Rightarrow E+E\Rightarrow E+2\Rightarrow1+2$ sono due derivazioni dello **stesso** albero. Servono due alberi, o due derivazioni entrambe sinistre.
 :::
 
-::: errore Fidarsi di un esempio con un albero solo
+::: errore Assenza di ambiguità dedotta da un esempio
 La parola `1+2` ha un albero anche nella grammatica ambigua. Per dire che una grammatica è ambigua basta una parola; per dire che non lo è serve un ragionamento su tutte.
 :::
 
-::: errore Aggiustare con le parentesi nel testo
+::: errore Parentesi imposte a chi scrive
 Chiedere a chi scrive di mettere sempre le parentesi cambia il **linguaggio**: `1+2+3` diventerebbe un errore. Le regole a piani lasciano le parole come sono e tolgono gli alberi di troppo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare il doppione [base]
+::: esercizio Grammatica ambigua per un linguaggio semplice [base]
 Dimostra che $S\to aS\mid Sa\mid a$ è ambigua, e scrivi una grammatica non ambigua per lo stesso linguaggio.
 >>> soluzione
 **Due alberi.** La parola $aa$ nasce da $S\Rightarrow aS\Rightarrow aa$ e da $S\Rightarrow Sa\Rightarrow aa$: regole diverse in cima, alberi diversi.
@@ -173,7 +173,7 @@ Dimostra che $S\to aS\mid Sa\mid a$ è ambigua, e scrivi una grammatica non ambi
 **La correzione.** Il linguaggio è $a^n$ con $n\ge1$: basta $S\to aS\mid a$.
 :::
 
-::: esercizio Contare gli alberi [base]
+::: esercizio Numero di alberi con cinque addendi [base]
 Nella grammatica $E\to E+E\mid n$ quanti alberi ha una somma di quattro numeri? Elenca i raggruppamenti.
 >>> soluzione
 **In cima il primo $+$.** A destra restano tre numeri, con $2$ alberi.
@@ -183,7 +183,7 @@ Nella grammatica $E\to E+E\mid n$ quanti alberi ha una somma di quattro numeri? 
 **L'elenco.** $a+(b+(c+d))$, $a+((b+c)+d)$, $(a+b)+(c+d)$, $(a+(b+c))+d$, $((a+b)+c)+d$.
 :::
 
-::: esercizio Piani per la logica [medio]
+::: esercizio Grammatica non ambigua per formule logiche [medio]
 Scrivi una grammatica non ambigua per formule con lettera $p$, negazione $\lnot$, congiunzione $\land$, disgiunzione $\lor$ e parentesi, dove $\lnot$ lega più di $\land$ e $\land$ più di $\lor$. Come si legge $\lnot p\lor p\land p$?
 >>> soluzione
 **I piani.** $D\to D\lor C\mid C$, $C\to C\land N\mid N$, $N\to\lnot N\mid(D)\mid p$.
@@ -191,7 +191,7 @@ Scrivi una grammatica non ambigua per formule con lettera $p$, negazione $\lnot$
 **La lettura.** Fuori dalle parentesi c'è un $\lor$: è l'operazione in cima. A sinistra $\lnot p$, a destra $p\land p$: $(\lnot p)\lor(p\land p)$.
 :::
 
-::: esercizio Da destra invece che da sinistra [medio]
+::: esercizio Effetto della ricorsione a destra [medio]
 Con $E\to T-E\mid T$ e $T\to n$, quanto vale `9-4-3-1`? E con $E\to E-T\mid T$?
 >>> soluzione
 **Da destra.** $9-(4-(3-1))=9-(4-2)=7$.
@@ -199,7 +199,7 @@ Con $E\to T-E\mid T$ e $T\to n$, quanto vale `9-4-3-1`? E con $E\to E-T\mid T$?
 **Da sinistra.** $((9-4)-3)-1=1$. Le due grammatiche hanno le stesse parole e nessuna è ambigua: danno però un albero solo **diverso**. Togliere l'ambiguità vuol dire anche scegliere quale lettura tenere.
 :::
 
-::: esercizio La grammatica delle parentesi che raddoppia [avanzato]
+::: esercizio Alberi infiniti per una stessa parola [avanzato]
 Dimostra che $S\to SS\mid(S)\mid\varepsilon$ dà **infiniti** alberi alla parola `()`, e che $S\to(S)S\mid\varepsilon$ ne dà uno solo a ogni parola.
 >>> soluzione
 **Infiniti.** Da $S\Rightarrow SS$ una delle due $S$ può sparire con $\varepsilon$. Lo si fa quante volte si vuole, e l'albero cresce mentre la parola resta `()`.
@@ -211,21 +211,21 @@ Dimostra che $S\to SS\mid(S)\mid\varepsilon$ dà **infiniti** alberi alla parola
 
 ## Hai capito? {#domande}
 
-::: domanda Quando una grammatica è ambigua
+::: domanda Criterio di ambiguità
 Che cosa basta mostrare per dire che una grammatica è ambigua?
 ( ) Che una parola ha due derivazioni. | Possono cambiare soltanto l'ordine delle sostituzioni, con lo stesso albero.
 ( ) Che due parole diverse hanno lo stesso albero. | È impossibile: le foglie dell'albero sono la parola.
 (x) Una parola con due alberi diversi. | È la definizione: ne basta una.
 :::
 
-::: domanda Dove mettere il prodotto
+::: domanda Precedenza e profondità nell'albero
 Nell'albero di $1+2\cdot3$ letto nel modo abituale, dove sta il prodotto?
 ( ) In cima, perché è l'operazione più forte. | Più forte vuol dire che lega i suoi pezzi per prima, quindi sta in basso.
 ( ) Sullo stesso piano della somma. | Allora servirebbe un'altra regola per decidere chi viene prima.
 (x) Sotto la somma, perché si calcola prima. | I valori salgono dalle foglie: chi sta in basso è pronto prima.
 :::
 
-::: domanda Il lato della ricorsione
+::: domanda Ricorsione a sinistra e sottrazione
 Per la sottrazione si usa $E\to E-T\mid T$. Che cosa cambierebbe con $E\to T-E\mid T$?
 ( ) Nulla, perché entrambe hanno un albero solo. | L'albero è uno, e ha un'altra forma.
 ( ) Il linguaggio: alcune espressioni sparirebbero. | Le parole generate sono le stesse.

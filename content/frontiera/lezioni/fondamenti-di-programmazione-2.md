@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Nove anni di errore
+::: problema Errore nascosto nella ricerca binaria
 Cercare in un elenco ordinato aprendolo sempre a metà è un'idea vecchia quanto i vocabolari. Il linguaggio Java ne aveva una versione scritta da un esperto, usata da milioni di programmi, provata per anni. Nel $2006$ si scoprì che su elenchi molto lunghi si fermava con un errore: la somma di due posti, calcolata prima di dividere per due, usciva dai trentadue bit. Le prove erano andate tutte bene. Come si può essere **sicuri** di un programma, se provarlo è insufficiente?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quale frase regge
+::: previsione Riconoscimento di un invariante
 Il ciclo somma i numeri: `s = 0`, `i = 0`, e finché `i < n` esegue `s = s + i`, `i = i + 1`. Quale frase è vera **ogni** volta che si guarda la condizione?
 ( ) $s=n(n-1)/2$.
 ( ) $s=i(i+1)/2$.
@@ -73,7 +73,7 @@ Un ciclo è corretto se si trovano un **invariante** $I$ e una **variante** $t$,
 
 In un programma vero l'invariante si può scrivere come `assert`: la macchina lo controlla a ogni giro e si ferma alla prima bugia. È una prova, più severa delle altre, perché denuncia l'errore **dove nasce**.
 
-::: approfondimento Assegnare un significato
+::: approfondimento Logica di Floyd e Hoare
 Nel $1967$ Robert Floyd propose di attaccare a ogni freccia di un diagramma una proposizione, vera ogni volta che l'esecuzione ci passa. Due anni dopo Tony Hoare ne fece un piccolo sistema di regole, una per ogni costrutto, e scrisse che un programma si può trattare come un oggetto matematico. Per anni sembrò un esercizio da lavagna: le dimostrazioni erano più lunghe dei programmi, e chi garantiva le dimostrazioni? La svolta venne quando a controllarle furono altri programmi. Oggi si dimostrano corretti nuclei di sistemi operativi, compilatori, protocolli di sicurezza, i comandi di linee ferroviarie senza conducente. Sono pochi, e costano. Per tutti gli altri l'eredità è un modo di pensare: prima di scrivere un ciclo, dire a parole che cosa resta vero.
 :::
 
@@ -87,7 +87,7 @@ Nel $1967$ Robert Floyd propose di attaccare a ogni freccia di un diagramma una 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La potenza veloce, spiegata dal suo invariante
+::: esempio Invariante della potenza veloce
 Per calcolare $x^n$ si parte da `r = 1`, `b = x`, `e = n`; finché `e > 0`, se `e` è dispari `r = r * b`, poi `b = b * b` ed `e = e // 2`. Perché funziona? Seguilo per $3^{13}$.
 
 **L'invariante.** $r\cdot b^e=x^n$. All'inizio è $1\cdot x^n$.
@@ -97,7 +97,7 @@ Per calcolare $x^n$ si parte da `r = 1`, `b = x`, `e = n`; finché `e > 0`, se `
 **I valori.** $e$: $13,6,3,1,0$. $b$: $3,9,81,6561,\dots$ $r$: $1,3,3,243,1\,594\,323$. All'uscita $e=0$ e $r=x^n$. Quattro giri al posto di dodici moltiplicazioni.
 :::
 
-::: esempio La radice intera, costruita dall'invariante
+::: esempio Radice quadrata intera
 Si cerca il più grande intero $a$ con $a^2\le n$. Scrivi il ciclo partendo dalla frase che deve restare vera.
 
 **La frase.** $a^2\le n<b^2$: la risposta sta fra $a$, compreso, e $b$, escluso. All'inizio vanno bene $a=0$, $b=n+1$.
@@ -153,21 +153,21 @@ La somma dei due posti esce dai trentadue bit e il posto di mezzo diventa negati
 
 ## Gli errori tipici {#errori}
 
-::: errore Un invariante vero e inutile
+::: errore Invariante troppo debole
 $0\le i\le n$ resta vero a ogni giro della somma, e all'uscita dice $i=n$: niente su $s$. Un invariante deve essere abbastanza **forte** da dare, insieme all'uscita, ciò che si vuole.
 :::
 
-::: errore Dimenticare di arrivare in fondo
+::: errore Terminazione non dimostrata
 Un ciclo può conservare la sua promessa per sempre senza mai finire. Invariante e variante sono due dimostrazioni diverse, e servono entrambe.
 :::
 
-::: errore Chiedere scusa dopo
+::: errore Precondizione non rispettata
 Una funzione che riceve un elenco disordinato e cerca a metà restituisce una risposta sbagliata, e la colpa è di chi l'ha chiamata. Il contratto va scritto dove chi chiama lo legge: nella prima riga della funzione, in parole.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ragionare all'indietro [base]
+::: esercizio Precondizione più debole [base]
 Quale condizione prima di `x = 2 * x + 1` garantisce $x>9$ dopo? E quale, prima di `x = x + y`, garantisce $x=10$? E prima di `x = 5`, per avere $x>3$?
 >>> soluzione
 **La prima.** $2x+1>9$, cioè $x>4$.
@@ -177,7 +177,7 @@ Quale condizione prima di `x = 2 * x + 1` garantisce $x>9$ dopo? E quale, prima 
 **La terza.** $5>3$, sempre vera: qualunque stato di partenza va bene.
 :::
 
-::: esercizio La frase del massimo [base]
+::: esercizio Invariante della ricerca del massimo [base]
 Il programma parte da `m = v[0]`, `i = 1`, e finché `i < len(v)` aggiorna `m` se `v[i] > m` e aumenta `i`. Scrivi l'invariante e controlla che dia la postcondizione.
 >>> soluzione
 **La frase.** `m` è il massimo dei primi $i$ elementi, e $i\le n$. All'inizio è il massimo di un elemento solo.
@@ -185,7 +185,7 @@ Il programma parte da `m = v[0]`, `i = 1`, e finché `i < len(v)` aggiorna `m` s
 **All'uscita.** $i\ge n$ e $i\le n$ danno $i=n$: `m` è il massimo di tutti. La precondizione è che la lista abbia almeno un elemento.
 :::
 
-::: esercizio Sommare contando [medio]
+::: esercizio Correttezza di una somma per incrementi [medio]
 Con `x = a`, `y = b`, finché `y > 0` si esegue `x = x + 1`, `y = y - 1`. Trova l'invariante e la variante. Per quali $a,b$ il programma calcola $a+b$? Che cosa restituisce per gli altri?
 >>> soluzione
 **Le due frasi.** Invariante: $x+y=a+b$. Variante: $y$.
@@ -195,7 +195,7 @@ Con `x = a`, `y = b`, finché `y > 0` si esegue `x = x + 1`, `y = y - 1`. Trova 
 **Gli altri casi.** Se $b<0$ il ciclo non fa nemmeno un giro e resta $x=a$. La precondizione $b\ge0$ è necessaria, e serve anche nell'invariante: $y\ge0$.
 :::
 
-::: esercizio Un polinomio senza potenze [medio]
+::: esercizio Schema di Horner [medio]
 Per calcolare $c_0x^n+c_1x^{n-1}+\dots+c_n$ si parte da `r = 0` e per ogni coefficiente `c`, dal primo, si esegue `r = r * x + c`. Trova l'invariante. Calcola $2x^3-x+5$ per $x=3$. Quante moltiplicazioni servono?
 >>> soluzione
 **La frase.** Dopo i primi $k$ coefficienti, $r=c_0x^{k-1}+c_1x^{k-2}+\dots+c_{k-1}$. Il giro seguente moltiplica tutto per $x$, che alza ogni esponente di uno, e aggiunge il termine nuovo.
@@ -205,7 +205,7 @@ Per calcolare $c_0x^n+c_1x^{n-1}+\dots+c_n$ si parte da `r = 0` e per ogni coeff
 **Quante.** Una per coefficiente dopo il primo: $n$. Calcolando ogni potenza da capo sarebbero circa $\tfrac{n^2}2$.
 :::
 
-::: esercizio Scendere una scala con i pianerottoli [avanzato]
+::: esercizio Terminazione con ordine lessicografico [avanzato]
 Un programma ha due interi $m,n\ge0$. Finché $m>0$ oppure $n>0$: se $n>0$ toglie $1$ a $n$; altrimenti toglie $1$ a $m$ e mette in $n$ un numero **qualsiasi**, scelto da qualcun altro. Dimostra che termina sempre. Perché è impossibile dire prima quanti giri farà?
 >>> soluzione
 **L'ordine giusto.** Si confrontano le coppie come le parole in un vocabolario: $(m',n')<(m,n)$ se $m'<m$, oppure $m'=m$ e $n'<n$. Ogni giro porta a una coppia più piccola.
@@ -217,21 +217,21 @@ Un programma ha due interi $m,n\ge0$. Finché $m>0$ oppure $n>0$: se $n>0$ togli
 
 ## Hai capito? {#domande}
 
-::: domanda Quando deve valere
+::: domanda Momenti in cui vale un invariante
 In quali momenti un invariante deve essere vero?
 (x) Ogni volta che si guarda la condizione del ciclo. | All'arrivo e dopo ogni giro, compreso l'ultimo.
 ( ) Dopo ogni singola riga del programma. | Dentro il blocco si può rompere, purché venga riparato.
 ( ) Soltanto alla fine del ciclo. | Alla fine serve, e ci si arriva perché valeva a ogni giro.
 :::
 
-::: domanda Diecimila prove riuscite
+::: domanda Collaudo e dimostrazione
 Un programma dà la risposta giusta su diecimila ingressi scelti a caso. Che cosa se ne può concludere?
 ( ) Che è corretto. | Gli ingressi sono infiniti, e le prove ne toccano diecimila.
 (x) Che eventuali errori riguardano casi rari, e restano possibili. | L'errore del problema compariva soltanto con più di un miliardo di elementi.
 ( ) Che le prove a caso sono inutili. | Trovano presto gli errori frequenti, ed è molto.
 :::
 
-::: domanda Manca un pezzo
+::: domanda Correttezza parziale e totale
 Di un ciclo si è dimostrato che conserva $I$ e che $I\wedge\lnot c$ dà il risultato voluto. Che cosa manca?
 ( ) Una prova su un esempio grande. | Un esempio aggiunge poco a una dimostrazione completa.
 (x) Che $I$ vale all'inizio, e che il ciclo termina. | Sono la base e la fine dell'induzione.

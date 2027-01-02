@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro perforazioni, un giacimento
+::: problema Stima di un giacimento da poche misure
 Una perforazione costa una fortuna. Ne hai fatte quattro lungo una linea di dieci chilometri, e in ognuna hai misurato il tenore del minerale. Vuoi stimarlo in ogni altro punto, e soprattutto sapere **quanto fidarti** della stima. Dove conviene la quinta perforazione?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove si sa di meno
+::: previsione Incertezza e distanza dai dati
 Le misure sono in $1$, $2$, $3{,}4$ e $7$. In quale di questi punti la previsione è più incerta?
 ( ) In $2{,}5$, fra due misure.
 ( ) In $5$, a metà del vuoto più grande.
@@ -81,7 +81,7 @@ Il primo termine premia chi si adatta ai dati, il secondo punisce i modelli capa
 
 La credibilità ha una lettura semplice. Un modello che ammette curve di ogni genere distribuisce la sua probabilità su moltissimi esiti, e a ciascuno ne tocca poca. Uno rigido la concentra su pochi, e rischia di avere puntato altrove. Vince chi aveva previsto dati come questi, con il minimo di libertà necessario. **Il prezzo.** Bisogna risolvere un sistema con $n$ equazioni: il lavoro cresce come $n^3$. Con mille dati è un attimo, con centomila servono approssimazioni.
 
-::: approfondimento Dall'oro del Sudafrica ai laboratori automatici
+::: approfondimento Danie Krige e il kriging
 Nel $1951$ Danie Krige, ingegnere minerario, studiò come stimare il tenore d'oro dei giacimenti del Witwatersrand da pochi campioni, tenendo conto di quanto campioni vicini si somigliano. Il matematico francese Georges Matheron ne fece una teoria e in suo onore la chiamò *krigeage*. Le stesse formule, riscoperte da chi studiava l'apprendimento automatico, oggi guidano esperimenti: un programma sceglie la prossima lega, o le prossime impostazioni di un modello, dove la previsione è promettente oppure molto incerta. Si chiama ottimizzazione bayesiana.
 :::
 
@@ -97,7 +97,7 @@ $$K(x,x)-2k^{\mathsf T}M^{-1}k+k^{\mathsf T}M^{-1}MM^{-1}k=K(x,x)-k^{\mathsf T}M
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una misura sola
+::: esempio Previsione da una sola misura
 Con $a=1$, $\ell=1$ e strumento perfetto, si misura $y=2$ in $x=0$. Che cosa si prevede in $x=1$? E se lo strumento ha rumore $s=0{,}5$?
 
 **Strumento perfetto.** $k=e^{-0{,}5}\approx 0{,}607$: media $1{,}21$, varianza $1-0{,}368=0{,}632$, deviazione $0{,}80$.
@@ -107,7 +107,7 @@ Con $a=1$, $\ell=1$ e strumento perfetto, si misura $y=2$ in $x=0$. Che cosa si 
 **La lettura.** Un dato meno sicuro sposta di meno la previsione e lascia più incertezza.
 :::
 
-::: esempio Dove perforare
+::: esempio Scelta della misura successiva
 Con quattro misure in $1$, $2$, $3{,}4$, $7$, $\ell=1{,}2$ e $a=1{,}2$, la deviazione è massima ai bordi lontani: in $10$ vale $1{,}20$. Conviene misurare proprio lì?
 
 **Il conto.** Si prova ogni posizione e si calcola la varianza media che resterebbe su tutta la linea. Oggi è $0{,}51$. Con la quinta misura in $10$ scende a $0{,}35$, in $9$ a $0{,}28$, in $5$ a $0{,}34$.
@@ -115,7 +115,7 @@ Con quattro misure in $1$, $2$, $3{,}4$, $7$, $\ell=1{,}2$ e $a=1{,}2$, la devia
 **La lettura.** Un punto un po' più interno illumina entrambi i lati. E si è deciso senza conoscere il valore che si troverà.
 :::
 
-::: esempio Troppo sicuri
+::: esempio Lunghezza di scala eccessiva
 Con $\ell=5$ la previsione in $5$ è $0{,}66\pm0{,}21$, una fascia strettissima. È la migliore?
 
 **La credibilità.** Il logaritmo è $-19{,}8$ contro $-4{,}65$: i dati sono circa $e^{15}$, tre milioni di volte meno probabili.
@@ -165,21 +165,21 @@ Con $K+s^2I=LL^{\mathsf T}$ media e varianza diventano prodotti di colonne risol
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare che la media di partenza è zero
+::: errore Media a priori trascurata
 Lontano dai dati la previsione torna a zero. Se si prevedono temperature intorno a $15$ gradi, prima si toglie la media, o una tendenza, e alla fine la si rimette.
 :::
 
-::: errore Confondere le due incertezze
+::: errore Incertezza sulla funzione e rumore di misura
 $v(x)$ riguarda la funzione $f$, e cala con i dati. Una misura futura avrà in più il rumore dello strumento, varianza $v(x)+s^2$, che nessuna quantità di dati elimina.
 :::
 
-::: errore Prendere la fascia per una garanzia
+::: errore Fascia intesa come garanzia
 Il $95\%$ vale se il kernel descrive bene la realtà. Si controlla lasciando fuori alcune misure e contando quante cadono nella fascia.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un passo di lunghezza [base]
+::: esercizio Previsione a una distanza assegnata [base]
 Con $a=2$ e strumento perfetto si misura $y=3$. Che cosa si prevede a distanza $\ell$, e con quale deviazione? E a distanza $3\ell$?
 >>> soluzione
 **A distanza $\ell$.** Il rapporto $k/a^2$ è $e^{-0{,}5}\approx 0{,}607$: media $1{,}82$, varianza $4(1-0{,}368)=2{,}53$, deviazione $1{,}59$.
@@ -187,7 +187,7 @@ Con $a=2$ e strumento perfetto si misura $y=3$. Che cosa si prevede a distanza $
 **A distanza $3\ell$.** $e^{-4{,}5}\approx 0{,}011$: media $0{,}03$, deviazione $2{,}00$. È come non aver misurato.
 :::
 
-::: esercizio Leggere la fascia [base]
+::: esercizio Intervalli per la funzione e per una misura [base]
 In un punto la previsione è $12$ con deviazione $1{,}5$ e il rumore dello strumento è $2$. Dai l'intervallo al $95\%$ per la funzione e quello per una nuova misura.
 >>> soluzione
 **La funzione.** $12\pm1{,}96\cdot1{,}5=12\pm2{,}94$.
@@ -195,7 +195,7 @@ In un punto la previsione è $12$ con deviazione $1{,}5$ e il rumore dello strum
 **La misura.** La deviazione è $\sqrt{1{,}5^2+2^2}=2{,}5$: $12\pm4{,}9$.
 :::
 
-::: esercizio Misurare due volte [medio]
+::: esercizio Misure ripetute nello stesso punto [medio]
 Nello stesso punto si misura $n$ volte, con $a=1$ e rumore $s$. Mostra che la previsione lì è $\tfrac n{n+s^2}\bar y$, con varianza $\tfrac{s^2}{n+s^2}$. Calcola per $s=0{,}5$, con $n=1$ e $n=2$.
 >>> soluzione
 **Il conto.** La media delle misure $\bar y$ ha varianza $1+\tfrac{s^2}n$ e covarianza $1$ con $f$. Con la formula per una misura: media $\tfrac{\bar y}{1+s^2/n}$, varianza $1-\tfrac1{1+s^2/n}$.
@@ -203,7 +203,7 @@ Nello stesso punto si misura $n$ volte, con $a=1$ e rumore $s$. Mostra che la pr
 **I numeri.** $n=1$: $0{,}8\,\bar y$ e $0{,}2$. $n=2$: $0{,}889\,\bar y$ e $0{,}111$.
 :::
 
-::: esercizio Progettare prima [medio]
+::: esercizio Progetto sequenziale delle misure [medio]
 Hai misure in $0$ e in $4$, con $\ell=1$, $a=1$, strumento perfetto. Dove, fra $0$ e $4$, la varianza è maggiore, e quanto vale circa? Perché per rispondere bastano le posizioni?
 >>> soluzione
 **Nel mezzo.** In $x=2$ i due kernel valgono $e^{-2}\approx 0{,}135$, e le misure sono quasi indipendenti fra loro ($e^{-8}$): $v\approx1-2\cdot0{,}0183\approx 0{,}96$.
@@ -211,7 +211,7 @@ Hai misure in $0$ e in $4$, con $\ell=1$, $a=1$, strumento perfetto. Dove, fra $
 **Il motivo.** In $v(x)=K(x,x)-k^{\mathsf T}M^{-1}k$ i valori $y$ non compaiono.
 :::
 
-::: esercizio La stessa curva da un'altra strada [avanzato]
+::: esercizio Equivalenza con la regressione ridge a kernel [avanzato]
 Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c^{\mathsf T}Kc$. Mostra che si ritrova la media del processo gaussiano, con $\lambda=s^2$. Che cosa manca, in questa strada?
 >>> soluzione
 **In matrici.** $\lVert y-Kc\rVert^2+\lambda c^{\mathsf T}Kc$ ha gradiente $-2K(y-Kc)+2\lambda Kc$.
@@ -223,21 +223,21 @@ Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c
 
 ## Hai capito? {#domande}
 
-::: domanda Un valore sorprendente
+::: domanda Aggiornamento dopo un valore sorprendente
 La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede lì alla fascia di incertezza, rispetto a prima di perforare?
 (x) Si stringe come con qualunque altro valore. | Conta dove si è misurato. Il valore sposta la media.
 ( ) Resta uguale. | Una misura in più toglie incertezza lì intorno.
 ( ) Si allarga: il modello ora sa di essersi sbagliato. | La formula della varianza ignora i valori. A segnalare la sorpresa è la credibilità.
 :::
 
-::: domanda A cento chilometri
+::: domanda Previsione lontano dai dati
 Chiedi al modello il tenore a cento chilometri dall'ultima perforazione. Che cosa risponde?
 ( ) Un valore enorme, come un polinomio di grado alto. | Una somma di campane lontane vale quasi zero.
 (x) La media di partenza, con l'incertezza di partenza. | Lì i dati non dicono nulla, e il modello lo ammette.
 ( ) Prolunga la tendenza degli ultimi punti. | Così farebbe una retta. Con questo kernel l'influenza dei dati svanisce.
 :::
 
-::: domanda Due modelli, stessi dati
+::: domanda Confronto fra due modelli
 Il modello A dà $0{,}2\pm0{,}4$ e credibilità $-20$; il modello B dà $0{,}2\pm1{,}6$ e credibilità $-5$. Quale usi per decidere se investire?
 ( ) Uno qualunque: la previsione è la stessa. | Cambia il rischio: con B il valore vero può essere molto diverso.
 (x) B, perché i dati lo rendono molto più credibile. | Quindici unità di logaritmo sono un fattore di circa tre milioni.

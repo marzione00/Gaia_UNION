@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'acqua di una piena ¦ The water of a flood
+::: problema Volume da misure di portata ¦ Volume from flow-rate measurements
 Durante una piena una stazione misura ogni ora la portata di un fiume, in metri cubi al secondo: $40$, $65$, $120$, $210$, $260$, $230$, $170$, $110$, $70$. Quanta acqua è passata in otto ore? La portata cambia di continuo, e la moltiplicazione «portata per tempo» vale soltanto quando la portata resta ferma.
 @ During a flood a station measures the flow of a river every hour, in cubic metres per second: $40$, $65$, $120$, $210$, $260$, $230$, $170$, $110$, $70$. How much water has passed in eight hours? The flow changes continuously, and the multiplication “flow times time” holds only when the flow stays still.
 :::
@@ -29,7 +29,7 @@ L'analogia dei pixel ha due limiti.
 @ Lit pixels always count as positive. The strips below the axis enter with a minus sign: a negative height takes away.
 
 # esperimento
-::: previsione Il doppio delle strisce ¦ Twice the strips
+::: previsione Errore in funzione del numero di strisce ¦ Error as a function of the number of strips
 L'area sotto $x^2$ fra $0$ e $1$ è $\tfrac13$. Con quattro strisce, alte quanto la curva nel loro punto medio, la somma sbaglia di $0{,}0052$. Con otto strisce sbaglia circa di:
 @ The area under $x^2$ between $0$ and $1$ is $\tfrac13$. With four strips, as high as the curve at their midpoint, the sum is wrong by $0.0052$. With eight strips it is wrong by about:
 ( ) $0{,}0052$, lo stesso
@@ -90,7 +90,7 @@ Il **valore medio** di $f$ su $[a,b]$ è $\tfrac1{b-a}\int_a^bf(x)\,dx$: l'altez
 @ The **mean value** of $f$ on $[a,b]$ is $\tfrac1{b-a}\int_a^bf(x)\,dx$: the height of the rectangle with the same base and the same area. The units of measurement follow the multiplication: metres per second times seconds make metres, watts times hours make watt-hours.
 Quanto si sbaglia fermandosi a $n$ strisce? Se $|f'|\le M_1$, con l'altezza a sinistra o a destra l'errore è al massimo $\tfrac{M_1(b-a)^2}{2n}$. Se $|f''|\le M_2$, con i trapezi è al massimo $\tfrac{M_2(b-a)^3}{12n^2}$, e con l'altezza al centro la metà. È la stessa differenza di ordine incontrata con le derivate numeriche.
 @ How wrong are we if we stop at $n$ strips? If $|f'|\le M_1$, with the height on the left or on the right the error is at most $\tfrac{M_1(b-a)^2}{2n}$. If $|f''|\le M_2$, with trapezoids it is at most $\tfrac{M_2(b-a)^3}{12n^2}$, and with the height at the centre half of that. It is the same difference of order met with numerical derivatives.
-::: approfondimento Il Metodo ritrovato ¦ The Method found again
+::: approfondimento Metodo di Archimede ¦ Archimedes' method
 Archimede sapeva che il segmento di parabola è quattro terzi del triangolo inscritto, e lo dimostrò con una costruzione rigorosa che non svela da dove venga l'idea. L'idea stava in un'altra opera, il *Metodo*, dove confessa di tagliare le figure in fette sottilissime e di pesarle idealmente su una bilancia. Quel testo si credeva perduto. Nel 1906 il filologo danese Johan Ludvig Heiberg lo riconobbe a Costantinopoli, sotto le righe di un libro di preghiere: nel tredicesimo secolo un copista aveva raschiato la pergamena per riusarla. Il codice scomparve di nuovo, riapparve a un'asta nel 1998 e fu studiato con luce ultravioletta e raggi X. Diciannove secoli prima di Newton qualcuno sommava già strisce.
 @ Archimedes knew that the parabolic segment is four thirds of the inscribed triangle, and proved it with a rigorous construction that does not reveal where the idea comes from. The idea was in another work, the *Method*, where he confesses to cutting figures into very thin slices and weighing them ideally on a balance. That text was believed lost. In 1906 the Danish philologist Johan Ludvig Heiberg recognised it in Constantinople, under the lines of a prayer book: in the thirteenth century a copyist had scraped the parchment to reuse it. The codex disappeared again, reappeared at an auction in 1998 and was studied with ultraviolet light and X-rays. Nineteen centuries before Newton someone was already adding strips.
 :::
@@ -105,7 +105,7 @@ perché nella somma tutti i valori intermedi si cancellano. Ogni somma inferiore
 @ **The area under the parabola.** With the heights on the right $S_n=\sum_{k=1}^n\left(\tfrac kn\right)^2\tfrac1n=\tfrac1{n^3}\cdot\tfrac{n(n+1)(2n+1)}6=\tfrac13+\tfrac1{2n}+\tfrac1{6n^2}$, which tends to $\tfrac13$. $\square$
 
 # esempi
-::: esempio Il volume della piena ¦ The volume of the flood
+::: esempio Stima con la regola dei trapezi ¦ Estimate by the trapezoidal rule
 Stimare l'acqua passata in otto ore con le misure del problema iniziale.
 @ Estimate the water that passed in eight hours with the measurements of the opening problem.
 **Le strisce.** Otto strisce larghe un'ora, cioè $3600$ secondi. Con l'altezza a sinistra la somma delle portate è $1205$, a destra $1235$.
@@ -115,7 +115,7 @@ Stimare l'acqua passata in otto ore con le misure del problema iniziale.
 **La portata media.** $\tfrac{1220}8=152{,}5$ metri cubi al secondo. L'errore vero resta ignoto: fra due misure il fiume può avere fatto qualunque cosa, e per saperlo servono misure più fitte.
 @ **The mean flow.** $\tfrac{1220}8=152.5$ cubic metres per second. The true error remains unknown: between two measurements the river may have done anything, and to know it we need closer measurements.
 :::
-::: esempio Quante strisce per quattro decimali ¦ How many strips for four decimals
+::: esempio Numero di strisce per una precisione assegnata ¦ Number of strips for a given accuracy
 Quante strisce a trapezio garantiscono $\int_0^1e^{-x^2}\,dx$ con errore sotto $10^{-4}$?
 @ How many trapezoidal strips guarantee $\int_0^1e^{-x^2}\,dx$ with error below $10^{-4}$?
 **Il tetto.** $f''(x)=(4x^2-2)e^{-x^2}$, che su $[0,1]$ in valore assoluto è al massimo $2$.
@@ -154,21 +154,21 @@ A ogni raddoppio trapezi e centro dividono l'errore per quattro, con segni oppos
 @ At every doubling trapezoids and midpoint divide the error by four, with opposite signs; Simpson divides it by sixteen, with the same evaluations of the function.
 
 # errori
-::: errore Dire «area» quando la funzione cambia segno ¦ Saying “area” when the function changes sign
+::: errore Integrale di una funzione di segno variabile ¦ Integral of a function of changing sign
 $\int_0^{2\pi}\sin x\,dx=0$, e la figura fra la curva e l'asse ha area $4$. Per avere l'area geometrica si integra $|f|$, dividendo dove la funzione si annulla.
 @ $\int_0^{2\pi}\sin x\,dx=0$, and the figure between the curve and the axis has area $4$. To have the geometric area we integrate $|f|$, dividing where the function vanishes.
 :::
-::: errore Trattare dx come un ornamento ¦ Treating dx as an ornament
+::: errore Significato del simbolo $dx$ ¦ Meaning of the symbol $dx$
 $dx$ ricorda la base delle strisce e dice quale variabile scorre. In $\int_0^1xt^2\,dt$ scorre $t$, e $x$ è un numero fermo: il risultato è $\tfrac x3$.
 @ $dx$ recalls the base of the strips and says which variable flows. In $\int_0^1xt^2\,dt$ it is $t$ that flows, and $x$ is a fixed number: the result is $\tfrac x3$.
 :::
-::: errore Fidarsi di poche strisce su una funzione che oscilla ¦ Trusting few strips on an oscillating function
+::: errore Campionamento insufficiente di una funzione oscillante ¦ Insufficient sampling of an oscillating function
 Con quattro strisce $\sin^2(4\pi x)$ su $[0,1]$ risulta zero, perché tutte le misure cadono dove la funzione si annulla. Il valore vero è $\tfrac12$. Le strisce devono essere più sottili dei dettagli.
 @ With four strips $\sin^2(4\pi x)$ on $[0,1]$ comes out zero, because all the measurements fall where the function vanishes. The true value is $\tfrac12$. The strips must be thinner than the details.
 :::
 
 # esercizi
-::: esercizio Il logaritmo di due ¦ The logarithm of two [base]
+::: esercizio Stima numerica di $\ln2$ ¦ Numerical estimate of $\ln2$ [base]
 Stima $\int_1^2\tfrac1x\,dx$ con quattro strisce e l'altezza al centro. Il valore vero è $\ln2=0{,}69315$.
 @ Estimate $\int_1^2\tfrac1x\,dx$ with four strips and the height at the centre. The true value is $\ln2=0.69315$.
 >>> soluzione
@@ -178,7 +178,7 @@ Stima $\int_1^2\tfrac1x\,dx$ con quattro strisce e l'altezza al centro. Il valor
 **La somma.** $0{,}25\cdot2{,}7649=0{,}6912$: manca $0{,}0019$.
 @ **The sum.** $0.25\cdot2.7649=0.6912$: $0.0019$ is missing.
 :::
-::: esercizio Lo scatto ¦ The sprint [base]
+::: esercizio Distanza da misure di velocità ¦ Distance from speed measurements [base]
 Un ciclista parte da fermo; ogni $10$ secondi la sua velocità in m/s è $0$, $6$, $11$, $15$, $18$, $20$. Fra quali valori sta lo spazio percorso in $50$ secondi? Qual è la stima migliore?
 @ A cyclist starts from rest; every $10$ seconds the speed in m/s is $0$, $6$, $11$, $15$, $18$, $20$. Between which values does the distance covered in $50$ seconds lie? Which is the best estimate?
 >>> soluzione
@@ -188,7 +188,7 @@ Un ciclista parte da fermo; ogni $10$ secondi la sua velocità in m/s è $0$, $6
 **La stima.** I trapezi danno $600$ m, cioè una velocità media di $12$ m/s.
 @ **The estimate.** The trapezoids give $600$ m, that is a mean speed of $12$ m/s.
 :::
-::: esercizio Il volume di una sfera ¦ The volume of a sphere [medio]
+::: esercizio Volume della sfera ¦ Volume of the sphere [medio]
 Taglia una sfera di raggio $R$ in dischi sottili e trova il volume, sapendo che $\int_0^Rx^2\,dx=\tfrac{R^3}3$.
 @ Cut a sphere of radius $R$ into thin discs and find the volume, knowing that $\int_0^Rx^2\,dx=\tfrac{R^3}3$.
 >>> soluzione
@@ -198,7 +198,7 @@ Taglia una sfera di raggio $R$ in dischi sottili e trova il volume, sapendo che 
 **La somma.** $2\int_0^R\pi(R^2-x^2)\,dx=2\pi\left(R^3-\tfrac{R^3}3\right)=\tfrac43\pi R^3$. È lo stesso ragionamento a fette di Archimede.
 @ **The sum.** $2\int_0^R\pi(R^2-x^2)\,dx=2\pi\left(R^3-\tfrac{R^3}3\right)=\tfrac43\pi R^3$. It is the same slicing argument as Archimedes'.
 :::
-::: esercizio Una somma che è un integrale ¦ A sum that is an integral [medio]
+::: esercizio Limite di somme come integrale ¦ Limit of sums as an integral [medio]
 Riconosci un integrale in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\frac1n}+\frac1{1+\frac2n}+\dots+\frac1{1+\frac nn}\right)$ e scrivi il limite.
 @ Recognise an integral in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\frac1n}+\frac1{1+\frac2n}+\dots+\frac1{1+\frac nn}\right)$ and write the limit.
 >>> soluzione
@@ -208,7 +208,7 @@ Riconosci un integrale in $\displaystyle\lim_{n\to\infty}\frac1n\left(\frac1{1+\
 **Il limite.** $\int_0^1\tfrac{dx}{1+x}=\ln2$. Semplificando, la somma è $\tfrac1{n+1}+\tfrac1{n+2}+\dots+\tfrac1{2n}$, che con $n=3$ vale già $0{,}617$.
 @ **The limit.** $\int_0^1\tfrac{dx}{1+x}=\ln2$. Simplifying, the sum is $\tfrac1{n+1}+\tfrac1{n+2}+\dots+\tfrac1{2n}$, which with $n=3$ is already $0.617$.
 :::
-::: esercizio Una funzione che sfugge alle strisce ¦ A function that escapes the strips [avanzato]
+::: esercizio Funzione di Dirichlet ¦ Dirichlet function [avanzato]
 $D(x)$ vale $1$ se $x$ è razionale e $0$ se è irrazionale. Mostra che su $[0,1]$ è priva di integrale nel senso di Riemann.
 @ $D(x)$ is $1$ if $x$ is rational and $0$ if it is irrational. Show that on $[0,1]$ it has no integral in Riemann's sense.
 >>> soluzione
@@ -223,7 +223,7 @@ $D(x)$ vale $1$ se $x$ è razionale e $0$ se è irrazionale. Mostra che su $[0,1
 :::
 
 # domande
-::: domanda Quale unità di misura ¦ Which unit of measurement
+::: domanda Unità di misura di un integrale ¦ Units of an integral
 La potenza assorbita da una casa, in kilowatt, è riportata in funzione del tempo in ore. L'area sotto la curva in un giorno è:
 @ The power drawn by a house, in kilowatts, is plotted as a function of time in hours. The area under the curve in a day is:
 ( ) La potenza media, in kilowatt. | Per quella si divide l'area per $24$ ore.
@@ -233,7 +233,7 @@ La potenza assorbita da una casa, in kilowatt, è riportata in funzione del temp
 ( ) Un numero senza unità. | Le somme di Riemann sono prodotti di grandezze con le loro unità.
 @ A number without units. | Riemann sums are products of quantities with their units.
 :::
-::: domanda Stima per difetto ¦ An underestimate
+::: domanda Stima per difetto di una funzione decrescente ¦ Lower estimate of a decreasing function
 $f$ è positiva e decrescente su $[a,b]$. Quale regola dà sicuramente una somma più piccola dell'integrale?
 @ $f$ is positive and decreasing on $[a,b]$. Which rule certainly gives a sum smaller than the integral?
 ( ) L'altezza a sinistra. | A sinistra c'è il valore più grande di ogni striscia: la somma è per eccesso.
@@ -243,7 +243,7 @@ $f$ è positiva e decrescente su $[a,b]$. Quale regola dà sicuramente una somma
 ( ) I trapezi. | Dipende dalla concavità: per una curva concava verso l'alto stimano per eccesso.
 @ The trapezoids. | It depends on the concavity: for a curve concave upwards they overestimate.
 :::
-::: domanda Un integrale nullo ¦ A zero integral
+::: domanda Conclusioni da un integrale nullo ¦ Conclusions from a zero integral
 $\int_{-1}^1f(x)\,dx=0$. Che cosa si può concludere con certezza?
 @ $\int_{-1}^1f(x)\,dx=0$. What can be concluded with certainty?
 ( ) $f$ è zero ovunque. | $f(x)=x$ ha integrale zero e si annulla in un solo punto.

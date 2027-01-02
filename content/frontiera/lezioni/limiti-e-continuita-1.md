@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La velocità in un istante
+::: problema Velocità istantanea
 Un sasso cade, e dopo $t$ secondi ha percorso $4{,}9\,t^2$ metri. A che velocità va nell'istante $t=1$? Per misurare una velocità serve uno spazio diviso per un tempo, e in un istante lo spazio è zero e il tempo è zero.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Zero diviso zero
+::: previsione Limite di $\tfrac{\sin x}{x}$
 La funzione $\tfrac{\sin x}{x}$ in $x=0$ è priva di valore. Con $x$ in radianti, che cosa fa quando $x$ si avvicina a $0$?
 ( ) Tende a $0$, perché $\sin0=0$.
 ( ) Cresce senza limite, perché si divide per numeri minuscoli.
@@ -81,7 +81,7 @@ Polinomi, esponenziali, logaritmi, seni e coseni sono continui dove sono definit
 
 Anche i limiti all'infinito si leggono sul grafico. $\tfrac{3x+1}{x}=3+\tfrac1x$ tende a $3$ per $x\to+\infty$ e per $x\to-\infty$: allontanandosi, la curva si appoggia alla retta $y=3$. L'arcotangente ha due comportamenti diversi, $\tfrac\pi2$ da una parte e $-\tfrac\pi2$ dall'altra. Il seno continua a oscillare, e all'infinito è privo di limite. In questo caso «vicino al punto» significa «per tutti gli $x$ oltre una certa soglia», come per gli indici di una successione.
 
-::: approfondimento Una curva continua che fa paura
+::: approfondimento Funzione continua e mai derivabile
 L'idea scolastica di funzione continua è «si disegna senza staccare la matita». Funziona bene, e nasconde sorprese. Nel 1872 Karl Weierstrass costruì una funzione continua in ogni punto e così frastagliata da restare ovunque priva di tangente. Ingrandendola, compaiono sempre nuovi spigoli. Charles Hermite scrisse di distogliersi «con spavento e orrore» da simili oggetti. Oggi si incontrano ovunque: il prezzo di un titolo in borsa, il cammino di un granello di polline nell'acqua e il profilo di una costa somigliano molto più a quella funzione che a una parabola. La continuità è una richiesta più debole di quanto suggerisca il disegno.
 :::
 
@@ -91,7 +91,7 @@ L'idea scolastica di funzione continua è «si disegna senza staccare la matita�
 
 ## Esempi svolti {#esempi}
 
-::: esempio La velocità del sasso
+::: esempio Velocità di caduta in un istante
 Calcolare la velocità in $t=1$ per $s(t)=4{,}9\,t^2$.
 
 **La velocità media.** $\dfrac{4{,}9(1+h)^2-4{,}9}h=\dfrac{9{,}8h+4{,}9h^2}h$.
@@ -101,7 +101,7 @@ Calcolare la velocità in $t=1$ per $s(t)=4{,}9\,t^2$.
 **Il limite.** Per $h\to0$: $9{,}8$ m/s. La divisione per $h$ è avvenuta quando $h$ era diverso da zero, e il limite ha fatto il resto.
 :::
 
-::: esempio Una tariffa a scatti
+::: esempio Discontinuità di una tariffa
 Un parcheggio costa $2$ euro per ogni ora iniziata. Che cosa accade al costo attorno alle tre ore?
 
 **Da sinistra.** Poco prima delle tre ore si pagano $6$ euro.
@@ -111,7 +111,7 @@ Un parcheggio costa $2$ euro per ogni ora iniziata. Che cosa accade al costo att
 **La lettura.** Limiti diversi, quindi un salto di $2$ euro. Un secondo di ritardo cambia il conto: vicino a una discontinuità un errore minuscolo nei dati produce un effetto grande.
 :::
 
-::: esempio Una resistenza che si scalda
+::: esempio Andamento asintotico di una temperatura
 La temperatura di un componente dopo $t$ minuti è $T(t)=80-60\,e^{-t/5}$ gradi. A che temperatura parte? Dove arriva? Quando è a meno di un grado dal valore finale?
 
 **Gli estremi.** $T(0)=20$; per $t\to+\infty$ l'esponenziale si annulla e $T\to80$.
@@ -119,7 +119,7 @@ La temperatura di un componente dopo $t$ minuti è $T(t)=80-60\,e^{-t/5}$ gradi.
 **La soglia.** $60\,e^{-t/5}<1$ dà $t>5\ln60\approx20{,}5$ minuti. Esattamente a $80$ gradi il componente non arriva mai; per ogni strumento di misura ci arriva presto.
 :::
 
-::: esempio Completare una funzione
+::: esempio Prolungamento per continuità
 Per quale valore di $k$ la funzione $f(x)=\tfrac{x^2-9}{x-3}$ per $x\neq3$, $f(3)=k$, è continua?
 
 **La semplificazione.** $\tfrac{(x-3)(x+3)}{x-3}=x+3$ per $x\neq3$.
@@ -153,21 +153,21 @@ La prima e l'ultima concordano dai due lati. La seconda vuole due valori. La ter
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che il limite dipenda dal valore nel punto
+::: errore Limite e valore nel punto
 Il valore in $c$ può mancare o essere assurdo: il limite lo ignora. Serve soltanto dopo, per decidere se la funzione è continua.
 :::
 
-::: errore Controllare pochi punti
+::: errore Limite dedotto da pochi valori
 $\sin\tfrac\pi x$ vale zero in $0{,}1$, in $0{,}01$, in $0{,}001$, e una tabella suggerirebbe limite zero. In $\tfrac2{2001}$ vale $1$. Le tabelle propongono, i ragionamenti decidono.
 :::
 
-::: errore Usare i gradi nel limite del seno
+::: errore Limite del seno con angoli in gradi
 Se $x$ è in gradi, $\tfrac{\sin x}x\to\tfrac\pi{180}\approx0{,}0175$. Il valore $1$ richiede i radianti, ed è la ragione per cui l'analisi li usa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Semplificare e sostituire [base]
+::: esercizio Limiti con semplificazione algebrica [base]
 Calcola $\lim_{x\to2}\tfrac{x^2-4}{x-2}$, $\lim_{x\to0}\tfrac{x^2+3x}{x}$ e $\lim_{x\to1}\tfrac{x^2+1}{x+1}$.
 >>> soluzione
 **I primi due.** $x+2\to4$; $x+3\to3$.
@@ -175,7 +175,7 @@ Calcola $\lim_{x\to2}\tfrac{x^2-4}{x-2}$, $\lim_{x\to0}\tfrac{x^2+3x}{x}$ e $\li
 **Il terzo.** Il denominatore vale $2$: si sostituisce, e il risultato è $1$.
 :::
 
-::: esercizio Limiti da un lato [base]
+::: esercizio Limiti destro e sinistro [base]
 Per $f(x)=\tfrac{|x-2|}{x-2}$ e $g(x)=\tfrac1{x-2}$ trova i limiti da sinistra e da destra in $2$.
 >>> soluzione
 **La prima.** $-1$ da sinistra, $1$ da destra: un salto.
@@ -183,7 +183,7 @@ Per $f(x)=\tfrac{|x-2|}{x-2}$ e $g(x)=\tfrac1{x-2}$ trova i limiti da sinistra e
 **La seconda.** $-\infty$ da sinistra, $+\infty$ da destra.
 :::
 
-::: esercizio Con il seno [medio]
+::: esercizio Applicazioni del limite fondamentale [medio]
 Usando $\tfrac{\sin u}u\to1$ calcola $\lim_{x\to0}\tfrac{\sin3x}{x}$, $\lim_{x\to0}\tfrac{\sin3x}{\sin5x}$ e $\lim_{x\to0}\tfrac{\tan x}x$.
 >>> soluzione
 **Il primo.** $3\cdot\tfrac{\sin3x}{3x}\to3$.
@@ -193,7 +193,7 @@ Usando $\tfrac{\sin u}u\to1$ calcola $\lim_{x\to0}\tfrac{\sin3x}{x}$, $\lim_{x\t
 **Il terzo.** $\tfrac{\sin x}x\cdot\tfrac1{\cos x}\to1$.
 :::
 
-::: esercizio Incollare due pezzi [medio]
+::: esercizio Continuità di una funzione a tratti [medio]
 $f(x)=x^2+a$ per $x<1$ e $f(x)=3x-1$ per $x\ge1$. Per quale $a$ è continua? Per quel valore la curva ha uno spigolo?
 >>> soluzione
 **I due lati.** Da sinistra $1+a$, da destra $2$: $a=1$.
@@ -201,7 +201,7 @@ $f(x)=x^2+a$ per $x<1$ e $f(x)=3x-1$ per $x\ge1$. Per quale $a$ è continua? Per
 **Lo spigolo.** A sinistra la curva arriva con pendenza $2$, a destra parte con pendenza $3$: continua, con uno spigolo.
 :::
 
-::: esercizio Continua in un punto solo [avanzato]
+::: esercizio Funzione continua in un solo punto [avanzato]
 $f(x)=x$ se $x$ è razionale, $f(x)=0$ se è irrazionale. In quali punti è continua?
 >>> soluzione
 **In zero.** $|f(x)|\le|x|$: per $x\to0$ il limite è $0=f(0)$. Continua.
@@ -213,21 +213,21 @@ $f(x)=x$ se $x$ è razionale, $f(x)=0$ se è irrazionale. In quali punti è cont
 
 ## Hai capito? {#domande}
 
-::: domanda Un punto spostato
+::: domanda Modifica di un singolo valore
 Si cambia il valore di una funzione continua in un solo punto. Il limite in quel punto:
 ( ) Cambia insieme al valore. | Il limite guarda soltanto i punti vicini.
 (x) Resta uguale, e la funzione smette di essere continua lì. | Il valore e il limite ora sono diversi.
 ( ) Smette di esistere. | I punti vicini puntano ancora alla stessa altezza.
 :::
 
-::: domanda Quale rottura
+::: domanda Classificazione di una discontinuità
 La temperatura di un termostato passa da $18$ a $21$ gradi nell'istante in cui si programma il cambio. Il grafico del valore impostato ha:
 (x) Un salto. | I limiti dai due lati esistono e sono diversi.
 ( ) Una discontinuità eliminabile. | Servirebbe che i due lati fossero d'accordo.
 ( ) Nessuna rottura. | Quella della stanza varia in modo continuo; quella impostata scatta.
 :::
 
-::: domanda Una funzione che si schiaccia
+::: domanda Prodotto di un infinitesimo e di una funzione limitata
 Perché $x\sin\tfrac1x$ ha limite in zero, mentre $\sin\tfrac1x$ no?
 ( ) Perché moltiplicando per $x$ le oscillazioni spariscono. | Le oscillazioni restano infinite; diventano piccole.
 ( ) Perché in zero vale zero. | In zero è priva di valore come l'altra.

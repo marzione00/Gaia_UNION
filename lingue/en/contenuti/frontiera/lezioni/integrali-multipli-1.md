@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How much water has fallen?
+::: problema Rain volume over an area
 A storm passes over a valley three kilometres wide and two deep. The rain gauges say that thirty millimetres fell in the west, forty in the east, and that towards the north the rain decreases. The lake at the bottom of the valley must receive all that water. How many cubic metres?
 :::
 
@@ -31,7 +31,7 @@ The analogy of the loaf has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Thick columns
+::: previsione Volume estimate with few columns
 The roof $4-x^2-y^2$ covers a square of side $1$. The exact volume is $3.333$. Using **a single** column, with the height taken at the centre, we get:
 ( ) about $2.5$
 (x) $3.5$
@@ -82,7 +82,7 @@ $$\iint_Rg(x)\,h(y)\,dA=\int_a^bg(x)\,dx\cdot\int_c^dh(y)\,dy.$$
 
 **The average.** The uniform height that would give the same volume is $\bar f=\dfrac1{|R|}\iint_Rf\,dA$, where $|R|$ is the area of the base. It is the right way of saying “the average rain in the valley”.
 
-::: approfondimento Barrels, spheres and indivisibles
+::: approfondimento Method of indivisibles
 Calculating a volume by slicing it is an ancient idea. Archimedes compared the slices of a sphere with those of a cone and a cylinder, ideally hung on a balance, and found that the sphere fills two thirds of the cylinder containing it: he was so proud of it that he wanted the figure on his own tomb. In China, in the fifth century, Zu Geng formulated the principle in general: two solids with sections of equal area at every height have equal volume. In 1615 Kepler, made suspicious by the way a merchant measured the wine for his wedding by dipping a rod into the barrel, wrote a book on the volumes of barrels. Twenty years later Bonaventura Cavalieri gave the principle the name with which it is studied at school. What everybody lacked was a rule for adding up the slices without inventing a different trick each time. The rule is the integral.
 :::
 
@@ -100,7 +100,7 @@ Uniformity is the delicate point. If the errors of the slices were different and
 
 ## Worked examples {#esempi}
 
-::: esempio The rain in the valley
+::: esempio Iterated integral of a rainfall
 With $x$ eastwards and $y$ northwards, in kilometres, $p=30+4x-2y$ millimetres fell. The valley is $[0,3]\times[0,2]$.
 
 **The inner one, in $y$.** $\int_0^2(30+4x-2y)\,dy=60+8x-4=56+8x$.
@@ -110,7 +110,7 @@ With $x$ eastwards and $y$ northwards, in kilometres, $p=30+4x-2y$ millimetres f
 **The units.** Millimetres times square kilometres: one millimetre over one square kilometre is a thousand cubic metres. $204\,000$ m³ of water fell, on average $\tfrac{204}6=34$ millimetres.
 :::
 
-::: esempio A product that splits
+::: esempio Integrand with separated variables
 Calculate $\iint_Rx\,e^{-y}\,dA$ on $[0,2]\times[0,1]$.
 
 **The separation.** $\int_0^2x\,dx\cdot\int_0^1e^{-y}\,dy=2\left(1-\tfrac1e\right)=1.264$.
@@ -118,7 +118,7 @@ Calculate $\iint_Rx\,e^{-y}\,dA$ on $[0,2]\times[0,1]$.
 **Where we meet it.** In probability: if the density of two quantities is a product, the two are independent, and the probability of a rectangle is the product of the probabilities of its sides.
 :::
 
-::: esempio Which order is better
+::: esempio Choice of the order of integration
 Calculate $\iint_Ry\cos(xy)\,dA$ on $[0,1]\times[0,\pi]$.
 
 **First in $y$.** An integration by parts is needed, with $x$ in the denominator: unpleasant.
@@ -159,21 +159,21 @@ Doubling the divisions per side the error is divided by four, as in one dimensio
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting which variable is held still
+::: errore Variable constant in the inner integral
 In $\int_0^2(30+4x-2y)\,dy$ the term $4x$ is a constant, and gives $8x$. Integrating it as $2x^2$ mixes up the two variables.
 :::
 
-::: errore Exchanging the limits together with the differentials
+::: errore Swapped limits and differentials
 In $\int_0^3\int_0^2f\,dy\,dx$ the inner limits, $0$ and $2$, are those of $y$, the inner differential. Changing the order they travel together with their variable: $\int_0^2\int_0^3f\,dx\,dy$.
 :::
 
-::: errore Splitting a sum into a product
+::: errore Separation of a sum into a product
 $\iint(x+y)\,dA$ is a sum of two integrals. The product shortcut holds for $g(x)\,h(y)$ on a rectangle, and only there.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A sloping ceiling [base]
+::: esercizio Volume under an inclined plane [base]
 Find the volume under $z=6-x-2y$ above $[0,2]\times[0,1]$, in both orders.
 >>> soluzione
 **First $y$.** $\int_0^1(6-x-2y)\,dy=5-x$, then $\int_0^2(5-x)\,dx=8$.
@@ -183,7 +183,7 @@ Find the volume under $z=6-x-2y$ above $[0,2]\times[0,1]$, in both orders.
 **The check.** At the centre, at $(1;\,0.5)$, the height is $4$ and the area $2$: on a flat roof the product is exact.
 :::
 
-::: esercizio Four columns by hand [base]
+::: esercizio Riemann sum on four columns [base]
 Estimate $\iint_R(x^2+y)\,dA$ on $[0,2]\times[0,2]$ with four columns, height at the centre. Compare with the exact value.
 >>> soluzione
 **The centres.** $x,y\in\{0.5;\,1.5\}$, bases of area $1$.
@@ -193,7 +193,7 @@ Estimate $\iint_R(x^2+y)\,dA$ on $[0,2]\times[0,2]$ with four columns, height at
 **The exact value.** $\int_0^2(2x^2+2)\,dx=\tfrac{16}3+4=\tfrac{28}3=9.33$. The whole error comes from $x^2$: the part linear in $y$ is already right.
 :::
 
-::: esercizio The average temperature of a plate [medio]
+::: esercizio Mean temperature of a plate [medio]
 A plate $[0,1]\times[0,1]$ has temperature $T=20+60\sin(\pi x)\,y$ degrees. Find the average temperature. At which point of the side $x=\tfrac12$ do we read exactly that value?
 >>> soluzione
 **The constant part.** It gives $20$.
@@ -203,7 +203,7 @@ A plate $[0,1]\times[0,1]$ has temperature $T=20+60\sin(\pi x)\,y$ degrees. Find
 **The average.** $39.1$ degrees. For $x=\tfrac12$, $20+60y=39.1$ at $y=\tfrac1\pi=0.318$.
 :::
 
-::: esercizio The square of an integral [medio]
+::: esercizio Square of an integral as a double integral [medio]
 Show that $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Use it with $f(x)=e^{-x^2}$: what does the integrand become?
 >>> soluzione
 **The name of the variable.** $\int_0^1f(x)\,dx=\int_0^1f(y)\,dy$: the letter inside an integral is a dummy.
@@ -213,7 +213,7 @@ Show that $\left(\int_0^1f(x)\,dx\right)^2=\iint_{[0,1]^2}f(x)\,f(y)\,dA$. Use i
 **The Gaussian.** $e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}$: it depends only on the distance from the origin. It is the clue with which, two lessons on, the area under the bell will be calculated.
 :::
 
-::: esercizio Two orders, two answers [avanzato]
+::: esercizio Failure of the exchange of orders [avanzato]
 Let $f(x,y)=\dfrac{x-y}{(x+y)^3}$ on $[0,1]\times[0,1]$. Knowing that an antiderivative in $y$ is $\dfrac y{(x+y)^2}$, calculate the two iterated integrals. What went wrong?
 >>> soluzione
 **First in $y$.** $\Big[\tfrac y{(x+y)^2}\Big]_0^1=\tfrac1{(1+x)^2}$, and $\int_0^1\tfrac{dx}{(1+x)^2}=\tfrac12$.
@@ -225,21 +225,21 @@ Let $f(x,y)=\dfrac{x-y}{(x+y)^3}$ on $[0,1]\times[0,1]$. Knowing that an antider
 
 ## Did you get it? {#domande}
 
-::: domanda What remains after the first integral
+::: domanda Result of the inner integral
 In $\int_0^1\int_0^2f(x,y)\,dy\,dx$ the inner part has been calculated. The result is:
 ( ) A number. | The number comes after the second integral.
 (x) A function of $x$. | It is the area of the section, which changes as the slice moves.
 ( ) A function of $y$. | $y$ has been summed over, and has disappeared from the result.
 :::
 
-::: domanda A zero integral
+::: domanda Conclusions from a zero double integral
 $\iint_Rf\,dA=0$. What can we conclude?
 ( ) $f$ is zero everywhere. | That would follow knowing also that $f\ge0$ and is continuous.
 ( ) The region has zero area. | A large region can give zero by cancellation.
 (x) The average of $f$ on $R$ is zero. | The average is the integral divided by the area: the volume above balances the one below.
 :::
 
-::: domanda Twice in each direction
+::: domanda Scaling of an integral over a rectangle
 If $f=5$ is constant and both sides of the rectangle are doubled, the integral:
 ( ) Doubles. | It doubles for each of the two sides.
 (x) Is multiplied by four. | The area of the base is multiplied by four, the height stays.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il pulsante dell'ascensore
+::: problema Necessità di un elemento di memoria
 Premi il pulsante dell'ascensore e lo lasci. La spia resta accesa finché la cabina arriva. Il pulsante è tornato come prima, eppure il circuito si comporta diversamente da un minuto fa. Come può un insieme di interruttori ricordare che qualcuno è passato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una fila che si passa la voce
+::: previsione Registro a scorrimento
 Quattro memorie sono in fila. A ogni colpo di orologio ciascuna prende il valore che aveva quella alla sua sinistra; la prima prende l'ingresso. Partono tutte da $0$ e l'ingresso è $1$ per un colpo solo. Che cosa si vede dopo tre colpi?
 ( ) $1111$
 ( ) $1000$
@@ -82,7 +82,7 @@ Fra due fronti il segnale deve uscire da un registro, attraversare le porte e ar
 
 Un processore da $4$ GHz batte ogni $0{,}25$ nanosecondi. In quel tempo la luce percorre sette centimetri e mezzo, e un segnale in un filo sottile molto meno. Per andare più veloce si accorciano i cammini, anche spezzandone uno lungo con un registro a metà strada.
 
-::: approfondimento In bilico
+::: approfondimento Metastabilità
 Che cosa accade se $d$ cambia proprio sul fronte? L'anello può fermarsi per qualche istante in una posizione di mezzo, né acceso né spento, come una matita in piedi sulla punta. Prima o poi cade da una parte, e quando lo farà è incerto: la probabilità di trovarlo ancora in bilico dopo un tempo $t$ cala come $e^{-t/\tau}$, con $\tau$ di qualche picosecondo. Dentro un circuito con un solo orologio il problema si evita rispettando la finestra. Quando arriva un segnale da fuori, un tasto o un altro chip, l'incontro sfortunato è inevitabile. Il rimedio è far passare il segnale per due memorie di seguito: la prima ha un periodo intero per decidersi, e la seconda vede quasi sempre un valore già fermo. «Quasi sempre» si può rendere lungo come l'età dell'universo, e resta un quasi.
 :::
 
@@ -96,7 +96,7 @@ Che cosa accade se $d$ cambia proprio sul fronte? L'anello può fermarsi per qua
 
 ## Esempi svolti {#esempi}
 
-::: esempio La spia dell'ascensore
+::: esempio Memoria SR per una spia
 Come si collega un anello di due NOR alla spia del problema?
 
 **I comandi.** Il pulsante fa da $s$: una pressione breve porta $q$ a $1$. Il sensore del piano fa da $r$: quando la cabina arriva $q$ torna a $0$. La spia è $q$.
@@ -104,7 +104,7 @@ Come si collega un anello di due NOR alla spia del problema?
 **Il caso scomodo.** Se qualcuno preme mentre la cabina è al piano, $s=r=1$. Conviene decidere chi vince, per esempio usando $s\land\bar r$ al posto di $s$: con la cabina presente il pulsante è ignorato.
 :::
 
-::: esempio La frequenza di un piccolo circuito
+::: esempio Frequenza massima di un circuito
 Un registro risponde in $30$ ps e vuole l'ingresso pronto $20$ ps prima del fronte. Fra due registri c'è un sommatore a catena da $32$ bit, con porte da $10$ ps. A quale frequenza può lavorare? E con un sommatore a torneo?
 
 **A catena.** La profondità è $2\cdot32+1=65$ porte, cioè $650$ ps. $T\ge30+650+20=700$ ps, e $f\le1{,}43$ GHz.
@@ -152,21 +152,21 @@ Con $s=r=0$ l'uscita dipende da ciò che è successo prima: $1$ dopo l'accension
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che l'uscita cambi quando cambia l'ingresso
+::: errore Variazione immediata dell'uscita
 In una memoria sincrona l'ingresso può fare qualunque cosa fra due fronti, e l'uscita resta ferma. Chi legge un programma per circuiti come una lista di istruzioni eseguite in fila sbaglia quasi sempre su questo punto: gli aggiornamenti avvengono tutti insieme.
 :::
 
-::: errore Alzare la frequenza per andare più veloci
+::: errore Frequenza oltre il limite dei ritardi
 Se il periodo scende sotto $t_q+t_p+t_s$ alcuni registri leggono valori provvisori, e i risultati diventano sbagliati in modo imprevedibile. Con il caldo le porte rallentano, e un circuito al limite funziona al mattino e sbaglia al pomeriggio.
 :::
 
-::: errore Dimenticare lo stato iniziale
+::: errore Stato iniziale non definito
 All'accensione ogni anello cade da una parte a caso. Un circuito con memoria ha bisogno di un segnale che lo porti a uno stato noto, e senza quel segnale una prova riuscita dice poco.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire i comandi [base]
+::: esercizio Evoluzione di una memoria SR [base]
 Un anello di NOR parte con $q=0$. I comandi $(s,r)$ sono in ordine $(0,0)$, $(1,0)$, $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$. Scrivi $q$ dopo ciascuno.
 >>> soluzione
 **La regola.** $(1,0)$ accende, $(0,1)$ spegne, $(0,0)$ conserva.
@@ -174,7 +174,7 @@ Un anello di NOR parte con $q=0$. I comandi $(s,r)$ sono in ordine $(0,0)$, $(1,
 **I valori.** $0,1,1,0,1,1$.
 :::
 
-::: esercizio Otto fili, un filo [base]
+::: esercizio Trasmissione seriale di un byte [base]
 Un registro a scorrimento di $8$ memorie spedisce un byte su un filo solo. L'orologio va a $1$ MHz. Quanto dura la spedizione? Quanti byte al secondo passano?
 >>> soluzione
 **La durata.** Un bit per colpo, un colpo ogni microsecondo: $8$ microsecondi.
@@ -182,7 +182,7 @@ Un registro a scorrimento di $8$ memorie spedisce un byte su un filo solo. L'oro
 **Il ritmo.** $10^6/8=125\,000$ byte al secondo.
 :::
 
-::: esercizio Dimezzare l'orologio [medio]
+::: esercizio Divisore di frequenza [medio]
 Una memoria sincrona ha l'ingresso collegato alla propria uscita negata, $d=\bar q$. Che cosa fa $q$ nel tempo? Che cosa si ottiene mettendone tre in cascata, ognuna con l'orologio preso dall'uscita della precedente?
 >>> soluzione
 **Una.** A ogni fronte $q$ si ribalta: $0,1,0,1,\dots$ Il periodo di $q$ è il doppio di quello dell'orologio, quindi la frequenza è la metà.
@@ -190,7 +190,7 @@ Una memoria sincrona ha l'ingresso collegato alla propria uscita negata, $d=\bar
 **Tre.** Ognuna dimezza di nuovo: $f/2$, $f/4$, $f/8$. Un quarzo da $32\,768$ Hz seguito da quindici di queste memorie dà un colpo al secondo, perché $2^{15}=32\,768$: è il cuore di un orologio da polso.
 :::
 
-::: esercizio Spezzare un cammino [medio]
+::: esercizio Suddivisione di un cammino in stadi [medio]
 Fra due registri ci sono $800$ ps di porte. Il registro costa in tutto $50$ ps fra ritardo e anticipo. Qual è la frequenza massima? E inserendo registri in modo da dividere le porte in quattro tratti da $200$ ps? Quanto impiega un dato ad arrivare in fondo nei due casi?
 >>> soluzione
 **Un tratto.** $T=850$ ps, $f\approx1{,}18$ GHz.
@@ -200,7 +200,7 @@ Fra due registri ci sono $800$ ps di porte. Il registro costa in tutto $50$ ps f
 **Il singolo dato.** Impiega $850$ ps nel primo caso e $4\cdot250=1000$ ps nel secondo. Aumentano i risultati al secondo, e ciascuno viaggia un po' più a lungo.
 :::
 
-::: esercizio Una fila che si morde la coda [avanzato]
+::: esercizio Registro a retroazione lineare [avanzato]
 Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_1$ prende $q_2$, e $q_2$ prende $q_1\oplus q_0$. Parti da $001$ e scrivi gli stati successivi. Quanti colpi passano prima di tornare all'inizio? Quale stato è escluso, e perché?
 >>> soluzione
 **I passi.** $001\to100\to010\to101\to110\to111\to011\to001$.
@@ -212,21 +212,21 @@ Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_
 
 ## Hai capito? {#domande}
 
-::: domanda Il segno della memoria
+::: domanda Riconoscimento di un circuito sequenziale
 Con gli stessi ingressi un circuito dà a volte $0$ e a volte $1$, sempre in modo prevedibile. Che cosa si può dire?
 (x) Contiene un anello, e conserva qualcosa del passato. | Senza anelli l'uscita dipende dai soli ingressi presenti.
 ( ) Una porta è guasta. | Un guasto sarebbe meno prevedibile, e la memoria spiega tutto.
 ( ) Ha più di un'uscita. | Il numero di uscite lascia aperta la questione.
 :::
 
-::: domanda Il ruolo dell'orologio
+::: domanda Funzione del segnale di orologio
 Perché in un processore quasi tutte le memorie cambiano sullo stesso fronte?
 (x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
 ( ) Per consumare meno energia. | L'orologio è fra le voci di consumo più grandi.
 ( ) Perché i transistor sanno cambiare soltanto a orario. | Cambiano appena cambia il loro comando.
 :::
 
-::: domanda Accorciare un cammino
+::: domanda Ottimizzazione fuori dal cammino critico
 Si raddoppia la velocità di un sommatore che **non** sta sul cammino più lungo. Di quanto può salire la frequenza dell'orologio?
 ( ) Della metà del guadagno. | Le migliorie fuori dal cammino critico lasciano il periodo com'è.
 ( ) Del doppio. | Succederebbe se tutto il circuito fosse quel sommatore.

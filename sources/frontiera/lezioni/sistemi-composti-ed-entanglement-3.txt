@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un paio di guanti sospetto ¦ A suspicious pair of gloves
+::: problema Correlazioni da istruzioni condivise ¦ Correlations from shared instructions
 Una fabbrica spedisce una scatola ad Ada, a Trieste, e una a Bruno, a Palermo. Ada apre e trova un guanto destro: sa all'istante che quello di Bruno è sinistro. Nessun mistero, era deciso in fabbrica. Con una coppia di qubit intrecciati accade qualcosa che somiglia molto: se i due strumenti sono girati allo stesso modo, le risposte sono sempre uguali. Anche questa volta era tutto deciso in fabbrica?
 @ A factory ships a box to Ada, in Trieste, and one to Bruno, in Palermo. Ada opens hers and finds a right-hand glove: she knows at once that Bruno's is a left-hand one. No mystery, it was decided at the factory. With a pair of entangled qubits something very similar happens: if the two instruments are turned the same way, the answers are always equal. Was everything decided at the factory this time too?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 La coppia è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ogni strumento ha un quadrante: l'angolo è quello sulla sfera, nel piano che contiene gli assi $z$ e $x$.
 @ The pair is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Each instrument has a dial: the angle is the one on the sphere, in the plane containing the $z$ and $x$ axes.
-::: previsione Sessanta gradi di differenza ¦ Sixty degrees of difference
+::: previsione Accordo fra strumenti ruotati ¦ Agreement between rotated instruments
 Con gli strumenti paralleli le risposte sono uguali nel $100\%$ dei casi, con strumenti opposti nello $0\%$. Se fra i due ci sono $60°$?
 @ With parallel instruments the answers are equal in $100\%$ of cases, with opposite instruments in $0\%$. If there are $60°$ between the two?
 ( ) Il $66{,}7\%$: sessanta gradi sono un terzo della strada.
@@ -89,7 +89,7 @@ Con i qubit il primo membro è $50\%$, il secondo $2\cdot14{,}64\%\approx29{,}3\
 :::
 Metà contro meno di un terzo. Le risposte non possono essere tutte scritte in anticipo, a meno che una scatola sappia quale domanda viene fatta all'altra.
 @ Half against less than a third. The answers cannot all be written beforehand, unless one box knows which question is being asked of the other.
-::: approfondimento Che cosa bisogna abbandonare ¦ What must be given up
+::: approfondimento Ipotesi del teorema di Bell ¦ Assumptions of Bell's theorem
 Bell usa due ipotesi ragionevoli. La prima: le risposte erano determinate prima della domanda. La seconda: ciò che fa Ada non influisce all'istante su ciò che accade da Bruno. Insieme danno la disuguaglianza, e la natura la viola. Almeno una delle due va lasciata cadere, e su quale i fisici hanno opinioni diverse. L'esperimento non sceglie al posto loro.
 @ Bell uses two reasonable assumptions. The first: the answers were determined before the question. The second: what Ada does has no instant influence on what happens at Bruno's. Together they give the inequality, and nature violates it. At least one of the two must be dropped, and physicists hold different opinions as to which. The experiment does not choose for them.
 :::
@@ -103,7 +103,7 @@ Bell usa due ipotesi ragionevoli. La prima: le risposte erano determinate prima 
 @ **Bell inequality with three angles.** Every pair of boxes contains three answers, for $0°$, $45°$ and $90°$. If those for $0°$ and $90°$ differ, the one for $45°$ differs from at least one of the two. So every pair that counts on the left also counts on the right. And since the two boxes have the same instructions, each share is measured by asking one angle of Ada and the other of Bruno. $\square$
 
 # esempi
-::: esempio Quante coppie per smascherare i guanti? ¦ How many pairs to unmask the gloves?
+::: esempio Numero di coppie per la verifica ¦ Number of pairs for the test
 A $60°$ i qubit sono d'accordo nel $75\%$ dei casi, le frecce nascoste nel $66{,}7\%$. Quante coppie servono perché la differenza superi tre errori tipici?
 @ At $60°$ the qubits agree in $75\%$ of cases, the hidden arrows in $66.7\%$. How many pairs are needed for the difference to exceed three typical errors?
 **L'errore.** Con $n$ coppie la frequenza oscilla di $\sqrt{\tfrac{0{,}75\cdot0{,}25}n}\approx\tfrac{0{,}433}{\sqrt n}$.
@@ -113,7 +113,7 @@ A $60°$ i qubit sono d'accordo nel $75\%$ dei casi, le frecce nascoste nel $66{
 **La lettura.** Poche centinaia di coppie, se la sorgente e i rivelatori sono buoni. Il difficile è averli buoni e lontani.
 @ **The reading.** A few hundred pairs, if the source and the detectors are good. The hard part is having them good and far apart.
 :::
-::: esempio Un tentativo di telefonata ¦ An attempted phone call
+::: esempio Impossibilità di segnalazione ¦ Impossibility of signalling
 Ada vuole mandare un bit a Bruno: per $0$ misura lungo $z$, per $1$ lungo $x$. Bruno misura sempre lungo $z$. Che cosa vede nei due casi?
 @ Ada wants to send a bit to Bruno: for $0$ she measures along $z$, for $1$ along $x$. Bruno always measures along $z$. What does he see in the two cases?
 **Ada lungo $z$.** Bruno ha $\ket0$ o $\ket1$, alla pari: $+$ metà delle volte.
@@ -123,7 +123,7 @@ Ada vuole mandare un bit a Bruno: per $0$ misura lungo $z$, per $1$ lungo $x$. B
 **La lettura.** Due storie diverse, la stessa moneta. Se Bruno potesse copiare il suo qubit, mille copie distinguerebbero i due casi: il divieto di copiare e il divieto di telefonare si reggono a vicenda.
 @ **The reading.** Two different stories, the same coin. If Bruno could copy his qubit, a thousand copies would tell the two cases apart: the ban on copying and the ban on telephoning hold each other up.
 :::
-::: esempio Una coppia meno legata ¦ A less bound pair
+::: esempio Violazione con intreccio parziale ¦ Violation with partial entanglement
 Con $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$, quanto vale la correlazione se i due strumenti sono entrambi lungo $z$? E se sono entrambi lungo $x$?
 @ With $\sqrt{0.9}\,\ket{00}+\sqrt{0.1}\,\ket{11}$, what is the correlation if the two instruments are both along $z$? And if they are both along $x$?
 **Lungo $z$.** Sempre uguali: $E=1$, e Ada da sola legge $+$ nel $90\%$ dei casi.
@@ -173,21 +173,21 @@ Nelle ultime due righe c'è la disuguaglianza dei tre angoli: a sinistra le risp
 @ The last two lines contain the inequality of the three angles: on the left the different answers at $90°$, on the right twice those at $45°$. The gloves sit on the edge, the qubits violate it by far.
 
 # errori
-::: errore Più veloce della luce ¦ Faster than light
+::: errore Correlazione interpretata come segnale ¦ Correlation interpreted as a signal
 Si legge spesso che misurando un qubit l'altro «cambia all'istante». Cambia ciò che Ada può prevedere di Bruno. Le frequenze che Bruno osserva restano identiche, e per scoprire la correlazione i due devono scambiarsi i risultati con mezzi ordinari.
 @ One often reads that on measuring one qubit the other “changes instantly”. What changes is what Ada can predict about Bruno. The frequencies Bruno observes stay identical, and to discover the correlation the two must exchange the results by ordinary means.
 :::
-::: errore Fermarsi agli strumenti paralleli ¦ Stopping at parallel instruments
+::: errore Confronto limitato agli assi paralleli ¦ Comparison limited to parallel axes
 Con strumenti paralleli guanti e qubit si comportano allo stesso modo, e sembra che non ci sia nulla da spiegare. Tutta la differenza sta agli angoli intermedi: Einstein, Podolsky e Rosen guardarono i casi estremi, Bell quelli in mezzo.
 @ With parallel instruments gloves and qubits behave in the same way, and there seems to be nothing to explain. The whole difference is at the intermediate angles: Einstein, Podolsky and Rosen looked at the extreme cases, Bell at those in between.
 :::
-::: errore Usare lo stesso segno per tutte le coppie di Bell ¦ Using the same sign for all the Bell pairs
+::: errore Segno comune a tutti gli stati di Bell ¦ Common sign for all Bell states
 Con $\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ strumenti paralleli danno risposte sempre **opposte**, e $E=-\cos(\alpha-\beta)$. Molti libri usano quella coppia: prima di confrontare un segno si controlla lo stato.
 @ With $\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ parallel instruments always give **opposite** answers, and $E=-\cos(\alpha-\beta)$. Many books use that pair: before comparing a sign check the state.
 :::
 
 # esercizi
-::: esercizio Leggere due quaderni ¦ Reading two notebooks [base]
+::: esercizio Angolo dalla frequenza degli accordi ¦ Angle from the frequency of agreement [base]
 Su $400$ coppie Ada e Bruno hanno risposte uguali $342$ volte. Quanto vale la correlazione? Quale angolo c'è, circa, fra gli strumenti, se la coppia è quella della lezione?
 @ On $400$ pairs Ada and Bruno have equal answers $342$ times. What is the correlation? What angle, roughly, is there between the instruments, if the pair is that of the lesson?
 >>> soluzione
@@ -197,7 +197,7 @@ Su $400$ coppie Ada e Bruno hanno risposte uguali $342$ volte. Quanto vale la co
 **L'angolo.** $\arccos0{,}71\approx 45°$.
 @ **The angle.** $\arccos0.71\approx 45°$.
 :::
-::: esercizio Ruotare insieme ¦ Turning together [base]
+::: esercizio Invarianza per rotazioni comuni ¦ Invariance under common rotations [base]
 Ada è a $20°$ e Bruno a $110°$. Con quale probabilità le risposte sono uguali? E se entrambi aggiungono $35°$?
 @ Ada is at $20°$ and Bruno at $110°$. With what probability are the answers equal? And if both add $35°$?
 >>> soluzione
@@ -207,7 +207,7 @@ Ada è a $20°$ e Bruno a $110°$. Con quale probabilità le risposte sono ugual
 **Dopo la rotazione** la differenza è la stessa, e anche la probabilità.
 @ **After the rotation** the difference is the same, and so is the probability.
 :::
-::: esercizio Tre angoli più stretti ¦ Three narrower angles [medio]
+::: esercizio Disuguaglianza con angoli di 60 gradi ¦ Inequality with angles of 60 degrees [medio]
 Rifai la disuguaglianza con gli angoli $0°$, $60°$ e $120°$. Quanto valgono i due membri per i qubit? E per le frecce nascoste?
 @ Redo the inequality with the angles $0°$, $60°$ and $120°$. What are the two sides for the qubits? And for the hidden arrows?
 >>> soluzione
@@ -217,7 +217,7 @@ Rifai la disuguaglianza con gli angoli $0°$, $60°$ e $120°$. Quanto valgono i
 **Le frecce.** $\tfrac{60}{180}=33{,}3\%$ e $\tfrac{120}{180}=66{,}7\%$: $66{,}7\%\le66{,}7\%$, rispettata al limite.
 @ **The arrows.** $\tfrac{60}{180}=33.3\%$ and $\tfrac{120}{180}=66.7\%$: $66.7\%\le66.7\%$, satisfied at the limit.
 :::
-::: esercizio Una sorgente rumorosa ¦ A noisy source [medio]
+::: esercizio Soglia di rumore per la violazione ¦ Noise threshold for the violation [medio]
 Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubit che rispondono a caso. Quanto vale la correlazione? Per quale $w$ la disuguaglianza dei tre angoli, a $0°$, $60°$, $120°$, smette di essere violata?
 @ A source emits the right pair with probability $w$, and otherwise two qubits that answer at random. What is the correlation? For what $w$ does the inequality of the three angles, at $0°$, $60°$, $120°$, stop being violated?
 >>> soluzione
@@ -230,7 +230,7 @@ Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubi
 **Una cautela.** L'argomento dei tre angoli suppone risposte sempre uguali con strumenti paralleli, e con il rumore non lo sono più. Per questo gli esperimenti veri usano la versione con quattro angoli della prossima lezione.
 @ **A caution.** The argument of the three angles assumes answers that are always equal with parallel instruments, and with noise they no longer are. This is why real experiments use the version with four angles of the next lesson.
 :::
-::: esercizio Il messaggio che non passa ¦ The message that does not get through [avanzato]
+::: esercizio Dimostrazione dell'assenza di segnale ¦ Proof of no signalling [avanzato]
 Ada applica al suo qubit una porta $U$ qualunque, e Bruno misura in una base $\ket{b_k}$. Partendo da una tabella $M$, scrivi le ampiezze dopo la porta e mostra che la probabilità di ogni risposta di Bruno resta uguale. Dove si usa che $U$ è unitaria?
 @ Ada applies any gate $U$ to her qubit, and Bruno measures in a basis $\ket{b_k}$. Starting from a table $M$, write the amplitudes after the gate and show that the probability of each of Bruno's answers stays the same. Where is it used that $U$ is unitary?
 >>> soluzione
@@ -245,7 +245,7 @@ Ada applica al suo qubit una porta $U$ qualunque, e Bruno misura in una base $\k
 :::
 
 # domande
-::: domanda Che cosa nota Bruno? ¦ What does Bruno notice?
+::: domanda Statistiche locali e scelte lontane ¦ Local statistics and distant choices
 A metà della serie Ada smette di misurare e va a casa. Come cambia il quaderno di Bruno?
 @ Halfway through the series Ada stops measuring and goes home. How does Bruno's notebook change?
 (x) Resta come prima, e continua a riempirsi di $+$ e $-$ alla pari. | Le sue probabilità sono indipendenti da ciò che fa Ada.
@@ -255,7 +255,7 @@ A metà della serie Ada smette di misurare e va a casa. Come cambia il quaderno 
 ( ) Le risposte diventano più casuali. | Erano già casuali al massimo.
 @ The answers become more random. | They were already as random as can be.
 :::
-::: domanda Il punto debole dei guanti ¦ The weak spot of the gloves
+::: domanda Insufficienza di due soli assi ¦ Insufficiency of two axes alone
 Perché confrontare strumenti a $0°$ e $90°$ da soli non basta a escludere le istruzioni nascoste?
 @ Why is comparing instruments at $0°$ and $90°$ alone not enough to rule out hidden instructions?
 ( ) Perché servono più di due qubit. | Bastano due qubit e un angolo intermedio.
@@ -265,7 +265,7 @@ Perché confrontare strumenti a $0°$ e $90°$ da soli non basta a escludere le 
 (x) Perché $100\%$, $50\%$ e $0\%$ si ottengono anche con frecce nascoste. | Le due curve coincidono a $0°$, $90°$ e $180°$.
 @ Because $100\%$, $50\%$ and $0\%$ are also obtained with hidden arrows. | The two curves coincide at $0°$, $90°$ and $180°$.
 :::
-::: domanda L'ordine delle misure ¦ The order of the measurements
+::: domanda Ordine temporale delle misure ¦ Time order of the measurements
 Un astronauta in corsa vede Bruno misurare prima di Ada. Le probabilità delle risposte, secondo lui?
 @ An astronaut rushing by sees Bruno measure before Ada. The probabilities of the answers, according to the astronaut?
 ( ) Sono diverse, perché è Bruno a scegliere per primo. | Il conto è simmetrico nei due.

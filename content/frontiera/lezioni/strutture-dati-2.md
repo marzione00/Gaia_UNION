@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un nome fra dieci milioni
+::: problema Ricerca di un nome fra dieci milioni
 Un sito con dieci milioni di iscritti riceve un nome utente e deve dire se esiste già. Scorrere l'elenco richiede in media cinque milioni di confronti. Tenerlo ordinato e dimezzare ne richiede ventiquattro. Il dizionario di Python ne fa poco più di **uno**, e il numero resta uguale con mille iscritti o con un miliardo. Come può trovare qualcosa senza cercarla?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La prima coincidenza
+::: previsione Prima collisione in una tabella
 Si mettono chiavi a caso in una tabella di un **milione** di caselle. Dopo quante chiavi, circa, è più probabile che no che due siano finite nella stessa casella?
 ( ) Mezzo milione.
 ( ) Centomila.
@@ -77,7 +77,7 @@ Se $h$ sparge le chiavi come se fossero estratte a caso e si tiene $\alpha$ sott
 
 Il caso peggiore resta: se **tutte** le chiavi finiscono nella stessa casella, si torna a scorrere un elenco. Con chiavi scelte da un avversario può accadere, e per questo molti linguaggi mescolano nella funzione un numero segreto, diverso a ogni avvio.
 
-::: approfondimento Un appunto del 1953
+::: approfondimento Hans Peter Luhn e l'origine dell'idea
 Hans Peter Luhn era entrato in un'azienda di calcolatori dopo aver inventato, fra l'altro, uno strumento per contare i fili dei tessuti. Nel gennaio del $1953$ scrisse un appunto interno che proponeva di mettere le informazioni in «secchi» scelti con un calcolo sulla chiave, e di collegare in una catena quelle finite nello stesso secchio. È la tabella hash con le liste. La versione con i vicini nacque l'anno dopo, in un gruppo che scriveva un traduttore per la stessa macchina e aveva poca memoria. Quanto costasse davvero restò oscuro per anni, perché i gruppi di caselle piene si influenzano a vicenda. Donald Knuth trovò la formula nel $1963$, e ha raccontato che quel calcolo gli fece cambiare mestiere: da allora l'analisi esatta degli algoritmi è diventata una materia di studio.
 :::
 
@@ -93,7 +93,7 @@ $$\frac1n\sum_{i=1}^n\Bigl(1+\frac{i-1}m\Bigr)=1+\frac{n-1}{2m}\approx1+\frac\al
 
 ## Esempi svolti {#esempi}
 
-::: esempio Calcolare a mano una tabella
+::: esempio Inserimento con liste e con vicini
 Chiavi $27,14,35,6,20$, con $h(k)=k$ e $m=7$. Riempi la tabella con le liste, poi con i vicini. Quanti confronti servono in media per ritrovare una chiave?
 
 **Le caselle.** Resti: $27\to6$, $14\to0$, $35\to0$, $6\to6$, $20\to6$.
@@ -103,7 +103,7 @@ Chiavi $27,14,35,6,20$, con $h(k)=k$ e $m=7$. Riempi la tabella con le liste, po
 **Con i vicini.** $27$ in $6$, $14$ in $0$, $35$ in $1$. $6$ trova pieno $6,0,1$ e va in $2$: quattro caselle. $20$ prova $6,0,1,2$ e va in $3$: cinque. Media $\tfrac{1+1+2+4+5}5=2{,}6$. I due gruppi si sono fusi.
 :::
 
-::: esempio Scegliere la soglia
+::: esempio Scelta del fattore di carico
 Una tabella con i vicini tiene dieci milioni di chiavi. Quante caselle servono perché una chiave si trovi in media con al più $1{,}5$ confronti? E con $3$?
 
 **La formula.** $\tfrac12(1+\tfrac1{1-\alpha})=1{,}5$ dà $\tfrac1{1-\alpha}=2$, $\alpha=\tfrac12$: venti milioni di caselle.
@@ -157,21 +157,21 @@ Misure e formule coincidono. Con tremila parole la somma delle lettere usa così
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che le collisioni si possano evitare
+::: errore Assenza di collisioni come aspettativa
 Le chiavi possibili sono infinite e le caselle un numero finito: due chiavi coincidono di sicuro. Una tabella che scambia «stessa casella» per «stessa chiave» restituisce i dati di un altro. Il confronto finale fra le chiavi è obbligatorio.
 :::
 
-::: errore Cancellare svuotando
+::: errore Cancellazione con indirizzamento aperto
 Con i vicini, svuotare una casella spezza il cammino: chi era finito più in là diventa introvabile. Si lascia un segno «era occupata», che la ricerca scavalca e un'inserzione può riusare.
 :::
 
-::: errore Usare come chiave qualcosa che cambia
+::: errore Chiave modificabile
 Se una chiave cambia dopo essere stata inserita, la sua casella calcolata è un'altra e il dato sembra sparito. Per questo Python rifiuta le liste come chiavi e accetta le tuple.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Sei chiavi in cinque caselle [base]
+::: esercizio Tabella con liste di collisione [base]
 Con $h(k)=k$, $m=5$ e le liste, inserisci $12,7,22,3,18,5$. Qual è il carico? Quanti confronti servono per trovare $22$? E per dire che $17$ manca?
 >>> soluzione
 **Le caselle.** Casella $2$: $12,7,22$. Casella $3$: $3,18$. Casella $0$: $5$. Carico $\tfrac65$: con le liste può superare $1$.
@@ -179,7 +179,7 @@ Con $h(k)=k$, $m=5$ e le liste, inserisci $12,7,22,3,18,5$. Qual è il carico? Q
 **Le ricerche.** $22$ è terzo: tre confronti. $17$ cade nella casella $2$: tre confronti, tutti falliti.
 :::
 
-::: esercizio Una regola che sparge male [base]
+::: esercizio Funzione hash poco uniforme [base]
 Una tabella ha $m=100$ caselle e usa come chiavi prezzi in centesimi con $h(k)=k$. Quasi tutti i prezzi finiscono per $99$. Che cosa succede? Che cosa migliorerebbe con $m=101$?
 >>> soluzione
 **Con $100$.** $k\bmod100$ sono le ultime due cifre: quasi tutti nella casella $99$. La tabella è una lista.
@@ -187,7 +187,7 @@ Una tabella ha $m=100$ caselle e usa come chiavi prezzi in centesimi con $h(k)=k
 **Con $101$.** $99,199,299,\dots$ danno $99,98,97,\dots$: ogni prezzo in una casella diversa, perché $100\equiv-1$. Un numero primo di caselle nasconde le regolarità delle chiavi.
 :::
 
-::: esercizio Quante caselle restano vuote [medio]
+::: esercizio Frazione attesa di caselle vuote [medio]
 $n$ chiavi cadono a caso in $m$ caselle. Qual è la probabilità che una casella data resti vuota? Quante sono vuote in media con $n=m$, per $m$ grande? Che cosa dice sull'idea «tante caselle quante chiavi»?
 >>> soluzione
 **La probabilità.** Ogni chiave la evita con probabilità $1-\tfrac1m$: in tutto $(1-\tfrac1m)^n\approx e^{-\alpha}$.
@@ -197,7 +197,7 @@ $n$ chiavi cadono a caso in $m$ caselle. Qual è la probabilità che una casella
 **Che cosa dice.** Il posto basterebbe per tutti e più di un terzo resta inutilizzato, mentre altre caselle ne tengono due o tre. È il prezzo del caso: una tabella vive con spazio libero.
 :::
 
-::: esercizio Trovare due numeri che fanno cento [medio]
+::: esercizio Coppie con somma assegnata [medio]
 In un elenco di $n$ interi si cerca una coppia con somma $100$. Quante coppie prova il metodo diretto? Descrivi un metodo che legge l'elenco una volta sola, e fallo su $30,85,12,70$.
 >>> soluzione
 **Diretto.** $\tfrac{n(n-1)}2$ coppie.
@@ -207,7 +207,7 @@ In un elenco di $n$ interi si cerca una coppia con somma $100$. Quante coppie pr
 **Sull'elenco.** $30$: manca $70$. $85$: manca $15$. $12$: manca $88$. $70$: $30$ c'è. Trovata in quattro domande.
 :::
 
-::: esercizio Un filtro che può dire «forse» [avanzato]
+::: esercizio Probabilità di errore di un filtro di Bloom [avanzato]
 Un **filtro di Bloom** tiene $m$ bit, tutti a zero. Per inserire una chiave si accendono i $k$ bit indicati da $k$ funzioni hash; una chiave è «forse presente» se i suoi $k$ bit sono tutti accesi. Può sbagliare dicendo «assente»? Con $n$ chiavi qual è la probabilità di un falso «forse»? Calcolala con $m=10n$ e $k=7$.
 >>> soluzione
 **«Assente» è certo.** Se la chiave fosse stata inserita, i suoi bit sarebbero accesi, e nessuno li spegne mai.
@@ -219,21 +219,21 @@ Un **filtro di Bloom** tiene $m$ bit, tutti a zero. Per inserire una chiave si a
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa decide la velocità
+::: domanda Dipendenza dal fattore di carico
 Una tabella con mille chiavi e una con un miliardo hanno lo stesso carico e la stessa buona funzione. Come si confrontano i confronti medi?
 ( ) La seconda ne fa circa venti in più. | Varrebbe dimezzando un elenco ordinato.
 ( ) La seconda ne fa un milione di volte tanti. | Varrebbe scorrendo un elenco.
 (x) Sono uguali. | Le formule contengono $\alpha$ e basta.
 :::
 
-::: domanda Quasi piena
+::: domanda Prestazioni di una tabella quasi piena
 Una tabella con i vicini passa da un carico di $0{,}5$ a $0{,}95$. Che cosa succede alle ricerche?
 ( ) Quasi niente: c'è ancora posto. | Il posto c'è, e per arrivarci si attraversano gruppi lunghi.
 ( ) Raddoppiano, perché il carico è raddoppiato. | La crescita è molto più rapida del carico.
 (x) Da circa $1{,}5$ a oltre $10$ confronti. | $\tfrac12(1+\tfrac1{0{,}05})=10{,}5$.
 :::
 
-::: domanda Che cosa si perde
+::: domanda Operazioni sfavorite da una tabella hash
 Rispetto a un elenco ordinato, che cosa una tabella hash fa **peggio**?
 (x) Elencare le chiavi comprese fra due valori. | Le chiavi vicine sono state sparse apposta.
 ( ) Dire se una chiave è presente. | È la cosa che fa meglio.

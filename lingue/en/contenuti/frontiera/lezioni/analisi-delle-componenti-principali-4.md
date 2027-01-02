@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A rolled-up strip
+::: problema Non-linear manifolds
 Roll up a strip of paper with a row of points on it. Whoever looks at the roll edge-on sees a spiral. The order along the strip is a single number per point, yet no shadow shows it: two points on neighbouring turns fall next to each other, even if on the paper they are far apart.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many neighbours for the ant
+::: previsione Choice of the number of neighbours
 Every point is joined to its nearest neighbours. With two neighbours the network is in separate pieces. With four the order along the strip is found perfectly. What happens with ten?
 ( ) It improves further.
 ( ) It stays perfect.
@@ -84,7 +84,7 @@ $$\parte{p}{p_{j|i}\propto e^{-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}}},\qqu
 | the size of an island | no: every point has its own scale |
 | the number of islands | to be checked with other values of the parameters |
 
-::: approfondimento Two articles in the same issue
+::: approfondimento Isomap and LLE
 In December $2000$ the journal *Science* published in the same issue two ways of unrolling a surface: Isomap, by Joshua Tenenbaum, Vin de Silva and John Langford, and a method by Sam Roweis and Lawrence Saul that asks every point to remain the same mixture of its neighbours. In $2008$ Laurens van der Maaten and Geoffrey Hinton presented t-SNE, whose maps of coloured islands are everywhere today, above all in biology. They are so convincing that many articles have had to list the wrong readings. With badly chosen parameters, sharp islands spring up even from a single cloud.
 :::
 
@@ -102,7 +102,7 @@ So $d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\cdot
 
 ## Worked examples {#esempi}
 
-::: esempio Three villages on a road
+::: esempio Positions from the distances
 The distances between three villages are $2$, $3$ and $5$. Rebuild the positions with the method.
 
 **The squares.** Rows $(0,4,25)$, $(4,0,9)$, $(25,9,0)$: means $\tfrac{29}3$, $\tfrac{13}3$, $\tfrac{34}3$, overall mean $\tfrac{76}9$.
@@ -112,7 +112,7 @@ The distances between three villages are $2$, $3$ and $5$. Rebuild the positions
 **The signs.** $-\tfrac73$, $-\tfrac13$, $\tfrac83$ give the right distances: it is the road with the villages at $0$, $2$, $5$, centred at $\tfrac73$.
 :::
 
-::: esempio In a straight line or along the arc
+::: esempio Euclidean and geodesic distance
 A hundred points on a semicircle of radius $1$. How far apart are the ends in a straight line and along the network of neighbours? What does Isomap return?
 
 **The distances.** In a straight line $2$. Along the network about $\pi\approx 3.14$: the sum of $99$ very short chords.
@@ -122,7 +122,7 @@ A hundred points on a semicircle of radius $1$. How far apart are the ends in a 
 **The reading.** The longest shadow would have given a segment $2$ long, with the points crowded at the ends.
 :::
 
-::: esempio A large island and a small one
+::: esempio Size of the islands in t-SNE
 A t-SNE map shows two islands of the same size. In the data the first has deviation $1$, the second $10$. Is there an error?
 
 **The reason.** The width $\sigma_i$ adapts to every point so that it has, for example, thirty neighbours. A dense group and a sparse one end up with equal closeness, so with equal islands.
@@ -186,21 +186,21 @@ The last column is the longest way on the network. When the shortcuts appear it 
 
 ## Common mistakes {#errori}
 
-::: errore Measuring the distances between the islands
+::: errore Distances between islands interpreted
 In a t-SNE map two neighbouring islands may be very distant groups. The method takes care of neighbours, and settles the islands where there is room.
 :::
 
-::: errore Clustering on the map
+::: errore Clustering performed on the map
 The map has already distorted the densities. Groups are looked for in the data, or in the first components, and the map serves to show them.
 :::
 
-::: errore Showing a single map
+::: errore Single map presented
 The result depends on the starting point and on the number of neighbours. If a shape disappears when these numbers change, it belonged to the map.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two points [base]
+::: esercizio Multidimensional scaling of two points [base]
 Two points are $d$ apart. Build the table $B$ and find the positions.
 >>> soluzione
 **The table.** Every row mean is $\tfrac{d^2}2$, like the overall mean: $b_{11}=b_{22}=\tfrac{d^2}4$, $b_{12}=-\tfrac{d^2}4$.
@@ -208,7 +208,7 @@ Two points are $d$ apart. Build the table $B$ and find the positions.
 **The positions.** $-\tfrac d2$ and $\tfrac d2$.
 :::
 
-::: esercizio The way on the network [base]
+::: esercizio Geodesic distances on a graph [base]
 Five points are joined like this: $A$–$B$ of length $1$, $B$–$C$ of length $2$, $C$–$D$ of length $1$, $D$–$E$ of length $2$. Find the distance between $A$ and $E$. What does it become if we add a thread $A$–$D$ of length $1.5$? What happens to the map?
 >>> soluzione
 **Without the thread.** $1+2+1+2=6$.
@@ -216,7 +216,7 @@ Five points are joined like this: $A$–$B$ of length $1$, $B$–$C$ of length $
 **With the thread.** $1.5+2=3.5$. The chain closes into a ring with a tail: on a line the order is lost.
 :::
 
-::: esercizio The effective number of neighbours [medio]
+::: esercizio Perplexity [medio]
 In t-SNE we fix the *perplexity*, $2^H$, where $H$ is the entropy in bits of the $p_{j|i}$. What is it if point $i$ looks at $k$ neighbours equally? And if it gives $\tfrac12$ to one and $\tfrac18$ to four others?
 >>> soluzione
 **Equally.** $H=\log_2k$, perplexity $k$: it is an effective number of neighbours.
@@ -224,7 +224,7 @@ In t-SNE we fix the *perplexity*, $2^H$, where $H$ is the entropy in bits of the
 **Unequal.** $H=\tfrac12\cdot1+4\cdot\tfrac18\cdot3=2$: perplexity $4$, fewer than the five looked at.
 :::
 
-::: esercizio Who pays more [medio]
+::: esercizio Asymmetry of the Kullback-Leibler divergence [medio]
 In the sum $\sum p\ln\tfrac pq$ compare two errors: two neighbours, $p=0.1$, placed far apart, $q=0.001$; two distant points, $p=0.001$, placed close, $q=0.1$. What follows for the maps?
 >>> soluzione
 **The first.** $0.1\ln100\approx 0.46$. **The second.** $0.001\ln0.01\approx-0.005$.
@@ -232,7 +232,7 @@ In the sum $\sum p\ln\tfrac pq$ compare two errors: two neighbours, $p=0.1$, pla
 **The consequence.** Separating neighbours costs a hundred times more. The method takes care of the local structure, and promises little about the global one.
 :::
 
-::: esercizio A ring cannot be flattened [avanzato]
+::: esercizio Non-Euclidean distances on a ring [avanzato]
 Four points on a ring have distances along the ring $1$ between neighbours and $2$ between opposites. Build $B$ and find its eigenvalues. What does the negative one mean?
 >>> soluzione
 **The table.** The squares of every row are $0,1,4,1$, with mean $\tfrac32$: $b=\tfrac12\big(\tfrac32-d^2\big)$, that is $\tfrac34$ on the diagonal, $\tfrac14$ between neighbours, $-\tfrac54$ between opposites.
@@ -244,21 +244,21 @@ Four points on a ring have distances along the ring $1$ between neighbours and $
 
 ## Did you get it? {#domande}
 
-::: domanda Where to begin
+::: domanda First method for new data
 You have a hundred measurements for each of ten thousand cases and want to get an idea. Which is the first drawing?
 (x) The first two or three principal components. | They are straight, repeat identically, and distances can be read. Curved maps come later.
 ( ) A t-SNE map. | It shows islands, and with nothing to check them we do not know which are real.
 ( ) A hundred histograms. | Useful for finding errors in the data, and silent on the ties between measurements.
 :::
 
-::: domanda A new point
+::: domanda Projection of a new case
 You have a t-SNE map of a thousand cases. Case one thousand and one arrives. Where does it go?
 (x) The method is silent: it has found a thousand positions, without a rule for the others. | We redo the map, which may change, or use a method that learns a function.
 ( ) In the centre of the map. | No reason puts it there.
 ( ) In the place given by the same weights. | Principal components have weights. Here every point was moved on its own.
 :::
 
-::: domanda Islands from a cloud
+::: domanda Apparent structures in random data
 You take a thousand points of a single bell in fifty dimensions and make a t-SNE map with two effective neighbours. What do you probably see?
 ( ) A round cloud. | It happens with a reasonable number of neighbours, a few dozen.
 ( ) A line. | Nothing pushes the points along a line.

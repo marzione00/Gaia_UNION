@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Presentare due sconosciuti
+::: problema Interazione fra atomi isolati
 Un atomo di rubidio nel vuoto è un qubit quasi perfetto: ha due livelli stabilissimi, è uguale a ogni altro atomo di rubidio dell'universo, dura secondi. Ne metti un secondo a cinque milionesimi di metro. I due si ignorano completamente, ed è proprio questo il motivo per cui durano. Come si fa una porta fra loro?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio due atomi di rubidio ricevono lo stesso laser. Il cerchio è la zona in cui un atomo eccitato impedisce all'altro di eccitarsi. In basso, quanto spesso se ne trova eccitato uno solo, e quanto spesso tutti e due.
 
-::: previsione Il ritmo di due atomi
+::: previsione Frequenza di Rabi collettiva
 Un atomo solo passa dal livello di riposo a quello alto in $250$ nanosecondi. Due atomi molto vicini, illuminati insieme, quanto impiegano a passare nello stato con **un** atomo eccitato?
 ( ) $500$ nanosecondi: devono dividersi il laser.
 ( ) $250$ nanosecondi, come da soli.
@@ -90,7 +90,7 @@ I segni sono $+$ per $\ket{00}$ e $-$ per gli altri tre. Con una $Z$ su ciascun 
 
 **Chi parla con chi.** Su un chip ogni qubit ha i suoi vicini, e un [CNOT fra lontani](unit:universalita-e-compilazione-3) costa scambi. Ioni e atomi si possono **spostare**: gli ioni lungo le corsie di un chip, gli atomi afferrati da pinzette di luce. Ogni coppia può incontrarsi, e il prezzo è il tempo di viaggio.
 
-::: approfondimento Trent'anni di porte
+::: approfondimento Sviluppo delle porte a due qubit
 Ignacio Cirac e Peter Zoller proposero la porta fra ioni nel $1995$, e nello stesso anno il gruppo di David Wineland, con Christopher Monroe, la realizzò su uno ione solo, usando il suo movimento come secondo qubit. Il blocco fra atomi fu proposto nel $2000$ e mostrato su due atomi nel $2009$. A metà del $2026$ una macchina a ioni con $98$ qubit di bario dichiara una fedeltà media di $99{,}921\%$ per le porte fra due qubit, e in prove di laboratorio su pochi ioni si è superato il $99{,}99\%$; per gli atomi neutri il valore migliore pubblicato a quella data è $99{,}854\%$. Schiere di oltre seimila atomi sono già state tenute insieme, per ora senza farvi calcoli.
 :::
 
@@ -104,7 +104,7 @@ Ignacio Cirac e Peter Zoller proposero la porta fra ioni nel $1995$, e nello ste
 
 ## Esempi svolti {#esempi}
 
-::: esempio Atomi a cinque micrometri
+::: esempio Blocco di Rydberg a cinque micrometri
 Con $\Omega=2$ megahertz e $r=5$ micrometri, quanto vale $V$? Quanto è solido il blocco? Quanto dura una CZ in tre impulsi?
 
 **L'energia.** $\tfrac{862\,690}{5^6}\approx55$ megahertz, ventotto volte $\Omega$.
@@ -114,7 +114,7 @@ Con $\Omega=2$ megahertz e $r=5$ micrometri, quanto vale $V$? Quanto è solido i
 **La durata.** Mezzo giro dura $\tfrac1{2\Omega}=250$ nanosecondi. Mezzo, uno intero, mezzo: in tutto un microsecondo.
 :::
 
-::: esempio Due ioni di bario
+::: esempio Modi di vibrazione di due ioni
 Due ioni di bario ($137$ unità di massa) stanno in una trappola da $1$ megahertz. A che distanza riposano?
 
 **L'equilibrio.** La trappola spinge ciascuno con $m\omega^2\tfrac d2$, la repulsione con $\tfrac{k}{d^2}$, dove $k=2{,}31\cdot10^{-28}$ newton per metro quadro.
@@ -124,7 +124,7 @@ Due ioni di bario ($137$ unità di massa) stanno in una trappola da $1$ megahert
 **La lettura.** È più della lunghezza d'onda della luce: un laser ben focalizzato ne colpisce uno e lascia stare l'altro.
 :::
 
-::: esempio Quanto spazio serve
+::: esempio Distanza per un errore assegnato
 Con $\Omega=4$ megahertz si vuole una probabilità di doppia eccitazione sotto l'uno per mille. A quale distanza massima possono stare gli atomi?
 
 **L'energia.** $\tfrac{\Omega^2}{2V^2}=10^{-3}$ dà $V=\tfrac\Omega{\sqrt{0{,}002}}\approx22{,}4\,\Omega\approx89$ megahertz.
@@ -189,21 +189,21 @@ A cinque micrometri il picco arriva dopo $177$ nanosecondi, cioè $\tfrac{250}{\
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che uno dei due atomi si ecciti per caso
+::: errore Eccitazione collettiva scambiata per sorteggio
 «Il blocco lascia eccitare uno solo, a sorte.» Se fosse una sorte ci sarebbe una miscela, e nessuna oscillazione comune. $\ket W$ è una sovrapposizione, un vero stato intrecciato, e il ritmo $\sqrt2\,\Omega$ lo dimostra.
 :::
 
-::: errore Lasciare il calcolo nel livello gigante
+::: errore Permanenza nel livello di Rydberg
 Un atomo di Rydberg dura un centinaio di microsecondi e sente ogni campo elettrico vagante. Ci si passa il tempo di una porta e si ritorna subito: l'informazione vive nei livelli tranquilli.
 :::
 
-::: errore Trascurare la lentezza
+::: errore Durata delle porte trascurata
 Una porta fra ioni dura decine o centinaia di microsecondi, e spostarli costa di più. Un circuito superconduttore fa una porta in poche decine di nanosecondi. Gli atomi vincono in qualità e in libertà di incontro, i circuiti in velocità: per un problema lungo conta anche questo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due laser [base]
+::: esercizio Raggio di blocco e frequenza di Rabi [base]
 Calcola il raggio di blocco per $\Omega=1$ e per $\Omega=8$ megahertz, con $C_6=862\,690$.
 >>> soluzione
 **Il primo.** $862\,690^{1/6}\approx9{,}8$ micrometri.
@@ -211,7 +211,7 @@ Calcola il raggio di blocco per $\Omega=1$ e per $\Omega=8$ megahertz, con $C_6=
 **Il secondo.** $8^{1/6}=\sqrt2$, quindi $\tfrac{9{,}8}{\sqrt2}\approx6{,}9$ micrometri.
 :::
 
-::: esercizio Quanto pesa la distanza [base]
+::: esercizio Dipendenza dell'interazione dalla distanza [base]
 Due atomi passano da $4$ a $8$ micrometri. Di quante volte si riduce $V$? Quanto vale nei due casi?
 >>> soluzione
 **Il fattore.** $2^6=64$.
@@ -219,7 +219,7 @@ Due atomi passano da $4$ a $8$ micrometri. Di quante volte si riduce $V$? Quanto
 **I valori.** $\tfrac{862\,690}{4096}\approx211$ megahertz, e $3{,}3$ megahertz.
 :::
 
-::: esercizio Una griglia di atomi [medio]
+::: esercizio Vicini entro il raggio di blocco [medio]
 Atomi disposti su una griglia quadrata di passo $4$ micrometri ricevono un laser con $\Omega=4$ megahertz. Quanti vicini blocca un atomo eccitato? Che cosa accade se il laser illumina l'intera griglia?
 >>> soluzione
 **Il raggio.** $\bigl(\tfrac{862\,690}4\bigr)^{1/6}\approx7{,}7$ micrometri.
@@ -229,7 +229,7 @@ Atomi disposti su una griglia quadrata di passo $4$ micrometri ricevono un laser
 **L'intera griglia.** Nessun atomo eccitato può averne un altro entro due passi. Il sistema cerca da solo gli insiemi di atomi abbastanza lontani, ed è un modo di affrontare problemi di grafi.
 :::
 
-::: esercizio Dai segni alla CZ [medio]
+::: esercizio Porta CZ da tre impulsi [medio]
 Tre impulsi danno i segni $+,-,-,-$ a $\ket{00},\ket{01},\ket{10},\ket{11}$. Verifica che con una $Z$ su ciascun atomo si ottiene una CZ. Quali sarebbero i segni senza il blocco?
 >>> soluzione
 **Le due Z.** $Z\otimes Z$ dà $+,-,-,+$. Moltiplicando: $+,+,+,-$. È la CZ.
@@ -237,7 +237,7 @@ Tre impulsi danno i segni $+,-,-,-$ a $\ket{00},\ket{01},\ket{10},\ket{11}$. Ver
 **Senza blocco.** Per $\ket{11}$ girerebbero entrambi, con due segni meno: $+,-,-,+$, cioè due $Z$ separate, che non legano nulla. Tutto l'intreccio viene dal segno di $\ket{11}$.
 :::
 
-::: esercizio Il respiro di due ioni [avanzato]
+::: esercizio Frequenza del modo di respiro [avanzato]
 Due ioni riposano a distanza $d$, con $d^3=\tfrac{2k}{m\omega^2}$. Allontanali entrambi di un piccolo $u$ dal centro. Dimostra che oscillano con frequenza $\sqrt3\,\omega$, e che se si spostano dalla stessa parte la frequenza è $\omega$.
 >>> soluzione
 **Dalla stessa parte.** La distanza resta $d$, la repulsione resta uguale, e conta soltanto la molla della trappola: $\omega$.
@@ -249,21 +249,21 @@ Due ioni riposano a distanza $d$, con $d^3=\tfrac{2k}{m\omega^2}$. Allontanali e
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa li fa parlare
+::: domanda Origine dell'interazione fra atomi neutri
 Due atomi neutri a cinque micrometri si ignorano. Che cosa permette una porta fra loro?
 (x) Un passaggio breve in un livello altissimo, in cui l'atomo è enorme. | Lì l'energia cresce tanto da impedire che siano eccitati insieme.
 ( ) Un filo che li collega. | Restano sospesi nella luce: a legarli è il laser, per un istante.
 ( ) Il vuoto, che lascia passare la loro attrazione naturale. | Nei livelli bassi l'attrazione a quella distanza è trascurabile.
 :::
 
-::: domanda Uguali per natura
+::: domanda Identità degli atomi
 Quale vantaggio hanno gli atomi rispetto ai transmon, prima ancora della coerenza?
 ( ) Fanno porte più veloci. | Sono più lente di decine o centinaia di volte.
 ( ) Si possono produrre in fabbrica su un chip. | È il vantaggio dei circuiti e del silicio.
 (x) Hanno tutti esattamente la stessa frequenza. | Nessuna differenza di fabbricazione da misurare e compensare.
 :::
 
-::: domanda Il laser più forte
+::: domanda Compromesso fra velocità e raggio di blocco
 Aumenti $\Omega$ di $64$ volte per avere porte più veloci. Che cosa succede al raggio di blocco?
 ( ) Resta uguale, perché dipende soltanto dall'atomo. | $R_b$ confronta $C_6$ con $\Omega$.
 ( ) Raddoppia. | Un laser più forte vince ostacoli più alti, e il raggio diminuisce.

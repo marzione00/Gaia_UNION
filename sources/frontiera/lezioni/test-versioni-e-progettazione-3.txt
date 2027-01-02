@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema relazione_finale_v3_ULTIMA_davvero ¦ final_report_v3_LAST_really
+::: problema Modifiche parallele a un documento ¦ Parallel changes to a document
 Due persone scrivono la stessa relazione. Il lunedì partono dallo stesso file. Il giovedì una ha corretto il secondo paragrafo, l'altra il quinto, e ciascuna ha la **sua** versione finale. Confrontandole riga per riga si vedono due differenze, e per ognuna la stessa domanda: chi delle due ha cambiato, e chi è rimasto indietro? Con i soli due file finali è impossibile rispondere. Che cosa manca?
 @ Two people are writing the same report. On Monday they start from the same file. On Thursday one has corrected the second paragraph, the other the fifth, and each has **their own** final version. Comparing them line by line two differences appear, and for each the same question: which of the two changed it, and which stayed behind? With the two final files alone it is impossible to answer. What is missing?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ The back of a photo can be secretly rewritten. Here the name of every version depends on everything it contains, past included: touching up an old page changes the name of all the following ones.
 
 # esperimento
-::: previsione Tre file, una riga ¦ Three files, one line
+::: previsione Unione a tre vie ¦ Outcome of a three-way merge
 Nella versione comune la riga dice `forno 220`. In quella di Ada dice `forno 220`, in quella di Alan `forno 240`. Un programma deve unire le due. Che cosa scrive?
 @ In the common version the line says `oven 220`. In Ada's it says `oven 220`, in Alan's `oven 240`. A program must merge the two. What does it write?
 ( ) `forno 220`, che compare due volte su tre.
@@ -79,7 +79,7 @@ Per sapere quali tratti si corrispondono si cerca la più lunga fila di righe co
 @ To know which stretches correspond we look for the longest row of common lines, in order: it is the problem of the [two words to align](unit:progettazione-di-algoritmi-2).
 **Un nome fatto di contenuto.** Il nome di una versione è un'[impronta](unit:strutture-dati-2) di tutto ciò che contiene: file, autore, frase, **e i nomi dei genitori**. Quello dei genitori dipende dai nonni, e così via. Un nome di quaranta caratteri riassume tutta la storia fino a quel punto.
 @ **A name made of content.** The name of a version is a [fingerprint](unit:strutture-dati-2) of everything it contains: files, author, sentence, **and the names of the parents**. That of the parents depends on the grandparents, and so on. A name of forty characters sums up the whole history up to that point.
-::: approfondimento Due settimane di aprile ¦ Two weeks in April
+::: approfondimento Nascita di Git ¦ Birth of Git
 Nell'aprile del $2005$ gli sviluppatori del nucleo di Linux persero il permesso di usare gratis il programma con cui tenevano la storia. Linus Torvalds ne scrisse uno in pochi giorni, e in un paio di mesi quel programma, Git, governava una nuova versione di Linux. L'idea dei nomi fatti di impronte veniva da più lontano: Ralph Merkle l'aveva descritta nel $1979$ per firmare molti messaggi con una firma sola. Nel $2017$ un gruppo di Amsterdam e di Google costruì due documenti diversi con la stessa impronta SHA-$1$, quella usata da Git, spendendo un calcolo enorme. Per errore, una coincidenza resta incredibilmente improbabile; per malizia era diventata possibile, e il passaggio a un'impronta più lunga è in corso.
 @ In April $2005$ the developers of the Linux kernel lost the permission to use for free the program with which they kept the history. Linus Torvalds wrote one in a few days, and within a couple of months that program, Git, was governing a new version of Linux. The idea of names made of fingerprints came from further back: Ralph Merkle had described it in $1979$ for signing many messages with a single signature. In $2017$ a group from Amsterdam and Google built two different documents with the same SHA-$1$ fingerprint, the one used by Git, at the cost of an enormous computation. By mistake, a coincidence remains incredibly unlikely; by malice it had become possible, and the move to a longer fingerprint is under way.
 :::
@@ -93,7 +93,7 @@ Nell'aprile del $2005$ gli sviluppatori del nucleo di Linux persero il permesso 
 @ **What it does not promise.** A merge without conflicts says that the changes are in different **places**. In the third example of the laboratory one changed the name of a function and the other added a line calling it by the old name: the text merges, the program breaks. This is why after every merge the tests are repeated. $\square$
 
 # esempi
-::: esempio Trovare l'antenato ¦ Finding the ancestor
+::: esempio Ricerca dell'antenato comune ¦ Search for the common ancestor
 La storia è: $B$ nasce da $A$; $C$ da $B$; $D$ da $C$; $E$ da $B$; $F$ da $E$. Si vogliono unire $D$ e $F$.
 @ The history is: $B$ comes from $A$; $C$ from $B$; $D$ from $C$; $E$ from $B$; $F$ from $E$. We want to merge $D$ and $F$.
 **Gli antenati.** Di $D$: $D,C,B,A$. Di $F$: $F,E,B,A$. In comune: $B$ e $A$.
@@ -154,21 +154,21 @@ Ritoccare la prima versione lascia il suo vecchio nome a un contenuto che non co
 @ Touching up the first version leaves its old name on a content that no longer matches, and the check notices. Whoever wanted to do it properly would have to remake the names of all the following versions, and every other copy of the project would show the difference.
 
 # errori
-::: errore Versioni enormi, con la frase «modifiche varie» ¦ Enormous versions, with the sentence "various changes"
+::: errore Versioni troppo ampie ¦ Overly large versions
 Una versione è un'unità che si legge, si [prova](unit:test-versioni-e-progettazione-2) e si annulla da sola. Se contiene tre lavori diversi, annullarne uno porta via gli altri. La frase dice il **perché**: che cosa è cambiato si vede già.
 @ A version is a unit that is read, [tested](unit:test-versioni-e-progettazione-2) and undone on its own. If it contains three different jobs, undoing one takes the others away. The sentence says **why**: what has changed can already be seen.
 :::
-::: errore Cancellare una parola d'ordine nella versione successiva ¦ Deleting a password in the next version
+::: errore Segreto rimasto nella storia ¦ Secret left in the history
 Il passato resta, ed è il suo mestiere: la parola d'ordine si legge in tutte le versioni di prima, e in ogni copia. Va considerata pubblica e cambiata subito.
 @ The past stays, and that is its job: the password can be read in all the earlier versions, and in every copy. It must be considered public and changed at once.
 :::
-::: errore Risolvere un conflitto scegliendo sempre la propria versione ¦ Resolving a conflict by always choosing one's own version
+::: errore Conflitto risolto senza esame ¦ Conflict resolved without examination
 Un conflitto dice che due persone hanno pensato alla stessa riga. Spesso la risposta giusta è una terza riga, che tiene conto di tutte e due le ragioni, e si trova parlandosi.
 @ A conflict says that two people have thought about the same line. Often the right answer is a third line, which takes both reasons into account, and is found by talking.
 :::
 
 # esercizi
-::: esercizio Applicare la regola ¦ Applying the rule [base]
+::: esercizio Regola dell'unione su cinque righe ¦ Merge rule on five lines [base]
 Per cinque righe sono dati antenato, prima e seconda versione. Di' il risultato: (a) $x,x,y$; (b) $x,y,x$; (c) $x,y,y$; (d) $x,y,z$; (e) $x$, tolta, $x$.
 @ For five lines the ancestor, first and second version are given. Say the result: (a) $x,x,y$; (b) $x,y,x$; (c) $x,y,y$; (d) $x,y,z$; (e) $x$, removed, $x$.
 >>> soluzione
@@ -178,7 +178,7 @@ Per cinque righe sono dati antenato, prima e seconda versione. Di' il risultato:
 **(d)** Conflitto. **(e)** Tolta: anche togliere è un cambiamento, e la seconda versione ha lasciato la riga com'era.
 @ **(d)** Conflict. **(e)** Removed: removing is a change too, and the second version left the line as it was.
 :::
-::: esercizio Antenati in un grafo ¦ Ancestors in a graph [base]
+::: esercizio Antenati comuni in un grafo ¦ Common ancestors in a graph [base]
 $B$ e $C$ nascono da $A$; $D$ da $B$ e $C$ insieme; $E$ da $C$; $F$ da $D$. Trova l'antenato comune più recente di (a) $B$ ed $E$; (b) $F$ ed $E$; (c) $D$ e $B$. Che cosa vuol dire l'ultimo caso?
 @ $B$ and $C$ come from $A$; $D$ from $B$ and $C$ together; $E$ from $C$; $F$ from $D$. Find the most recent common ancestor of (a) $B$ and $E$; (b) $F$ and $E$; (c) $D$ and $B$. What does the last case mean?
 >>> soluzione
@@ -188,7 +188,7 @@ $B$ e $C$ nascono da $A$; $D$ da $B$ e $C$ insieme; $E$ da $C$; $F$ da $D$. Trov
 **(c)** $B$ stesso: $D$ contiene già tutto ciò che c'è in $B$. Unire vuol dire spostare il nome del ramo da $B$ a $D$, senza creare niente.
 @ **(c)** $B$ itself: $D$ already contains everything in $B$. Merging means moving the name of the branch from $B$ to $D$, without creating anything.
 :::
-::: esercizio Allineare due testi ¦ Aligning two texts [medio]
+::: esercizio Unione di tre testi ¦ Merge of three texts [medio]
 L'antenato è `a b c d e`; la prima versione `a c d x e`, la seconda `a b c y e`. (a) Quali righe restano in tutti e tre? (b) Che cosa ha cambiato ciascuno? (c) Qual è l'unione?
 @ The ancestor is `a b c d e`; the first version `a c d x e`, the second `a b c y e`. (a) Which lines stay in all three? (b) What did each change? (c) What is the merge?
 >>> soluzione
@@ -201,7 +201,7 @@ L'antenato è `a b c d e`; la prima versione `a c d x e`, la seconda `a b c y e`
 **(c)** Fra `a` e `c`: antenato `b`, prima niente, seconda `b`: si toglie. Fra `c` ed `e`: antenato `d`, prima `d x`, seconda `y`: tutti e due hanno cambiato in modo diverso, conflitto. Il risultato è `a c`, conflitto, `e`.
 @ **(c)** Between `a` and `c`: ancestor `b`, first nothing, second `b`: it is removed. Between `c` and `e`: ancestor `d`, first `d x`, second `y`: both changed it in different ways, conflict. The result is `a c`, conflict, `e`.
 :::
-::: esercizio Quanto spazio occupa il passato ¦ How much room the past takes [medio]
+::: esercizio Spazio occupato dalle versioni ¦ Space taken by the versions [medio]
 Un progetto ha $1000$ file da $10$ kilobyte, e ogni versione ne cambia uno. Si fanno $1000$ versioni. Quanto spazio serve (a) copiando tutto ogni volta; (b) conservando ogni contenuto una volta sola e, per ogni versione, un elenco di $1000$ impronte da $20$ byte? (c) Come si riduce anche l'elenco, se i file stanno in $32$ cartelle?
 @ A project has $1000$ files of $10$ kilobytes, and every version changes one of them. $1000$ versions are made. How much room is needed (a) copying everything each time; (b) storing every content only once and, for every version, a list of $1000$ fingerprints of $20$ bytes? (c) How is the list reduced too, if the files sit in $32$ folders?
 >>> soluzione
@@ -214,7 +214,7 @@ Un progetto ha $1000$ file da $10$ kilobyte, e ogni versione ne cambia uno. Si f
 **(c)** Ogni cartella è un elenco con la sua impronta. Una versione rifà soltanto la cartella toccata, circa $31$ impronte, e l'elenco delle $32$ cartelle: una sessantina invece di mille. È l'albero immutabile, con rami larghi.
 @ **(c)** Every folder is a list with its own fingerprint. A version remakes only the folder touched, about $31$ fingerprints, and the list of the $32$ folders: some sixty instead of a thousand. It is the immutable tree, with wide branches.
 :::
-::: esercizio Due impronte uguali per caso ¦ Two equal fingerprints by chance [avanzato]
+::: esercizio Probabilità di collisione delle impronte ¦ Probability of fingerprint collisions [avanzato]
 Un'impronta ha $160$ bit. (a) Con $n$ contenuti diversi, dimostra che la probabilità che due coincidano per caso è al più $n^2/2^{161}$. (b) Quanto vale per un milione di contenuti? E per $10^{18}$? (c) Molti programmi mostrano soltanto i primi $7$ caratteri esadecimali. Con quanti contenuti una coincidenza fra nomi abbreviati diventa probabile?
 @ A fingerprint has $160$ bits. (a) With $n$ different contents, prove that the probability that two coincide by chance is at most $n^2/2^{161}$. (b) How much is it for a million contents? And for $10^{18}$? (c) Many programs show only the first $7$ hexadecimal characters. With how many contents does a coincidence between abbreviated names become likely?
 >>> soluzione
@@ -229,7 +229,7 @@ Un'impronta ha $160$ bit. (a) Con $n$ contenuti diversi, dimostra che la probabi
 :::
 
 # domande
-::: domanda Perché serve l'antenato ¦ Why the ancestor is needed
+::: domanda Funzione dell'antenato comune ¦ Function of the common ancestor
 Due versioni differiscono in una riga. Perché guardare anche l'antenato comune?
 @ Two versions differ in one line. Why look at the common ancestor too?
 ( ) Perché l'antenato ha sempre ragione. | Al contrario: chi gli somiglia ha lasciato la riga com'era.
@@ -239,7 +239,7 @@ Due versioni differiscono in una riga. Perché guardare anche l'antenato comune?
 ( ) Per fare la media delle tre versioni. | L'unione sceglie, senza mescolare.
 @ To average the three versions. | The merge chooses, without mixing.
 :::
-::: domanda Un'unione senza conflitti ¦ A merge without conflicts
+::: domanda Significato di un'unione senza conflitti ¦ Meaning of a conflict-free merge
 Il programma unisce due versioni senza fare domande. Che cosa è garantito?
 @ The program merges two versions without asking questions. What is guaranteed?
 ( ) Che il programma unito funziona. | Due cambiamenti lontani possono contraddirsi nel significato.
@@ -249,7 +249,7 @@ Il programma unisce due versioni senza fare domande. Che cosa è garantito?
 ( ) Che le due persone hanno lavorato su file diversi. | Bastano tratti diversi dello stesso file.
 @ That the two people worked on different files. | Different stretches of the same file are enough.
 :::
-::: domanda Ritoccare il passato ¦ Touching up the past
+::: domanda Effetto di una modifica al passato ¦ Effect of a change to the past
 Qualcuno cambia una virgola nella prima di cento versioni. Quanti nomi cambiano?
 @ Someone changes a comma in the first of a hundred versions. How many names change?
 ( ) Uno. | Sarebbe così se il nome dipendesse soltanto dal proprio contenuto.

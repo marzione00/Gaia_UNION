@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il caffè dimenticato
+::: problema Legge di raffreddamento di Newton
 Un caffè esce a $90$ gradi in una stanza a $20$. Dopo cinque minuti è a $70$. Dopo dieci sarà a $50$? E quando arriverà a $40$, la temperatura a cui si beve volentieri? Nessuno conosce in anticipo la formula della temperatura. Si conosce soltanto una regola: più il caffè è caldo rispetto alla stanza, più in fretta si raffredda.
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Partire troppo in alto
+::: previsione Popolazione iniziale sopra l'equilibrio
 $y'=y(1-y)$ descrive una popolazione che cresce fino a riempire lo spazio disponibile, qui uguale a $1$. Che cosa succede se si parte da $1{,}5$?
 ( ) continua a crescere
 (x) scende verso $1$
@@ -88,7 +88,7 @@ Le equazioni si scrivono traducendo una frase. Il metodo più sicuro è un bilan
 
 Dal disegno si può anche calcolare. Partendo da un punto si segue la pendenza per un tratto $h$, si rilegge la pendenza nel punto raggiunto, si prosegue: $y_{n+1}=y_n+h\,f(x_n,y_n)$. È il **metodo di Eulero**, e il laboratorio lo mostra spuntando «Passi di Eulero».
 
-::: approfondimento Un anagramma per una scoperta
+::: approfondimento Anagramma di Newton a Leibniz
 Nel 1676 Newton scrisse a Leibniz una lunga lettera, in cui dichiarava di possedere un metodo potente senza svelarlo. Per garantirsi la priorità inserì un anagramma: una fila di lettere, `6accdae13eff7i3l…`, che riordinate danno una frase latina. Tradotta liberamente, dice che è utile risolvere equazioni che contengono quantità e i loro ritmi di variazione. Era il cuore della sua fisica: le leggi del moto fissano le derivate, e il moto dei pianeti si trova risolvendo. Tre secoli dopo le previsioni del tempo, le orbite delle sonde e i modelli di un'epidemia partono dalla stessa idea, con il calcolatore al posto della penna.
 :::
 
@@ -100,7 +100,7 @@ Nel 1676 Newton scrisse a Leibniz una lunga lettera, in cui dichiarava di possed
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quando bere il caffè
+::: esempio Tempo per una temperatura assegnata
 $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 
 **La soluzione.** $T=20+70e^{-kt}$: si verifica derivando, $T'=-70ke^{-kt}=-k(T-20)$, e $T(0)=90$.
@@ -110,7 +110,7 @@ $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 **Le risposte.** Dopo dieci minuti è a $55{,}7$ gradi: nel secondo intervallo ha perso $14{,}3$ gradi, meno dei $20$ del primo. Arriva a $40$ quando $e^{-kt}=\tfrac27$, cioè dopo $18{,}6$ minuti.
 :::
 
-::: esempio Dal rubinetto all'equazione
+::: esempio Miscelazione in un serbatoio
 Un serbatoio contiene $100$ litri di acqua pura. Entrano $2$ litri al minuto con $30$ grammi di sale per litro, la miscela resta omogenea, e ne escono $2$ litri al minuto. Quanto sale c'è dopo molto tempo?
 
 **Il bilancio.** Entrano $60$ grammi al minuto. Escono $2\cdot\tfrac Q{100}=\tfrac Q{50}$. Quindi $Q'=60-\tfrac Q{50}$.
@@ -148,21 +148,21 @@ Dimezzando il passo l'errore si dimezza: Eulero è un metodo di ordine $1$. La s
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare un numero
+::: errore Soluzione intesa come numero
 La soluzione di $y'=2y$ è una funzione, $Ce^{2x}$. Mettere $y'=0$ e trovare $y=0$ dà soltanto l'equilibrio, una delle infinite soluzioni.
 :::
 
-::: errore Trattare il ritmo come costante
+::: errore Ritmo di variazione creduto costante
 Il caffè perde $20$ gradi in cinque minuti, e con una proporzione sarebbe a $-10$ dopo venticinque. Il ritmo cambia insieme alla temperatura, e la proporzione vale soltanto per tempi brevissimi.
 :::
 
-::: errore Dimenticare una condizione iniziale
+::: errore Condizione iniziale omessa
 Un'equazione da sola descrive una famiglia. Per un'equazione del secondo ordine servono due dati: di un sasso lanciato occorre sapere dove parte e con quale velocità.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Verificare [base]
+::: esercizio Verifica di una soluzione [base]
 Verifica che $y=\tfrac1{1+Ce^{-x}}$ risolve $y'=y(1-y)$ e trova $C$ se $y(0)=\tfrac1{10}$.
 >>> soluzione
 **La derivata.** $y'=\tfrac{Ce^{-x}}{(1+Ce^{-x})^2}$.
@@ -172,7 +172,7 @@ Verifica che $y=\tfrac1{1+Ce^{-x}}$ risolve $y'=y(1-y)$ e trova $C$ se $y(0)=\tf
 **La costante.** $1+C=10$, quindi $C=9$. È la curva di partenza del laboratorio.
 :::
 
-::: esercizio Equilibri e frecce [base]
+::: esercizio Equilibri e stabilità [base]
 Trova gli equilibri di $y'=y^2-4$, di' quali sono stabili e descrivi che cosa fa chi parte da $1$ e chi parte da $3$.
 >>> soluzione
 **Gli equilibri.** $y=2$ e $y=-2$. La derivata del secondo membro è $2y$: in $2$ vale $4$, instabile; in $-2$ vale $-4$, stabile.
@@ -180,7 +180,7 @@ Trova gli equilibri di $y'=y^2-4$, di' quali sono stabili e descrivi che cosa fa
 **Le due storie.** Da $1$ la pendenza è $-3$: si scende verso $-2$. Da $3$ è $5$, e la crescita accelera senza fine.
 :::
 
-::: esercizio La velocità limite [medio]
+::: esercizio Velocità limite di un paracadutista [medio]
 Un paracadutista di $80$ kg cade con resistenza dell'aria $c\,v^2$, $c=0{,}25$ kg/m. Scrivi l'equazione per $v$ e trova la velocità limite.
 >>> soluzione
 **L'equazione.** $80\,v'=80\cdot9{,}81-0{,}25\,v^2$.
@@ -190,7 +190,7 @@ Un paracadutista di $80$ kg cade con resistenza dell'aria $c\,v^2$, $c=0{,}25$ k
 **La stabilità.** Il secondo membro decresce per $v>0$: chi va più piano accelera, chi va più forte rallenta. Aprendo il paracadute $c$ aumenta, e l'equilibrio si sposta in basso.
 :::
 
-::: esercizio Un passo a mano [medio]
+::: esercizio Due passi del metodo di Eulero [medio]
 Per $y'=x-y$ con $y(0)=2$, fai due passi di Eulero con $h=0{,}5$ e confronta con la soluzione $y=x-1+3e^{-x}$ in $x=1$.
 >>> soluzione
 **Il primo passo.** Pendenza $0-2=-2$: $y=2-1=1$ in $x=0{,}5$.
@@ -200,7 +200,7 @@ Per $y'=x-y$ con $y(0)=2$, fai due passi di Eulero con $h=0{,}5$ e confronta con
 **Il confronto.** Il valore esatto è $3e^{-1}=1{,}104$. L'errore è $0{,}35$, grande: con passi così lunghi la pendenza iniziale viene usata troppo a lungo.
 :::
 
-::: esercizio Pescare troppo [avanzato]
+::: esercizio Prelievo massimo sostenibile [avanzato]
 Una popolazione di pesci segue $y'=y(1-y)-c$, dove $c$ è il prelievo. Studia gli equilibri al variare di $c$. Che cosa succede a $c=\tfrac14$?
 >>> soluzione
 **Gli equilibri.** $y^2-y+c=0$: $y=\tfrac{1\pm\sqrt{1-4c}}2$.
@@ -212,21 +212,21 @@ Una popolazione di pesci segue $y'=y(1-y)-c$, dove $c$ è il prelievo. Studia gl
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere un campo
+::: domanda Campo di pendenze di un'equazione autonoma
 In un campo di pendenze tutti i trattini sulla stessa orizzontale sono paralleli. Che cosa si deduce?
 ( ) La pendenza dipende soltanto da $x$. | In quel caso sarebbero paralleli i trattini sulla stessa verticale.
 (x) L'equazione è autonoma. | Lungo un'orizzontale cambia soltanto $x$, e la pendenza lo ignora.
 ( ) Le soluzioni sono rette. | La pendenza cambia salendo o scendendo, e la curva piega.
 :::
 
-::: domanda Il finale senza la formula
+::: domanda Comportamento asintotico senza formula
 $y'=3-y$ con $y(0)=10$. Per $x\to\infty$ la soluzione tende a:
 ( ) $10$ | È il punto di partenza, dove la pendenza è $-7$.
 (x) $3$ | È l'unico equilibrio, e il secondo membro ha derivata $-1$: attrae.
 ( ) $0$ | In $0$ la pendenza è $3$: di lì si riparte salendo.
 :::
 
-::: domanda Tradurre una frase
+::: domanda Modello matematico di una diffusione
 «Una voce si diffonde in proporzione agli incontri fra chi la sa e chi la ignora.» Con $y$ la frazione di chi la sa:
 ( ) $y'=ky$ | Manca chi la ignora: quando tutti sanno, la diffusione deve fermarsi.
 ( ) $y'=k(1-y)$ | Con $y=0$ nessuno potrebbe raccontarla, eppure la derivata sarebbe positiva.

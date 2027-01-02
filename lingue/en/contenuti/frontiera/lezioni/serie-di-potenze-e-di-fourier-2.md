@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An invisible breakdown
+::: problema Complex singularities and radius of convergence
 The function $\tfrac1{1+x^2}$ is smooth and calm on the whole line. And yet its series, $1-x^2+x^4-x^6+\dots$, stops working exactly at $x=1$ and at $x=-1$. In the previous lesson the radius reached up to the first breakdown of the function. Where is the breakdown, if the graph shows none?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione On the border
+::: previsione Behaviour at the endpoints of the interval
 $\sum\tfrac{x^n}n$ has radius $1$. What happens at $x=1$ and at $x=-1$?
 ( ) it converges at both
 ( ) it diverges at both
@@ -87,7 +87,7 @@ Pointwise convergence leaves every $x$ its own time; uniform convergence demands
 
 A function equal to the sum of its series around every point is called **analytic**. Polynomials, the exponential, the sine, quotients where the denominator is different from zero are analytic. Having all the derivatives is a weaker condition, as the box below shows.
 
-::: approfondimento A function that deceives Taylor
+::: approfondimento Smooth function with zero Taylor series
 Let $f(x)=e^{-1/x^2}$ for $x\neq0$ and $f(0)=0$. Near zero it is so flat that all its derivatives at $0$ are zero. Its Taylor series is therefore $0+0+0+\dots$, which converges everywhere, and converges to the wrong function: $f$ is positive at every point different from the origin. Cauchy presented it in 1823 against the idea, spread by Lagrange, that the derivatives at a point contained the whole function. In the complex plane the mystery is cleared up: putting $x=iy$ we have $e^{1/y^2}$, which near zero blows up. The origin, which on the line looks like the calmest point, is a very serious breakdown. Functions of this kind are precious for building perfectly smooth joins between two curves, for example in graphics and in signal theory.
 :::
 
@@ -103,7 +103,7 @@ The geometric series $\sum Mq^n$ converges, and by comparison $\sum a_nx^n$ conv
 
 ## Worked examples {#esempi}
 
-::: esempio Four radii
+::: esempio Computation of four radii
 Find $R$ for $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\sum\tfrac{x^{2n}}{9^n}$.
 
 **The first.** $\tfrac{a_n}{a_{n+1}}=\tfrac n{2^n}\cdot\tfrac{2^{n+1}}{n+1}=\tfrac{2n}{n+1}\to2$.
@@ -113,7 +113,7 @@ Find $R$ for $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\s
 **The fourth.** The odd powers are missing, and the ratio formula does not apply as it stands. We set $u=\tfrac{x^2}9$: the geometric series in $u$ converges for $|u|<1$, that is $|x|<3$.
 :::
 
-::: esempio The radius without the coefficients
+::: esempio Radius from the distance of the singularities
 What is the radius of the series of $f(x)=\tfrac1{x^2-2x+5}$ with centre at $0$? And at $1$?
 
 **The breakdowns.** $x^2-2x+5=0$ for $x=1\pm2i$.
@@ -153,21 +153,21 @@ The coefficients are fractions obtained with sums and products, with no trace of
 
 ## Common mistakes {#errori}
 
-::: errore Trusting the real graph
+::: errore Radius inferred from the real graph
 A function smooth on the whole line can have a finite radius. The breakdowns are looked for in the complex plane: zeros of the denominator, forbidden arguments of logarithms and roots.
 :::
 
-::: errore Including the border without checking
+::: errore Endpoints included without checking
 $R=1$ gives the open interval $(-1,1)$. The two ends are examined by hand, substituting and using the tests for numerical series.
 :::
 
-::: errore Swapping limit and integral without a guarantee
+::: errore Illegitimate exchange of limit and integral
 The functions $f_n(x)=n\,x^{n-1}$ on $[0,1)$ tend to zero at every point, and $\int_0^1f_n\,dx=1$ for every $n$. The mass escapes towards $1$: convergence there lacks uniformity, and the swap fails.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Radii with the ratio [base]
+::: esercizio Ratio test for the radius [base]
 Find the radius of $\sum\tfrac{x^n}{n\,3^n}$ and of $\sum\tfrac{(2n)!}{(n!)^2}x^n$.
 >>> soluzione
 **The first.** $\tfrac{(n+1)3^{n+1}}{n\,3^n}\to3$.
@@ -175,7 +175,7 @@ Find the radius of $\sum\tfrac{x^n}{n\,3^n}$ and of $\sum\tfrac{(2n)!}{(n!)^2}x^
 **The second.** $\tfrac{a_{n+1}}{a_n}=\tfrac{(2n+2)(2n+1)}{(n+1)^2}\to4$, hence $R=\tfrac14$.
 :::
 
-::: esercizio The ends of the interval [base]
+::: esercizio Complete convergence set [base]
 Find all the real $x$ for which $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$ converges.
 >>> soluzione
 **The radius.** $R=5$ with centre $2$: between $-3$ and $7$.
@@ -185,7 +185,7 @@ Find all the real $x$ for which $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$ converges.
 **The set.** $-3\le x<7$.
 :::
 
-::: esercizio Looking for the breakdown [medio]
+::: esercizio Singularities and radius without coefficients [medio]
 Without calculating coefficients, find the radius with centre $0$ of $\tfrac{\cos x}{x^2+x-6}$ and of $\tfrac x{e^x-1}$.
 >>> soluzione
 **The first.** $x^2+x-6=(x-2)(x+3)$: the nearest breakdown is $2$, hence $R=2$. The cosine is calm everywhere.
@@ -193,7 +193,7 @@ Without calculating coefficients, find the radius with centre $0$ of $\tfrac{\co
 **The second.** $e^x=1$ for $x=2\pi ik$. At $0$ the ratio tends to $1$ and the breakdown is only apparent. The next ones are $\pm2\pi i$: $R=2\pi$.
 :::
 
-::: esercizio Uniform or otherwise [medio]
+::: esercizio Uniform convergence of $x^n$ [medio]
 Show that $x^n$ converges uniformly to zero on $[0,0.9]$, and find how many steps are needed to be below $0.001$ on the whole interval. What changes on $[0,1)$?
 >>> soluzione
 **The largest error.** It is at the rightmost point: $0.9^n$, which tends to zero.
@@ -203,7 +203,7 @@ Show that $x^n$ converges uniformly to zero on $[0,0.9]$, and find how many step
 **On $[0,1)$.** For every $n$ we find $x$ with $x^n>0.5$, for example $x=0.6^{1/n}$. A common number of steps is missing.
 :::
 
-::: esercizio A series solves an equation [avanzato]
+::: esercizio Series solution of a differential equation [avanzato]
 Look for a power series $y=\sum a_nx^n$ with $y'=x\,y$ and $y(0)=1$. Find coefficients, radius and sum.
 >>> soluzione
 **The comparison.** $y'=\sum(n+1)a_{n+1}x^n$ and $xy=\sum a_{n-1}x^n$. Hence $a_1=0$ and $(n+1)a_{n+1}=a_{n-1}$.
@@ -215,21 +215,21 @@ Look for a power series $y=\sum a_nx^n$ with $y'=x\,y$ and $y(0)=1$. Find coeffi
 
 ## Did you get it? {#domande}
 
-::: domanda The best centre
+::: domanda Choice of the centre of expansion
 For $\tfrac1{1+x^2}$ which real centre gives the largest radius?
 ( ) $c=0$, the most regular point. | From $0$ the breakdowns $\pm i$ are $1$ away, the least possible on the line.
 ( ) The radius is the same for all centres. | The distance from $\pm i$ is $\sqrt{1+c^2}$, and changes with $c$.
 (x) The farther the centre is from $0$, the larger the radius. | $\sqrt{1+c^2}$ increases without limit.
 :::
 
-::: domanda From the ratio to the radius
+::: domanda Radius from the limit of the ratio
 In a series $\tfrac{a_{n+1}}{a_n}\to-4$. The radius is:
 ( ) $4$ | That is the growth rate of the coefficients; the radius is its inverse.
 (x) $\tfrac14$ | The absolute value counts: $|4x|<1$.
 ( ) The series always diverges, because the ratio is negative. | The sign only indicates that the coefficients alternate.
 :::
 
-::: domanda Point by point or together
+::: domanda Pointwise and uniform convergence
 A sequence of continuous functions converges at every point to a function with a jump. We can conclude that:
 (x) The convergence lacks uniformity. | A uniform limit of continuous functions would be continuous.
 ( ) There is an error in the calculations. | It really happens: $x^n$ on $[0,1]$ tends to zero before $1$ and is $1$ at $1$.

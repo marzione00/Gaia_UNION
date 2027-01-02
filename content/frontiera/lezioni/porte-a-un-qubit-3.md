@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una macchina con due manopole
+::: problema Rotazioni generiche da due assi
 Una macchina sa girare la sfera attorno a due soli assi, $z$ e $y$, di angoli a scelta. Ti chiedono la porta $H$, che gira attorno a una direzione obliqua, e poi una porta qualunque, mai vista prima. Si può fare? E quante mosse servono?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio i due cerchi vuoti dicono dove la porta voluta manda $\ket0$ e $\ket+$. I pallini pieni dicono dove li mandano le tre manopole.
 
-::: previsione Quale manopola sistema il polo?
+::: previsione Rotazione inefficace sul polo
 Si vuole portare $\ket0$ nel suo cerchio. Quale manopola è inutile per questo scopo?
 (x) La prima, attorno a $z$.
 ( ) La seconda, attorno a $y$.
@@ -97,7 +97,7 @@ $$U(\theta,\varphi,\lambda)=R_z(\varphi+\pi)\;\sqrt X\;R_z(\theta+\pi)\;\sqrt X\
 
 Ogni porta a un qubit costa quindi due impulsi al massimo. L'angolo $\theta$, che nella ricetta era un'inclinazione, è diventato un ritardo di fase fra due impulsi sempre uguali. Una macchina che deve calibrare un impulso solo è più facile da tenere precisa di una che ne deve calibrare infiniti.
 
-::: approfondimento Quando due giri non bastano
+::: approfondimento Insufficienza di due rotazioni
 Due manopole danno due numeri, e una porta ne chiede tre. Con $R_y(\theta)R_z(\lambda)$, per esempio, lo stato $\ket0$ finisce sempre sul cerchio che passa per $\ket0$, $\ket+$, $\ket1$ e $\ket-$. Le porte che lo mandano altrove restano fuori. Per preparare uno **stato** a partire da $\ket0$, invece, due giri bastano: uno stato è un punto, e di numeri ne chiede due.
 :::
 
@@ -113,7 +113,7 @@ dove i puntini contengono $\Sigma_a$ e $\Sigma_b$, che hanno traccia zero. La tr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Gli angoli di H
+::: esempio Angoli di Eulero di $H$
 Trova $\theta$, $\varphi$ e $\lambda$ per $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
 
 **Il primo passo.** $\cos\tfrac\theta2=\tfrac1{\sqrt2}$, quindi $\theta=90°$.
@@ -125,7 +125,7 @@ Trova $\theta$, $\varphi$ e $\lambda$ per $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\
 **Il controllo.** $H=R_y(90°)\,Z$: prima $Z$, poi un quarto di giro attorno a $y$. $\ket0$ resta fermo e poi scende in $\ket+$. $\ket+$ diventa $\ket-$ e poi sale in $\ket0$.
 :::
 
-::: esempio Gli angoli della radice di X
+::: esempio Angoli di Eulero di $\sqrt X$
 Fai lo stesso con $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$, che ha una fase anche nel primo numero.
 
 **Il modulo.** $|u_{00}|=\tfrac1{\sqrt2}$, quindi $\theta=90°$.
@@ -137,7 +137,7 @@ Fai lo stesso con $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$
 **La lettura.** $\sqrt X=R_z(-90°)R_y(90°)R_z(90°)$: si gira la sfera in modo che $x$ prenda il posto di $y$, si fa il quarto di giro attorno a $y$, si rimette a posto. È il modo generale per cambiare l'asse di un giro.
 :::
 
-::: esempio Due quarti di giro diversi
+::: esempio Composizione di due quarti di giro
 Si fa un quarto di giro attorno a $x$ e poi uno attorno a $z$. Di quanto gira il risultato?
 
 **La formula.** Gli assi sono perpendicolari: $\cos\tfrac\gamma2=\cos45°\cos45°=\tfrac12$, quindi $\gamma=120°$.
@@ -190,21 +190,21 @@ Le tre colonne sono $\theta$, $\varphi$ e $\lambda$ in gradi, fra $0$ e $360$. I
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere il prodotto da sinistra
+::: errore Prodotto di matrici letto da sinistra
 In $R_z(\varphi)R_y(\theta)R_z(\lambda)$ agisce per primo $R_z(\lambda)$, che è scritto per ultimo. Nel disegno di un circuito accade il contrario: la prima porta sta a sinistra. Chi copia una formula in un circuito deve rovesciare l'ordine.
 :::
 
-::: errore Sommare gli angoli di assi diversi
+::: errore Somma di angoli attorno ad assi diversi
 $R_x(30°)$ e poi $R_y(30°)$ fanno un giro di circa $42°$, e l'asse è obliquo. La somma vale per giri attorno allo stesso asse; con angoli molto piccoli i giri si compongono quasi come vettori.
 :::
 
-::: errore Contare le porte invece degli impulsi
+::: errore Conteggio delle porte al posto degli impulsi
 Un circuito con dieci porte attorno a $z$ e una $\sqrt X$ dura quanto una $\sqrt X$. Per stimare il tempo su una macchina superconduttrice si contano gli impulsi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Preparare uno stato [base]
+::: esercizio Preparazione di uno stato dell'equatore [base]
 Partendo da $\ket0$ vuoi arrivare in $\ket i$, che sta sull'equatore a $90°$ da $\ket+$. Quali giri attorno a $y$ e a $z$ usi, e in quale ordine?
 >>> soluzione
 **L'inclinazione.** $R_y(90°)$ porta $\ket0$ in $\ket+$.
@@ -212,7 +212,7 @@ Partendo da $\ket0$ vuoi arrivare in $\ket i$, che sta sull'equatore a $90°$ da
 **La longitudine.** $R_z(90°)$, cioè $S$, porta $\ket+$ in $\ket i$. Nell'ordine inverso il giro attorno a $z$ sarebbe sprecato, perché $\ket0$ sta sull'asse.
 :::
 
-::: esercizio Tre angoli per X [base]
+::: esercizio Angoli di Eulero di $X$ [base]
 Trova $\theta$, $\varphi$ e $\lambda$ per $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Il primo numero è zero: quale fase gli dai?
 >>> soluzione
 **L'inclinazione.** $\cos\tfrac\theta2=0$, quindi $\theta=180°$.
@@ -222,7 +222,7 @@ Trova $\theta$, $\varphi$ e $\lambda$ per $X=\begin{pmatrix}0&1\\1&0\end{pmatrix
 **L'osservazione.** Quando $\theta=180°$ conta soltanto la differenza $\varphi-\lambda$: anche $\varphi=90°$, $\lambda=-90°$ va bene.
 :::
 
-::: esercizio Cambiare asse [medio]
+::: esercizio Rotazione attorno a $x$ con $H$ e $R_z$ [medio]
 La macchina gira soltanto attorno a $z$ e fa la porta $H$. Scrivi un circuito per un giro di $40°$ attorno a $x$, e uno per lo stesso giro attorno a $y$ se hai anche $S$ e $S^\dagger$.
 >>> soluzione
 **Attorno a x.** $H$ scambia $z$ e $x$: $R_x(40°)=H\,R_z(40°)\,H$.
@@ -230,7 +230,7 @@ La macchina gira soltanto attorno a $z$ e fa la porta $H$. Scrivi un circuito pe
 **Attorno a y.** $S$ porta l'asse $x$ nell'asse $y$: $R_y(40°)=S\,R_x(40°)\,S^\dagger=S\,H\,R_z(40°)\,H\,S^\dagger$. Nel circuito si parte da $S^\dagger$.
 :::
 
-::: esercizio Quanto dura? [medio]
+::: esercizio Durata di una sequenza di impulsi [medio]
 Su una macchina $\sqrt X$ dura $30$ nanosecondi e un giro attorno a $z$ non dura nulla. Quanto dura al massimo una porta a un qubit qualunque? E $T$? E $H$? Suggerimento: con $\theta=90°$ basta un impulso, perché $R_y(90°)=R_z(90°)\sqrt X R_z(-90°)$.
 >>> soluzione
 **Il massimo.** Due impulsi: $60$ nanosecondi.
@@ -240,7 +240,7 @@ Su una macchina $\sqrt X$ dura $30$ nanosecondi e un giro attorno a $z$ non dura
 **H.** $H=R_y(90°)Z$, e $R_y(90°)$ chiede un impulso solo: $30$ nanosecondi. Per lo stesso motivo costa un impulso ogni porta che manda $\ket0$ sull'equatore.
 :::
 
-::: esercizio Con assi obliqui [avanzato]
+::: esercizio Scomposizione con assi obliqui [avanzato]
 Una macchina gira attorno a due assi che formano un angolo di $30°$. Con tre giri si può ancora portare $\ket0$, che sta sul primo asse, in qualunque punto? Se no, come si rimedia?
 >>> soluzione
 **Quanto si inclina.** Il primo giro lascia $\ket0$ fermo. Il secondo, attorno a un asse a $30°$, lo fa correre su un cerchio che si allontana dal polo al massimo di $60°$. Il terzo cambia la longitudine.
@@ -252,21 +252,21 @@ Una macchina gira attorno a due assi che formano un angolo di $30°$. Con tre gi
 
 ## Hai capito? {#domande}
 
-::: domanda L'ordine che conta
+::: domanda Coppie di porte commutanti
 Quale coppia di porte dà la stessa trasformazione della sfera nei due ordini?
 (x) $S$ e $T$. | Girano entrambe attorno a $z$, e gli angoli si sommano in ogni ordine.
 ( ) $\sqrt X$ e $S$. | Due quarti di giro attorno ad assi perpendicolari: l'asse del risultato cambia.
 ( ) $H$ e $T$. | Gli assi sono diversi, e gli angoli sono diversi da mezzo giro.
 :::
 
-::: domanda La manopola che non si vede
+::: domanda Ultima rotazione e probabilità di lettura
 Un circuito comincia da $\ket0$, applica $R_z(\varphi)R_y(\theta)R_z(\lambda)$ e misura subito, nella base $\ket0$, $\ket1$. Quali angoli influenzano le probabilità?
 ( ) Tutti e tre. | Due agiscono attorno all'asse della misura o della preparazione.
 (x) Soltanto $\theta$. | $\lambda$ agisce quando lo stato è sull'asse, $\varphi$ appena prima di una misura lungo $z$.
 ( ) $\theta$ e $\varphi$. | $\varphi$ cambia la longitudine, che questa misura ignora.
 :::
 
-::: domanda Perché due impulsi uguali
+::: domanda Ruolo dei due impulsi uguali
 Nella ricetta con $\sqrt X$ l'angolo $\theta$ può essere qualunque, eppure gli impulsi sono sempre due e sempre uguali. Dove si trova $\theta$?
 (x) Nella differenza di fase fra i due impulsi. | Il giro attorno a $z$ messo in mezzo decide quanto il secondo impulso aggiunge o toglie al primo.
 ( ) Nell'altezza degli impulsi. | Anche l'altezza è calibrata una volta per tutte.

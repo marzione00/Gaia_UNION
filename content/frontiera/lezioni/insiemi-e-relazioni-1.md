@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due elenchi da confrontare
+::: problema Confronto fra due elenchi
 Un'associazione ha due file: $40\,000$ indirizzi di chi riceve la rivista, $25\,000$ di chi ha pagato la quota. Entrambi contengono ripetizioni e sono in ordine casuale. Chi riceve la rivista senza aver pagato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti sottoinsiemi
+::: previsione Numero di sottoinsiemi
 Una pizzeria offre $10$ ingredienti, e ciascuno si può mettere o no. Quante pizze diverse si possono ordinare, compresa quella senza nulla?
 ( ) $20$
 ( ) $100$
@@ -86,7 +86,7 @@ Se $A$ ha $m$ elementi e $B$ ne ha $n$, allora $|A\times B|=m\cdot n$ e $|\mathc
 
 I simboli $\in$ e $\subseteq$ si confondono spesso, e conviene fermarsi. $\in$ lega un elemento al suo insieme, $\subseteq$ due insiemi. Per $A=\{1,2\}$ è vero che $1\in A$ e $\{1\}\subseteq A$; sono frasi sbagliate $1\subseteq A$ e $\{1\}\in A$. Per $B=\{1,\{1\}\}$, invece, sono vere tutte e due: $\{1\}\in B$ perché $\{1\}$ è uno dei due elementi, e $\{1\}\subseteq B$ perché $1$ è l'altro.
 
-::: approfondimento Costruire i numeri con il vuoto
+::: approfondimento Costruzione insiemistica dei naturali
 Si può fare matematica con insiemi soltanto? Sì, e i numeri naturali sono il primo passo. John von Neumann propose di chiamare $0$ l'insieme vuoto, e ogni numero l'insieme di quelli che lo precedono: $1=\{0\}=\{\varnothing\}$, $2=\{0,1\}$, $3=\{0,1,2\}$. Il numero $n$ ha così esattamente $n$ elementi, e $m<n$ significa $m\in n$. Anche la coppia ordinata si ottiene da insiemi: $(a,b)=\{\{a\},\{a,b\}\}$, un trucco di Kuratowski, permette di riconoscere chi viene prima. Poi arrivano gli interi, le frazioni, i reali, le funzioni. Nessuno pensa a $7$ come a un insieme di insiemi mentre fa la spesa. La costruzione serve ad altro: mostra che, se la teoria degli insiemi è priva di contraddizioni, lo è anche tutto ciò che ci si costruisce sopra.
 :::
 
@@ -100,7 +100,7 @@ Si può fare matematica con insiemi soltanto? Sì, e i numeri naturali sono il p
 
 ## Esempi svolti {#esempi}
 
-::: esempio I due file
+::: esempio Operazioni su due elenchi di indirizzi
 Rivista: $R=\{\text{ada},\text{bo},\text{cy},\text{dan}\}$. Quota: $Q=\{\text{bo},\text{dan},\text{eva}\}$.
 
 **Chi riceve senza pagare.** $R\setminus Q=\{\text{ada},\text{cy}\}$.
@@ -110,7 +110,7 @@ Rivista: $R=\{\text{ada},\text{bo},\text{cy},\text{dan}\}$. Quota: $Q=\{\text{bo
 **Il controllo.** $|R\setminus Q|+|Q\setminus R|+|R\cap Q|=2+1+2=5=|R\cup Q|$: le tre zone sono disgiunte e insieme fanno l'unione.
 :::
 
-::: esempio Soluzioni di un sistema
+::: esempio Intersezione di due condizioni
 Risolvere $x^2>4$ e $x<5$ fra i numeri reali.
 
 **Due insiemi.** $A=(-\infty,-2)\cup(2,+\infty)$, $B=(-\infty,5)$.
@@ -120,7 +120,7 @@ Risolvere $x^2>4$ e $x<5$ fra i numeri reali.
 **Con «o».** L'insieme sarebbe $A\cup B=\mathbb R$: ogni numero soddisfa almeno una delle due.
 :::
 
-::: esempio Permessi in un sistema
+::: esempio Profili di permessi
 Un file si può leggere, scrivere, eseguire. Quanti profili di permessi esistono, e come si scrivono?
 
 **I sottoinsiemi.** Di $\{r,w,x\}$ ce ne sono $2^3=8$.
@@ -157,21 +157,21 @@ La seconda riga ha controllato $16\cdot 16=256$ coppie di insiemi. La terza most
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere $\in$ con $\subseteq$
+::: errore Appartenenza confusa con inclusione
 $\varnothing\subseteq\{1,2\}$ è vera, $\varnothing\in\{1,2\}$ è falsa: gli elementi sono $1$ e $2$. In $\mathcal P(\{1,2\})$, invece, $\varnothing$ è un elemento.
 :::
 
-::: errore Contare due volte l'intersezione
+::: errore Doppio conteggio dell'intersezione
 Se $30$ studenti seguono il corso di Python e $25$ quello di Java, gli iscritti ad almeno uno dei due sono $55$ soltanto se nessuno li segue entrambi. La formula corretta toglie i doppi, e la stazione sulla combinatoria la estende a molti insiemi.
 :::
 
-::: errore Dimenticare l'insieme ambiente
+::: errore Insieme ambiente trascurato
 «Il complementare dei pari» sono i dispari se si parla di interi, e una folla di altri numeri se si parla di reali. $A^c$ ha senso dopo aver dichiarato $U$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Operazioni [base]
+::: esercizio Operazioni fra insiemi di interi [base]
 Con $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$, scrivi $A\cap B$, $A\cup B$, $A\setminus B$ e $(A\cup B)^c$.
 >>> soluzione
 **Le prime due.** $\{6\}$ e $\{2,3,4,6,8,9,10\}$.
@@ -179,7 +179,7 @@ Con $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$, scrivi $A\cap B$, $A\
 **Le altre.** $\{2,4,8,10\}$ e $\{1,5,7\}$, i numeri primi con $6$.
 :::
 
-::: esercizio Vero o falso [base]
+::: esercizio Appartenenza e inclusione in un insieme di insiemi [base]
 Per $S=\{\varnothing,1,\{1,2\}\}$ di' se sono vere: $\varnothing\in S$; $\varnothing\subseteq S$; $\{1\}\in S$; $\{1\}\subseteq S$; $2\in S$.
 >>> soluzione
 **Vere.** $\varnothing\in S$, perché è elencato; $\varnothing\subseteq S$, sempre; $\{1\}\subseteq S$, perché $1\in S$.
@@ -187,7 +187,7 @@ Per $S=\{\varnothing,1,\{1,2\}\}$ di' se sono vere: $\varnothing\in S$; $\varnot
 **False.** $\{1\}\in S$: gli elementi sono $\varnothing$, $1$ e $\{1,2\}$. $2\in S$: il $2$ sta dentro un elemento, un livello più sotto.
 :::
 
-::: esercizio Una differenza da riscrivere [medio]
+::: esercizio Differenza rispetto a un'unione [medio]
 Dimostra che $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$. Poi trova la formula per $A\setminus(B\cap C)$.
 >>> soluzione
 **Si traduce.** $x\in A\land\lnot(x\in B\lor x\in C)$.
@@ -197,7 +197,7 @@ Dimostra che $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$. Poi trova l
 **L'altra.** Allo stesso modo $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$: sottraendo, le operazioni si scambiano.
 :::
 
-::: esercizio Contare prodotti e parti [medio]
+::: esercizio Cardinalità di prodotti e insiemi delle parti [medio]
 $A$ ha $3$ elementi e $B$ ne ha $4$. Quanti elementi hanno $A\times B$, $\mathcal P(A\times B)$, $\mathcal P(A)\times\mathcal P(B)$? Quanti sottoinsiemi di $B$ contengono un elemento fissato $b$?
 >>> soluzione
 **I conteggi.** $12$; $2^{12}=4096$; $8\cdot 16=128$.
@@ -205,7 +205,7 @@ $A$ ha $3$ elementi e $B$ ne ha $4$. Quanti elementi hanno $A\times B$, $\mathca
 **Con $b$ fissato.** Restano da decidere gli altri tre: $2^3=8$, la metà di $16$. Ogni sottoinsieme senza $b$ ha il suo gemello con $b$.
 :::
 
-::: esercizio La differenza simmetrica [avanzato]
+::: esercizio Differenza simmetrica [avanzato]
 Poni $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. Dimostra che $A\,\triangle\,B=\varnothing$ se e solo se $A=B$, e risolvi $A\,\triangle\,X=B$ nell'incognita $X$.
 >>> soluzione
 **In logica.** $x\in A\,\triangle\,B$ equivale a $(x\in A)\oplus(x\in B)$: vero quando i due valori sono diversi.
@@ -219,21 +219,21 @@ Poni $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. Dimostra che $A\,\trian
 
 ## Hai capito? {#domande}
 
-::: domanda Insiemi uguali
+::: domanda Uguaglianza estensionale
 Quale insieme è uguale a $\{1,2,3\}$?
 (x) $\{3,1,2,1\}$ | Ordine e ripetizioni sono irrilevanti.
 ( ) $\{\{1\},\{2\},\{3\}\}$ | I suoi elementi sono tre insiemi, ciascuno con un numero.
 ( ) $\{1,2,3,\varnothing\}$ | Ha un elemento in più, l'insieme vuoto.
 :::
 
-::: domanda Tradurre una richiesta
+::: domanda Traduzione di una richiesta in operazioni
 Quale insieme raccoglie «i libri di fisica che non sono né in prestito né in restauro»?
 ( ) $F\setminus(P\cap R)$ | Toglierebbe soltanto quelli in prestito **e** in restauro insieme.
 (x) $F\setminus(P\cup R)$ | «Né l'uno né l'altro» è fuori dall'unione.
 ( ) $(F\setminus P)\cup(F\setminus R)$ | Contiene i libri in prestito e sani, che sono fuori posto.
 :::
 
-::: domanda Un elemento in più
+::: domanda Raddoppio dei sottoinsiemi
 Aggiungendo un elemento a un insieme finito, il numero dei suoi sottoinsiemi:
 ( ) Aumenta di uno. | Il nuovo elemento si può unire a ognuno dei vecchi sottoinsiemi.
 ( ) Si eleva al quadrato. | Accadrebbe raddoppiando il numero degli elementi.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Ten minutes on average, ten minutes of waiting
+::: problema Inspection paradox
 Buses pass every ten minutes on average, but the traffic scatters them at random. Someone who reaches the stop at any moment expects to wait five minutes. After a year of notes they discover that their mean wait is ten. The company tells the truth and so does the passenger. How is this possible?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two links in a row
+::: previsione Mean lifetime of a series system
 Two components have independent exponential lifetimes, with means of $1000$ and $1500$ hours. The device stops when the first of the two breaks. How long does it last on average?
 ( ) $1250$ hours, the mean of the two.
 ( ) $1000$ hours, the lifetime of the weaker one.
@@ -80,7 +80,7 @@ With independent lifetimes $T_1,\dots,T_n$: in series $P(\min T_i>t)=\prod_iP(T_
 
 For measurements the rule is another. If a quantity is measured with independent instruments of standard deviations $\sigma_1$ and $\sigma_2$, the best estimate is the weighted mean with weights proportional to $\tfrac1{\sigma_i^2}$, and its variance is $\left(\tfrac1{\sigma_1^2}+\tfrac1{\sigma_2^2}\right)^{-1}$, smaller than both.
 
-::: approfondimento Runners, friends, classrooms
+::: approfondimento Size-biased sampling
 The same mechanism produces other surprises. Someone running at average speed in a race with scattered starts sees almost only people much faster and much slower, because those with the same speed always stay at the same distance. In a social network your friends have on average more friends than you: a person with many contacts appears in many lists. A school with classes of ten and of thirty pupils has a mean of twenty, and interviewing the pupils it turns out to be twenty-five. Before trusting a mean observed from inside it is best to ask how much each case weighs in the sample. The answer is often “in proportion to its own size”.
 :::
 
@@ -94,7 +94,7 @@ The same mechanism produces other surprises. Someone running at average speed in
 
 ## Worked examples {#esempi}
 
-::: esempio The same two parts in parallel
+::: esempio Lifetime of two components in parallel
 The two lifetimes, of mean $1000$ and $1500$ hours, are now in parallel: the device works as long as at least one is left. How long does it last on average?
 
 **The trick.** $\min+\max=T_1+T_2$, always.
@@ -104,7 +104,7 @@ The two lifetimes, of mean $1000$ and $1500$ hours, are now in parallel: the dev
 **The comparison.** The second part adds $900$ hours to the first, although alone it lasts $1500$. Redundancy yields less than the sum promises, and a lot if what counts is the probability of reaching a fixed date.
 :::
 
-::: esempio Two thermometers
+::: esempio Combination of two measurements
 A precise thermometer, with standard deviation $0.3$ degrees, shows $21.0$; a cheap one, with standard deviation $0.6$, shows $21.9$. What is the best estimate?
 
 **The weights.** $\tfrac1{0.09}:\tfrac1{0.36}=4:1$.
@@ -114,7 +114,7 @@ A precise thermometer, with standard deviation $0.3$ degrees, shows $21.0$; a ch
 **The precision.** Variance $\tfrac{0.09\cdot 0.36}{0.45}=0.072$, standard deviation $\approx 0.27$: even the worse instrument helps a little.
 :::
 
-::: esempio Slightly irregular buses
+::: esempio Mean wait with irregular intervals
 The intervals are uniform between $5$ and $15$ minutes. What is the mean wait?
 
 **Mean and variance.** $10$ and $\tfrac{10^2}{12}\approx 8.33$.
@@ -157,21 +157,21 @@ The three lines have the same number of services and the same mean interval. Onl
 
 ## Common mistakes {#errori}
 
-::: errore Averaging the lifetimes in a series system
+::: errore Mean of the lifetimes in a series system
 In series the rates add up, and the mean lifetime is shorter than that of the weakest part. With a hundred parts of $100\,000$ hours the device lasts $1000$ hours on average.
 :::
 
-::: errore Replacing as a precaution what does not wear
+::: errore Preventive replacement without wear
 If the failure rate is constant, an old part is as good as a new one, and changing it early wastes money. Prevention is useful when $h$ grows.
 :::
 
-::: errore Averaging measurements of different precision with the same weight
+::: errore Unweighted mean of different measurements
 The simple mean of the two thermometers has standard deviation $\tfrac{\sqrt{0.09+0.36}}2\approx 0.34$: worse than the precise instrument alone.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three parts in series [base]
+::: esercizio Reliability of three components in series [base]
 Three exponential components have mean lifetimes of $600$, $1200$ and $400$ hours. How long does the device in series last on average? How likely is it to exceed $200$ hours?
 >>> soluzione
 **The rate.** $\tfrac1{600}+\tfrac1{1200}+\tfrac1{400}=\tfrac{2+1+3}{1200}=\tfrac1{200}$: two hundred hours.
@@ -179,7 +179,7 @@ Three exponential components have mean lifetimes of $600$, $1200$ and $400$ hour
 **The probability.** $e^{-1}\approx 0.37$.
 :::
 
-::: esercizio The classes seen by the pupils [base]
+::: esercizio Mean class size [base]
 A school has one class of $10$ pupils and one of $30$. What is the mean size for the school? And that reported by the pupils interviewed?
 >>> soluzione
 **For the school.** $\tfrac{10+30}2=20$.
@@ -187,7 +187,7 @@ A school has one class of $10$ pupils and one of $30$. What is the mean size for
 **For the pupils.** Ten say $10$, thirty say $30$: $\tfrac{100+900}{40}=25$.
 :::
 
-::: esercizio A rate that grows [medio]
+::: esercizio Increasing failure rate [medio]
 A lifetime has $P(T>t)=e^{-t^2/100}$, with $t$ in years. Find the failure rate and compare a new part with a five-year-old one in the probability of lasting another five years.
 >>> soluzione
 **The rate.** $f(t)=\tfrac{t}{50}e^{-t^2/100}$, hence $h(t)=\tfrac t{50}$: it grows with age.
@@ -197,7 +197,7 @@ A lifetime has $P(T>t)=e^{-t^2/100}$, with $t$ in years. Find the failure rate a
 **The old one.** $\tfrac{e^{-100/100}}{e^{-25/100}}=e^{-0.75}\approx 0.47$. Here preventive replacement makes sense.
 :::
 
-::: esercizio Which breaks first [medio]
+::: esercizio Probability of the first failure [medio]
 Two independent exponential components have rates $\lambda_1$ and $\lambda_2$. How likely is the first to fail before the second? Apply the result to mean lifetimes of $1000$ and $1500$ hours.
 >>> soluzione
 **The integral.** $\int_0^\infty\lambda_1e^{-\lambda_1t}\,e^{-\lambda_2t}\,dt=\tfrac{\lambda_1}{\lambda_1+\lambda_2}$: the first fails at $t$ while the second is still alive.
@@ -207,7 +207,7 @@ Two independent exponential components have rates $\lambda_1$ and $\lambda_2$. H
 **The reading.** In four failures out of ten the blame lies with the “better” part.
 :::
 
-::: esercizio The spare already running [avanzato]
+::: esercizio Comparison of parallel and standby [avanzato]
 Two identical lamps, exponential with mean $m$. Is it better to turn both on together and keep the one that remains, or to use one and turn on the second when the first goes out? Compare the mean lifetimes and the variances.
 >>> soluzione
 **One after the other.** Mean $2m$, variance $2m^2$.
@@ -221,21 +221,21 @@ Two identical lamps, exponential with mean $m$. Is it better to turn both on tog
 
 ## Did you get it? {#domande}
 
-::: domanda Same timetable, different waits
+::: domanda Irregularity and waiting time
 Two lines have the same number of buses per day. On one the wait is longer. What sets it apart?
 (x) More irregular intervals. | With the same mean the wait grows with the variance of the intervals.
 ( ) A longer mean interval. | With the same number of services the mean interval is the same.
 ( ) More passengers. | The number of passengers leaves each one's wait the same, as long as the buses have room.
 :::
 
-::: domanda The ten-year-old part
+::: domanda Component with a constant rate
 A component has a constant failure rate and has been working for ten years. Should it be replaced as a precaution?
 ( ) Yes, because it has exceeded the mean lifetime. | The mean concerns new parts; for something without memory the count restarts at every instant.
 (x) No, a new one would be equally reliable. | It is the lack of memory of the exponential.
 ( ) No, because it has now proved to be sturdier. | With a constant rate past experience has no effect in either direction.
 :::
 
-::: domanda Three measurements
+::: domanda Precision of a mean of measurements
 An instrument has standard deviation $3$. With the mean of nine independent measurements the standard deviation becomes:
 ( ) $\tfrac13$. | We divide by the square root of the number of measurements, and here we have divided by nine.
 ( ) $3$, because the instrument is the same. | Independent errors compensate in the mean.

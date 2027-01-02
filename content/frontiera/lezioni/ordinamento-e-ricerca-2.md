@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Si può fare meglio?
+::: problema Esistenza di un limite inferiore
 Ordinare un milione di elementi per inserimento costa in media $250$ miliardi di confronti. Per fusione ne bastano meno di venti milioni. Viene da sperare che un'idea ancora migliore ne chieda dieci, o due. Quanto si può scendere? E come si dimostra qualcosa su **tutti** gli algoritmi, compresi quelli che nessuno ha ancora inventato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre elementi, due domande?
+::: previsione Confronti per tre elementi
 Tre numeri diversi in ordine sconosciuto. Bastano sempre due confronti per ordinarli?
 ( ) Sì, scegliendo bene quali.
 (x) No, a volte ne servono tre.
@@ -86,7 +86,7 @@ Un ordinamento è **stabile** se due elementi con la stessa chiave escono nell'o
 
 La stabilità permette di ordinare per più criteri: prima per nome, poi per città con un metodo stabile, e dentro ogni città i nomi restano in ordine. Fusione e inserimento sono stabili; la selezione, che scambia elementi lontani, può rovesciare due uguali.
 
-::: approfondimento Il torneo di Steinhaus
+::: approfondimento Ordinamento di Ford e Johnson
 Nel suo libro di giochi matematici il polacco Hugo Steinhaus chiedeva come ordinare dei giocatori di tennis con meno partite possibile, e congetturava la risposta. Nel $1959$ Lester Ford e Selmer Johnson trovarono un metodo che faceva meglio: accoppiare tutti, ordinare i vincitori, e infilare gli altri scegliendo ogni volta gruppi di grandezza giusta. Con $12$ giocatori usa $30$ partite, mentre $\lceil\log_212!\rceil$ è $29$. Chi aveva ragione, il limite o il metodo? Nel $1965$ Mark Wells fece esplorare tutti gli alberi a un calcolatore, e la risposta fu $30$: il limite dice quante domande servono **almeno**, e a volte nessun albero lo raggiunge. Per numeri più grandi di giocatori la risposta esatta è arrivata soltanto da enormi ricerche al calcolatore, e oltre una certa soglia è ancora ignota.
 :::
 
@@ -110,7 +110,7 @@ $\log_2120\approx6{,}9$: servono almeno $7$ confronti. La fusione nel caso peggi
 **L'ultimo.** $c$ sta prima di $d$, e davanti a $d$ ci sono al più tre elementi, $a$, $b$ e forse $e$: altri due confronti. In tutto $3+2+2=7$. Il trucco è infilare fra $3$ elementi, che sfrutta due domande fino in fondo.
 :::
 
-::: esempio Il massimo e il secondo
+::: esempio Massimo e secondo massimo
 Per trovare il massimo di $n$ elementi servono $n-1$ confronti: ognuno degli altri deve perdere almeno una volta. Quanti per avere anche il **secondo**?
 
 **A torneo.** Con $n=8$ si gioca a eliminazione: $4+2+1=7$ partite.
@@ -167,21 +167,21 @@ Fino a sei elementi il miglior albero raggiunge il limite arrotondato. La fusion
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere il limite come una promessa
+::: errore Limite inferiore letto come garanzia
 $\log_2n!$ dice che sotto quel numero è impossibile scendere nel caso peggiore. Che lo si possa raggiungere va dimostrato a parte, mostrando un algoritmo; per dodici elementi è falso.
 :::
 
-::: errore Dimenticare l'ipotesi
+::: errore Ipotesi del limite trascurata
 «Ordinare costa almeno $n\log_2n$» vale per chi usa **soltanto confronti**. Un conteggio su chiavi piccole è più veloce, e il teorema resta vero.
 :::
 
-::: errore Confondere caso peggiore e ogni caso
+::: errore Caso peggiore confuso con caso generico
 Su dati già in ordine l'inserimento fa $n-1$ confronti, meno di $\log_2n!$. Nessuna contraddizione: la strada più lunga dell'albero è un'altra.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro elementi [base]
+::: esercizio Limite per quattro elementi [base]
 Quanti confronti servono almeno per ordinare quattro elementi nel caso peggiore? La fusione quanti ne usa? È ottima?
 >>> soluzione
 **Il limite.** $4!=24$ e $2^4=16<24\le32=2^5$: almeno $5$.
@@ -189,7 +189,7 @@ Quanti confronti servono almeno per ordinare quattro elementi nel caso peggiore?
 **La fusione.** Due coppie, un confronto ciascuna; fondere due file da due ne costa al più $3$. Totale $5$: ottima.
 :::
 
-::: esercizio Stabile o no [base]
+::: esercizio Stabilità dell'ordinamento per selezione [base]
 Ordina per selezione le coppie $(2,a),(2,b),(1,c)$ guardando soltanto il numero. In che ordine escono $a$ e $b$? E per inserimento?
 >>> soluzione
 **Selezione.** Il minimo $(1,c)$ si scambia con il primo: $(1,c),(2,b),(2,a)$. I due uguali si sono rovesciati.
@@ -197,7 +197,7 @@ Ordina per selezione le coppie $(2,a),(2,b),(1,c)$ guardando soltanto il numero.
 **Inserimento.** $(2,b)$ si ferma dopo $(2,a)$, perché $2$ non è maggiore di $2$. Poi $(1,c)$ passa davanti a entrambi: $(1,c),(2,a),(2,b)$. Stabile.
 :::
 
-::: esercizio La moneta falsa [medio]
+::: esercizio Moneta falsa fra nove [medio]
 Fra $9$ monete una è più leggera. Con una bilancia a due piatti, che ha **tre** esiti, quante pesate servono almeno? Trova un metodo che le raggiunge. E se la falsa è una fra $13$, più leggera **o** più pesante: tre pesate possono dire sempre qual è e com'è?
 >>> soluzione
 **Il limite.** $p$ pesate distinguono al più $3^p$ casi: $3^2=9$, almeno due.
@@ -207,7 +207,7 @@ Fra $9$ monete una è più leggera. Con una bilancia a due piatti, che ha **tre*
 **Tredici.** I casi sono $26$ e $3^3=27$: il conteggio lascia aperta la porta. Guardiamo la prima pesata, $k$ contro $k$. Se pende restano $2k$ casi, e due pesate ne distinguono $9$: $k\le4$. Se resta pari ne avanzano almeno $5$, cioè $10$ casi: troppi. Tre pesate sono poche. Il limite del conteggio è necessario, e qui è insufficiente.
 :::
 
-::: esercizio Minimo e massimo insieme [medio]
+::: esercizio Minimo e massimo simultanei [medio]
 Trova minimo e massimo di $8$ numeri con $10$ confronti. Quanti ne servono in generale con lo stesso metodo, per $n$ pari? Quanto si risparmia rispetto a due ricerche separate?
 >>> soluzione
 **Il metodo.** Si confrontano a coppie: $4$ confronti. Il massimo sta fra i $4$ vincitori, $3$ confronti; il minimo fra i $4$ perdenti, altri $3$. Totale $10$.
@@ -217,7 +217,7 @@ Trova minimo e massimo di $8$ numeri con $10$ confronti. Quanti ne servono in ge
 **Il risparmio.** Due ricerche costano $2n-2$: circa un terzo in più del necessario. Il primo confronto di ogni coppia lavora per tutte e due le domande.
 :::
 
-::: esercizio Il limite vale anche in media [avanzato]
+::: esercizio Limite inferiore nel caso medio [avanzato]
 Un algoritmo può essere lento nel caso peggiore e veloce quasi sempre? Dimostra che, su ordini tutti ugualmente probabili, il numero medio di confronti è almeno $\log_2n!$. Suggerimento: per le profondità $p_1,\dots,p_m$ delle foglie vale $\sum2^{-p_i}\le1$.
 >>> soluzione
 **La disuguaglianza.** Scendendo a caso, con una moneta a ogni nodo, si arriva alla foglia $i$ con probabilità $2^{-p_i}$. Le probabilità sommano al più $1$.
@@ -229,21 +229,21 @@ Un algoritmo può essere lento nel caso peggiore e veloce quasi sempre? Dimostra
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa contano le foglie
+::: domanda Numero di foglie di un albero di decisione
 Perché un albero che ordina $n$ elementi deve avere almeno $n!$ foglie?
 ( ) Perché fa $n!$ confronti. | I confronti sono i nodi interni di una strada, molti meno.
 (x) Perché ordini di arrivo diversi richiedono spostamenti diversi. | Nella stessa foglia riceverebbero lo stesso trattamento.
 ( ) Perché ogni elemento può finire in $n$ posti. | Darebbe $n^n$, che conta anche posti doppi.
 :::
 
-::: domanda Un annuncio sospetto
+::: domanda Prestazione incompatibile con il limite
 Un'azienda annuncia un metodo che ordina qualunque elenco di un milione di elementi con dieci milioni di confronti. Che cosa rispondi?
 ( ) Bisogna provarlo su molti elenchi. | Nessuna prova può smentire un teorema.
 (x) È impossibile: ne servono almeno $18{,}5$ milioni nel caso peggiore. | $\log_2(10^6!)\approx18{,}49$ milioni.
 ( ) È plausibile con calcolatori abbastanza veloci. | Il limite riguarda il numero di domande, e la velocità è estranea.
 :::
 
-::: domanda A che serve la stabilità
+::: domanda Utilità della stabilità
 Un elenco è ordinato per data. Lo si riordina per cliente con un metodo stabile. Che cosa si ottiene?
 ( ) Le date in ordine in tutto l'elenco. | Il secondo ordinamento ha la precedenza.
 ( ) I clienti in ordine, e le date di ciascuno alla rinfusa. | Accadrebbe con un metodo instabile.

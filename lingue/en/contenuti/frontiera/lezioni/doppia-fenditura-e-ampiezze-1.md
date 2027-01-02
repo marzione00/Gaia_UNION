@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Alone in the machine
+::: problema Interference with one electron at a time
 In Bologna, in $1974$, three physicists send electrons towards a screen through a device that offers two paths. The beam is so weak that there is one electron at a time in the microscope. Each leaves a dot. The first dots look scattered at random. After a few thousand, regular stripes appear, full and empty. With whom has each electron come to an agreement?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The measurements in the laboratory are those of an experiment of $2013$: two slits $62$ nanometres wide, $272$ nanometres apart, and electrons with a wavelength of $50$ picometres. The screen is $24$ centimetres away.
 
-::: previsione Opening one more door
+::: previsione Effect of a second slit
 At a point $22$ micrometres from the centre, with only the left slit open, $96$ electrons a minute arrive. With only the right one, another $96$. Both are opened. How many arrive?
 ( ) $192$
 ( ) $96$
@@ -91,7 +91,7 @@ If anything, inside or outside the apparatus, keeps a complete trace of which sl
 
 What counts is that the trace **exists**, even if nobody reads it. The slider “how much is known about the path” in the laboratory moves continuously from one pattern to the other; the precise rule comes two lessons from now.
 
-::: approfondimento Who really did it
+::: approfondimento Experimental realisations
 For decades this was a thought experiment. Claus Jönsson, in Tübingen, saw the fringes of electrons with real slits in $1961$. Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi, in Bologna, observed in $1974$, and put into a film, the pattern that forms with one electron at a time; Akira Tonomura and colleagues recorded in $1989$ a sequence that became famous. Both used, in place of the slits, a very thin charged wire that splits the beam in two. The complete experiment, with two slits to open and close and the arrivals counted one by one, dates from $2013$.
 :::
 
@@ -113,7 +113,7 @@ With $P_1=P_2$ the total goes from $0$ to $4P_1$. The last term is the **interfe
 
 ## Worked examples {#esempi}
 
-::: esempio From the voltage to the wavelength
+::: esempio Wavelength from the accelerating voltage
 An electron, of mass $9.11\cdot10^{-31}\ \text{kg}$, is accelerated with $600$ volts. How fast does it go and what wavelength does it have?
 
 **The speed.** The energy is $600\cdot1.6\cdot10^{-19}=9.6\cdot10^{-17}\ \text{J}$, and from $\tfrac12mv^2$ we get $v\approx1.45\cdot10^7\ \text{m/s}$, one twentieth of the speed of light.
@@ -123,7 +123,7 @@ An electron, of mass $9.11\cdot10^{-31}\ \text{kg}$, is accelerated with $600$ v
 **The reading.** It is half the diameter of a hydrogen atom. This is why slits made by nanotechnology are needed.
 :::
 
-::: esempio How alone is the electron?
+::: esempio Time of flight and isolation of the electron
 At that speed, how long does it take from the slits to the screen? If one leaves every second, how far apart are two consecutive electrons?
 
 **The flight.** $\tfrac{0.24}{1.45\cdot10^7}\approx 1.7\cdot10^{-8}$ seconds, seventeen billionths.
@@ -133,7 +133,7 @@ At that speed, how long does it take from the slits to the screen? If one leaves
 **The reading.** The fringes cannot come from collisions between electrons. Every electron interferes with its own paths.
 :::
 
-::: esempio Why a ball does not do it
+::: esempio Wavelength of a macroscopic body
 A tennis ball of $58$ grams goes at $30$ metres a second towards two wide doors, one metre apart. The wall is a hundred metres away. How far apart are the stripes?
 
 **The wavelength.** $\lambda=\tfrac{6.63\cdot10^{-34}}{0.058\cdot30}\approx 3.8\cdot10^{-34}\ \text{m}$.
@@ -176,21 +176,21 @@ Every character collects the arrivals of a band ten micrometres wide. With twent
 
 ## Common mistakes {#errori}
 
-::: errore The electron splits into two halves
+::: errore Division of the electron into two parts
 Nobody has ever found half an electron. Every detector, on the screen or near a slit, records a whole one or none. What divides between the two paths is the amplitudes, which serve to calculate the probabilities.
 :::
 
-::: errore The stripes come from collisions
+::: errore Fringes attributed to collisions between electrons
 If they came from electrons disturbing one another, they would vanish on sending them one at a time. They stay identical, and only more patience is needed.
 :::
 
-::: errore Looking means a person who looks
+::: errore Observation mistaken for the presence of an observer
 The stripes fade when the path leaves a trace in something: a gas molecule that was hit, a deflected photon, a detector switched on. The awareness of the observer enters no formula.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Wider stripes [base]
+::: esercizio Slit separation for wider fringes [base]
 With $\lambda=50\ \text{pm}$ and $L=0.24\ \text{m}$, how far apart must the slits be to have stripes every $100\ \mu\text{m}$? And how wide do the stripes become if, with $d=272\ \text{nm}$, the wavelength doubles?
 >>> soluzione
 **The distance.** From $s=\tfrac{\lambda L}d$ we have $d=\tfrac{\lambda L}s=\tfrac{50\cdot10^{-12}\cdot0.24}{100\cdot10^{-6}}=1.2\cdot10^{-7}\ \text{m}$, that is $120$ nanometres.
@@ -198,7 +198,7 @@ With $\lambda=50\ \text{pm}$ and $L=0.24\ \text{m}$, how far apart must the slit
 **The doubled wave.** $s$ is proportional to $\lambda$: from $44$ to $88$ micrometres.
 :::
 
-::: esercizio Adding in two ways [base]
+::: esercizio Sum of amplitudes and sum of probabilities [base]
 At one point the two paths have amplitudes $0.6$ and $-0.4$, in a convenient unit. What is the probability, on the same scale, if the path is unknown? And if it is recorded? At another point the amplitudes are $0.6$ and $0.4$: answer again.
 >>> soluzione
 **Unknown path.** $(0.6-0.4)^2=0.04$ at the first point, $(0.6+0.4)^2=1$ at the second.
@@ -208,7 +208,7 @@ At one point the two paths have amplitudes $0.6$ and $-0.4$, in a convenient uni
 **The average** of $0.04$ and $1$ is again $0.52$: interference moves the arrivals from one point to another.
 :::
 
-::: esercizio How many electrons to see the pattern? [medio]
+::: esercizio Number of electrons needed to resolve the fringes [medio]
 In a full stripe $3\%$ of the electrons fall, in an empty one of the same width $0.3\%$. How many electrons in all are needed for the expected difference to exceed five times the random error of the larger count?
 >>> soluzione
 **The counts.** With $n$ electrons we expect $0.03n$ and $0.003n$: the difference is $0.027n$.
@@ -218,7 +218,7 @@ In a full stripe $3\%$ of the electrons fall, in an empty one of the same width 
 **The condition.** $0.027n>5\sqrt{0.03n}$, that is $\sqrt n>\tfrac{5\sqrt{0.03}}{0.027}\approx32$, and $n$ a little over a thousand.
 :::
 
-::: esercizio The electron microscope [medio]
+::: esercizio Resolution of the electron microscope [medio]
 A microscope accelerates the electrons with a much larger voltage $V$. Neglecting relativity, show that $\lambda$ is proportional to $\tfrac1{\sqrt V}$. What is it at $60\,000$ volts, starting from the $50$ picometres at $600$ volts? Why is a small wavelength useful?
 >>> soluzione
 **The dependence.** The energy $eV=\tfrac12mv^2$ gives $v$ proportional to $\sqrt V$, and $\lambda=\tfrac h{mv}$ goes as $\tfrac1{\sqrt V}$.
@@ -228,7 +228,7 @@ A microscope accelerates the electrons with a much larger voltage $V$. Neglectin
 **The use.** A wave blurs every detail smaller than itself. With visible light, at $500$ nanometres, atoms stay invisible.
 :::
 
-::: esercizio Unequal slits [avanzato]
+::: esercizio Contrast with unequal slits [avanzato]
 One slit lets fewer electrons through, and at the central point $P_1=1$ and $P_2=\tfrac14$. What are the maximum and the minimum of the pattern? The ratio $V=\tfrac{P_{\max}-P_{\min}}{P_{\max}+P_{\min}}$ is called **sharpness**: compute it, and write it in general with $P_1$ and $P_2$.
 >>> soluzione
 **Maximum and minimum.** The amplitudes are $1$ and $\tfrac12$: $(1+\tfrac12)^2=\tfrac94$ and $(1-\tfrac12)^2=\tfrac14$.
@@ -240,21 +240,21 @@ One slit lets fewer electrons through, and at the central point $P_1=1$ and $P_2
 
 ## Did you get it? {#domande}
 
-::: domanda The thousandth electron
+::: domanda Independence of successive arrivals
 Nine hundred and ninety-nine electrons have already drawn the stripes. What changes for the thousandth?
 ( ) It must fall where dots are missing. | That would be the mistake of someone waiting for an overdue number in a lottery.
 (x) Nothing: it has the same table of probabilities as the first. | The pattern was already written in the apparatus, before the first arrival.
 ( ) It is drawn to the fullest stripes. | The previous arrivals exert no force on it.
 :::
 
-::: domanda The dark point
+::: domanda Closing one slit at a minimum
 At a point where with two slits nobody arrives, the right slit is closed. What happens there?
 (x) Electrons begin to arrive. | The amplitude that cancelled the other is missing.
 ( ) Half the electrons of the former centre arrive. | The right comparison is with the pattern of a single slit.
 ( ) It stays dark, because fewer electrons get through. | Fewer electrons get through in all, and more of them arrive there.
 :::
 
-::: domanda A trace that nobody reads
+::: domanda Unobserved record of the path
 Near one slit a gas is hit only by the electrons passing there. Nobody checks the gas. What pattern forms?
 ( ) Stripes shifted by half a step. | A shift would come from a phase equal for all, whereas here a trace remains.
 ( ) The stripes, because nobody looked. | The formulas do not ask whether anyone is looking.

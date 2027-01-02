@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quattro perforazioni, un giacimento ¦ Four drillings, one deposit
+::: problema Stima di un giacimento da poche misure ¦ Estimate of a deposit from few measurements
 Una perforazione costa una fortuna. Ne hai fatte quattro lungo una linea di dieci chilometri, e in ognuna hai misurato il tenore del minerale. Vuoi stimarlo in ogni altro punto, e soprattutto sapere **quanto fidarti** della stima. Dove conviene la quinta perforazione?
 @ A drilling costs a fortune. You have made four along a line of ten kilometres, and in each you have measured the grade of the ore. You want to estimate it at every other point, and above all to know **how far to trust** the estimate. Where is the fifth drilling worth making?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ The fan depends on which curves had been imagined at the beginning. If reality is rougher, the band is too narrow.
 
 # esperimento
-::: previsione Dove si sa di meno ¦ Where we know least
+::: previsione Incertezza e distanza dai dati ¦ Uncertainty and distance from the data
 Le misure sono in $1$, $2$, $3{,}4$ e $7$. In quale di questi punti la previsione è più incerta?
 @ The measurements are at $1$, $2$, $3.4$ and $7$. At which of these points is the prediction most uncertain?
 ( ) In $2{,}5$, fra due misure.
@@ -82,7 +82,7 @@ Il primo termine premia chi si adatta ai dati, il secondo punisce i modelli capa
 = | $5$ | $⟦0{,}66\pm0{,}21¦0.66\pm0.21⟧$ | $⟦-19{,}8¦-19.8⟧$ |
 La credibilità ha una lettura semplice. Un modello che ammette curve di ogni genere distribuisce la sua probabilità su moltissimi esiti, e a ciascuno ne tocca poca. Uno rigido la concentra su pochi, e rischia di avere puntato altrove. Vince chi aveva previsto dati come questi, con il minimo di libertà necessario. **Il prezzo.** Bisogna risolvere un sistema con $n$ equazioni: il lavoro cresce come $n^3$. Con mille dati è un attimo, con centomila servono approssimazioni.
 @ The credibility has a simple reading. A model that admits curves of every kind spreads its probability over very many outcomes, and each gets little. A rigid one concentrates it on a few, and risks having bet elsewhere. The winner is the one that had foreseen data like these, with the least freedom necessary. **The price.** We must solve a system with $n$ equations: the work grows as $n^3$. With a thousand data it is an instant, with a hundred thousand approximations are needed.
-::: approfondimento Dall'oro del Sudafrica ai laboratori automatici ¦ From South African gold to automatic laboratories
+::: approfondimento Danie Krige e il kriging ¦ Danie Krige and kriging
 Nel $1951$ Danie Krige, ingegnere minerario, studiò come stimare il tenore d'oro dei giacimenti del Witwatersrand da pochi campioni, tenendo conto di quanto campioni vicini si somigliano. Il matematico francese Georges Matheron ne fece una teoria e in suo onore la chiamò *krigeage*. Le stesse formule, riscoperte da chi studiava l'apprendimento automatico, oggi guidano esperimenti: un programma sceglie la prossima lega, o le prossime impostazioni di un modello, dove la previsione è promettente oppure molto incerta. Si chiama ottimizzazione bayesiana.
 @ In $1951$ Danie Krige, a mining engineer, studied how to estimate the gold grade of the Witwatersrand deposits from few samples, taking into account how much nearby samples resemble each other. The French mathematician Georges Matheron made it a theory and in his honour called it *krigeage*, kriging. The same formulas, rediscovered by those who studied machine learning, today guide experiments: a program chooses the next alloy, or the next settings of a model, where the prediction is promising or very uncertain. It is called Bayesian optimisation.
 :::
@@ -97,7 +97,7 @@ Nel $1951$ Danie Krige, ingegnere minerario, studiò come stimare il tenore d'or
 @ **Measuring never increases the uncertainty.** Since $M^{-1}$ is positive definite, the term removed is $\ge0$. Adding a measurement we condition again, and for the same reason the variance falls or stays the same. $\square$
 
 # esempi
-::: esempio Una misura sola ¦ A single measurement
+::: esempio Previsione da una sola misura ¦ Prediction from a single measurement
 Con $a=1$, $\ell=1$ e strumento perfetto, si misura $y=2$ in $x=0$. Che cosa si prevede in $x=1$? E se lo strumento ha rumore $s=0{,}5$?
 @ With $a=1$, $\ell=1$ and a perfect instrument, we measure $y=2$ at $x=0$. What do we predict at $x=1$? And if the instrument has noise $s=0.5$?
 **Strumento perfetto.** $k=e^{-0{,}5}\approx 0{,}607$: media $1{,}21$, varianza $1-0{,}368=0{,}632$, deviazione $0{,}80$.
@@ -107,7 +107,7 @@ Con $a=1$, $\ell=1$ e strumento perfetto, si misura $y=2$ in $x=0$. Che cosa si 
 **La lettura.** Un dato meno sicuro sposta di meno la previsione e lascia più incertezza.
 @ **The reading.** A less certain datum moves the prediction less and leaves more uncertainty.
 :::
-::: esempio Dove perforare ¦ Where to drill
+::: esempio Scelta della misura successiva ¦ Choice of the next measurement
 Con quattro misure in $1$, $2$, $3{,}4$, $7$, $\ell=1{,}2$ e $a=1{,}2$, la deviazione è massima ai bordi lontani: in $10$ vale $1{,}20$. Conviene misurare proprio lì?
 @ With four measurements at $1$, $2$, $3.4$, $7$, $\ell=1.2$ and $a=1.2$, the deviation is largest at the far edges: at $10$ it is $1.20$. Is it worth measuring right there?
 **Il conto.** Si prova ogni posizione e si calcola la varianza media che resterebbe su tutta la linea. Oggi è $0{,}51$. Con la quinta misura in $10$ scende a $0{,}35$, in $9$ a $0{,}28$, in $5$ a $0{,}34$.
@@ -115,7 +115,7 @@ Con quattro misure in $1$, $2$, $3{,}4$, $7$, $\ell=1{,}2$ e $a=1{,}2$, la devia
 **La lettura.** Un punto un po' più interno illumina entrambi i lati. E si è deciso senza conoscere il valore che si troverà.
 @ **The reading.** A point a little further in lights up both sides. And we decided without knowing the value we shall find.
 :::
-::: esempio Troppo sicuri ¦ Too sure
+::: esempio Lunghezza di scala eccessiva ¦ Excessive length scale
 Con $\ell=5$ la previsione in $5$ è $0{,}66\pm0{,}21$, una fascia strettissima. È la migliore?
 @ With $\ell=5$ the prediction at $5$ is $0.66\pm0.21$, a very narrow band. Is it the best?
 **La credibilità.** Il logaritmo è $-19{,}8$ contro $-4{,}65$: i dati sono circa $e^{15}$, tre milioni di volte meno probabili.
@@ -164,21 +164,21 @@ Con $K+s^2I=LL^{\mathsf T}$ media e varianza diventano prodotti di colonne risol
 @ With $K+s^2I=LL^{\mathsf T}$ mean and variance become products of columns solved “forwards”, one row at a time. It is how they are really calculated. In the last row the model that is too smooth prolongs the descent at $10$ down to $-3$ and declares itself sure: the credibility had already unmasked it, without any need to drill there.
 
 # errori
-::: errore Dimenticare che la media di partenza è zero ¦ Forgetting that the starting mean is zero
+::: errore Media a priori trascurata ¦ Neglected prior mean
 Lontano dai dati la previsione torna a zero. Se si prevedono temperature intorno a $15$ gradi, prima si toglie la media, o una tendenza, e alla fine la si rimette.
 @ Far from the data the prediction goes back to zero. If we predict temperatures around $15$ degrees, first we remove the mean, or a trend, and at the end we put it back.
 :::
-::: errore Confondere le due incertezze ¦ Confusing the two uncertainties
+::: errore Incertezza sulla funzione e rumore di misura ¦ Uncertainty of the function and measurement noise
 $v(x)$ riguarda la funzione $f$, e cala con i dati. Una misura futura avrà in più il rumore dello strumento, varianza $v(x)+s^2$, che nessuna quantità di dati elimina.
 @ $v(x)$ concerns the function $f$, and falls with the data. A future measurement will also have the noise of the instrument, variance $v(x)+s^2$, which no amount of data removes.
 :::
-::: errore Prendere la fascia per una garanzia ¦ Taking the band for a guarantee
+::: errore Fascia intesa come garanzia ¦ Band understood as a guarantee
 Il $95\%$ vale se il kernel descrive bene la realtà. Si controlla lasciando fuori alcune misure e contando quante cadono nella fascia.
 @ The $95\%$ holds if the kernel describes reality well. We check by leaving out some measurements and counting how many fall inside the band.
 :::
 
 # esercizi
-::: esercizio Un passo di lunghezza ¦ One length away [base]
+::: esercizio Previsione a una distanza assegnata ¦ Prediction at a given distance [base]
 Con $a=2$ e strumento perfetto si misura $y=3$. Che cosa si prevede a distanza $\ell$, e con quale deviazione? E a distanza $3\ell$?
 @ With $a=2$ and a perfect instrument we measure $y=3$. What do we predict at distance $\ell$, and with what deviation? And at distance $3\ell$?
 >>> soluzione
@@ -188,7 +188,7 @@ Con $a=2$ e strumento perfetto si misura $y=3$. Che cosa si prevede a distanza $
 **A distanza $3\ell$.** $e^{-4{,}5}\approx 0{,}011$: media $0{,}03$, deviazione $2{,}00$. È come non aver misurato.
 @ **At distance $3\ell$.** $e^{-4.5}\approx 0.011$: mean $0.03$, deviation $2.00$. It is as if we had not measured.
 :::
-::: esercizio Leggere la fascia ¦ Reading the band [base]
+::: esercizio Intervalli per la funzione e per una misura ¦ Intervals for the function and for a measurement [base]
 In un punto la previsione è $12$ con deviazione $1{,}5$ e il rumore dello strumento è $2$. Dai l'intervallo al $95\%$ per la funzione e quello per una nuova misura.
 @ At a point the prediction is $12$ with deviation $1.5$ and the noise of the instrument is $2$. Give the $95\%$ interval for the function and the one for a new measurement.
 >>> soluzione
@@ -198,7 +198,7 @@ In un punto la previsione è $12$ con deviazione $1{,}5$ e il rumore dello strum
 **La misura.** La deviazione è $\sqrt{1{,}5^2+2^2}=2{,}5$: $12\pm4{,}9$.
 @ **The measurement.** The deviation is $\sqrt{1.5^2+2^2}=2.5$: $12\pm4.9$.
 :::
-::: esercizio Misurare due volte ¦ Measuring twice [medio]
+::: esercizio Misure ripetute nello stesso punto ¦ Repeated measurements at the same point [medio]
 Nello stesso punto si misura $n$ volte, con $a=1$ e rumore $s$. Mostra che la previsione lì è $\tfrac n{n+s^2}\bar y$, con varianza $\tfrac{s^2}{n+s^2}$. Calcola per $s=0{,}5$, con $n=1$ e $n=2$.
 @ At the same point we measure $n$ times, with $a=1$ and noise $s$. Show that the prediction there is $\tfrac n{n+s^2}\bar y$, with variance $\tfrac{s^2}{n+s^2}$. Calculate for $s=0.5$, with $n=1$ and $n=2$.
 >>> soluzione
@@ -208,7 +208,7 @@ Nello stesso punto si misura $n$ volte, con $a=1$ e rumore $s$. Mostra che la pr
 **I numeri.** $n=1$: $0{,}8\,\bar y$ e $0{,}2$. $n=2$: $0{,}889\,\bar y$ e $0{,}111$.
 @ **The numbers.** $n=1$: $0.8\,\bar y$ and $0.2$. $n=2$: $0.889\,\bar y$ and $0.111$.
 :::
-::: esercizio Progettare prima ¦ Designing beforehand [medio]
+::: esercizio Progetto sequenziale delle misure ¦ Sequential design of the measurements [medio]
 Hai misure in $0$ e in $4$, con $\ell=1$, $a=1$, strumento perfetto. Dove, fra $0$ e $4$, la varianza è maggiore, e quanto vale circa? Perché per rispondere bastano le posizioni?
 @ You have measurements at $0$ and $4$, with $\ell=1$, $a=1$, a perfect instrument. Where, between $0$ and $4$, is the variance largest, and what is it roughly? Why are the positions enough to answer?
 >>> soluzione
@@ -218,7 +218,7 @@ Hai misure in $0$ e in $4$, con $\ell=1$, $a=1$, strumento perfetto. Dove, fra $
 **Il motivo.** In $v(x)=K(x,x)-k^{\mathsf T}M^{-1}k$ i valori $y$ non compaiono.
 @ **The reason.** In $v(x)=K(x,x)-k^{\mathsf T}M^{-1}k$ the values $y$ do not appear.
 :::
-::: esercizio La stessa curva da un'altra strada ¦ The same curve by another road [avanzato]
+::: esercizio Equivalenza con la regressione ridge a kernel ¦ Equivalence with kernel ridge regression [avanzato]
 Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c^{\mathsf T}Kc$. Mostra che si ritrova la media del processo gaussiano, con $\lambda=s^2$. Che cosa manca, in questa strada?
 @ Look for $f(x)=\sum_ic_iK(x_i,x)$ that minimises $\sum_i(y_i-f(x_i))^2+\lambda\,c^{\mathsf T}Kc$. Show that we find the mean of the Gaussian process again, with $\lambda=s^2$. What is missing, along this road?
 >>> soluzione
@@ -233,7 +233,7 @@ Cerca $f(x)=\sum_ic_iK(x_i,x)$ che rende minimo $\sum_i(y_i-f(x_i))^2+\lambda\,c
 :::
 
 # domande
-::: domanda Un valore sorprendente ¦ A surprising value
+::: domanda Aggiornamento dopo un valore sorprendente ¦ Updating after a surprising value
 La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fissi $\ell$, $a$ e $s$, che cosa succede lì alla fascia di incertezza, rispetto a prima di perforare?
 @ The fifth drilling finds a much higher grade than predicted. Keeping $\ell$, $a$ and $s$ fixed, what happens there to the band of uncertainty, compared with before drilling?
 (x) Si stringe come con qualunque altro valore. | Conta dove si è misurato. Il valore sposta la media.
@@ -243,7 +243,7 @@ La quinta perforazione trova un tenore molto più alto del previsto. Tenendo fis
 ( ) Si allarga: il modello ora sa di essersi sbagliato. | La formula della varianza ignora i valori. A segnalare la sorpresa è la credibilità.
 @ It widens: the model now knows it was wrong. | The formula of the variance ignores the values. What signals the surprise is the credibility.
 :::
-::: domanda A cento chilometri ¦ A hundred kilometres away
+::: domanda Previsione lontano dai dati ¦ Prediction far from the data
 Chiedi al modello il tenore a cento chilometri dall'ultima perforazione. Che cosa risponde?
 @ You ask the model for the grade a hundred kilometres from the last drilling. What does it answer?
 ( ) Un valore enorme, come un polinomio di grado alto. | Una somma di campane lontane vale quasi zero.
@@ -253,7 +253,7 @@ Chiedi al modello il tenore a cento chilometri dall'ultima perforazione. Che cos
 ( ) Prolunga la tendenza degli ultimi punti. | Così farebbe una retta. Con questo kernel l'influenza dei dati svanisce.
 @ It prolongs the trend of the last points. | That is what a line would do. With this kernel the influence of the data fades.
 :::
-::: domanda Due modelli, stessi dati ¦ Two models, same data
+::: domanda Confronto fra due modelli ¦ Comparison of two models
 Il modello A dà $0{,}2\pm0{,}4$ e credibilità $-20$; il modello B dà $0{,}2\pm1{,}6$ e credibilità $-5$. Quale usi per decidere se investire?
 @ Model A gives $0.2\pm0.4$ and credibility $-20$; model B gives $0.2\pm1.6$ and credibility $-5$. Which do you use to decide whether to invest?
 ( ) Uno qualunque: la previsione è la stessa. | Cambia il rischio: con B il valore vero può essere molto diverso.

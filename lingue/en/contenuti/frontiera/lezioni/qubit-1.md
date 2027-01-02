@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two tosses that give certainty
+::: problema Certainty produced by two random operations
 We take a coin with face $0$ up and toss it: $0$ or $1$ comes out, each half of the time. We toss it again: half and half once more. A qubit can undergo an operation, called $H$, that behaves like the toss: after one $H$ the measurement gives $0$ half of the time. After **two** consecutive $H$ operations the measurement gives $0$ **always**. How is that possible?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 The lab contains a qubit that starts in the state $\ket{0}$. The notation $\ket{0}$, read “ket zero”, is the name of the state in which the measurement certainly gives $0$; in the same way $\ket{1}$ certainly gives $1$.
 
-::: previsione Twice the same operation
+::: previsione Double application of the Hadamard gate
 We apply $H$ twice and then measure a thousand times, preparing the qubit afresh each time. How many times will $1$ come out?
 ( ) About $500$.
 ( ) About $250$.
@@ -118,7 +118,7 @@ The proof uses a single hypothesis: after the first passage the value **is** $0$
 
 ## Worked examples {#esempi}
 
-::: esempio From amplitudes to probabilities
+::: esempio Probabilities from the amplitudes
 A qubit is in the state $\ket{\psi}=0.6\ket{0}+0.8\,i\ket{1}$. What are the probabilities of the two results?
 
 **The check.** The modulus of $0.6$ is $0.6$, that of $0.8\,i$ is $0.8$. The sum of the squares is $0.36+0.64=1$: the state is written correctly.
@@ -128,7 +128,7 @@ A qubit is in the state $\ket{\psi}=0.6\ket{0}+0.8\,i\ket{1}$. What are the prob
 **The mistake to avoid.** The square of $0.8\,i$ is $-0.64$, a negative number that makes no sense as a probability. We take the square of the **modulus**.
 :::
 
-::: esempio H on any superposition
+::: esempio Hadamard gate on a generic state
 Apply $H$ to the state $0.6\ket{0}+0.8\ket{1}$ and compare the probabilities before and after.
 
 **The calculation.** We apply $H$ to each term:
@@ -140,7 +140,7 @@ $$0.6\,\frac{\ket{0}+\ket{1}}{\sqrt2}+0.8\,\frac{\ket{0}-\ket{1}}{\sqrt2}=\frac{
 **The reading.** Towards $\ket{0}$ the contributions $0.6$ and $0.8$ add up; towards $\ket{1}$ they are subtracted and almost cancel. With the state $0.6\ket{0}-0.8\ket{1}$, which has the same initial probabilities, the roles would be exchanged.
 :::
 
-::: esempio Looking in the middle
+::: esempio Intermediate measurement and loss of interference
 We simulate three experiments: a single $H$; two $H$ gates in a row; two $H$ gates with a measurement in the middle.
 
 ```python Three experiments with a qubit
@@ -178,21 +178,21 @@ measured in the middle: 0.5
 
 ## Common mistakes {#errori}
 
-::: errore Saying that the qubit is zero and one together
+::: errore Qubit described as zero and one together
 The sentence is widespread and misleading. The state $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ is a definite state, different from both. The proof is that, applying $H$ and measuring, it always gives $0$: to that question its answer is certain.
 :::
 
-::: errore Treating amplitudes as probabilities
+::: errore Amplitudes treated as probabilities
 An amplitude $\tfrac{1}{\sqrt2}\approx 0.71$ gives probability $0.5$. Amplitudes are added before squaring, probabilities after. Reversing the two steps wipes out the interference: $\left(\tfrac12-\tfrac12\right)^2=0$, whereas $\left(\tfrac12\right)^2+\left(\tfrac12\right)^2=\tfrac12$.
 :::
 
-::: errore Believing that a measurement merely reads
+::: errore Measurement understood as mere reading
 A measurement returns $0$ or $1$ and changes the state. Repeating it at once gives the same result as the first time, and the original amplitudes are lost. From a single qubit it is therefore impossible to obtain $\alpha$ and $\beta$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Normalising [base]
+::: esercizio Normalisation of a state [base]
 The amplitudes of a state are proportional to $3$ and to $4i$. Write the state correctly and compute the probabilities.
 >>> soluzione
 **The length.** $|3|^2+|4i|^2=9+16=25$. We divide by $\sqrt{25}=5$.
@@ -202,7 +202,7 @@ The amplitudes of a state are proportional to $3$ and to $4i$. Write the state c
 **The probabilities.** $\tfrac{9}{25}=0.36$ for $0$ and $\tfrac{16}{25}=0.64$ for $1$.
 :::
 
-::: esercizio Which sign counts [base]
+::: esercizio Relative sign and global sign [base]
 Apply $H$ to $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ and to $\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$. What do the measurements give before and after?
 >>> soluzione
 **Before.** In both cases the probabilities are $\tfrac12$ and $\tfrac12$: an immediate measurement is unable to tell the two states apart.
@@ -214,7 +214,7 @@ Apply $H$ to $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ and to $\tfrac{1}{\sqrt2}(\ket
 **The conclusion.** The $H$ gate translates a difference of sign into a difference of result.
 :::
 
-::: esercizio A sign in the middle [medio]
+::: esercizio Sign change between two Hadamard gates [medio]
 The $Z$ gate leaves $\ket{0}$ as it is and changes the sign of $\ket{1}$. Compute $H\,Z\,H\ket{0}$, applying the gates from right to left, and $H\,Z\,H\ket{1}$. Which known operation results?
 >>> soluzione
 **From $\ket{0}$.** $H\ket{0}=\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$. With $Z$ it becomes $\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$. With $H$ it becomes $\ket{1}$.
@@ -224,7 +224,7 @@ The $Z$ gate leaves $\ket{0}$ as it is and changes the sign of $\ket{1}$. Comput
 **The name.** The sequence exchanges $\ket{0}$ and $\ket{1}$. It is the $X$ gate, the analogue of logical negation: $HZH=X$.
 :::
 
-::: esercizio A measurement between two gates [medio]
+::: esercizio Unrecorded measurement between two gates [medio]
 Between the two $H$ gates the qubit is measured, without looking at the result. Compute the probability of obtaining $0$ at the end and compare it with the case without measurement.
 >>> soluzione
 **After the intermediate measurement.** The qubit is in $\ket{0}$ with probability $\tfrac12$, in $\ket{1}$ with probability $\tfrac12$.
@@ -236,7 +236,7 @@ Between the two $H$ gates the qubit is measured, without looking at the result. 
 **The point.** Whether someone reads the result is irrelevant. What counts is that the information on the road travelled has been recorded somewhere.
 :::
 
-::: esercizio Any phase [avanzato]
+::: esercizio Interference with an arbitrary phase [avanzato]
 The gate $P(\varphi)$ leaves $\ket{0}$ as it is and multiplies the amplitude of $\ket{1}$ by $e^{i\varphi}$. Compute the probability of obtaining $0$ after $H$, $P(\varphi)$, $H$, starting from $\ket{0}$. Check the cases $\varphi=0$, $\pi$, $\tfrac{\pi}{2}$.
 >>> soluzione
 **Before the second $H$.** The state is $\tfrac{1}{\sqrt2}(\ket{0}+e^{i\varphi}\ket{1})$.
@@ -252,21 +252,21 @@ The gate $P(\varphi)$ leaves $\ket{0}$ as it is and multiplies the amplitude of 
 
 ## Did you get it? {#domande}
 
-::: domanda Two states, the same probabilities
+::: domanda Distinct states with the same probabilities
 The states $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ and $\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$ give the same probabilities in an immediate measurement. Are they the same state?
 ( ) Yes, because only the probabilities count. | What counts is the probabilities of **all** possible measurements. After an $H$ the two states give opposite results.
 (x) No: there is an operation after which they behave differently. | One $H$ before the measurement is enough: the first always gives $0$, the second always $1$.
 ( ) It depends on how many times we measure. | With immediate measurements, however many we make, the frequencies stay equal. A different question is needed.
 :::
 
-::: domanda What makes certainty possible
+::: domanda Cancellation of amplitudes
 Why is the result $1$ impossible after two $H$ gates?
 ( ) Because the second $H$ undoes the first as a switch turns the light back off. | This is the overall effect, and it leaves the explanation out: a coin toss too might claim it, and the proof shows that it is forbidden to it.
 (x) Because the two roads that lead to $\ket{1}$ have opposite amplitudes. | The contributions $+\tfrac12$ and $-\tfrac12$ cancel. Probabilities, which are always positive, would remain.
 ( ) Because the qubit was in $\ket{0}$ between the two gates as well. | Between the two gates a measurement would give $1$ half of the time.
 :::
 
-::: domanda How much is learnt from a measurement
+::: domanda Information gained from a single measurement
 We receive a single qubit in an unknown state and measure it: $0$ comes out. What can be stated about the initial state?
 ( ) It was $\ket{0}$. | Many states give $0$ with probability greater than zero.
 ( ) It had $|\alpha|^2=\tfrac12$. | A single trial leaves the probability unknown.

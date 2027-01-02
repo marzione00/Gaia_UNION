@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un quadretto più in là ¦ One square further
+::: problema Spostamento di una cifra ¦ Shift of a digit
 Una rete ha imparato a leggere le cifre scritte a mano, tutte ben centrate. Ne riconosce $191$ su duecento mai viste. Poi le stesse duecento cifre vengono spostate di **un** quadretto a destra. Ne riconosce $70$. Che cosa aveva imparato davvero?
 @ A network has learned to read handwritten digits, all well centred. It recognises $191$ out of two hundred never seen. Then the same two hundred digits are shifted by **one** square to the right. It recognises $70$. What had it really learned?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Sometimes the place matters. In an X-ray the heart is almost always on the left, and forgetting the position throws away information.
 
 # esperimento
-::: previsione Due reti, stessa cifra spostata ¦ Two networks, same shifted digit
+::: previsione Rete densa e rete convoluzionale a confronto ¦ Dense and convolutional networks compared
 Due reti hanno visto solo cifre centrate, su un foglio di dodici quadretti per dodici. La prima ha uno strato denso. La seconda usa filtri e alla fine tiene, per ogni mappa, soltanto il valore più alto. Le cifre nuove si spostano di due quadretti a destra e due in basso. Quante ne riconosce la seconda?
 @ Two networks have seen only centred digits, on a sheet of twelve squares by twelve. The first has a dense layer. The second uses filters and at the end keeps, for every map, only the highest value. The new digits are shifted two squares to the right and two down. How many does the second recognise?
 ( ) Circa il $10\%$, come tirando a sorte.
@@ -87,7 +87,7 @@ Una trasformazione lineare che commuta con tutti gli spostamenti è un filtro. S
 @ **The other road: showing more.** A dense network can learn shifts too, if we show them: every digit is presented in many positions. This is **data augmentation**, and it is used anyway for what filters alone leave out, such as small rotations, changes of light, crops. Every transformation added is another declaration, and it can be wrong: an upside-down $6$ is a $9$.
 **Il gradiente di un peso condiviso** è la somma dei contributi di tutti i posti in cui il peso è stato usato. Un solo esempio istruisce il filtro centinaia di volte.
 @ **The gradient of a shared weight** is the sum of the contributions of all the places where the weight has been used. A single example instructs the filter hundreds of times.
-::: approfondimento Dal gatto di Hubel e Wiesel alle buste della posta ¦ From Hubel and Wiesel's cat to the envelopes in the post
+::: approfondimento Hubel, Wiesel e il neocognitron ¦ Hubel, Wiesel and the neocognitron
 Intorno al $1960$ David Hubel e Torsten Wiesel scoprirono che nella corteccia visiva del gatto alcune cellule rispondono a un bordo con una certa inclinazione in un punto preciso, e altre allo stesso bordo in una zona più ampia. Nel $1980$ Kunihiko Fukushima costruì il *neocognitron*, una rete con le stesse due specie di unità. Nel $1989$ Yann LeCun e colleghi addestrarono con la retropropagazione una rete a pesi condivisi sui codici postali scritti a mano. Negli anni seguenti le sue discendenti lessero una parte importante degli assegni bancari americani.
 @ Around $1960$ David Hubel and Torsten Wiesel discovered that in the cat's visual cortex some cells respond to an edge with a certain tilt at a precise point, and others to the same edge over a wider area. In $1980$ Kunihiko Fukushima built the *neocognitron*, a network with the same two kinds of units. In $1989$ Yann LeCun and colleagues trained with backpropagation a network with shared weights on handwritten postcodes. In the following years its descendants read a significant share of American bank cheques.
 :::
@@ -104,7 +104,7 @@ gli stessi pesi $g$ in ogni posto. Tutto il comportamento di $A$ sta nella sua r
 @ **The gradient adds up.** Let $w$ be used at different places, with copies $w_1,\dots,w_q$ that by construction are all equal to $w$. Then $\tfrac{\partial L}{\partial w}=\sum_i\tfrac{\partial L}{\partial w_i}\tfrac{\partial w_i}{\partial w}=\sum_i\tfrac{\partial L}{\partial w_i}$. $\square$
 
 # esempi
-::: esempio Un filtro contro uno strato denso ¦ A filter against a dense layer
+::: esempio Parametri di uno strato convoluzionale e di uno denso ¦ Parameters of a convolutional and a dense layer
 Da un'immagine $32\times32$ a tre canali si vogliono $16$ mappe $32\times32$. Quanti pesi servono con uno strato denso e con filtri $3\times3$?
 @ From a $32\times32$ image with three channels we want $16$ maps $32\times32$. How many weights are needed with a dense layer and with $3\times3$ filters?
 **Denso.** Ingressi $3072$, uscite $16\,384$: $3073\cdot16\,384=50\,348\,032$.
@@ -114,7 +114,7 @@ Da un'immagine $32\times32$ a tre canali si vogliono $16$ mappe $32\times32$. Qu
 **La lettura.** Il rapporto supera centomila. E i $448$ pesi restano gli stessi se l'immagine raddoppia di lato.
 @ **The reading.** The ratio exceeds a hundred thousand. And the $448$ weights stay the same if the image doubles its side.
 :::
-::: esempio Ancora dentro il foglio ¦ Still inside the sheet
+::: esempio Spostamenti ammessi in un'immagine ¦ Shifts allowed in an image
 Una cifra di otto quadretti per otto sta in un foglio di dodici. Quante posizioni sono possibili? Per insegnarle tutte a una rete densa, quanti esempi servono al posto di trecento?
 @ A digit of eight squares by eight sits in a sheet of twelve. How many positions are possible? To teach them all to a dense network, how many examples are needed in place of three hundred?
 **Le posizioni.** $12-8+1=5$ per lato, $25$ in tutto.
@@ -124,7 +124,7 @@ Una cifra di otto quadretti per otto sta in un foglio di dodici. Quante posizion
 **La lettura.** I filtri danno gratis ciò che la rete densa compra con venticinque volte il lavoro. Con immagini di mille quadretti per lato il conto diventa impossibile.
 @ **The reading.** Filters give for free what the dense network buys with twenty-five times the work. With images of a thousand squares per side the count becomes impossible.
 :::
-::: esempio Un peso, due posti ¦ One weight, two places
+::: esempio Derivata di un peso condiviso ¦ Derivative of a shared weight
 Il filtro $(w_1,w_2)$ scorre su $(1,3,2)$ e dà due uscite, che poi si sommano: $L=u_1+u_2$. Quanto vale $\tfrac{\partial L}{\partial w_1}$?
 @ The filter $(w_1,w_2)$ slides over $(1,3,2)$ and gives two outputs, which are then added: $L=u_1+u_2$. What is $\tfrac{\partial L}{\partial w_1}$?
 **Le uscite.** $u_1=w_1+3w_2$ e $u_2=3w_1+2w_2$.
@@ -178,21 +178,21 @@ La prima colonna dice dove sta il segno, le altre quante volte lo trovano il neu
 @ The first column says where the mark is, the others how often the dense neuron and the filter followed by the maximum find it. The last row counts the false alarms on rows without a mark. The dense neuron has seen the mark only at place $6$, and elsewhere it is blind.
 
 # errori
-::: errore Credere che i filtri tollerino tutto ¦ Believing that filters tolerate everything
+::: errore Invarianze non garantite ¦ Invariances not guaranteed
 La condivisione protegge dagli spostamenti. Una cifra girata di trenta gradi, ingrandita o in negativo è un'immagine nuova: si impara mostrandola.
 @ Sharing protects from shifts. A digit rotated by thirty degrees, enlarged or in negative is a new image: it is learned by showing it.
 :::
-::: errore Provare soltanto con immagini centrate ¦ Testing only with centred images
+::: errore Prova su sole immagini centrate ¦ Test on centred images only
 Al centro le due reti del laboratorio si equivalgono, $191$ contro $189$. La differenza si vede solo cambiando le condizioni della prova. Una prova troppo simile all'addestramento nasconde ciò che la rete ha capito.
 @ At the centre the laboratory's two networks are equivalent, $191$ against $189$. The difference shows only by changing the conditions of the test. A test too similar to the training hides what the network has understood.
 :::
-::: errore Condividere quando il posto conta ¦ Sharing when the place matters
+::: errore Condivisione con posizione informativa ¦ Sharing with an informative position
 Su una carta geografica con il nord in alto, o in un modulo in cui ogni campo ha il suo riquadro, la posizione è informazione. Un massimo su tutta la mappa la cancella.
 @ On a map with north at the top, or in a form where every field has its own box, position is information. A maximum over the whole map erases it.
 :::
 
 # esercizi
-::: esercizio Contare i pesi condivisi ¦ Counting shared weights [base]
+::: esercizio Parametri di uno strato condiviso ¦ Parameters of a shared layer [base]
 Uno strato riceve $32$ mappe $20\times20$ e ne produce $64$ con filtri $3\times3$ e cornice $1$. Quanti pesi ha? Quante volte si usa ogni peso di un filtro, per una immagine?
 @ A layer receives $32$ maps $20\times20$ and produces $64$ with $3\times3$ filters and frame $1$. How many weights does it have? How many times is each weight of a filter used, for one image?
 >>> soluzione
@@ -202,7 +202,7 @@ Uno strato riceve $32$ mappe $20\times20$ e ne produce $64$ con filtri $3\times3
 **Gli usi.** Uno per ogni posto della mappa: $20\cdot20=400$.
 @ **The uses.** One for every place of the map: $20\cdot20=400$.
 :::
-::: esercizio Equivariante o invariante ¦ Equivariant or invariant [base]
+::: esercizio Distinzione fra equivarianza e invarianza ¦ Distinction between equivariance and invariance [base]
 Di ognuna di queste risposte di' se deve spostarsi con l'immagine, restare ferma, o altro: «c'è un gatto»; «il gatto è qui», con un riquadro; «quanti gatti ci sono»; «il gatto è nella metà sinistra».
 @ For each of these answers say whether it must shift with the image, stay still, or something else: “there is a cat”; “the cat is here”, with a box; “how many cats there are”; “the cat is in the left half”.
 >>> soluzione
@@ -212,7 +212,7 @@ Di ognuna di queste risposte di' se deve spostarsi con l'immagine, restare ferma
 **L'ultima** cambia quando il gatto attraversa la metà: dipende dalla posizione assoluta, che i filtri con un massimo finale hanno dimenticato.
 @ **The last** changes when the cat crosses the middle: it depends on the absolute position, which filters with a final maximum have forgotten.
 :::
-::: esercizio Massimo, media, somma ¦ Maximum, mean, sum [medio]
+::: esercizio Riassunto per massimo, media e somma ¦ Pooling by maximum, mean and sum [medio]
 Una mappa $4\times4$ ha un solo valore $8$ e quindici zeri. Un'altra ha tutti i valori uguali a $1$. Quale riassunto le distingue meglio, il massimo o la media? E se la domanda fosse «quanta parte del campo è malata»?
 @ A $4\times4$ map has a single value $8$ and fifteen zeros. Another has all values equal to $1$. Which summary tells them apart better, the maximum or the mean? And if the question were “how much of the field is diseased”?
 >>> soluzione
@@ -222,7 +222,7 @@ Una mappa $4\times4$ ha un solo valore $8$ e quindici zeri. Un'altra ha tutti i 
 **La scelta.** Il massimo risponde a «c'è, da qualche parte?». La media, o la somma, a «quanto ce n'è?»: per il campo malato serve la media.
 @ **The choice.** The maximum answers “is it there, somewhere?”. The mean, or the sum, answers “how much is there?”: for the diseased field we need the mean.
 :::
-::: esercizio Il primo strato di due reti ¦ The first layer of two networks [medio]
+::: esercizio Primo strato denso e primo strato convoluzionale ¦ Dense first layer and convolutional first layer [medio]
 Le foto hanno lato $224$ e tre canali. Quanti pesi ha un solo neurone denso? Quanti $64$ filtri $7\times7$? Con un milione di foto, quanti esempi per peso si hanno nei due casi, se lo strato denso ha mille neuroni?
 @ Photos have side $224$ and three channels. How many weights does a single dense neuron have? How many do $64$ filters $7\times7$ have? With a million photos, how many examples per weight are there in the two cases, if the dense layer has a thousand neurons?
 >>> soluzione
@@ -235,7 +235,7 @@ Le foto hanno lato $224$ e tre canali. Quanti pesi ha un solo neurone denso? Qua
 **Gli esempi.** Con mille neuroni i pesi sono $150$ milioni: meno di un centesimo di foto per peso. Con i filtri, più di cento foto per peso, ognuna usata in migliaia di posti.
 @ **The examples.** With a thousand neurons there are $150$ million weights: less than a hundredth of a photo per weight. With the filters, more than a hundred photos per weight, each used at thousands of places.
 :::
-::: esercizio Il passo rompe la regola ¦ The stride breaks the rule [avanzato]
+::: esercizio Passo maggiore di uno ed equivarianza ¦ Stride greater than one and equivariance [avanzato]
 Una riga di toni è filtrata con passo $2$. Mostra con un esempio che, spostando l'ingresso di uno, l'uscita **non** è quella di prima spostata. Per quali spostamenti la regola resta vera?
 @ A row of tones is filtered with stride $2$. Show with an example that, shifting the input by one, the output is **not** the previous one shifted. For which shifts does the rule stay true?
 >>> soluzione
@@ -250,7 +250,7 @@ Una riga di toni è filtrata con passo $2$. Mostra con un esempio che, spostando
 :::
 
 # domande
-::: domanda Che cosa si condivide ¦ What is shared
+::: domanda Elemento comune a due uscite ¦ Element common to two outputs
 In uno strato a filtri che cosa hanno in comune due uscite della stessa mappa?
 @ In a filter layer what do two outputs of the same map have in common?
 ( ) I toni che guardano. | Guardano finestre diverse, che al più si sovrappongono.
@@ -260,7 +260,7 @@ In uno strato a filtri che cosa hanno in comune due uscite della stessa mappa?
 (x) I pesi. | È lo stesso filtro, appoggiato in due posti.
 @ The weights. | It is the same filter, laid at two places.
 :::
-::: domanda Dove sta il merito ¦ Where the credit lies
+::: domanda Origine della tolleranza agli spostamenti ¦ Origin of the tolerance to shifts
 La rete del laboratorio riconosce le cifre spostate, che non ha mai visto. Da dove viene questa capacità?
 @ The laboratory's network recognises shifted digits, which it has never seen. Where does this ability come from?
 ( ) Dal numero più grande di pesi. | Ne ha di meno, $3346$ contro $3730$.
@@ -270,7 +270,7 @@ La rete del laboratorio riconosce le cifre spostate, che non ha mai visto. Da do
 ( ) Dai molti esempi. | Ne ha visti trecento, gli stessi della rete densa, tutti al centro.
 @ From the many examples. | It has seen three hundred, the same as the dense network, all at the centre.
 :::
-::: domanda Aumentare i dati con giudizio ¦ Augmenting data with judgement
+::: domanda Trasformazioni ammissibili dei dati ¦ Admissible data transformations
 Per riconoscere le cifre aggiungi alle immagini di addestramento le loro versioni riflesse allo specchio, con la stessa etichetta. È una buona idea?
 @ To recognise digits you add to the training images their mirror reflections, with the same label. Is it a good idea?
 ( ) Sì: più dati aiutano sempre. | Aiutano se l'etichetta resta vera dopo la trasformazione.

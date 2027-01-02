@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A calculator without brackets
+::: problema Reverse Polish notation
 In $1972$ a pocket calculator for scientists arrived with two keys missing: the brackets and the equals sign. To compute $(3+4)\cdot5$ one pressed `3`, enter, `4`, `+`, `5`, `×`. Those who got used to it found it faster than all the others, and no formula gave it trouble. How can a row of keys, without brackets, say everything that a formula says?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How tall is the stack?
+::: previsione Height of the evaluation stack
 We compute $(a+b)\cdot(c+d)$ with a stack, from left to right. How many values are on the stack at the moment when it is tallest?
 ( ) Two, because every operation uses two.
 (x) Three.
@@ -79,7 +79,7 @@ The address of "end" is unknown when the first jump is written: the place is lef
 Running $C(e)$ starting from a stack $s$ ends with the stack $s$ and the value of $e$ on top; the names stay as they were.
 :::
 
-::: approfondimento A machine that does not exist
+::: approfondimento Stack virtual machines
 The notation without brackets comes from the logician Jan Łukasiewicz, who in the nineteen-twenties wrote the sign in front of the arguments; putting it after was an idea of the first years of computing, and in $1961$ Burroughs presented a real computer, the B5000, with the stack in place of the registers. Today the stack lives mostly in imaginary machines. Java, in $1995$, compiled for a stack machine that was the same everywhere, and every real computer imitated it: the same file ran on all of them. Python does the same, and its instructions can be read with the module `dis`. Since $2017$ the programs that browsers download in WebAssembly are instructions for a stack machine. The reason is always that one: translating towards a stack is easy and provable, and the dirty work with registers is postponed to the [fourth lesson](unit:compilatori-4).
 :::
 
@@ -95,7 +95,7 @@ A sum of $n$ terms gathered to the left has $h=2$, gathered to the right $h=n$. 
 
 ## Worked examples {#esempi}
 
-::: esempio An absolute value
+::: esempio Translation of a conditional
 `if x > 0: y = x` otherwise `y = 0 - x`, with $x=-5$. The instructions are eleven.
 
 **The choice.** $1$ load x, $2$ put 0, $3$ do >, $4$ if false jump to $8$. The stack goes from $[-5]$ to $[-5,0]$ to $[\text{false}]$, and the jump empties it.
@@ -160,21 +160,21 @@ The first line is the formula without brackets. The two sums give the same value
 
 ## Common mistakes {#errori}
 
-::: errore Taking the two values in the wrong order
+::: errore Order of the operands
 The first to be removed is the one on the **right**: it went up last. With addition the mistake is invisible, with subtraction $8-3$ becomes $-5$.
 :::
 
-::: errore Forgetting the jump at the end of the first branch
+::: errore Omitted jump after the first branch
 An `if` with an `else` wants two jumps: one at the start to avoid the first branch, one at the end of the first to avoid the second. Without it, both are executed.
 :::
 
-::: errore Leaving values on the stack
+::: errore Values left on the stack
 After a whole line the stack must return to what it was. A translation that forgets one value at every turn of a loop works in short trials and fills the memory in long ones.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Removing the brackets [base]
+::: esercizio Conversion to postfix notation [base]
 Write in reverse Polish notation: (a) $(3+4)\cdot5$; (b) $3+4\cdot5$; (c) $(8-2)-(5-1)$. Then compute $7\;2\;3\;\times\;-$.
 >>> soluzione
 **(a)** $3\;4\;+\;5\;\times$. **(b)** $3\;4\;5\;\times\;+$. **(c)** $8\;2\;-\;5\;1\;-\;-$.
@@ -182,7 +182,7 @@ Write in reverse Polish notation: (a) $(3+4)\cdot5$; (b) $3+4\cdot5$; (c) $(8-2)
 **The computation.** $2\cdot3=6$ takes the place of the two on top; then $7-6=1$.
 :::
 
-::: esercizio The height of the stack [base]
+::: esercizio Computation of the stack height [base]
 With $h(a\circ b)=\max(h(a),1+h(b))$ and $h=1$ for the leaves, compute the height of: (a) $a-b$; (b) $a\cdot b+c\cdot d$; (c) $a\cdot(b+c\cdot(d+e))$.
 >>> soluzione
 **(a)** $\max(1,2)=2$. **(b)** The two products have $2$: $\max(2,1+2)=3$.
@@ -190,7 +190,7 @@ With $h(a\circ b)=\max(h(a),1+h(b))$ and $h=1$ for the leaves, compute the heigh
 **(c)** From inside: $d+e$ gives $2$; $c\cdot(\dots)$ gives $3$; $b+\dots$ gives $4$; $a\cdot\dots$ gives $5$. Every letter waits for the next one.
 :::
 
-::: esercizio Counting the instructions of a loop [medio]
+::: esercizio Number of instructions executed by a loop [medio]
 The loop of the laboratory adds the squares from $1$ to $n$. The instructions are: $4$ for the first two lines, $4$ for the condition with its jump, $6$ for `s = s + i * i`, $4$ for `i = i + 1`, $1$ to go back. How many are executed as a function of $n$? Check with $n=4$.
 >>> soluzione
 **The count.** The condition is checked $n+1$ times, the body and the return $n$ times: $4+4(n+1)+(6+4+1)\,n=8+15n$.
@@ -198,7 +198,7 @@ The loop of the laboratory adds the squares from $1$ to $n$. The instructions ar
 **With $n=4$.** $8+60=68$, as in the laboratory. The instructions **written** are $19$ whatever $n$ is.
 :::
 
-::: esercizio Swapping the children [medio]
+::: esercizio Optimal evaluation order [medio]
 For $a\circ b$ with $\circ$ a sum or a product we can compute first $b$ and then $a$. (a) By which rule is the order chosen to keep the stack low? (b) By how much does the height of $a+(b+(c+d))$ fall? (c) When would the swap change the meaning, even with addition?
 >>> soluzione
 **(a)** First the child that wants more room. If $h(a)\ne h(b)$, the height becomes $\max(h(a),h(b))$; if they are equal it is $h(a)+1$.
@@ -208,7 +208,7 @@ For $a\circ b$ with $\circ$ a sum or a product we can compute first $b$ and then
 **(c)** If the children are function calls with effects: `read() + read()` takes two lines from a file, and who goes first matters. We need to know that they are [pure](unit:oggetti-e-funzioni-3).
 :::
 
-::: esercizio Stopping halfway [avanzato]
+::: esercizio Short-circuit evaluation [avanzato]
 `a and b` must compute `b` only if `a` is true. (a) Translate it with the six kinds of instruction, using jumps. (b) Prove that it leaves a single value on the stack, in every case. (c) Why would the law above, which always computes both children, be wrong for `n != 0 and s / n > 2`?
 >>> soluzione
 **(a)** $C(a)$; `if false jump to` F; $C(b)$; `jump to` E; F: `put false`; E: what follows.
@@ -220,21 +220,21 @@ For $a\circ b$ with $\circ$ a sum or a product we can compute first $b$ and then
 
 ## Did you get it? {#domande}
 
-::: domanda Why positions are enough
+::: domanda Information contained in the order
 In $3\;4\;+\;5\;\times$ the brackets are missing. What replaces them?
 ( ) An agreement between writer and reader, case by case. | The rule is one for all formulas.
 (x) The point at which each sign appears: it acts on the two values just before it. | Every sign finds its arguments on top of the stack.
 ( ) The precedence of $\times$ over $+$. | Here the precedences have vanished: the $+$ acts first.
 :::
 
-::: domanda The right hypothesis for the induction
+::: domanda Strengthened inductive hypothesis
 In the proof, why do we speak of an arbitrary starting stack?
 (x) Because the right child starts with the value of the left one already placed. | If the hypothesis held only for the empty stack, it would be missing there.
 ( ) Because the stack may be full. | The proof assumes that there is enough room.
 ( ) To make the statement more general, without a real reason. | With the less general statement the induction stops.
 :::
 
-::: domanda The jump to fill in
+::: domanda Jump address to be patched
 While a loop is being translated, why does the first jump stay without a destination for a while?
 (x) Because the length of the body is still unknown. | We shall know where it ends after translating it.
 ( ) Because jumps are always written at the end. | The one going back to the start already knows its address.

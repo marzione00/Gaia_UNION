@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Otto lampade e un calendario
+::: problema Durata stimata da dati censurati
 Otto lampade dello stesso tipo vengono accese insieme. La prova dura dieci mesi. Sei si guastano, dopo $1{,}2$, $2{,}5$, $3{,}1$, $4{,}7$, $6{,}0$ e $8{,}5$ mesi. Le altre due, alla fine, sono ancora accese. Quanto dura in media una lampada di questo tipo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Lo stesso risultato, quattro volte più dati
+::: previsione Precisione e quantità di dati
 Con $7$ successi su $10$ la stima è $0{,}7$. Con $28$ su $40$ è ancora $0{,}7$. Che cosa cambia nella curva di $\ln L$?
 ( ) Niente: la stima è la stessa.
 ( ) La cima si sposta un po' verso $0{,}5$.
@@ -82,7 +82,7 @@ Per $n$ grande, sotto condizioni che le leggi della tabella soddisfano, la stima
 - È **efficiente**: nessuno stimatore centrato ha varianza minore di $\tfrac1{I(\theta)}$, come si vedrà nella prossima lezione.
 - **Segue i cambi di variabile**: la stima di $g(\theta)$ è $g(\hat\theta)$. Se una lampada dura in media $7{,}7$ mesi, il tasso di guasto stimato è $\tfrac1{7{,}7}$ al mese.
 
-::: approfondimento Gli aerei che mancavano
+::: approfondimento Abraham Wald e la selezione dei sopravvissuti
 Nel $1943$ Abraham Wald, matematico fuggito dall'Austria, lavorava a New York in un gruppo di statistici al servizio delle forze armate americane e affrontò un problema di dati incompleti. Si conoscevano i fori di proiettile sugli aerei rientrati, e nulla di quelli abbattuti. Wald scrisse la probabilità di tutto ciò che si vedeva, aerei mancanti compresi, e ne ricavò quanto era pericoloso un colpo in ogni zona. Le parti con pochi fori sugli aerei tornati erano le più vulnerabili: chi veniva colpito lì di solito non tornava. Il ragionamento è quello delle lampade ancora accese. Ciò che manca dai dati ha una probabilità, e quella probabilità entra nel conto.
 :::
 
@@ -98,7 +98,7 @@ Nel $1943$ Abraham Wald, matematico fuggito dall'Austria, lavorava a New York in
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le lampade, con carta e penna
+::: esempio Stima di massima verosimiglianza di una durata
 Con durate esponenziali di media $\theta$, una lampada guasta al tempo $t$ contribuisce con la densità $\tfrac1\theta e^{-t/\theta}$, una ancora accesa al tempo $t$ con la probabilità $e^{-t/\theta}$ di durare di più. Trovare la stima e il suo errore.
 
 **La curva.** Con $d$ guasti e tempo totale $T$ di accensione, $\ell(\theta)=-d\ln\theta-\tfrac T\theta$.
@@ -108,7 +108,7 @@ Con durate esponenziali di media $\theta$, una lampada guasta al tempo $t$ contr
 **L'errore.** $\tfrac{\hat\theta}{\sqrt d}\approx 3{,}1$ mesi. Contano i guasti visti, sei, e il numero di lampade entra soltanto attraverso il tempo totale.
 :::
 
-::: esempio Due modi di dare una fascia
+::: esempio Intervallo di Wald e intervallo di verosimiglianza
 Per le lampade confrontare $\hat\theta\pm 1{,}96\cdot\text{errore}$ con la fascia della soglia $1{,}92$.
 
 **La prima.** $7{,}67\pm 6{,}13$: da $1{,}5$ a $13{,}8$ mesi.
@@ -148,21 +148,21 @@ La media delle pagine viste esagera il tasso di errore, perché le pagine pulite
 
 ## Gli errori tipici {#errori}
 
-::: errore Buttare i dati incompleti
+::: errore Dati censurati scartati
 Le lampade ancora accese, i pazienti ancora vivi, i clienti ancora abbonati sono informazione. Toglierli accorcia ogni durata stimata.
 :::
 
-::: errore Dare la cima senza la larghezza
+::: errore Stima senza incertezza
 «La durata media è $7{,}67$ mesi» promette una precisione che sei guasti non hanno. Accanto alla stima va l'errore, o meglio la fascia dei valori credibili.
 :::
 
-::: errore Fidarsi del modello perché il calcolo è riuscito
+::: errore Modello accettato senza verifica
 La cima esiste anche quando il modello è sbagliato: è il meno peggiore fra i valori di quel modello. Lampade che invecchiano hanno durate lontane dall'esponenziale, e la formula darebbe comunque un numero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Messaggi all'ora [base]
+::: esercizio Stima della media di Poisson [base]
 In nove ore arrivano in tutto $36$ messaggi, con conteggi di Poisson. Stima il tasso orario e il suo errore standard.
 >>> soluzione
 **La stima.** $\hat\lambda=\bar x=4$.
@@ -170,7 +170,7 @@ In nove ore arrivano in tutto $36$ messaggi, con conteggi di Poisson. Stima il t
 **L'errore.** $\sqrt{\tfrac{\hat\lambda}n}=\sqrt{\tfrac49}\approx 0{,}67$ messaggi all'ora.
 :::
 
-::: esercizio Batterie sotto prova [base]
+::: esercizio Durata di batterie con prova interrotta [base]
 Venti batterie lavorano per $100$ ore ciascuna, o fino al guasto. Quattro si guastano, dopo $30,50,70,90$ ore. Con durate esponenziali, stima la durata media.
 >>> soluzione
 **Il tempo totale.** $240+16\cdot 100=1840$ ore.
@@ -178,7 +178,7 @@ Venti batterie lavorano per $100$ ore ciascuna, o fino al guasto. Quattro si gua
 **La stima.** $\tfrac{1840}4=460$ ore, con errore $\tfrac{460}{\sqrt4}=230$. La media dei soli guasti, $60$, sarebbe sbagliata di quasi otto volte.
 :::
 
-::: esercizio Cambiare variabile [medio]
+::: esercizio Invarianza della stima di massima verosimiglianza [medio]
 Per le lampade del problema stima la probabilità che una duri più di un anno. Perché basta sostituire $\hat\theta$?
 >>> soluzione
 **La formula.** Per una durata esponenziale $P(T>12)=e^{-12/\theta}$.
@@ -188,7 +188,7 @@ Per le lampade del problema stima la probabilità che una duri più di un anno. 
 **Il motivo.** Ogni valore di $\theta$ corrisponde a un solo valore di $q=e^{-12/\theta}$ con la stessa verosimiglianza. La cima si trova quindi nel punto corrispondente. Anche la fascia si trasporta: da $e^{-12/3{,}78}\approx 0{,}04$ a $e^{-12/19{,}3}\approx 0{,}54$.
 :::
 
-::: esercizio Dove una moneta insegna di più [medio]
+::: esercizio Informazione di Fisher di una proporzione [medio]
 L'informazione di $n$ lanci è $\tfrac n{p(1-p)}$. Per quale $p$ è minima? Quanti lanci servono per un errore di $0{,}01$ con $p=\tfrac12$ e con $p=0{,}02$? Che cosa resta scomodo nel secondo caso?
 >>> soluzione
 **Il minimo.** $p(1-p)$ è massimo in $\tfrac12$, dove l'informazione vale $4n$.
@@ -198,7 +198,7 @@ L'informazione di $n$ lanci è $\tfrac n{p(1-p)}$. Per quale $p$ è minima? Quan
 **Lo scomodo.** Con $p=0{,}02$ un errore di $0{,}01$ è metà del valore da stimare. Per le quote piccole conta l'errore relativo, $\sqrt{\tfrac{1-p}{np}}$, che dipende dal numero di successi attesi $np$.
 :::
 
-::: esercizio Due parametri insieme [avanzato]
+::: esercizio Stima congiunta di media e varianza [avanzato]
 Per $n$ dati normali con $\mu$ e $\sigma^2$ ignoti trova le stime di massima verosimiglianza. La stima di $\sigma^2$ è centrata?
 >>> soluzione
 **La curva.** $\ell=-\tfrac n2\ln\sigma^2-\tfrac1{2\sigma^2}\sum_i(x_i-\mu)^2$, a meno di una costante.
@@ -212,21 +212,21 @@ Per $n$ dati normali con $\mu$ e $\sigma^2$ ignoti trova le stime di massima ver
 
 ## Hai capito? {#domande}
 
-::: domanda Una prova più lunga
+::: domanda Precisione e numero di guasti
 Nella prova delle lampade l'errore relativo è $\tfrac1{\sqrt d}$, con $d$ guasti. Che cosa lo riduce?
 ( ) Fermare la prova al primo guasto. | Con un guasto solo l'errore relativo è del cento per cento.
 ( ) Misurare i tempi al secondo. | La precisione dell'orologio è già ben oltre quella che i sei guasti permettono.
 (x) Più lampade, oppure una prova più lunga: entrambe producono più guasti. | Conta quanti guasti si vedono in tutto, comunque si ottengano.
 :::
 
-::: domanda Una cima piatta
+::: domanda Verosimiglianza piatta
 La curva $\ell(\theta)$ è quasi orizzontale fra $2$ e $9$, con il massimo in $5$. Che cosa scrivi nel rapporto?
 ( ) $\theta=5$. | Nasconde che quasi ogni valore fra $2$ e $9$ spiega i dati altrettanto bene.
 (x) Una stima di $5$, con valori credibili da circa $2$ a $9$. | Posizione e larghezza della cima insieme.
 ( ) Che il metodo ha fallito. | Il metodo ha funzionato: ha mostrato che i dati sono poco informativi.
 :::
 
-::: domanda La stima di una radice
+::: domanda Stima di una funzione del parametro
 La stima di massima verosimiglianza di un'area è $\hat A=49$ metri quadri. Quale è quella del lato del quadrato?
 ( ) Un po' meno di $7$, per via della distorsione. | La distorsione può esserci, e la definizione di massimo resta quella: $7$.
 ( ) Serve rifare il calcolo con i dati grezzi. | Darebbe di nuovo $7$, perché le due curve hanno la stessa altezza nei punti corrispondenti.

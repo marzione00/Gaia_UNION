@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un segreto ben tenuto
+::: problema Stato di una parte di coppia intrecciata
 Ada e Bruno hanno due qubit nello stato $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Dello stato si sa tutto: è scritto qui, senza monete né sorgenti difettose. Ada ha soltanto il suo qubit. Quale stato ha?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la coppia è $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$. Bruno sceglie una direzione e misura: le due frecce sono gli stati che restano ad Ada, uno per ogni risposta. Il punto verde è ciò che Ada ha finché Bruno tace.
 
-::: previsione Bruno cambia strumento
+::: previsione Scelta dello strumento remoto
 Con il legame al massimo, Bruno passa dalla direzione $0°$ alla direzione $90°$. Come cambia la quota di $0$ che legge Ada?
 ( ) Passa dal $100\%$ al $50\%$.
 ( ) Dipende da che cosa ha letto Bruno, e quindi cambia ogni volta.
@@ -100,7 +100,7 @@ Con le monete ordinarie accade il contrario: chi sa tutto della coppia sa tutto 
 4. Ricava il punto, la lunghezza $\ell$ e i pesi $\tfrac{1\pm\ell}2$.
 :::
 
-::: approfondimento Metà di venti qubit
+::: approfondimento Stati ridotti di un sistema casuale
 Prendi venti qubit in uno stato puro scelto a caso e guardane dieci. Quanto sono ignoti? Al massimo dieci bit. Don Page calcolò nel $1993$ la media: circa $9{,}28$ bit, cioè il massimo meno $0{,}72$. Più il sistema è grande, più ogni sua metà somiglia al puro caso, anche se l'intero è uno stato preciso. È uno dei modi in cui si spiega perché un pezzo di materia isolato appaia caldo e disordinato a chi ne osserva una parte.
 :::
 
@@ -116,7 +116,7 @@ Prendi venti qubit in uno stato puro scelto a caso e guardane dieci. Quanto sono
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una coppia sbilanciata
+::: esempio Stato ridotto di una coppia sbilanciata
 La coppia è $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Trova $\rho_A$ e l'entropia. Poi Bruno misura lungo $\ket+,\ket-$: che cosa riceve Ada?
 
 **La metà.** Righe $(\tfrac{\sqrt3}2,0)$ e $(0,\tfrac12)$: $\rho_A=\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$, entropia $0{,}81$ bit.
@@ -126,7 +126,7 @@ La coppia è $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Trova $\rho_A$ e l'entr
 **La lettura.** Sono i due stati a $\pm60°$, che alla pari danno $z=\tfrac12$: di nuovo $\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$. Sono le due ricette della lezione precedente, e Bruno sceglie quale usare.
 :::
 
-::: esempio Tre termini
+::: esempio Stato ridotto con tre termini
 $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Trova $\rho_A$, la lunghezza e il legame.
 
 **La matrice.** Righe $\tfrac1{\sqrt3}(1,1)$ e $\tfrac1{\sqrt3}(1,0)$: $\rho_A=\tfrac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
@@ -136,7 +136,7 @@ $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Trova $\rho_A$, la lunghe
 **Il legame.** $C=2\bigl|0-\tfrac13\bigr|=\tfrac23$, e $\tfrac59+\tfrac49=1$. L'entropia è $0{,}55$ bit.
 :::
 
-::: esempio Uno scarto dimenticato
+::: esempio Perdita di coerenza da un residuo di calcolo
 Un circuito porta $\ket+$ in $\tfrac{\ket0\ket{s_0}+\ket1\ket{s_1}}{\sqrt2}$, dove $s$ è un qubit di servizio che nessuno guarda più, e $\braket{s_0}{s_1}=\tfrac12$. Che cosa resta del qubit principale?
 
 **La matrice.** Diagonale $\tfrac12,\tfrac12$, e fuori $\tfrac12\braket{s_1}{s_0}=\tfrac14$.
@@ -191,21 +191,21 @@ Le quote delle due risposte cambiano con la direzione di Bruno. La media resta, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare l'intreccio per telefonare
+::: errore Segnalazione tramite intreccio
 «Bruno misura e all'istante lo stato di Ada diventa $\ket0$ oppure $\ket1$.» Vero per chi conosce la risposta di Bruno. Ada, che la ignora, ha la stessa matrice densità di prima, e nessuna misura le dice che è successo qualcosa.
 :::
 
-::: errore Assegnare un vettore a ogni qubit
+::: errore Vettore di stato attribuito a un singolo qubit
 In un registro intrecciato la domanda «in quale $\ket\psi$ è il qubit $3$?» ha risposta soltanto se quel qubit è separato da tutti gli altri. Negli altri casi la risposta è una matrice densità.
 :::
 
-::: errore Ricostruire l'intero dalle parti
+::: errore Ricostruzione dell'intero dalle parti
 $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ e $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$ hanno le stesse due metà, entrambe $\tfrac12I$, e sono stati perpendicolari. Le matrici ridotte dicono tutto delle parti e tacciono sul confronto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Righe e righe [base]
+::: esercizio Traccia parziale di uno stato assegnato [base]
 $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, nell'ordine $00,01,10,11$. Trova $\rho_A$.
 >>> soluzione
 **Le righe.** $\tfrac1{\sqrt{10}}(2,1)$ e $\tfrac1{\sqrt{10}}(1,2)$.
@@ -213,7 +213,7 @@ $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, nell'ordine $00,01,10,11$. Trova $\rho_A
 **La matrice.** Diagonale $\tfrac5{10},\tfrac5{10}$, fuori $\tfrac{2+2}{10}$: $\rho_A=\begin{pmatrix}0{,}5&0{,}4\\0{,}4&0{,}5\end{pmatrix}$.
 :::
 
-::: esercizio Che cosa legge Ada [base]
+::: esercizio Probabilità locali lungo due assi [base]
 Per lo stato dell'esercizio precedente, con quale probabilità Ada legge $\ket+$? Quanto vale il legame?
 >>> soluzione
 **La lettura.** $x=0{,}8$: $\tfrac{1{,}8}2=0{,}9$.
@@ -221,7 +221,7 @@ Per lo stato dell'esercizio precedente, con quale probabilità Ada legge $\ket+$
 **Il legame.** $z=0$ e $\ell=0{,}8$, quindi $C=\sqrt{1-0{,}64}=0{,}6$. Con il determinante: $2\cdot\tfrac{4-1}{10}=0{,}6$.
 :::
 
-::: esercizio Purificare una moneta [medio]
+::: esercizio Purificazione di una miscela [medio]
 Una sorgente manda $\ket0$ nel $90\%$ dei casi e $\ket1$ negli altri. Scrivi una coppia in uno stato puro di cui il suo qubit sia una metà. Quanto è legata?
 >>> soluzione
 **La coppia.** $\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$: le righe sono perpendicolari, e la diagonale è $0{,}9;0{,}1$.
@@ -231,7 +231,7 @@ Una sorgente manda $\ket0$ nel $90\%$ dei casi e $\ket1$ negli altri. Scrivi una
 **Altre risposte.** Girando il secondo qubit con una porta qualunque si ottengono altre purificazioni, tutte con la stessa metà.
 :::
 
-::: esercizio Tre qubit [medio]
+::: esercizio Perdita di un qubit di uno stato GHZ [medio]
 Nello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ si perde il qubit di destra. Quale matrice densità resta agli altri due? È uno stato intrecciato?
 >>> soluzione
 **La somma.** Il qubit perso valeva $0$ con $\ket{00}$ davanti, o $1$ con $\ket{11}$: $\rho=\tfrac12\ket{00}\bra{00}+\tfrac12\ket{11}\bra{11}$.
@@ -239,7 +239,7 @@ Nello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ si perde il qubit di destra. Q
 **L'intreccio.** È svanito. Una moneta e due copie del suo risultato danno la stessa matrice: i due qubit sono concordi, come due fotocopie.
 :::
 
-::: esercizio Il punto sta fermo [avanzato]
+::: esercizio Invarianza dello stato ridotto [avanzato]
 Bruno misura la sua metà di $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$ lungo una direzione a $\beta$ gradi dalla verticale. Trova le quote delle due risposte e gli stati di Ada, e verifica che la media è $(0,\cos\theta)$ nel piano $x,z$.
 >>> soluzione
 **Gli stati.** La risposta $+$ lascia, senza normalizzare, $\bigl(\cos\tfrac\theta2\cos\tfrac\beta2,\ \sin\tfrac\theta2\sin\tfrac\beta2\bigr)$; la risposta $-$ lascia $\bigl(-\cos\tfrac\theta2\sin\tfrac\beta2,\ \sin\tfrac\theta2\cos\tfrac\beta2\bigr)$.
@@ -251,21 +251,21 @@ Bruno misura la sua metà di $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11
 
 ## Hai capito? {#domande}
 
-::: domanda Sapere tutto e niente
+::: domanda Entropia del tutto e delle parti
 Una coppia di Bell è in uno stato puro. Quanti bit mancano a chi conosce l'intera coppia? E a chi ha soltanto una metà?
 (x) Zero, e uno. | L'intero ha entropia nulla, ogni metà è nel centro della palla.
 ( ) Zero, e zero: chi sa tutto dell'intero sa tutto delle parti. | Vale per gli oggetti ordinari. Qui la notizia sta nel confronto.
 ( ) Due, e uno. | Due bit mancherebbero se le due metà fossero monete indipendenti.
 :::
 
-::: domanda Un segnale da Bruno
+::: domanda Impossibilità di trasmettere con sole coppie
 Bruno vuole mandare un bit ad Ada. Hanno mille coppie di Bell. Per dire «uno» misura tutte le sue metà lungo $z$, per dire «zero» lungo $x$. Funziona?
 ( ) Sì, con un numero di coppie più grande. | La differenza è zero, qualunque sia il numero.
 ( ) Sì: nel primo caso Ada trova $\ket0$ e $\ket1$, nel secondo $\ket+$ e $\ket-$. | Sono due ricette della stessa matrice densità, e nessuna misura le separa.
 (x) No: in entrambi i casi ogni qubit di Ada è a caso. | $\rho_A=\tfrac12I$ resta uguale qualunque cosa faccia Bruno.
 :::
 
-::: domanda Il difetto nascosto
+::: domanda Diagnosi di una perdita di coerenza
 Un qubit che dovrebbe essere in $\ket+$ ha matrice densità $\tfrac12I$. Quale spiegazione è compatibile?
 (x) Si è intrecciato al massimo con qualcosa che non controlliamo. | Metà di una coppia di Bell ha proprio questa matrice.
 ( ) Ha perso un poco di accordo, circa metà. | Metà dell'accordo lascerebbe $\tfrac14$ fuori dalla diagonale.

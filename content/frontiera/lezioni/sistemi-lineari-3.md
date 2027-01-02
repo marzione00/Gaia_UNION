@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un metodo che non chiede fantasia
+::: problema Procedura sistematica di risoluzione
 Con due equazioni si trova a occhio la combinazione che elimina un'incognita. Con dieci equazioni le combinazioni possibili sono troppe, e procedendo a caso si gira in tondo: si elimina $x$ da una parte e ricompare dall'altra. Si può scrivere un elenco di istruzioni che funzioni per ogni sistema e che una macchina possa eseguire?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il moltiplicatore giusto
+::: previsione Scelta del moltiplicatore
 Nel sistema del laboratorio la prima colonna contiene $2$, $4$, $-2$. Quale moltiplicatore $k$ azzera il $4$ con la mossa $R_2\leftarrow R_2+kR_1$?
 ( ) $k=2$
 (x) $k=-2$
@@ -78,7 +78,7 @@ Quanto costa? Per un sistema di $n$ equazioni in $n$ incognite il primo giro toc
 | $1000$ | $6{,}7\cdot 10^{8}$ | meno di un secondo |
 | $100\,000$ | $6{,}7\cdot 10^{14}$ | circa otto giorni |
 
-::: approfondimento I moltiplicatori valgono la pena di essere conservati
+::: approfondimento Fattorizzazione LU
 Durante l'eliminazione si calcolano i moltiplicatori e poi, di solito, si dimenticano. Scrivendoli invece in una matrice $L$, con $1$ sulla diagonale e ciascuno al posto del numero che ha azzerato, si ottiene $A=LU$, dove $U$ è la matrice a gradini. Nell'esempio che apre la prossima sezione $L=\begin{pmatrix}1&0&0\\2&1&0\\-1&2&1\end{pmatrix}$. Se in seguito arriva un nuovo termine noto, bastano due risalite, una con $L$ e una con $U$: circa $2n^2$ operazioni al posto di $\tfrac23n^3$.
 :::
 
@@ -98,7 +98,7 @@ Le colonne sono in numero finito, e per ciascuna le mosse sono al massimo $m$. Q
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un sistema dall'inizio alla fine
+::: esempio Eliminazione completa di un sistema
 Risolvere $2x+y-z=8$, $4x+3y+z=26$, $-2x+y+2z=2$.
 
 **Prima colonna.** Il pivot è $2$. I moltiplicatori sono $4/2=2$ e $-2/2=-1$, quindi $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3+R_1$:
@@ -114,7 +114,7 @@ $$\left(\begin{array}{rrr|r}2&1&-1&8\\0&1&3&10\\0&0&-5&-10\end{array}\right).$$
 **Il controllo.** Si usa il sistema di partenza: $6+4-2=8$, $12+12+2=26$, $-6+4+4=2$.
 :::
 
-::: esempio Una colonna senza pivot
+::: esempio Colonna priva di pivot
 Portare a gradini $\left(\begin{array}{rrr|r}1&2&1&3\\2&4&5&9\\3&6&4&10\end{array}\right)$ e descrivere le soluzioni.
 
 **Prima colonna.** Con i moltiplicatori $2$ e $3$ le righe diventano $(0,0,3\mid 3)$ e $(0,0,1\mid 1)$.
@@ -126,7 +126,7 @@ Portare a gradini $\left(\begin{array}{rrr|r}1&2&1&3\\2&4&5&9\\3&6&4&10\end{arra
 **Le soluzioni.** $z=1$ e $x=3-2y-1=2-2y$. Con $y=t$ sono i punti $(2,0,1)+t(-2,1,0)$.
 :::
 
-::: esempio Quando il pivot è troppo piccolo
+::: esempio Instabilità dovuta a un pivot piccolo
 Risolvere $0{,}0001x+y=1$, $x+y=2$ con una macchina che conserva tre cifre significative a ogni operazione. La soluzione vera è quasi $(1,1)$.
 
 **Con il pivot $0{,}0001$.** Il moltiplicatore è $10\,000$. La seconda riga diventa $(1-10\,000)y=2-10\,000$, che la macchina arrotonda a $-10\,000\,y=-10\,000$: ne viene $y=1$. Risalendo, $0{,}0001x=1-1=0$ e quindi $x=0$, del tutto sbagliato.
@@ -169,21 +169,21 @@ None
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare il termine noto
+::: errore Termine noto trascurato
 La mossa vale per la riga intera. Chi cambia i coefficienti e lascia fermo il numero a destra della barra scrive un'equazione diversa, e il controllo finale fallisce. Conviene scrivere la matrice completa e calcolare da sinistra a destra, un numero alla volta.
 :::
 
-::: errore Dividere per un pivot nullo
+::: errore Pivot nullo
 In $\left(\begin{array}{rr|r}0&2&4\\3&1&5\end{array}\right)$ il primo numero è zero, e il moltiplicatore $3/0$ è privo di senso. Qualcuno ne deduce che il sistema è impossibile. Basta scambiare le righe: $y=2$ e $x=1$.
 :::
 
-::: errore Usare come attrezzo la riga già cambiata
+::: errore Riga già modificata usata come riferimento
 Per azzerare la prima colonna si usa la prima riga, per la seconda colonna la seconda riga. Se si azzera un numero della seconda colonna usando di nuovo la prima riga, nella prima colonna ricompare un numero diverso da zero, e il lavoro fatto va perso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due mosse e una risalita [base]
+::: esercizio Sistema di due equazioni [base]
 Risolvi con l'eliminazione $x+2y=5$, $3x+4y=11$.
 >>> soluzione
 **Il moltiplicatore.** $3/1=3$, quindi $R_2\leftarrow R_2-3R_1$.
@@ -193,7 +193,7 @@ Risolvi con l'eliminazione $x+2y=5$, $3x+4y=11$.
 **All'indietro.** $y=2$ e $x=5-4=1$. Controllo: $3+8=11$.
 :::
 
-::: esercizio Uno scambio necessario [base]
+::: esercizio Sistema che richiede uno scambio di righe [base]
 Risolvi $y+z=5$, $x+y=3$, $x+z=4$.
 >>> soluzione
 **Lo scambio.** La prima riga ha zero nella colonna di $x$. Si scambia con la seconda: $(1,1,0\mid 3)$, $(0,1,1\mid 5)$, $(1,0,1\mid 4)$.
@@ -203,7 +203,7 @@ Risolvi $y+z=5$, $x+y=3$, $x+z=4$.
 **All'indietro.** $z=3$, $y=2$, $x=1$.
 :::
 
-::: esercizio Un sistema con una libertà [medio]
+::: esercizio Sistema con una variabile libera [medio]
 Risolvi $x+y+2z=4$, $2x+3y+3z=10$, $x+2y+z=6$.
 >>> soluzione
 **Prima colonna.** $R_2\leftarrow R_2-2R_1$ dà $(0,1,-1\mid 2)$, $R_3\leftarrow R_3-R_1$ dà $(0,1,-1\mid 2)$.
@@ -213,7 +213,7 @@ Risolvi $x+y+2z=4$, $2x+3y+3z=10$, $x+2y+z=6$.
 **Le soluzioni.** $y=2+t$ e $x=4-(2+t)-2t=2-3t$. In vettori: $(2,2,0)+t(-3,1,1)$.
 :::
 
-::: esercizio Prevedere il tempo [medio]
+::: esercizio Scala cubica del tempo di calcolo [medio]
 Un programma impiega $3$ secondi per risolvere un sistema con $2000$ incognite. Quanto impiegherà, all'incirca, con $6000$? E per risalire dai gradini, quale delle due fasi crescerà di più?
 >>> soluzione
 **Il fattore.** Le incognite si moltiplicano per $3$, le operazioni dell'eliminazione per $3^3=27$.
@@ -223,7 +223,7 @@ Un programma impiega $3$ secondi per risolvere un sistema con $2000$ incognite. 
 **Il confronto.** La sostituzione all'indietro cresce come $n^2$, quindi di un fattore $9$. Per $n$ grande pesa sempre meno: il tempo se ne va quasi tutto nell'eliminazione.
 :::
 
-::: esercizio Molti termini noti, una sola fatica [avanzato]
+::: esercizio Sistemi con la stessa matrice [avanzato]
 Con la matrice $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ si devono risolvere tre sistemi, con termini noti $(1,0)$, $(0,1)$ e $(4,11)$. Come si fa con una sola eliminazione? Che cosa rappresentano le prime due soluzioni affiancate?
 >>> soluzione
 **L'idea.** Le mosse dipendono soltanto dai coefficienti, quindi si scrivono i tre termini noti in tre colonne: $\left(\begin{array}{rr|rrr}1&2&1&0&4\\3&5&0&1&11\end{array}\right)$.
@@ -237,21 +237,21 @@ Con la matrice $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ si devono risolvere tre si
 
 ## Hai capito? {#domande}
 
-::: domanda Il moltiplicatore
+::: domanda Moltiplicatore di un'eliminazione
 Il pivot è $5$ e il numero da azzerare è $-3$. Quale mossa va bene?
 ( ) $R_i\leftarrow R_i-\tfrac35R_r$ | Si otterrebbe $-3-3=-6$: il segno è sbagliato.
 (x) $R_i\leftarrow R_i+\tfrac35R_r$ | Infatti $-3+\tfrac35\cdot 5=0$.
 ( ) $R_i\leftarrow R_i+3R_r$ | Si otterrebbe $-3+15=12$: manca la divisione per il pivot.
 :::
 
-::: domanda Perché scegliere il pivot più grande
+::: domanda Pivoting parziale
 Un programma sceglie nella colonna il numero più grande in valore assoluto. Per quale motivo?
 ( ) Perché le operazioni diventano di meno. | Il numero di operazioni è lo stesso con qualunque pivot diverso da zero.
 ( ) Perché altrimenti la soluzione cambierebbe anche con numeri esatti. | Con frazioni esatte ogni scelta porta alla stessa soluzione.
 (x) Perché i moltiplicatori restano piccoli e gli arrotondamenti crescono meno. | Un moltiplicatore enorme ingrandisce anche gli errori della riga che viene aggiunta.
 :::
 
-::: domanda Il lavoro per colonne
+::: domanda Conservazione degli zeri già ottenuti
 Durante l'eliminazione gli zeri della prima colonna restano zeri anche quando si lavora sulla seconda. Perché?
 (x) Perché la riga usata come attrezzo ha già zero nella prima colonna. | Aggiungere un multiplo di zero lascia lo zero al suo posto.
 ( ) Perché la prima colonna si cancella dal sistema. | La colonna resta, e la sua incognita si ricava alla fine dalla prima riga.

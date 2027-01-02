@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A column of zeros with a single one
+::: problema Vector representation of a register
 A register of six bits contains $010011$. A computer scientist writes it with six digits. Here we shall write it with a column of sixty-four numbers, all zero except one. What can such a wasteful notation be good for?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which digit changes
+::: previsione Action of a gate on one digit
 The digits of $\ket{010011}$ are numbered from the right, starting from zero. The operation $X_4$ flips digit number $4$. Which number does the register contain after $X_4$, if before it contained $19$?
 (x) $3$
 ( ) $17$
@@ -85,7 +85,7 @@ For $n$ digits, $H^{\otimes n}\ket{x}_n=\dfrac1{2^{n/2}}\sum_{y=0}^{2^n-1}(-1)^{
 
 With $x=0$ the first formula gives the **uniform superposition**: $n$ gates $H$ light all $2^n$ drawers with the same amplitude.
 
-::: approfondimento Different texts, different numberings
+::: approfondimento Numbering conventions
 The formula of a state is the same for everyone, the numbering of the digits is not. Mermin counts from the right starting from zero, and so does Qiskit in the labels of the results. Other texts, including that of Nielsen and Chuang, count the qubits from the left starting from one. Translating is easy: Mermin's digit $k$, in a register of $n$, is number $n-k$ in the other system. One trap remains. In Qiskit's drawings wire $0$ is at the top, while here the top holds the digit with the largest index. Before copying a circuit from one source to another it is best to try it on a single basis state, for example $\ket{01}$, and see which digit changes.
 :::
 
@@ -103,7 +103,7 @@ because distributing the tensor product every choice of the digits $y_k$ appears
 
 ## Worked examples {#esempi}
 
-::: esempio Reading a matrix from its effect
+::: esempio Matrix of a controlled gate
 Derive $C_{01}$ and check its matrix.
 
 **Who controls.** Index $0$ is the right-hand digit: when it is $1$ the left-hand one is flipped.
@@ -113,7 +113,7 @@ Derive $C_{01}$ and check its matrix.
 **The matrix.** Column $1$ has its one in row $3$, column $3$ in row $1$, the other two stay on the diagonal: it is the one written above. For every gate the method is the same, column by column.
 :::
 
-::: esempio Swapping two digits with three gates
+::: esempio Swap of two digits with three gates
 Show that $C_{10}C_{01}C_{10}$ swaps the two digits of $\ket{x_1x_0}$.
 
 **The first step.** $C_{10}$: $\ket{x_1}\ket{x_0\oplus x_1}$.
@@ -125,7 +125,7 @@ Show that $C_{10}C_{01}C_{10}$ swaps the two digits of $\ket{x_1x_0}$.
 **The reach.** The calculation was done on ordinary bits, and holds for every superposition: two matrices that agree on a basis agree everywhere.
 :::
 
-::: esempio Who controls whom
+::: esempio Reversal of control and target
 Calculate $(H\otimes H)\,C_{10}\,(H\otimes H)$.
 
 **On the basis.** $(H\otimes H)\ket{x_1x_0}=\tfrac12\sum_{y_1,y_0}(-1)^{x_1y_1+x_0y_0}\ket{y_1y_0}$. The gate sends $\ket{y_1y_0}$ to $\ket{y_1,\;y_0\oplus y_1}$.
@@ -189,21 +189,21 @@ F(2) = H: True
 
 ## Common mistakes {#errori}
 
-::: errore Numbering from the left out of habit
+::: errore Numbering from the left
 In $\ket{011}$ digit $0$ is the last, and equals $1$; digit $2$ is the first, and equals $0$. Applying $X_0$ gives $\ket{010}$.
 :::
 
-::: errore Confusing $\ket{x}_n$ with the number $x$
+::: errore Number mistaken for the state of a register
 $\ket3_2=\ket{11}$ and $\ket3_4=\ket{0011}$ are columns of different length, $4$ and $16$. And $\ket1+\ket2$ differs from $\ket3$: the names of the states are added as vectors.
 :::
 
-::: errore Copying a state with the controlled gate
+::: errore Controlled gate used as a copier
 $C_{10}$ turns $\ket{x}\ket0$ into $\ket{x}\ket{x}$ for $x=0,1$, and looks like a photocopier. On $\tfrac1{\sqrt2}(\ket0+\ket1)\ket0$ it gives $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$, an entangled state, while two copies would be $\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the number to the digits [base]
+::: esercizio Binary writing and $X$ gates [base]
 Write $\ket{13}_5$ in binary digits. What do $X_0$, $X_3$ and $C_{20}$ give?
 >>> soluzione
 **The digits.** $13=8+4+1$: $\ket{01101}$.
@@ -213,7 +213,7 @@ Write $\ket{13}_5$ in binary digits. What do $X_0$, $X_3$ and $C_{20}$ give?
 **The controlled one.** Digit $2$ is $1$, so digit $0$ is flipped: $\ket{01100}=\ket{12}$.
 :::
 
-::: esercizio Where the factor goes [base]
+::: esercizio Position of the factor in the tensor product [base]
 Write $H_0$, $H_1$ and $H_2$ on three digits as tensor products, and calculate $H_1\ket{000}$.
 >>> soluzione
 **The factors.** $I\otimes I\otimes H$, $I\otimes H\otimes I$, $H\otimes I\otimes I$.
@@ -221,7 +221,7 @@ Write $H_0$, $H_1$ and $H_2$ on three digits as tensor products, and calculate $
 **The calculation.** The central digit is involved: $\tfrac1{\sqrt2}(\ket{000}+\ket{010})=\tfrac1{\sqrt2}(\ket0_3+\ket2_3)$.
 :::
 
-::: esercizio The Hadamard formula [medio]
+::: esercizio Hadamard transform on two digits [medio]
 Calculate $H^{\otimes 2}\ket3_2$ with the formula and verify it with the tensor product.
 >>> soluzione
 **The formula.** $x=11$: $x\cdot y=y_1\oplus y_0$. The signs for $y=00,01,10,11$ are $+,-,-,+$.
@@ -231,7 +231,7 @@ Calculate $H^{\otimes 2}\ket3_2$ with the formula and verify it with the tensor 
 **The verification.** $\tfrac1{\sqrt2}(1,-1)\otimes\tfrac1{\sqrt2}(1,-1)=\tfrac12(1,-1,-1,1)$.
 :::
 
-::: esercizio Fourier of order four [medio]
+::: esercizio Fourier matrix of order four [medio]
 Write $F$ for $N=4$ and calculate $F$ applied to $\tfrac1{\sqrt2}(1,0,1,0)$. What does the result reveal?
 >>> soluzione
 **The matrix.** With $e^{2\pi i/4}=i$: $F=\tfrac12\begin{pmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{pmatrix}$.
@@ -241,7 +241,7 @@ Write $F$ for $N=4$ and calculate $F$ applied to $\tfrac1{\sqrt2}(1,0,1,0)$. Wha
 **The reading.** A signal that repeats every $2$ steps out of $4$ has non-zero amplitudes only at the multiples of $\tfrac42=2$. Finding a hidden period with this matrix is the heart of Shor's algorithm.
 :::
 
-::: esercizio No machine can copy [avanzato]
+::: esercizio Proof of the no-cloning theorem [avanzato]
 Suppose a unitary matrix $U$ copies two different states: $U(\ket{\psi}\ket0)=\ket{\psi}\ket{\psi}$ and $U(\ket{\varphi}\ket0)=\ket{\varphi}\ket{\varphi}$. Show that then $\ket\psi$ and $\ket\varphi$ are orthogonal, or equal up to a phase.
 >>> soluzione
 **Preserving the product.** Unitary matrices preserve the Hermitian product. Before: $\langle\psi|\varphi\rangle\langle0|0\rangle=\langle\psi|\varphi\rangle$. After: $\langle\psi|\varphi\rangle^2$.
@@ -255,21 +255,21 @@ Suppose a unitary matrix $U$ copies two different states: $U(\ket{\psi}\ket0)=\k
 
 ## Did you get it? {#domande}
 
-::: domanda The right index
+::: domanda Tensor product for a given index
 In a register of four digits, which tensor product represents $X_1$?
 ( ) $X\otimes I\otimes I\otimes I$ | It has three identities on the right: it is $X_3$.
 ( ) $I\otimes X\otimes I\otimes I$ | Two identities on the right: it is $X_2$. Counting from the left and from zero we fall into this mistake.
 (x) $I\otimes I\otimes X\otimes I$ | One identity to the right of $X$: the digit worth $2^1$.
 :::
 
-::: domanda Three targets
+::: domanda Action of $C_{20}$ on a configuration
 The state $\ket{110}$ goes through $C_{20}$. What does it become?
 (x) $\ket{111}$ | Digit $2$, the first from the left, is $1$: digit $0$, the last, is flipped.
 ( ) $\ket{010}$ | That would be the effect of a gate with target digit $2$.
 ( ) $\ket{110}$ | The control is on, so the gate acts.
 :::
 
-::: domanda What qubits have in addition
+::: domanda Operations exclusive to qubits
 Which operation on a register is possible with qubits and impossible with ordinary bits?
 ( ) Swapping two digits. | It is a permutation of the basis states, available in both cases.
 (x) An operation that, repeated twice, gives $X$. | We need a matrix $V$ with $V^2=X$. Unitary ones exist, with complex elements; no permutation of the two states has the swap as its square.

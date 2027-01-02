@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una scatola con il minor cartone ¦ A box with the least cardboard
+::: problema Scatola di superficie minima ¦ Box of minimum surface
 Serve una scatola senza coperchio che contenga $32$ litri. Lunghezza, larghezza e altezza si possono scegliere liberamente, e il volume ne lega una alle altre due. Quale forma usa meno cartone? Con una variabile si annullerebbe la derivata. Con due la superficie da minimizzare è un paesaggio, e bisogna trovarne il punto più basso.
 @ We need a box without a lid holding $32$ litres. Length, width and height can be chosen freely, and the volume ties one to the other two. Which shape uses the least cardboard? With one variable we would set the derivative to zero. With two the surface to be minimised is a landscape, and we must find its lowest point.
 :::
@@ -29,7 +29,7 @@ L'analogia della goccia ha due limiti.
 @ A drop stops in the first hollow. So does the algorithm, and the hollow found may be much higher than the deepest one.
 
 # esperimento
-::: previsione Allungare il passo ¦ Lengthening the step
+::: previsione Passo eccessivo nella discesa ¦ Excessive step in the descent
 Si scende su $x^2+4y^2$ con passo $\eta=0{,}1$ e ci si avvicina al fondo. Triplicando il passo, $\eta=0{,}3$:
 @ We go down on $x^2+4y^2$ with step $\eta=0.1$ and approach the bottom. Tripling the step, $\eta=0.3$:
 ( ) si arriva tre volte prima
@@ -89,7 +89,7 @@ I candidati a minimo globale sono tre famiglie: i punti critici interni, i punti
 @ | maximum | closed ovals | leaves, in every direction |
 | sella | si incrociano a X | si avvicina, poi scappa di lato |
 @ | saddle | cross like an X | comes closer, then escapes sideways |
-::: approfondimento Perché con mille variabili ci sono quasi solo selle ¦ Why with a thousand variables there are almost only saddles
+::: approfondimento Punti di sella in molte variabili ¦ Saddle points in many variables
 In un punto critico di una funzione di $n$ variabili la superficie può piegarsi in su o in giù in ognuna delle $n$ direzioni principali. Un minimo chiede che si pieghi in su in tutte. Se ogni segno fosse deciso da una moneta, la probabilità sarebbe $\tfrac1{2^n}$: con due variabili una su quattro, con venti una su un milione. Le funzioni vere hanno una struttura e le monete sono un'immagine rozza, ma il messaggio regge. Nelle reti neurali, dove $n$ si conta a milioni, chi temeva di restare intrappolato in minimi scadenti ha scoperto che gli ostacoli più comuni sono selle e lunghi altopiani quasi piatti. La buona notizia è che da una sella si esce: basta un po' di rumore, e i metodi che usano dati scelti a caso ne hanno in abbondanza.
 @ At a critical point of a function of $n$ variables the surface can bend upwards or downwards in each of the $n$ principal directions. A minimum asks it to bend upwards in all of them. If every sign were decided by a coin, the probability would be $\tfrac1{2^n}$: with two variables one in four, with twenty one in a million. Real functions have a structure and coins are a rough image, yet the message holds. In neural networks, where $n$ is counted in millions, those who feared being trapped in poor minima discovered that the most common obstacles are saddles and long, almost flat plateaus. The good news is that one can leave a saddle: a little noise is enough, and methods that use randomly chosen data have plenty of it.
 :::
@@ -101,7 +101,7 @@ In un punto critico di una funzione di $n$ variabili la superficie può piegarsi
 @ **A small step against the gradient goes down.** By differentiability $f(\mathbf x-\eta\nabla f)=f(\mathbf x)-\eta|\nabla f|^2+o(\eta)$. If $\nabla f\neq\mathbf0$, for $\eta$ small enough the term $-\eta|\nabla f|^2$ is in command and the value falls. How small depends on the curvature. $\square$
 
 # esempi
-::: esempio La scatola ¦ The box
+::: esempio Dimensioni ottimali di una scatola ¦ Optimal dimensions of a box
 Volume $32$ dm³, base $x\times y$, altezza $z=\tfrac{32}{xy}$. Il cartone è $S=xy+2xz+2yz$.
 @ Volume $32$ dm³, base $x\times y$, height $z=\tfrac{32}{xy}$. The cardboard is $S=xy+2xz+2yz$.
 **La funzione.** Sostituendo $z$: $S(x,y)=xy+\tfrac{64}y+\tfrac{64}x$.
@@ -113,7 +113,7 @@ Volume $32$ dm³, base $x\times y$, altezza $z=\tfrac{32}{xy}$. Il cartone è $S
 **È un minimo?** Per $x$ o $y$ vicini a zero o molto grandi $S$ esplode, e il punto critico è unico: il valore più basso sta lì.
 @ **Is it a minimum?** For $x$ or $y$ close to zero or very large $S$ blows up, and the critical point is unique: the lowest value is there.
 :::
-::: esempio Il punto che accontenta tutti ¦ The point that satisfies everyone
+::: esempio Minimo della somma delle distanze al quadrato ¦ Minimum of the sum of squared distances
 Dove mettere un magazzino che serve i negozi in $(0,0)$, $(6,0)$, $(0,9)$, rendendo minima la somma dei quadrati delle distanze?
 @ Where to put a warehouse serving the shops at $(0,0)$, $(6,0)$, $(0,9)$, making the sum of the squares of the distances as small as possible?
 **La funzione.** $f=\sum\big((x-x_i)^2+(y-y_i)^2\big)$.
@@ -150,21 +150,21 @@ Dalle due partenze si arriva allo stesso punto, da cui i negozi si vedono sotto 
 @ From the two starts we reach the same point, from which the shops are seen at angles of $120°$: Torricelli had found it with ruler and compasses.
 
 # errori
-::: errore Fermarsi al gradiente zero ¦ Stopping at zero gradient
+::: errore Punto critico accettato come minimo ¦ Critical point accepted as a minimum
 $\nabla f=\mathbf0$ produce candidati. Per $x^2-y^2$ l'unico candidato è una sella, e un minimo manca del tutto.
 @ $\nabla f=\mathbf0$ produces candidates. For $x^2-y^2$ the only candidate is a saddle, and there is no minimum at all.
 :::
-::: errore Dimenticare il bordo ¦ Forgetting the border
+::: errore Bordo del dominio trascurato ¦ Neglected boundary of the domain
 Su un dominio chiuso il minimo può stare sul bordo, con gradiente diverso da zero. La temperatura più bassa di una stanza è spesso alla finestra.
 @ On a closed domain the minimum can be on the border, with non-zero gradient. The lowest temperature of a room is often at the window.
 :::
-::: errore Dividere e perdere soluzioni ¦ Dividing and losing solutions
+::: errore Soluzioni perse in una divisione ¦ Solutions lost in a division
 In $2xy=0$, $x^2+y^2=1$, semplificare la prima per $x$ fa sparire i punti con $x=0$. Si fattorizza e si trattano i casi uno per uno.
 @ In $2xy=0$, $x^2+y^2=1$, simplifying the first by $x$ makes the points with $x=0$ disappear. We factorise and treat the cases one by one.
 :::
 
 # esercizi
-::: esercizio Trovare i candidati ¦ Finding the candidates [base]
+::: esercizio Ricerca dei punti critici ¦ Search for critical points [base]
 Trova i punti critici di $f=x^2+y^2-4x+6y$ e di $g=x^2+xy+y^2-3x$.
 @ Find the critical points of $f=x^2+y^2-4x+6y$ and of $g=x^2+xy+y^2-3x$.
 >>> soluzione
@@ -174,7 +174,7 @@ Trova i punti critici di $f=x^2+y^2-4x+6y$ e di $g=x^2+xy+y^2-3x$.
 **La seconda.** $2x+y=3$, $x+2y=0$: $x=2$, $y=-1$.
 @ **The second.** $2x+y=3$, $x+2y=0$: $x=2$, $y=-1$.
 :::
-::: esercizio Un passo di discesa ¦ One step of descent [base]
+::: esercizio Passi di discesa del gradiente ¦ Gradient descent steps [base]
 Per $f=x^2+4y^2$ parti da $(2,1)$ e fai due passi con $\eta=0{,}1$. Quanto vale $f$ ogni volta?
 @ For $f=x^2+4y^2$ start from $(2,1)$ and take two steps with $\eta=0.1$. What is $f$ each time?
 >>> soluzione
@@ -187,7 +187,7 @@ Per $f=x^2+4y^2$ parti da $(2,1)$ e fai due passi con $\eta=0{,}1$. Quanto vale 
 **Il secondo.** $(1{,}28;\,0{,}04)$, $f=1{,}64$. La direzione ripida si è già esaurita, quella dolce avanza piano.
 @ **The second.** $(1.28;\,0.04)$, $f=1.64$. The steep direction is already exhausted, the gentle one advances slowly.
 :::
-::: esercizio Due prodotti in concorrenza ¦ Two competing products [medio]
+::: esercizio Prezzi ottimali di due prodotti ¦ Optimal prices of two products [medio]
 Un'azienda vende due prodotti ai prezzi $p$ e $q$, con vendite $40-2p+q$ e $30+p-2q$. Quali prezzi rendono massimo il ricavo?
 @ A company sells two products at prices $p$ and $q$, with sales $40-2p+q$ and $30+p-2q$. Which prices make the revenue largest?
 >>> soluzione
@@ -200,7 +200,7 @@ Un'azienda vende due prodotti ai prezzi $p$ e $q$, con vendite $40-2p+q$ e $30+p
 **Il massimo.** I termini quadratici tirano verso il basso in ogni direzione, e $R\approx617$.
 @ **The maximum.** The quadratic terms pull downwards in every direction, and $R\approx617$.
 :::
-::: esercizio Candidati a coppie ¦ Candidates in pairs [medio]
+::: esercizio Punti critici di un polinomio separabile ¦ Critical points of a separable polynomial [medio]
 Trova i punti critici di $f=x^3-3x+y^3-12y$. Senza altri strumenti, quale può essere un minimo?
 @ Find the critical points of $f=x^3-3x+y^3-12y$. Without other tools, which can be a minimum?
 >>> soluzione
@@ -213,7 +213,7 @@ Trova i punti critici di $f=x^3-3x+y^3-12y$. Senza altri strumenti, quale può e
 **La risposta.** Minimo locale in $(1,2)$, massimo locale in $(-1,-2)$, due selle negli altri. Un minimo globale manca: per $x\to-\infty$ $f$ scende senza fine.
 @ **The answer.** Local minimum at $(1,2)$, local maximum at $(-1,-2)$, two saddles at the others. There is no global minimum: for $x\to-\infty$ $f$ goes down without end.
 :::
-::: esercizio Un solo candidato, e il massimo altrove ¦ A single candidate, and the maximum elsewhere [avanzato]
+::: esercizio Massimo locale unico e non globale ¦ Unique local maximum that is not global [avanzato]
 Mostra che $f=3xe^y-x^3-e^{3y}$ ha un solo punto critico, che è un massimo locale, e che $f$ è illimitata verso l'alto. Con una variabile potrebbe succedere?
 @ Show that $f=3xe^y-x^3-e^{3y}$ has a single critical point, which is a local maximum, and that $f$ is unbounded above. Could this happen with one variable?
 >>> soluzione
@@ -228,7 +228,7 @@ Mostra che $f=3xe^y-x^3-e^{3y}$ ha un solo punto critico, che è un massimo loca
 :::
 
 # domande
-::: domanda Che cosa dice il gradiente nullo ¦ What a zero gradient says
+::: domanda Conclusioni da un gradiente nullo ¦ Conclusions from a zero gradient
 In $P$ si ha $\nabla f=\mathbf0$. Si può affermare che:
 @ At $P$ we have $\nabla f=\mathbf0$. We can state that:
 ( ) $P$ è un minimo o un massimo. | Potrebbe essere una sella.
@@ -238,7 +238,7 @@ In $P$ si ha $\nabla f=\mathbf0$. Si può affermare che:
 ( ) $f$ è costante attorno a $P$. | È costante soltanto al primo ordine.
 @ $f$ is constant around $P$. | It is constant only at first order.
 :::
-::: domanda La discesa che oscilla ¦ The descent that oscillates
+::: domanda Oscillazioni durante la discesa ¦ Oscillations during the descent
 Durante una discesa il valore di $f$ sale e scende da un passo all'altro, e in media cresce. Che cosa provare?
 @ During a descent the value of $f$ goes up and down from one step to the next, and on average grows. What should we try?
 (x) Ridurre $\eta$. | I passi scavalcano la valle: più corti, scendono.
@@ -248,7 +248,7 @@ Durante una discesa il valore di $f$ sale e scende da un passo all'altro, e in m
 ( ) Partire da un altro punto. | In questa conca il problema si ripeterebbe ovunque.
 @ Starting from another point. | In this bowl the problem would recur everywhere.
 :::
-::: domanda Dove cercare il minimo globale ¦ Where to look for the global minimum
+::: domanda Candidati al minimo globale ¦ Candidates for the global minimum
 $f$ è liscia su un disco chiuso. I candidati al minimo globale sono:
 @ $f$ is smooth on a closed disc. The candidates for the global minimum are:
 ( ) I punti critici interni. | Manca il bordo, dove il gradiente può essere diverso da zero.

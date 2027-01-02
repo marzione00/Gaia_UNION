@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un milione di numeri con dieci righe
+::: problema Scansione di un vettore
 Un sensore ha riempito la memoria con un milione di misure, una dopo l'altra. Bisogna sommarle. Un programma con un milione di righe `add` funzionerebbe, e occuperebbe più posto dei dati. I registri sono sedici. Come si visita una lista lunghissima con un programma corto?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante volte
+::: previsione Numero di iterazioni di un ciclo
 Un ciclo parte con `rcx` $=0$. A ogni giro fa il suo lavoro, poi `inc rcx`, poi `cmp rcx, 4`, poi `jl` verso l'inizio, che salta se $rcx<4$. Quante volte si fa il lavoro?
 ( ) $3$
 (x) $4$
@@ -81,7 +81,7 @@ La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori 
 - Un **ciclo** è un'etichetta, un corpo, un confronto e un salto all'indietro. Per rispettare il caso di zero ripetizioni si salta subito al confronto, posto in fondo.
 :::
 
-::: approfondimento Andare a capo di otto in otto
+::: approfondimento Istruzioni vettoriali
 Molti processori hanno registri larghi, di $256$ o $512$ bit, che contengono quattro oppure otto numeri affiancati. Una sola istruzione li somma tutti, ciascuno con il suo compagno. Il ciclo che somma un milione di misure può così avanzare di otto alla volta: i giri diventano centoventicinquemila, e in fondo si sommano gli otto parziali. I compilatori lo fanno da soli quando possono dimostrare che il risultato è lo stesso. Con gli interi l'ordine delle somme è indifferente e la prova è facile. Con i numeri in virgola mobile cambiare l'ordine cambia le ultime cifre, e il compilatore chiede il permesso.
 :::
 
@@ -95,7 +95,7 @@ Molti processori hanno registri larghi, di $256$ o $512$ bit, che contengono qua
 
 ## Esempi svolti {#esempi}
 
-::: esempio Contare le «a» di una frase
+::: esempio Conteggio di un carattere in una stringa
 Un testo è una fila di byte che finisce con uno zero, come si usa in C. L'indirizzo sta in `rdi`. Quante volte compare la lettera «a»?
 
 **Leggere un byte.** `movzx ecx, byte ptr [rdi]`: un byte, allungato con zeri.
@@ -127,7 +127,7 @@ nop
 rax = 6
 ```
 
-::: esempio Lo stesso confronto, due risposte
+::: esempio Confronto con segno e senza segno
 In `rdi` c'è $-1$ e in `rsi` c'è $1$. Dopo `cmp rdi, rsi`, saltano `jl` e `jb`?
 
 **Con il segno.** $-1<1$: `jl` salta.
@@ -139,21 +139,21 @@ In `rdi` c'è $-1$ e in `rsi` c'è $1$. Dopo `cmp rdi, rsi`, saltano `jl` e `jb`
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la grandezza degli elementi
+::: errore Dimensione degli elementi omessa
 `[rdi + rcx]` avanza di un byte alla volta. Su numeri di otto byte legge pezzi di due numeri vicini, e il risultato sembra casuale. La scala dev'essere la grandezza dell'elemento.
 :::
 
-::: errore Uno di troppo
+::: errore Errore di uno nell'estremo di un ciclo
 Una lista di $n$ elementi ha i posti da $0$ a $n-1$. Con `jle` al posto di `jl` si legge anche il posto $n$, che appartiene a qualcun altro. In lettura si ottiene un numero sbagliato; in scrittura si rovinano i dati del vicino, ed è la porta da cui sono entrati molti attacchi informatici.
 :::
 
-::: errore Rovinare i segnalatori prima del salto
+::: errore Segnalatori alterati prima del salto
 Fra `cmp` e il salto che lo usa va messa cautela. Quasi tutte le operazioni aritmetiche riscrivono i segnalatori: un `add` in mezzo fa decidere il salto sulla somma. `mov` e `lea` li lasciano come sono.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Calcolare un indirizzo [base]
+::: esercizio Indirizzo di un elemento [base]
 Una lista di interi da $4$ byte comincia all'indirizzo $2000$. A che indirizzo sta l'elemento di posto $15$? Quale operando lo raggiunge, con la base in `rbx` e l'indice in `rsi`?
 >>> soluzione
 **L'indirizzo.** $2000+4\cdot15=2060$.
@@ -161,7 +161,7 @@ Una lista di interi da $4$ byte comincia all'indirizzo $2000$. A che indirizzo s
 **L'operando.** `[rbx + 4*rsi]`, letto in un registro da quattro byte, per esempio `eax`.
 :::
 
-::: esercizio Seguire un ciclo [base]
+::: esercizio Traccia di un ciclo [base]
 Con `rax` $=1$ e `rcx` $=5$ si ripete: `add rax, rax`, `dec rcx`, `jne` all'inizio. Quanto vale `rax` alla fine? Quale segnalatore guarda `jne`, e chi lo ha scritto?
 >>> soluzione
 **Il valore.** Cinque raddoppi: $2^5=32$.
@@ -169,7 +169,7 @@ Con `rax` $=1$ e `rcx` $=5$ si ripete: `add rax, rax`, `dec rcx`, `jne` all'iniz
 **Il segnalatore.** `ZF`, scritto da `dec rcx`: contando all'indietro un `cmp` è superfluo.
 :::
 
-::: esercizio Il valore assoluto [medio]
+::: esercizio Valore assoluto in assembly [medio]
 Scrivi le istruzioni che mettono in `rax` il valore assoluto di `rdi`, con un salto. Poi scrivile senza salti, usando `cmovl`, che copia soltanto se la condizione «minore» è vera.
 >>> soluzione
 **Con un salto.** `mov rax, rdi`, `cmp rax, 0`, `jge fine`, `neg rax`, `fine:`.
@@ -179,7 +179,7 @@ Scrivi le istruzioni che mettono in `rax` il valore assoluto di `rdi`, con un sa
 **Una differenza.** La seconda versione calcola sempre l'opposto, e in cambio risparmia al processore di indovinare la strada. Quanto costi indovinare male lo racconta la quarta lezione.
 :::
 
-::: esercizio Una tabella con due indici [medio]
+::: esercizio Indirizzo in una tabella bidimensionale [medio]
 Una tabella ha $R$ righe e $10$ colonne di interi da $8$ byte, scritta riga dopo riga da `rdi`. L'elemento di riga $i$, in `rsi`, e colonna $j$, in `rdx`, a quale indirizzo sta? Raggiungilo con tre istruzioni.
 >>> soluzione
 **L'indirizzo.** Prima ci sono $i$ righe da $10$ elementi e poi $j$ elementi: $\text{base}+8(10i+j)$.
@@ -189,7 +189,7 @@ Una tabella ha $R$ righe e $10$ colonne di interi da $8$ byte, scritta riga dopo
 **Un'osservazione.** Il numero di righe $R$ è scomparso: per trovare un elemento serve sapere quanto è larga una riga.
 :::
 
-::: esercizio Un invariante per l'algoritmo di Euclide [avanzato]
+::: esercizio Invariante dell'algoritmo di Euclide [avanzato]
 Il programma parte con $a$ in `rax` e $b$ in `rbx`, $a,b>0$. Ripete: `cqo`, `idiv rbx`, `mov rax, rbx`, `mov rbx, rdx`, `cmp rbx, 0`, `jne` all'inizio. Trova un invariante, dimostra che il ciclo termina, e di' che cosa contiene `rax` alla fine.
 >>> soluzione
 **Un giro.** Se $a=qb+r$, la coppia $(a,b)$ diventa $(b,r)$.
@@ -201,21 +201,21 @@ Il programma parte con $a$ in `rax` e $b$ in `rbx`, $a,b>0$. Ripete: `cqo`, `idi
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa tiene `cmp`
+::: domanda Effetti dell'istruzione `cmp`
 Dopo `cmp rax, rbx`, dove si trova la differenza fra i due registri?
 ( ) In `rax`. | È l'effetto di `sub`.
 (x) Da nessuna parte: ne restano soltanto i segnalatori. | Bastano per ogni confronto.
 ( ) In memoria, in cima alla pila. | `cmp` scrive soltanto i segnalatori.
 :::
 
-::: domanda Con le parentesi o senza
+::: domanda Registro e contenuto della memoria
 `rbx` contiene $5000$. Che differenza c'è fra `mov rax, rbx` e `mov rax, [rbx]`?
 ( ) Nessuna, le parentesi servono a chi legge. | Cambiano l'istruzione e i suoi byte.
 (x) La prima mette in `rax` il numero $5000$, la seconda ciò che si trova in memoria all'indirizzo $5000$. | Le parentesi aprono la casa a quel numero civico.
 ( ) La seconda scrive in memoria il valore di `rax`. | Per scrivere la memoria va a sinistra: `mov [rbx], rax`.
 :::
 
-::: domanda Un'età letta male
+::: domanda Salto senza segno su un valore negativo
 Un programma controlla `cmp rdi, 18` e poi `jb` per respingere i minorenni. Qualcuno passa $-5$. Che cosa succede?
 ( ) Viene respinto, perché $-5<18$. | Lo farebbe `jl`, che legge con il segno.
 ( ) Il processore segnala un errore. | Per lui è una fila di bit come le altre.

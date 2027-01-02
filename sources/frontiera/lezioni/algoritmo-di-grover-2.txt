@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quando fermarsi ¦ When to stop
+::: problema Numero ottimale di iterazioni ¦ Optimal number of iterations
 La ricerca di Grover su $64$ casi va fermata dopo $6$ passi: a quel punto la soluzione esce il $99{,}7\%$ delle volte. Dopo $12$ passi esce meno di una volta su mille. Come si calcola il numero giusto, senza simulare lo stato intero, che per $60$ qubit non entrerebbe in nessun calcolatore?
 @ Grover's search on $64$ cases must be stopped after $6$ steps: at that point the solution comes out $99.7\%$ of the time. After $12$ steps it comes out less than once in a thousand. How is the right number computed, without simulating the whole state, which for $60$ qubits would not fit in any computer?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la freccia è lo stato. L'asse orizzontale raccoglie i casi sbagliati, quello verticale le soluzioni. A destra la probabilità di riuscire, passo dopo passo.
 @ In the laboratory the arrow is the state. The horizontal axis collects the wrong cases, the vertical one the solutions. On the right the probability of success, step after step.
-::: previsione Quattro volte le soluzioni ¦ Four times the solutions
+::: previsione Effetto del numero di soluzioni ¦ Effect of the number of solutions
 Con $64$ casi e una soluzione servono $6$ passi. Se le soluzioni diventano quattro, quanti passi servono per arrivare al massimo?
 @ With $64$ cases and one solution $6$ steps are needed. If the solutions become four, how many steps are needed to reach the maximum?
 ( ) Sei: la soluzione da trovare è sempre una.
@@ -83,7 +83,7 @@ La soluzione letta è una delle $M$, scelta a caso. Per averle tutte bisogna rip
 @ **Three special cases.** With $\tfrac MN=\tfrac14$ the angle is $30°$, and one step leads exactly to $90°$: the answer is certain. With $\tfrac MN=\tfrac12$ the angle is $45°$ and every step jumps by $90°$: the probability stays $\tfrac12$. Beyond a half it is better to draw lots, or to add a qubit that doubles $N$ with all wrong cases.
 **Quanto deve essere precisa la macchina.** Con un milione di casi e una soluzione ogni passo gira di poco più di un decimo di grado. Se le porte sbagliano ogni volta di un millesimo di grado, dopo $785$ passi la freccia è fuori posto di meno di un grado, e la probabilità ne risente appena. Un qubit che perde la sua fase fa molto peggio: porta lo stato fuori dal piano, e nessun passo successivo ve lo riporta.
 @ **How precise the machine must be.** With a million cases and one solution each step turns by a little more than a tenth of a degree. If the gates err each time by a thousandth of a degree, after $785$ steps the arrow is out of place by less than a degree, and the probability is barely affected. A qubit that loses its phase does much worse: it takes the state out of the plane, and no later step brings it back.
-::: approfondimento Arrivare a cento per cento ¦ Reaching one hundred per cent
+::: approfondimento Ricerca con probabilità unitaria ¦ Search with unit probability
 Se si conosce $M$, l'ultimo passo si può accorciare. Al posto dei due segni meno si usano due fasi $e^{i\varphi}$ scelte in modo che la rotazione finale copra esattamente l'angolo che manca. La certezza costa al più una domanda in più. Per una singola soluzione il guadagno è minimo: già con mille casi la probabilità di sbagliare è sotto uno su mille, e i guasti della macchina pesano molto di più.
 @ If $M$ is known, the last step can be shortened. In place of the two minus signs we use two phases $e^{i\varphi}$ chosen so that the final rotation covers exactly the missing angle. Certainty costs at most one extra question. For a single solution the gain is minimal: already with a thousand cases the probability of error is below one in a thousand, and the faults of the machine weigh much more.
 :::
@@ -97,7 +97,7 @@ Se si conosce $M$, l'ultimo passo si può accorciare. Al posto dei due segni men
 @ **The guarantee.** Among the angles $(2k+1)\theta$, which are $2\theta$ apart, there is one whose distance from $90°$ is at most $\theta$. At that point the amplitude on $\ket C$ is at most $\sin\theta$, and the probability of error at most $\sin^2\theta=\tfrac MN$. With a single solution we recover $1-\tfrac1N$. $\square$
 
 # esempi
-::: esempio Sessantaquattro casi ¦ Sixty-four cases
+::: esempio Ricerca fra sessantaquattro casi ¦ Search among sixty-four cases
 $N=64$, $M=1$. Trova l'angolo, il numero di passi e la probabilità.
 @ $N=64$, $M=1$. Find the angle, the number of steps and the probability.
 **L'angolo.** $\sin\theta=\tfrac18$: $\theta\approx7{,}18°$.
@@ -107,7 +107,7 @@ $N=64$, $M=1$. Trova l'angolo, il numero di passi e la probabilità.
 **La probabilità.** $13\cdot7{,}18°\approx93{,}4°$, e $\sin^293{,}4°\approx0{,}997$. Con $12$ passi l'angolo è circa $179{,}5°$: la freccia è di nuovo orizzontale.
 @ **The probability.** $13\cdot7.18°\approx93.4°$, and $\sin^293.4°\approx0.997$. With $12$ steps the angle is about $179.5°$: the arrow is horizontal again.
 :::
-::: esempio Sbagliare il numero di soluzioni ¦ Getting the number of solutions wrong
+::: esempio Stima errata del numero di soluzioni ¦ Wrong estimate of the number of solutions
 Prepari la ricerca per una soluzione su $1024$ casi, e in realtà sono quattro. Che cosa succede?
 @ You prepare the search for one solution in $1024$ cases, and in fact there are four. What happens?
 **I passi previsti.** $\tfrac\pi4\cdot32\approx25$.
@@ -117,7 +117,7 @@ Prepari la ricerca per una soluzione su $1024$ casi, e in realtà sono quattro. 
 **Il risultato.** $51\cdot3{,}583°\approx182{,}7°$, e $\sin^2182{,}7°\approx0{,}002$. La macchina ha lavorato bene e la freccia è passata oltre, fino a terra. Con dodici passi si aveva quasi la certezza.
 @ **The result.** $51\cdot3.583°\approx182.7°$, and $\sin^2182.7°\approx0.002$. The machine worked well and the arrow went past, down to the ground. With twelve steps it was almost certain.
 :::
-::: esempio Tre soluzioni da trovare tutte ¦ Three solutions, all to be found
+::: esempio Ritrovamento di tutte le soluzioni ¦ Finding all the solutions
 Fra $4096$ casi ci sono $3$ soluzioni, e le vuoi tutte. Quante domande, escludendo di volta in volta quelle trovate?
 @ Among $4096$ cases there are $3$ solutions, and you want them all. How many questions, excluding each time those already found?
 **La prima.** $\tfrac\pi4\sqrt{4096/3}\approx29$ passi.
@@ -162,21 +162,21 @@ La formula e lo stato intero coincidono. L'ultima riga è l'esempio del numero d
 @ The formula and the whole state coincide. The last line is the example of the wrong number of solutions.
 
 # errori
-::: errore Usare l'angolo fra gli stati al posto del suo doppio ¦ Using the angle between the states instead of its double
+::: errore Angolo di partenza e angolo di rotazione ¦ Starting angle and rotation angle
 Ogni passo gira di $2\theta$, e si parte da $\theta$. Chi divide $90°$ per $\theta$ trova il doppio dei passi, e la freccia torna a terra.
 @ Each step turns by $2\theta$, and we start from $\theta$. Whoever divides $90°$ by $\theta$ finds twice the steps, and the arrow goes back to the ground.
 :::
-::: errore Arrotondare sempre per eccesso ¦ Always rounding up
+::: errore Arrotondamento per eccesso ¦ Rounding up
 Conta la distanza da $90°$. Con $N=8$ il valore calcolato è $1{,}67$ e due passi vanno bene; con $N=5$ è $1{,}19$, e un passo dà il $97\%$ contro il $54\%$ di due.
 @ What counts is the distance from $90°$. With $N=8$ the computed value is $1.67$ and two steps are fine; with $N=5$ it is $1.19$, and one step gives $97\%$ against the $54\%$ of two.
 :::
-::: errore Credere che più soluzioni complichino la ricerca ¦ Believing that more solutions complicate the search
+::: errore Difficoltà attribuita a più soluzioni ¦ Difficulty attributed to more solutions
 La accorciano, purché si sappia quante sono. Il guaio nasce quando il numero è diverso da quello previsto, come nel secondo esempio.
 @ They shorten it, provided one knows how many there are. The trouble arises when the number differs from the one expected, as in the second example.
 :::
 
 # esercizi
-::: esercizio Un passo esatto ¦ An exact step [base]
+::: esercizio Soluzioni per una sola iterazione esatta ¦ Solutions for a single exact iteration [base]
 Con $N=256$ quante soluzioni devono esserci perché un solo passo dia la certezza? E quale quota di soluzioni la dà con due passi?
 @ With $N=256$ how many solutions must there be for a single step to give certainty? And which share of solutions gives it with two steps?
 >>> soluzione
@@ -186,7 +186,7 @@ Con $N=256$ quante soluzioni devono esserci perché un solo passo dia la certezz
 **Due passi.** $5\theta=90°$: $\sin^218°\approx0{,}0955$, circa il $9{,}5\%$. Su $256$ casi nessun numero intero lo realizza esattamente; con $24$ ci si va molto vicino.
 @ **Two steps.** $5\theta=90°$: $\sin^218°\approx0.0955$, about $9.5\%$. With $256$ cases no integer achieves it exactly; with $24$ we get very close.
 :::
-::: esercizio Il numero di passi ¦ The number of steps [base]
+::: esercizio Iterazioni per un milione di casi ¦ Iterations for a million cases [base]
 Calcola i passi giusti per $N=10^6$ con $M=1$, $M=4$, $M=100$.
 @ Compute the right steps for $N=10^6$ with $M=1$, $M=4$, $M=100$.
 >>> soluzione
@@ -196,7 +196,7 @@ Calcola i passi giusti per $N=10^6$ con $M=1$, $M=4$, $M=100$.
 **I valori.** Circa $785$, $392$ e $78$, sottraendo il mezzo passo di partenza.
 @ **The values.** About $785$, $392$ and $78$, subtracting the starting half step.
 :::
-::: esercizio Metà strada due volte ¦ Halfway twice [medio]
+::: esercizio Ricerca interrotta a metà e ripetuta ¦ Search stopped halfway and repeated [medio]
 Per $N$ grande e una soluzione, confronta due piani: una ricerca completa di $\tfrac\pi4\sqrt N$ passi, oppure ricerche più corte che arrivano a $45°$, ripetute finché una riesce. Quale fa meno domande in media?
 @ For large $N$ and one solution, compare two plans: one complete search of $\tfrac\pi4\sqrt N$ steps, or shorter searches that reach $45°$, repeated until one succeeds. Which asks fewer questions on average?
 >>> soluzione
@@ -206,7 +206,7 @@ Per $N$ grande e una soluzione, confronta due piani: una ricerca completa di $\t
 **Meglio ancora.** Fermandosi all'angolo $\varphi$ il costo medio è $\tfrac{\varphi/2}{\sin^2\varphi}\sqrt N$, minimo per $\tan\varphi=2\varphi$, cioè $\varphi\approx66{,}8°$. Vale circa $0{,}69\sqrt N$: il $12\%$ in meno di $0{,}785\sqrt N$.
 @ **Even better.** Stopping at the angle $\varphi$ the average cost is $\tfrac{\varphi/2}{\sin^2\varphi}\sqrt N$, smallest for $\tan\varphi=2\varphi$, that is $\varphi\approx66.8°$. It is about $0.69\sqrt N$: $12\%$ less than $0.785\sqrt N$.
 :::
-::: esercizio Quasi tutte soluzioni ¦ Almost all solutions [medio]
+::: esercizio Prevalenza di soluzioni ¦ Prevalence of solutions [medio]
 Il $90\%$ dei casi va bene. Che cosa succede con un passo di Grover? E se si aggiunge un qubit, chiamando buone soltanto le soluzioni con quel qubit a $1$?
 @ $90\%$ of the cases are fine. What happens with one Grover step? And if we add a qubit, calling good only the solutions with that qubit at $1$?
 >>> soluzione
@@ -216,7 +216,7 @@ Il $90\%$ dei casi va bene. Che cosa succede con un passo di Grover? E se si agg
 **Con un qubit in più.** La quota diventa $0{,}45$, l'angolo $42{,}1°$, e $3\theta\approx126{,}4°$: probabilità $0{,}65$. Il metodo diventa utilizzabile, e tirare a sorte resta migliore.
 @ **With one more qubit.** The share becomes $0.45$, the angle $42.1°$, and $3\theta\approx126.4°$: probability $0.65$. The method becomes usable, and drawing lots is still better.
 :::
-::: esercizio Il passo come matrice ¦ The step as a matrix [avanzato]
+::: esercizio Matrice dell'iterazione di Grover ¦ Matrix of the Grover iteration [avanzato]
 Scrivi la matrice di $G$ nella base $\ket B,\ket C$ e verifica che è una rotazione di $2\theta$. Quali sono i suoi autovalori?
 @ Write the matrix of $G$ in the basis $\ket B,\ket C$ and check that it is a rotation by $2\theta$. What are its eigenvalues?
 >>> soluzione
@@ -231,7 +231,7 @@ Scrivi la matrice di $G$ nella base $\ket B,\ket C$ e verifica che è una rotazi
 :::
 
 # domande
-::: domanda Il piano della ricerca ¦ The plane of the search
+::: domanda Riduzione a uno spazio bidimensionale ¦ Reduction to a two-dimensional space
 Perché bastano due numeri per descrivere lo stato di $n$ qubit durante la ricerca?
 @ Why are two numbers enough to describe the state of $n$ qubits during the search?
 (x) Perché i casi della stessa famiglia hanno sempre ampiezze uguali. | Scatola e ribaltamento li trattano allo stesso modo.
@@ -241,7 +241,7 @@ Perché bastano due numeri per descrivere lo stato di $n$ qubit durante la ricer
 ( ) Perché gli altri numeri sono troppo piccoli per contare. | Sono piccoli, e tutti insieme portano quasi tutta la probabilità all'inizio.
 @ Because the other numbers are too small to matter. | They are small, and all together they carry almost all the probability at the start.
 :::
-::: domanda Quando la risposta è certa ¦ When the answer is certain
+::: domanda Condizione per una risposta certa ¦ Condition for a certain answer
 In quale caso un solo passo trova una soluzione con certezza?
 @ In which case does a single step find a solution with certainty?
 ( ) Quando metà dei casi sono soluzioni. | La probabilità resta $\tfrac12$.
@@ -251,7 +251,7 @@ In quale caso un solo passo trova una soluzione con certezza?
 ( ) Quando c'è una sola soluzione. | Con una soluzione su mille un passo serve a poco.
 @ When there is only one solution. | With one solution in a thousand a step is of little use.
 :::
-::: domanda Un passo di troppo ¦ One step too many
+::: domanda Sensibilità a un'iterazione in eccesso ¦ Sensitivity to one extra iteration
 Per $N=10^6$ il numero giusto è $785$. Che cosa accade fermandosi a $786$?
 @ For $N=10^6$ the right number is $785$. What happens if we stop at $786$?
 ( ) La probabilità torna a un milionesimo. | Per quello servono circa altri $785$ passi.

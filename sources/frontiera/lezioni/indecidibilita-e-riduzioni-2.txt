@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un caso isolato, o la regola? ¦ An isolated case, or the rule?
+::: problema Diffusione dei problemi indecidibili ¦ Prevalence of undecidable problems
 Il [problema dell'arresto](unit:indecidibilita-e-riduzioni-1) è senza giudice. Forse è una stranezza, costruita apposta con un programma che si contraddice da solo, e tutti gli altri problemi si risolvono. Oppure i problemi risolvibili sono poche isole in un mare. Come si può contare quanti sono gli uni e quanti gli altri, se sono infiniti entrambi?
 @ The [halting problem](unit:indecidibilita-e-riduzioni-1) has no judge. Perhaps it is an oddity, built on purpose with a program that contradicts itself, and all the other problems can be solved. Or perhaps the solvable problems are a few islands in a sea. How can we count how many there are of each, if both are infinite?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The visitor can consult every row. A **program** that wanted to do so would have to know what every other program answers, and there the halting problem reappears.
 
 # esperimento
-::: previsione Quanti problemi hanno un programma ¦ How many problems have a program
+::: previsione Cardinalità di problemi e programmi ¦ Cardinality of problems and programs
 Un problema è un insieme di numeri naturali: quelli per cui la risposta è sì. Scegliamone uno «a caso», tirando una moneta per ogni numero. Che probabilità c'è che qualche programma lo decida?
 @ A problem is a set of natural numbers: those for which the answer is yes. Let us choose one "at random", flipping a coin for every number. What is the probability that some program decides it?
 ( ) Circa metà.
@@ -96,7 +96,7 @@ L'ultima riga segue dal teorema delle [due sentinelle](unit:macchine-di-turing-2
 Una teoria formale che parla di programmi, o di numeri interi, e dimostra soltanto cose vere lascia **indimostrata** qualche affermazione vera.
 @ A formal theory that speaks of programs, or of integers, and proves only true things leaves **unproved** some true statement.
 :::
-::: approfondimento Una risposta data alla vigilia ¦ An answer given on the eve
+::: approfondimento Programma di Hilbert e risposta di Gödel ¦ Hilbert's programme and Gödel's answer
 L'$8$ settembre $1930$, a Königsberg, David Hilbert concluse un discorso con la frase che sarebbe stata incisa sulla sua tomba: dobbiamo sapere, sapremo. Il giorno prima, nella stessa città, a una tavola rotonda, un ventiquattrenne di nome Kurt Gödel aveva annunciato a bassa voce di avere trovato affermazioni vere e indimostrabili. Quasi nessuno ci fece caso, tranne John von Neumann, che lo prese da parte e nel giro di poche settimane ne ricavò da solo una conseguenza ulteriore, per scoprire che Gödel l'aveva già. Sei anni dopo Turing mostrò che il limite sta nel calcolare stesso, qualunque sia la teoria.
 @ On $8$ September $1930$, in Königsberg, David Hilbert concluded a speech with the sentence that would be engraved on his tomb: we must know, we shall know. The day before, in the same city, at a round table, a twenty-four-year-old named Kurt Gödel had announced in a low voice that he had found true and unprovable statements. Almost nobody noticed, except John von Neumann, who took him aside and within a few weeks derived on his own a further consequence, only to discover that Gödel already had it. Six years later Turing showed that the limit lies in computing itself, whatever the theory.
 :::
@@ -118,7 +118,7 @@ Quale delle due? Se $P$ si fermasse, basterebbe scrivere i suoi passi uno per un
 @ Which of the two? If $P$ halted, writing its steps one by one would be enough to have a proof. So the true and unprovable sentence says that $P$ **runs for ever**.
 
 # esempi
-::: esempio Una funzione che cresce troppo per essere calcolata ¦ A function that grows too much to be computed
+::: esempio Funzione non calcolabile per crescita ¦ Function uncomputable by growth
 Definiamo $f(n)=1+$ il più grande numero stampato da un programma lungo al più $n$ caratteri, senza ingresso, che si ferma.
 @ Let us define $f(n)=1+$ the largest number printed by a program at most $n$ characters long, without input, that halts.
 **È ben definita.** I programmi lunghi al più $n$ sono in numero finito.
@@ -167,21 +167,21 @@ $D$ è calcolabile, perché tutte le funzioni dell'elenco danno sempre un risult
 @ $D$ is computable, because all the functions of the list always give a result. If the list contained all the programs, some would run for ever, and $D$ would get stuck in asking.
 
 # errori
-::: errore Pensare che la diagonale richieda un elenco sbagliato ¦ Thinking that the diagonal requires a wrong list
+::: errore Diagonale attribuita a un elenco incompleto ¦ Diagonal attributed to an incomplete list
 Vale per **ogni** elenco. Aggiungere la riga mancante ne produce uno nuovo, con una nuova riga che manca.
 @ It holds for **every** list. Adding the missing row produces a new one, with a new missing row.
 :::
-::: errore «Vero e indimostrabile, quindi misterioso» ¦ "True and unprovable, hence mysterious"
+::: errore Indimostrabilità intesa come mistero ¦ Unprovability understood as mystery
 Indimostrabile **in quella teoria**. Una teoria con assiomi in più può dimostrarla, e lascerà fuori altre frasi. Il limite riguarda ogni sistema, uno alla volta.
 @ Unprovable **in that theory**. A theory with more axioms may prove it, and will leave out other sentences. The limit concerns every system, one at a time.
 :::
-::: errore Usare Gödel per ogni cosa ¦ Using Gödel for everything
+::: errore Estensione impropria dei teoremi di Gödel ¦ Improper extension of Gödel's theorems
 Il teorema parla di teorie formali che contengono un po' di aritmetica o di programmi. Sulla coscienza, sulla politica, sull'amore tace.
 @ The theorem speaks of formal theories that contain a little arithmetic or programs. On consciousness, politics, love it is silent.
 :::
 
 # esercizi
-::: esercizio La diagonale di una tabella piccola ¦ The diagonal of a small table [base]
+::: esercizio Diagonale di una tabella finita ¦ Diagonal of a finite table [base]
 Le righe sono $0110$, $1101$, $0011$, $1010$. Scrivi la riga contraria della diagonale. Quante righe diverse da tutte e quattro esistono?
 @ The rows are $0110$, $1101$, $0011$, $1010$. Write the row opposite to the diagonal. How many rows different from all four are there?
 >>> soluzione
@@ -191,7 +191,7 @@ Le righe sono $0110$, $1101$, $0011$, $1010$. Scrivi la riga contraria della dia
 **Le altre.** Le righe possibili sono $2^4=16$, quindi $12$ mancano. La diagonale ne indica una senza cercarla, e funziona anche quando le righe sono infinite.
 @ **The others.** The possible rows are $2^4=16$, so $12$ are missing. The diagonal points to one without searching, and works even when the rows are infinite.
 :::
-::: esercizio Quale segnale arriva ¦ Which signal arrives [base]
+::: esercizio Problemi riconoscibili e co-riconoscibili ¦ Recognisable and co-recognisable problems [base]
 Per ciascun problema di' se il «sì» e il «no» hanno un segnale: (a) $P$ stampa prima o poi la parola `ciao`; (b) $P$ non legge mai la sua terza riga; (c) un numero $n$ ha più di dieci divisori.
 @ For each problem say whether "yes" and "no" have a signal: (a) $P$ prints sooner or later the word `hello`; (b) $P$ never reaches its third line; (c) a number $n$ has more than ten divisors.
 >>> soluzione
@@ -204,7 +204,7 @@ Per ciascun problema di' se il «sì» e il «no» hanno un segnale: (a) $P$ sta
 **(c)** Arrivano entrambi: si contano i divisori e si finisce.
 @ **(c)** Both arrive: we count the divisors and finish.
 :::
-::: esercizio Contare i problemi risolvibili ¦ Counting the solvable problems [medio]
+::: esercizio Numerabilità dei linguaggi decidibili ¦ Countability of the decidable languages [medio]
 Dimostra che i linguaggi decidibili sono infiniti e numerabili, e che quelli riconoscibili sono anch'essi numerabili. Che cosa concludi sui linguaggi irriconoscibili?
 @ Prove that the decidable languages are infinite and countable, and that the recognisable ones are countable too. What do you conclude about the unrecognisable languages?
 >>> soluzione
@@ -217,7 +217,7 @@ Dimostra che i linguaggi decidibili sono infiniti e numerabili, e che quelli ric
 **Gli altri.** I linguaggi in tutto sono tanti quanti i sottoinsiemi di un insieme numerabile, cioè più che numerabili. Togliendone una quantità numerabile ne restano più che numerabili: quasi tutti sono irriconoscibili.
 @ **The others.** The languages in all are as many as the subsets of a countable set, that is uncountably many. Removing a countable quantity leaves uncountably many: almost all are unrecognisable.
 :::
-::: esercizio Il barbiere e gli aggettivi ¦ The barber and the adjectives [medio]
+::: esercizio Paradosso di Grelling ¦ Grelling's paradox [medio]
 Un aggettivo è **autologico** se descrive sé stesso («corto» è corto) ed **eterologico** se non lo fa («lunghissimo» è breve). La parola «eterologico» è eterologica? Riconosci la tabella, la diagonale e la riga contraria. Perché qui non si dimostra un teorema?
 @ An adjective is **autological** if it describes itself ("short" is short) and **heterological** if it does not ("long" is brief). Is the word "heterological" heterological? Recognise the table, the diagonal and the opposite row. Why is no theorem proved here?
 >>> soluzione
@@ -230,7 +230,7 @@ Un aggettivo è **autologico** se descrive sé stesso («corto» è corto) ed **
 **La differenza.** Nella lingua comune nessuno ha promesso che ogni aggettivo sia applicabile a ogni parola con un sì o un no. Per i programmi la tabella è definita con precisione, e la contraddizione cade per forza sull'ipotesi che esista il giudice.
 @ **The difference.** In everyday language nobody has promised that every adjective applies to every word with a yes or a no. For programs the table is precisely defined, and the contradiction necessarily falls on the hypothesis that the judge exists.
 :::
-::: esercizio Fermarsi su ogni ingresso ¦ Halting on every input [avanzato]
+::: esercizio Arresto su ogni ingresso ¦ Halting on every input [avanzato]
 Sia $T=\{\langle P\rangle: P\text{ ⟦si ferma su ogni ingresso¦halts on every input⟧}\}$. Dimostra che $T$ è irriconoscibile, usando una diagonale sui programmi che si fermano sempre. Suggerimento: se $T$ fosse riconoscibile si potrebbero [elencare](unit:macchine-di-turing-2) tutti i suoi elementi.
 @ Let $T=\{\langle P\rangle: P\text{ halts on every input}\}$. Prove that $T$ is unrecognisable, using a diagonal on the programs that always halt. Hint: if $T$ were recognisable all its elements could be [listed](unit:macchine-di-turing-2).
 >>> soluzione
@@ -248,7 +248,7 @@ Sia $T=\{\langle P\rangle: P\text{ ⟦si ferma su ogni ingresso¦halts on every 
 :::
 
 # domande
-::: domanda Perché la riga verde manca ¦ Why the green row is missing
+::: domanda Diversità della riga diagonale ¦ Difference of the diagonal row
 Come si dimostra che la riga contraria alla diagonale è diversa dalla riga numero $1000$?
 @ How do we prove that the row opposite to the diagonal is different from row number $1000$?
 ( ) Osservando che è scritta in fondo. | La posizione nel disegno è indifferente.
@@ -258,7 +258,7 @@ Come si dimostra che la riga contraria alla diagonale è diversa dalla riga nume
 (x) Guardando la colonna $1000$, dove le due righe sono opposte per costruzione. | Basta un posto, scelto in anticipo per ogni riga.
 @ By looking at column $1000$, where the two rows are opposite by construction. | One place is enough, chosen in advance for every row.
 :::
-::: domanda Riconoscibile e indecidibile ¦ Recognisable and undecidable
+::: domanda Segnale mancante nel problema dell'arresto ¦ Missing signal in the halting problem
 Che cosa manca al problema dell'arresto, che è riconoscibile e indecidibile?
 @ What is missing from the halting problem, which is recognisable and undecidable?
 ( ) Un segnale quando la risposta è sì. | C'è: il programma si ferma, e lo si vede.
@@ -268,7 +268,7 @@ Che cosa manca al problema dell'arresto, che è riconoscibile e indecidibile?
 (x) Un segnale quando la risposta è no. | «Gira per sempre» non si vede mai accadere.
 @ A signal when the answer is no. | "Runs for ever" is never seen to happen.
 :::
-::: domanda Il teorema di Gödel ¦ Gödel's theorem
+::: domanda Incompletezza dal problema dell'arresto ¦ Incompleteness from the halting problem
 Come si ricava l'incompletezza dal problema dell'arresto?
 @ How is incompleteness obtained from the halting problem?
 ( ) Alcune affermazioni sono né vere né false. | Un programma si ferma oppure no: una delle due frasi è vera.

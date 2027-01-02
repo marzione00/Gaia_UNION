@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il gioco delle venti domande
+::: problema Domande binarie e numero di casi
 Qualcuno pensa a un oggetto. Tu puoi fare venti domande a cui si risponde sì o no. Se scegli bene, venti bastano per distinguere più di un milione di oggetti. Si può fare lo stesso gioco con un fiore, un paziente, una richiesta di prestito?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una domanda sola
+::: previsione Albero con una sola suddivisione
 Per separare i cento petali, il calcolo sceglie una domanda sola: «la larghezza supera $1{,}75$ cm?». Quanti fiori finiscono dalla parte sbagliata?
 ( ) Circa quaranta.
 ( ) Circa venti.
@@ -81,7 +81,7 @@ dove $|T|$ è il numero di foglie. Al crescere di $\alpha$ si ottiene una fila d
 
 Un errore resta anche senza limite: due fiori con le stesse misure appartengono a specie diverse, e nessuna domanda li separa.
 
-::: approfondimento Tre domande per un infarto
+::: approfondimento Origine degli alberi CART
 Nel $1984$ Leo Breiman, Jerome Friedman, Richard Olshen e Charles Stone pubblicarono il libro che ha dato forma al metodo, *Classification and Regression Trees*. Si apre con un ospedale di San Diego, dove per ogni paziente colpito da infarto si raccoglievano diciannove misure nelle prime ventiquattro ore. L'albero ne usa tre: la pressione più bassa registrata, l'età, un segno nel ritmo del cuore. Con quelle separa i pazienti ad alto rischio. L'idea era più antica: già nel $1963$ James Morgan e John Sonquist dividevano così le famiglie nei sondaggi sociali.
 :::
 
@@ -99,7 +99,7 @@ Alzando $\alpha$ da zero, il primo ramo a cadere è quello con $g(t)$ più picco
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere l'albero dei petali
+::: esempio Lettura di un albero di decisione
 Prima domanda: larghezza $\le1{,}75$? Se sì: lunghezza $\le4{,}95$? Se sì, *versicolor* ($47$ su $48$); se no, *virginica* ($4$ su $6$). Se la prima risposta è no: *virginica* ($45$ su $46$). Che cosa dice di $(5{,}0;\,1{,}7)$ e di $(4{,}5;\,1{,}5)$?
 
 **Il primo.** Stretto, lungo: *virginica*, con una foglia piccola e mescolata. La fiducia è $\tfrac46\approx 67\%$.
@@ -109,7 +109,7 @@ Prima domanda: larghezza $\le1{,}75$? Se sì: lunghezza $\le4{,}95$? Se sì, *ve
 **La lettura.** Le quote di una foglia sono le sue probabilità. Con sei esempi valgono poco, e conviene dirlo.
 :::
 
-::: esempio Potare l'albero grande
+::: esempio Potatura di un albero
 L'albero senza limiti ha sette foglie e un errore. Togliendo i rami uno alla volta si passa a $6$ foglie con $1$ errore, $3$ con $4$, $2$ con $6$, $1$ con $50$. A quali prezzi avvengono i passaggi?
 
 **Il conto.** $\tfrac{1-1}{1}=0$; $\tfrac{4-1}{6-3}=1$; $\tfrac{6-4}{1}=2$; $\tfrac{50-6}{1}=44$.
@@ -117,7 +117,7 @@ L'albero senza limiti ha sette foglie e un errore. Togliendo i rami uno alla vol
 **La lettura.** Fra $2$ e $44$ vince sempre l'albero con una domanda. Un intervallo così largo segnala che la prima domanda conta e le altre poco.
 :::
 
-::: esempio Un confine in diagonale
+::: esempio Frontiera obliqua approssimata a gradini
 Nel quadrato di lato uno la classe è «alta» se $x+y>1$. Quanta area sbaglia un albero con una domanda? E con $k$ strisce verticali uguali, ognuna con la sua soglia su $y$?
 
 **Una domanda.** $x\le\tfrac12$: restano due triangoli di area $\tfrac18$, in tutto $\tfrac14$.
@@ -162,21 +162,21 @@ Ogni foglia si traduce in una regola «se, e se, allora». È il motivo per cui 
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere la prima domanda come la causa
+::: errore Prima suddivisione letta come causa
 La domanda in cima è quella che divide meglio questi dati. Può essere il riflesso di un'altra grandezza che nessuno ha misurato, e cambiare il suo valore può lasciare tutto come prima.
 :::
 
-::: errore Credere che una misura assente sia inutile
+::: errore Variabile esclusa creduta irrilevante
 Se due misure dicono quasi la stessa cosa, l'albero ne usa una e l'altra sparisce. Togliendo la prima, la seconda prende il suo posto e il risultato cambia poco.
 :::
 
-::: errore Fidarsi dello zero sui dati visti
+::: errore Errore nullo sui dati di addestramento
 Un albero senza limiti arriva quasi sempre a zero errori sui dati con cui è cresciuto, anche se le classi sono state assegnate a sorte. Quel numero descrive la sua memoria.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire i rami [base]
+::: esercizio Classificazione con un albero [base]
 Un albero chiede: temperatura $>38$? Se no, «a casa». Se sì: tosse? Se sì «visita», se no «esami». Quante regioni ci sono? Che cosa si dice a chi ha $38{,}5$ senza tosse, e a chi ha $37$ con tosse?
 >>> soluzione
 **Le regioni** sono tre, quante le foglie.
@@ -184,7 +184,7 @@ Un albero chiede: temperatura $>38$? Se no, «a casa». Se sì: tosse? Se sì «
 **Le risposte.** «Esami» al primo. «A casa» al secondo: della tosse, sotto i $38$ gradi, l'albero non chiede.
 :::
 
-::: esercizio Quante domande servono [base]
+::: esercizio Numero minimo di domande [base]
 Quante domande sì o no servono, al minimo, per distinguere $100$ oggetti? E le parole di un dizionario di $60\,000$ voci? Con quante foglie si ferma un albero con otto domande in fila?
 >>> soluzione
 **Cento.** $2^6=64<100\le128=2^7$: sette.
@@ -192,7 +192,7 @@ Quante domande sì o no servono, al minimo, per distinguere $100$ oggetti? E le 
 **Il dizionario.** $2^{15}=32\,768$ e $2^{16}=65\,536$: sedici. **Otto domande.** Al massimo $256$ foglie.
 :::
 
-::: esercizio Il prezzo di un ramo [medio]
+::: esercizio Costo di complessità di un ramo [medio]
 Un nodo con $30$ errori, se diventa foglia, ha sotto di sé un ramo con $4$ foglie e $18$ errori. Un altro ne ha $12$ da foglia, e un ramo con $2$ foglie e $9$ errori. Quale si pota per primo? A quale prezzo cadono entrambi?
 >>> soluzione
 **I prezzi.** $\tfrac{30-18}{3}=4$ e $\tfrac{12-9}{1}=3$.
@@ -200,7 +200,7 @@ Un nodo con $30$ errori, se diventa foglia, ha sotto di sé un ramo con $4$ fogl
 **L'ordine.** Prima il secondo, a $\alpha=3$. Da $\alpha=4$ in poi cadono entrambi.
 :::
 
-::: esercizio Prevedere un numero [medio]
+::: esercizio Albero di regressione [medio]
 Cinque case hanno superficie $50$, $60$, $80$, $120$, $150$ metri quadri e prezzo $100$, $110$, $150$, $240$, $260$ migliaia di euro. Con una sola domanda, quale soglia rende minima la somma dei quadrati degli scarti dentro le due foglie: $70$ oppure $100$? Che cosa risponde l'albero per una casa di $300$ metri quadri?
 >>> soluzione
 **Settanta.** Medie $105$ e $216{,}7$: scarti $50$ e $6866{,}7$, in tutto circa $6917$.
@@ -210,7 +210,7 @@ Cinque case hanno superficie $50$, $60$, $80$, $120$, $150$ metri quadri e prezz
 **Trecento metri.** L'albero risponde $250$, come per una casa di $121$: fuori dai dati la sua previsione è piatta.
 :::
 
-::: esercizio Imparare a memoria [avanzato]
+::: esercizio Numero di foglie per classi casuali [avanzato]
 Hai $n$ punti, tutti con valori diversi della prima misura, e classi assegnate a sorte. Mostra che esiste un albero senza errori con al massimo $n$ foglie, e che il numero di domande in fila può essere ridotto a $\lceil\log_2n\rceil$. Quante divisioni diverse può scegliere la prima domanda, con $p$ misure?
 >>> soluzione
 **Senza errori.** Si ordinano i punti e si mette una soglia fra ogni coppia di vicini: $n-1$ domande, $n$ foglie con un punto ciascuna.
@@ -222,21 +222,21 @@ Hai $n$ punti, tutti con valori diversi della prima misura, e classi assegnate a
 
 ## Hai capito? {#domande}
 
-::: domanda Cambiare le unità
+::: domanda Invarianza rispetto alle unità
 Prima di far crescere un albero, un collega divide ogni misura per il suo scarto quadratico. Che cosa cambia?
 ( ) L'albero migliora, perché le misure diventano confrontabili. | Succede con i vicini. Qui ogni domanda riguarda una misura sola.
 ( ) La prima domanda, che passa alla misura più grande. | La scelta dipende dai conteggi delle classi, e quelli restano.
 (x) I numeri scritti nelle domande; le divisioni dei dati restano le stesse. | Conta soltanto l'ordine dei valori.
 :::
 
-::: domanda Dieci fiori in meno
+::: domanda Instabilità di un albero
 Togli dieci dati su cento, ricostruisci l'albero e la prima domanda è diversa. Che cosa è successo, probabilmente?
 ( ) C'è un errore nel programma. | Con dati diversi un risultato diverso è legittimo.
 (x) Due domande valevano quasi lo stesso, e pochi dati hanno deciso fra le due. | È l'instabilità tipica degli alberi: qui larghezza e lunghezza guadagnano $0{,}390$ e $0{,}374$.
 ( ) I dieci dati tolti erano sbagliati. | Bastano dieci dati qualunque, se la gara è serrata.
 :::
 
-::: domanda Una foglia con un solo esempio
+::: domanda Foglia con un solo dato
 Una foglia contiene un solo dato, di classe A. Per un caso nuovo che ci cade dentro l'albero dichiara «A, al $100\%$». Come la leggi?
 (x) Come un'ipotesi appoggiata a un caso solo. | Per questo si pota, o si chiede un numero minimo di dati per foglia.
 ( ) Come una certezza, perché nella foglia non ci sono altri. | Un esempio solo non può mostrare quanto spesso la classe cambia lì intorno.

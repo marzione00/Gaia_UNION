@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Lettering that leans
+::: problema Transformation of a typeface
 A graphics program turns an upright letter into a slanted one, then widens it, rotates it, projects it like a shadow. The drawing contains thousands of points. Do we need a different rule for each, or is it enough to know where very few points end up in order to know the fate of all the others?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Guessing the matrix
+::: previsione Matrix from the images of the arrows
 We want a transformation that leaves the arrow $(1,0)$ still and takes $(0,1)$ to $(1,1)$. What happens to the point $(2,3)$?
 ( ) It stays at $(2,3)$.
 ( ) It goes to $(3,4)$, because $(1,1)$ is added.
@@ -83,7 +83,7 @@ Combining these five actions we obtain many others, and the product of matrices 
 
 Dimensions can also change. A $2\times 3$ matrix takes space into the plane, as a camera does; a $3\times 2$ one takes the plane into space, like a sheet placed at an angle in a room.
 
-::: approfondimento Almost everything is linear, seen from close up
+::: approfondimento Linearisation
 The range of a projectile, the growth of a population, the heating of a wire are described by curved functions, which lack the two properties of the definition. If however we limit ourselves to small variations around a point, every smooth function behaves almost like a linear map, and the matrix that describes it collects the derivatives. It is the same reason why the Earth looks flat on a football pitch. Linear algebra is thus useful even where the laws are curved: we work on a small stretch, solve the linear problem, move forward, and start again.
 :::
 
@@ -101,7 +101,7 @@ The right-hand side is the product of the matrix with columns $T(\vect{e}_1),\do
 
 ## Worked examples {#esempi}
 
-::: esempio The matrix of a rotation
+::: esempio Matrix of a 90-degree rotation
 Find the matrix of the anticlockwise rotation by $90°$, and that by $30°$.
 
 **Ninety degrees.** $(1,0)$ goes to $(0,1)$, and $(0,1)$ goes to $(-1,0)$. As columns: $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
@@ -111,7 +111,7 @@ Find the matrix of the anticlockwise rotation by $90°$, and that by $30°$.
 **A point.** $(2,0)$ rotated by $30°$ becomes $(\sqrt3,1)$: the distance from the origin is $\sqrt{3+1}=2$, as before.
 :::
 
-::: esempio Recognising a linear function
+::: esempio Linearity check
 Which are linear: $f(x,y)=(x+2y,\;3x)$; $g(x,y)=(x+1,\;y)$; $h(x,y)=(xy,\;y)$?
 
 **The first.** Every component is a sum of multiples of the coordinates: $f$ is multiplication by $\begin{pmatrix}1&2\\3&0\end{pmatrix}$, so it is linear.
@@ -121,7 +121,7 @@ Which are linear: $f(x,y)=(x+2y,\;3x)$; $g(x,y)=(x+1,\;y)$; $h(x,y)=(xy,\;y)$?
 **The third.** It keeps the origin still, yet $h(2,2)=(4,2)$ while $2h(1,1)=(2,2)$. The check on the origin can reject, and to confirm we need the definition.
 :::
 
-::: esempio A production recipe
+::: esempio Production matrix
 A tailor's shop uses $2$ metres of cloth and $3$ hours for a jacket, $1$ metre and $1$ hour for a shirt. The order $(g,c)$, jackets and shirts, becomes material and work.
 
 **The matrix.** The columns are the requirements of one garment: $\begin{pmatrix}2&1\\3&1\end{pmatrix}$.
@@ -131,7 +131,7 @@ A tailor's shop uses $2$ metres of cloth and $3$ hours for a jacket, $1$ metre a
 **The hidden assumption.** Saying that the function is linear means that two orders together cost the sum of the costs. A quantity discount, or a fixed hour to set up the machine, would break this property.
 :::
 
-::: esempio A shadow on the floor
+::: esempio Oblique projection
 The sun is low, and the shadow of a point at height $z$ shifts by $\tfrac12z$ towards the east with respect to the vertical. Where does the shadow of $(x,y,z)$ fall, and with which matrix?
 
 **The three arrows.** The points on the floor coincide with their own shadow, so $(1,0,0)$ goes to $(1,0)$ and $(0,1,0)$ to $(0,1)$. The point $(0,0,1)$, one metre high, casts its shadow at $\left(\tfrac12,0\right)$.
@@ -143,21 +143,21 @@ The sun is low, and the shadow of a point at height $z$ shifts by $\tfrac12z$ to
 
 ## Common mistakes {#errori}
 
-::: errore Calling every line linear
+::: errore Line not through the origin
 The function $y=3x+2$ has a line as its graph, yet $f(0)=2$. In the sense of this lesson only $y=mx$ is linear; with a constant term we speak of an **affine** function.
 :::
 
-::: errore Placing the images as rows
+::: errore Images arranged in rows
 If $T(\vect{e}_1)=(1,3)$ and $T(\vect{e}_2)=(2,0)$, the matrix is $\begin{pmatrix}1&2\\3&0\end{pmatrix}$. Writing the images as rows we obtain the transpose, which describes another transformation.
 :::
 
-::: errore Expecting angles and lengths to be preserved
+::: errore Preservation of angles and lengths
 Rotations and reflections preserve them. A generic matrix preserves parallelism and the ratios between lengths on the same line, and deforms everything else.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the images to the matrix [base]
+::: esercizio Matrix from the images of the standard basis [base]
 $T$ is linear, with $T(1,0)=(2,-1)$ and $T(0,1)=(0,3)$. Write the matrix and calculate $T(4,2)$.
 >>> soluzione
 **The matrix.** $\begin{pmatrix}2&0\\-1&3\end{pmatrix}$.
@@ -165,7 +165,7 @@ $T$ is linear, with $T(1,0)=(2,-1)$ and $T(0,1)=(0,3)$. Write the matrix and cal
 **The image.** $4(2,-1)+2(0,3)=(8,2)$.
 :::
 
-::: esercizio Which transformation it is [base]
+::: esercizio Geometric description of three matrices [base]
 Describe in words the effect of $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$, $\begin{pmatrix}0&0\\0&1\end{pmatrix}$.
 >>> soluzione
 **The first.** It swaps the two arrows: it is the reflection across the line $y=x$.
@@ -175,7 +175,7 @@ Describe in words the effect of $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{
 **The third.** It cancels the first and keeps the second: it is the projection onto the $y$ axis.
 :::
 
-::: esercizio Two arbitrary images [medio]
+::: esercizio Matrix from two generic images [medio]
 $T$ is linear, $T(1,1)=(3,1)$ and $T(1,-1)=(1,5)$. Find the matrix.
 >>> soluzione
 **The first arrow.** $(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)$, so $T(1,0)=\tfrac12(3,1)+\tfrac12(1,5)=(2,3)$.
@@ -185,7 +185,7 @@ $T$ is linear, $T(1,1)=(3,1)$ and $T(1,-1)=(1,5)$. Find the matrix.
 **The matrix.** $\begin{pmatrix}2&1\\3&-2\end{pmatrix}$. Check: applied to $(1,1)$ it gives $(3,1)$.
 :::
 
-::: esercizio Reflecting across any line [medio]
+::: esercizio Reflection about a line [medio]
 Find the matrix of the reflection across the line that forms an angle $\theta$ with the $x$ axis.
 >>> soluzione
 **The first arrow.** $(1,0)$ is at an angle $-\theta$ from the line, and its image at an angle $+\theta$: it ends up in direction $2\theta$, at $(\cos2\theta,\sin2\theta)$.
@@ -195,7 +195,7 @@ Find the matrix of the reflection across the line that forms an angle $\theta$ w
 **The matrix.** $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$, with determinant $-1$. For $\theta=0$ we recover the reflection across the $x$ axis, for $\theta=45°$ the one across $y=x$.
 :::
 
-::: esercizio Is the first property enough? [avanzato]
+::: esercizio Additivity and homogeneity [avanzato]
 A function $T$ satisfies $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ for every pair. Prove that $T(q\vect{v})=qT(\vect{v})$ for every rational number $q$.
 >>> soluzione
 **The positive integers.** $T(2\vect{v})=T(\vect{v}+\vect{v})=2T(\vect{v})$, and by induction $T(n\vect{v})=nT(\vect{v})$.
@@ -209,21 +209,21 @@ A function $T$ satisfies $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ for ever
 
 ## Did you get it? {#domande}
 
-::: domanda A zero column
+::: domanda Meaning of a zero column
 The first column of a $2\times 2$ matrix is $(0,0)$. What does the transformation do?
 ( ) It leaves the $x$ axis still. | A still vector would have itself as its image; here the arrow $(1,0)$ goes to the origin.
 (x) It flattens the $x$ axis onto the origin. | $T(x,0)=x\,T(\vect{e}_1)=\vect{0}$.
 ( ) It sends everything to the origin. | The second column may be different from zero, and then $(0,1)$ survives.
 :::
 
-::: domanda Two known points
+::: domanda Determination from two images
 Of a linear transformation of the plane we know the images of $(1,2)$ and of $(2,4)$. Can the whole matrix be reconstructed?
 (x) No, because the two vectors lie on the same line. | The second image is twice the first and adds nothing.
 ( ) Yes, two images are always enough in the plane. | They are enough when the two vectors form a basis.
 ( ) No, because we need the images of $(1,0)$ and $(0,1)$. | The images of any basis will do, and those can be derived from them.
 :::
 
-::: domanda Shape of a matrix
+::: domanda Dimensions of the associated matrix
 A linear map takes vectors with five components to vectors with two. What is the size of its matrix?
 ( ) $5\times 2$ | It would have two columns, that is the images of only two vectors of the basis.
 (x) $2\times 5$ | Five columns, one per vector of the starting basis, each with two components.

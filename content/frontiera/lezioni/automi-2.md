@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il terzultimo simbolo
+::: problema Condizione sul terzultimo simbolo
 Vogliamo accettare le parole di $0$ e $1$ in cui il **terzultimo** simbolo è $1$, come $0100$ e $11101$. L'automa legge da sinistra a destra e scopre che la parola è finita soltanto quando è finita. Come può sapere, mentre lo legge, che un certo simbolo sarà il terzultimo?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 L'osservazione sugli stati occupati suggerisce come fare a meno del non determinismo. Basta un automa ordinario il cui stato sia **l'insieme** degli stati occupati. Con quattro stati di partenza gli insiemi possibili sono $2^4=16$.
 
-::: previsione Il prezzo della certezza
+::: previsione Numero di stati dopo la determinizzazione
 L'automa del laboratorio ha quattro stati e accetta le parole con $1$ al terzultimo posto. Quanti stati avrà l'automa deterministico corrispondente, contando solo quelli che si possono raggiungere?
 ( ) Quattro, perché il problema è lo stesso.
 ( ) Cinque, con uno stato per gli errori.
@@ -111,7 +111,7 @@ Il non determinismo rende gli automi più brevi e più facili da progettare, e l
 
 ## Esempi svolti {#esempi}
 
-::: esempio Costruzione completa
+::: esempio Applicazione della costruzione dei sottoinsiemi
 L'automa $N$ accetta le parole che finiscono con $01$. Ha gli stati $a$ (iniziale), $b$, $c$ (finale) e le frecce: da $a$ con $0$ verso $a$ e $b$; da $a$ con $1$ verso $a$; da $b$ con $1$ verso $c$. Renderlo deterministico.
 
 **Lo stato iniziale.** $\{a\}$.
@@ -133,7 +133,7 @@ L'automa $N$ accetta le parole che finiscono con $01$. Ha gli stati $a$ (inizial
 **L'interpretazione.** Tre stati su otto possibili. Dicono, nell'ordine: gli ultimi simboli non hanno ancora avviato la terminazione cercata; l'ultimo simbolo è $0$; gli ultimi due sono $01$.
 :::
 
-::: esempio Una freccia senza lettura
+::: esempio Transizione con parola vuota
 Costruire un automa che accetti le parole formate da un certo numero di $0$ seguiti da un certo numero di $1$, eventualmente nessuno: $\varepsilon$, $0$, $011$, $111$.
 
 **Con $\varepsilon$.** Due stati: $p$ legge quanti $0$ si vuole; una freccia $\varepsilon$ porta da $p$ a $q$; $q$, finale, legge quanti $1$ si vuole.
@@ -145,7 +145,7 @@ Costruire un automa che accetti le parole formate da un certo numero di $0$ segu
 **Il risultato.** Tre stati: «ancora $0$», «già cominciati gli $1$», «un $0$ dopo un $1$, parola irrecuperabile».
 :::
 
-::: esempio Simulare senza costruire
+::: esempio Simulazione senza determinizzazione
 Un automa di questo tipo si può usare anche senza costruire tutti i sottoinsiemi. Basta aggiornare, simbolo dopo simbolo, l'insieme degli stati attivi.
 
 ```python Tutte le strade insieme
@@ -178,21 +178,21 @@ print(len(parole), "parole controllate:", giuste)
 
 ## Gli errori tipici {#errori}
 
-::: errore Scambiare il non determinismo per il caso
+::: errore Non determinismo confuso con casualità
 Un automa non deterministico non tira a sorte. Le strade esistono tutte, e la parola è accettata quando ce n'è una che riesce. Dire «accetta con una certa probabilità» descrive un modello diverso, l'automa probabilistico.
 :::
 
-::: errore Fermarsi alla prima strada fallita
+::: errore Rifiuto dopo un solo percorso fallito
 Per concludere che una parola è rifiutata bisogna verificare che **tutte** le strade falliscano. Per concludere che è accettata ne basta una. Le due conclusioni richiedono controlli diversi, e un percorso fallito da solo lascia la questione aperta.
 :::
 
-::: errore Dimenticare le frecce vuote
+::: errore Chiusura rispetto alle transizioni vuote omessa
 Nella costruzione dei sottoinsiemi, dopo ogni lettura vanno aggiunti gli stati raggiungibili con frecce $\varepsilon$, e lo stesso vale per lo stato iniziale. Chi lo dimentica ottiene spesso un automa che rifiuta la parola vuota quando dovrebbe accettarla.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Scrivere la quintupla [base]
+::: esercizio Quintupla dell'automa di parità [base]
 Scrivi la quintupla dell'automa della parità della lezione precedente, che accetta le parole con un numero pari di $1$, e calcola $\hat\delta(p,0110)$ applicando la definizione ricorsiva. Chiama $p$ e $d$ gli stati.
 >>> soluzione
 **La quintupla.** $Q=\{p,d\}$, $\Sigma=\{0,1\}$, $q_0=p$, $F=\{p\}$, con $\delta(p,0)=p$, $\delta(p,1)=d$, $\delta(d,0)=d$, $\delta(d,1)=p$.
@@ -202,7 +202,7 @@ Scrivi la quintupla dell'automa della parità della lezione precedente, che acce
 **La conclusione.** $p\in F$, quindi la parola è accettata.
 :::
 
-::: esercizio Una costruzione breve [base]
+::: esercizio Determinizzazione di un automa a due stati [base]
 L'automa non deterministico $N$ ha gli stati $p$ (iniziale) e $q$ (finale), con $\delta(p,0)=\{p\}$, $\delta(p,1)=\{p,q\}$ e nessuna freccia da $q$. Quali parole accetta? Rendilo deterministico.
 >>> soluzione
 **Il linguaggio.** Si arriva in $q$ leggendo un $1$, e da $q$ è impossibile proseguire. Le parole accettate sono quelle che finiscono con $1$.
@@ -212,7 +212,7 @@ L'automa non deterministico $N$ ha gli stati $p$ (iniziale) e $q$ (finale), con 
 **Il risultato.** Due stati, con $\{p,q\}$ finale. È l'automa dei numeri dispari in binario.
 :::
 
-::: esercizio Otto stati sono necessari [medio]
+::: esercizio Necessità di otto stati [medio]
 Dimostra che un automa **deterministico** che riconosce le parole con $1$ al terzultimo posto ha almeno otto stati.
 >>> soluzione
 **L'idea.** Le parole di lunghezza $3$ sono otto. Mostriamo che portano in otto stati diversi.
@@ -224,7 +224,7 @@ Dimostra che un automa **deterministico** che riconosce le parole con $1$ al ter
 **La contraddizione.** Una delle due parole allungate va accettata e l'altra rifiutata. Se $u$ e $v$ portassero nello stesso stato, anche dopo gli stessi zeri si arriverebbe nello stesso stato, e la risposta sarebbe uguale. Gli stati sono quindi tutti diversi: almeno otto.
 :::
 
-::: esercizio Almeno una delle due [medio]
+::: esercizio Automa per l'unione di due linguaggi [medio]
 Siano $N_1$ e $N_2$ due automi che riconoscono $L_1$ e $L_2$, con $m$ e $n$ stati. Costruisci un automa non deterministico per le parole che stanno in almeno uno dei due linguaggi. Quanti stati ha? Confronta con il prodotto di automi della lezione precedente.
 >>> soluzione
 **La costruzione.** Si aggiunge un nuovo stato iniziale, con due frecce $\varepsilon$ verso i due vecchi stati iniziali. Gli stati finali restano quelli di entrambi.
@@ -234,7 +234,7 @@ Siano $N_1$ e $N_2$ due automi che riconoscono $L_1$ e $L_2$, con $m$ e $n$ stat
 **Il conto.** Gli stati sono $m+n+1$. Il prodotto ne richiede fino a $m\cdot n$. In cambio il prodotto resta deterministico e tratta anche la condizione «entrambi».
 :::
 
-::: esercizio Il complemento [avanzato]
+::: esercizio Complemento e non determinismo [avanzato]
 Per riconoscere le parole che un automa **deterministico** rifiuta basta scambiare stati finali e non finali. Spiega perché, e mostra con l'automa dell'esercizio 2 che la stessa operazione fallisce su un automa non deterministico.
 >>> soluzione
 **Nel caso deterministico.** Ogni parola porta in uno stato solo. Se quello stato era finale, dopo lo scambio diventa non finale, e viceversa. Ogni risposta si capovolge.
@@ -248,21 +248,21 @@ Per riconoscere le parole che un automa **deterministico** rifiuta basta scambia
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere la definizione
+::: domanda Significato di una transizione vuota
 In un automa non deterministico $\delta(q,a)=\varnothing$. Che cosa significa?
 ( ) L'automa torna allo stato iniziale. | Nessuna regola lo prevede: l'insieme vuoto dice che mancano stati di arrivo.
 (x) Le strade che si trovano in $q$ e leggono $a$ si interrompono. | Le altre strade, se ce ne sono, continuano. La parola può ancora essere accettata.
 ( ) La parola è rifiutata. | Lo sarebbe se questa fosse l'unica strada. Altre strade possono arrivare in uno stato finale.
 :::
 
-::: domanda Potenza e brevità
+::: domanda Potenza e concisione del non determinismo
 Che cosa aggiunge il non determinismo agli automi finiti?
 ( ) La possibilità di riconoscere più linguaggi. | La costruzione dei sottoinsiemi dimostra che i linguaggi riconosciuti sono gli stessi.
 (x) Descrizioni più brevi, a volte in misura esponenziale. | Per il simbolo in posizione $k$ dal fondo bastano $k+1$ stati; ogni automa deterministico ne richiede almeno $2^k$.
 ( ) Una lettura più veloce della parola. | La parola si legge in ogni caso un simbolo alla volta, e la simulazione aggiorna più stati a ogni passo.
 :::
 
-::: domanda Quanti sottoinsiemi
+::: domanda Limite superiore agli stati
 Un automa non deterministico ha $10$ stati. Che cosa si può dire dell'automa deterministico più piccolo che riconosce lo stesso linguaggio?
 ( ) Ha esattamente $1024$ stati. | $1024$ è il massimo. Spesso molti sottoinsiemi sono irraggiungibili o equivalenti fra loro.
 ( ) Ha almeno $10$ stati. | Potrebbe averne meno: un automa non deterministico può contenere stati superflui.

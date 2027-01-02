@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A trivial question
+::: problema Undecidability of a simple property
 Let us give up knowing whether a program halts. Let us settle for a more modest question: given a program, will it ever print the word `hello`? It looks like a check for children. Or: do two programs do the same thing? Or again, without programs: with these four domino tiles, repeated at will, can the same word be obtained above and below? For each we would have to redo from scratch the argument of the [contrarian](unit:indecidibilita-e-riduzioni-1). Is there a shortcut?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 Emil Post's tiles: each has a word above and one below. We line up as many as we like, even repeated, until the same word is read above and below.
 
-::: previsione How long the solution can be
+::: previsione Post correspondence problem
 Four tiles: $\tfrac{aab}{a}$, $\tfrac{ab}{abb}$, $\tfrac{ab}{bab}$, $\tfrac{ba}{aab}$. The shortest row that succeeds, how many tiles does it use?
 ( ) Four, one of each kind.
 ( ) Eight.
@@ -83,7 +83,7 @@ Let $\mathcal P$ be a property that concerns **what** a program **computes**, tr
 | Is it longer than a hundred lines? | how it is written | yes |
 | Does it halt within a thousand steps on `x`? | a finite piece of the run | yes |
 
-::: approfondimento Tiles, paving stones, equations
+::: approfondimento Undecidable problems in mathematics
 Emil Post found the main ideas of this theory in the nineteen-twenties, before everyone, and for years kept them in a drawer, fearing they were incomplete. In $1946$ he proved that the game of the tiles is undecidable, and since then it has been the favourite starting point for reductions: it is a problem about words, with no machines in sight. In $1966$ Robert Berger did the same with coloured paving stones: no program says whether a set of shapes can cover the plane. In $1970$ Yuri Matiyasevich, aged twenty-two, completed the work of Martin Davis, Hilary Putnam and Julia Robinson, and closed the problem from which we had started: for equations with integers the procedure sought by Hilbert does not exist.
 :::
 
@@ -112,7 +112,7 @@ From $A$ are born the words "what is read above, followed by the list of the til
 
 ## Worked examples {#esempi}
 
-::: esempio Will it ever print hello?
+::: esempio Reduction from halting to printing a word
 **The right direction.** We reduce $H$ to the new question.
 
 **The translation.** Given $P$ and $x$, we delete from $P$ all the printing instructions and add: run $P$ on $x$, then print `hello`.
@@ -164,21 +164,21 @@ For the last group the search gives up: raising the limit it might find somethin
 
 ## Common mistakes {#errori}
 
-::: errore Reducing in the wrong direction
+::: errore Reduction in the wrong direction
 "My problem reduces to halting" only says that **with** a judge of halting I would solve it. Adding two numbers reduces to halting too, and adding is very easy.
 :::
 
-::: errore Running the program inside the translation
+::: errore Execution of the program during the translation
 The function $f$ must always halt. It may **write** "run $P$ on $x$" in the text it produces, and writing is not running.
 :::
 
-::: errore Applying Rice to how the program is written
+::: errore Rice's theorem on properties of the text
 "It contains the word `while`" is checked in a moment. The theorem concerns the properties that are the same for two programs that always give the same answers, even if written differently.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Checking a reduction [base]
+::: esercizio Checking a reduction between sets [base]
 Let $A$ be the set of the even numbers and $B$ that of the multiples of $10$. Does the function $f(n)=5n$ reduce $A$ to $B$? And $f(n)=10n$?
 >>> soluzione
 **The first.** $5n$ is a multiple of $10$ if and only if $n$ is even: yes.
@@ -186,7 +186,7 @@ Let $A$ be the set of the even numbers and $B$ that of the multiples of $10$. Do
 **The second.** $10n$ is always a multiple of $10$, even for $n=3$, which is odd: the double arrow falls. No.
 :::
 
-::: esercizio Which fall under Rice [base]
+::: esercizio Scope of Rice's theorem [base]
 Which questions are undecidable by Rice's theorem? (a) $P$ gives the same result on $3$ and on $5$. (b) $P$ uses more than ten variables. (c) $P$ halts on infinitely many inputs. (d) $P$ computes a computable function.
 >>> soluzione
 **(a) and (c).** They concern what it computes, and hold for some programs only: undecidable.
@@ -196,7 +196,7 @@ Which questions are undecidable by Rice's theorem? (a) $P$ gives the same result
 **(d)** It holds for every program: the answer is always yes, and is decided without looking.
 :::
 
-::: esercizio Two equal programs [medio]
+::: esercizio Equivalence of programs [medio]
 Prove that deciding whether two programs give the same answers on every input is impossible, reducing to this the problem "does $P$ accept at least one word?".
 >>> soluzione
 **The starting point.** "$P$ accepts at least one word" is undecidable by Rice's theorem, and therefore so is "$P$ accepts none".
@@ -206,7 +206,7 @@ Prove that deciding whether two programs give the same answers on every input is
 **The check.** $P'$ always halts. If $P$ accepts nothing, $P'$ rejects everything like $N$. If $P$ accepts a word, $P'$ accepts the long enough $y$, and differs from $N$. A judge of equality would decide the initial question.
 :::
 
-::: esercizio Tiles with a single letter [medio]
+::: esercizio Post problem with a single letter [medio]
 If the words of the tiles use only the letter $a$, the game becomes decidable. Find the criterion and apply it to $\tfrac{aaa}{a}$, $\tfrac{a}{aaaaa}$.
 >>> soluzione
 **The translation into numbers.** Only the difference $d_i=\lvert s_i\rvert-\lvert t_i\rvert$ counts, and the order makes no difference: we look for quantities, not all zero, with sum of the differences zero.
@@ -216,7 +216,7 @@ If the words of the tiles use only the letter $a$, the game becomes decidable. F
 **The example.** $d_1=2$, $d_2=-4$: four of the first and two of the second, or more briefly two and one. Above $3+3+1=7$ letters, below $1+1+5=7$.
 :::
 
-::: esercizio Reductions stick together [avanzato]
+::: esercizio Transitivity of reductions [avanzato]
 Prove that if $A\le_mB$ and $B\le_mC$ then $A\le_mC$, and that $A\le_mB$ is equivalent to $\overline A\le_m\overline B$. Deduce that $H$ does not reduce to its own complement.
 >>> soluzione
 **Sticking.** If $f$ and $g$ are the two reductions, $g(f(w))$ is always computed, and $w\in A\iff f(w)\in B\iff g(f(w))\in C$.
@@ -228,21 +228,21 @@ Prove that if $A\le_mB$ and $B\le_mC$ then $A\le_mC$, and that $A\le_mB$ is equi
 
 ## Did you get it? {#domande}
 
-::: domanda The direction of the reduction
+::: domanda Construction of a reduction
 You want to prove that problem $N$ is undecidable. What do you build?
 ( ) A translation from $N$ to halting. | It shows that $N$ is at most as hard as halting: it might be easy.
 ( ) A program that solves $N$ in many cases. | On the hard cases the doubt would remain.
 (x) A translation from halting to $N$. | A judge for $N$ would give one for halting.
 :::
 
-::: domanda What Rice concerns
+::: domanda Semantic and syntactic properties
 To which question does Rice's theorem apply?
 ( ) Does the program end with a blank line? | It is a property of the text, we look.
 (x) Does the program return the maximum of every list it receives? | It concerns what it computes, and holds for some programs only.
 ( ) Does the program halt within a hundred steps on the input $0$? | We run it for a hundred steps and we know.
 :::
 
-::: domanda The search that gives up
+::: domanda Bounded search without result
 A program tries all the rows up to a hundred tiles and finds no solutions. What can be concluded?
 ( ) That the game has no solution. | We would need to know when to stop, and no general rule says so.
 (x) That any solution uses more than a hundred tiles. | Beyond that point there is silence.

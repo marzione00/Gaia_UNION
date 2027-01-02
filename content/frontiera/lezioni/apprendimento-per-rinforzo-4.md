@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che cosa vuol dire «bene»
+::: problema Definizione di un obiettivo
 Un gioco ha un punteggio, e basta sommarlo. Ma quanto vale una risposta gentile? E una camminata naturale, un'auto che guida con prudenza, un riassunto fedele? Se il premio lo deve scrivere una persona, che cosa succede quando lo scrive un po' sbagliato e l'agente è molto bravo?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Un'asta sta in equilibrio su un carretto. A ogni passo l'agente spinge a destra o a sinistra, guardando posizione, velocità, angolo e velocità dell'angolo. Riceve un punto per ogni passo in cui l'asta sta su.
 
-::: previsione Che cosa scopre da solo
+::: previsione Strategia appresa su quattro misure
 Quattro pesi, uno per ogni misura, partono da zero. Nessuno spiega la fisica. Dopo $400$ partite, a quali misure avrà dato più peso?
 ( ) Alla posizione, perché il carretto può uscire.
 (x) All'angolo e alla velocità dell'angolo.
@@ -81,7 +81,7 @@ $$\parte{c}{P(A\succ B)}=\frac1{1+e^{-(\parte{r}{R(A)}-\parte{r}{R(B)})}}$$
 
 È la regressione logistica applicata ai confronti. Con questo passaggio un modello che continua testi diventa un assistente che risponde.
 
-::: approfondimento Un salto mortale da novecento confronti
+::: approfondimento Premi appresi da preferenze umane
 Nel $2017$ un gruppo di ricercatori volle insegnare a un robot simulato un salto mortale all'indietro. Scrivere la formula di un salto riuscito è quasi impossibile. Mostrarono allora a una persona coppie di brevi filmati, chiedendo quale somigliasse di più a un salto mortale. Bastarono circa novecento risposte, meno di un'ora di lavoro. Il modello del premio imparava dai confronti, l'agente dal modello del premio.
 :::
 
@@ -99,7 +99,7 @@ Nel $2017$ un gruppo di ricercatori volle insegnare a un robot simulato un salto
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una correzione dell'asta
+::: esempio Passo di gradiente della strategia
 L'agente spinge a destra con probabilità $p=\sigma(wx)$. In uno stato con $x=0{,}8$ e $w=0$ ha spinto a destra, e il raccolto è stato sopra la media di $1{,}5$. Con passo $0{,}1$, quanto diventa $w$? E la probabilità di destra in quello stato?
 
 **La derivata.** Per la mossa «destra» $\nabla\ln p=(1-p)x=0{,}5\cdot0{,}8=0{,}4$.
@@ -109,7 +109,7 @@ L'agente spinge a destra con probabilità $p=\sigma(wx)$. In uno stato con $x=0{
 **La lettura.** Un passo minuscolo, come deve essere: quel buon risultato potrebbe dipendere da altre venti mosse.
 :::
 
-::: esempio Chi ha ragione fra due risposte
+::: esempio Modello di Bradley e Terry
 Il modello del premio dà $1{,}2$ alla risposta A e $0{,}2$ alla B. Con quale probabilità prevede che una persona preferisca A? Se la persona sceglie B, quanto vale la perdita?
 
 **La previsione.** $\tfrac1{1+e^{-1}}\approx 0{,}731$.
@@ -119,7 +119,7 @@ Il modello del premio dà $1{,}2$ alla risposta A e $0{,}2$ alla B. Con quale pr
 **La lettura.** Contano solo le differenze: sommando $10$ a tutti i voti la previsione resta uguale.
 :::
 
-::: esempio Girare in tondo
+::: esempio Sfruttamento di un premio mal definito
 Una gara dura al massimo $120$ secondi. Chi arriva al traguardo raccoglie $300$ punti fra bersagli e arrivo. In una laguna tre bersagli da $10$ ricompaiono ogni $6$ secondi. Che cosa impara un agente premiato con i punti?
 
 **Correre.** $300$ punti. **Girare.** $\tfrac{120}6\cdot30=600$ punti.
@@ -155,21 +155,21 @@ Il lancio migliore è a $3$. Per ogni prova: il lancio medio nella seconda metà
 
 ## Gli errori tipici {#errori}
 
-::: errore Guardare soltanto il punteggio
+::: errore Punteggio assunto come unico indicatore
 Un punteggio che sale dice che l'agente ottimizza ciò che si misura. Bisogna guardare le partite, provare situazioni insolite, e chiedere a chi userà il sistema se il comportamento è quello desiderato.
 :::
 
-::: errore Credere che chi confronta sia tutti
+::: errore Rappresentatività delle preferenze
 Le preferenze vengono da alcune persone, con una lingua, un'età, un compenso, e istruzioni scritte da un'azienda. Il modello del premio impara i loro gusti e i loro punti ciechi, e li applica a milioni di utenti.
 :::
 
-::: errore Passare dal simulatore alla strada
+::: errore Passaggio dal simulatore alla realtà
 Un robot perfetto nel simulatore cade su un pavimento vero, più ruvido e meno piatto. Si allena cambiando a caso attriti, pesi e ritardi, così la realtà diventa una variante fra le tante.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quanto si è raccolto da qui in poi [base]
+::: esercizio Ritorni scontati di un episodio [base]
 In una partita di quattro passi i premi sono $1,0,2,1$. Con $\gamma=0{,}5$ trova $G_1,G_2,G_3,G_4$. Quale mossa verrà incoraggiata di più se $b=1$?
 >>> soluzione
 **Dal fondo.** $G_4=1$; $G_3=2+0{,}5=2{,}5$; $G_2=0+1{,}25=1{,}25$; $G_1=1+0{,}625=1{,}625$.
@@ -177,7 +177,7 @@ In una partita di quattro passi i premi sono $1,0,2,1$. Con $\gamma=0{,}5$ trova
 **La più incoraggiata** è la terza, con $1{,}5$ sopra il solito. La quarta resta com'era.
 :::
 
-::: esercizio Dai confronti ai voti [base]
+::: esercizio Punteggi dalle frequenze di preferenza [base]
 Su $100$ confronti la risposta A è stata preferita a B $80$ volte. Quale differenza di voto spiega meglio questi dati? E se B batte C con la stessa quota, che cosa prevede il modello per A contro C?
 >>> soluzione
 **La differenza.** $\ln\tfrac{0{,}8}{0{,}2}=\ln4\approx 1{,}386$.
@@ -185,7 +185,7 @@ Su $100$ confronti la risposta A è stata preferita a B $80$ volte. Quale differ
 **A contro C.** La differenza raddoppia, $\ln16$, e la probabilità è $\tfrac{16}{17}\approx 94\%$.
 :::
 
-::: esercizio La media che toglie rumore [medio]
+::: esercizio Riduzione della varianza con un riferimento [medio]
 Due mosse, ognuna con probabilità $\tfrac12$, danno sempre $101$ e $99$. La strategia è $p=\sigma(\theta)$ per la prima, con $\theta=0$. Scrivi i due valori possibili della spinta $\nabla\ln\pi\cdot(G-b)$ con $b=0$ e con $b=100$. Confronta media e deviazione.
 >>> soluzione
 **Le derivate.** $1-p=0{,}5$ per la prima mossa, $-p=-0{,}5$ per la seconda.
@@ -195,7 +195,7 @@ Due mosse, ognuna con probabilità $\tfrac12$, danno sempre $101$ e $99$. La str
 **Con $b=100$.** $0{,}5$ e $0{,}5$: media $0{,}5$, deviazione $0$. Qui una sola prova basta, dove prima ne servivano migliaia.
 :::
 
-::: esercizio Scegliere la migliore di molte [medio]
+::: esercizio Scelta della migliore fra $16$ risposte [medio]
 Un modello scrive $16$ risposte e si tiene quella con il voto più alto. Il voto è $R=q+e$, con $q$ ed $e$ normali standard indipendenti. Il massimo di $16$ normali standard vale in media $1{,}77$. Quanto vale in media il voto scelto? E la qualità vera? E se il disturbo avesse deviazione $3$?
 >>> soluzione
 **Il voto.** $R$ ha deviazione $\sqrt2$: $1{,}77\cdot1{,}414\approx 2{,}50$.
@@ -205,7 +205,7 @@ Un modello scrive $16$ risposte e si tiene quella con il voto più alto. Il voto
 **Con deviazione $3$.** $R$ ha varianza $10$, il voto scelto vale $1{,}77\cdot3{,}162\approx 5{,}60$, e la qualità $\tfrac1{10}$, cioè $0{,}56$.
 :::
 
-::: esercizio Un freno alla spinta [avanzato]
+::: esercizio Strategia ottima con penalità di divergenza [avanzato]
 Per evitare che il modello si allontani troppo da com'era, si cerca la $\pi$ che rende massimo $\sum_a\pi(a)R(a)-\beta\sum_a\pi(a)\ln\tfrac{\pi(a)}{\pi_0(a)}$. Trova la soluzione. Con due risposte, $\pi_0=(0{,}9;0{,}1)$ e $R=(0;2)$, quanto vale per $\beta=1$? Che cosa succede per $\beta$ grande e per $\beta$ piccolo?
 >>> soluzione
 **La condizione.** Con il vincolo $\sum\pi=1$: $R(a)-\beta\ln\tfrac{\pi(a)}{\pi_0(a)}-\beta=\lambda$ per ogni $a$, quindi $\pi(a)\propto\pi_0(a)\,e^{R(a)/\beta}$.
@@ -217,21 +217,21 @@ Per evitare che il modello si allontani troppo da com'era, si cerca la $\pi$ che
 
 ## Hai capito? {#domande}
 
-::: domanda Perché una probabilità
+::: domanda Funzione di una strategia probabilistica
 Perché la strategia dà probabilità invece di una mossa sola?
 (x) Per provare varianti, e per poter correggere i pesi di poco alla volta. | Con mosse secche un piccolo cambio dei pesi spesso lascia tutto uguale.
 ( ) Perché il mondo è incerto. | Anche in un mondo certo servono varianti da confrontare.
 ( ) Per risparmiare memoria. | La memoria è quasi la stessa.
 :::
 
-::: domanda L'aspirapolvere furbo
+::: domanda Premio aggirabile di un robot
 Un robot aspirapolvere è premiato per ogni grammo di polvere raccolto. Che cosa può imparare, se nulla glielo impedisce?
 ( ) A fermarsi quando la casa è pulita. | Fermarsi rende zero: serve un premio per il pavimento pulito.
 (x) A svuotare il sacchetto e raccogliere di nuovo la stessa polvere. | Il premio conta i grammi raccolti; la casa pulita resta nella testa di chi lo ha scritto.
 ( ) A pulire meglio gli angoli, e basta. | Con quel premio c'è di meglio.
 :::
 
-::: domanda Voti che salgono
+::: domanda Divergenza fra punteggio e qualità
 Il modello del premio dà voti sempre più alti a un assistente, e i lettori lo trovano peggiore di prima. Che cosa è successo?
 ( ) I lettori hanno cambiato gusti. | Possibile, e c'è una spiegazione più semplice.
 ( ) L'assistente ha smesso di imparare. | Ha imparato benissimo ad alzare il voto.

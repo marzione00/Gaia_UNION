@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A thermometer to correct
+::: problema Calibration of a temperature sensor
 A cheap sensor reads $2$, $12$, $21$, $33$, $42$ degrees when a reference thermometer shows $0$, $10$, $20$, $30$, $40$. We want to use it all the same. If tomorrow it reads $27$, what is the true temperature? How far can we trust the answer, and what would happen if it read $90$?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One wrong point out of five
+::: previsione Influence of an outlier
 Four points lie exactly on the line $y=x+1$: $(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$. The fifth, $(5,6)$, is copied wrongly and becomes $(5,2)$. How does the slope of the best line change?
 ( ) It stays almost $1$, because four points out of five are right.
 ( ) It drops to about $0.8$, one fifth less.
@@ -85,7 +85,7 @@ The result is advice for whoever plans the measurements: widening the interval o
 | size growing with $x$ | the precision changes | weight the measurements |
 | one much larger than the others | a mistake, or a rare and interesting case | check the source before removing it |
 
-::: approfondimento More columns, smaller residuals, worse predictions
+::: approfondimento Overfitting
 Adding columns to $A$ the column space grows and the error on the data always decreases. With as many unknowns as there are points it vanishes: a polynomial of degree $6$ passes through any seven points. The advantage is illusory, because that curve has also learned the measurement errors, and between one point and the next it oscillates. The remedy is simple: hide one data point, build the model with the others, compare the prediction with the hidden value. Repeating for every point we obtain an honest judgement, and usually a model with few columns wins. The program of this lesson carries out the test.
 :::
 
@@ -99,7 +99,7 @@ Adding columns to $A$ the column space grows and the error on the data always de
 
 ## Worked examples {#esempi}
 
-::: esempio Calibrating the sensor
+::: esempio Calibration line
 Find the line that links the reading $y$ to the true temperature $x$ and correct the reading $27$.
 
 **The means.** $\bar x=20$, $\bar y=22$. The deviations from them are $u=(-20,-10,0,10,20)$ and $(-20,-10,-1,11,20)$.
@@ -111,7 +111,7 @@ Find the line that links the reading $y$ to the true temperature $x$ and correct
 **The confidence.** The residuals are $0.2$; $0.1$; $-1$; $0.9$; $-0.2$: we can expect an error of around one degree. For a reading of $90$ the formula would give $87.3$, outside the tested interval. The sensor might behave in a completely different way, and the only serious answer is to measure.
 :::
 
-::: esempio How much the line explains
+::: esempio Computation of $R^2$
 Calculate $R^2$ for the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ and the line $y=1.1x$.
 
 **The total spread.** $\bar y=2.75$ and $S_{\text{tot}}=3.0625+0.0625+0.5625+5.0625=8.75$.
@@ -121,7 +121,7 @@ Calculate $R^2$ for the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ and the line $
 **The ratio.** $R^2=1-\tfrac{2.7}{8.75}\approx 0.69$. The line accounts for about seven tenths of the spread. With four points this is a weak indication: only two data points would always give $R^2=1$, whatever the phenomenon.
 :::
 
-::: esempio A slope that resists errors
+::: esempio Robust slope estimate
 For the five points of the experiment, with the wrong value $(5,2)$, calculate the slopes of all the pairs and take their median.
 
 **The pairs.** Among the four correct points the six slopes all equal $1$. With the fifth we get $0$, $-\tfrac13$, $-1$, $-3$.
@@ -173,21 +173,21 @@ degree  on data  on hidden
 
 ## Common mistakes {#errori}
 
-::: errore Confusing correlation and cause
+::: errore Correlation mistaken for causation
 Ice cream sales and drownings rise together, because both increase in summer. The line describes the common trend and is silent about the reason. To establish a cause we need an experiment in which a single thing is changed.
 :::
 
-::: errore Inverting the line by swapping the axes
+::: errore Inversion of the regression line
 The best line for predicting $y$ from $x$ minimises the vertical residuals. The one for predicting $x$ from $y$ minimises the horizontal residuals, and is a different line, except when $R^2=1$. The product of the two slopes equals $R^2$.
 :::
 
-::: errore Extending the line beyond the data
+::: errore Extrapolation beyond the data
 A child grows by about $6$ centimetres a year between the ages of four and ten. The same line would assign him almost four metres at the age of fifty. The data guarantee the shape only where they were collected.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Using the line [base]
+::: esercizio Predictions from a regression line [base]
 A regression line is $y=4+1.5x$, found with $x$ between $0$ and $20$. Predict $y$ for $x=8$ and calculate the residual if the observed value is $15.2$.
 >>> soluzione
 **The prediction.** $4+12=16$.
@@ -195,7 +195,7 @@ A regression line is $y=4+1.5x$, found with $x$ between $0$ and $20$. Predict $y
 **The residual.** $15.2-16=-0.8$: the data point lies below the line. The point $x=8$ is inside the interval, so the prediction is legitimate.
 :::
 
-::: esercizio From the means to the line [base]
+::: esercizio Line from the means and centred sums [base]
 For the points $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ find the line with the formula of the means.
 >>> soluzione
 **The means.** $\bar x=5$, $\bar y=4$. Residuals from them: $(-3,-1,1,3)$ and $(-3,0,0,3)$.
@@ -205,7 +205,7 @@ For the points $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ find the line with the formula
 **The line.** $y=4+0.9(x-5)=0.9x-0.5$.
 :::
 
-::: esercizio The coefficient of determination [medio]
+::: esercizio Coefficient of determination in two ways [medio]
 Calculate $R^2$ for the previous exercise in two ways.
 >>> soluzione
 **With the residuals.** Predicted values: $1.3$; $3.1$; $4.9$; $6.7$. Residuals: $-0.3$; $0.9$; $-0.9$; $0.3$. $S_{\text{res}}=1.8$, $S_{\text{tot}}=18$, so $R^2=0.9$.
@@ -213,7 +213,7 @@ Calculate $R^2$ for the previous exercise in two ways.
 **With the cosine.** $\tfrac{18^2}{20\cdot 18}=0.9$.
 :::
 
-::: esercizio Changing units [medio]
+::: esercizio Effect of a change of units [medio]
 A line $y=q+mx$ links the height $x$ in centimetres to the mass $y$ in kilograms. How do $q$, $m$ and $R^2$ change if the heights are measured in metres?
 >>> soluzione
 **The substitution.** If $z$ is the height in metres, $x=100z$ and $y=q+100m\,z$.
@@ -223,7 +223,7 @@ A line $y=q+mx$ links the height $x$ in centimetres to the mass $y$ in kilograms
 **The quality.** The column space is the same, and so are the projection, the residuals and $R^2$. A large slope depends on the units, and by itself says little about the strength of the link.
 :::
 
-::: esercizio Where to place six measurements [avanzato]
+::: esercizio Design of an experiment [avanzato]
 Six measurements can be made with $x$ between $0$ and $10$. Compare the uncertainty on the slope if we choose $0,2,4,6,8,10$ or three measurements at $0$ and three at $10$. What is the price of the second choice?
 >>> soluzione
 **Equally spaced.** $\bar x=5$ and $\sum(x_i-\bar x)^2=25+9+1+1+9+25=70$.
@@ -237,21 +237,21 @@ Six measurements can be made with $x$ between $0$ and $10$. Compare the uncertai
 
 ## Did you get it? {#domande}
 
-::: domanda The point in the centre
+::: domanda Effect of an outlier at the centre
 An anomalous data point has x-coordinate equal to the mean $\bar x$. What effect does it have on the slope?
 (x) None. | Its weight in the formula is $(x_i-\bar x)^2=0$. It shifts the line vertically.
 ( ) The greatest, because it lies at the most important point. | The influence grows with the distance from the centre, which here is zero.
 ( ) It depends on how anomalous it is. | Multiplying by a zero weight, any anomaly disappears from the slope.
 :::
 
-::: domanda A perfect $R^2$
+::: domanda Interpretation of $R^2=1$
 A polynomial of degree $9$ built on ten points has $R^2=1$. What do we deduce?
 ( ) That it describes the phenomenon perfectly. | Any group of ten points with different x-coordinates would give the same result, even numbers chosen at random.
 (x) Nothing about the phenomenon. | Ten unknowns always pass through ten points. The judgement requires data that the model did not know.
 ( ) That the data are free of errors. | The errors have been absorbed by the curve together with everything else.
 :::
 
-::: domanda Residuals in the shape of a smile
+::: domanda Systematic structure in the residuals
 The residuals of a line are $+3,0,-1,-2,-2,-1,0,+3$, in the order of the $x$ values. What do they suggest?
 ( ) That the line is good, because the sum is zero. | The sum is zero for every regression line with an intercept.
 ( ) That the first value should be removed. | It is among the largest, and is part of a regular pattern shared by all.

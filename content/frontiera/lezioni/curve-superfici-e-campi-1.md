@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una curva presa a novanta all'ora
+::: problema Accelerazione in una curva
 Un'auto percorre una strada di montagna a velocità costante. I passeggeri sentono una spinta di lato che cambia da curva a curva, e in qualche punto si aggrappano alla maniglia. La strada ha una formula. Dove si sentirà la spinta più forte, e quanto è lungo il percorso?
 :::
 
@@ -31,7 +31,7 @@ L'immagine del viaggio ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove si piega di più un'ellisse
+::: previsione Curvatura massima di un'ellisse
 Un'ellisse ha semiassi $2$ in orizzontale e $1$ in verticale. La curvatura nella punta di destra, $(2,0)$, rispetto a quella in alto, $(0,1)$, è:
 ( ) due volte più grande
 ( ) quattro volte più grande
@@ -80,7 +80,7 @@ $$\parte{v}{\mathbf v}=|\mathbf v|\,\mathbf T\qquad\mathbf a=\parte{t}{\frac{d|\
 
 Tre casi da ricordare: una retta ha $\kappa=0$, un cerchio di raggio $R$ ha $\kappa=\tfrac1R$ ovunque, il grafico di $f$ ha $\kappa=\dfrac{f''}{(1+f'^2)^{3/2}}$. Dove il grafico è quasi piatto, la curvatura è la derivata seconda.
 
-::: approfondimento Il giro della morte che faceva male
+::: approfondimento Clotoide nelle montagne russe
 Alla fine dell'Ottocento alcune montagne russe avevano un giro della morte perfettamente circolare. Entrando nel cerchio dalla pista piana la curvatura passava in un istante da zero a $\tfrac1R$: la spinta arrivava come un colpo, più forte proprio in basso, dove il vagone è più veloce. Diversi passeggeri si fecero male al collo, e il cerchio fu abbandonato. La soluzione è una curva che Eulero aveva già studiato, la **clotoide**, in cui la curvatura cresce in proporzione alla strada percorsa: $\kappa=s/A^2$. Girando il volante a velocità costante si percorre proprio una clotoide. Le ferrovie e le autostrade la usano per raccordare rettilinei e curve dal secolo scorso, e nel 1976 l'ingegnere Werner Stengel la portò nelle montagne russe: da allora i giri della morte hanno la forma di una goccia.
 :::
 
@@ -98,7 +98,7 @@ con $\xi$ e $\eta$ dentro l'intervallo. Se le derivate sono continue, per $h$ pi
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il corrimano di una scala a chiocciola
+::: esempio Lunghezza di un'elica
 Il corrimano ha raggio $1$ m e sale di $3$ m a ogni giro. Quanto è lungo un giro?
 
 **La curva.** $\mathbf r(t)=\left(\cos t,\;\sin t,\;\tfrac{3t}{2\pi}\right)$, con $0\le t\le2\pi$.
@@ -108,7 +108,7 @@ Il corrimano ha raggio $1$ m e sale di $3$ m a ogni giro. Quanto è lungo un gir
 **La lunghezza.** $\sqrt{4\pi^2+9}=6{,}96$ m. È l'ipotenusa di un triangolo con cateti $2\pi$ e $3$: srotolando il cilindro l'elica diventa una retta.
 :::
 
-::: esempio La spinta nella curva
+::: esempio Accelerazione centripeta in automobile
 A $90$ km/h, cioè $25$ m/s, si percorre una curva di raggio $125$ m. Quale accelerazione laterale si sente? E a $45$ km/h?
 
 **Il conto.** $\tfrac{25^2}{125}=5$ m/s², circa metà della gravità: vicino al limite di aderenza sul bagnato.
@@ -143,21 +143,21 @@ A ogni raddoppio ciò che manca si divide per quattro. Le spezzate restano sempr
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere la curva con il suo grafico
+::: errore Curva confusa con i grafici delle componenti
 $\mathbf r(t)=(\cos t,\sin t)$ è un cerchio, e i grafici di $\cos t$ e $\sin t$ sono onde. Le due funzioni dicono **dove** si è all'istante $t$; il tempo nel disegno della strada manca.
 :::
 
-::: errore Usare la derivata seconda come curvatura
+::: errore Derivata seconda usata come curvatura
 Per $y=x^2$ la derivata seconda è $2$ ovunque, e la parabola si raddrizza salendo: in $x=1$ la curvatura è $\tfrac2{5^{3/2}}=0{,}18$. Il denominatore conta.
 :::
 
-::: errore Credere che a rapidità costante l'accelerazione sia zero
+::: errore Accelerazione nulla a rapidità costante
 Cambia la direzione della velocità, quindi la velocità. L'accelerazione è perpendicolare alla strada, ed è ciò che si sente in curva.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una lunghezza che si lascia calcolare [base]
+::: esercizio Calcolo di una lunghezza d'arco [base]
 Trova la lunghezza di $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ per $0\le t\le3$.
 >>> soluzione
 **La rapidità.** $\mathbf r'=(1,\sqrt t)$, quindi $\sqrt{1+t}$.
@@ -167,7 +167,7 @@ Trova la lunghezza di $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ per $0\le 
 **Il controllo.** La distanza in linea d'aria è $\sqrt{9+12}=4{,}58$: un po' meno, come deve.
 :::
 
-::: esercizio Velocità e accelerazione [base]
+::: esercizio Moto circolare uniforme [base]
 Per $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ trova rapidità, modulo dell'accelerazione e raggio. Verifica che $|\mathbf a|=\tfrac{|\mathbf v|^2}R$.
 >>> soluzione
 **Le derivate.** $\mathbf r'=6(-\sin2t,\cos2t)$, $\mathbf r''=-12(\cos2t,\sin2t)$: moduli $6$ e $12$.
@@ -175,7 +175,7 @@ Per $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ trova rapidità, modulo dell'accelerazion
 **La verifica.** $R=3$ e $\tfrac{36}3=12$. L'accelerazione punta al centro.
 :::
 
-::: esercizio Le curvature di un'ellisse [medio]
+::: esercizio Curvatura di un'ellisse [medio]
 Per $\mathbf r=(a\cos t,b\sin t)$ calcola $\kappa(t)$, e i valori ai quattro vertici con $a=2$, $b=1$.
 >>> soluzione
 **Il numeratore.** $x'y''-y'x''=ab\sin^2t+ab\cos^2t=ab$.
@@ -185,7 +185,7 @@ Per $\mathbf r=(a\cos t,b\sin t)$ calcola $\kappa(t)$, e i valori ai quattro ver
 **I vertici.** In $(\pm2,0)$: $\tfrac a{b^2}=2$. In $(0,\pm1)$: $\tfrac b{a^2}=0{,}25$. Con $a=b$ si ritrova $\tfrac1a$.
 :::
 
-::: esercizio La velocità sicura [medio]
+::: esercizio Velocità di sicurezza su una parabola [medio]
 Una strada segue la parabola $y=\tfrac{x^2}{200}$, in metri. Si vuole un'accelerazione laterale di al massimo $4$ m/s². A quale velocità si può passare per il vertice?
 >>> soluzione
 **La curvatura.** Nel vertice $f'=0$, quindi $\kappa=f''=\tfrac1{100}$ e $R=100$ m.
@@ -195,7 +195,7 @@ Una strada segue la parabola $y=\tfrac{x^2}{200}$, in metri. Si vuole un'acceler
 **Il resto della strada.** Lontano dal vertice la parabola si raddrizza, e la velocità ammessa cresce: il vertice è il punto più severo.
 :::
 
-::: esercizio La strada di un punto sulla ruota [avanzato]
+::: esercizio Cicloide [avanzato]
 Un punto sul bordo di una ruota di raggio $1$ percorre la cicloide $\mathbf r=(t-\sin t,\;1-\cos t)$. Trova la rapidità, la lunghezza di un arco completo e che cosa accade in $t=0$.
 >>> soluzione
 **La rapidità.** $\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}=2\sin\tfrac t2$.
@@ -207,21 +207,21 @@ Un punto sul bordo di una ruota di raggio $1$ percorre la cicloide $\mathbf r=(t
 
 ## Hai capito? {#domande}
 
-::: domanda Stessa strada, doppia velocità
+::: domanda Effetto di una rapidità doppia
 Si ripercorre una strada con rapidità doppia in ogni punto. Che cosa resta uguale?
 ( ) L'accelerazione laterale. | Si moltiplica per quattro.
 (x) Lunghezza e curvatura. | Appartengono alla strada, comunque la si percorra.
 ( ) Il vettore velocità. | Ha la stessa direzione e modulo doppio.
 :::
 
-::: domanda Una mappa ingrandita
+::: domanda Curvatura e cambio di scala
 Si ingrandisce di dieci volte il disegno di una curva. La curvatura nei punti corrispondenti:
 ( ) Resta la stessa, perché la forma è la stessa. | Gli angoli restano, la strada per compierli si allunga.
 ( ) Si moltiplica per dieci. | È il raggio a moltiplicarsi per dieci.
 (x) Si divide per dieci. | È l'inverso di una lunghezza.
 :::
 
-::: domanda Accelerazione di traverso
+::: domanda Accelerazione perpendicolare alla velocità
 In un certo tratto l'accelerazione è sempre perpendicolare alla velocità. Allora:
 (x) La rapidità è costante. | La derivata di $|\mathbf v|^2$ è $2\,\mathbf v\cdot\mathbf a=0$.
 ( ) La strada è diritta. | È vero il contrario: la direzione cambia di continuo.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un miliardo di aggiunte ¦ A billion additions
+::: problema Costo di una lista che cresce ¦ Cost of a growing list
 Una lista di Python cresce di un elemento alla volta con `append`. La memoria è a blocchi: quando il blocco è pieno bisogna prenderne uno più grande e **ricopiare tutto**. Con un milione di elementi, una singola aggiunta può costare un milione di copie. Eppure i manuali dicono che `append` ha costo costante. Chi ha ragione?
 @ A list in Python grows by one element at a time with `append`. Memory comes in blocks: when the block is full a larger one must be taken and **everything copied**. With a million elements, a single addition can cost a million copies. And yet the manuals say that `append` has constant cost. Who is right?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The position of a city is fixed. A growth is judged **from a certain $n$ on**: before, anything can happen.
 
 # esperimento
-::: previsione Quante copie in tutto ¦ How many copies in all
+::: previsione Numero totale di copie ¦ Total number of copies
 Una lista parte con un posto e **raddoppia** ogni volta che è piena. Aggiungendo $1025$ elementi, quante copie si fanno in tutto?
 @ A list starts with one place and **doubles** every time it is full. Adding $1025$ elements, how many copies are made in all?
 ( ) Circa mezzo milione.
@@ -81,7 +81,7 @@ Una struttura ha **costo ammortizzato** al più $c$ se ogni sequenza di $m$ oper
 :::
 Ora il problema iniziale ha una risposta: `append` costa $\Theta(n)$ nel caso peggiore, e ammortizzato $O(1)$. Chi scrive un milione di righe in un file può contare sul secondo; chi controlla il freno di un'auto deve guardare il primo.
 @ Now the initial problem has an answer: `append` costs $\Theta(n)$ in the worst case, and amortised $O(1)$. Whoever writes a million lines in a file can rely on the second; whoever controls the brakes of a car must look at the first.
-::: approfondimento Una lettera che ha cambiato mestiere ¦ A letter that changed trade
+::: approfondimento Origine della notazione O grande ¦ Origin of big O notation
 La $O$ nacque nel $1894$ in un libro di teoria dei numeri di Paul Bachmann, per dire quanto può essere grande un errore, e fu resa popolare da Edmund Landau. Per ottant'anni restò ai matematici. Quando gli informatici la presero, cominciarono a usarla per tutto, anche per dire «almeno». Nel $1976$ Donald Knuth, stanco della confusione, scrisse una breve lettera a una rivista con un titolo scherzoso, in cui proponeva $\Omega$ per i limiti dal basso e $\Theta$ per quelli esatti. Aveva cercato nei vecchi testi chi avesse già usato quei simboli, e aveva chiesto il parere di molti colleghi per posta. La proposta concludeva che, senza obiezioni, le riviste avrebbero dovuto adottarla. Così è stato, e nelle conversazioni la $O$ continua a essere usata anche dove si intende $\Theta$.
 @ The $O$ was born in $1894$ in a book on number theory by Paul Bachmann, to say how large an error can be, and was made popular by Edmund Landau. For eighty years it stayed with the mathematicians. When computer scientists took it, they began to use it for everything, even to say "at least". In $1976$ Donald Knuth, tired of the confusion, wrote a short letter to a journal with a playful title, in which he proposed $\Omega$ for limits from below and $\Theta$ for exact ones. He had searched old texts for whoever had already used those symbols, and had asked the opinion of many colleagues by post. The proposal concluded that, failing objections, journals should adopt it. So it went, and in conversation $O$ goes on being used even where $\Theta$ is meant.
 :::
@@ -95,7 +95,7 @@ La $O$ nacque nel $1894$ in un libro di teoria dei numeri di Paul Bachmann, per 
 @ **A fixed increase is quadratic.** With $d$ more places each time, the copies are $d'+(d'+d)+(d'+2d)+\dots$, about $\tfrac md$ terms up to $m$: the sum is about $\tfrac{m^2}{2d}$. Hence $\Theta(m)$ per addition, whatever $d$ is. $\square$
 
 # esempi
-::: esempio Trovare le costanti ¦ Finding the constants
+::: esempio Dimostrazione con le costanti ¦ Proof with the constants
 Dimostra dalla definizione che $3n^2+50n+7=\Theta(n^2)$.
 @ Prove from the definition that $3n^2+50n+7=\Theta(n^2)$.
 **Il pavimento.** $3n^2+50n+7\ge3n^2$ per ogni $n\ge1$: $c_1=3$.
@@ -105,7 +105,7 @@ Dimostra dalla definizione che $3n^2+50n+7=\Theta(n^2)$.
 **Una fascia più stretta.** $c_2=4$ richiede $50n+7\le n^2$, vera da $n_0=51$. Soffitto più basso, $n_0$ più lontano. Per la definizione basta trovarne uno.
 @ **A narrower band.** $c_2=4$ requires $50n+7\le n^2$, true from $n_0=51$. A lower ceiling, a more distant $n_0$. For the definition finding one is enough.
 :::
-::: esempio Un contatore binario ¦ A binary counter
+::: esempio Costo ammortizzato di un contatore binario ¦ Amortised cost of a binary counter
 Un contatore di $k$ bit parte da zero e aumenta di uno $m$ volte. Un aumento può cambiare fino a $k$ bit. Quanti ne cambia in media?
 @ A counter of $k$ bits starts from zero and increases by one $m$ times. An increase can change up to $k$ bits. How many does it change on average?
 **Colonna per colonna.** Il bit $0$ cambia ogni volta, il bit $1$ una volta su due, il bit $j$ una volta ogni $2^j$.
@@ -157,21 +157,21 @@ Allargarsi di un ottavo costa più copie del raddoppio, e la media si ferma lo s
 @ Widening by an eighth costs more copies than doubling, and the average stops all the same: what matters is that the increase is **in proportion**. Python does so, and over a hundred thousand additions it changes block a few dozen times.
 
 # errori
-::: errore Dire «O» e intendere «esattamente» ¦ Saying "O" and meaning "exactly"
+::: errore Limite superiore usato come stima esatta ¦ Upper bound used as an exact estimate
 «Questo metodo è $O(n^3)$, quello è $O(n^2)$, quindi il secondo è più veloce»: il primo potrebbe costare $n$, e la frase sarebbe vera. Per confrontare servono $\Theta$, oppure un limite dal basso sul primo.
 @ "This method is $O(n^3)$, that one is $O(n^2)$, so the second is faster": the first could cost $n$, and the sentence would be true. To compare we need $\Theta$, or a limit from below on the first.
 :::
-::: errore Legare O al caso peggiore ¦ Tying O to the worst case
+::: errore O grande associato al caso peggiore ¦ Big O tied to the worst case
 $O$ e $\Omega$ sono relazioni fra funzioni. Il caso peggiore, il medio e il migliore sono tre funzioni, e di ciascuna si possono dire tutte e tre le lettere.
 @ $O$ and $\Omega$ are relations between functions. The worst case, the average and the best are three functions, and of each all three letters can be said.
 :::
-::: errore Dimenticare il fattore quando conta ¦ Forgetting the factor when it matters
+::: errore Costante trascurata quando conta ¦ Constant neglected when it matters
 Due metodi $\Theta(n)$ possono differire di mille volte. La notazione serve a scegliere fra crescite diverse; a parità di crescita si misura.
 @ Two $\Theta(n)$ methods can differ by a thousand times. The notation serves to choose between different growths; for equal growth we measure.
 :::
 
 # esercizi
-::: esercizio Vero o falso ¦ True or false [base]
+::: esercizio Verifica di quattro relazioni ¦ Check of four relations [base]
 Decidi: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; (d) $2^{n+1}=O(2^n)$; (e) $2^{2n}=O(2^n)$.
 @ Decide: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; (d) $2^{n+1}=O(2^n)$; (e) $2^{2n}=O(2^n)$.
 >>> soluzione
@@ -181,7 +181,7 @@ Decidi: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; 
 **False.** (b): $\tfrac{n^2}{5n+3}$ cresce senza limite. (e): $\tfrac{2^{2n}}{2^n}=2^n$, nessuna costante la contiene.
 @ **False.** (b): $\tfrac{n^2}{5n+3}$ grows without limit. (e): $\tfrac{2^{2n}}{2^n}=2^n$, no constant contains it.
 :::
-::: esercizio Semplificare ¦ Simplifying [base]
+::: esercizio Semplificazione con Theta ¦ Simplification with Theta [base]
 Scrivi con $\Theta$, nel modo più semplice: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$; $3\sqrt n+\log_2n$; $\log_2(n^5)$; $n+n\,(1+\tfrac12+\dots+\tfrac1n)$.
 @ Write with $\Theta$, in the simplest way: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$; $3\sqrt n+\log_2n$; $\log_2(n^5)$; $n+n\,(1+\tfrac12+\dots+\tfrac1n)$.
 >>> soluzione
@@ -191,7 +191,7 @@ Scrivi con $\Theta$, nel modo più semplice: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$;
 **Le altre.** $5\log_2n=\Theta(\log n)$; la somma armonica è $\Theta(\log n)$, quindi $\Theta(n\log n)$.
 @ **The others.** $5\log_2n=\Theta(\log n)$; the harmonic sum is $\Theta(\log n)$, hence $\Theta(n\log n)$.
 :::
-::: esercizio Il fattore di crescita ¦ The growth factor [medio]
+::: esercizio Costo per un fattore di crescita generico ¦ Cost for a generic growth factor [medio]
 Una lista si allarga ogni volta di un fattore $\varphi>1$. Mostra che le copie per aggiunta sono al più circa $\tfrac{\varphi}{\varphi-1}$ subito dopo una copia. Quanto fa per $\varphi=2$, $1{,}5$, $1{,}125$? Quanta memoria resta vuota, al massimo?
 @ A list widens each time by a factor $\varphi>1$. Show that the copies per addition are at most about $\tfrac{\varphi}{\varphi-1}$ right after a copy. How much is it for $\varphi=2$, $1.5$, $1.125$? How much memory stays empty, at most?
 >>> soluzione
@@ -204,7 +204,7 @@ Una lista si allarga ogni volta di un fattore $\varphi>1$. Mostra che le copie p
 **Lo spazio.** Appena allargata, la lista usa $\tfrac1\varphi$ dei posti: ne resta vuota la frazione $1-\tfrac1\varphi$, cioè $50\%$, $33\%$, $11\%$. Meno copie o meno spreco: si sceglie.
 @ **The space.** Just widened, the list uses $\tfrac1\varphi$ of the places: the fraction $1-\tfrac1\varphi$ stays empty, that is $50\%$, $33\%$, $11\%$. Fewer copies or less waste: one chooses.
 :::
-::: esercizio Togliere senza ballare ¦ Removing without dancing [medio]
+::: esercizio Oscillazioni nel ridimensionamento ¦ Thrashing in resizing [medio]
 Una lista raddoppia quando è piena e si dimezza appena è piena a metà. Trova una sequenza di aggiunte e tolte che costa $\Theta(n)$ **ogni** volta. Perché dimezzare quando è piena a un quarto risolve?
 @ A list doubles when it is full and is halved as soon as it is half full. Find a sequence of additions and removals that costs $\Theta(n)$ **every** time. Why does halving when it is a quarter full solve it?
 >>> soluzione
@@ -217,7 +217,7 @@ Una lista raddoppia quando è piena e si dimezza appena è piena a metà. Trova 
 **Il costo.** Ogni cambio è preceduto da almeno $\tfrac n4$ operazioni e copia al più $n$ elementi: quattro monete a operazione bastano. Ammortizzato $O(1)$.
 @ **The cost.** Every change is preceded by at least $\tfrac n4$ operations and copies at most $n$ elements: four coins per operation are enough. Amortised $O(1)$.
 :::
-::: esercizio Due crescite inconfrontabili ¦ Two incomparable growths [avanzato]
+::: esercizio Funzioni inconfrontabili ¦ Incomparable functions [avanzato]
 Trova due funzioni positive crescenti $f,g$ per cui $f=O(g)$ e $g=O(f)$ sono entrambe false. Poi dimostra che $\log_2n!=\Theta(n\log n)$ senza la formula di Stirling.
 @ Find two increasing positive functions $f,g$ for which $f=O(g)$ and $g=O(f)$ are both false. Then prove that $\log_2n!=\Theta(n\log n)$ without Stirling's formula.
 >>> soluzione
@@ -232,7 +232,7 @@ Trova due funzioni positive crescenti $f,g$ per cui $f=O(g)$ e $g=O(f)$ sono ent
 :::
 
 # domande
-::: domanda Che cosa dice O ¦ What O says
+::: domanda Interpretazione di un limite superiore ¦ Interpretation of an upper bound
 Un algoritmo ha costo $O(n^2)$ nel caso peggiore. Quale frase è garantita?
 @ An algorithm has cost $O(n^2)$ in the worst case. Which sentence is guaranteed?
 ( ) Raddoppiando $n$ il tempo quadruplica. | Potrebbe crescere di meno: $O$ è un soffitto.
@@ -242,7 +242,7 @@ Un algoritmo ha costo $O(n^2)$ nel caso peggiore. Quale frase è garantita?
 (x) Per $n$ abbastanza grande nessun ingresso costa più di $c\,n^2$. | Con una certa costante $c$, uguale per tutti.
 @ For $n$ large enough no input costs more than $c\,n^2$. | With a certain constant $c$, the same for all.
 :::
-::: domanda Medio e ammortizzato ¦ Average and amortised
+::: domanda Costo medio e costo ammortizzato ¦ Average cost and amortised cost
 In che cosa il costo ammortizzato è diverso dal costo medio su dati casuali?
 @ How does amortised cost differ from average cost on random data?
 (x) Vale per ogni sequenza di operazioni, senza ipotesi sul caso. | È un totale garantito, diviso per il numero di operazioni.
@@ -252,7 +252,7 @@ In che cosa il costo ammortizzato è diverso dal costo medio su dati casuali?
 ( ) È sempre più piccolo. | Le due quantità rispondono a domande diverse.
 @ It is always smaller. | The two quantities answer different questions.
 :::
-::: domanda Una base che conta ¦ A base that matters
+::: domanda Cambio di base e crescita ¦ Change of base and growth
 Quale cambio di base modifica la crescita?
 @ Which change of base changes the growth?
 ( ) Da $\log_2n$ a $\log_{10}n$. | Differiscono per il fattore $3{,}32$.

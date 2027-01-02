@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Disegnare senza calcolatrice ¦ Drawing without a calculator
+::: problema Informazioni ricavabili dalle derivate ¦ Information obtainable from the derivatives
 Un programma disegna un grafico calcolando mille punti. Una persona può fare di meglio con cinque. Quali cinque informazioni bastano per disegnare a mano $f(x)=\tfrac x{x^2+1}$, e per essere certi che niente di importante sia rimasto fuori dallo schermo?
 @ A program draws a graph by calculating a thousand points. A person can do better with five. Which five pieces of information are enough to draw $f(x)=\tfrac x{x^2+1}$ by hand, and to be certain that nothing important has been left off the screen?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A wheel that is straight for an instant can go back to the same side. $f''(c)=0$ indicates a candidate; the change of sign is needed.
 
 # esperimento
-::: previsione Derivata nulla ¦ Zero derivative
+::: previsione Significato di una derivata nulla ¦ Meaning of a zero derivative
 In un punto interno la derivata vale zero. Che cosa si può concludere?
 @ At an interior point the derivative is zero. What can we conclude?
 ( ) C'è un massimo.
@@ -92,7 +92,7 @@ Per il massimo assoluto su un intervallo chiuso si confrontano pochi valori: que
 @ For the absolute maximum on a closed interval we compare a few values: those at the stationary points, those where the derivative is missing, those at the ends. The largest wins.
 La derivata seconda serve anche per stimare quanto conta un errore attorno a un minimo: vicino a $c$ si ha $f(x)\approx f(c)+\tfrac12f''(c)(x-c)^2$. Un minimo con $f''$ grande è una valle stretta, dove sbagliare costa; con $f''$ piccola è un fondo largo, dove molte scelte sono quasi equivalenti.
 @ The second derivative also serves to estimate how much an error around a minimum matters: near $c$ we have $f(x)\approx f(c)+\tfrac12f''(c)(x-c)^2$. A minimum with large $f''$ is a narrow valley, where mistakes are costly; with small $f''$ it is a wide bottom, where many choices are almost equivalent.
-::: approfondimento Leggere una curva sul giornale ¦ Reading a curve in the newspaper
+::: approfondimento Derivata seconda nel linguaggio comune ¦ Second derivative in everyday language
 «L'aumento dei prezzi rallenta» è una frase sulla derivata seconda, e viene spesso letta come se i prezzi calassero. Se $P(t)$ è il livello dei prezzi, l'inflazione è legata a $P'$. Un'inflazione che scende dal $5\%$ al $3\%$ significa $P''<0$ con $P'>0$: i prezzi salgono ancora, meno in fretta. Lo stesso equivoco accompagna le notizie su debiti, contagi e consumi di energia. Durante un'epidemia il flesso della curva dei casi totali è il momento in cui i nuovi casi giornalieri raggiungono il massimo: chi guarda il totale vede ancora una salita ripida, chi guarda la pendenza sa che il peggio, in termini di velocità, è lì. Distinguere una grandezza dalla sua variazione, e la variazione dalla sua variazione, è uno degli usi più quotidiani di questa lezione.
 @ “The rise in prices is slowing” is a sentence about the second derivative, and is often read as if prices were falling. If $P(t)$ is the level of prices, inflation is linked to $P'$. Inflation dropping from $5\%$ to $3\%$ means $P''<0$ with $P'>0$: prices still rise, less quickly. The same misunderstanding accompanies news about debts, epidemics and energy consumption. During an epidemic the inflection point of the curve of total cases is the moment when new daily cases reach their maximum: whoever looks at the total still sees a steep climb, whoever looks at the slope knows that the worst, in terms of speed, is there. Distinguishing a quantity from its variation, and the variation from its variation, is one of the most everyday uses of this lesson.
 :::
@@ -106,7 +106,7 @@ La derivata seconda serve anche per stimare quanto conta un errore attorno a un 
 @ **A stationary point of a convex function is the absolute minimum.** The tangent at that point is horizontal, and the curve lies above it everywhere. $\square$
 
 # esempi
-::: esempio Uno studio completo ¦ A complete study
+::: esempio Studio di una funzione razionale ¦ Study of a rational function
 Studiare $f(x)=\dfrac x{x^2+1}$.
 @ Study $f(x)=\dfrac x{x^2+1}$.
 **Dominio, simmetria, limiti.** Esiste ovunque, è dispari, $f\to0$ per $x\to\pm\infty$: l'asse orizzontale è un asintoto.
@@ -118,7 +118,7 @@ Studiare $f(x)=\dfrac x{x^2+1}$.
 **Il disegno.** Arriva da sotto l'asse, scende a $-\tfrac12$, attraversa l'origine con pendenza $1$, sale a $\tfrac12$ e si riavvicina all'asse. Cinque punti, nessuna sorpresa fuori dallo schermo.
 @ **The drawing.** It arrives from below the axis, goes down to $-\tfrac12$, crosses the origin with slope $1$, climbs to $\tfrac12$ and approaches the axis again. Five points, no surprise off the screen.
 :::
-::: esempio Contare le soluzioni ¦ Counting the solutions
+::: esempio Numero di soluzioni al variare di un parametro ¦ Number of solutions as a parameter varies
 Quante soluzioni ha $x\,e^{-x}=k$, al variare di $k$?
 @ How many solutions does $x\,e^{-x}=k$ have, as $k$ varies?
 **Lo studio.** $f'=(1-x)e^{-x}$: sale fino a $f(1)=\tfrac1e\approx0{,}368$ e poi scende. $f\to-\infty$ a sinistra e $f\to0^+$ a destra.
@@ -128,7 +128,7 @@ Quante soluzioni ha $x\,e^{-x}=k$, al variare di $k$?
 **La lettura.** Il numero di soluzioni si legge sul grafico, anche quando risolvere l'equazione con una formula è impossibile.
 @ **The reading.** The number of solutions is read on the graph, even when solving the equation with a formula is impossible.
 :::
-::: esempio Massimo assoluto ¦ Absolute maximum
+::: esempio Estremi assoluti su un intervallo ¦ Absolute extrema on an interval
 Trovare massimo e minimo di $f(x)=x^4-2x^2$ su $[-1,2]$.
 @ Find the maximum and minimum of $f(x)=x^4-2x^2$ on $[-1,2]$.
 **I punti stazionari.** $4x^3-4x=4x(x-1)(x+1)$: $-1$, $0$, $1$.
@@ -165,21 +165,21 @@ x^4 - 2 x^2
 ```
 
 # errori
-::: errore Chiamare estremo ogni punto stazionario ¦ Calling every stationary point an extremum
+::: errore Punto stazionario scambiato per estremo ¦ Stationary point mistaken for an extremum
 In $x^3$ la derivata si annulla e la funzione continua a salire. Decide il cambio di segno di $f'$.
 @ In $x^3$ the derivative vanishes and the function keeps going up. What decides is the change of sign of $f'$.
 :::
-::: errore Trascurare spigoli ed estremi ¦ Overlooking corners and ends
+::: errore Punti angolosi ed estremi del dominio trascurati ¦ Corners and endpoints neglected
 Il minimo di $|x|$ è in $0$, dove la derivata manca. Il massimo di $x$ su $[0,1]$ è in $1$, dove vale $1$. Entrambi sfuggono a chi risolve soltanto $f'=0$.
 @ The minimum of $|x|$ is at $0$, where there is no derivative. The maximum of $x$ on $[0,1]$ is at $1$, where the derivative is $1$. Both escape those who only solve $f'=0$.
 :::
-::: errore Fidarsi della finestra ¦ Trusting the window
+::: errore Affidamento alla scala del grafico ¦ Reliance on the scale of the graph
 Il grafico di $x+\tfrac{\sin(50x)}{100}$ su $[-10,10]$ sembra una retta. Ingrandito mostra oscillazioni con pendenza che va da $0{,}5$ a $1{,}5$. La derivata le vede subito.
 @ The graph of $x+\tfrac{\sin(50x)}{100}$ on $[-10,10]$ looks like a line. Magnified it shows oscillations with slope going from $0.5$ to $1.5$. The derivative sees them at once.
 :::
 
 # esercizi
-::: esercizio Leggere le derivate ¦ Reading the derivatives [base]
+::: esercizio Crescita e concavità di un polinomio ¦ Increase and concavity of a polynomial [base]
 Studia crescita e curvatura di $f(x)=x^3-3x^2+2$: estremi locali, flesso, disegno.
 @ Study growth and curvature of $f(x)=x^3-3x^2+2$: local extrema, inflection point, drawing.
 >>> soluzione
@@ -189,7 +189,7 @@ Studia crescita e curvatura di $f(x)=x^3-3x^2+2$: estremi locali, flesso, disegn
 **Seconda.** $6x-6$: concava prima di $1$, convessa dopo. Flesso in $(1,0)$, che è anche uno zero.
 @ **Second.** $6x-6$: concave before $1$, convex after. Inflection point at $(1,0)$, which is also a zero.
 :::
-::: esercizio Massimo e minimo su un intervallo ¦ Maximum and minimum on an interval [base]
+::: esercizio Estremi di $x+\tfrac4x$ su un intervallo ¦ Extrema of $x+\tfrac4x$ on an interval [base]
 Trova massimo e minimo di $f(x)=x+\tfrac4x$ su $[1,5]$.
 @ Find the maximum and minimum of $f(x)=x+\tfrac4x$ on $[1,5]$.
 >>> soluzione
@@ -199,7 +199,7 @@ Trova massimo e minimo di $f(x)=x+\tfrac4x$ su $[1,5]$.
 **Gli estremi.** $f(1)=5$, $f(5)=5{,}8$. Minimo $4$, massimo $5{,}8$.
 @ **The ends.** $f(1)=5$, $f(5)=5.8$. Minimum $4$, maximum $5.8$.
 :::
-::: esercizio Una crescita con un tetto ¦ A growth with a ceiling [medio]
+::: esercizio Flesso della curva logistica ¦ Inflection of the logistic curve [medio]
 La diffusione di un prodotto segue $f(t)=\dfrac{1000}{1+9e^{-t}}$, con $t$ in mesi. Quanti utenti all'inizio e alla fine? Quando si cresce più in fretta?
 @ The spread of a product follows $f(t)=\dfrac{1000}{1+9e^{-t}}$, with $t$ in months. How many users at the start and at the end? When is growth fastest?
 >>> soluzione
@@ -212,7 +212,7 @@ La diffusione di un prodotto segue $f(t)=\dfrac{1000}{1+9e^{-t}}$, con $t$ in me
 **L'istante.** $9e^{-t}=1$, $t=\ln9\approx2{,}2$ mesi, con $250$ utenti in più al mese. È il flesso.
 @ **The instant.** $9e^{-t}=1$, $t=\ln9\approx2.2$ months, with $250$ more users a month. It is the inflection point.
 :::
-::: esercizio Funzioni e parametri ¦ Functions and parameters [medio]
+::: esercizio Invertibilità al variare di un parametro ¦ Invertibility as a parameter varies [medio]
 Per quali $a$ la funzione $f(x)=x^3+ax$ è invertibile su tutta la retta? Che cosa accade ai due estremi quando $a$ sale verso $0$?
 @ For which $a$ is the function $f(x)=x^3+ax$ invertible on the whole line? What happens to the two extrema when $a$ rises towards $0$?
 >>> soluzione
@@ -225,7 +225,7 @@ Per quali $a$ la funzione $f(x)=x^3+ax$ è invertibile su tutta la retta? Che co
 **Il passaggio.** Per $a\to0^-$ massimo e minimo si avvicinano e si annullano a vicenda nell'origine. Questo incontro si chiama biforcazione, e descrive come un sistema perde due stati di equilibrio in un colpo.
 @ **The transition.** For $a\to0^-$ maximum and minimum approach and annihilate each other at the origin. This meeting is called a bifurcation, and describes how a system loses two states of equilibrium at a stroke.
 :::
-::: esercizio Medie e convessità ¦ Means and convexity [avanzato]
+::: esercizio Disuguaglianza delle medie per funzioni convesse ¦ Midpoint inequality for convex functions [avanzato]
 Dimostra che se $f$ è convessa allora $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}2$. Usalo con $f=-\ln x$ per confrontare media aritmetica e geometrica.
 @ Prove that if $f$ is convex then $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}2$. Use it with $f=-\ln x$ to compare the arithmetic and geometric means.
 >>> soluzione
@@ -243,7 +243,7 @@ Dimostra che se $f$ è convessa allora $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)
 :::
 
 # domande
-::: domanda Una notizia da tradurre ¦ A piece of news to translate
+::: domanda Segni delle prime due derivate ¦ Signs of the first two derivatives
 «Il debito cresce ancora, sempre più lentamente.» In simboli:
 @ “The debt is still growing, more and more slowly.” In symbols:
 ( ) $D'<0$ | Il debito cala: la frase dice il contrario.
@@ -253,7 +253,7 @@ Dimostra che se $f$ è convessa allora $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)
 ( ) $D'>0$ e $D''>0$ | Crescerebbe sempre più in fretta.
 @ $D'>0$ and $D''>0$ | It would grow ever faster.
 :::
-::: domanda Il criterio che tace ¦ The silent test
+::: domanda Criterio della derivata seconda inconcludente ¦ Inconclusive second-derivative test
 In $c$ si ha $f'(c)=0$ e $f''(c)=0$. Allora $c$:
 @ At $c$ we have $f'(c)=0$ and $f''(c)=0$. Then $c$:
 ( ) È un flesso. | $x^4$ in zero ha entrambe nulle, e un minimo.
@@ -263,7 +263,7 @@ In $c$ si ha $f'(c)=0$ e $f''(c)=0$. Allora $c$:
 (x) Va studiato guardando il segno di $f'$ attorno. | Le due derivate in quel punto lasciano aperte tutte le possibilità.
 @ Must be studied by looking at the sign of $f'$ around it. | The two derivatives at that point leave all possibilities open.
 :::
-::: domanda Il vantaggio della convessità ¦ The advantage of convexity
+::: domanda Convessità e minimi globali ¦ Convexity and global minima
 Perché in ottimizzazione si cercano funzioni convesse?
 @ Why are convex functions sought in optimisation?
 (x) Un punto stazionario trovato vicino è anche il minimo di tutta la funzione. | La curva sta sopra la tangente orizzontale ovunque.

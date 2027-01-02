@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due parole, un quinto di secondo
+::: problema Indice inverso di un motore di ricerca
 Scrivi «vulcani Islanda» e in un quinto di secondo compaiono le pagine che contengono entrambe le parole, fra decine di miliardi. Leggere una pagina richiede almeno qualche microsecondo: rileggerle tutte a ogni domanda prenderebbe ore. Che cosa è stato preparato **prima**, e perché rispondere diventa così rapido?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Mille e dieci milioni
+::: previsione Intersezione di elenchi di lunghezza diversa
 Una parola rara compare in mille pagine, una comune in dieci milioni. I due elenchi sono ordinati. Quale metodo trova le pagine comuni con meno confronti?
 ( ) Le due dita.
 (x) Cercare ognuna delle mille nell'elenco lungo, dimezzando.
@@ -81,7 +81,7 @@ Una parola presente in una pagina su due pesa $1$ bit, una presente in una su un
 
 **I dieci migliori.** Con un mucchio di dieci posti si scorrono i risultati una volta sola, senza ordinarli. Se le pagine sono divise fra mille macchine, ognuna trova i **propri** dieci, e i dieci veri sono fra quei diecimila.
 
-::: approfondimento Il gesuita e il fabbricante di calcolatori
+::: approfondimento Concordanze di Roberto Busa
 Nel Duecento un gruppo di frati domenicani di Parigi, guidati da Ugo di Saint-Cher, compilò a mano un elenco delle parole della Bibbia con i passi in cui compaiono: era un indice inverso, e servì a preparare prediche per secoli. Nel $1949$ un gesuita italiano, Roberto Busa, voleva fare lo stesso con le opere di Tommaso d'Aquino, circa undici milioni di parole. Andò a New York e convinse Thomas Watson, il capo della IBM, a prestargli macchine a schede. Il lavoro durò trent'anni: le parole passarono dalle schede ai nastri, e nel $1980$ si concluse la stampa di cinquantasei volumi. Molti fanno cominciare da lì lo studio dei testi con il calcolatore. Oggi lo stesso indice si costruisce in meno di un minuto su un telefono, e si può interrogare in rete.
 :::
 
@@ -93,7 +93,7 @@ Nel Duecento un gruppo di frati domenicani di Parigi, guidati da Ugo di Saint-Ch
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre parole, un ordine
+::: esempio Ordine di intersezione e peso dei termini
 Si cercano pagine con «il», «vulcani», «Islanda», presenti in $9\cdot10^9$, $2\cdot10^7$ e $4\cdot10^7$ pagine su $10^{10}$. In che ordine conviene intersecare? Quali pesi hanno?
 
 **I pesi.** «il»: $\log_2\tfrac{10}9\approx0{,}15$ bit. «vulcani»: $\log_2500\approx9$. «Islanda»: $\log_2250\approx8$.
@@ -103,7 +103,7 @@ Si cercano pagine con «il», «vulcani», «Islanda», presenti in $9\cdot10^9$
 **La scorciatoia.** «il» sposta il punteggio di un decimo di bit: spesso lo si ignora del tutto. L'ordine dei dieci migliori quasi mai cambia.
 :::
 
-::: esempio Un elenco che si restringe
+::: esempio Compressione di un elenco di pagine
 Un elenco di un milione di pagine su un miliardo usa $32$ bit per numero: quattro megabyte. Come si stringe?
 
 **Le differenze.** L'elenco è ordinato: si conserva la distanza dalla pagina precedente, in media $1000$.
@@ -183,21 +183,21 @@ Con cento pagine rare i salti costano poche migliaia di confronti; con elenchi l
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare le parole nelle pagine a ogni domanda
+::: errore Scansione delle pagine a ogni richiesta
 Va bene per cento file sul proprio disco. Quando le domande sono molte e i testi cambiano poco, si paga una volta la costruzione dell'indice e si risparmia sempre.
 :::
 
-::: errore Ordinare milioni di risultati per mostrarne dieci
+::: errore Ordinamento completo dei risultati
 Per i primi dieci basta un mucchio di dieci elementi: quasi tutti i candidati si scartano con **un** confronto.
 :::
 
-::: errore Credere che «trovato» voglia dire «vero»
+::: errore Presenza in un indice e affidabilità
 Un indice dice dove compaiono le parole. Che la pagina sia affidabile è un'altra domanda, e il punteggio la sfiora appena, guardando per esempio chi la cita.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un indice a mano [base]
+::: esercizio Costruzione manuale di un indice [base]
 Pagine: $1$ «gatto nero», $2$ «cane e gatto», $3$ «cane nero grande», $4$ «gatto grande». Scrivi gli elenchi di «gatto», «cane», «nero», «grande» e rispondi a «cane grande».
 >>> soluzione
 **Gli elenchi.** «gatto» $1,2,4$; «cane» $2,3$; «nero» $1,3$; «grande» $3,4$.
@@ -205,7 +205,7 @@ Pagine: $1$ «gatto nero», $2$ «cane e gatto», $3$ «cane nero grande», $4$ 
 **La risposta.** $\{2,3\}\cap\{3,4\}=\{3\}$.
 :::
 
-::: esercizio Muovere le dita [base]
+::: esercizio Intersezione con due cursori [base]
 Interseca $1,4,6,9,15$ e $2,4,5,9,10,11$ con le due dita. Scrivi le coppie confrontate. Quanti passi?
 >>> soluzione
 **Le coppie.** $(1,2)$, $(4,2)$, $(4,4)$ trovato, $(6,5)$, $(6,9)$, $(9,9)$ trovato, $(15,10)$, $(15,11)$.
@@ -213,7 +213,7 @@ Interseca $1,4,6,9,15$ e $2,4,5,9,10,11$ con le due dita. Scrivi le coppie confr
 **I passi.** Otto, sotto il massimo $5+6-1=10$: ogni coincidenza fa avanzare due dita insieme.
 :::
 
-::: esercizio I dieci di mille macchine [medio]
+::: esercizio Unione dei risultati di mille macchine [medio]
 Le pagine sono divise fra mille macchine, e ognuna manda le proprie dieci migliori. Dimostra che le dieci migliori di tutte sono fra quelle ricevute. Basterebbero nove per macchina?
 >>> soluzione
 **La dimostrazione.** Se una pagina fra le dieci migliori mancasse, la sua macchina ne avrebbe mandate dieci migliori di lei. Allora in tutto ce ne sarebbero almeno dieci migliori: contraddizione.
@@ -223,7 +223,7 @@ Le pagine sono divise fra mille macchine, e ognuna manda le proprie dieci miglio
 **In pratica.** Con le pagine sparse a caso è quasi impossibile. Si può chiedere meno a ognuna, accettando un errore rarissimo, e risparmiare rete.
 :::
 
-::: esercizio Una frase fra virgolette [medio]
+::: esercizio Ricerca di una frase esatta [medio]
 Si cerca la frase esatta «mare calmo». Perché gli elenchi di pagine sono insufficienti? Che cosa si aggiunge? Trova la frase con queste posizioni, a pagina $7$: «mare» in $3,18,40$; «calmo» in $12,19,33$.
 >>> soluzione
 **Che cosa manca.** La pagina «calmo il vento, mosso il mare» contiene entrambe le parole, lontane fra loro.
@@ -233,7 +233,7 @@ Si cerca la frase esatta «mare calmo». Perché gli elenchi di pagine sono insu
 **La ricerca.** Si interseca la prima lista, spostata di uno, con la seconda: $4,19,41$ e $12,19,33$ hanno in comune $19$. La frase comincia alla parola $18$. È lo stesso algoritmo, un piano più sotto.
 :::
 
-::: esercizio Quando conviene camminare [avanzato]
+::: esercizio Scelta fra scansione e ricerca binaria [avanzato]
 Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per metà $m\log_2n$. Per $n=10^6$ trova il valore di $m$ in cui si equivalgono. Poi mostra che nessun metodo a confronti può fare meno di $\log_2\binom{m+n}m$ nel caso peggiore, e confronta quel numero con il costo a salti per $m=1000$.
 >>> soluzione
 **L'equilibrio.** $m+10^6=19{,}93\,m$, $m\approx52\,800$: circa un ventesimo di $n$.
@@ -245,21 +245,21 @@ Due elenchi lunghi $m\le n$. Le due dita costano circa $m+n$, la ricerca per met
 
 ## Hai capito? {#domande}
 
-::: domanda Perché tenere gli elenchi in ordine
+::: domanda Vantaggio degli elenchi ordinati
 Che cosa si guadagna tenendo in ordine le pagine di ogni parola?
 ( ) Le pagine più importanti in cima. | L'ordine è per numero di pagina; l'importanza è un altro calcolo.
 (x) Intersezioni in una passata, salti, e differenze che occupano pochi bit. | Tre vantaggi dalla stessa proprietà.
 ( ) Soltanto un aspetto più pulito. | L'ordine permette di scartare senza guardare.
 :::
 
-::: domanda La parola che pesa di più
+::: domanda Peso di un termine raro
 In una domanda con «di», «gatto», «ornitorinco», quale parola pesa di più nel punteggio?
 ( ) «di», perché compare più spesso. | Compare quasi ovunque, quindi distingue pochissimo.
 (x) «ornitorinco», perché è la più rara. | $\log_2\tfrac N{n_w}$ cresce quando $n_w$ cala.
 ( ) «gatto», perché è nel mezzo. | La posizione nella domanda è indifferente.
 :::
 
-::: domanda Uno dei due segni avanza
+::: domanda Avanzamento dei cursori
 Le due dita sono su $30$ nel primo elenco e su $45$ nel secondo. Che cosa si può concludere?
 ( ) $45$ manca nel primo elenco. | Potrebbe comparire più avanti.
 (x) $30$ manca nel secondo elenco. | Tutto ciò che resta nel secondo è almeno $45$.

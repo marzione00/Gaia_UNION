@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il cerchietto che gira
+::: problema Attesa indefinita di un programma
 Un programma lavora da dieci minuti e sullo schermo gira un cerchietto. È lento, oppure è bloccato in un ciclo senza fine? Sarebbe comodo un altro programma, un **giudice**, che legga il testo del primo e i suoi dati e risponda in un tempo finito: «si fermerà» oppure «girerà per sempre». Nessuno lo ha mai scritto. Mancano le idee, o manca la possibilità?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il giudice prudente
+::: previsione Decisore con limite di passi
 Un programmatore propone questo giudice: esegui il programma per un miliardo di passi; se si è fermato rispondi «si ferma», altrimenti «gira per sempre». Che cosa non va?
 ( ) Nulla: un miliardo di passi basta sempre.
 ( ) Può sbagliare quando risponde «si ferma».
@@ -76,7 +76,7 @@ Dare a un programma il proprio testo non ha nulla di strano. Un compilatore può
 
 **Che cosa il teorema lascia possibile.** Per moltissimi programmi si può dimostrare che si fermano, o che girano. Il teorema esclude un metodo **unico e automatico** che riesca con tutti. Anche $H$ ha una sentinella: la [macchina universale](unit:macchine-di-turing-3), che esegue e aspetta.
 
-::: approfondimento Una lettera al dottor Turing
+::: approfondimento Christopher Strachey e l'arresto
 Nel $1965$ Christopher Strachey, un pioniere dei linguaggi di programmazione, mandò a una rivista una lettera di mezza pagina. Raccontava che nel $1953$ Turing gli aveva spiegato a voce, in una carrozza ferroviaria, perché il giudice è impossibile, più o meno con le tre righe del programma $D$. Strachey, che scriveva già programmi per giocare a dama, le aveva ricostruite a memoria. L'espressione «problema dell'arresto» invece manca negli scritti di Turing, che nel $1936$ parlava di macchine che stampano per sempre: entrò nell'uso negli anni Cinquanta.
 :::
 
@@ -99,7 +99,7 @@ La dimostrazione è **costruttiva**: chi ti porta un giudice ti dà anche, in tr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un arresto che vale un teorema
+::: esempio Arresto e congettura di Goldbach
 Il programma cerca, fra i numeri pari $4,6,8,\dots$, uno che **non** sia somma di due primi, e si ferma quando lo trova.
 
 **Che cosa vuol dire se si ferma.** Ha trovato un controesempio alla congettura di Goldbach, proposta nel $1742$.
@@ -141,21 +141,21 @@ Lo schema funziona con qualunque giudice, anche con uno lungo un milione di righ
 
 ## Gli errori tipici {#errori}
 
-::: errore «Nessuno sa se un programma si ferma»
+::: errore Indecidibilità estesa al singolo programma
 Per `print(1)` lo sappiamo tutti. Il teorema parla di **un** metodo per **tutti** i programmi. Per un programma dato può esserci una dimostrazione, e spesso c'è.
 :::
 
-::: errore Dare la colpa alla memoria finita
+::: errore Indecidibilità attribuita alla memoria finita
 Un calcolatore vero ha una quantità finita di stati, e in linea di principio si potrebbe vedere se ne ripete uno. Con $8$ miliardi di byte gli stati sono $2^{64\,000\,000\,000}$: un metodo che ne aspetti la ripetizione è inutile quanto uno impossibile.
 :::
 
-::: errore Correggere il giudice sul caso sbagliato
+::: errore Correzione del decisore su un solo caso
 Si può aggiungere al giudice «se ti danno $d$, rispondi il contrario». Ora è un **altro** giudice, con un altro dispettoso, costruito con lo stesso schema.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Giudicare tre programmi [base]
+::: esercizio Arresto di tre programmi [base]
 Per quali interi $n\ge0$ si fermano: (a) `while n != 0: n = n - 2`; (b) `while n > 0: n = n - 2`; (c) `while n > 0: n = n + 1`? E per $n$ negativo?
 >>> soluzione
 **(a)** Con $n$ pari arriva a zero e si ferma. Con $n$ dispari passa da $1$ a $-1$ e scende per sempre. Con $n$ negativo gira sempre.
@@ -165,7 +165,7 @@ Per quali interi $n\ge0$ si fermano: (a) `while n != 0: n = n - 2`; (b) `while n
 **(c)** Si ferma soltanto se all'inizio $n\le0$.
 :::
 
-::: esercizio Il giudice con la soglia [base]
+::: esercizio Controesempio a un decisore con soglia [base]
 Per il giudice che esegue mille passi e poi si arrende, scrivi un programma di poche righe su cui sbaglia. Quale delle due risposte è affidabile?
 >>> soluzione
 **Il programma.** Conta fino a duemila e si ferma: `i = 0`, poi `while i < 2000: i = i + 1`.
@@ -173,7 +173,7 @@ Per il giudice che esegue mille passi e poi si arrende, scrivi un programma di p
 **La risposta affidabile.** «Si ferma», perché l'ha visto accadere. L'altra vuol dire soltanto «non ancora».
 :::
 
-::: esercizio Un ingresso solo [medio]
+::: esercizio Arresto su ingresso vuoto [medio]
 Forse il guaio nasce dal poter scegliere l'ingresso. Dimostra che anche decidere se un programma **senza dati** si ferma è impossibile, mostrando che un giudice per questo caso darebbe un giudice per $H$.
 >>> soluzione
 **La trasformazione.** Dati $P$ e $x$, si scrive il programma $P_x$: «metti $x$ in una variabile, poi fai ciò che farebbe $P$ su quella variabile». È un testo che si costruisce subito, senza eseguire nulla.
@@ -183,7 +183,7 @@ Forse il guaio nasce dal poter scegliere l'ingresso. Dimostra che anche decidere
 **La conclusione.** Un giudice per i programmi senza dati, applicato a $P_x$, deciderebbe $H$. Impossibile. Il trasporto di un'impossibilità da un problema all'altro si chiama [riduzione](unit:indecidibilita-e-riduzioni-3).
 :::
 
-::: esercizio Un linguaggio che si ferma sempre [medio]
+::: esercizio Linguaggi con terminazione garantita [medio]
 In un linguaggio L i cicli hanno la forma «ripeti $n$ volte», con $n$ calcolato prima di entrare e intoccabile dentro, e la ricorsione è vietata. Dimostra che ogni programma si ferma. Che cosa si perde?
 >>> soluzione
 **Si fermano.** Induzione su quanti cicli stanno uno dentro l'altro. Senza cicli un programma è una fila finita di istruzioni. Un ciclo ripete un numero finito di volte un corpo che, per induzione, si ferma.
@@ -193,7 +193,7 @@ In un linguaggio L i cicli hanno la forma «ripeti $n$ volte», con $n$ calcolat
 **Il prezzo.** Alcune funzioni calcolabili restano fuori. Per esempio «esegui il programma numero $n$ di L sull'ingresso $n$ e aggiungi $1$»: se fosse un programma di L, il numero $k$, sul proprio numero darebbe $L_k(k)+1=L_k(k)$. Un linguaggio in cui tutto si ferma non può contenere il proprio interprete.
 :::
 
-::: esercizio Il giudice che può dire «non lo so» [avanzato]
+::: esercizio Decisori parziali [avanzato]
 Un giudice prudente $G'$ si ferma sempre e risponde «ferma», «gira» o «non lo so», e quando dice «ferma» o «gira» ha ragione. Dimostra che un programma su cui risponde «non lo so» si può **costruire**, e che quel programma in realtà gira o si ferma, a tua scelta.
 >>> soluzione
 **Il dispettoso.** $D(x)$: se $G'(x,x)$ dice «ferma» gira per sempre; se dice «gira» si ferma; se dice «non lo so» fa ciò che vogliamo, per esempio si ferma.
@@ -205,21 +205,21 @@ Un giudice prudente $G'$ si ferma sempre e risponde «ferma», «gira» o «non 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice il teorema
+::: domanda Enunciato corretto del teorema
 Quale frase riassume il teorema di Turing sull'arresto?
 ( ) Per ogni programma è impossibile sapere se si ferma. | Per moltissimi si dimostra facilmente.
 (x) Nessun programma risponde sempre, e sempre bene, alla domanda «P si ferma su x?». | Su qualche caso ogni programma sbaglia o tace.
 ( ) I calcolatori di oggi sono troppo lenti per rispondere. | La velocità è estranea alla dimostrazione.
 :::
 
-::: domanda Il ruolo del proprio testo
+::: domanda Autoriferimento nella dimostrazione
 Perché nella dimostrazione $D$ riceve il proprio testo?
 ( ) Perché un programma può leggere soltanto sé stesso. | Può ricevere qualunque dato.
 ( ) Perché altrimenti $D$ non si fermerebbe. | $D$ si può eseguire su qualunque testo.
 (x) Perché così la previsione del giudice riguarda proprio il programma che la contraddice. | $G(d,d)$ parla di $D$ su $d$, e $D$ su $d$ fa l'opposto.
 :::
 
-::: domanda Il giudice che esegue
+::: domanda Limite della simulazione
 Un giudice esegue $P$ e risponde «si ferma» appena $P$ si ferma. Perché è soltanto una sentinella?
 (x) Perché quando $P$ gira per sempre aspetta per sempre anche lui. | Il «no» non arriva mai.
 ( ) Perché può rispondere «si ferma» per sbaglio. | Quando risponde ha visto l'arresto.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Out of the maze
+::: problema Exploration of a maze
 You are in a maze in the dark, with a piece of chalk. You see only the corridor you are in and its junctions. How do you move to be sure of finding the exit, if there is one? And if you have many friends with you, willing to explore together, how do you organise yourselves to find the **nearest** exit?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Time slots
+::: previsione Colouring and exam timetables
 A school has $200$ exams to schedule. Two exams with a student in common must be in different slots, and every exam is in conflict with at most four others. How many slots are **certainly** enough?
 ( ) $2$
 ( ) $4$
@@ -96,7 +96,7 @@ Procedures of this kind are called **greedy**: at every step they take what look
 
 A visit also settles other questions. If during the breadth-first visit an edge joins two nodes of the same layer, the graph has an odd cycle, hence it cannot be divided into two teams. In a directed graph without loops, the depth-first visit gives an **order of the jobs** in which every task comes after those it depends on: it is what a program that installs packages does.
 
-::: approfondimento Four colours
+::: approfondimento Four colour theorem
 In 1852 Francis Guthrie, colouring a map of the English counties, noticed that four colours were always enough for two bordering counties to be different. A map is a planar graph: every region a node, every border an edge. Proving that four colours are enough for **every** map took more than a century and many wrong proofs. In 1976 Kenneth Appel and Wolfgang Haken reduced the problem to almost two thousand configurations and had them checked by a computer, for over a thousand hours. It was the first great theorem with a part that nobody had read, and it opened a discussion on what a proof is. In 2005 Georges Gonthier wrote a version verified line by line by a program, the assistant Coq. That five are enough is instead proved in one page.
 :::
 
@@ -110,7 +110,7 @@ In 1852 Francis Guthrie, colouring a map of the English counties, noticed that f
 
 ## Worked examples {#esempi}
 
-::: esempio A visit with the queue written out
+::: esempio Breadth-first search with the queue
 The town of the laboratory has the edges $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
 
 | Leaves | Enter | Queue | Distance of the new |
@@ -125,7 +125,7 @@ The town of the laboratory has the edges $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG
 **The path.** $H$ came from $F$, $F$ from $C$, $C$ from $A$: three edges, $A\,C\,F\,H$.
 :::
 
-::: esempio Connecting six towns
+::: esempio Minimum-cost spanning tree
 Costs: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $EF\,3$.
 
 **In order of cost.** $BD\,1$ is taken. $AD\,2$ and $CE\,2$ are taken. $EF\,3$ is taken. The groups are now $\{A,B,D\}$ and $\{C,E,F\}$.
@@ -135,7 +135,7 @@ Costs: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $
 **The last.** $BC\,5$ joins the two groups. Five edges for six nodes, cost $1+2+2+3+5=13$.
 :::
 
-::: esempio Seven exams in three slots
+::: esempio Chromatic number of a conflict graph
 Conflicts: $AB,AC,AD,BC,BE,CF,DE,DG,EG,FG$. How many slots are needed?
 
 **From below.** $A,B,C$ are in conflict two by two: at least $3$ are needed.
@@ -201,21 +201,21 @@ Out of $720$ orders, $480$ reach the two indispensable colours and $240$ waste o
 
 ## Common mistakes {#errori}
 
-::: errore Marking the nodes when they leave the queue
+::: errore Nodes marked when leaving the queue
 A node must be marked **when it enters**. If we wait for it to leave, meanwhile other neighbours put it back in the queue, and in a dense graph the queue fills with copies.
 :::
 
-::: errore Looking for the fastest road with breadth-first
+::: errore Breadth-first search on weighted edges
 Breadth-first minimises the number of edges. If every edge has a different time, three motorways can beat a single track.
 :::
 
-::: errore Trusting greed without a proof
+::: errore Optimality attributed to the greedy choice
 For the minimum tree the swap argument works. For colours, for change in coins, for a knapsack to be filled, the best step now can cost dearly later.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Distances from another node [base]
+::: esercizio Distances from a given node [base]
 In the graph of the six towns, ignoring the costs, do the breadth-first visit starting from $F$. Write the order and the distances.
 >>> soluzione
 **First layer.** The neighbours of $F$ are $C$ and $E$: distance $1$.
@@ -225,7 +225,7 @@ In the graph of the six towns, ignoring the costs, do the breadth-first visit st
 **Third layer.** From $B$ we discover $A$: distance $3$. The order is $F,C,E,B,D,A$.
 :::
 
-::: esercizio A minimum-cost tree [base]
+::: esercizio Kruskal's algorithm [base]
 Connect five nodes with the costs $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE\,7$, $DE\,4$. Which edge is discarded, and how much is spent?
 >>> soluzione
 **In order.** $AC\,1$, $BC\,2$ taken. $AB\,3$ would close the triangle: discarded. $DE\,4$ taken. $BD\,5$ joins the two groups: taken.
@@ -233,7 +233,7 @@ Connect five nodes with the costs $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $
 **The cost.** $1+2+4+5=12$. The last two edges are left unexamined, because four edges are enough for five nodes.
 :::
 
-::: esercizio Two teams [medio]
+::: esercizio Bipartition of a conflict graph [medio]
 Six people, and the pairs that quarrel: $12,23,34,14,45,56,36$. Can two teams be formed without internal quarrels? Use a breadth-first visit from $1$. What changes if $1$ and $3$ quarrel too?
 >>> soluzione
 **The layers.** $\{1\}$, $\{2,4\}$, $\{3,5\}$, $\{6\}$.
@@ -243,7 +243,7 @@ Six people, and the pairs that quarrel: $12,23,34,14,45,56,36$. Can two teams be
 **With one more quarrel.** $1,2,3$ quarrel two by two, a cycle of three: two teams are impossible, three are needed.
 :::
 
-::: esercizio Growing from a node [medio]
+::: esercizio Prim's algorithm [medio]
 Robert Prim's algorithm builds the minimum tree like a spreading stain: it starts from a node and adds each time the cheapest edge leaving the stain. Apply it to the six towns starting from $A$ and compare with the example. Why does the result have the same cost?
 >>> soluzione
 **The steps.** From $A$: $AD\,2$. From $\{A,D\}$: $DB\,1$. From $\{A,B,D\}$ the cheapest is $BC\,5$, against $BE\,6$ and $DE\,8$. Then $CE\,2$, finally $EF\,3$.
@@ -253,7 +253,7 @@ Robert Prim's algorithm builds the minimum tree like a spreading stain: it start
 **The reason.** Here too every edge is the cheapest among those that separate the stain from the rest, and the swap argument is repeated identically. Two minimum trees have by definition the same cost. $\square$
 :::
 
-::: esercizio How wrong greed can be [avanzato]
+::: esercizio Worst case of greedy colouring [avanzato]
 A graph has $k$ nodes $a_1,\dots,a_k$ and $k$ nodes $b_1,\dots,b_k$; $a_i$ and $b_j$ are adjacent when $i\neq j$, the others never. How many colours are needed? How many does greed use in the order $a_1,b_1,a_2,b_2,\dots$? Finally prove that in every graph there is an order for which greed uses exactly $\chi(G)$ colours.
 >>> soluzione
 **How many are needed.** The graph is bipartite: $2$ colours, one for the $a$s and one for the $b$s, if $k\ge2$.
@@ -267,21 +267,21 @@ A graph has $k$ nodes $a_1,\dots,a_k$ and $k$ nodes $b_1,\dots,b_k$; $a_i$ and $
 
 ## Did you get it? {#domande}
 
-::: domanda Queue or stack
+::: domanda Choice between queue and stack
 In a game we look for the solution with fewest moves. Which visit is best?
 (x) Breadth-first: the first time the solution is reached is with the fewest moves. | The nodes leave the queue in order of distance.
 ( ) Depth-first: it goes further in less time. | It finds a solution, often a very long one.
 ( ) Either: they visit the same nodes. | They visit them in different orders, and the order decides the length of the path found.
 :::
 
-::: domanda An expensive edge
+::: domanda Expensive edge and graph cuts
 Can the most expensive edge of a network be in the minimum-cost tree?
 ( ) Never: Kruskal takes the cheapest ones. | It takes the cheapest among the useful ones, and the last useful one may be the dearest.
 (x) Yes, when it is the only one connecting a part of the network. | Without it the network splits, whatever the price.
 ( ) Yes, if the costs are all different. | With different costs the minimum tree is unique, and may leave it out.
 :::
 
-::: domanda What a colouring proves
+::: domanda Upper bound on the chromatic number
 The greedy procedure colours a graph with $6$ colours. What do we know about the chromatic number?
 ( ) It is $6$. | Another order might use fewer.
 (x) It is at most $6$. | A colouring exhibited gives a bound from above; for the one from below another argument is needed.

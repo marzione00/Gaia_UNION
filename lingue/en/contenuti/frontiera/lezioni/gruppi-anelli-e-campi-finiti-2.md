@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Why eleven or twenty-two
+::: problema Possible orders modulo $23$
 The powers of a number modulo $23$ return to $1$ after $1$, $2$, $11$ or $22$ steps. Trying all the bases, none returns after $5$, after $7$ or after $10$. What forbids the other numbers?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A subgroup of four
+::: previsione Size of a subgroup
 A group has $18$ elements. Can it contain a subgroup with $4$ elements?
 ( ) Yes, $4$ is less than $18$.
 ( ) It depends on the group.
@@ -89,7 +89,7 @@ In a field we can solve first-degree equations, do Gaussian elimination, and a p
 
 Two groups with the same table, up to names, are called **isomorphic**. The remainders modulo $6$ with addition and the invertible elements modulo $7$ with multiplication are: to $k$ associate $3^k$, and $3^{h+k}=3^h3^k$ turns sums into products. It is the same service that logarithms render to the real numbers.
 
-::: approfondimento What is gained by forgetting
+::: approfondimento Advantages of abstraction
 At first sight a definition that ignores what the elements are seems a loss. Emmy Noether, in the 1920s, showed the opposite. Many theorems about numbers, polynomials and curves had long proofs, different case by case. By bringing out which properties were really needed, proofs of pages became proofs of lines and held for all together. She had already done something similar for physics: a theorem of hers from 1918 links every continuous symmetry of the laws to a conserved quantity. If the laws are the same today and tomorrow, energy is conserved; if they are the same here and further away, momentum. Noether taught for a long time in Göttingen without a salary, because she was a woman, and in 1933 she was removed because she was Jewish. The algebra studied today largely has the form that she gave it.
 :::
 
@@ -103,7 +103,7 @@ At first sight a definition that ignores what the elements are seems a loss. Emm
 
 ## Worked examples {#esempi}
 
-::: esempio The orders modulo thirteen
+::: esempio Orders of the elements modulo thirteen
 Which orders are possible for the non-zero elements of $\mathbb Z_{13}$? Is $2$ a generator?
 
 **Lagrange.** The group has $12$ elements: the orders are among $1,2,3,4,6,12$.
@@ -113,7 +113,7 @@ Which orders are possible for the non-zero elements of $\mathbb Z_{13}$? Is $2$ 
 **The conclusion.** $2$ generates everything. Two calculations were enough, instead of twelve.
 :::
 
-::: esempio A group with a prime number of elements
+::: esempio Groups of prime order
 What can be said of a group of $7$ elements, knowing nothing else?
 
 **The orders.** They divide $7$: they are $1$ or $7$.
@@ -123,7 +123,7 @@ What can be said of a group of $7$ elements, knowing nothing else?
 **The conclusion.** The group is cyclic, commutative, and equal to the clock of $7$ hours up to names. No other is possible.
 :::
 
-::: esempio Solving a system in a finite field
+::: esempio Linear system over a finite field
 In $\mathbb Z_5$: $\;x+2y=3$, $\;3x+y=2$.
 
 **Elimination.** From the second subtract three times the first: $y-6y=2-9$, that is $-5y=-7$. Modulo $5$: $0\cdot y=3$.
@@ -166,21 +166,21 @@ For every prime modulus there are always generators, a theorem of Gauss. For com
 
 ## Common mistakes {#errori}
 
-::: errore Reversing Lagrange's theorem
+::: errore Converse of Lagrange's theorem
 If $H$ is a subgroup, $|H|$ divides $|G|$. That to every divisor there corresponds a subgroup is true for cyclic groups, and false in general.
 :::
 
-::: errore Taking $\mathbb Z_4$ for a field
+::: errore $\mathbb Z_4$ mistaken for a field
 $2\cdot2\equiv0$ and $2$ has no inverse. A field with $4$ elements exists, and the next lesson builds it in another way.
 :::
 
-::: errore Confusing order and value
+::: errore Order confused with value
 The order of an element counts after how many repetitions we return to the identity. In $\mathbb Z_{12}$ with addition the order of $8$ is $3$, because $8+8+8=24\equiv0$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Orders on a clock [base]
+::: esercizio Orders in $\mathbb Z_{12}$ [base]
 In $\mathbb Z_{12}$ with addition find the order of $1,2,3,4,6,9$ and all the generators.
 >>> soluzione
 **The orders.** $12,6,4,3,2,4$: in general $\tfrac{12}{\gcd(a,12)}$.
@@ -188,7 +188,7 @@ In $\mathbb Z_{12}$ with addition find the order of $1,2,3,4,6,9$ and all the ge
 **The generators.** Those of order $12$: $1,5,7,11$. They are the same numbers that are invertible with respect to multiplication.
 :::
 
-::: esercizio Field or only ring [base]
+::: esercizio Classification of rings and fields [base]
 Which of $\mathbb Z_9$, $\mathbb Z_{11}$, the numbers $a+b\sqrt2$ with $a,b$ integers, the numbers $a+b\sqrt2$ with $a,b$ rational are fields?
 >>> soluzione
 **$\mathbb Z_9$.** A ring: $3\cdot3\equiv0$.
@@ -200,7 +200,7 @@ Which of $\mathbb Z_9$, $\mathbb Z_{11}$, the numbers $a+b\sqrt2$ with $a,b$ int
 **With rationals.** A field: $\dfrac1{a+b\sqrt2}=\dfrac{a-b\sqrt2}{a^2-2b^2}$, with denominator different from zero because $\sqrt2$ is irrational.
 :::
 
-::: esercizio The subgroups of the square [medio]
+::: esercizio Subgroups of the dihedral group $D_4$ [medio]
 List the subgroups of $D_4$ with $2$ elements and those with $4$. What does Lagrange say about the others?
 >>> soluzione
 **With two.** $\{1,x\}$ with $x^2=1$: $x=r^2,s,sr,sr^2,sr^3$. Five.
@@ -210,7 +210,7 @@ List the subgroups of $D_4$ with $2$ elements and those with $4$. What does Lagr
 **The others.** The possible sizes are $1,2,4,8$. $\{1\}$ and the whole group remain: ten in all.
 :::
 
-::: esercizio Two equal groups? [medio]
+::: esercizio Isomorphism between groups of order four [medio]
 The invertible elements modulo $5$ and those modulo $8$ both have four elements. Are they isomorphic?
 >>> soluzione
 **Modulo $5$.** $2$ has order $4$: $2,4,3,1$. It is cyclic.
@@ -220,7 +220,7 @@ The invertible elements modulo $5$ and those modulo $8$ both have four elements.
 **The comparison.** An isomorphism preserves orders, hence it is impossible. The first is the rotation of the tyres, the second the mattress.
 :::
 
-::: esercizio How many solutions a power has [avanzato]
+::: esercizio Roots of unity in a finite field [avanzato]
 In a finite field with $q$ elements, prove that for $d$ a divisor of $q-1$ the equation $x^d=1$ has at most $d$ solutions, and that if the multiplicative group is cyclic it has exactly $d$.
 >>> soluzione
 **At most $d$.** $x^d-1$ is a polynomial of degree $d$. If $c$ is a root, divide by $x-c$ and the degree falls by one; in a field a product vanishes only if a factor vanishes, hence the roots are at most $d$.
@@ -234,21 +234,21 @@ In a finite field with $q$ elements, prove that for $d$ a divisor of $q-1$ the e
 
 ## Did you get it? {#domande}
 
-::: domanda An impossible order
+::: domanda Order incompatible with the group
 In a group of $20$ elements which order is impossible for an element?
 ( ) $5$ | It divides $20$, so Lagrange allows it.
 (x) $8$ | It is not among the divisors of $20$.
 ( ) $4$ | It divides $20$.
 :::
 
-::: domanda What makes a field
+::: domanda Obstacle to the field structure
 Why does $\mathbb Z_{15}$ fail to be a field?
 ( ) Because it is finite. | Finite fields exist, for example $\mathbb Z_{13}$.
 ( ) Because its product lacks commutativity. | It is commutative.
 (x) Because $3$ and $5$ have no inverse. | $3\cdot5\equiv0$, and an invertible element cannot annihilate other non-zero elements.
 :::
 
-::: domanda The cosets
+::: domanda Number of cosets
 A subgroup $H$ has $6$ elements in a group of $24$. Its cosets are:
 (x) Four, disjoint, with $6$ elements each. | They cover the group without overlapping.
 ( ) Six, with $4$ elements each. | Every coset has as many elements as $H$.

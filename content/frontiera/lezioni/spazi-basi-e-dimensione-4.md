@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un graffio sul disco
+::: problema Correzione degli errori di trasmissione
 Una sonda lontana invia una fotografia come una lunga fila di $0$ e di $1$. Lungo la strada qualche cifra si rovescia. La sonda non può ripetere, eppure a terra l'immagine arriva perfetta. Lo stesso accade a un disco con un graffio e a un codice a quadretti con un angolo strappato. Come si può correggere un errore senza conoscere l'originale?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre cifre di controllo
+::: previsione Capacità delle cifre di controllo
 Un messaggio di quattro cifre binarie viene allungato a sette, aggiungendo tre cifre di controllo. Quante parole di sette cifre sono ammesse, su $128$ possibili?
 ( ) $7$, una per posizione.
 (x) $16$, una per ogni messaggio.
@@ -87,7 +87,7 @@ Un codice con distanza $d$ riconosce fino a $d-1$ errori e ne corregge fino a $\
 | segnali di $n$ campioni | vedere l'onda: un campione alla volta | sentire le note: onde di frequenza diversa |
 | $\mathbb{F}_2^n$ | leggere i bit: $\vect{e}_1,\dots,\vect{e}_n$ | codificare: una base di $C$, completata |
 
-::: approfondimento Condividere un segreto
+::: approfondimento Condivisione di un segreto
 La base dei valori permette un gioco utile. Un segreto numerico $s$ diventa il termine noto di un polinomio di grado $2$ con gli altri coefficienti scelti a caso, e a cinque persone si consegna un valore ciascuna: $p(1),p(2),\dots,p(5)$. Tre persone qualsiasi hanno abbastanza coordinate per ricostruire $p$, e quindi $s=p(0)$. Due sole restano nell'incertezza completa: per ogni ipotesi su $s$ esiste una parabola che attraversa i loro due punti. È lo schema di Shamir, del 1979, e in pratica lo si usa con i resti di una divisione, perché ogni valore sia davvero equiprobabile.
 :::
 
@@ -101,7 +101,7 @@ La base dei valori permette un gioco utile. Un segreto numerico $s$ diventa il t
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una parabola dai suoi valori
+::: esempio Interpolazione di Lagrange
 Scrivere il polinomio che vale $2$, $3$, $8$ in $x=0,1,2$ senza risolvere sistemi.
 
 **La base.** $\ell_0=\tfrac{(x-1)(x-2)}{2}$, $\ell_1=-x(x-2)$, $\ell_2=\tfrac{x(x-1)}{2}$.
@@ -111,7 +111,7 @@ Scrivere il polinomio che vale $2$, $3$, $8$ in $x=0,1,2$ senza risolvere sistem
 **La lettura.** È la stessa parabola trovata nel laboratorio. Lì si risolveva un sistema, qui i valori sono già le coordinate, e il lavoro sta nel costruire la base.
 :::
 
-::: esempio Correggere una parola
+::: esempio Decodifica con la sindrome
 Si riceve $\vect{r}=0110111$. C'è un errore? Dove?
 
 **La sindrome.** Gli $1$ stanno nelle posizioni $2,3,5,6,7$. Si sommano le colonne corrispondenti: $010+011+101+110+111$. Per la prima cifra $0+0+1+1+1=1$; per la seconda $1+1+0+1+1=0$; per la terza $0+1+1+0+1=1$.
@@ -121,7 +121,7 @@ Si riceve $\vect{r}=0110111$. C'è un errore? Dove?
 **Il controllo.** Ora gli $1$ stanno in $2,3,6,7$: $010+011+110+111=000$. La parola è ammessa.
 :::
 
-::: esempio Un segnale in due basi
+::: esempio Scomposizione di un segnale di quattro campioni
 Quattro campioni di un segnale: $(5,1,5,1)$. Le onde $\vect{w}_0=(1,1,1,1)$ e $\vect{w}_2=(1,-1,1,-1)$ sono la nota costante e la più rapida possibile. Come si scrive il segnale?
 
 **Le coordinate.** $a+b=5$ e $a-b=1$: $a=3$, $b=2$. Quindi $(5,1,5,1)=3\vect{w}_0+2\vect{w}_2$.
@@ -158,21 +158,21 @@ print(corrette, "su", 7 * len(codice))
 
 ## Gli errori tipici {#errori}
 
-::: errore Fidarsi del polinomio fuori dai punti
+::: errore Estrapolazione di un polinomio interpolante
 Un polinomio passa sempre per $n+1$ punti, e fra un punto e l'altro può oscillare moltissimo, soprattutto quando il grado è alto. Attraversare i dati è un'altra cosa rispetto a descrivere il fenomeno che li ha prodotti.
 :::
 
-::: errore Correggere due errori con un codice che ne corregge uno
+::: errore Errori oltre la capacità del codice
 Con due bit rovesciati la sindrome del codice di Hamming indica un terzo bit, innocente, e la correzione peggiora la parola. Per questo si aggiunge spesso un bit di parità, che distingue un errore da due.
 :::
 
-::: errore Usare $1+1=2$ con i bit
+::: errore Aritmetica ordinaria applicata ai bit
 In $\mathbb{F}_2$ si ha $1+1=0$, quindi ogni parola è l'opposto di se stessa, e sottrarre equivale a sommare. Due vettori diversi e non nulli sono sempre indipendenti, perché gli unici multipli di $\vect{v}$ sono $\vect{0}$ e $\vect{v}$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una retta con Lagrange [base]
+::: esercizio Retta con i polinomi di Lagrange [base]
 Scrivi con i polinomi di Lagrange la retta per $(1,4)$ e $(3,10)$.
 >>> soluzione
 **La base.** $\ell_0=\tfrac{x-3}{1-3}=\tfrac{3-x}{2}$ e $\ell_1=\tfrac{x-1}{2}$.
@@ -180,7 +180,7 @@ Scrivi con i polinomi di Lagrange la retta per $(1,4)$ e $(3,10)$.
 **La combinazione.** $4\ell_0+10\ell_1=6-2x+5x-5=3x+1$.
 :::
 
-::: esercizio Una parola ricevuta [base]
+::: esercizio Correzione di una parola ricevuta [base]
 Con il codice di Hamming $(7,4)$ si riceve $1010101$. È ammessa? E $1010100$?
 >>> soluzione
 **La prima.** Gli $1$ stanno in $1,3,5,7$: $001+011+101+111=000$. È ammessa.
@@ -188,7 +188,7 @@ Con il codice di Hamming $(7,4)$ si riceve $1010101$. È ammessa? E $1010100$?
 **La seconda.** Posizioni $1,3,5$: $001+011+101=111$, cioè $7$. L'errore è nell'ultimo bit, e correggendolo si torna alla prima parola.
 :::
 
-::: esercizio Un segnale di tre campioni [medio]
+::: esercizio Scomposizione di un segnale di tre campioni [medio]
 Scrivi $(4,1,1)$ nella base $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 >>> soluzione
 **Il sistema.** $a+b+c=4$, $a-b+c=1$, $a-2c=1$.
@@ -198,7 +198,7 @@ Scrivi $(4,1,1)$ nella base $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 **La lettura.** $a=2$ è la media dei tre campioni; gli altri due coefficienti descrivono le differenze.
 :::
 
-::: esercizio Codificare un messaggio [medio]
+::: esercizio Codifica nel codice di Hamming [medio]
 Nel codice di Hamming le posizioni $3,5,6,7$ portano il messaggio e le posizioni $1,2,4$ il controllo. Codifica $1011$.
 >>> soluzione
 **I bit del messaggio.** Posizione $3$: $1$; posizione $5$: $0$; posizione $6$: $1$; posizione $7$: $1$.
@@ -210,7 +210,7 @@ Nel codice di Hamming le posizioni $3,5,6,7$ portano il messaggio e le posizioni
 **La parola.** $0110011$, la stessa dell'esempio.
 :::
 
-::: esercizio Il codice perfetto [avanzato]
+::: esercizio Perfezione del codice di Hamming [avanzato]
 Mostra che ogni parola di sette bit è ammessa oppure dista esattamente uno da una sola parola ammessa.
 >>> soluzione
 **Le sfere.** A ogni parola ammessa associamo se stessa e le sette parole che ne differiscono in un bit: otto in tutto.
@@ -222,21 +222,21 @@ Mostra che ogni parola di sette bit è ammessa oppure dista esattamente uno da u
 
 ## Hai capito? {#domande}
 
-::: domanda Quattro valori di una retta
+::: domanda Coordinate e verifica di un modello lineare
 Si misura in quattro punti una grandezza che dovrebbe essere descritta da una retta. Quante delle misure sono superflue, se tutte sono esatte?
 ( ) Nessuna, perché ogni misura aggiunge informazione. | Due valori individuano già la retta; gli altri si possono prevedere.
 ( ) Tre. | Con un solo valore la pendenza resta sconosciuta.
 (x) Due, e servono a controllare. | $\mathcal P_1$ ha dimensione $2$. Le misure in più scoprono un errore.
 :::
 
-::: domanda Sindrome nulla
+::: domanda Interpretazione di una sindrome nulla
 La sindrome di una parola ricevuta è $000$. Che cosa si può concludere?
 ( ) Che durante il viaggio nessun bit è cambiato. | Tre errori nelle posizioni $1,2,3$ hanno sindrome nulla e passano inosservati.
 (x) Che la parola appartiene al codice. | La sindrome controlla l'appartenenza al sottospazio, e con pochi errori la conclusione «è quella giusta» è molto probabile.
 ( ) Che la parola è $0000000$. | Tutte le $16$ parole ammesse hanno sindrome nulla.
 :::
 
-::: domanda La base adatta
+::: domanda Scelta della base per un segnale
 Un segnale è la somma di due note pure. In quale base ha meno coordinate diverse da zero?
 ( ) Nella base dei campioni. | Un'onda è diversa da zero in quasi tutti gli istanti, quindi quasi tutte le coordinate lo sono.
 (x) Nella base delle onde di frequenza diversa. | Bastano le coordinate delle due note.

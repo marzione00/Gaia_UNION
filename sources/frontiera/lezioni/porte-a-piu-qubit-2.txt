@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il controllo che cambia ¦ The control that changes
+::: problema Inversione dei ruoli nella base di Hadamard ¦ Reversal of the roles in the Hadamard basis
 In un CNOT il controllo decide e il bersaglio esegue: così dice la tabella. Un tecnico prepara il controllo in $\ket+$ e il bersaglio in $\ket-$, esegue la porta e controlla i due qubit. Il bersaglio è esattamente com'era. Il controllo è passato da $\ket+$ a $\ket-$, che è lo stato opposto. Chi ha comandato chi?
 @ In a CNOT the control decides and the target obeys: so says the table. A technician prepares the control in $\ket+$ and the target in $\ket-$, runs the gate and checks the two qubits. The target is exactly as it was. The control has gone from $\ket+$ to $\ket-$, which is the opposite state. Who controlled whom?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio si scelgono gli stati di partenza dei due qubit. Le due tabelle mostrano le quattro ampiezze prima e dopo: le righe sono il qubit $1$, il controllo, e le colonne il qubit $0$, il bersaglio.
 @ In the laboratory the starting states of the two qubits are chosen. The two tables show the four amplitudes before and after: the rows are qubit $1$, the control, and the columns are qubit $0$, the target.
-::: previsione Due stati dell'equatore ¦ Two states of the equator
+::: previsione CNOT su due stati dell'equatore ¦ CNOT on two equatorial states
 Il controllo è in $\ket-$ e il bersaglio in $\ket-$. Dopo il CNOT dove sono?
 @ The control is in $\ket-$ and the target in $\ket-$. Where are they after the CNOT?
 ( ) Fermi entrambi.
@@ -85,7 +85,7 @@ $$\parte{h}{(H\otimes H)}\;\parte{c}{\mathrm{CNOT}_{10}}\;\parte{h}{(H\otimes H)
 = $$\begin{pmatrix}I&0\\0&U\end{pmatrix}.$$
 In alto a sinistra il controllo vale $0$ e non succede nulla, in basso a destra vale $1$ e agisce $U$.
 @ At the top left the control is $0$ and nothing happens, at the bottom right it is $1$ and $U$ acts.
-::: approfondimento Un rumore che va nel verso sbagliato ¦ A noise that goes the wrong way
+::: approfondimento Propagazione degli errori di segno ¦ Propagation of sign errors
 Il rovesciamento vale anche per gli errori. Se il controllo subisce un $X$ accidentale prima di un CNOT, l'errore passa al bersaglio, come ci si aspetta. Se il **bersaglio** subisce un $Z$ accidentale, l'errore passa al **controllo**: $\mathrm{CNOT}\,(I\otimes Z)=(Z\otimes Z)\,\mathrm{CNOT}$. Chi progetta circuiti che resistono agli errori deve seguire entrambe le direzioni.
 @ The reversal holds for errors too. If the control suffers an accidental $X$ before a CNOT, the error passes to the target, as one would expect. If the **target** suffers an accidental $Z$, the error passes to the **control**: $\mathrm{CNOT}\,(I\otimes Z)=(Z\otimes Z)\,\mathrm{CNOT}$. Whoever designs circuits that resist errors must follow both directions.
 :::
@@ -102,7 +102,7 @@ Il rovesciamento vale anche per gli errori. Se il controllo subisce un $X$ accid
 @ **The recoil.** The controlled gate takes $\alpha\ket0\ket u+\beta\ket1\ket u$ to $\alpha\ket0\ket u+\beta\ket1\,U\ket u$, that is to $\bigl(\alpha\ket0+e^{i\varphi}\beta\ket1\bigr)\ket u$. The factor $\ket u$ is collected, and the state stays a product. $\square$
 
 # esempi
-::: esempio Una scatola da interrogare una volta ¦ A box to question once
+::: esempio Identificazione di un CNOT con una interrogazione ¦ Identification of a CNOT with one query
 Una scatola con due fili contiene un CNOT, oppure niente. La puoi usare una volta, e puoi misurare **soltanto il filo di controllo**. Come scopri che cosa contiene?
 @ A box with two wires contains a CNOT, or nothing. You may use it once, and you may measure **only the control wire**. How do you find out what it contains?
 **La preparazione.** Controllo in $\ket+$, bersaglio in $\ket-$.
@@ -112,7 +112,7 @@ Una scatola con due fili contiene un CNOT, oppure niente. La puoi usare una volt
 **La lettura.** Una $H$ e una misura: $0$ per la scatola vuota, $1$ per il CNOT, con certezza. Il filo misurato è quello che la porta «lascia com'è».
 @ **The reading.** An $H$ and a measurement: $0$ for the empty box, $1$ for the CNOT, with certainty. The wire measured is the one that the gate “leaves as it is”.
 :::
-::: esempio Una S controllata ¦ A controlled S
+::: esempio Fase acquisita dal controllo di una porta $S$ ¦ Phase acquired by the control of an $S$ gate
 Il controllo è in $\ket+$, il bersaglio in $\ket1$, la porta controllata è $S$. Dove finiscono i due qubit?
 @ The control is in $\ket+$, the target in $\ket1$, the controlled gate is $S$. Where do the two qubits end up?
 **Il punto fermo.** $S\ket1=i\ket1$: la fase è $90°$.
@@ -122,7 +122,7 @@ Il controllo è in $\ket+$, il bersaglio in $\ket1$, la porta controllata è $S$
 **La lettura.** Il controllo è diventato una lancetta che segna la fase della porta. Leggere lancette di questo genere, una per ogni cifra della fase, è l'idea della **stima di fase**, uno degli algoritmi quantistici più usati.
 @ **The reading.** The control has become a hand that shows the phase of the gate. Reading hands of this kind, one for each digit of the phase, is the idea of **phase estimation**, one of the most used quantum algorithms.
 :::
-::: esempio Le due matrici ¦ The two matrices
+::: esempio Matrici di CNOT e CZ ¦ Matrices of CNOT and CZ
 Scrivi $\mathrm{CNOT}_{01}$ e $\mathrm{CZ}$ con le configurazioni in ordine $00,01,10,11$.
 @ Write $\mathrm{CNOT}_{01}$ and $\mathrm{CZ}$ with the configurations in the order $00,01,10,11$.
 **Le configurazioni.** $\mathrm{CNOT}_{01}$ scambia $01$ e $11$; $\mathrm{CZ}$ lascia tutte ferme e cambia segno a $11$.
@@ -167,21 +167,21 @@ L'ultima riga dice che la CZ ottenuta con le $H$ sul qubit $0$ e quella ottenuta
 @ The last line says that the CZ obtained with the $H$ on qubit $0$ and the one obtained with the $H$ on qubit $1$ are the same matrix.
 
 # errori
-::: errore Dire che il controllo resta sempre uguale ¦ Saying that the control always stays the same
+::: errore Invariabilità del controllo ¦ Invariability of the control
 Vale per $\ket0$ e $\ket1$. Un controllo in $\ket+$ con un bersaglio in $\ket0$ perde del tutto il suo stato, perché i due qubit si intrecciano. Con un bersaglio in $\ket-$ passa allo stato opposto.
 @ It holds for $\ket0$ and $\ket1$. A control in $\ket+$ with a target in $\ket0$ loses its state entirely, because the two qubits become entangled. With a target in $\ket-$ it goes to the opposite state.
 :::
-::: errore Trascurare la fase di una porta controllata ¦ Neglecting the phase of a controlled gate
+::: errore Fase globale di una porta controllata ¦ Global phase of a controlled gate
 Sostituire $Z$ con $R_z(180°)$ in un circuito è lecito finché la porta agisce da sola. Sotto un controllo la sostituzione aggiunge una $S^\dagger$ sul filo di controllo, e il risultato cambia.
 @ Replacing $Z$ with $R_z(180°)$ in a circuit is allowed as long as the gate acts alone. Under a control the replacement adds an $S^\dagger$ on the control wire, and the result changes.
 :::
-::: errore Mettere A e B in ordine inverso ¦ Putting A and B in reverse order
+::: errore Ordine dei fattori nel prodotto tensoriale ¦ Order of the factors in the tensor product
 $H\otimes I$ agisce sul qubit $1$, quello scritto a sinistra. Alcuni programmi stampano le matrici con lo stesso ordine e disegnano il qubit $0$ in alto: prima di confrontare due matrici conviene provare entrambe su $\ket{01}$.
 @ $H\otimes I$ acts on qubit $1$, the one written on the left. Some programs print matrices with the same order and draw qubit $0$ at the top: before comparing two matrices it is wise to try both on $\ket{01}$.
 :::
 
 # esercizi
-::: esercizio Quattro coppie ¦ Four pairs [base]
+::: esercizio CNOT nella base di Hadamard ¦ CNOT in the Hadamard basis [base]
 Completa la tabella del CNOT con controllo $1$ e bersaglio $0$ per le partenze $\ket{+}\ket{+}$, $\ket{+}\ket{-}$, $\ket{-}\ket{+}$, $\ket{-}\ket{-}$.
 @ Complete the table of the CNOT with control $1$ and target $0$ for the starts $\ket{+}\ket{+}$, $\ket{+}\ket{-}$, $\ket{-}\ket{+}$, $\ket{-}\ket{-}$.
 >>> soluzione
@@ -191,7 +191,7 @@ Completa la tabella del CNOT con controllo $1$ e bersaglio $0$ per le partenze $
 **Bersaglio in meno.** Il controllo riceve $Z$, che scambia $\ket+$ e $\ket-$: $\ket+\ket-\to\ket-\ket-$ e $\ket-\ket-\to\ket+\ket-$.
 @ **Target in minus.** The control receives $Z$, which swaps $\ket+$ and $\ket-$: $\ket+\ket-\to\ket-\ket-$ and $\ket-\ket-\to\ket+\ket-$.
 :::
-::: esercizio Una T controllata ¦ A controlled T [base]
+::: esercizio Porta $T$ controllata ¦ Controlled $T$ gate [base]
 Il controllo è in $\ket+$, il bersaglio in $\ket1$, e si esegue una $T$ controllata otto volte. In quale stato è il controllo dopo quattro volte? E dopo otto?
 @ The control is in $\ket+$, the target in $\ket1$, and a controlled $T$ is run eight times. In which state is the control after four times? And after eight?
 >>> soluzione
@@ -201,7 +201,7 @@ Il controllo è in $\ket+$, il bersaglio in $\ket1$, e si esegue una $T$ control
 **Dopo quattro e otto.** $180°$: $\ket-$. Dopo otto ha fatto un giro intero ed è di nuovo in $\ket+$.
 @ **After four and eight.** $180°$: $\ket-$. After eight it has made a full turn and is in $\ket+$ again.
 :::
-::: esercizio Una macchina con la sola CZ ¦ A machine with CZ only [medio]
+::: esercizio CNOT da CZ e Hadamard ¦ CNOT from CZ and Hadamard [medio]
 La tua macchina esegue $H$ e $\mathrm{CZ}$. Scrivi $\mathrm{CNOT}_{10}$ e $\mathrm{CNOT}_{01}$. Poi scrivi lo scambio dei due qubit con sole $H$ e $\mathrm{CZ}$: quante porte servono, cancellando le $H$ che si annullano?
 @ Your machine runs $H$ and $\mathrm{CZ}$. Write $\mathrm{CNOT}_{10}$ and $\mathrm{CNOT}_{01}$. Then write the swap of the two qubits with $H$ and $\mathrm{CZ}$ only: how many gates are needed, after cancelling the $H$ that annihilate?
 >>> soluzione
@@ -214,7 +214,7 @@ La tua macchina esegue $H$ e $\mathrm{CZ}$. Scrivi $\mathrm{CNOT}_{10}$ e $\math
 **Il conto.** Tre $\mathrm{CZ}$ e sei $H$: nove porte. Le due $H$ in mezzo a due $\mathrm{CZ}$, una per filo, si eseguono insieme.
 @ **The count.** Three $\mathrm{CZ}$ and six $H$: nine gates. The two $H$ between two $\mathrm{CZ}$, one per wire, run together.
 :::
-::: esercizio Il rinculo su due controlli ¦ The recoil on two controls [medio]
+::: esercizio Rinculo di fase su due controlli ¦ Phase kickback on two controls [medio]
 Due qubit di controllo sono in $\ket+\ket+$, e un bersaglio comune è in $\ket-$. Si esegue un CNOT dal primo al bersaglio e uno dal secondo al bersaglio. In quale stato sono i due controlli? E con una Toffoli al posto dei due CNOT, sono ancora indipendenti?
 @ Two control qubits are in $\ket+\ket+$, and a common target is in $\ket-$. We run a CNOT from the first to the target and one from the second to the target. In which state are the two controls? And with a Toffoli in place of the two CNOTs, are they still independent?
 >>> soluzione
@@ -227,7 +227,7 @@ Due qubit di controllo sono in $\ket+\ket+$, e un bersaglio comune è in $\ket-$
 **Il legame.** $\tfrac12(\ket{00}+\ket{01}+\ket{10}-\ket{11})$ ha righe $(1,1)$ e $(1,-1)$, che non sono in proporzione. I due controlli sono intrecciati, senza essersi mai incontrati.
 @ **The bond.** $\tfrac12(\ket{00}+\ket{01}+\ket{10}-\ket{11})$ has rows $(1,1)$ and $(1,-1)$, which are not proportional. The two controls are entangled, without ever having met.
 :::
-::: esercizio La fase comune sotto controllo ¦ The common phase under control [avanzato]
+::: esercizio Fase globale trasferita al controllo ¦ Global phase transferred to the control [avanzato]
 Dimostra che la porta $e^{i\alpha}U$ controllata è uguale a $U$ controllata seguita da $P(\alpha)$ sul controllo. Usa il risultato per scrivere $Z$ controllata con $R_z(180°)$ controllata e una porta sul controllo.
 @ Prove that the controlled gate $e^{i\alpha}U$ is equal to controlled $U$ followed by $P(\alpha)$ on the control. Use the result to write controlled $Z$ with controlled $R_z(180°)$ and a gate on the control.
 >>> soluzione
@@ -239,7 +239,7 @@ Dimostra che la porta $e^{i\alpha}U$ controllata è uguale a $U$ controllata seg
 :::
 
 # domande
-::: domanda Il bersaglio giusto ¦ The right target
+::: domanda Scelta dello stato del bersaglio ¦ Choice of the target state
 Vuoi che una porta $X$ controllata cambi il controllo e lasci il bersaglio com'è. In quale stato prepari il bersaglio?
 @ You want a controlled $X$ to change the control and leave the target as it is. In which state do you prepare the target?
 ( ) $\ket1$. | Il bersaglio passerebbe a $\ket0$ quando il controllo è a $1$.
@@ -249,7 +249,7 @@ Vuoi che una porta $X$ controllata cambi il controllo e lasci il bersaglio com'�
 (x) $\ket-$. | $X\ket-=-\ket-$: il segno passa al controllo.
 @ $\ket-$. | $X\ket-=-\ket-$: the sign passes to the control.
 :::
-::: domanda Un controllo deciso ¦ A definite control
+::: domanda Controllo in uno stato di base ¦ Control in a basis state
 Il controllo è in $\ket1$ e il bersaglio in $\ket-$. Dopo il CNOT quale misura sui due qubit rivela che la porta ha agito?
 @ The control is in $\ket1$ and the target in $\ket-$. After the CNOT which measurement on the two qubits reveals that the gate has acted?
 ( ) Una misura del controllo. | Il controllo è ancora in $\ket1$.
@@ -259,7 +259,7 @@ Il controllo è in $\ket1$ e il bersaglio in $\ket-$. Dopo il CNOT quale misura 
 (x) Nessuna. | Lo stato è $-\ket1\ket-$, e un segno comune è invisibile.
 @ None. | The state is $-\ket1\ket-$, and a common sign is invisible.
 :::
-::: domanda La porta senza comando ¦ The gate without a commander
+::: domanda Simmetria della porta CZ ¦ Symmetry of the CZ gate
 Perché nel disegno della CZ si mettono spesso due pallini uguali, uno per filo?
 @ Why is CZ often drawn with two equal dots, one per wire?
 ( ) Perché la CZ usa due controlli e un bersaglio nascosto. | Agisce su due qubit soltanto.

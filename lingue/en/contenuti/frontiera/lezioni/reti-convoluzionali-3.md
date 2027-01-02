@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An eye three squares wide
+::: problema Receptive field of a filter
 A filter of side three sees three squares by three. In a photo a face takes up hundreds. How can a network made of such short glances recognise a whole face, without using huge filters?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How far the last layer sees
+::: previsione Receptive field of four layers
 Four layers of $3\times3$ filters, one after another, see an area of $9\times9$ squares. If between one layer and the next the map is halved, how wide does the area seen by the last one become?
 ( ) $9$, as before: the filters are the same.
 ( ) About $18$, twice as much.
@@ -87,7 +87,7 @@ The network used in $1998$ to read cheques, on $32\times32$ images with one chan
 
 In all $61\,706$ weights, and almost all of them sit in the dense layers. The original version connected some filters to only part of the maps, and had slightly fewer. More recent networks replace the dense layers with a mean over every map.
 
-::: approfondimento Deeper, year after year
+::: approfondimento From AlexNet to ResNet
 In $2012$ an eight-layer network, by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, won the ImageNet contest with an error of $15.3\%$ on the top five answers, against $26.2\%$ for the runner-up. It had learned on two gaming graphics cards. In $2014$ Karen Simonyan and Andrew Zisserman showed that it pays to use only $3\times3$ filters, in networks of $16$ or $19$ layers. The year after, with shortcuts, they reached $152$.
 :::
 
@@ -101,7 +101,7 @@ In $2012$ an eight-layer network, by Alex Krizhevsky, Ilya Sutskever and Geoffre
 
 ## Worked examples {#esempi}
 
-::: esempio Four layers, two ways
+::: esempio Receptive field with and without downsampling
 Calculate the area seen by four $3\times3$ layers in a row, and by four $3\times3$ layers with a $2\times2$ halving after each of the first three.
 
 **In a row.** $1+4\cdot2=9$.
@@ -111,7 +111,7 @@ Calculate the area seen by four $3\times3$ layers in a row, and by four $3\times
 **The reading.** The block of the maximum also widens the glance: it reads two neighbouring squares of the map.
 :::
 
-::: esempio Doubling the filters when halving the side
+::: esempio Operations and number of channels
 One layer works on $56\times56$ maps with $64$ incoming channels and $64$ filters $3\times3$. The next one on $28\times28$ maps with $128$ and $128$. Compare weights and multiplications.
 
 **The weights**, without thresholds: $9\cdot64\cdot64=36\,864$ and $9\cdot128\cdot128=147\,456$.
@@ -121,7 +121,7 @@ One layer works on $56\times56$ maps with $64$ incoming channels and $64$ filter
 **The reading.** The memory for the weights is concentrated in the last layers, that for the maps in the first.
 :::
 
-::: esempio A funnel one square wide
+::: esempio Bottleneck block
 A layer receives $256$ maps and must produce $256$ with $3\times3$ filters. Compare the direct road with: reduce to $64$ with $1\times1$ filters, work with $64$ filters $3\times3$, go back to $256$ with $1\times1$ filters.
 
 **Direct.** $9\cdot256\cdot256=589\,824$ weights.
@@ -167,21 +167,21 @@ For every layer: size of the map, weights, width of the receptive field. Eight l
 
 ## Common mistakes {#errori}
 
-::: errore Halving too early
+::: errore Premature reduction of the resolution
 An object eight squares wide is a single dot after three halvings. If the network must find small things, the first maps must be kept large, or called back later beside the reduced ones.
 :::
 
-::: errore Believing that the receptive field is enough
+::: errore Large but insufficient receptive field
 That an output can depend on the whole image is necessary to recognise a large object. Whether it really does is decided by the weights, and usually the centre counts much more than the margins.
 :::
 
-::: errore Counting the weights and forgetting the maps
+::: errore Neglected memory of the maps
 During training all the maps are kept, for the way back. With large photos the first maps take up more memory than all the weights together.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Five layers [base]
+::: esercizio Receptive field of five layers [base]
 How much do five $3\times3$ layers with stride $1$ see? And two $5\times5$ layers? How many $3\times3$ layers are needed to see $21$ squares?
 >>> soluzione
 **Five of side three.** $1+5\cdot2=11$. **Two of side five.** $1+2\cdot4=9$.
@@ -189,7 +189,7 @@ How much do five $3\times3$ layers with stride $1$ see? And two $5\times5$ layer
 **To see $21$.** $1+2L=21$, so $L=10$.
 :::
 
-::: esercizio Blocks by hand [base]
+::: esercizio Reduction to $2\times2$ blocks [base]
 Reduce by $2\times2$ blocks, with the maximum and with the mean, the map with rows $(1,3,0,0)$, $(5,7,0,4)$, $(2,2,1,1)$, $(2,2,1,9)$.
 >>> soluzione
 **The maximum.** $(7,4)$ and $(2,9)$.
@@ -197,7 +197,7 @@ Reduce by $2\times2$ blocks, with the maximum and with the mean, the map with ro
 **The mean.** $(4,1)$ and $(2,3)$. The isolated $9$ stays whole in the first case, and is diluted in the second.
 :::
 
-::: esercizio Three small or one large [medio]
+::: esercizio Small filters in sequence and a large filter [medio]
 With $16$ channels in and out compare the weights, thresholds included, and the multiplications per square of three $3\times3$ layers and one $7\times7$.
 >>> soluzione
 **The weights.** Three layers: $3\cdot16\cdot(9\cdot16+1)=6960$. One: $16\cdot(49\cdot16+1)=12\,560$.
@@ -205,7 +205,7 @@ With $16$ channels in and out compare the weights, thresholds included, and the 
 **The multiplications per square.** $3\cdot9\cdot256=6912$ against $49\cdot256=12\,544$: about $45\%$ less.
 :::
 
-::: esercizio Designing backwards [medio]
+::: esercizio Design of a network for objects of known size [medio]
 You must recognise road signs that in the photos are between $16$ and $60$ squares wide. You use blocks made of a $3\times3$ layer and a halving. How many blocks are needed for one output to see a whole sign? How wide then is the smallest sign on the last map?
 >>> soluzione
 **The receptive field.** Every block adds $3\cdot2^{i-1}$: after $B$ blocks $R=1+3(2^B-1)$, that is $4$, $10$, $22$, $46$, $94$. Five are needed.
@@ -215,7 +215,7 @@ You must recognise road signs that in the photos are between $16$ and $60$ squar
 **The remedy.** Decide on two maps: the one after three blocks for the small signs, the last for the large ones.
 :::
 
-::: esercizio Windows with holes [avanzato]
+::: esercizio Dilated filters [avanzato]
 A **dilated** filter of factor $d$ reads three squares $d$ apart from each other. How much does one layer see? How much do $L$ layers with $d=1,2,4,\dots,2^{L-1}$ and stride $1$ see? What advantage does it have over halving?
 >>> soluzione
 **One layer.** Between the first and the last square there are $2d$ steps: it sees $2d+1$.
@@ -227,21 +227,21 @@ A **dilated** filter of factor $d$ reads three squares $d$ apart from each other
 
 ## Did you get it? {#domande}
 
-::: domanda An output that is too short-sighted
+::: domanda Insufficient receptive field
 A network has three $3\times3$ layers with stride $1$ and then decides square by square. It recognises the bricks of a wall well and never the houses. Why?
 ( ) It has few filters per layer. | More filters would give more kinds of news, always about the same small area.
 (x) Every output sees only seven squares by seven. | A brick fits, a house does not.
 ( ) The dense layers are missing, and without them a whole object stays invisible. | It is enough to widen the receptive field, with more layers or halvings.
 :::
 
-::: domanda Where the weights are
+::: domanda Distribution of the weights among the layers
 In the classic network of the table, which choice would reduce the number of weights the most?
 (x) A mean over every map before the first dense layer. | Its inputs go from $400$ to $16$, and the $48\,120$ weights become $2040$.
 ( ) Larger starting images. | They would increase the inputs of the first dense layer, and its weights.
 ( ) $3\times3$ filters in place of the $5\times5$. | The filters have $2572$ weights in all out of more than sixty thousand.
 :::
 
-::: domanda The filter of side one
+::: domanda Function of the $1\times1$ filter
 What is a $1\times1$ filter for?
 ( ) Nothing: multiplying every square by a number leaves the map as it was. | It would be so with a single channel; with many channels it combines them.
 ( ) To widen the receptive field. | Its window is one square: the area stays the same.

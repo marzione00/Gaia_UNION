@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Fermo, a riposo, per sempre
+::: problema Stallo fra due fili
 Il contatore delle visite è stato corretto: chi vuole cambiarlo prende una chiave e la rende alla fine. Da allora il numero è giusto. Un venerdì alle $17$ e $02$ il programma smette di rispondere. Nessun errore, processore allo zero per cento, memoria tranquilla. È ancora in piedi, e **sta aspettando**. Aspetta se stesso.
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due serrature, due ordini
+::: previsione Serrature prese in ordine diverso
 Il filo 1 prende A, poi B, e le lascia. Il filo 2 prende B, poi A, e le lascia. Se le loro azioni si alternano, il programma si blocca?
 ( ) Mai: ogni serratura prima o poi viene lasciata.
 ( ) Sempre, qualunque sia l'alternanza.
@@ -69,7 +69,7 @@ Il rimedio più usato toglie la quarta: si numerano le serrature, e tutti le pre
 
 **Vedere ciò che è successo prima.** Per andare più svelti, compilatori e processori possono scambiare azioni di uno stesso filo, purché lui non se ne accorga. Un **altro** filo se ne può accorgere: vede il cartello «pronto» prima del dato che annuncia. Lasciare una serratura e poi prenderla da un'altra parte ristabilisce l'ordine: tutto ciò che il primo ha scritto prima di lasciarla è visibile al secondo dopo che l'ha presa.
 
-::: approfondimento Cinque filosofi e una locomotiva
+::: approfondimento Semafori e cena dei filosofi
 Edsger Dijkstra propose nel $1965$ i **semafori**, contatori su cui un programma può aspettare, e nello stesso anno diede all'esame un problema di calcolatori che si contendono poche unità a nastro. Raccontato come una cena è diventato celebre: cinque filosofi attorno a un tavolo, cinque forchette, due per mangiare. Se tutti prendono quella di sinistra, tutti aspettano quella di destra. Coffman, Elphick e Shoshani elencarono le quattro condizioni nel $1971$. Esiste anche la strada senza serrature: i processori offrono un'azione unica, «se qui c'è ancora il valore che ho letto, metti questo, altrimenti dimmelo». Chi fallisce rilegge e riprova. Nessuno aspetta chi si è fermato, e il ragionamento diventa più sottile.
 :::
 
@@ -81,7 +81,7 @@ Edsger Dijkstra propose nel $1965$ i **semafori**, contatori su cui un programma
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un bonifico, due conti
+::: esempio Bonifico con due serrature
 Trasferire denaro dal conto $x$ al conto $y$ cambia due saldi, e la [promessa](unit:oggetti-e-funzioni-1) è che la somma resti la stessa. Servono le serrature di tutti e due i conti.
 
 **Il modo ingenuo.** Prendi quella di $x$, poi quella di $y$. Ada manda $10$ euro da $17$ a $42$ mentre Alan ne manda $20$ da $42$ a $17$. Ada ha la $17$ e vuole la $42$, Alan ha la $42$ e vuole la $17$. Stallo.
@@ -145,21 +145,21 @@ Nel primo caso ogni filosofo ha la forchetta con il proprio numero e aspetta la 
 
 ## Gli errori tipici {#errori}
 
-::: errore Proteggere le scritture e lasciare libere le letture
+::: errore Letture prive di protezione
 Chi legge senza serratura può vedere un bonifico a metà, con i soldi usciti da un conto e mai arrivati nell'altro. La somma letta in quel momento è falsa, anche se nessun dato è stato rovinato.
 :::
 
-::: errore Tenere la serratura durante un'attesa lunga
+::: errore Serratura tenuta durante un'attesa
 Prendere la serratura, scaricare una pagina dalla rete e poi lasciarla mette in fila l'intero programma dietro a un server lento. Si scarica prima, e si prende la serratura per il solo tempo di aggiornare il dato.
 :::
 
-::: errore Una serratura diversa per ciascuno
+::: errore Serrature distinte per la stessa risorsa
 Se ogni filo crea la propria serratura, ciascuno ha la sua chiave e il bagno resta aperto. Deve essere lo stesso oggetto per tutti, creato prima che i fili partano.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire le frecce [base]
+::: esercizio Ciclo nel grafo delle attese [base]
 P aspetta una serratura tenuta da Q, Q una tenuta da R, S una tenuta da P. R lavora. C'è uno stallo? E se R comincia ad aspettare una serratura tenuta da P?
 >>> soluzione
 **Adesso no.** Da S si va a P, poi a Q, poi a R, che lavora: quando finisce, la catena si scioglie dal fondo.
@@ -167,7 +167,7 @@ P aspetta una serratura tenuta da Q, Q una tenuta da R, S una tenuta da P. R lav
 **Dopo sì.** P, Q, R formano un giro. S è fuori dal giro, e aspetta per sempre anche lui.
 :::
 
-::: esercizio Dove mettere la serratura [base]
+::: esercizio Estensione della sezione critica [base]
 Due sportelli vendono biglietti con le righe: 1) `n = posti`; 2) `if n > 0:`; 3) `posti = n - 1`; 4) `stampa_biglietto()`. Quali righe devono stare nella sezione critica? La stampa dura due secondi: conviene includerla?
 >>> soluzione
 **Le righe.** Dalla 1 alla 3: leggere, controllare e scrivere devono essere un gesto solo.
@@ -175,7 +175,7 @@ Due sportelli vendono biglietti con le righe: 1) `n = posti`; 2) `if n > 0:`; 3)
 **La stampa.** Fuori. Dentro la serratura l'altro sportello aspetterebbe due secondi a biglietto. Basta ricordare in un nome privato se la vendita è riuscita, e stampare dopo.
 :::
 
-::: esercizio Trovare il giro [medio]
+::: esercizio Stallo fra tre fili [medio]
 Tre fili prendono le serrature in quest'ordine: il primo A, B; il secondo B, C; il terzo C, A. (a) Descrivi un'alternanza che porta allo stallo. (b) Presi a due a due, possono bloccarsi? (c) Correggi cambiando una sola coppia.
 >>> soluzione
 **(a)** Ognuno prende la sua prima serratura: A, B, C sono in tre mani, e ciascuno aspetta la successiva.
@@ -185,7 +185,7 @@ Tre fili prendono le serrature in quest'ordine: il primo A, B; il secondo B, C; 
 **(c)** Il terzo diventa A, C. Tutti seguono l'ordine alfabetico, e la dimostrazione garantisce.
 :::
 
-::: esercizio Il collo della bottiglia [medio]
+::: esercizio Limite imposto da una sezione critica [medio]
 Una richiesta dura $10$ millisecondi, e per $2$ di questi il programma tiene l'unica serratura. Quante richieste al secondo si possono servire al massimo, con (a) un filo, (b) quattro fili, (c) otto fili, supponendo processori a sufficienza? Oltre quale numero di fili aggiungerne è inutile?
 >>> soluzione
 **Due limiti.** Con $k$ fili si possono completare al più $k\cdot100$ richieste al secondo. Alla serratura ne passa una ogni $2$ millisecondi, quindi al più $500$ al secondo.
@@ -195,7 +195,7 @@ Una richiesta dura $10$ millisecondi, e per $2$ di questi il programma tiene l'u
 **Il punto d'incontro.** $100k=500$ dà $k=5$. Dal sesto in poi qualcuno è sempre in coda. Dimezzare la sezione critica vale più di raddoppiare i fili.
 :::
 
-::: esercizio Un posto vuoto a tavola [avanzato]
+::: esercizio Filosofi con un posto libero [avanzato]
 Attorno al tavolo ci sono $n$ forchette, e si lasciano sedere al più $n-1$ filosofi alla volta. Ognuno prende prima la sinistra e poi la destra, e tiene la sinistra mentre aspetta. Dimostra che almeno uno riesce sempre a mangiare. Quale delle quattro condizioni è caduta?
 >>> soluzione
 **Contare.** Supponi che nessuno mangi e che tutti i seduti siano bloccati. Chi è bloccato sulla sinistra la trova in mano al vicino di sinistra, che la tiene come propria destra: quel vicino ha due forchette e sta mangiando, contro l'ipotesi. Quindi ciascuno tiene la sinistra e aspetta la destra.
@@ -207,21 +207,21 @@ Attorno al tavolo ci sono $n$ forchette, e si lasciano sedere al più $n-1$ filo
 
 ## Hai capito? {#domande}
 
-::: domanda Una serratura attorno alla scrittura
+::: domanda Sezione critica troppo breve
 Due fili fanno `a = x`, poi prendono la serratura, scrivono `x = a + 1` e la lasciano. Il conto è giusto?
 ( ) Sì, le scritture avvengono una per volta. | Il guaio era già nato prima, nella lettura.
 (x) No, tutti e due possono aver letto lo stesso valore. | La lettura e la scrittura devono stare nella stessa sezione.
 ( ) Dipende da chi prende la serratura per primo. | L'ordine delle scritture è indifferente: scrivono lo stesso numero.
 :::
 
-::: domanda Perché l'ordine basta
+::: domanda Ordinamento globale delle serrature
 Tutti i fili prendono le serrature in ordine crescente. Perché lo stallo è impossibile?
 (x) Perché lungo un giro di attese i numeri dovrebbero crescere e tornare al punto di partenza. | È la contraddizione della prova.
 ( ) Perché le serrature vengono lasciate più in fretta. | La durata è la stessa.
 ( ) Perché nessun filo deve più aspettare. | Si aspetta ancora, e prima o poi si passa.
 :::
 
-::: domanda Un programma fermo
+::: domanda Diagnosi di un programma fermo
 Un programma smette di rispondere, con il processore allo zero per cento. Che cosa suggerisce?
 (x) Uno stallo, oppure l'attesa di qualcosa che tarda. | Aspettare costa zero al processore.
 ( ) Una corsa. | Una corsa dà risultati sbagliati, e il programma va avanti.

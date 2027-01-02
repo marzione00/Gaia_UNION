@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Prima del decollo ¦ Before take-off
+::: problema Verifica del software di volo ¦ Verification of flight software
 Il programma che comanda le superfici di un aereo ha centinaia di migliaia di righe. Prima di farlo volare qualcuno deve garantire che non dividerà mai per zero e non userà mai una casella fuori da una tabella. Per il [teorema di Rice](unit:indecidibilita-e-riduzioni-3) nessun programma può rispondere sempre e bene a domande così. Eppure quel controllo si fa, in automatico, e gli aerei volano. Che cosa si è ceduto?
 @ The program that controls the surfaces of an aeroplane has hundreds of thousands of lines. Before letting it fly someone must guarantee that it will never divide by zero and never use a square outside a table. By [Rice's theorem](unit:indecidibilita-e-riduzioni-3) no program can always answer such questions correctly. And yet that check is made, automatically, and the planes fly. What has been given up?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 # esperimento
 Una regola su un numero: se è pari dimezzalo, se è dispari triplicalo e aggiungi $1$. Si continua fino a $1$. Nessuno sa se ci si arriva **da ogni** partenza: è la congettura di Collatz.
 @ A rule on a number: if it is even halve it, if it is odd triple it and add $1$. We go on until $1$. Nobody knows whether we get there **from every** start: it is the Collatz conjecture.
-::: previsione Quanta pazienza ¦ How much patience
+::: previsione Scelta di un limite di passi ¦ Choice of a step limit
 Proviamo tutte le partenze da $1$ a $100$, ciascuna con un massimo di $50$ passi. Quante non avranno ancora finito?
 @ We try all the starts from $1$ to $100$, each with a maximum of $50$ steps. How many will not yet have finished?
 ( ) Nessuna.
@@ -94,7 +94,7 @@ Se alla riga `100 / x` l'intervallo di $x$ esclude lo zero, la divisione è sicu
 @ **Limiting the language.** [Regular expressions](unit:automi-3) and many configuration languages always halt, by construction.
 - **Chiedere aiuto.** Il programmatore scrive un [invariante](unit:fondamenti-di-programmazione-2), e la macchina lo controlla: verificare una dimostrazione è decidibile, trovarla no.
 @ **Asking for help.** The programmer writes an [invariant](unit:fondamenti-di-programmazione-2), and the machine checks it: verifying a proof is decidable, finding it is not.
-::: approfondimento L'antivirus perfetto ¦ The perfect antivirus
+::: approfondimento Fred Cohen e il riconoscimento dei virus ¦ Fred Cohen and virus detection
 Nel $1984$ Fred Cohen, studente all'università della California meridionale, studiò i programmi che si copiano dentro altri programmi, e il suo professore Leonard Adleman suggerì di chiamarli virus. Cohen dimostrò che un riconoscitore perfetto è impossibile, con il solito dispettoso: un programma che interroga il riconoscitore su sé stesso, e si diffonde soltanto se viene dichiarato innocuo. Gli antivirus veri cercano impronte già note, osservano comportamenti sospetti, fanno girare i programmi in un recinto con il tempo contato. Sbagliano da entrambe le parti, e per questo si aggiornano ogni giorno.
 @ In $1984$ Fred Cohen, a student at the University of Southern California, studied the programs that copy themselves inside other programs, and his professor Leonard Adleman suggested calling them viruses. Cohen proved that a perfect detector is impossible, with the usual contrarian: a program that questions the detector about itself, and spreads only if it is declared harmless. Real antivirus programs look for known fingerprints, observe suspicious behaviour, run programs inside a fence on a time limit. They are wrong on both sides, and for this reason they are updated every day.
 :::
@@ -112,7 +112,7 @@ Se prima di un'istruzione ogni variabile sta nel suo intervallo, dopo l'istruzio
 @ **Loops.** Repeating the body the interval can widen without end: $[0,1]$, $[0,2]$, $[0,3]$. After a few rounds we widen it at once, $[0,+\infty)$, and check that another round does not widen it further. The analysis always halts, and pays with precision.
 
 # esempi
-::: esempio Un falso allarme ¦ A false alarm
+::: esempio Falso allarme di un'analisi a intervalli ¦ False alarm of an interval analysis
 Con $x$ intero in $[-5,5]$ si esegue `y = x * x`, poi `z = 100 / (y + 1)`. La divisione è sicura? Che cosa dice l'analisi?
 @ With integer $x$ in $[-5,5]$ we run `y = x * x`, then `z = 100 / (y + 1)`. Is the division safe? What does the analysis say?
 **La verità.** $x^2+1\ge1$: sempre sicura.
@@ -170,21 +170,21 @@ La seconda segnalazione è un difetto vero. La terza e l'ultima sono falsi allar
 @ The second report is a real defect. The third and the last are false alarms: in the latter case the analysis forgot that $x-x$ uses the **same** value twice. When it says "safe" it is always right.
 
 # errori
-::: errore Leggere «nessun allarme» come garanzia senza sapere di che strumento si tratta ¦ Reading "no alarm" as a guarantee without knowing the tool
+::: errore Silenzio di uno strumento non corretto ¦ Silence of an unsound tool
 Vale soltanto per un'analisi corretta. Molti strumenti diffusi preferiscono pochi falsi allarmi e lasciano passare qualcosa: il loro silenzio dice «non ho trovato».
 @ It holds only for a sound analysis. Many widespread tools prefer few false alarms and let something through: their silence says "I have not found any".
 :::
-::: errore Rinunciare perché è indecidibile ¦ Giving up because it is undecidable
+::: errore Indecidibilità come motivo di rinuncia ¦ Undecidability as a reason to give up
 Il teorema esclude la perfezione su **tutti** i programmi. Su quelli che si scrivono davvero, con uno stile disciplinato, analisi corrette arrivano a pochissimi falsi allarmi, qualche volta a zero.
 @ The theorem excludes perfection on **all** programs. On those that are really written, with a disciplined style, sound analyses reach very few false alarms, sometimes zero.
 :::
-::: errore Provare molti casi e credersi al sicuro ¦ Trying many cases and believing oneself safe
+::: errore Sicurezza dedotta dalle prove ¦ Safety inferred from tests
 Le prove mostrano la presenza dei difetti, mai la loro assenza, a meno di provare ogni ingresso. Con due numeri da $64$ bit gli ingressi sono $2^{128}$.
 @ Tests show the presence of defects, never their absence, unless every input is tried. With two $64$-bit numbers the inputs are $2^{128}$.
 :::
 
 # esercizi
-::: esercizio Classificare quattro strumenti ¦ Classifying four tools [base]
+::: esercizio Classificazione di strumenti di analisi ¦ Classification of analysis tools [base]
 Di' se ciascuno è corretto, completo, entrambi o nessuno dei due, per la proprietà «il programma divide per zero su qualche ingresso»: (a) segnala sempre; (b) tace sempre; (c) prova mille ingressi a caso e segnala se ne trova uno cattivo; (d) segnala se compare il simbolo `/`.
 @ Say whether each is sound, complete, both or neither, for the property "the program divides by zero on some input": (a) it always reports; (b) it is always silent; (c) it tries a thousand random inputs and reports if it finds a bad one; (d) it reports if the symbol `/` appears.
 >>> soluzione
@@ -197,7 +197,7 @@ Di' se ciascuno è corretto, completo, entrambi o nessuno dei due, per la propri
 **(d)** Senza `/` nessuna divisione: corretto. `x / 2` è un falso allarme: incompleto.
 @ **(d)** Without `/` no division: sound. `x / 2` is a false alarm: incomplete.
 :::
-::: esercizio Intervalli a mano ¦ Intervals by hand [base]
+::: esercizio Aritmetica degli intervalli ¦ Interval arithmetic [base]
 Con $x\in[1,4]$ e $y\in[-2,3]$ calcola gli intervalli di $x+y$, $x-y$, $x\cdot y$ e $2x+y$. Quali contengono lo zero? Per quali l'allarme sarebbe giustificato, con $x$ e $y$ interi?
 @ With $x\in[1,4]$ and $y\in[-2,3]$ calculate the intervals of $x+y$, $x-y$, $x\cdot y$ and $2x+y$. Which contain zero? For which would the alarm be justified, with integer $x$ and $y$?
 >>> soluzione
@@ -207,7 +207,7 @@ Con $x\in[1,4]$ e $y\in[-2,3]$ calcola gli intervalli di $x+y$, $x-y$, $x\cdot y
 **Lo zero.** Tutti lo contengono. È raggiunto davvero: $1+(-1)$, $1-1$, $1\cdot0$, $2\cdot1+(-2)$. Quattro allarmi giusti.
 @ **Zero.** They all contain it. It is really reached: $1+(-1)$, $1-1$, $1\cdot0$, $2\cdot1+(-2)$. Four right alarms.
 :::
-::: esercizio Una scadenza ragionevole ¦ A reasonable deadline [medio]
+::: esercizio Limite di tempo per programmi altrui ¦ Time limit for third-party programs [medio]
 Un sito fa girare i programmi degli studenti per al più $2$ secondi. Descrivi un caso in cui la scadenza dà un verdetto sbagliato, e uno in cui lo stesso programma è accettato un giorno e rifiutato un altro. Come si può misurare il lavoro in modo ripetibile?
 @ A site runs the students' programs for at most $2$ seconds. Describe a case in which the deadline gives a wrong verdict, and one in which the same program is accepted one day and rejected another. How can work be measured in a repeatable way?
 >>> soluzione
@@ -220,7 +220,7 @@ Un sito fa girare i programmi degli studenti per al più $2$ secondi. Descrivi u
 **Una misura stabile.** Contare le istruzioni eseguite, che a parità di programma e ingresso sono sempre le stesse. È ciò che fanno alcuni sistemi che pagano il calcolo a consumo.
 @ **A stable measure.** Counting the instructions executed, which for the same program and input are always the same. It is what some systems that charge for computation do.
 :::
-::: esercizio Riunire due strade ¦ Rejoining two roads [medio]
+::: esercizio Unione di due stati astratti ¦ Join of two abstract states [medio]
 Analizza: `if c: a = 1; b = -1` `else: a = -1; b = 1`, poi `s = a + b`. Che intervallo trova l'analisi per $s$? Qual è il valore vero? Che cosa bisognerebbe ricordare per essere precisi?
 @ Analyse: `if c: a = 1; b = -1` `else: a = -1; b = 1`, then `s = a + b`. Which interval does the analysis find for $s$? What is the true value? What should be remembered to be precise?
 >>> soluzione
@@ -233,7 +233,7 @@ Analizza: `if c: a = 1; b = -1` `else: a = -1; b = 1`, poi `s = a + b`. Che inte
 **Che cosa manca.** Un legame **fra** le variabili, $a+b=0$. Analisi più ricche ricordano disuguaglianze fra coppie di variabili, e costano più tempo.
 @ **What is missing.** A link **between** the variables, $a+b=0$. Richer analyses remember inequalities between pairs of variables, and cost more time.
 :::
-::: esercizio Un riconoscitore di virus ¦ A virus detector [avanzato]
+::: esercizio Impossibilità di un antivirus perfetto ¦ Impossibility of a perfect antivirus [avanzato]
 Sia $V$ un programma che si ferma sempre e risponde «virus» o «innocuo». Chiamiamo virus un programma che, eseguito, si copia in altri file. Costruisci un programma su cui $V$ sbaglia. Poi mostra che un riconoscitore **corretto** (segnala tutti i virus) esiste, e perché non basta.
 @ Let $V$ be a program that always halts and answers "virus" or "harmless". Let us call virus a program that, when run, copies itself into other files. Build a program on which $V$ is wrong. Then show that a **sound** detector (one that reports all the viruses) exists, and why it is not enough.
 >>> soluzione
@@ -248,7 +248,7 @@ Sia $V$ un programma che si ferma sempre e risponde «virus» o «innocuo». Chi
 :::
 
 # domande
-::: domanda Il silenzio di un'analisi corretta ¦ The silence of a sound analysis
+::: domanda Garanzia di un'analisi corretta ¦ Guarantee of a sound analysis
 Un'analisi corretta esamina un programma e non segnala divisioni per zero. Che cosa si può concludere?
 @ A sound analysis examines a program and reports no divisions by zero. What can be concluded?
 ( ) Che il programma è senza errori di alcun tipo. | La garanzia riguarda la proprietà esaminata.
@@ -258,7 +258,7 @@ Un'analisi corretta esamina un programma e non segnala divisioni per zero. Che c
 (x) Che nessuna esecuzione dividerà per zero. | È la definizione di corretta: nessun mancato allarme.
 @ That no run will divide by zero. | It is the definition of sound: no missed alarms.
 :::
-::: domanda Da dove vengono i falsi allarmi ¦ Where false alarms come from
+::: domanda Origine dei falsi allarmi ¦ Origin of false alarms
 Perché un analizzatore a intervalli segnala programmi innocui?
 @ Why does an interval analyser report harmless programs?
 ( ) Perché prova pochi valori. | Calcola con insiemi di valori, senza provarne nessuno.
@@ -268,7 +268,7 @@ Perché un analizzatore a intervalli segnala programmi innocui?
 (x) Perché descrive i valori possibili per eccesso, includendone di irraggiungibili. | Se lo zero è fra quelli, l'allarme suona.
 @ Because it describes the possible values on the large side, including unreachable ones. | If zero is among them, the alarm rings.
 :::
-::: domanda Limitare il linguaggio ¦ Limiting the language
+::: domanda Linguaggi con terminazione garantita ¦ Languages with guaranteed termination
 Perché per certi compiti si usano linguaggi in cui ogni programma si ferma?
 @ Why are languages in which every program halts used for certain tasks?
 ( ) Perché sono più veloci di tutti gli altri. | Un programma che si ferma può metterci moltissimo.

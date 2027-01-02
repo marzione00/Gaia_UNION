@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre scatole
+::: problema Identificazione di tre sorgenti
 Tre scatole emettono un qubit ogni volta che si preme un pulsante. La prima emette sempre $\ket{+}$, la seconda sempre $\ket{-}$. La terza lancia una moneta ed emette $\ket{0}$ oppure $\ket{1}$. Chi misura nella base computazionale ottiene da tutte e tre metà $0$ e metà $1$. Le etichette si sono staccate: come si riconoscono le scatole?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Lo stato iniziale del laboratorio ha $\theta=60°$ e $\varphi=0°$. Una misura lungo $z$ darebbe $\ket{0}$ con probabilità del $75\%$.
 
-::: previsione Due misure di fila
+::: previsione Misure successive lungo assi diversi
 Si misura prima lungo $x$, poi lungo $z$. Con quale probabilità la seconda misura dà $\ket{0}$?
 ( ) $75\%$, come se la prima misura non ci fosse stata.
 ( ) $93{,}3\%$
@@ -118,13 +118,13 @@ La somma è $\tfrac12\left[1+\cos\theta\cos\theta'+\sin\theta\sin\theta'\cos(\va
 
 Lungo $z$ si ha $\theta'=0$, e si ritrova $\tfrac{1+\cos\theta}{2}=\cos^2\tfrac{\theta}{2}=|\alpha|^2$.
 
-::: approfondimento Il legame con gli autovalori
+::: approfondimento Misura e autovalori
 La misura lungo $z$ si rappresenta con la matrice $Z$, che ha autovettori $\ket{0}$ e $\ket{1}$ con autovalori $+1$ e $-1$. Gli autovettori sono gli stati con risposta sicura, gli autovalori sono i numeri scritti sullo strumento. Il valore medio delle letture è $\bra{\psi}Z\ket{\psi}=p_+-p_-$, cioè la coordinata $z$ del punto. Lo stesso vale per $X$ e $Y$ con le altre due coordinate. Il significato geometrico degli autovettori è nella lezione [Autovettori e autovalori](unit:autovalori-1).
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio Riconoscere le scatole
+::: esempio Scelta dell'asse per distinguere le sorgenti
 Applicare il metodo al problema iniziale.
 
 **La scelta dell'asse.** Le prime due scatole emettono stati opposti lungo $x$: si misura lungo $x$.
@@ -136,7 +136,7 @@ Applicare il metodo al problema iniziale.
 **L'insegnamento.** Uno stato in sovrapposizione è ben diverso da una mescolanza casuale. Per il primo esiste sempre una misura con risposta sicura. Per la mescolanza della terza scatola ogni asse dà metà e metà.
 :::
 
-::: esempio Seguire un circuito
+::: esempio Evoluzione lungo un circuito
 Calcolare la probabilità di ottenere $0$ dopo $H$, $T$, $H$, partendo da $\ket{0}$.
 
 | Passo | Punto |
@@ -151,7 +151,7 @@ Calcolare la probabilità di ottenere $0$ dopo $H$, $T$, $H$, partendo da $\ket{
 **Il confronto.** È la formula $\tfrac{1+\cos\varphi}{2}$ della prima lezione, con $\varphi=45°$. Qui si è ottenuta senza scrivere alcuna ampiezza complessa.
 :::
 
-::: esempio Matrici e rotazioni a confronto
+::: esempio Confronto fra matrici e rotazioni
 Il programma prende mille stati casuali, applica ogni porta con la sua matrice e controlla che il punto si sposti come dice la tabella.
 
 ```python Ogni porta è una rotazione
@@ -189,21 +189,21 @@ print({nome: s < 1e-12 for nome, s in scarto.items()})
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere le porte nell'ordine sbagliato
+::: errore Ordine inverso delle porte nelle formule
 Nel disegno di un circuito il tempo scorre da sinistra a destra. Nelle formule la prima porta applicata è la più vicina al ket, cioè la più a destra: il circuito «$H$, poi $T$» si scrive $TH\ket{\psi}$. I due ordini danno in genere risultati diversi: da $\ket{0}$, $H$ poi $T$ porta sull'equatore a $45°$, mentre $T$ poi $H$ porta in $\ket{+}$.
 :::
 
-::: errore Credere che H introduca il caso
+::: errore Casualità attribuita alla porta di Hadamard
 La porta $H$ è una rotazione precisa e reversibile: applicata due volte riporta al punto di partenza. Il caso entra soltanto con la misura. Dopo $H\ket{0}$ lo stato è completamente noto.
 :::
 
-::: errore Pensare che la misura riveli un valore già presente
+::: errore Valore preesistente alla misura
 Con le misure $z$, $x$, $z$ di fila la terza può contraddire la prima, benché fra le due il qubit sia rimasto isolato. La misura lungo $x$ ha creato una situazione nuova. Le risposte lungo assi perpendicolari non sono valori nascosti che si leggono uno dopo l'altro.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due assi per lo stesso stato [base]
+::: esercizio Probabilità lungo due assi [base]
 Uno stato ha $\theta=120°$ e $\varphi=0°$. Calcola la probabilità del «più» lungo $z$, lungo $x$ e lungo $y$.
 >>> soluzione
 **Le coordinate.** $z=\cos 120°=-\tfrac12$, $x=\sin 120°=\tfrac{\sqrt3}{2}\approx 0{,}866$, $y=0$.
@@ -215,7 +215,7 @@ Uno stato ha $\theta=120°$ e $\varphi=0°$. Calcola la probabilità del «più�
 **Lungo $y$.** $\tfrac12$: lo stato è perpendicolare a quell'asse.
 :::
 
-::: esercizio Dove vanno gli stati [base]
+::: esercizio Azione delle porte sugli stati cardinali [base]
 Usa la tabella delle porte per trovare $X\ket{i}$, $H\ket{i}$ e $S\ket{-}$, a meno di una fase globale.
 >>> soluzione
 **$X\ket{i}$.** Il punto $(0,1,0)$ diventa $(0,-1,0)$: è $\ket{-i}$.
@@ -227,7 +227,7 @@ Usa la tabella delle porte per trovare $X\ket{i}$, $H\ket{i}$ e $S\ket{-}$, a me
 **L'osservazione.** Rotazioni diverse possono portare punti diversi nello stesso luogo. Una porta si riconosce dall'effetto su più stati.
 :::
 
-::: esercizio Misurare lungo y [medio]
+::: esercizio Misura lungo l'asse $y$ [medio]
 Uno strumento distingue soltanto $\ket{0}$ da $\ket{1}$. Verifica che applicando prima $S^\dagger$, la rotazione di $-90°$ attorno a $z$, e poi $H$ si ottiene una misura lungo $y$.
 >>> soluzione
 **Lo stato $\ket{i}$.** Il punto $(0,1,0)$, ruotato di $-90°$ attorno a $z$, va in $(1,0,0)$, cioè $\ket{+}$. Con $H$ va in $(0,0,1)$, cioè $\ket{0}$.
@@ -239,7 +239,7 @@ Uno strumento distingue soltanto $\ket{0}$ da $\ket{1}$. Verifica che applicando
 **La conclusione.** La probabilità di leggere $0$ è $\tfrac{1+y}{2}$, quella del risultato «più» lungo $y$.
 :::
 
-::: esercizio Una negazione nascosta [medio]
+::: esercizio Coniugazione con la porta di Hadamard [medio]
 Dimostra con le coordinate che $H$, $Z$, $H$ equivale a $X$, e che $H$, $X$, $H$ equivale a $Z$. Che cosa si ricava per $H$, $Y$, $H$?
 >>> soluzione
 **Il primo circuito.** $(x,y,z)\to(z,-y,x)\to(-z,y,x)\to(x,-y,-z)$. È l'effetto di $X$.
@@ -251,7 +251,7 @@ Dimostra con le coordinate che $H$, $Z$, $H$ equivale a $X$, e che $H$, $X$, $H$
 **La regola.** Fra due $H$ gli assi $x$ e $z$ si scambiano i ruoli.
 :::
 
-::: esercizio Trascinare uno stato con le misure [avanzato]
+::: esercizio Trascinamento di uno stato con misure ripetute [avanzato]
 Si parte da $\ket{0}$ e si vuole arrivare in $\ket{1}$ usando soltanto misure. Si fanno $n$ misure lungo assi inclinati di $\tfrac{180°}{n}$, $2\cdot\tfrac{180°}{n}$ e così via, fino a $180°$. Il tentativo riesce se tutte danno «più». Calcola la probabilità per $n=1,2,3$ e per $n=90$.
 >>> soluzione
 **Una misura.** Se la precedente ha dato «più», lo stato forma con il nuovo asse un angolo di $\tfrac{180°}{n}$. La probabilità è $\tfrac12\left(1+\cos\tfrac{180°}{n}\right)=\cos^2\tfrac{90°}{n}$.
@@ -265,21 +265,21 @@ Si parte da $\ket{0}$ e si vuole arrivare in $\ket{1}$ usando soltanto misure. S
 
 ## Hai capito? {#domande}
 
-::: domanda Ripetere la stessa misura
+::: domanda Ripetizione immediata di una misura
 Una misura lungo $x$ ha dato «più». La si ripete subito. Che cosa si ottiene?
 ( ) «Più» o «meno» con la stessa probabilità. | Varrebbe per un asse perpendicolare. Lungo $x$ lo stato è ora $\ket{+}$, con proiezione $1$.
 (x) Sicuramente «più». | La prima misura ha lasciato lo stato in $\ket{+}$, che sta sull'asse stesso.
 ( ) Dipende dallo stato che c'era prima della prima misura. | Quello stato è stato sostituito: la seconda misura vede soltanto $\ket{+}$.
 :::
 
-::: domanda Una porta inutile
+::: domanda Porta diagonale prima della misura
 Un circuito termina con una porta $T$, seguita dalla misura lungo $z$. Che cosa cambia se si toglie la $T$?
 (x) Nulla. | $T$ ruota attorno a $z$ e conserva l'altezza del punto, che decide le probabilità.
 ( ) Le probabilità cambiano di un fattore $\tfrac{1}{\sqrt2}$. | Quel fattore riguarda le coordinate $x$ e $y$, estranee a una misura lungo $z$.
 ( ) Il risultato diventa sicuro. | Le probabilità restano quelle di prima, qualunque esse siano.
 :::
 
-::: domanda Sovrapposizione e ignoranza
+::: domanda Sovrapposizione e miscela statistica
 Che cosa distingue un qubit nello stato $\ket{+}$ da uno che è $\ket{0}$ oppure $\ket{1}$ a caso?
 ( ) Nulla: entrambi danno metà e metà. | Lo fanno lungo $z$. Lungo $x$ il primo dà sempre «più».
 ( ) Il primo cambia valore di continuo fino alla misura. | Lo stato $\ket{+}$ è fermo e ben definito.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un numero e nient'altro ¦ A number and nothing else
+::: problema Periodo da una sola lettura ¦ Period from a single reading
 La macchina quantistica ha lavorato su $n=21$ con nove qubit di controllo, e ha dato una lettura: $427$. Il periodo che cerchi è scritto lì dentro. Dove?
 @ The quantum machine has worked on $n=21$ with nine control qubits, and has given one reading: $427$. The period you are looking for is written in there. Where?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio si sceglie la lettura $y$. La tabella mostra le frazioni che si ottengono fermando le divisioni a ogni riga, e quella scelta è l'ultima con denominatore minore di $21$.
 @ In the laboratory the reading $y$ is chosen. The table shows the fractions obtained by stopping the divisions at each row, and the one chosen is the last with denominator smaller than $21$.
-::: previsione La lettura centosettantuno ¦ The reading one hundred and seventy-one
+::: previsione Denominatore parziale di una lettura ¦ Partial denominator from a reading
 Esce $y=171$. $\tfrac{171}{512}\approx0{,}334$. Che cosa propone il metodo?
 @ $y=171$ comes out. $\tfrac{171}{512}\approx0.334$. What does the method propose?
 ( ) Il periodo $6$.
@@ -94,7 +94,7 @@ Una lettura vicina a un picco dista da $k\tfrac Qr$ al più mezzo posto, quindi 
 Per scomporre $n$, dispari e con almeno due fattori primi diversi: si sceglie $a$ a caso e si controlla $\operatorname{MCD}(a,n)=1$; si eseguono una o più letture quantistiche; le frazioni continue danno $r$; se $r$ è pari e $a^{r/2}\not\equiv-1$, i fattori sono $\operatorname{MCD}(a^{r/2}\pm1,n)$. Altrimenti si ricomincia. In media bastano pochi giri, e il risultato si verifica con una moltiplicazione.
 @ To factor $n$, odd and with at least two different prime factors: choose $a$ at random and check $\gcd(a,n)=1$; make one or more quantum readings; the continued fractions give $r$; if $r$ is even and $a^{r/2}\not\equiv-1$, the factors are $\gcd(a^{r/2}\pm1,n)$. Otherwise start again. On average a few rounds are enough, and the result is verified with a multiplication.
 :::
-::: approfondimento Un caso peggiore molto raro ¦ A very rare worst case
+::: approfondimento Frequenza dei numeratori favorevoli ¦ Frequency of favourable numerators
 La probabilità che $k$ non abbia fattori in comune con $r$ è $\tfrac{\varphi(r)}r$, dove $\varphi$ è la funzione di Eulero. Scende molto lentamente al crescere di $r$, come l'inverso di un logaritmo di un logaritmo: anche nel caso peggiore, per numeri di seicento cifre resta sopra uno su quindici. Con due letture il minimo comune multiplo è $r$ con probabilità sempre maggiore di $\tfrac6{\pi^2}\approx61\%$, qualunque sia $r$. Versioni più recenti dell'algoritmo, dovute a Martin Ekerå, ricavano i fattori da una sola esecuzione quasi sempre, con un lavoro ordinario un poco più lungo alla fine.
 @ The probability that $k$ has no factors in common with $r$ is $\tfrac{\varphi(r)}r$, where $\varphi$ is Euler's function. It falls very slowly as $r$ grows, like the inverse of a logarithm of a logarithm: even in the worst case, for numbers of six hundred digits it stays above one in fifteen. With two readings the least common multiple is $r$ with probability always greater than $\tfrac6{\pi^2}\approx61\%$, whatever $r$ is. More recent versions of the algorithm, due to Martin Ekerå, obtain the factors from a single run almost always, with slightly longer ordinary work at the end.
 :::
@@ -109,7 +109,7 @@ Ne segue $\tfrac1{q_m}<\tfrac1q$, cioè $q<q_m$, contro l'ipotesi. $\square$
 @ It follows that $\tfrac1{q_m}<\tfrac1q$, that is $q<q_m$, against the hypothesis. $\square$
 
 # esempi
-::: esempio Le divisioni di 427 su 512 ¦ The divisions of 427 over 512
+::: esempio Ridotte di $\tfrac{427}{512}$ ¦ Convergents of $\tfrac{427}{512}$
 Trova le ridotte e il periodo per $n=21$, $a=2$.
 @ Find the convergents and the period for $n=21$, $a=2$.
 **Le divisioni.** $427=0\cdot512+427$; $512=1\cdot427+85$; $427=5\cdot85+2$; $85=42\cdot2+1$; $2=2\cdot1$.
@@ -119,7 +119,7 @@ Trova le ridotte e il periodo per $n=21$, $a=2$.
 **Il controllo.** $2^6=64\equiv1$: $r=6$. Poi $2^3=8$, e i fattori sono $\operatorname{MCD}(7,21)=7$ e $\operatorname{MCD}(9,21)=3$.
 @ **The check.** $2^6=64\equiv1$: $r=6$. Then $2^3=8$, and the factors are $\gcd(7,21)=7$ and $\gcd(9,21)=3$.
 :::
-::: esempio Due letture sfortunate ¦ Two unlucky readings
+::: esempio Combinazione di due denominatori parziali ¦ Combination of two partial denominators
 Sempre con $r=6$ ignoto, escono $171$ e $256$. Che cosa si ricava?
 @ Again with $r=6$ unknown, $171$ and $256$ come out. What is obtained?
 **La prima.** $\tfrac{171}{512}$ ha ridotte $0,\tfrac12,\tfrac13,\dots$: denominatore $3$.
@@ -129,7 +129,7 @@ Sempre con $r=6$ ignoto, escono $171$ e $256$. Che cosa si ricava?
 **Insieme.** Il periodo è multiplo di $3$ e di $2$: il più piccolo candidato è $6$, e il controllo lo conferma. Due indizi parziali ne fanno uno completo.
 @ **Together.** The period is a multiple of $3$ and of $2$: the smallest candidate is $6$, and the check confirms it. Two partial clues make a complete one.
 :::
-::: esempio Una lettura per trecentonovantuno ¦ A reading for three hundred and ninety-one
+::: esempio Periodo per $n=391$ ¦ Period for $n=391$
 $n=391$, $a=2$, diciotto controlli, $Q=262\,144$. Esce $y=110\,220$. Quale periodo?
 @ $n=391$, $a=2$, eighteen controls, $Q=262\,144$. $y=110\,220$ comes out. Which period?
 **I quozienti.** $0,2,2,1,1,1,4,92,\dots$: il $92$ dice di fermarsi prima.
@@ -198,21 +198,21 @@ Il numero medio di letture resta di poche unità anche quando $n$ cresce. Quello
 @ The average number of readings stays at a few units even as $n$ grows. What grows is the work inside each one.
 
 # errori
-::: errore Fidarsi del denominatore senza controllarlo ¦ Trusting the denominator without checking it
+::: errore Denominatore accettato senza verifica ¦ Denominator accepted without verification
 Una lettura lontana dai picchi, o un numeratore sfortunato, danno un numero sbagliato con l'aria di quello giusto. Il controllo $a^q\equiv1\pmod n$ costa un istante.
 @ A reading far from the peaks, or an unlucky numerator, give a wrong number that looks like the right one. The check $a^q\equiv1\pmod n$ costs an instant.
 :::
-::: errore Prendere l'ultima ridotta ¦ Taking the last convergent
+::: errore Uso dell'ultima ridotta ¦ Use of the last convergent
 L'ultima è $\tfrac yQ$ stessa, con denominatore una potenza di $2$. Quella utile è l'ultima con denominatore minore di $n$.
 @ The last is $\tfrac yQ$ itself, with a power of $2$ as denominator. The useful one is the last with denominator smaller than $n$.
 :::
-::: errore Risparmiare sui qubit di controllo ¦ Saving on the control qubits
+::: errore Registro di controllo troppo corto ¦ Control register too short
 Con $Q$ più piccolo di $n^2$ possono esserci due frazioni compatibili con la stessa lettura, e il metodo sceglie a caso. Esistono varianti con registri più corti, e combinano più letture con un calcolo ordinario più pesante.
 @ With $Q$ smaller than $n^2$ there can be two fractions compatible with the same reading, and the method chooses at random. Variants with shorter registers exist, and they combine several readings with heavier ordinary computation.
 :::
 
 # esercizi
-::: esercizio Ottantacinque ¦ Eighty-five [base]
+::: esercizio Ridotte di $\tfrac{85}{512}$ ¦ Convergents of $\tfrac{85}{512}$ [base]
 Trova le ridotte di $\tfrac{85}{512}$ e il periodo proposto, con $n=21$.
 @ Find the convergents of $\tfrac{85}{512}$ and the proposed period, with $n=21$.
 >>> soluzione
@@ -222,7 +222,7 @@ Trova le ridotte di $\tfrac{85}{512}$ e il periodo proposto, con $n=21$.
 **Le ridotte.** $0$, $\tfrac16$, $\tfrac{42}{253}$, $\tfrac{85}{512}$. L'ultima con denominatore minore di $21$ è $\tfrac16$: periodo $6$.
 @ **The convergents.** $0$, $\tfrac16$, $\tfrac{42}{253}$, $\tfrac{85}{512}$. The last with denominator smaller than $21$ is $\tfrac16$: period $6$.
 :::
-::: esercizio Trecentoquarantuno ¦ Three hundred and forty-one [base]
+::: esercizio Periodo dal multiplo di un denominatore ¦ Period from the multiple of a denominator [base]
 Esce $341$ su $512$. Che denominatore si trova? Come si arriva al periodo?
 @ $341$ out of $512$ comes out. Which denominator is found? How do we get to the period?
 >>> soluzione
@@ -232,7 +232,7 @@ Esce $341$ su $512$. Che denominatore si trova? Come si arriva al periodo?
 **Il controllo.** $2^3=8\not\equiv1$. Con il doppio, $2^6\equiv1$. La lettura era vicina a $\tfrac46$.
 @ **The check.** $2^3=8\not\equiv1$. With the double, $2^6\equiv1$. The reading was close to $\tfrac46$.
 :::
-::: esercizio Una o due letture ¦ One or two readings [medio]
+::: esercizio Probabilità di successo con una o due letture ¦ Success probability with one or two readings [medio]
 Per $r=6$ e letture tutte sui picchi, con $k$ uniforme fra $0$ e $5$: con quale probabilità una lettura dà $6$? E il minimo comune multiplo di due denominatori?
 @ For $r=6$ and readings all on the peaks, with $k$ uniform between $0$ and $5$: with what probability does one reading give $6$? And the least common multiple of two denominators?
 >>> soluzione
@@ -245,7 +245,7 @@ Per $r=6$ e letture tutte sui picchi, con $k$ uniforme fra $0$ e $5$: con quale 
 **La lettura.** Una lettura in più raddoppia la probabilità. In generale il prodotto $\prod\bigl(1-\tfrac1{p^2}\bigr)$ sui primi che dividono $r$ resta sempre sopra $\tfrac6{\pi^2}$.
 @ **The reading.** One more reading doubles the probability. In general the product $\prod\bigl(1-\tfrac1{p^2}\bigr)$ over the primes dividing $r$ always stays above $\tfrac6{\pi^2}$.
 :::
-::: esercizio Un qubit in più ¦ One more qubit [medio]
+::: esercizio Tolleranza ottenuta con un qubit in più ¦ Tolerance gained with one more qubit [medio]
 Con $Q\ge2n^2$ dimostra che anche una lettura a distanza di un posto intero da $k\tfrac Qr$ porta alla frazione giusta. Come cambia la probabilità garantita?
 @ With $Q\ge2n^2$ prove that even a reading one whole place away from $k\tfrac Qr$ leads to the right fraction. How does the guaranteed probability change?
 >>> soluzione
@@ -255,7 +255,7 @@ Con $Q\ge2n^2$ dimostra che anche una lettura a distanza di un posto intero da $
 **La probabilità.** Diventano buoni entrambi i posti attorno a ogni picco. Per la [stima di fase](unit:stima-di-fase-3) insieme escono almeno l'$81\%$ delle volte, il doppio del $40\%$ di prima. Un qubit in più vale un'esecuzione risparmiata su due.
 @ **The probability.** Both places around each peak become good. By [phase estimation](unit:stima-di-fase-3) together they come out at least $81\%$ of the time, twice the $40\%$ of before. One more qubit is worth one run saved in two.
 :::
-::: esercizio Ridotte successive ¦ Successive convergents [avanzato]
+::: esercizio Identità fra ridotte consecutive ¦ Identity between consecutive convergents [avanzato]
 Dimostra per induzione che $p_{m+1}q_m-p_mq_{m+1}=\pm1$, usando le formule $p_{m+1}=c\,p_m+p_{m-1}$ e $q_{m+1}=c\,q_m+q_{m-1}$. Che cosa ne segue per le ridotte?
 @ Prove by induction that $p_{m+1}q_m-p_mq_{m+1}=\pm1$, using the formulas $p_{m+1}=c\,p_m+p_{m-1}$ and $q_{m+1}=c\,q_m+q_{m-1}$. What follows for the convergents?
 >>> soluzione
@@ -270,7 +270,7 @@ Dimostra per induzione che $p_{m+1}q_m-p_mq_{m+1}=\pm1$, usando le formule $p_{m
 :::
 
 # domande
-::: domanda Il numero grande nella tabella ¦ The large number in the table
+::: domanda Quoziente elevato e ridotta utile ¦ Large quotient and useful convergent
 Nelle divisioni di una lettura compaiono i quozienti $0,3,1,2,97,\dots$ Dove ci si ferma?
 @ In the divisions of a reading the quotients $0,3,1,2,97,\dots$ appear. Where do we stop?
 ( ) Dopo il $97$, che è il più importante. | Il denominatore diventerebbe enorme.
@@ -280,7 +280,7 @@ Nelle divisioni di una lettura compaiono i quozienti $0,3,1,2,97,\dots$ Dove ci 
 ( ) Al primo quoziente diverso da zero. | Si avrebbe una frazione troppo grossolana.
 @ At the first nonzero quotient. | We would have too coarse a fraction.
 :::
-::: domanda Una lettura zero ¦ A reading of zero
+::: domanda Significato di una lettura nulla ¦ Meaning of a zero reading
 La macchina dà $y=0$. Che cosa si impara sul periodo?
 @ The machine gives $y=0$. What is learned about the period?
 ( ) Che il periodo divide $Q$. | Lo zero esce anche quando non lo divide.
@@ -290,7 +290,7 @@ La macchina dà $y=0$. Che cosa si impara sul periodo?
 ( ) Che il periodo è $1$. | Lo sarebbe soltanto per $a=1$.
 @ That the period is $1$. | It would be only for $a=1$.
 :::
-::: domanda Quale macchina fa che cosa ¦ Which machine does what
+::: domanda Ripartizione fra calcolo quantistico e classico ¦ Division between quantum and classical computation
 Nell'algoritmo completo, quale parte richiede la macchina quantistica?
 @ In the complete algorithm, which part requires the quantum machine?
 ( ) Le frazioni continue. | Sono divisioni fra interi.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una tabella da raccontare in una riga ¦ A table to be told in one line
+::: problema Sintesi di una tabella di vendite ¦ Summary of a sales table
 Una tabella contiene le vendite di cento prodotti in cinquanta negozi: cinquemila numeri. Chi la guarda intuisce che gran parte si spiega così: ci sono negozi grandi e piccoli, e prodotti richiesti e poco richiesti. Bastano allora cinquanta numeri per i negozi e cento per i prodotti. Come si trova la migliore descrizione di questo tipo, e quanto si perde accontentandosi?
 @ A table contains the sales of a hundred products in fifty shops: five thousand numbers. Whoever looks at it senses that a large part is explained as follows: there are large and small shops, and products in high and low demand. Fifty numbers for the shops and a hundred for the products are then enough. How do we find the best description of this kind, and how much do we lose by settling for it?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The strokes of a portrait can overlap and correct one another. The layers of the decomposition are perpendicular: adding one leaves those already drawn intact.
 
 # esperimento
-::: previsione Il primo strato ¦ The first layer
+::: previsione Migliore approssimazione di rango uno ¦ Best rank-one approximation
 Si vuole approssimare $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ con una matrice di rango $1$. Quale strato è il migliore?
 @ We want to approximate $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ with a matrix of rank $1$. Which layer is the best?
 ( ) $\begin{pmatrix}0&0\\4&5\end{pmatrix}$, la riga con i numeri più grandi.
@@ -90,7 +90,7 @@ Sia $A_k=\sum_{i=1}^{k}\sigma_i\vect{u}_i\vect{v}_i^{\mathsf T}$ la somma dei pr
 :::
 La quota $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sigma_1^2+\dots+\sigma_r^2}$ dice quanta parte della matrice, in somma di quadrati, è spiegata dai primi $k$ strati.
 @ The share $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sigma_1^2+\dots+\sigma_r^2}$ says how much of the matrix, in sum of squares, is explained by the first $k$ layers.
-::: approfondimento Una teoria nata cinque volte ¦ A theory born five times
+::: approfondimento Storia della decomposizione ¦ History of the decomposition
 La decomposizione fu scoperta separatamente da Beltrami nel 1873, da Jordan nel 1874, e poi da Sylvester, Schmidt e Weyl, ognuno partendo da un problema diverso: forme bilineari, equazioni integrali, disuguaglianze fra autovalori. Eckart e Young, nel 1936, la usarono per la psicologia, cercando di riassumere tabelle di punteggi. Restò uno strumento teorico finché negli anni Sessanta Golub, Kahan e Reinsch trovarono un modo stabile di calcolarla. Da allora compare nella compressione delle immagini, nei motori di ricerca, nella genetica, nella visione dei robot. È un caso frequente in matematica: un'idea è pronta da un secolo quando arriva il calcolatore capace di usarla.
 @ The decomposition was discovered separately by Beltrami in 1873, by Jordan in 1874, and then by Sylvester, Schmidt and Weyl, each starting from a different problem: bilinear forms, integral equations, inequalities among eigenvalues. Eckart and Young, in 1936, used it for psychology, trying to sum up tables of scores. It remained a theoretical tool until in the 1960s Golub, Kahan and Reinsch found a stable way of calculating it. Since then it has appeared in image compression, in search engines, in genetics, in robot vision. It is a frequent case in mathematics: an idea has been ready for a century when the computer capable of using it arrives.
 :::
@@ -105,7 +105,7 @@ Quindi $\lVert A-B\rVert\ge\sigma_{k+1}$, e $A_k$ raggiunge il minimo. Il caso d
 @ Hence $\lVert A-B\rVert\ge\sigma_{k+1}$, and $A_k$ reaches the minimum. The case of the Frobenius norm requires one more step, due to Weyl, and leads to the same matrix. $\square$
 
 # esempi
-::: esempio Scomporre una matrice due per due ¦ Decomposing a two by two matrix
+::: esempio Decomposizione di una matrice di ordine due ¦ Decomposition of a matrix of order two
 Scrivere $U$, $\Sigma$, $V$ e gli strati di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 @ Write $U$, $\Sigma$, $V$ and the layers of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 **Gli ingredienti.** $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$; $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, $\vect{v}_2=\tfrac1{\sqrt2}(1,-1)$; $\vect{u}_1=\tfrac1{\sqrt{10}}(1,3)$, $\vect{u}_2=\tfrac1{\sqrt{10}}(3,-1)$.
@@ -115,7 +115,7 @@ Scrivere $U$, $\Sigma$, $V$ e gli strati di $A=\begin{pmatrix}3&0\\4&5\end{pmatr
 **La somma.** $\begin{pmatrix}1{,}5+1{,}5&1{,}5-1{,}5\\4{,}5-0{,}5&4{,}5+0{,}5\end{pmatrix}=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. Il primo strato spiega $\tfrac{45}{50}=90\%$ della somma dei quadrati.
 @ **The sum.** $\begin{pmatrix}1.5+1.5&1.5-1.5\\4.5-0.5&4.5+0.5\end{pmatrix}=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. The first layer explains $\tfrac{45}{50}=90\%$ of the sum of the squares.
 :::
-::: esempio Tre negozi e due prodotti ¦ Three shops and two products
+::: esempio Matrice di rango uno ¦ Rank-one matrix
 Le vendite sono $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, negozi in riga e prodotti in colonna. Trovare la decomposizione.
 @ The sales are $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, shops as rows and products as columns. Find the decomposition.
 **L'osservazione.** La seconda colonna è il doppio della prima: rango $1$, un solo strato. $A=(2,1,3)^{\mathsf T}(1,2)$.
@@ -125,7 +125,7 @@ Le vendite sono $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, negozi in riga e 
 **Il controllo.** La somma dei quadrati di $A$ è $4+16+1+4+9+36=70$. I negozi stanno come $2:1:3$, i prodotti come $1:2$, e sei numeri si riducono a cinque. Con tabelle grandi il risparmio diventa enorme.
 @ **The check.** The sum of the squares of $A$ is $4+16+1+4+9+36=70$. The shops are in the ratio $2:1:3$, the products $1:2$, and six numbers are reduced to five. With large tables the saving becomes enormous.
 :::
-::: esempio Quanto si perde ¦ How much is lost
+::: esempio Errore di un troncamento ¦ Error of a truncation
 Una matrice $100\times 50$ ha valori singolari $80,\,20,\,5,\,2$ e poi soltanto valori minori di $0{,}1$. Quanti strati servono per spiegare il $99\%$ della somma dei quadrati, e quanti numeri occorre conservare?
 @ A $100\times 50$ matrix has singular values $80,\,20,\,5,\,2$ and then only values smaller than $0.1$. How many layers are needed to explain $99\%$ of the sum of the squares, and how many numbers must be stored?
 **La somma.** $6400+400+25+4=6829$; i restanti $46$ valori aggiungono meno di $0{,}5$.
@@ -137,21 +137,21 @@ Una matrice $100\times 50$ ha valori singolari $80,\,20,\,5,\,2$ e poi soltanto 
 :::
 
 # errori
-::: errore Scrivere $V$ al posto di $V^{\mathsf T}$ ¦ Writing $V$ instead of $V^{\mathsf T}$
+::: errore Omissione della trasposizione di $V$ ¦ Omission of the transposition of $V$
 Nel prodotto compare $V^{\mathsf T}$, con i vettori singolari destri in riga. Molti programmi restituiscono direttamente la trasposta: conviene controllare moltiplicando i tre fattori.
 @ In the product $V^{\mathsf T}$ appears, with the right singular vectors as rows. Many programs return the transpose directly: it is best to check by multiplying the three factors.
 :::
-::: errore Scegliere i segni di $\vect{u}_i$ e $\vect{v}_i$ ognuno per conto suo ¦ Choosing the signs of $\vect{u}_i$ and $\vect{v}_i$ independently
+::: errore Segni indipendenti dei vettori singolari ¦ Independent signs of the singular vectors
 Cambiando segno a entrambi lo strato resta uguale; cambiandolo a uno solo lo strato si rovescia. Per questo si calcola $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, senza cercarlo a parte.
 @ Changing the sign of both, the layer stays the same; changing only one, the layer is reversed. This is why we calculate $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, without looking for it separately.
 :::
-::: errore Leggere un significato in ogni strato ¦ Reading a meaning into every layer
+::: errore Significato attribuito a ogni componente ¦ Meaning attributed to every component
 Gli strati sono i migliori per ridurre l'errore, e la perpendicolarità li obbliga a contenere segni misti. Il primo ha spesso un'interpretazione chiara, i successivi sono correzioni, che possono mescolare più cause.
 @ The layers are the best for reducing the error, and perpendicularity forces them to contain mixed signs. The first often has a clear interpretation, the next ones are corrections, which can mix several causes.
 :::
 
 # esercizi
-::: esercizio Uno strato solo ¦ A single layer [base]
+::: esercizio Decomposizione di una matrice singolare ¦ Decomposition of a singular matrix [base]
 Trova la decomposizione di $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 @ Find the decomposition of $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 >>> soluzione
@@ -164,7 +164,7 @@ Trova la decomposizione di $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 **I vettori.** $\vect{u}_1=\tfrac1{\sqrt5}(2,1)$, $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$; $\sigma_2=0$.
 @ **The vectors.** $\vect{u}_1=\tfrac1{\sqrt5}(2,1)$, $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$; $\sigma_2=0$.
 :::
-::: esercizio Dalle quote agli strati ¦ From the shares to the layers [base]
+::: esercizio Quota conservata dalle prime componenti ¦ Share preserved by the first components [base]
 I valori singolari sono $12,\,5,\,1$. Quanta parte della somma dei quadrati spiegano i primi due strati, e quanto vale $\lVert A-A_2\rVert_F$?
 @ The singular values are $12,\,5,\,1$. What part of the sum of the squares do the first two layers explain, and what is $\lVert A-A_2\rVert_F$?
 >>> soluzione
@@ -174,7 +174,7 @@ I valori singolari sono $12,\,5,\,1$. Quanta parte della somma dei quadrati spie
 **L'errore.** Resta soltanto $\sigma_3$: vale $1$.
 @ **The error.** Only $\sigma_3$ remains: it equals $1$.
 :::
-::: esercizio Una decomposizione completa ¦ A complete decomposition [medio]
+::: esercizio Decomposizione completa ¦ Complete decomposition [medio]
 Scrivi la decomposizione di $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e la migliore approssimazione di rango $1$.
 @ Write the decomposition of $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and the best approximation of rank $1$.
 >>> soluzione
@@ -187,7 +187,7 @@ Scrivi la decomposizione di $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e la migli
 **Il primo strato.** $2\sqrt2\,(1,0)^{\mathsf T}\tfrac1{\sqrt2}(1,1)=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. Qui il migliore strato è proprio la prima riga, perché le due righe sono perpendicolari.
 @ **The first layer.** $2\sqrt2\,(1,0)^{\mathsf T}\tfrac1{\sqrt2}(1,1)=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. Here the best layer is precisely the first row, because the two rows are perpendicular.
 :::
-::: esercizio Matrici ortogonali e simmetriche ¦ Orthogonal and symmetric matrices [medio]
+::: esercizio Casi ortogonale e simmetrico ¦ Orthogonal and symmetric cases [medio]
 Descrivi la decomposizione ai valori singolari di una matrice ortogonale $Q$ e di una simmetrica con autovalori $5$ e $-2$.
 @ Describe the singular value decomposition of an orthogonal matrix $Q$ and of a symmetric one with eigenvalues $5$ and $-2$.
 >>> soluzione
@@ -197,7 +197,7 @@ Descrivi la decomposizione ai valori singolari di una matrice ortogonale $Q$ e d
 **La simmetrica.** $A=5\vect{q}_1\vect{q}_1^{\mathsf T}-2\vect{q}_2\vect{q}_2^{\mathsf T}$. I valori singolari devono essere positivi: $5$ e $2$, con $\vect{u}_2=-\vect{q}_2$ e $\vect{v}_2=\vect{q}_2$.
 @ **The symmetric one.** $A=5\vect{q}_1\vect{q}_1^{\mathsf T}-2\vect{q}_2\vect{q}_2^{\mathsf T}$. The singular values must be positive: $5$ and $2$, with $\vect{u}_2=-\vect{q}_2$ and $\vect{v}_2=\vect{q}_2$.
 :::
-::: esercizio La distanza dalla singolarità ¦ The distance from singularity [avanzato]
+::: esercizio Distanza dalla matrice singolare più vicina ¦ Distance to the nearest singular matrix [avanzato]
 $A$ è quadrata e invertibile. Quanto è grande, come minimo, una modifica $E$ che rende $A+E$ priva di inversa? Applica il risultato a $\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 @ $A$ is square and invertible. How large, at least, is a change $E$ that makes $A+E$ non-invertible? Apply the result to $\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 >>> soluzione
@@ -215,7 +215,7 @@ $A$ è quadrata e invertibile. Quanto è grande, come minimo, una modifica $E$ c
 :::
 
 # domande
-::: domanda Il rango dai valori singolari ¦ The rank from the singular values
+::: domanda Rango dai valori singolari ¦ Rank from the singular values
 Una matrice $5\times 3$ ha valori singolari $7,\,2,\,0$. Qual è il rango, e quanto misura il nucleo?
 @ A $5\times 3$ matrix has singular values $7,\,2,\,0$. What is the rank, and how large is the null space?
 (x) Rango $2$, nucleo di dimensione $1$. | Due valori diversi da zero, e $3-2=1$.
@@ -225,7 +225,7 @@ Una matrice $5\times 3$ ha valori singolari $7,\,2,\,0$. Qual è il rango, e qua
 ( ) Rango $2$, nucleo di dimensione $3$. | Il nucleo sta nello spazio di partenza, che ha dimensione $3$; $5-2=3$ è la dimensione del nucleo di $A^{\mathsf T}$.
 @ Rank $2$, null space of dimension $3$. | The null space lies in the starting space, which has dimension $3$; $5-2=3$ is the dimension of the null space of $A^{\mathsf T}$.
 :::
-::: domanda Aggiungere uno strato ¦ Adding a layer
+::: domanda Aumento del rango di un'approssimazione ¦ Increase of the rank of an approximation
 Hai già calcolato $A_3$ e vuoi $A_4$. Che cosa devi fare?
 @ You have already calculated $A_3$ and want $A_4$. What must you do?
 ( ) Ricalcolare i primi tre strati. | Gli strati sono perpendicolari e restano gli stessi.
@@ -235,7 +235,7 @@ Hai già calcolato $A_3$ e vuoi $A_4$. Che cosa devi fare?
 ( ) Cercare la migliore matrice di rango $4$ provando molte combinazioni. | Il teorema dà la risposta senza tentativi.
 @ Look for the best matrix of rank $4$ by trying many combinations. | The theorem gives the answer without trials.
 :::
-::: domanda Valori tutti simili ¦ All similar values
+::: domanda Valori singolari quasi uguali ¦ Nearly equal singular values
 I valori singolari di una matrice sono $10{,}2;\;10{,}1;\;9{,}9;\;9{,}8$. Che cosa si può dire della compressione?
 @ The singular values of a matrix are $10.2;\;10.1;\;9.9;\;9.8$. What can we say about compression?
 ( ) Due strati bastano, perché i valori sono grandi. | Conta il confronto fra loro: due strati spiegano circa metà.

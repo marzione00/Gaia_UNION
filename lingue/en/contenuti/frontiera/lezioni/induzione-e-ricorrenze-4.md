@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The right instalment
+::: problema Amortisation of a loan
 A bank lends $150\,000$ euros at $3\%$ a year, to be repaid in $25$ years with monthly instalments all equal. Dividing the capital by $300$ months the instalment would be $500$ euros. How much is really paid, and why so much more?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Steps by ones or twos
+::: previsione Ways to climb a staircase by ones and twos
 A staircase has $10$ steps. At every stride one climbs one of them, or two. In how many ways can it be climbed?
 ( ) $10$
 ( ) $55$
@@ -78,7 +78,7 @@ Counting the ways. The rule of the last step produces recurrences of different o
 
 In the last row the index halves, instead of decreasing by one. It is brought back to the known case by setting $n=2^k$ and $b_k=T(2^k)$: then $b_k=2b_{k-1}+2^k$, and the solution $b_k=k\,2^k$ gives $T(n)=n\log_2n$. The number of halvings, $\log_2n$, multiplies the work of one level.
 
-::: approfondimento Leonardo's rabbits
+::: approfondimento Fibonacci's rabbit problem
 In the *Liber abaci*, written in 1202, Leonardo of Pisa asks how many pairs of rabbits there will be in a year starting from one, if every pair produces another every month from its second month of life, and none dies. The pairs of month $n$ are those of the month before, plus a new one for every pair that already existed two months before: here is the rule. The model is naive on purpose, and little is needed to make it useful. Divide the individuals into age classes, give each a fertility and a probability of survival, and the calculation becomes a multiplication by a matrix, introduced by Patrick Leslie in the 1940s. The largest eigenvalue says whether the population grows or dies out, and the eigenvector the stable proportion between young and adults. Demographers and biologists who protect rare species still use this scheme. Indian mathematicians knew the same sequence many centuries earlier, counting the lines of verse made of short and long syllables: it is the problem of the staircase with strides of one and two.
 :::
 
@@ -90,7 +90,7 @@ In the *Liber abaci*, written in 1202, Leonardo of Pisa asks how many pairs of r
 
 ## Worked examples {#esempi}
 
-::: esempio The bank's answer
+::: esempio Computation of a constant instalment
 $D_0=150\,000$, $i=0.0025$, $N=300$.
 
 **The instalment.** $\dfrac{375}{1-1.0025^{-300}}\approx711.32$ euros.
@@ -102,7 +102,7 @@ $D_0=150\,000$, $i=0.0025$, $N=300$.
 **The threshold.** With an instalment of $375$ euros the debt would stay still forever.
 :::
 
-::: esempio Passwords without equal adjacent digits
+::: esempio Binary words without consecutive ones
 How many words of $n$ binary digits avoid two consecutive $1$s? And what share are they, for $n=10$?
 
 **The rule.** It ends in $0$: the rest is any good word of $n-1$ digits. It ends in $1$: before it there is a $0$, and the rest has $n-2$.
@@ -112,7 +112,7 @@ How many words of $n$ binary digits avoid two consecutive $1$s? And what share a
 **The share.** $\tfrac{144}{1024}\approx14\%$, and it falls by about a fifth for every extra digit, because $\tfrac\varphi2\approx0.81$.
 :::
 
-::: esempio Everyone with the wrong hat
+::: esempio Derangements
 Ten people pick up a hat at random. With what probability does nobody find their own?
 
 **The recurrence.** $d_1=0$, $d_2=1$, $d_3=2(1+0)=2$, $d_4=3(2+1)=9$, $d_5=44$, $\dots$, $d_{10}=1\,334\,961$.
@@ -156,21 +156,21 @@ With $400$ euros a month one gets rid of the debt in more than ninety years, pay
 
 ## Common mistakes {#errori}
 
-::: errore Counting the same case twice
+::: errore Double counting in a tiling
 In the corridor, saying "the last $2\times2$ square is filled in three ways: slab, two lying, two standing" counts twice the configurations that end with a standing tile. The final cases must exclude one another.
 :::
 
-::: errore Getting case zero wrong
+::: errore Wrong initial value
 $s_0=0$ for the staircase would give $s_2=1$ instead of $2$. Zero steps are climbed in one way only, by standing still, and the check on the first cases reveals it at once.
 :::
 
-::: errore Confusing annual and monthly rates
+::: errore Annual rate and monthly rate
 $3\%$ a year divided by twelve gives $0.25\%$ a month, which compounded makes $1.0025^{12}-1\approx3.04\%$. Banks declare both numbers, with different names: it is worth knowing which one we are reading.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A longer staircase [base]
+::: esercizio Climbs with steps of up to three [base]
 With strides of $1$, $2$ or $3$ steps, in how many ways is a staircase of $7$ steps climbed?
 >>> soluzione
 **The first values.** $s_0=1$, $s_1=1$, $s_2=2$.
@@ -180,7 +180,7 @@ With strides of $1$, $2$ or $3$ steps, in how many ways is a staircase of $7$ st
 **The answer.** $s_7=44$.
 :::
 
-::: esercizio Saving every month [base]
+::: esercizio Accumulation by monthly deposits [base]
 $100$ euros are paid at the end of every month into an account that yields $0.2\%$ a month. Write the recurrence and calculate the balance after $10$ years.
 >>> soluzione
 **The rule.** $S_n=1.002\,S_{n-1}+100$, $S_0=0$.
@@ -190,7 +190,7 @@ $100$ euros are paid at the end of every month into an account that yields $0.2\
 **After $120$ months.** $50\,000\,(1.270944-1)\approx13\,547$ euros, of which $12\,000$ paid in.
 :::
 
-::: esercizio Coloured tiles [medio]
+::: esercizio Tilings with coloured tiles [medio]
 A strip of $n$ cells is covered with tiles of length $1$, red or blue, and tiles of length $2$, green. Find the recurrence, the first five values, and the speed of growth.
 >>> soluzione
 **The last tile.** Red or blue: $2t_{n-1}$. Green: $t_{n-2}$. Hence $t_n=2t_{n-1}+t_{n-2}$.
@@ -200,7 +200,7 @@ A strip of $n$ cells is covered with tiles of length $1$, red or blue, and tiles
 **The growth.** $x^2=2x+1$, dominant root $1+\sqrt2\approx2.414$: $\tfrac{29}{12}\approx2.417$.
 :::
 
-::: esercizio Dividing by three [medio]
+::: esercizio Recurrence of a ternary algorithm [medio]
 An algorithm solves a problem of size $n$ by dividing it into $3$ parts of size $\tfrac n3$, plus work $n$. Solve $T(n)=3T(\tfrac n3)+n$, $T(1)=0$, for $n=3^k$. What changes if only $2$ parts have to be solved?
 >>> soluzione
 **The substitution.** $b_k=T(3^k)$: $b_k=3b_{k-1}+3^k$. Dividing by $3^k$, $c_k=c_{k-1}+1$, hence $c_k=k$.
@@ -210,7 +210,7 @@ An algorithm solves a problem of size $n$ by dividing it into $3$ parts of size 
 **With two parts.** $b_k=2b_{k-1}+3^k$. Try $b_k=\alpha3^k+\beta2^k$: $\alpha=\tfrac23\alpha+1$ gives $\alpha=3$, and $b_0=0$ gives $\beta=-3$. Hence $T(n)<3n$: the work is concentrated at the first level.
 :::
 
-::: esercizio The envelopes and the number e [avanzato]
+::: esercizio Limiting fraction of derangements [avanzato]
 From $d_n=(n-1)(d_{n-1}+d_{n-2})$ derive that $d_n-n\,d_{n-1}=(-1)^n$, and deduce that $\dfrac{d_n}{n!}=1-\dfrac1{1!}+\dfrac1{2!}-\dots+\dfrac{(-1)^n}{n!}$.
 >>> soluzione
 **A quantity that changes sign.** Let $u_n=d_n-n\,d_{n-1}$. From the rule $u_n=-d_{n-1}+(n-1)d_{n-2}=-u_{n-1}$.
@@ -224,21 +224,21 @@ From $d_n=(n-1)(d_{n-1}+d_{n-2})$ derive that $d_n-n\,d_{n-1}=(-1)^n$, and deduc
 
 ## Did you get it? {#domande}
 
-::: domanda The higher instalment
+::: domanda Effect of a larger instalment
 For the same loan the monthly instalment is increased a little. What happens to the total interest?
 ( ) It increases, because more is paid every month. | More is paid, and for much less time.
 (x) It decreases, and the time shortens. | The debt comes down sooner, and interest is computed on a smaller debt.
 ( ) It stays the same: it depends only on the rate. | It depends on the rate and on how long the debt lasts.
 :::
 
-::: domanda Writing the rule
+::: domanda Recurrence for constrained words
 How many sequences of letters $A$ and $B$ of length $n$ avoid three $B$s in a row? The right rule is:
 ( ) $b_n=b_{n-1}+b_{n-2}$ | It is the one that avoids two $B$s in a row.
 (x) $b_n=b_{n-1}+b_{n-2}+b_{n-3}$ | It ends in $A$, in $AB$ or in $ABB$.
 ( ) $b_n=2b_{n-1}-1$ | The sequences to discard grow with $n$: a single one is not enough.
 :::
 
-::: domanda The fixed point of the debt
+::: domanda Stationary debt
 With a monthly rate of $0.5\%$ and an instalment of $600$ euros, which debt would stay constant forever?
 ( ) $3000$ euros | It is $600$ divided by $0.2$: the rate is another.
 ( ) None: by paying, the debt always comes down. | If the instalment covers only the interest, the debt stays as it is.

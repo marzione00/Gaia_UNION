@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Lo stesso archivio, su due continenti
+::: problema Confronto fra copie remote
 Un archivio da mille miliardi di byte ha una copia a Milano e una a Sydney. Sono ancora identiche, o un bit si è guastato? Spedire una copia intera richiede ore. Al telefono, con **trentadue** byte, si può avere la risposta con una probabilità di errore più piccola di uno su mille miliardi. Come si fa a confrontare mille miliardi di cose guardandone trentadue?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 Un [test per i numeri primi](unit:aritmetica-modulare-3), dovuto a Miller e Rabin, prende una base $a$ a caso e fa pochi conti: o dimostra che $n$ è composto, senza trovarne i divisori, oppure tace. Le basi che lo dimostrano si chiamano **testimoni**.
 
-::: previsione Quanti testimoni
+::: previsione Basi testimoni di un numero composto
 $91=7\cdot13$ sembra primo. Le basi possibili vanno da $1$ a $90$. Quante ne smascherano la natura?
 ( ) $2$, i due divisori.
 ( ) $18$, i multipli di $7$ e di $13$.
@@ -77,7 +77,7 @@ $$P\Bigl(\sum_i a_i r^i\equiv\sum_i b_i r^i\pmod p\Bigr)\le\frac{n-1}{p}.$$
 
 Un bit guasto in un posto qualunque cambia il polinomio, e un polinomio diverso da zero ha pochi zeri. È la «domanda che si accorge di un solo byte».
 
-::: approfondimento Le monete servono davvero?
+::: approfondimento Rapporto fra P e BPP
 È certo che $P\subseteq BPP\subseteq PSPACE$. Che $BPP$ stia dentro $NP$ è ignoto. La maggior parte degli studiosi pensa però che $P=BPP$: le monete sarebbero comode, e se ne potrebbe sempre fare a meno. Per i numeri primi è successo: dal $2002$ si riconoscono senza tirare a sorte. C'è anche una ragione profonda. Noam Nisan, Avi Wigderson e Russell Impagliazzo hanno mostrato che la difficoltà si può **trasformare** in caso: se certi problemi richiedono circuiti enormi, allora esistono sequenze costruite a tavolino che nessun algoritmo veloce distingue da quelle estratte a sorte, e bastano quelle. Wigderson ha ricevuto il premio Abel nel $2021$ e il premio Turing per il $2023$.
 :::
 
@@ -95,7 +95,7 @@ Con $p<\tfrac12$ la base è minore di $1$. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Milano chiama Sydney
+::: esempio Confronto fra due archivi
 **I numeri.** $n=2^{40}\approx1{,}1\cdot10^{12}$ byte, $p=2^{61}-1$, che è primo.
 
 **La telefonata.** Milano estrae $r$, calcola la sua impronta e detta i due numeri: $8+8$ byte. Sydney calcola la propria con lo stesso $r$ e confronta.
@@ -147,21 +147,21 @@ Contro la differenza peggiore possibile il limite $\tfrac{n-1}{p}$ è raggiunto 
 
 ## Gli errori tipici {#errori}
 
-::: errore Mettere il caso negli ingressi
+::: errore Casualità attribuita agli ingressi
 «Sbaglia sul dieci per cento dei file» e «su ogni file sbaglia una volta su dieci» sono frasi diverse. La seconda è quella di BPP: ripetendo si guarisce. Con la prima, sui file sfortunati si sbaglia sempre.
 :::
 
-::: errore Ripetere con le stesse monete
+::: errore Ripetizione con la stessa casualità
 Rifare la prova con lo stesso $r$ dà la stessa risposta e nessuna informazione nuova. Le potenze $p^k$ valgono per estrazioni **indipendenti**.
 :::
 
-::: errore Diffidare di ogni errore, per quanto piccolo
+::: errore Diffidenza verso errori trascurabili
 Una probabilità di $2^{-100}$ è molto più piccola di quella che, durante il calcolo, un raggio cosmico cambi un bit della memoria. Anche l'algoritmo «esatto» gira su una macchina che può guastarsi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quante basi bastano [base]
+::: esercizio Numero di basi per Miller-Rabin [base]
 Per ogni numero dispari composto almeno $\tfrac34$ delle basi sono testimoni. Quante basi indipendenti servono perché un composto passi per primo con probabilità minore di uno su un milione?
 >>> soluzione
 **La condizione.** $k$ silenzi: al più $4^{-k}<10^{-6}$.
@@ -169,7 +169,7 @@ Per ogni numero dispari composto almeno $\tfrac34$ delle basi sono testimoni. Qu
 **Il conto.** $4^{10}=1\,048\,576>10^6$: bastano $10$ basi.
 :::
 
-::: esercizio Un'impronta piccola [base]
+::: esercizio Errore di un'impronta modulo un primo [base]
 Due liste diverse di $1000$ numeri minori di $10\,007$, che è primo, si confrontano con un'impronta modulo $10\,007$. Quanto vale al più la probabilità di crederle uguali? E con tre valori di $r$ indipendenti?
 >>> soluzione
 **Una prova.** $\tfrac{999}{10\,007}\approx0{,}0998$.
@@ -177,7 +177,7 @@ Due liste diverse di $1000$ numeri minori di $10\,007$, che è primo, si confron
 **Tre prove.** L'errore sta da un lato solo, quindi si moltiplica: $0{,}0998^3\approx0{,}000995$, meno di uno su mille.
 :::
 
-::: esercizio La maggioranza di tre [medio]
+::: esercizio Maggioranza di tre prove [medio]
 Una prova sbaglia, da entrambi i lati, con probabilità $p$. Calcola la probabilità che sbagli la maggioranza di tre e dimostra che è minore di $p$ quando $0<p<\tfrac12$. Quanto vale per $p=\tfrac14$?
 >>> soluzione
 **Il conto.** Due errori o tre: $3p^2(1-p)+p^3=3p^2-2p^3$.
@@ -187,7 +187,7 @@ Una prova sbaglia, da entrambi i lati, con probabilità $p$. Calcola la probabil
 **Con $\tfrac14$.** $\tfrac3{16}-\tfrac2{64}=\tfrac5{32}=0{,}15625$.
 :::
 
-::: esercizio Controllare un prodotto di matrici [medio]
+::: esercizio Algoritmo di Freivalds [medio]
 Qualcuno afferma che $AB=C$, con matrici $n\times n$. Estrai un vettore $r$ di zeri e uno a caso e confronta $A(Br)$ con $Cr$. Quante moltiplicazioni servono? Dimostra che, se $AB\ne C$, l'errore ha probabilità al più $\tfrac12$.
 >>> soluzione
 **Il costo.** Tre prodotti di una matrice per un vettore: $3n^2$, contro gli $n^3$ necessari a rifare il prodotto nel modo consueto.
@@ -197,7 +197,7 @@ Qualcuno afferma che $AB=C$, con matrici $n\times n$. Estrai un vettore $r$ di z
 **La conclusione.** $Dr=0$ con probabilità al più $\tfrac12$. Venti prove: meno di uno su un milione. $\square$
 :::
 
-::: esercizio Polinomi con molte variabili [avanzato]
+::: esercizio Lemma di Schwartz e Zippel [avanzato]
 Sia $f(x_1,\dots,x_m)$ un polinomio diverso da zero sul campo $\mathbb Z_p$, di grado totale $d$. Estratti $r_1,\dots,r_m$ a caso, dimostra per induzione su $m$ che $P(f(r)=0)\le\tfrac dp$.
 >>> soluzione
 **Base.** Con una variabile, al più $d$ radici su $p$ valori.
@@ -211,21 +211,21 @@ Sia $f(x_1,\dots,x_m)$ un polinomio diverso da zero sul campo $\mathbb Z_p$, di 
 
 ## Hai capito? {#domande}
 
-::: domanda Dove sta il caso
+::: domanda Significato della probabilità in BPP
 Un algoritmo di BPP risponde bene con probabilità almeno $\tfrac23$. Probabilità rispetto a che cosa?
 ( ) A chi esegue il programma. | Il programma dà le stesse garanzie a tutti.
 (x) Alle monete tirate, per qualunque ingresso fissato. | La garanzia vale anche per l'ingresso scelto da un avversario.
 ( ) Agli ingressi, estratti a caso. | Allora qualche ingresso potrebbe andare sempre male.
 :::
 
-::: domanda Un disaccordo
+::: domanda Conclusione da impronte diverse
 Le impronte di Milano e Sydney risultano diverse. Che cosa si può dire degli archivi?
 ( ) Che sono probabilmente diversi. | È più che probabile: è certo.
 (x) Che sono certamente diversi. | Archivi uguali danno sempre impronte uguali.
 ( ) Niente, finché la prova resta una sola. | Un disaccordo solo basta.
 :::
 
-::: domanda Perché due terzi
+::: domanda Arbitrarietà della costante due terzi
 Nella definizione si sostituisce $\tfrac23$ con $0{,}51$. Che cosa succede alla classe?
 ( ) Diventa più piccola. | La richiesta è più debole, quindi al più crescerebbe.
 ( ) Comprende anche tutto NP. | Di questo nulla è dimostrato.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Trovare la coppia ¦ Finding the pair
+::: problema Ricerca del periodo di una funzione ¦ Search for the period of a function
 Una funzione $f$ prende $n$ bit e assegna a ogni ingresso un'etichetta. Le etichette vanno a coppie: ogni valore compare due volte, e i due ingressi di una coppia differiscono sempre per la stessa stringa $a$. Trova $a$.
 @ A function $f$ takes $n$ bits and assigns a label to each input. The labels come in pairs: each value appears twice, and the two inputs of a pair always differ by the same string $a$. Find $a$.
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio $f$ ha sedici ingressi, coperti. Toccando una casella si chiede il suo valore, e si può cercare una coppia. Il pulsante dà invece una lettura quantistica: l'elenco a destra dice quali periodi sono ancora possibili.
 @ In the laboratory $f$ has sixteen inputs, covered. Touching a cell asks for its value, and one can look for a pair. The button gives a quantum reading instead: the list on the right says which periods are still possible.
-::: previsione Quanto dice una lettura ¦ How much a reading says
+::: previsione Periodi esclusi da una lettura ¦ Periods excluded by a reading
 I periodi possibili, esclusa la stringa nulla, sono $15$. Arriva una prima lettura $y$, diversa da zero. Quanti ne restano?
 @ The possible periods, leaving out the null string, are $15$. A first reading $y$ arrives, different from zero. How many are left?
 ( ) $14$: se ne esclude uno.
@@ -84,7 +84,7 @@ Il lavoro si divide fra due macchine. Quella quantistica produce equazioni, quel
 @ The work is divided between two machines. The quantum one produces equations, the ordinary one solves them by elimination, the same as for [linear systems](unit:sistemi-lineari-3), using addition without carry. In the end we check with two questions: if $f(0)=f(a)$ the period is right.
 **L'uscita si può lasciare stare.** Leggere l'uscita serviva al ragionamento. Se nessuno la legge, le probabilità sugli ingressi sono le stesse, perché ciò che si fa su un registro lascia intatte le statistiche dell'altro.
 @ **The output can be left alone.** Reading the output served the argument. If nobody reads it, the probabilities on the inputs are the same, because what is done on one register leaves the statistics of the other intact.
-::: approfondimento Quanto costa la strada ordinaria ¦ How much the ordinary road costs
+::: approfondimento Costo di un algoritmo classico ¦ Cost of a classical algorithm
 Dopo $k$ domande con etichette tutte diverse, le coppie controllate sono $\tfrac{k(k-1)}2$, e ciascuna esclude un valore di $a$. I valori sono $2^n-1$: per arrivare a metà servono circa $k\approx2^{n/2}$ domande. È lo stesso conto dei compleanni che dice quante persone servono perché due festeggino lo stesso giorno. Il vantaggio quantistico viene dalla promessa, che è una struttura rigida. Se le coppie fossero assortite a caso, senza un $a$ comune, il guadagno si ridurrebbe a una potenza: da $2^{n/2}$ a circa $2^{n/3}$.
 @ After $k$ questions with all different labels, the pairs checked are $\tfrac{k(k-1)}2$, and each rules out one value of $a$. The values are $2^n-1$: to get halfway about $k\approx2^{n/2}$ questions are needed. It is the same birthday calculation that says how many people are needed for two to celebrate on the same day. The quantum advantage comes from the promise, which is a rigid structure. If the pairs were matched at random, without a common $a$, the gain would shrink to a power: from $2^{n/2}$ to about $2^{n/3}$.
 :::
@@ -101,7 +101,7 @@ La somma $1+\tfrac13+\tfrac17+\tfrac1{15}+\cdots$ vale infatti circa $1{,}607$. 
 @ **The ordinary limit.** Before meeting a pair, the labels are all different and chosen at random, so they only say which $a$ are ruled out. After $k$ questions these are at most $\tfrac{k(k-1)}2$. If $a$ is uniform among $2^n-1$ values, the probability of having met the pair is at most $\dfrac{k(k-1)}{2(2^n-1)}$: to bring it to $\tfrac12$ we need $k(k-1)\ge2^n-1$. $\square$
 
 # esempi
-::: esempio Tre bit, due letture ¦ Three bits, two readings
+::: esempio Periodo da due letture indipendenti ¦ Period from two independent readings
 Con $n=3$ sono uscite $y=101$ e $y=111$. Qual è il periodo?
 @ With $n=3$ the readings $y=101$ and $y=111$ came out. What is the period?
 **Le equazioni.** $a_2\oplus a_0=0$ e $a_2\oplus a_1\oplus a_0=0$.
@@ -111,7 +111,7 @@ Con $n=3$ sono uscite $y=101$ e $y=111$. Qual è il periodo?
 **Il controllo.** È il periodo della figura: $f(000)=f(101)=A$.
 @ **The check.** It is the period of the figure: $f(000)=f(101)=A$.
 :::
-::: esempio Una lettura di troppo ¦ One reading too many
+::: esempio Letture linearmente dipendenti ¦ Linearly dependent readings
 Con $n=4$ escono nell'ordine $0110$, $1001$, $1111$, $0000$, $0010$. Quali servono? Quanto vale $a$?
 @ With $n=4$ the readings come out in the order $0110$, $1001$, $1111$, $0000$, $0010$. Which are useful? What is $a$?
 **Quelle utili.** $0110$ e $1001$ sono indipendenti. $1111$ è la loro somma, $0000$ è sempre vera: nessuna delle due aggiunge condizioni. $0010$ è nuova.
@@ -121,7 +121,7 @@ Con $n=4$ escono nell'ordine $0110$, $1001$, $1111$, $0000$, $0010$. Quali servo
 **La lettura.** Cinque esecuzioni per tre equazioni utili: poco più della media, che per $n=4$ è $4{,}48$.
 @ **The reading.** Five runs for three useful equations: a little more than the average, which for $n=4$ is $4.48$.
 :::
-::: esempio Cento bit ¦ A hundred bits
+::: esempio Confronto per stringhe di $100$ bit ¦ Comparison for strings of $100$ bits
 Con $n=100$ una macchina ordinaria fa un miliardo di domande al secondo, una quantistica mille. Quanto impiegano?
 @ With $n=100$ an ordinary machine asks a billion questions per second, a quantum one a thousand. How long do they take?
 **L'ordinaria.** Circa $2^{50}\approx1{,}13\cdot10^{15}$ domande: $1{,}13\cdot10^6$ secondi, tredici giorni.
@@ -179,21 +179,21 @@ La macchina quantistica è simulata usando la legge delle letture. Passando da $
 @ The quantum machine is simulated using the law of the readings. Going from $8$ to $12$ bits the readings grow by four, the ordinary questions are multiplied by about four.
 
 # errori
-::: errore Prendere una lettura per il periodo ¦ Taking a reading for the period
+::: errore Lettura scambiata per il periodo ¦ Reading mistaken for the period
 Una lettura $y$ soddisfa $a\cdot y=0$, e di solito è diversa da $a$. Può perfino coincidere con $a$, quando $a$ ha un numero pari di uno. Il periodo esce dal sistema.
 @ A reading $y$ satisfies $a\cdot y=0$, and is usually different from $a$. It may even coincide with $a$, when $a$ has an even number of ones. The period comes out of the system.
 :::
-::: errore Mettere insieme letture e coppie ¦ Mixing readings and pairs
+::: errore Confusione fra letture e coppie ¦ Confusion between readings and pairs
 Dopo la scatola il registro contiene una coppia $x_0$, $x_0\oplus a$. In ogni esecuzione la coppia è diversa: sommare gli ingressi letti in due esecuzioni dà una stringa qualunque.
 @ After the box the register contains a pair $x_0$, $x_0\oplus a$. In every run the pair is different: adding the inputs read in two runs gives an arbitrary string.
 :::
-::: errore Fermarsi dopo n−1 esecuzioni ¦ Stopping after n−1 runs
+::: errore Numero di esecuzioni fissato in anticipo ¦ Number of runs fixed in advance
 Le esecuzioni possono dare letture ripetute o nulle. Conta il numero di equazioni **indipendenti**, e la probabilità che le prime $n-1$ lo siano tutte è vicina al $29\%$.
 @ The runs may give repeated or null readings. What counts is the number of **independent** equations, and the probability that the first $n-1$ all are is close to $29\%$.
 :::
 
 # esercizi
-::: esercizio Compatibile o no ¦ Compatible or not [base]
+::: esercizio Ortogonalità fra letture e periodo ¦ Orthogonality between readings and period [base]
 Il periodo è $a=0110$. Quali di queste letture possono uscire: $1001$, $0100$, $1111$, $0111$?
 @ The period is $a=0110$. Which of these readings can come out: $1001$, $0100$, $1111$, $0111$?
 >>> soluzione
@@ -203,7 +203,7 @@ Il periodo è $a=0110$. Quali di queste letture possono uscire: $1001$, $0100$, 
 **La risposta.** Tutte tranne $0100$.
 @ **The answer.** All except $0100$.
 :::
-::: esercizio Risolvere il sistema ¦ Solving the system [base]
+::: esercizio Soluzione del sistema lineare ¦ Solution of the linear system [base]
 Con $n=4$ sono uscite $1100$, $0110$, $0011$. Quanto vale $a$?
 @ With $n=4$ the readings $1100$, $0110$, $0011$ came out. What is $a$?
 >>> soluzione
@@ -213,7 +213,7 @@ Con $n=4$ sono uscite $1100$, $0110$, $0011$. Quanto vale $a$?
 **La soluzione.** Tutti uguali e diversi da zero: $a=1111$.
 @ **The solution.** All equal and nonzero: $a=1111$.
 :::
-::: esercizio Le prime tre letture ¦ The first three readings [medio]
+::: esercizio Probabilità di tre letture indipendenti ¦ Probability of three independent readings [medio]
 Con $n=4$ le letture possibili sono $8$. Qual è la probabilità che le prime tre siano indipendenti, e quindi bastino?
 @ With $n=4$ the possible readings are $8$. What is the probability that the first three are independent, and therefore enough?
 >>> soluzione
@@ -223,7 +223,7 @@ Con $n=4$ le letture possibili sono $8$. Qual è la probabilità che le prime tr
 **Il prodotto.** $\tfrac78\cdot\tfrac68\cdot\tfrac48=\tfrac{168}{512}\approx0{,}33$. Al crescere di $n$ il prodotto $\prod(1-2^{-i})$ scende verso $0{,}289$ e lì si ferma.
 @ **The product.** $\tfrac78\cdot\tfrac68\cdot\tfrac48=\tfrac{168}{512}\approx0.33$. As $n$ grows the product $\prod(1-2^{-i})$ falls towards $0.289$ and stops there.
 :::
-::: esercizio E se il periodo non c'è? ¦ And if there is no period? [medio]
+::: esercizio Verifica dell'esistenza di un periodo ¦ Test for the existence of a period [medio]
 Ti dicono che $f$ ha un periodo $a\neq0$ oppure che ha tutte le etichette diverse. Quali letture escono nel secondo caso? Come distingui i due casi?
 @ You are told that $f$ has a period $a\neq0$ or that all its labels are different. Which readings come out in the second case? How do you tell the two cases apart?
 >>> soluzione
@@ -236,7 +236,7 @@ Ti dicono che $f$ ha un periodo $a\neq0$ oppure che ha tutte le etichette divers
 **Il rischio.** Se dopo $n+10$ letture le indipendenti sono ancora $n-1$, si risolve il sistema e si controlla $f(0)=f(a)$. Due domande tolgono ogni dubbio.
 @ **The risk.** If after $n+10$ readings the independent ones are still $n-1$, we solve the system and check $f(0)=f(a)$. Two questions remove every doubt.
 :::
-::: esercizio Un cifrario che cade ¦ A cipher that falls [avanzato]
+::: esercizio Attacco al cifrario di Even-Mansour ¦ Attack on the Even-Mansour cipher [avanzato]
 Un cifrario di prova usa due chiavi segrete $k_1,k_2$ di $n$ bit e una permutazione nota $P$: cifra $x$ in $E(x)=P(x\oplus k_1)\oplus k_2$. Mostra che $f(x)=E(x)\oplus P(x)$ soddisfa $f(x)=f(x\oplus k_1)$. Che cosa ne segue, per chi può interrogare $E$ in sovrapposizione?
 @ A test cipher uses two secret keys $k_1,k_2$ of $n$ bits and a known permutation $P$: it encrypts $x$ as $E(x)=P(x\oplus k_1)\oplus k_2$. Show that $f(x)=E(x)\oplus P(x)$ satisfies $f(x)=f(x\oplus k_1)$. What follows, for someone who can question $E$ in superposition?
 >>> soluzione
@@ -251,7 +251,7 @@ Un cifrario di prova usa due chiavi segrete $k_1,k_2$ di $n$ bit e una permutazi
 :::
 
 # domande
-::: domanda Una lettura ripetuta ¦ A repeated reading
+::: domanda Trattamento di una lettura ripetuta ¦ Handling of a repeated reading
 Esce due volte la stessa $y$. Che cosa fai?
 @ The same $y$ comes out twice. What do you do?
 ( ) Concludi che $y$ è il periodo. | $y$ è legata ad $a$ da $a\cdot y=0$, e di solito è diversa.
@@ -261,7 +261,7 @@ Esce due volte la stessa $y$. Che cosa fai?
 (x) La ignori e fai un'altra esecuzione. | Un'equazione già scritta non restringe i periodi possibili.
 @ You ignore it and do another run. | An equation already written does not narrow the possible periods.
 :::
-::: domanda Da dove viene il vantaggio ¦ Where the advantage comes from
+::: domanda Origine del vantaggio esponenziale ¦ Origin of the exponential advantage
 Che cosa rende il problema di Simon tanto più facile per una macchina quantistica?
 @ What makes Simon's problem so much easier for a quantum machine?
 (x) Tutte le coppie hanno la stessa distanza, e l'interferenza la fa emergere. | Con coppie assortite a caso il guadagno sarebbe molto minore.
@@ -271,7 +271,7 @@ Che cosa rende il problema di Simon tanto più facile per una macchina quantisti
 ( ) Le porte quantistiche sono più veloci. | Il conto riguarda il numero di domande, qualunque sia la velocità.
 @ Quantum gates are faster. | The count concerns the number of questions, whatever the speed.
 :::
-::: domanda Il controllo finale ¦ The final check
+::: domanda Verifica classica del periodo ¦ Classical verification of the period
 Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
 @ You have solved the system and found $a$. How do you verify the result?
 (x) Chiedendo $f(0)$ e $f(a)$, e controllando che siano uguali. | Per la promessa due etichette uguali distano esattamente $a$.

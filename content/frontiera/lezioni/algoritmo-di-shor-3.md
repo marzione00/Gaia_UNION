@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un numero e nient'altro
+::: problema Periodo da una sola lettura
 La macchina quantistica ha lavorato su $n=21$ con nove qubit di controllo, e ha dato una lettura: $427$. Il periodo che cerchi è scritto lì dentro. Dove?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio si sceglie la lettura $y$. La tabella mostra le frazioni che si ottengono fermando le divisioni a ogni riga, e quella scelta è l'ultima con denominatore minore di $21$.
 
-::: previsione La lettura centosettantuno
+::: previsione Denominatore parziale di una lettura
 Esce $y=171$. $\tfrac{171}{512}\approx0{,}334$. Che cosa propone il metodo?
 ( ) Il periodo $6$.
 (x) Il denominatore $3$, che è un divisore del periodo.
@@ -88,7 +88,7 @@ Una lettura vicina a un picco dista da $k\tfrac Qr$ al più mezzo posto, quindi 
 Per scomporre $n$, dispari e con almeno due fattori primi diversi: si sceglie $a$ a caso e si controlla $\operatorname{MCD}(a,n)=1$; si eseguono una o più letture quantistiche; le frazioni continue danno $r$; se $r$ è pari e $a^{r/2}\not\equiv-1$, i fattori sono $\operatorname{MCD}(a^{r/2}\pm1,n)$. Altrimenti si ricomincia. In media bastano pochi giri, e il risultato si verifica con una moltiplicazione.
 :::
 
-::: approfondimento Un caso peggiore molto raro
+::: approfondimento Frequenza dei numeratori favorevoli
 La probabilità che $k$ non abbia fattori in comune con $r$ è $\tfrac{\varphi(r)}r$, dove $\varphi$ è la funzione di Eulero. Scende molto lentamente al crescere di $r$, come l'inverso di un logaritmo di un logaritmo: anche nel caso peggiore, per numeri di seicento cifre resta sopra uno su quindici. Con due letture il minimo comune multiplo è $r$ con probabilità sempre maggiore di $\tfrac6{\pi^2}\approx61\%$, qualunque sia $r$. Versioni più recenti dell'algoritmo, dovute a Martin Ekerå, ricavano i fattori da una sola esecuzione quasi sempre, con un lavoro ordinario un poco più lungo alla fine.
 :::
 
@@ -104,7 +104,7 @@ Ne segue $\tfrac1{q_m}<\tfrac1q$, cioè $q<q_m$, contro l'ipotesi. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le divisioni di 427 su 512
+::: esempio Ridotte di $\tfrac{427}{512}$
 Trova le ridotte e il periodo per $n=21$, $a=2$.
 
 **Le divisioni.** $427=0\cdot512+427$; $512=1\cdot427+85$; $427=5\cdot85+2$; $85=42\cdot2+1$; $2=2\cdot1$.
@@ -114,7 +114,7 @@ Trova le ridotte e il periodo per $n=21$, $a=2$.
 **Il controllo.** $2^6=64\equiv1$: $r=6$. Poi $2^3=8$, e i fattori sono $\operatorname{MCD}(7,21)=7$ e $\operatorname{MCD}(9,21)=3$.
 :::
 
-::: esempio Due letture sfortunate
+::: esempio Combinazione di due denominatori parziali
 Sempre con $r=6$ ignoto, escono $171$ e $256$. Che cosa si ricava?
 
 **La prima.** $\tfrac{171}{512}$ ha ridotte $0,\tfrac12,\tfrac13,\dots$: denominatore $3$.
@@ -124,7 +124,7 @@ Sempre con $r=6$ ignoto, escono $171$ e $256$. Che cosa si ricava?
 **Insieme.** Il periodo è multiplo di $3$ e di $2$: il più piccolo candidato è $6$, e il controllo lo conferma. Due indizi parziali ne fanno uno completo.
 :::
 
-::: esempio Una lettura per trecentonovantuno
+::: esempio Periodo per $n=391$
 $n=391$, $a=2$, diciotto controlli, $Q=262\,144$. Esce $y=110\,220$. Quale periodo?
 
 **I quozienti.** $0,2,2,1,1,1,4,92,\dots$: il $92$ dice di fermarsi prima.
@@ -194,21 +194,21 @@ Il numero medio di letture resta di poche unità anche quando $n$ cresce. Quello
 
 ## Gli errori tipici {#errori}
 
-::: errore Fidarsi del denominatore senza controllarlo
+::: errore Denominatore accettato senza verifica
 Una lettura lontana dai picchi, o un numeratore sfortunato, danno un numero sbagliato con l'aria di quello giusto. Il controllo $a^q\equiv1\pmod n$ costa un istante.
 :::
 
-::: errore Prendere l'ultima ridotta
+::: errore Uso dell'ultima ridotta
 L'ultima è $\tfrac yQ$ stessa, con denominatore una potenza di $2$. Quella utile è l'ultima con denominatore minore di $n$.
 :::
 
-::: errore Risparmiare sui qubit di controllo
+::: errore Registro di controllo troppo corto
 Con $Q$ più piccolo di $n^2$ possono esserci due frazioni compatibili con la stessa lettura, e il metodo sceglie a caso. Esistono varianti con registri più corti, e combinano più letture con un calcolo ordinario più pesante.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ottantacinque [base]
+::: esercizio Ridotte di $\tfrac{85}{512}$ [base]
 Trova le ridotte di $\tfrac{85}{512}$ e il periodo proposto, con $n=21$.
 >>> soluzione
 **Le divisioni.** $512=6\cdot85+2$, $85=42\cdot2+1$, $2=2\cdot1$: quozienti $0,6,42,2$.
@@ -216,7 +216,7 @@ Trova le ridotte di $\tfrac{85}{512}$ e il periodo proposto, con $n=21$.
 **Le ridotte.** $0$, $\tfrac16$, $\tfrac{42}{253}$, $\tfrac{85}{512}$. L'ultima con denominatore minore di $21$ è $\tfrac16$: periodo $6$.
 :::
 
-::: esercizio Trecentoquarantuno [base]
+::: esercizio Periodo dal multiplo di un denominatore [base]
 Esce $341$ su $512$. Che denominatore si trova? Come si arriva al periodo?
 >>> soluzione
 **Le ridotte.** Quozienti $0,1,1,1,170,\dots$: $0,1,\tfrac12,\tfrac23$. Denominatore $3$.
@@ -224,7 +224,7 @@ Esce $341$ su $512$. Che denominatore si trova? Come si arriva al periodo?
 **Il controllo.** $2^3=8\not\equiv1$. Con il doppio, $2^6\equiv1$. La lettura era vicina a $\tfrac46$.
 :::
 
-::: esercizio Una o due letture [medio]
+::: esercizio Probabilità di successo con una o due letture [medio]
 Per $r=6$ e letture tutte sui picchi, con $k$ uniforme fra $0$ e $5$: con quale probabilità una lettura dà $6$? E il minimo comune multiplo di due denominatori?
 >>> soluzione
 **Una.** I denominatori per $k=0,\dots,5$ sono $1,6,3,2,3,6$: due su sei, $\tfrac13$.
@@ -234,7 +234,7 @@ Per $r=6$ e letture tutte sui picchi, con $k$ uniforme fra $0$ e $5$: con quale 
 **La lettura.** Una lettura in più raddoppia la probabilità. In generale il prodotto $\prod\bigl(1-\tfrac1{p^2}\bigr)$ sui primi che dividono $r$ resta sempre sopra $\tfrac6{\pi^2}$.
 :::
 
-::: esercizio Un qubit in più [medio]
+::: esercizio Tolleranza ottenuta con un qubit in più [medio]
 Con $Q\ge2n^2$ dimostra che anche una lettura a distanza di un posto intero da $k\tfrac Qr$ porta alla frazione giusta. Come cambia la probabilità garantita?
 >>> soluzione
 **La distanza.** $\bigl|\tfrac yQ-\tfrac kr\bigr|\le\tfrac1Q\le\tfrac1{2n^2}<\tfrac1{2r^2}$: la legge si applica.
@@ -242,7 +242,7 @@ Con $Q\ge2n^2$ dimostra che anche una lettura a distanza di un posto intero da $
 **La probabilità.** Diventano buoni entrambi i posti attorno a ogni picco. Per la [stima di fase](unit:stima-di-fase-3) insieme escono almeno l'$81\%$ delle volte, il doppio del $40\%$ di prima. Un qubit in più vale un'esecuzione risparmiata su due.
 :::
 
-::: esercizio Ridotte successive [avanzato]
+::: esercizio Identità fra ridotte consecutive [avanzato]
 Dimostra per induzione che $p_{m+1}q_m-p_mq_{m+1}=\pm1$, usando le formule $p_{m+1}=c\,p_m+p_{m-1}$ e $q_{m+1}=c\,q_m+q_{m-1}$. Che cosa ne segue per le ridotte?
 >>> soluzione
 **Il passo.** $p_{m+1}q_m-p_mq_{m+1}=(cp_m+p_{m-1})q_m-p_m(cq_m+q_{m-1})=-(p_mq_{m-1}-p_{m-1}q_m)$: cambia il segno e il valore resta.
@@ -254,21 +254,21 @@ Dimostra per induzione che $p_{m+1}q_m-p_mq_{m+1}=\pm1$, usando le formule $p_{m
 
 ## Hai capito? {#domande}
 
-::: domanda Il numero grande nella tabella
+::: domanda Quoziente elevato e ridotta utile
 Nelle divisioni di una lettura compaiono i quozienti $0,3,1,2,97,\dots$ Dove ci si ferma?
 ( ) Dopo il $97$, che è il più importante. | Il denominatore diventerebbe enorme.
 (x) Prima del $97$. | Un quoziente grande segnala che la ridotta precedente era già vicinissima.
 ( ) Al primo quoziente diverso da zero. | Si avrebbe una frazione troppo grossolana.
 :::
 
-::: domanda Una lettura zero
+::: domanda Significato di una lettura nulla
 La macchina dà $y=0$. Che cosa si impara sul periodo?
 ( ) Che il periodo divide $Q$. | Lo zero esce anche quando non lo divide.
 (x) Nulla: zero è un picco per qualunque periodo. | Corrisponde a $k=0$, e la frazione perde il denominatore.
 ( ) Che il periodo è $1$. | Lo sarebbe soltanto per $a=1$.
 :::
 
-::: domanda Quale macchina fa che cosa
+::: domanda Ripartizione fra calcolo quantistico e classico
 Nell'algoritmo completo, quale parte richiede la macchina quantistica?
 ( ) Le frazioni continue. | Sono divisioni fra interi.
 (x) Soltanto la lettura vicina a un multiplo di $\tfrac Qr$. | Tutto il resto si fa su un calcolatore ordinario in un istante.

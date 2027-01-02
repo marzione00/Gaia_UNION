@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two buttons
+::: problema Approximation with a finite set of gates
 A machine has two buttons for each qubit: $H$ and $T$. No slider, no angle to adjust. Your program asks for a turn of $20°$ about $z$. By pressing the two buttons in any order, as many times as you like, can you get it?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the small dots on the sphere are the places where the words available so far send $\ket+$. The empty circle is the wanted arrival. On the right one reads how much is missing, with the best word, as the number of $T$ letters grows.
 
-::: previsione How many gates with ten T?
+::: previsione Growth of the number of obtainable gates
 Without $T$ the different gates are $24$. With at most ten letters $T$ how many do they become?
 ( ) $240$.
 ( ) $1024$.
@@ -89,7 +89,7 @@ $$\parte{t}{t}\approx3\log_2\frac1{\parte{e}{\varepsilon}}$$
 
 The factor $3$ is understood by counting. One-qubit gates form a space with three dimensions. To cover it with balls of radius $\varepsilon$ about $\tfrac1{\varepsilon^3}$ are needed, and with $t$ letters $T$ there are about $2^t$ gates. Equating, $2^t\approx\varepsilon^{-3}$. A turn with a precision of one millionth costs about $60$ letters $T$, one with a precision of one ten-billionth about $100$. The length grows with the logarithm, and this is why the bill stays affordable.
 
-::: approfondimento Finding the right word
+::: approfondimento Synthesis algorithms
 Knowing that the word exists is different from finding it. Trying them all doubles the work at every letter. Robert Solovay and Alexei Kitaev showed in the nineties that it can be built quickly, by correcting a first word with another, at the price of a greater length. Since $2014$ the method of Neil Ross and Peter Selinger, which uses number theory, finds for turns about $z$ words that are almost as short as possible, with $3\log_2\tfrac1\varepsilon$ letters $T$ in the typical case, in a fraction of a second.
 :::
 
@@ -107,7 +107,7 @@ If $\theta$ were a fraction of a turn, $e^{i\theta/2}$ would be a root of unity,
 
 ## Worked examples {#esempi}
 
-::: esempio Twenty-four gates
+::: esempio Clifford group on one qubit
 With $H$ and $S=TT$ only, how many different gates are obtained? Why exactly $24$?
 
 **What they preserve.** $H$ and $S$ send the three axes $x$, $y$, $z$ to the same three axes, possibly flipped.
@@ -117,7 +117,7 @@ With $H$ and $S=TT$ only, how many different gates are obtained? Why exactly $24
 **The reading.** Without $T$ one moves among the positions of a cube, and the rest of the sphere is out of reach. A single extra letter breaks the cage.
 :::
 
-::: esempio Is counting jumps worthwhile?
+::: esempio Near returns to the identity
 Repeating $HT$, when does one first come back within $1°$ of the start?
 
 **The approaches.** After $5$ jumps one is at $23°$, after $12$ at $16.8°$, after $17$ at $6.2°$, after $46$ at $4.4°$, after $63$ at $1.8°$, after $172$ at $0.75°$.
@@ -127,7 +127,7 @@ Repeating $HT$, when does one first come back within $1°$ of the start?
 **The reading.** The proof with the hand shows that the road exists. To travel it another map is used.
 :::
 
-::: esempio The budget of an algorithm
+::: esempio $T$ count of a program
 A program contains $1000$ turns by different angles, and an overall error below $1\%$ is wanted. Roughly how many $T$ are needed?
 
 **The precision of each.** Distances add up at most: $\varepsilon=\tfrac{0.01}{1000}=10^{-5}$ for every turn is enough.
@@ -193,21 +193,21 @@ The column “gates” follows the formula $24\,(3\cdot2^t-2)$. The target is th
 
 ## Common mistakes {#errori}
 
-::: errore Expecting the exact gate
+::: errore Exactness expected from a finite set
 A finite set of gates builds only gates that can be listed. The turn of $20°$ always stays a little further on. No experiment can notice, if the distance is much smaller than the other errors of the machine.
 :::
 
-::: errore Believing that H and S are enough
+::: errore Universality attributed to $H$ and $S$
 They are very convenient, and together they make $24$ gates in all. Adding CNOT gives many entangled states, and the resulting computer can be imitated quickly with an ordinary one.
 :::
 
-::: errore Confusing existence with convenience
+::: errore Universality confused with efficiency
 Universal means that every gate can be approached. For an arbitrary gate on many qubits the circuit can be immensely long, as the [next lesson](unit:universalita-e-compilazione-2) shows.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Exact gates [base]
+::: esercizio Exactly representable rotations [base]
 Which of these turns about $z$ can be written exactly with $H$ and $T$, and with how many $T$: $90°$, $135°$, $180°$, $225°$? You may use $S$ and $Z$ as if they were free.
 >>> soluzione
 **Multiples of ninety.** $90°$ is $S$, $180°$ is $Z$: no $T$.
@@ -215,7 +215,7 @@ Which of these turns about $z$ can be written exactly with $H$ and $T$, and with
 **The other two.** $135°=90°+45°$: $S$ and one $T$. $225°=180°+45°$: $Z$ and one $T$. One $T$ each.
 :::
 
-::: esercizio Counting words [base]
+::: esercizio Count of the gates with few $T$s [base]
 How many gates are there with at most $5$ letters $T$? How many with **exactly** $5$?
 >>> soluzione
 **At most five.** $24\,(3\cdot32-2)=24\cdot94=2256$.
@@ -223,7 +223,7 @@ How many gates are there with at most $5$ letters $T$? How many with **exactly**
 **Exactly five.** Remove those with at most four: $24\,(3\cdot16-2)=1104$. What remains is $1152$, more than half of the total.
 :::
 
-::: esercizio How much a digit costs [medio]
+::: esercizio Cost of one digit of precision [medio]
 A turn has been approximated with precision $10^{-4}$. How many more $T$ are needed, in the typical case, to add one decimal digit? And to go to $10^{-12}$?
 >>> soluzione
 **One digit.** $3\log_210\approx3\cdot3.32\approx10$.
@@ -231,7 +231,7 @@ A turn has been approximated with precision $10^{-4}$. How many more $T$ are nee
 **Eight digits.** About $80$ more, from $40$ to $120$. The precision has grown a hundred million times, the cost has tripled.
 :::
 
-::: esercizio A cube and its turns [medio]
+::: esercizio Rotations of the cube [medio]
 Which turn of the cube is the gate “$H$, then $S$”? How many times must it be repeated to return to the start?
 >>> soluzione
 **The axes.** $H$ takes $z$ to $x$, $x$ to $z$ and $y$ to $-y$. $S$ then takes $x$ to $y$ and $y$ to $-x$. In a row: $z\to x\to y$, $x\to z\to z$, $y\to-y\to x$.
@@ -241,7 +241,7 @@ Which turn of the cube is the gate “$H$, then $S$”? How many times must it b
 **The repetitions.** Three.
 :::
 
-::: esercizio Why the logarithm is needed [avanzato]
+::: esercizio Lower bound on the word length [avanzato]
 Someone proposes an alphabet with $10$ gates and words of length at most $L$. Show that, whatever the alphabet, to reach every gate with precision $\varepsilon$ one needs $L$ at least proportional to $\log\tfrac1\varepsilon$. What happens with $n$ qubits?
 >>> soluzione
 **The words.** There are at most $10^{L+1}$.
@@ -255,21 +255,21 @@ Someone proposes an alphabet with $10$ gates and words of length at most $L$. Sh
 
 ## Did you get it? {#domande}
 
-::: domanda A higher precision
+::: domanda Length and required precision
 To approximate a turn a thousand times better, by how much does the word get longer in the typical case?
 (x) By about thirty letters $T$. | $3\log_21000\approx30$.
 ( ) It stays the same, by choosing the right letters. | With a fixed number of letters the gates are finite in number.
 ( ) It becomes a thousand times longer. | This happens when counting the jumps of a single hand.
 :::
 
-::: domanda The letter that opens the cage
+::: domanda Role of the $T$ gate in universality
 Why does adding $T$ to $\{H,S\}$ change everything, while adding $X$ changes nothing?
 ( ) Because $T$ acts on two qubits. | It acts on one, like $X$.
 (x) Because $X$ is already a word of $H$ and $S$, and $T$ leads out of the turns of the cube. | $X=HSSH$; a turn of $45°$ leaves the axes halfway.
 ( ) Because $X$ is a classical gate. | So is the CNOT, and with several qubits it is indispensable.
 :::
 
-::: domanda The turn of twenty degrees
+::: domanda Overall error of a replacement
 A program replaces a turn of $20°$ with a word at distance $10^{-6}$. By how much can the probability of a reading change, at most?
 ( ) By a thousandth of a billionth. | That is the square of the distance, which concerns another comparison.
 (x) By about two millionths. | At most twice the distance.

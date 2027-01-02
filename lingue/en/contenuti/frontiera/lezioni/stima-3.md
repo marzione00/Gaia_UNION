@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Eight lamps and a calendar
+::: problema Lifetime estimated from censored data
 Eight lamps of the same type are switched on together. The test lasts ten months. Six fail, after $1.2$, $2.5$, $3.1$, $4.7$, $6.0$ and $8.5$ months. The other two, at the end, are still on. How long does a lamp of this type last on average?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The same result, four times as many data
+::: previsione Precision and amount of data
 With $7$ successes out of $10$ the estimate is $0.7$. With $28$ out of $40$ it is still $0.7$. What changes in the curve of $\ln L$?
 ( ) Nothing: the estimate is the same.
 ( ) The peak moves slightly towards $0.5$.
@@ -82,7 +82,7 @@ For large $n$, under conditions that the laws of the table satisfy, the maximum 
 - It is **efficient**: no centred estimator has variance smaller than $\tfrac1{I(\theta)}$, as we shall see in the next lesson.
 - It **follows changes of variable**: the estimate of $g(\theta)$ is $g(\hat\theta)$. If a lamp lasts $7.7$ months on average, the estimated failure rate is $\tfrac1{7.7}$ per month.
 
-::: approfondimento The aircraft that were missing
+::: approfondimento Abraham Wald and survivorship bias
 In $1943$ Abraham Wald, a mathematician who had fled Austria, was working in New York in a group of statisticians serving the American armed forces and faced a problem of incomplete data. The bullet holes on the aircraft that returned were known, and nothing about those shot down. Wald wrote the probability of everything that was seen, missing aircraft included, and derived from it how dangerous a hit was in each area. The parts with few holes on the returning aircraft were the most vulnerable: those hit there usually did not return. The reasoning is that of the lamps still on. What is missing from the data has a probability, and that probability enters the calculation.
 :::
 
@@ -98,7 +98,7 @@ In $1943$ Abraham Wald, a mathematician who had fled Austria, was working in New
 
 ## Worked examples {#esempi}
 
-::: esempio The lamps, with pen and paper
+::: esempio Maximum-likelihood estimate of a lifetime
 With exponential durations of mean $\theta$, a lamp that failed at time $t$ contributes the density $\tfrac1\theta e^{-t/\theta}$, one still on at time $t$ the probability $e^{-t/\theta}$ of lasting longer. Find the estimate and its error.
 
 **The curve.** With $d$ failures and total time $T$ switched on, $\ell(\theta)=-d\ln\theta-\tfrac T\theta$.
@@ -108,7 +108,7 @@ With exponential durations of mean $\theta$, a lamp that failed at time $t$ cont
 **The error.** $\tfrac{\hat\theta}{\sqrt d}\approx 3.1$ months. What counts is the failures seen, six, and the number of lamps enters only through the total time.
 :::
 
-::: esempio Two ways of giving a band
+::: esempio Wald interval and likelihood interval
 For the lamps compare $\hat\theta\pm 1.96\cdot\text{error}$ with the band of the threshold $1.92$.
 
 **The first.** $7.67\pm 6.13$: from $1.5$ to $13.8$ months.
@@ -148,21 +148,21 @@ The mean of the pages seen exaggerates the error rate, because the clean pages h
 
 ## Common mistakes {#errori}
 
-::: errore Throwing away incomplete data
+::: errore Censored data discarded
 The lamps still on, the patients still alive, the customers still subscribed are information. Removing them shortens every estimated duration.
 :::
 
-::: errore Giving the peak without the width
+::: errore Estimate without uncertainty
 “The mean duration is $7.67$ months” promises a precision that six failures do not have. Beside the estimate goes the error, or better the band of credible values.
 :::
 
-::: errore Trusting the model because the calculation worked
+::: errore Model accepted without checking
 The peak exists even when the model is wrong: it is the least bad among the values of that model. Lamps that age have durations far from exponential, and the formula would still give a number.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Messages per hour [base]
+::: esercizio Estimate of the Poisson mean [base]
 In nine hours $36$ messages arrive in all, with Poisson counts. Estimate the hourly rate and its standard error.
 >>> soluzione
 **The estimate.** $\hat\lambda=\bar x=4$.
@@ -170,7 +170,7 @@ In nine hours $36$ messages arrive in all, with Poisson counts. Estimate the hou
 **The error.** $\sqrt{\tfrac{\hat\lambda}n}=\sqrt{\tfrac49}\approx 0.67$ messages per hour.
 :::
 
-::: esercizio Batteries under test [base]
+::: esercizio Lifetime of batteries in a truncated test [base]
 Twenty batteries work for $100$ hours each, or until failure. Four fail, after $30,50,70,90$ hours. With exponential durations, estimate the mean duration.
 >>> soluzione
 **The total time.** $240+16\cdot 100=1840$ hours.
@@ -178,7 +178,7 @@ Twenty batteries work for $100$ hours each, or until failure. Four fail, after $
 **The estimate.** $\tfrac{1840}4=460$ hours, with error $\tfrac{460}{\sqrt4}=230$. The mean of the failures alone, $60$, would be wrong by almost eight times.
 :::
 
-::: esercizio Changing variable [medio]
+::: esercizio Invariance of the maximum-likelihood estimate [medio]
 For the lamps of the problem estimate the probability that one lasts more than a year. Why is it enough to substitute $\hat\theta$?
 >>> soluzione
 **The formula.** For an exponential duration $P(T>12)=e^{-12/\theta}$.
@@ -188,7 +188,7 @@ For the lamps of the problem estimate the probability that one lasts more than a
 **The reason.** Every value of $\theta$ corresponds to a single value of $q=e^{-12/\theta}$ with the same likelihood. The peak is therefore at the corresponding point. The band is carried over too: from $e^{-12/3.78}\approx 0.04$ to $e^{-12/19.3}\approx 0.54$.
 :::
 
-::: esercizio Where a coin teaches the most [medio]
+::: esercizio Fisher information of a proportion [medio]
 The information of $n$ tosses is $\tfrac n{p(1-p)}$. For which $p$ is it minimal? How many tosses are needed for an error of $0.01$ with $p=\tfrac12$ and with $p=0.02$? What remains awkward in the second case?
 >>> soluzione
 **The minimum.** $p(1-p)$ is largest at $\tfrac12$, where the information is $4n$.
@@ -198,7 +198,7 @@ The information of $n$ tosses is $\tfrac n{p(1-p)}$. For which $p$ is it minimal
 **The awkward part.** With $p=0.02$ an error of $0.01$ is half of the value to be estimated. For small shares what matters is the relative error, $\sqrt{\tfrac{1-p}{np}}$, which depends on the expected number of successes $np$.
 :::
 
-::: esercizio Two parameters together [avanzato]
+::: esercizio Joint estimate of mean and variance [avanzato]
 For $n$ normal data with $\mu$ and $\sigma^2$ unknown find the maximum likelihood estimates. Is the estimate of $\sigma^2$ centred?
 >>> soluzione
 **The curve.** $\ell=-\tfrac n2\ln\sigma^2-\tfrac1{2\sigma^2}\sum_i(x_i-\mu)^2$, up to a constant.
@@ -212,21 +212,21 @@ For $n$ normal data with $\mu$ and $\sigma^2$ unknown find the maximum likelihoo
 
 ## Did you get it? {#domande}
 
-::: domanda A longer test
+::: domanda Precision and number of failures
 In the lamp test the relative error is $\tfrac1{\sqrt d}$, with $d$ failures. What reduces it?
 ( ) Stopping the test at the first failure. | With a single failure the relative error is one hundred per cent.
 ( ) Measuring the times to the second. | The precision of the clock is already well beyond what the six failures allow.
 (x) More lamps, or a longer test: both produce more failures. | What counts is how many failures are seen in all, however they are obtained.
 :::
 
-::: domanda A flat peak
+::: domanda Flat likelihood
 The curve $\ell(\theta)$ is almost horizontal between $2$ and $9$, with the maximum at $5$. What do you write in the report?
 ( ) $\theta=5$. | It hides that almost every value between $2$ and $9$ explains the data equally well.
 (x) An estimate of $5$, with credible values from about $2$ to $9$. | Position and width of the peak together.
 ( ) That the method has failed. | The method has worked: it has shown that the data are not very informative.
 :::
 
-::: domanda The estimate of a square root
+::: domanda Estimate of a function of the parameter
 The maximum likelihood estimate of an area is $\hat A=49$ square metres. What is that of the side of the square?
 ( ) A little less than $7$, because of the bias. | There may be a bias, and the definition of maximum stays the same: $7$.
 ( ) The calculation must be redone with the raw data. | It would give $7$ again, because the two curves have the same height at corresponding points.

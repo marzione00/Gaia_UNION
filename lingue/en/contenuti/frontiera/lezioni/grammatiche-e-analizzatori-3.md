@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema From the text to the result
+::: problema Interpretation of a textual expression
 A calculator receives `2*(3+4)-5`, a row of nine characters. To answer $9$ it must discover the tree hidden in the row, and to answer "a parenthesis is missing at place $6$" it must notice the mistake at once. Trying all the possible trees would be disastrous: their number grows like a power. A compiler reads millions of lines in a few seconds, from left to right, **without ever going back**. How does it choose the right rule every time?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A function that calls itself at once
+::: previsione Left recursion in a parser
 We translate $E\to E-T\mid T$ into a program: the function `E` first of all calls `E`, then reads the minus sign, then calls `T`. What happens with `8-4`?
 ( ) It calculates $4$.
 (x) It keeps calling itself without reading anything, until memory runs out.
@@ -87,7 +87,7 @@ The acronym says: we read from the left, we build the leftmost derivation, we lo
 
 In the loop the result accumulates from the left, and `8-4-2` is worth $2$ again: the rewritten grammar has lost the shape of the tree, and the program puts it back.
 
-::: approfondimento Letting the machine translate
+::: approfondimento Grace Hopper and the first compilers
 In the early nineteen-fifties Grace Hopper, a mathematician and an officer of the American navy, proposed having programs translated by the machine itself. She was told that computers could only do sums. The first FORTRAN compiler, in $1957$, cost a group at IBM about eighteen years of one person's work, largely because nobody yet knew how to treat expressions in an orderly way. In the nineteen-sixties grammars and parsers became theory, and since the nineteen-seventies a program, `yacc`, takes a grammar and **writes** the parser. Today a small language is built in an afternoon.
 :::
 
@@ -107,7 +107,7 @@ An LL(1) grammar is unambiguous, and the parser accepts a word if and only if it
 
 ## Worked examples {#esempi}
 
-::: esempio A cell of the table
+::: esempio Construction of a table cell
 Which rule does $S$ use when $+$ arrives?
 
 **First road.** $S\to*FS$ starts with $*$: excluded.
@@ -185,21 +185,21 @@ Three functions, one per level of strength. The shape of the program **is** the 
 
 ## Common mistakes {#errori}
 
-::: errore Starting by calling oneself
+::: errore Left recursion not eliminated
 A rule $A\to A\alpha$, or a round $A\to B\dots$, $B\to A\dots$, makes the function start again at the same point. First we rewrite the grammar, then we program.
 :::
 
-::: errore Forgetting the end of the text
+::: errore End of input not checked
 With `7 7` the function `E` reads the first number and returns satisfied. If nobody checks that the text is over, the second $7$ vanishes in silence.
 :::
 
-::: errore Two roads with the same beginning
+::: errore Common prefix of two alternatives
 $V\to n\mid n(E)$, a name or a call: seeing $n$ the choice is impossible. We gather the common part: $V\to n\,X$, $X\to(E)\mid\varepsilon$, and the decision is taken one step later.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following the stack [base]
+::: esercizio Trace of a parser stack [base]
 With the grammar of expressions, write the stack of the parser on `n*n` at every move, with the top on the left.
 >>> soluzione
 **Up to the first n.** $E\$$, $TR\$$, $FSR\$$, $nSR\$$; we read $n$: $SR\$$.
@@ -209,7 +209,7 @@ With the grammar of expressions, write the stack of the parser on `n*n` at every
 **The end.** $\$$ arrives: $S$ and $R$ vanish. Stack $\$$, text $\$$: accepted.
 :::
 
-::: esercizio First and follow of a list [base]
+::: esercizio FIRST and FOLLOW sets of a list [base]
 For $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L$ calculate the first and follow sets of $C$ and of $R$.
 >>> soluzione
 **The first sets.** $C$ starts like $V$, with $n$ or $[$, or vanishes. $R$ starts with the comma, or vanishes.
@@ -219,7 +219,7 @@ For $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L
 **The check.** For $C$: $n$ or $[$ for the first rule, $]$ for the second. For $R$: the comma and $]$. No conflict.
 :::
 
-::: esercizio Adding powers [medio]
+::: esercizio Addition of the power operator [medio]
 Add to the calculator the operation `^`, which binds tighter than the product and groups from the right. Write the rule and the function. How much is `2^3^2`?
 >>> soluzione
 **The rule.** $T$ uses $P$ instead of $F$, and $P\to F\mid F\uparrow P$, that is $P\to F\,Q$ with $Q\to\uparrow P\mid\varepsilon$.
@@ -229,7 +229,7 @@ Add to the calculator the operation `^`, which binds tighter than the product an
 **The calculation.** $2^{(3^2)}=512$.
 :::
 
-::: esercizio The minus in front [medio]
+::: esercizio Unary minus sign [medio]
 We want to accept also `-3*2` and `4*-2`. Which rule is added, and at which level? Does the grammar stay LL(1)?
 >>> soluzione
 **The rule.** $F\to-F$, beside $F\to(E)\mid n$.
@@ -239,7 +239,7 @@ We want to accept also `-3*2` and `4*-2`. Which rule is added, and at which leve
 **The value.** `-3*2` is read $(-3)\cdot2=-6$, and `4*-2` is worth $-8$.
 :::
 
-::: esercizio Left recursion excludes LL(1) [avanzato]
+::: esercizio Left recursion and the LL(1) property [avanzato]
 Prove that a grammar with a rule $A\to A\alpha$, in which $A$ is reachable and generates at least one word, and $\alpha$ generates at least one non-empty word, is outside the LL(1) class.
 >>> soluzione
 **Another rule is needed.** For $A$ to generate a word, it must have a rule $A\to\beta$ with $\beta\Rightarrow^*w$ without passing through $A\to A\alpha$ at the top.
@@ -251,21 +251,21 @@ Prove that a grammar with a rule $A\to A\alpha$, in which $A$ is reachable and g
 
 ## Did you get it? {#domande}
 
-::: domanda What lies at the top of the stack
+::: domanda Meaning of the top of the stack
 During parsing, what does the symbol at the top of the stack say?
 ( ) The partial result of the calculation. | This stack holds symbols of the grammar.
 ( ) The last token read. | What has been read has already left the stack.
 (x) What we expect to read now. | A terminal is compared, a variable is expanded.
 :::
 
-::: domanda When to use the empty word
+::: domanda Choice of the empty production
 $R\to+TR\mid\varepsilon$. When does the parser choose $\varepsilon$?
 ( ) When no other rule has worked, after trying them. | The parser decides first, without trials.
 (x) When a symbol arrives that can stand right after $R$. | They are the follow set of $R$, that is $)$ and the end.
 ( ) When the text is over, and in no other case. | A closed parenthesis too concludes a sum.
 :::
 
-::: domanda The error message
+::: domanda Position of the error report
 On `2+*3` the calculator protests at the second sign. Why right there?
 (x) Because up to `2+` the text could still become correct. | The parser stops at the first symbol without a future.
 ( ) Because the product must be calculated first. | The mistake concerns the form, and the calculation follows.

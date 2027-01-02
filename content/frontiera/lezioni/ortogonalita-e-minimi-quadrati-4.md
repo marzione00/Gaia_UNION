@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un termometro da correggere
+::: problema Taratura di un sensore di temperatura
 Un sensore economico segna $2$, $12$, $21$, $33$, $42$ gradi quando un termometro di riferimento ne indica $0$, $10$, $20$, $30$, $40$. Lo si vuole usare lo stesso. Se domani segnerà $27$, qual è la temperatura vera? Quanto ci si può fidare, e che cosa succederebbe se segnasse $90$?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un punto sbagliato su cinque
+::: previsione Influenza di un dato anomalo
 Quattro punti stanno esattamente sulla retta $y=x+1$: $(1,2)$, $(2,3)$, $(3,4)$, $(4,5)$. Il quinto, $(5,6)$, viene trascritto male e diventa $(5,2)$. Come cambia la pendenza della retta migliore?
 ( ) Resta quasi $1$, perché quattro punti su cinque sono giusti.
 ( ) Scende a circa $0{,}8$, un quinto in meno.
@@ -85,7 +85,7 @@ Il risultato è un consiglio per chi progetta le misure: allargare l'intervallo 
 | ampiezza che cresce con $x$ | la precisione cambia | pesare le misure |
 | uno molto più grande degli altri | errore, oppure un caso raro e interessante | controllare la fonte prima di toglierlo |
 
-::: approfondimento Più colonne, meno scarti, previsioni peggiori
+::: approfondimento Sovradattamento
 Aggiungendo colonne ad $A$ lo spazio colonna si allarga e l'errore sui dati diminuisce sempre. Con tante incognite quanti sono i punti si azzera: un polinomio di grado $6$ attraversa sette punti qualsiasi. Il vantaggio è illusorio, perché quella curva ha imparato anche gli errori di misura, e fra un punto e l'altro oscilla. Il rimedio è semplice: si nasconde un dato, si costruisce il modello con gli altri, si confronta la previsione con il valore nascosto. Ripetendo per ogni dato si ottiene un giudizio onesto, e di solito vince un modello con poche colonne. Il programma di questa lezione esegue la prova.
 :::
 
@@ -99,7 +99,7 @@ Aggiungendo colonne ad $A$ lo spazio colonna si allarga e l'errore sui dati dimi
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tarare il sensore
+::: esempio Retta di taratura
 Trovare la retta che lega la lettura $y$ alla temperatura vera $x$ e correggere la lettura $27$.
 
 **Le medie.** $\bar x=20$, $\bar y=22$. Gli scostamenti sono $u=(-20,-10,0,10,20)$ e $(-20,-10,-1,11,20)$.
@@ -111,7 +111,7 @@ Trovare la retta che lega la lettura $y$ alla temperatura vera $x$ e correggere 
 **La fiducia.** Gli scarti sono $0{,}2$; $0{,}1$; $-1$; $0{,}9$; $-0{,}2$: ci si può aspettare un errore attorno a un grado. Per una lettura di $90$ la formula darebbe $87{,}3$, fuori dall'intervallo provato. Il sensore potrebbe comportarsi in tutt'altro modo, e l'unica risposta seria è misurare.
 :::
 
-::: esempio Quanto spiega la retta
+::: esempio Calcolo di $R^2$
 Calcolare $R^2$ per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ e la retta $y=1{,}1x$.
 
 **La dispersione totale.** $\bar y=2{,}75$ e $S_{\text{tot}}=3{,}0625+0{,}0625+0{,}5625+5{,}0625=8{,}75$.
@@ -121,7 +121,7 @@ Calcolare $R^2$ per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$ e la retta $y=1{,
 **Il rapporto.** $R^2=1-\tfrac{2{,}7}{8{,}75}\approx 0{,}69$. La retta rende conto di circa sette decimi della dispersione. Con quattro punti è un'indicazione debole: due soli dati darebbero sempre $R^2=1$, qualunque sia il fenomeno.
 :::
 
-::: esempio Una pendenza che resiste agli errori
+::: esempio Stima robusta della pendenza
 Per i cinque punti dell'esperimento, con il dato sbagliato $(5,2)$, calcolare le pendenze di tutte le coppie e prenderne la mediana.
 
 **Le coppie.** Fra i quattro punti giusti le sei pendenze valgono tutte $1$. Con il quinto si hanno $0$, $-\tfrac13$, $-1$, $-3$.
@@ -173,21 +173,21 @@ grado  sui dati  sul nascosto
 
 ## Gli errori tipici {#errori}
 
-::: errore Scambiare correlazione e causa
+::: errore Correlazione scambiata per causalità
 Le vendite di gelati e gli annegamenti crescono insieme, perché d'estate aumentano entrambi. La retta descrive l'andamento comune e tace sul motivo. Per stabilire una causa serve un esperimento in cui si cambi una sola cosa.
 :::
 
-::: errore Invertire la retta scambiando gli assi
+::: errore Inversione della retta di regressione
 La retta migliore per prevedere $y$ da $x$ rende minimi gli scarti verticali. Quella per prevedere $x$ da $y$ rende minimi gli scarti orizzontali, ed è una retta diversa, tranne quando $R^2=1$. Il prodotto delle due pendenze vale $R^2$.
 :::
 
-::: errore Prolungare la retta oltre i dati
+::: errore Estrapolazione oltre i dati
 Un bambino cresce di circa $6$ centimetri all'anno fra i quattro e i dieci anni. La stessa retta gli assegnerebbe quasi quattro metri a cinquant'anni. I dati garantiscono la forma soltanto dove sono stati raccolti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Usare la retta [base]
+::: esercizio Previsioni da una retta di regressione [base]
 Una retta di regressione è $y=4+1{,}5x$, trovata con $x$ fra $0$ e $20$. Prevedi $y$ per $x=8$ e calcola lo scarto se il valore osservato è $15{,}2$.
 >>> soluzione
 **La previsione.** $4+12=16$.
@@ -195,7 +195,7 @@ Una retta di regressione è $y=4+1{,}5x$, trovata con $x$ fra $0$ e $20$. Preved
 **Lo scarto.** $15{,}2-16=-0{,}8$: il dato sta sotto la retta. Il punto $x=8$ è dentro l'intervallo, quindi la previsione è legittima.
 :::
 
-::: esercizio Dalle medie alla retta [base]
+::: esercizio Retta dalle medie e dalle somme centrate [base]
 Per i punti $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ trova la retta con la formula delle medie.
 >>> soluzione
 **Le medie.** $\bar x=5$, $\bar y=4$. Scostamenti: $(-3,-1,1,3)$ e $(-3,0,0,3)$.
@@ -205,7 +205,7 @@ Per i punti $(2,1)$, $(4,4)$, $(6,4)$, $(8,7)$ trova la retta con la formula del
 **La retta.** $y=4+0{,}9(x-5)=0{,}9x-0{,}5$.
 :::
 
-::: esercizio Il coefficiente di determinazione [medio]
+::: esercizio Coefficiente di determinazione in due modi [medio]
 Calcola $R^2$ per l'esercizio precedente in due modi.
 >>> soluzione
 **Con gli scarti.** Valori previsti: $1{,}3$; $3{,}1$; $4{,}9$; $6{,}7$. Scarti: $-0{,}3$; $0{,}9$; $-0{,}9$; $0{,}3$. $S_{\text{res}}=1{,}8$, $S_{\text{tot}}=18$, quindi $R^2=0{,}9$.
@@ -213,7 +213,7 @@ Calcola $R^2$ per l'esercizio precedente in due modi.
 **Con il coseno.** $\tfrac{18^2}{20\cdot 18}=0{,}9$.
 :::
 
-::: esercizio Cambiare unità [medio]
+::: esercizio Effetto di un cambio di unità [medio]
 Una retta $y=q+mx$ lega l'altezza $x$ in centimetri alla massa $y$ in chilogrammi. Come cambiano $q$, $m$ e $R^2$ se le altezze si misurano in metri?
 >>> soluzione
 **La sostituzione.** Se $z$ è l'altezza in metri, $x=100z$ e $y=q+100m\,z$.
@@ -223,7 +223,7 @@ Una retta $y=q+mx$ lega l'altezza $x$ in centimetri alla massa $y$ in chilogramm
 **La qualità.** Lo spazio colonna è lo stesso, quindi anche la proiezione, gli scarti e $R^2$. Una pendenza grande dipende dalle unità, e da sola dice poco sulla forza del legame.
 :::
 
-::: esercizio Dove mettere sei misure [avanzato]
+::: esercizio Progetto di un esperimento [avanzato]
 Si possono fare sei misure con $x$ fra $0$ e $10$. Confronta l'incertezza sulla pendenza se si scelgono $0,2,4,6,8,10$ oppure tre misure in $0$ e tre in $10$. Qual è il prezzo della seconda scelta?
 >>> soluzione
 **Equidistanti.** $\bar x=5$ e $\sum(x_i-\bar x)^2=25+9+1+1+9+25=70$.
@@ -237,21 +237,21 @@ Si possono fare sei misure con $x$ fra $0$ e $10$. Confronta l'incertezza sulla 
 
 ## Hai capito? {#domande}
 
-::: domanda Il punto al centro
+::: domanda Effetto di un'anomalia al centro
 Un dato anomalo ha ascissa uguale alla media $\bar x$. Che effetto ha sulla pendenza?
 (x) Nessuno. | Il suo peso nella formula è $(x_i-\bar x)^2=0$. Sposta la retta in verticale.
 ( ) Massimo, perché sta nel punto più importante. | L'influenza cresce con la distanza dal centro, che qui è nulla.
 ( ) Dipende da quanto è anomalo. | Moltiplicando per un peso nullo, qualunque anomalia sparisce dalla pendenza.
 :::
 
-::: domanda Un $R^2$ perfetto
+::: domanda Interpretazione di $R^2=1$
 Un polinomio di grado $9$ costruito su dieci punti ha $R^2=1$. Che cosa se ne deduce?
 ( ) Che descrive perfettamente il fenomeno. | Qualunque gruppo di dieci punti con ascisse diverse darebbe lo stesso risultato, anche numeri scelti a caso.
 (x) Niente sul fenomeno. | Dieci incognite attraversano sempre dieci punti. Il giudizio richiede dati che il modello ignorava.
 ( ) Che i dati sono privi di errori. | Gli errori sono stati assorbiti dalla curva insieme al resto.
 :::
 
-::: domanda Scarti a forma di sorriso
+::: domanda Struttura sistematica negli scarti
 Gli scarti di una retta sono $+3,0,-1,-2,-2,-1,0,+3$, nell'ordine delle $x$. Che cosa suggeriscono?
 ( ) Che la retta è buona, perché la somma è zero. | La somma è zero per ogni retta di regressione con intercetta.
 ( ) Che il primo dato va eliminato. | È fra i più grandi, e fa parte di un andamento regolare comune a tutti.

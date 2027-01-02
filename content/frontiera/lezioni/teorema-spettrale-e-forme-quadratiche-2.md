@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una trave tirata da ogni parte
+::: problema Direzioni principali di sforzo
 Dentro una trave sotto carico ogni piccolo cubo di materiale è compresso, tirato e spinto di taglio. Le forze dipendono da come si orienta il cubo. Gli ingegneri sanno che esiste sempre un orientamento in cui il taglio sparisce e restano soltanto trazioni e compressioni, in tre direzioni perpendicolari. Come fanno a esserne certi senza provare tutti gli orientamenti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Gli assi di una valle
+::: previsione Assi di una forma quadratica
 La matrice $\begin{pmatrix}5&2\\2&2\end{pmatrix}$ ha autovalori $6$ e $1$. Un autovettore di $6$ è $(2,1)$. Quale vettore è un autovettore di $1$?
 ( ) $(1,2)$
 (x) $(1,-2)$
@@ -82,7 +82,7 @@ La tabella vale in ogni dimensione, e sostituisce il criterio con il determinant
 
 Avere una base di autovettori permette anche di calcolare funzioni di una matrice: $A^k=Q\Lambda^kQ^{\mathsf T}$, e se gli autovalori sono positivi o nulli esiste la radice quadrata $\sqrt A=Q\sqrt\Lambda\,Q^{\mathsf T}$, simmetrica e con quadrato uguale ad $A$.
 
-::: approfondimento Perché la natura offre matrici simmetriche
+::: approfondimento Origine fisica della simmetria
 La simmetria $a_{ij}=a_{ji}$ esprime spesso una reciprocità. In una rete di molle la forza che il corpo $i$ sente spostando $j$ è uguale a quella che $j$ sente spostando $i$, per il principio di azione e reazione. In una tabella di correlazioni il legame fra due grandezze è lo stesso letto da una parte o dall'altra. L'hessiana è simmetrica perché l'ordine delle due derivate è indifferente. Dove la reciprocità manca, come in un sistema di prede e predatori, le matrici sono asimmetriche, gli autovalori possono essere complessi, e compaiono oscillazioni e vortici che una matrice simmetrica non produrrebbe.
 :::
 
@@ -104,7 +104,7 @@ La derivata per $t=0$ è $2\,\vect{v}\cdot A\vect{q}_1$, e deve annullarsi, perc
 
 ## Esempi svolti {#esempi}
 
-::: esempio Scomporre una matrice
+::: esempio Decomposizione spettrale
 Scrivere la decomposizione spettrale di $A=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 
 **Gli assi.** $\vect{q}_1=\tfrac1{\sqrt5}(2,1)$ con $\lambda_1=6$, $\vect{q}_2=\tfrac1{\sqrt5}(1,-2)$ con $\lambda_2=1$.
@@ -114,7 +114,7 @@ Scrivere la decomposizione spettrale di $A=\begin{pmatrix}5&2\\2&2\end{pmatrix}$
 **La somma pesata.** $\tfrac15\begin{pmatrix}24+1&12-2\\12-2&6+4\end{pmatrix}=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 :::
 
-::: esempio Il massimo su una sfera
+::: esempio Massimo di una forma sulla sfera unitaria
 Fra i vettori con $x^2+y^2=1$, quale rende massima $q=5x^2+4xy+2y^2$? E quale minima?
 
 **La lettura.** È la forma della matrice precedente. Il massimo è $6$, in $\pm\tfrac1{\sqrt5}(2,1)$; il minimo è $1$, in $\pm\tfrac1{\sqrt5}(1,-2)$.
@@ -124,7 +124,7 @@ Fra i vettori con $x^2+y^2=1$, quale rende massima $q=5x^2+4xy+2y^2$? E quale mi
 **Un uso.** Problemi molto diversi hanno questa forma: la direzione in cui dei dati variano di più, la vibrazione più lenta di una struttura, l'energia minima di un sistema. In tutti la risposta è un autovalore estremo.
 :::
 
-::: esempio La radice quadrata di una matrice
+::: esempio Radice quadrata simmetrica
 Trovare una matrice simmetrica con quadrato $B=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
 
 **Gli autovalori.** Con $(1,1)$ si ha $9$, con $(1,-1)$ si ha $1$. Le radici sono $3$ e $1$.
@@ -136,21 +136,21 @@ Trovare una matrice simmetrica con quadrato $B=\begin{pmatrix}5&4\\4&5\end{pmatr
 
 ## Gli errori tipici {#errori}
 
-::: errore Pretendere assi perpendicolari da ogni matrice
+::: errore Autovettori ortogonali per ogni matrice
 $\begin{pmatrix}2&1\\0&1\end{pmatrix}$ ha autovettori $(1,0)$ e $(1,-1)$, con un angolo di $45°$. Il teorema richiede la simmetria. Vale anche il viceversa: se una matrice reale ha una base ortonormale di autovettori, è simmetrica, perché $Q\Lambda Q^{\mathsf T}$ coincide con la propria trasposta.
 :::
 
-::: errore Dimenticare di normalizzare
+::: errore Autovettori non normalizzati
 Con gli autovettori $(2,1)$ e $(1,-2)$ in colonna, senza dividere per $\sqrt5$, la trasposta non è l'inversa, e il prodotto risulta cinque volte troppo grande.
 :::
 
-::: errore Credere perpendicolari due autovettori qualsiasi dello stesso autovalore
+::: errore Ortogonalità nello stesso autospazio
 Per $I$ ogni vettore è autovettore, compresi $(1,0)$ e $(1,1)$. Quando un autovalore è ripetuto si sceglie una base del suo spazio e la si raddrizza con Gram e Schmidt.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il secondo asse senza sistema [base]
+::: esercizio Secondo autovettore per perpendicolarità [base]
 Una matrice simmetrica $2\times 2$ ha autovettore $(3,-1)$ con autovalore $4$ e traccia $7$. Trova l'altro autovalore e un suo autovettore.
 >>> soluzione
 **L'autovalore.** La traccia è la somma degli autovalori: $7-4=3$.
@@ -158,7 +158,7 @@ Una matrice simmetrica $2\times 2$ ha autovettore $(3,-1)$ con autovalore $4$ e 
 **L'autovettore.** Perpendicolare a $(3,-1)$: $(1,3)$.
 :::
 
-::: esercizio Classificare con gli autovalori [base]
+::: esercizio Classificazione dagli autovalori [base]
 Una matrice simmetrica $3\times 3$ ha autovalori $4,\,1,\,-2$. Classifica la forma, trova il determinante, il massimo e il minimo sulla sfera di raggio uno.
 >>> soluzione
 **La classe.** Segni diversi: indefinita.
@@ -168,7 +168,7 @@ Una matrice simmetrica $3\times 3$ ha autovalori $4,\,1,\,-2$. Classifica la for
 **Gli estremi.** Massimo $4$, minimo $-2$. Sulla sfera di raggio $r$ si moltiplicano per $r^2$.
 :::
 
-::: esercizio Ricostruire la matrice [medio]
+::: esercizio Matrice da autovalori e autovettori [medio]
 Trova la matrice simmetrica con autovalore $10$ lungo $(1,3)$ e autovalore $0$ nella direzione perpendicolare.
 >>> soluzione
 **La proiezione.** $\tfrac1{10}\begin{pmatrix}1\\3\end{pmatrix}\begin{pmatrix}1&3\end{pmatrix}=\tfrac1{10}\begin{pmatrix}1&3\\3&9\end{pmatrix}$.
@@ -178,7 +178,7 @@ Trova la matrice simmetrica con autovalore $10$ lungo $(1,3)$ e autovalore $0$ n
 **Il controllo.** $A(1,3)=(10,30)$ e $A(3,-1)=(0,0)$.
 :::
 
-::: esercizio Un autovalore ripetuto [medio]
+::: esercizio Base ortonormale con autovalore ripetuto [medio]
 Trova autovalori e una base ortonormale di autovettori di $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$.
 >>> soluzione
 **Una scomposizione utile.** $A=I+J$, con $J$ matrice di tutti $1$. $J(1,1,1)=3(1,1,1)$, e $J$ annulla i vettori con somma zero.
@@ -188,7 +188,7 @@ Trova autovalori e una base ortonormale di autovettori di $A=\begin{pmatrix}2&1&
 **La base.** Nel piano si scelgono $(1,-1,0)$ e, perpendicolare, $(1,1,-2)$. Normalizzando: $\tfrac1{\sqrt3}(1,1,1)$, $\tfrac1{\sqrt2}(1,-1,0)$, $\tfrac1{\sqrt6}(1,1,-2)$.
 :::
 
-::: esercizio Due matrici con gli stessi assi [avanzato]
+::: esercizio Matrici simmetriche che commutano [avanzato]
 $A$ e $B$ sono simmetriche e $AB=BA$. Dimostra che se $\vect{q}$ è autovettore di $A$ con autovalore semplice, lo è anche di $B$.
 >>> soluzione
 **Il conto.** $A(B\vect{q})=B(A\vect{q})=\lambda B\vect{q}$: anche $B\vect{q}$ è autovettore di $A$ con lo stesso $\lambda$, oppure è nullo.
@@ -200,21 +200,21 @@ $A$ e $B$ sono simmetriche e $AB=BA$. Dimostra che se $\vect{q}$ è autovettore 
 
 ## Hai capito? {#domande}
 
-::: domanda Un'accusa di errore
+::: domanda Autovalori reali di una matrice simmetrica
 Un programma trova, per una matrice reale e simmetrica, un autovalore $2+i$. Che cosa si conclude?
 ( ) È normale, e compare anche $2-i$. | Le coppie complesse compaiono per matrici reali senza simmetria, come le rotazioni.
 (x) C'è un errore. | Gli autovalori di una matrice reale simmetrica sono sempre reali.
 ( ) La matrice è priva di una base di autovettori. | Per le matrici simmetriche la base esiste sempre.
 :::
 
-::: domanda Dove sta il massimo
+::: domanda Intervallo dei valori di una forma
 $A$ è simmetrica con autovalori $7$ e $3$. Quanto può valere $\vect{x}\cdot A\vect{x}$ per $\lVert\vect{x}\rVert=2$?
 ( ) Fra $3$ e $7$. | Vale per vettori di lunghezza uno; raddoppiando la lunghezza la forma si moltiplica per quattro.
 ( ) Fra $6$ e $14$. | La forma è quadratica: il fattore è $2^2$.
 (x) Fra $12$ e $28$. | $q(2\vect{u})=4\,q(\vect{u})$.
 :::
 
-::: domanda Il cuore della dimostrazione
+::: domanda Condizione di estremo sulla sfera
 Perché nel punto di massimo $A\vect{q}_1$ è parallelo a $\vect{q}_1$?
 (x) Perché una parte perpendicolare permetterebbe di aumentare ancora la forma. | La derivata in direzione $\vect{v}$ è $2\,\vect{v}\cdot A\vect{q}_1$: se fosse diversa da zero, un piccolo passo farebbe salire.
 ( ) Perché $A$ è invertibile. | L'invertibilità è estranea all'argomento, e il teorema vale anche con autovalori nulli.

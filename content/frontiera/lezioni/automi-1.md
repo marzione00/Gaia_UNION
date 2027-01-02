@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto bisogna ricordare?
+::: problema Memoria limitata su un flusso di simboli
 Una sonda trasmette miliardi di simboli, ciascuno $0$ oppure $1$, uno dopo l'altro. A bordo c'è un dispositivo minuscolo che, alla fine, deve dire se gli $1$ ricevuti erano in numero pari. Quanta memoria gli serve?
 :::
 
@@ -39,7 +39,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il tornello legge una sequenza di eventi: $1$ è una moneta, $0$ è una spinta. Il cerchio doppio segna lo stato in cui si vuole trovare il tornello a fine giornata, cioè chiuso.
 
-::: previsione Due monete e due spinte
+::: previsione Evoluzione di un tornello
 Il tornello parte chiuso. Arrivano, in quest'ordine, moneta, moneta, spinta, spinta: la parola $1100$. Come si trova alla fine il tornello, e quante persone sono passate?
 ( ) Chiuso, e sono passate due persone.
 (x) Chiuso, ed è passata una persona.
@@ -130,7 +130,7 @@ L'argomento vale con qualunque divisore $m$ al posto di $3$: servono al massimo 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere un numero
+::: esempio Divisibilità per tre di un numero binario
 Stabilire con l'automa a tre stati se $13$ è multiplo di $3$.
 
 **La parola.** $13$ in binario è $1101$.
@@ -144,7 +144,7 @@ Stabilire con l'automa a tre stati se $13$ è multiplo di $3$.
 **La conclusione.** Lo stato finale della lettura è $1$: la parola è rifiutata, e infatti $13=3\cdot 4+1$. Gli stati intermedi dicono anche che $1$, $3$ e $6$, cioè le parti iniziali $1$, $11$ e $110$, hanno resti $1$, $0$ e $0$.
 :::
 
-::: esempio Due guasti di fila
+::: esempio Riconoscimento di due errori consecutivi
 Un impianto segnala $1$ quando un controllo fallisce e $0$ quando riesce. Costruire un automa che accetti le sequenze in cui si sono verificati almeno due fallimenti consecutivi.
 
 **Che cosa ricordare.** Ci sono tre situazioni: l'ultimo controllo è riuscito, oppure siamo all'inizio; l'ultimo controllo è fallito, ma quello prima no; i due fallimenti consecutivi ci sono già stati.
@@ -162,7 +162,7 @@ Un impianto segnala $1$ quando un controllo fallisce e $0$ quando riesce. Costru
 **La verifica.** Su $01011$ gli stati sono $A,A,B,A,B,C$: accettata. Su $10101$ sono $A,B,A,B,A,B$: rifiutata.
 :::
 
-::: esempio L'automa come programma
+::: esempio Automa realizzato come programma
 Un automa si traduce in un programma brevissimo: la tabella diventa un dizionario, la lettura un ciclo.
 
 ```python Un automa come tabella
@@ -191,21 +191,21 @@ True
 
 ## Gli errori tipici {#errori}
 
-::: errore Giudicare prima della fine
+::: errore Accettazione giudicata prima della fine
 Durante la lettura l'automa può passare da uno stato finale e uscirne. Conta soltanto lo stato in cui si trova quando la parola è terminata. Leggendo $11$ con l'automa della parità si parte da uno stato finale, se ne esce e vi si ritorna.
 :::
 
-::: errore Dare agli stati il nome della posizione
+::: errore Stati associati alle posizioni
 Chi comincia tende a creare uno stato per ogni simbolo della parola: «primo simbolo», «secondo simbolo». Un automa di questo tipo funziona solo su parole corte, perché gli stati finiscono. Uno stato descrive una situazione che può ripresentarsi molte volte, per esempio «gli $1$ letti finora sono dispari».
 :::
 
-::: errore Lasciare caselle vuote
+::: errore Transizioni mancanti
 In un automa deterministico da ogni stato deve partire una freccia per ogni simbolo. Se una situazione è senza rimedio, si aggiunge uno stato apposito, spesso chiamato **pozzo**, da cui è impossibile uscire. Dimenticarlo lascia indefinito il comportamento proprio nei casi sbagliati, che sono quelli da rifiutare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire la parità [base]
+::: esercizio Traccia dell'automa di parità [base]
 Scrivi la sequenza degli stati dell'automa della parità sulla parola $0110$ e stabilisci se è accettata. Che cosa cambia se si aggiunge un $1$ in fondo?
 >>> soluzione
 **La lettura.** Si parte da pari. Con $0$ si resta in pari, con $1$ si passa a dispari, con $1$ si torna a pari, con $0$ si resta in pari.
@@ -215,7 +215,7 @@ Scrivi la sequenza degli stati dell'automa della parità sulla parola $0110$ e s
 **La parola allungata.** Con un altro $1$ si passa a dispari, e $01101$ è rifiutata. Aggiungere un $1$ capovolge sempre la risposta.
 :::
 
-::: esercizio Persone al tornello [base]
+::: esercizio Sequenza di eventi al tornello [base]
 Il tornello, inizialmente chiuso, registra gli eventi $10110100$, dove $1$ è una moneta e $0$ una spinta. Quante persone passano? Quante monete vanno sprecate?
 >>> soluzione
 **Gli stati.** Partendo da chiuso: aperto, chiuso, aperto, aperto, chiuso, aperto, chiuso, chiuso.
@@ -225,7 +225,7 @@ Il tornello, inizialmente chiuso, registra gli eventi $10110100$, dove $1$ è un
 **Le monete.** Ne sono state inserite quattro. Tre hanno aperto il tornello, una lo ha trovato già aperto ed è andata sprecata.
 :::
 
-::: esercizio Numeri pari [medio]
+::: esercizio Automa per i numeri pari [medio]
 Costruisci un automa che accetti le parole binarie che rappresentano un numero pari, considerando la parola vuota come lo zero. Quanti stati servono?
 >>> soluzione
 **Che cosa ricordare.** Un numero binario è pari quando l'ultima cifra è $0$. Basta ricordare l'ultima cifra letta.
@@ -237,7 +237,7 @@ Costruisci un automa che accetti le parole binarie che rappresentano un numero p
 **Il confronto con i resti.** La regola $r'=(2r+b)\bmod 2$ dà $r'=b$: il nuovo resto dipende soltanto dalla cifra letta, e si ritrovano gli stessi due stati.
 :::
 
-::: esercizio Multipli di cinque [medio]
+::: esercizio Automa per i multipli di cinque [medio]
 Scrivi la tabella dell'automa che riconosce i multipli di $5$ in binario e verificala sulla parola $11001$.
 >>> soluzione
 **La regola.** $r'=(2r+b)\bmod 5$, con cinque stati.
@@ -247,7 +247,7 @@ Scrivi la tabella dell'automa che riconosce i multipli di $5$ in binario e verif
 **La verifica.** Su $11001$ gli stati sono $0,1,3,1,2,0$. La parola è accettata, e $11001$ vale $16+8+1=25$.
 :::
 
-::: esercizio Due domande insieme [avanzato]
+::: esercizio Automa prodotto [avanzato]
 Costruisci un automa che accetti le parole binarie che soddisfano entrambe le condizioni: gli $1$ sono in numero pari e il numero rappresentato è multiplo di $3$. Quanti stati servono? Prova con $110$, $1001$ e $10101$.
 >>> soluzione
 **L'idea.** Si fanno lavorare i due automi in parallelo. Lo stato del nuovo automa è una coppia: la parità degli $1$ e il resto.
@@ -263,21 +263,21 @@ Costruisci un automa che accetti le parole binarie che soddisfano entrambe le co
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa sa l'automa
+::: domanda Parole che portano allo stesso stato
 Un automa ha letto due parole diverse, $u$ e $v$, e si trova nello stesso stato. Che cosa si può concludere?
 ( ) Che $u$ e $v$ hanno la stessa lunghezza. | Parole di lunghezza qualunque possono portare nello stesso stato: $1$ e $111$, per esempio, con l'automa della parità.
 (x) Che da quel momento in poi si comporterà nello stesso modo in entrambi i casi. | Il futuro dipende soltanto dallo stato e dai simboli ancora da leggere. L'automa ha perso ogni differenza fra $u$ e $v$.
 ( ) Che $u$ e $v$ sono entrambe accettate. | Lo sono se lo stato è finale; se è un altro stato, sono entrambe rifiutate.
 :::
 
-::: domanda Contare davvero
+::: domanda Limite del conteggio con stati finiti
 Un automa con quattro stati può dire, alla fine, quanti $1$ conteneva la parola, per parole di lunghezza qualsiasi?
 ( ) Sì, usando gli stati per contare in binario. | Con quattro stati si distinguono al massimo quattro situazioni, comunque si interpretino i loro nomi.
 ( ) Sì, se la parola viene letta due volte. | L'automa legge una volta sola, e una seconda lettura lascerebbe comunque quattro stati.
 (x) No: può distinguere quattro situazioni, mentre i conteggi possibili sono infiniti. | Può però ricordare il resto della divisione per $4$, che assume soltanto quattro valori.
 :::
 
-::: domanda La parola di soli zeri
+::: domanda Parola di soli zeri
 L'automa della parità legge $0000$. Qual è la risposta?
 (x) Accettata, perché gli $1$ sono zero e zero è pari. | L'automa resta nello stato iniziale, che è finale.
 ( ) Rifiutata, perché mancano gli $1$. | La condizione riguarda il numero degli $1$. Zero soddisfa la condizione di essere pari.

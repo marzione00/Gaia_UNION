@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre pulsanti, uno sconto solo
+::: problema Variabile condivisa fra chiusure
 Un negozio ha tre pulsanti: sconto del dieci, del venti, del trenta per cento. Il programma li costruisce in un ciclo, e a ogni giro consegna al pulsante una piccola funzione che applicherà lo sconto quando qualcuno lo premerà. Si prova il primo pulsante su un articolo da $200$ euro e ne escono $140$: il trenta per cento. Anche il secondo fa trenta. Le tre funzioni sono state scritte con la riga giusta. Che cosa **ricordano**?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti quadrati si calcolano?
+::: previsione Valutazione pigra e numero di calcoli
 Da otto numeri si tengono i pari, se ne calcola il quadrato e si prendono i primi due risultati. I numeri sono $3,8,5,12,7,10,4,9$. Se ogni elemento percorre tutta la catena prima che parta il successivo, quanti quadrati si calcolano?
 ( ) Otto, uno per numero.
 ( ) Quattro, uno per ogni pari.
@@ -70,7 +70,7 @@ Se le funzioni sono pure:
 
 **Calcolo pigro.** Un **generatore** produce un valore quando qualcuno lo chiede, poi si mette in attesa. Così una catena tiene in memoria un elemento per volta, si ferma appena il risultato è pronto, e può partire da una fila **senza fine**, come tutti i numeri interi.
 
-::: approfondimento Da due parole a migliaia di macchine
+::: approfondimento Modello MapReduce
 I nomi `map` e `reduce` vengono dal Lisp, il linguaggio che John McCarthy presentò nel $1960$ ispirandosi al [lambda calcolo](unit:lambda-calcolo-tipi-e-correttezza-1). Nel $2004$ Jeffrey Dean e Sanjay Ghemawat raccontarono come Google indicizzava il web con un sistema chiamato MapReduce: chi programma scrive due funzioni pure, e il sistema decide su quali macchine eseguirle, le ripete se una si rompe, riunisce i pezzi. La purezza è ciò che rende innocuo ripetere. Il linguaggio Haskell, nato nel $1990$, ha fatto una scelta più radicale: tutto è puro e tutto è pigro, e un programma può definire la lista infinita dei numeri primi e poi leggerne dieci.
 :::
 
@@ -82,7 +82,7 @@ I nomi `map` e `reduce` vengono dal Lisp, il linguaggio che John McCarthy presen
 
 ## Esempi svolti {#esempi}
 
-::: esempio Rifare un ciclo
+::: esempio Ciclo riscritto come catena di trasformazioni
 Dagli scontrini di una giornata si vuole la somma di quelli sopra i venti euro, senza l'IVA. Gli importi sono $12$, $61$, $8$, $36{,}60$, $24{,}40$, e il prezzo senza IVA si ottiene dividendo per $1{,}22$.
 
 **Le tre domande.** Quali? Quelli con $x>20$: $61$, $36{,}60$, $24{,}40$. Che cosa se ne fa? $x/1{,}22$: $50$, $30$, $20$. Come si riuniscono? Con la somma, partendo da zero: $100$.
@@ -140,21 +140,21 @@ Scrivere `s=s` fra i parametri fotografa il valore nel momento in cui la funzion
 
 ## Gli errori tipici {#errori}
 
-::: errore Creare funzioni in un ciclo e fidarsi del nome
+::: errore Cattura della variabile di un ciclo
 Tutte le funzioni nate nello stesso giro di programma vedono lo stesso nome, e lo leggono **quando vengono chiamate**. Il valore va fissato alla nascita, con un parametro già riempito o con una funzione che ne costruisce un'altra.
 :::
 
-::: errore Percorrere due volte un generatore
+::: errore Generatore percorso due volte
 Un generatore si consuma. Se la prima passata calcola la somma e la seconda conta gli elementi, la seconda trova zero, senza alcun avviso. Se i dati servono due volte si tengono in una lista, oppure si ricrea la catena.
 :::
 
-::: errore Nascondere un effetto dentro una trasformazione
+::: errore Effetto collaterale in una trasformazione
 Se la funzione data a `map` spedisce una lettera, una catena pigra ne spedisce quante ne servono, forse nessuna. Le trasformazioni si tengono pure, e gli effetti si mettono in un ciclo esplicito, in fondo, dove si vedono.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre domande [base]
+::: esercizio Filtro, trasformazione e riduzione [base]
 Scrivi con filtro, trasformazione e riunione: (a) la lunghezza della parola più lunga fra quelle che cominciano per vocale; (b) quanti numeri di una lista sono negativi. Calcola tutti e due su `["onda", "sale", "aquilone", "eco"]` e su $[3,-1,-4,0]$.
 >>> soluzione
 **(a)** Filtro: comincia per vocale, restano onda, aquilone, eco. Trasformazione: la lunghezza, $4,8,3$. Riunione: il massimo, $8$.
@@ -162,7 +162,7 @@ Scrivi con filtro, trasformazione e riunione: (a) la lunghezza della parola più
 **(b)** Filtro: $x<0$, restano $-1$ e $-4$. Trasformazione: ogni elemento diventa $1$. Riunione: la somma, $2$.
 :::
 
-::: esercizio Che cosa stampano [base]
+::: esercizio Valori stampati da una chiusura [base]
 La funzione `moltiplica(k)` restituisce la funzione che manda $x$ in $k\,x$. Si scrive `d = moltiplica(2)` e `t = moltiplica(3)`. Quanto valgono `d(5)`, `t(5)`, `d(t(5))`? La composizione di `d` e `t` dipende dall'ordine?
 >>> soluzione
 **I valori.** $10$, $15$, $30$. Ogni funzione ha nel suo zaino il proprio $k$.
@@ -170,7 +170,7 @@ La funzione `moltiplica(k)` restituisce la funzione che manda $x$ in $k\,x$. Si 
 **L'ordine.** Qui è indifferente, perché $2(3x)=3(2x)$. In generale conta: con $f(x)=x+1$ e $g(x)=2x$ si ha $f(g(5))=11$ e $g(f(5))=12$.
 :::
 
-::: esercizio Contare le chiamate [medio]
+::: esercizio Numero di chiamate in una catena pigra [medio]
 Dai numeri da $1$ a $1000$ si tengono i multipli di $7$, se ne calcola il quadrato, si prendono i primi $3$. Quante chiamate al filtro e quante al quadrato, (a) con tutta la fila per volta, (b) un elemento per volta? (c) Se il quadrato si mette prima del filtro, il risultato cambia? E i conteggi del caso pigro?
 >>> soluzione
 **(a)** Il filtro guarda $1000$ numeri; i multipli di $7$ sono $\lfloor1000/7\rfloor=142$, e altrettanti i quadrati. In tutto $1142$.
@@ -180,7 +180,7 @@ Dai numeri da $1$ a $1000$ si tengono i multipli di $7$, se ne calcola il quadra
 **(c)** $7$ è primo, quindi divide $x^2$ se e solo se divide $x$: il risultato è lo stesso. Nel caso pigro si calcolano $21$ quadrati e $21$ controlli, $42$ in tutto. Conviene filtrare presto.
 :::
 
-::: esercizio Pura o no [medio]
+::: esercizio Riconoscimento delle funzioni pure [medio]
 Quali sono pure? (a) il massimo di una lista; (b) la data di oggi; (c) una funzione che ordina la lista ricevuta sul posto e la restituisce; (d) una funzione che ricorda in un dizionario privato i risultati già calcolati di una funzione pura. Per ciascuna impura di' che cosa si rompe se la si chiama due volte.
 >>> soluzione
 **(a)** Pura.
@@ -192,7 +192,7 @@ Quali sono pure? (a) il massimo di una lista; (b) la data di oggi; (c) una funzi
 **(d)** Dentro cambia un dizionario, da fuori si vede sempre lo stesso risultato: per chi la usa è pura. Se ci si fida soltanto di ciò che si osserva, il ricordo è invisibile. È lo stesso trucco dei [sottoproblemi ricordati](unit:progettazione-di-algoritmi-2).
 :::
 
-::: esercizio Riunire a pezzi [avanzato]
+::: esercizio Riduzione parallela e associatività [avanzato]
 Una lista viene divisa in due metà, ciascuna riunita con $\oplus$ su una macchina diversa, poi i due risultati si riuniscono fra loro. (a) Dimostra che il risultato è quello di sempre per ogni lista e ogni taglio se $\oplus$ è associativa. (b) Con la sottrazione, che cosa succede su $[1,2,3,4]$? (c) La media di due medie è la media? Proponi una riunione associativa che permetta di calcolare la media.
 >>> soluzione
 **(a)** Scrivi $R(v)$ per la riunione da sinistra. Si mostra $R(u)\oplus R(v)=R(uv)$ per induzione sulla lunghezza di $v$. Se $v$ è un elemento solo è la definizione. Se $v=wx$, allora $R(u)\oplus R(wx)=R(u)\oplus(R(w)\oplus x)=(R(u)\oplus R(w))\oplus x=R(uw)\oplus x=R(uwx)$. Il secondo passaggio usa l'associatività, il terzo l'ipotesi. $\square$
@@ -204,21 +204,21 @@ Una lista viene divisa in due metà, ciascuna riunita con $\oplus$ su una macchi
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa c'è nello zaino
+::: domanda Valore catturato da una chiusura
 Una funzione nata dentro un'altra usa un nome esterno. Quale valore trova quando la si chiama?
 ( ) Quello che il nome aveva quando la funzione è nata. | È ciò che ci si aspetta dai tre pulsanti, e per averlo bisogna fissarlo.
 (x) Quello che il nome ha nel momento della chiamata. | Nello zaino c'è il nome.
 ( ) Nessuno, perché la funzione esterna è finita. | I suoi nomi restano vivi finché qualcuno li tiene nello zaino.
 :::
 
-::: domanda Fondere due trasformazioni
+::: domanda Fusione di due trasformazioni
 Quando si può sostituire `map(f, map(g, v))` con una trasformazione sola?
 ( ) Soltanto se $f\circ g=g\circ f$. | L'ordine fra $f$ e $g$ resta quello: prima $g$.
 ( ) Sempre. | Se $f$ e $g$ scrivono sullo schermo, le righe escono in un altro ordine.
 (x) Quando $f$ e $g$ sono pure. | Allora contano soltanto i valori, e i valori coincidono.
 :::
 
-::: domanda Una fila senza fine
+::: domanda Sequenze infinite e valutazione pigra
 Da tutti gli interi, uno per volta, si filtrano i quadrati perfetti e se ne prendono cinque. Che cosa succede?
 ( ) Il programma gira per sempre, perché la fila è infinita. | Girerebbe se ogni stadio volesse prima tutta la fila.
 (x) Si ottengono i primi cinque, guardando pochi numeri. | La catena si ferma appena il quinto è arrivato.

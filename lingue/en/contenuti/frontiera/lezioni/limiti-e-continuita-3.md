@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A race between functions
+::: problema Comparison between infinities
 For large $x$, which is greater, $x^{100}$ or $2^x$? With $x=10$ the power wins by an enormous margin. With $x=100$ it still wins. Will it win forever?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A cosine almost equal to one
+::: previsione Order of vanishing of $1-\cos x$
 For small $x$, $1-\cos x$ is extremely small. What is the limit of $\tfrac{1-\cos x}{x^2}$ for $x\to0$?
 ( ) $0$
 (x) $\tfrac12$
@@ -90,7 +90,7 @@ Before applying a move it is best to make a rough estimate. We substitute a valu
 
 The same tools find **asymptotes**. If $f(x)\to L$ for $x\to+\infty$, the line $y=L$ is a horizontal asymptote. If $f(x)-(mx+q)\to0$, the line $y=mx+q$ is a slant asymptote, with $m=\lim\tfrac{f(x)}x$ and $q=\lim\left(f(x)-mx\right)$.
 
-::: approfondimento The number of operations
+::: approfondimento Big O notation
 The “big-O” notation, a close relative of “little-o”, is the language with which computer scientists compare algorithms. $T(n)=O(g(n))$ means that $T(n)\le C\,g(n)$ for some constant $C$ and for all $n$ large enough. We throw away the constants and the minor terms, which depend on the machine and on the programmer, and keep the trend. A sort in $O(n\log n)$ beats one in $O(n^2)$ for large $n$, whatever the computer. “For large $n$” must be taken seriously: for lists of ten elements the quadratic method is often faster, and indeed system libraries switch from one to the other below a certain threshold. The limit says who wins in the end, and is silent about when.
 :::
 
@@ -104,7 +104,7 @@ The “big-O” notation, a close relative of “little-o”, is the language wi
 
 ## Worked examples {#esempi}
 
-::: esempio Four moves, four limits
+::: esempio Four computation techniques
 Calculate $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-1}x$, $\lim_{x\to+\infty}\tfrac{2x^2-x}{5x^2+3}$ and $\lim_{x\to0}\tfrac{x\sin x}{1-\cos x}$.
 
 **Factor.** $\tfrac{(x-2)(x-3)}{(x-2)(x+2)}=\tfrac{x-3}{x+2}\to-\tfrac14$.
@@ -116,7 +116,7 @@ Calculate $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-
 **Equivalents.** $\tfrac{x\cdot x}{x^2/2}\to2$.
 :::
 
-::: esempio Interest at every instant
+::: esempio Continuous compounding
 A capital yields $5\%$ a year, compounded $n$ times a year: after a year it is multiplied by $\left(1+\tfrac{0.05}n\right)^n$. What happens for $n\to\infty$?
 
 **The form.** $1^\infty$: we write $e^{n\ln(1+0.05/n)}$.
@@ -126,7 +126,7 @@ A capital yields $5\%$ a year, compounded $n$ times a year: after a year it is m
 **The result.** $e^{0.05}\approx1.05127$. Every month would give $1.05116$: going to the instant adds one ten-thousandth.
 :::
 
-::: esempio The dose and the response
+::: esempio Dose-response curve
 The response of an organism to a concentration $x$ is often described by $R(x)=\dfrac{R_0\,x^2}{K^2+x^2}$. How does it behave for very low and very high concentrations?
 
 **Low concentrations.** For $x\to0$ below it is $K^2$ that is in command: $R\sim\tfrac{R_0}{K^2}x^2$. Doubling the dose quadruples the response.
@@ -136,7 +136,7 @@ The response of an organism to a concentration $x$ is often described by $R(x)=\
 **The point of passage.** The two behaviours swap around $x=K$, where $R=\tfrac{R_0}2$. Two limits and one value are enough to draw the curve by hand.
 :::
 
-::: esempio A slant asymptote
+::: esempio Oblique asymptote
 Find the asymptotes of $f(x)=\sqrt{x^2+4x}$ for $x\to+\infty$.
 
 **The slope.** $\tfrac{f(x)}x=\sqrt{1+\tfrac4x}\to1$.
@@ -171,27 +171,27 @@ Working with logarithms avoids numbers of three hundred digits and turns the rac
 
 ## Common mistakes {#errori}
 
-::: errore Replacing equivalents inside a difference
+::: errore Asymptotic equivalences in a difference
 $\tan x-\sin x$, with $\tan x\sim x$ and $\sin x\sim x$, would give $0$. The true value is about $\tfrac{x^3}2$. In differences the equal terms disappear and more precision is needed, which Taylor's formula will give.
 :::
 
-::: errore Simplifying only one part
+::: errore Partial simplification and sign
 In $\tfrac{x+\sqrt{x^2+1}}{x}$ for $x\to-\infty$ the root is about $|x|=-x$, and the numerator tends to zero: the limit is $0$. Whoever writes $\sqrt{x^2}=x$ gets $2$, which is the limit on the other side. With negative $x$ the signs must be checked twice.
 :::
 
-::: errore Believing that one to the infinity is one
+::: errore Indeterminate form $1^\infty$
 $\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base and exponent compete.
 :::
 
 These three sequences show why the form is called indeterminate, like the others in the table: knowing the two separate limits, $1$ and $\infty$, leaves open any result between $1$ and infinity.
 
-::: errore Using an equivalent at the wrong point
+::: errore Equivalence used at the wrong point
 $\sin x\sim x$ holds for $x\to0$. For $x\to\pi$ the sine tends to zero and $x$ tends to $\pi$. Every equivalence carries with it the point at which it is true.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Warm-up [base]
+::: esercizio Limits of rational functions [base]
 Calculate $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1}{x^2+x^4}$ and $\lim_{x\to0}\tfrac{e^{4x}-1}{\sin2x}$.
 >>> soluzione
 **The first.** $\tfrac{(x-3)(x+3)}{(x-3)(x+1)}\to\tfrac64=\tfrac32$.
@@ -199,7 +199,7 @@ Calculate $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1
 **The others.** $\tfrac{x^3}{x^4}\to0$. $\tfrac{4x}{2x}\to2$.
 :::
 
-::: esercizio Ordering by speed [base]
+::: esercizio Ordering by rate of growth [base]
 Put in order of growth, for $x\to+\infty$: $\sqrt x$, $1.01^x$, $\ln^5x$, $x^2$, $x\ln x$.
 >>> soluzione
 **The order.** $\ln^5x$, $\sqrt x$, $x\ln x$, $x^2$, $1.01^x$.
@@ -207,7 +207,7 @@ Put in order of growth, for $x\to+\infty$: $\sqrt x$, $1.01^x$, $\ln^5x$, $x^2$,
 **A check.** With $x=1000$ the exponential is about $21\,000$ and $x^2$ a million; with $x=10\,000$ the exponential has forty-four digits.
 :::
 
-::: esercizio With the exponential form [medio]
+::: esercizio Indeterminate exponential forms [medio]
 Calculate $\lim_{x\to0}(1+3x)^{2/x}$ and $\lim_{x\to0^+}x^x$.
 >>> soluzione
 **The first.** The exponent $\tfrac2x\ln(1+3x)\sim\tfrac{2\cdot3x}x=6$: the limit is $e^6\approx403.4$.
@@ -215,7 +215,7 @@ Calculate $\lim_{x\to0}(1+3x)^{2/x}$ and $\lim_{x\to0^+}x^x$.
 **The second.** $x^x=e^{x\ln x}$ and $x\ln x\to0$: the limit is $1$.
 :::
 
-::: esercizio Finding the parameter [medio]
+::: esercizio Determination of a parameter [medio]
 For which $a$ do we have $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Why is replacing with equivalents allowed here?
 >>> soluzione
 **Separate.** $\dfrac{\ln(1+ax)}x-\dfrac{\sin x}x\to a-1$.
@@ -225,7 +225,7 @@ For which $a$ do we have $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Why is rep
 **The reason.** The two limits exist separately, and the rule for the difference applies. With $a=1$ we would get $0$, and to know how fast we would need one more term.
 :::
 
-::: esercizio A deceptive fraction [avanzato]
+::: esercizio Infinitesimals of higher order [avanzato]
 Calculate $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ and $\lim_{x\to+\infty}\left(\sqrt[3]{x^3+6x^2}-x\right)$.
 >>> soluzione
 **The first, factor.** $\tan x-\sin x=\sin x\left(\dfrac1{\cos x}-1\right)=\dfrac{\sin x(1-\cos x)}{\cos x}$.
@@ -237,21 +237,21 @@ Calculate $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ and $\lim_{x\to+\infty}\left(
 
 ## Did you get it? {#domande}
 
-::: domanda The term in command
+::: domanda Dominant terms of a quotient
 $\lim_{x\to+\infty}\dfrac{x+\sin x}{2x+\ln x}$ is:
 ( ) Missing, because the sine oscillates. | It oscillates between $-1$ and $1$, and divided by $x$ it vanishes.
 (x) $\tfrac12$ | Above $x$ is in command, below $2x$.
 ( ) $+\infty$ | Numerator and denominator grow at the same speed.
 :::
 
-::: domanda A wrong shortcut
+::: domanda Illegitimate substitution of an equivalent
 For $\lim_{x\to0}\tfrac{e^x-1-x}{x^2}$ someone replaces $e^x-1$ with $x$ and obtains $0$. What is wrong?
 ( ) $e^x-1\sim x$ is false. | It is true; it is used in the wrong place.
 ( ) The denominator should have been simplified first. | The denominator is already simple.
 (x) The equivalent is used in a difference that cancels everything. | The neglected part remains, about $\tfrac{x^2}2$: the limit is $\tfrac12$.
 :::
 
-::: domanda Logarithm against root
+::: domanda Comparison of logarithm and root
 What is $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
 (x) $0$ | Every positive power, even with a tiny exponent, beats the logarithm.
 ( ) $+\infty$ | The logarithm grows without bound, and the root grows faster.

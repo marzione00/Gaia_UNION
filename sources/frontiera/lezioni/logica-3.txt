@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una formula che produce numeri primi ¦ A formula that produces prime numbers
+::: problema Polinomio di Eulero e controesempi ¦ Euler's polynomial and counterexamples
 Prendi $n^2+n+41$ e prova $n=0,1,2,3,\dots$ Ottieni $41,43,47,53,61,71,83,\dots$, tutti primi. Continui fino a $n=39$, e sono ancora tutti primi. Quaranta conferme su quaranta. La formula dà sempre un numero primo?
 @ Take $n^2+n+41$ and try $n=0,1,2,3,\dots$ You obtain $41,43,47,53,61,71,83,\dots$, all prime. You go on up to $n=39$, and they are still all prime. Forty confirmations out of forty. Does the formula always give a prime number?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Chess has rules fixed once and for all. In mathematics the starting points too, the **axioms**, are a choice, and different axioms give different theories.
 
 # esperimento
-::: previsione Quante prove servono ¦ How many trials are needed
+::: previsione Verifica numerica e dimostrazione ¦ Numerical verification and proof
 Un'affermazione sui numeri interi è stata verificata al calcolatore fino a un miliardo, senza eccezioni. Che cosa si può dire?
 @ A claim about the integers has been verified by computer up to one billion, without exceptions. What can be said?
 ( ) È vera.
@@ -90,7 +90,7 @@ La scelta fra diretta e contronominale dipende da quale delle due ipotesi è pi�
 @ The choice between direct and contrapositive depends on which of the two hypotheses is more convenient. To prove "if $n^2$ is even, $n$ is even" the direct way starts from $n^2=2k$, and getting $n$ from there is awkward. The contrapositive starts from $n=2k+1$, and we compute $n^2=4k^2+4k+1$, odd. Done.
 Per i numeri naturali c'è una quinta strada, l'**induzione**, che dimostra infiniti casi facendo passare la verità da ciascuno al successivo. Ha una stazione tutta sua.
 @ For the natural numbers there is a fifth road, **induction**, which proves infinitely many cases by passing truth from each to the next. It has a station of its own.
-::: approfondimento Vero e dimostrabile ¦ True and provable
+::: approfondimento Verità e dimostrabilità ¦ Truth and provability
 Una dimostrazione scritta per intero, con ogni passo ridotto a una regola, si può controllare con un programma. Esistono sistemi che lo fanno davvero, come Lean, Rocq e Isabelle, e con essi sono stati verificati teoremi lunghi centinaia di pagine. Viene da chiedersi se ogni affermazione vera abbia una dimostrazione. Kurt Gödel diede due risposte, a un anno di distanza. La prima, del 1930, è incoraggiante: ciò che è vero in **tutti** i mondi in cui valgono gli assiomi si dimostra a partire da quegli assiomi. La seconda, del 1931, pone un limite: se un sistema di assiomi è coerente, si può elencare con un programma ed è abbastanza ricco da parlare di somme e prodotti di numeri naturali, allora esistono frasi sui numeri che il sistema lascia senza dimostrazione, insieme alle loro negazioni. Fra le due risposte c'è accordo. Gli assiomi scelti descrivono più di un mondo, e quelle frasi sono vere in alcuni e false in altri.
 @ A proof written out in full, with every step reduced to a rule, can be checked by a program. Systems exist that really do this, such as Lean, Rocq and Isabelle, and with them theorems hundreds of pages long have been verified. One wonders whether every true claim has a proof. Kurt Gödel gave two answers, a year apart. The first, from 1930, is encouraging: what is true in **all** the worlds in which the axioms hold can be proved from those axioms. The second, from 1931, sets a limit: if a system of axioms is consistent, can be listed by a program and is rich enough to speak of sums and products of natural numbers, then there are sentences about numbers that the system leaves without a proof, together with their negations. The two answers agree. The chosen axioms describe more than one world, and those sentences are true in some and false in others.
 :::
@@ -104,7 +104,7 @@ Il numero $N$ può essere composto: $2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13+1=30
 @ **$\log_2 3$ is irrational.** By contradiction let $\log_2 3=\tfrac ab$ with $a,b$ positive integers. Then $2^a=3^b$. On the left there is an even number, on the right a product of odd numbers, which is odd. Contradiction. $\square$
 
 # esempi
-::: esempio Una dimostrazione diretta, commentata ¦ A direct proof, with commentary
+::: esempio Somma di due numeri dispari ¦ Sum of two odd numbers
 La somma di due numeri dispari è pari.
 @ The sum of two odd numbers is even.
 **Che cosa si suppone.** Siano $m$ e $n$ dispari qualsiasi: $m=2a+1$, $n=2b+1$, con $a,b$ interi. Due lettere diverse, perché i due numeri possono essere diversi.
@@ -114,7 +114,7 @@ La somma di due numeri dispari è pari.
 **La chiusura.** $a+b+1$ è intero, quindi $m+n$ è pari, per definizione. $\square$
 @ **The close.** $a+b+1$ is an integer, hence $m+n$ is even, by definition. $\square$
 :::
-::: esempio Sapere che esiste senza sapere chi è ¦ Knowing that it exists without knowing which it is
+::: esempio Dimostrazione non costruttiva ¦ Non-constructive proof
 Esistono due numeri irrazionali $x$ e $y$ con $x^y$ razionale.
 @ There exist two irrational numbers $x$ and $y$ with $x^y$ rational.
 **Un candidato.** Sia $s=\sqrt2^{\sqrt2}$. I casi sono due.
@@ -126,7 +126,7 @@ Esistono due numeri irrazionali $x$ e $y$ con $x^y$ razionale.
 **Che cosa resta aperto.** In ogni caso la coppia esiste, e la dimostrazione tace su quale delle due sia. Un altro teorema, molto più difficile, dice che $s$ è irrazionale.
 @ **What remains open.** In either case the pair exists, and the proof is silent about which of the two it is. Another theorem, much harder, says that $s$ is irrational.
 :::
-::: esempio Una dimostrazione con un buco ¦ A proof with a hole
+::: esempio Divisione per zero in una dimostrazione ¦ Division by zero in a proof
 Sia $a=b$. Allora $a^2=ab$, $a^2-b^2=ab-b^2$, $(a-b)(a+b)=b(a-b)$, quindi $a+b=b$; con $a=b=1$ si legge $2=1$.
 @ Let $a=b$. Then $a^2=ab$, $a^2-b^2=ab-b^2$, $(a-b)(a+b)=b(a-b)$, hence $a+b=b$; with $a=b=1$ this reads $2=1$.
 **La ricerca.** Si controlla ogni passo con numeri veri, $a=b=1$: $1=1$, $0=0$, $0\cdot 2=1\cdot 0$, poi $2=1$.
@@ -160,21 +160,21 @@ La terza è una congettura di Christian Goldbach, meno nota della sua sorella ce
 @ The third is a conjecture of Christian Goldbach, less known than its famous sister. It holds for all odd numbers from $3$ to $5775$ and fails at $5777$. Exceptions larger than $5993$ are unknown to this day; that there are none at all remains to be proved.
 
 # errori
-::: errore Usare la tesi per dimostrare la tesi ¦ Using the thesis to prove the thesis
+::: errore Ragionamento a ritroso dalla tesi ¦ Backward reasoning from the thesis
 Partire da $q$, trasformarla e arrivare a qualcosa di vero, come $0=0$, dimostra che da $q$ segue il vero, e questo accade anche alle frasi false: $1=-1$, elevata al quadrato, dà $1=1$. La catena va letta nell'altro verso, e ogni passo deve reggere anche così.
 @ Starting from $q$, transforming it and arriving at something true, like $0=0$, proves that truth follows from $q$, and this happens to false sentences too: $1=-1$, squared, gives $1=1$. The chain must be read in the other direction, and every step must hold that way too.
 :::
-::: errore Scegliere l'elemento «qualsiasi» ¦ Choosing the "arbitrary" element
+::: errore Caso particolare usato come generico ¦ Particular case used as generic
 «Sia $n$ un numero dispari qualsiasi, per esempio $7$.» Da lì in poi si parla di $7$. L'elemento generico ha soltanto le proprietà dichiarate nell'ipotesi: $n=2k+1$, e niente altro.
 @ "Let $n$ be any odd number, for example $7$." From there on we speak of $7$. The generic element has only the properties declared in the hypothesis: $n=2k+1$, and nothing else.
 :::
-::: errore Negare male quando si ragiona per assurdo ¦ Negating wrongly when arguing by contradiction
+::: errore Negazione errata nel ragionamento per assurdo ¦ Wrong negation in a proof by contradiction
 Per dimostrare per assurdo «ogni numero di un certo tipo è pari» si suppone che **ce ne sia uno** dispari. Supporre che siano tutti dispari è una negazione troppo forte, e l'assurdo che se ne ricava lascia aperti i casi intermedi.
 @ To prove by contradiction "every number of a certain type is even" we suppose that **there is one** that is odd. Supposing that they are all odd is too strong a negation, and the absurdity obtained from it leaves the intermediate cases open.
 :::
 
 # esercizi
-::: esercizio Dirette ¦ Direct proofs [base]
+::: esercizio Dimostrazioni dirette ¦ Direct proofs [base]
 Dimostra: il prodotto di un numero pari per un intero qualsiasi è pari; se $a$ divide $b$ e $a$ divide $c$, allora $a$ divide $b+c$.
 @ Prove: the product of an even number and any integer is even; if $a$ divides $b$ and $a$ divides $c$, then $a$ divides $b+c$.
 >>> soluzione
@@ -184,7 +184,7 @@ Dimostra: il prodotto di un numero pari per un intero qualsiasi è pari; se $a$ 
 **La seconda.** $b=ah$ e $c=ak$ con $h,k$ interi, quindi $b+c=a(h+k)$.
 @ **The second.** $b=ah$ and $c=ak$ with $h,k$ integers, hence $b+c=a(h+k)$.
 :::
-::: esercizio Trovare il controesempio ¦ Finding the counterexample [base]
+::: esercizio Ricerca di controesempi ¦ Search for counterexamples [base]
 Smentisci: «se $n$ è primo, $n+2$ è primo»; «se $a^2=b^2$, allora $a=b$»; «la somma di due irrazionali è irrazionale».
 @ Refute: "if $n$ is prime, $n+2$ is prime"; "if $a^2=b^2$, then $a=b$"; "the sum of two irrational numbers is irrational".
 >>> soluzione
@@ -197,7 +197,7 @@ Smentisci: «se $n$ è primo, $n+2$ è primo»; «se $a^2=b^2$, allora $a=b$»; 
 **La terza.** $\sqrt2+(-\sqrt2)=0$.
 @ **The third.** $\sqrt2+(-\sqrt2)=0$.
 :::
-::: esercizio Dalla parte della tesi negata ¦ From the side of the negated thesis [medio]
+::: esercizio Dimostrazione per contronominale ¦ Proof by contrapositive [medio]
 Dimostra per contronominale: se il prodotto $ab$ di due numeri positivi supera $100$, almeno uno dei due supera $10$.
 @ Prove by contrapositive: if the product $ab$ of two positive numbers exceeds $100$, at least one of the two exceeds $10$.
 >>> soluzione
@@ -210,7 +210,7 @@ Dimostra per contronominale: se il prodotto $ab$ di due numeri positivi supera $
 **L'ipotesi usata.** Senza «positivi» cade: $a=b=-11$ dà $121$.
 @ **The hypothesis used.** Without "positive" it fails: $a=b=-11$ gives $121$.
 :::
-::: esercizio Un quadrato e il quattro ¦ A square and the four [medio]
+::: esercizio Resti dei quadrati modulo quattro ¦ Remainders of squares modulo four [medio]
 Dimostra, dividendo i casi, che il quadrato di un intero diviso per $4$ dà resto $0$ oppure $1$. Deduci che $4k+3$ è sempre estraneo alle somme di due quadrati.
 @ Prove, splitting into cases, that the square of an integer divided by $4$ leaves remainder $0$ or $1$. Deduce that $4k+3$ is never a sum of two squares.
 >>> soluzione
@@ -223,7 +223,7 @@ Dimostra, dividendo i casi, che il quadrato di un intero diviso per $4$ dà rest
 **La somma.** Due resti fra $0$ e $1$ danno $0$, $1$ oppure $2$. Il resto $3$ è irraggiungibile: $7$, $11$, $2023$ sono privi di una scrittura come somma di due quadrati.
 @ **The sum.** Two remainders among $0$ and $1$ give $0$, $1$ or $2$. The remainder $3$ is unreachable: $7$, $11$, $2023$ cannot be written as a sum of two squares.
 :::
-::: esercizio Sei persone a una festa ¦ Six people at a party [avanzato]
+::: esercizio Teorema dell'amicizia fra sei persone ¦ Theorem on friends and strangers [avanzato]
 Fra sei persone, due qualsiasi si conoscono oppure sono estranee. Dimostra che ce ne sono tre che si conoscono tutte fra loro, oppure tre tutte estranee fra loro.
 @ Among six people, any two either know each other or are strangers. Prove that there are three who all know one another, or three who are all strangers to one another.
 >>> soluzione
@@ -241,7 +241,7 @@ Fra sei persone, due qualsiasi si conoscono oppure sono estranee. Dimostra che c
 :::
 
 # domande
-::: domanda Il punto di partenza ¦ The starting point
+::: domanda Ipotesi iniziale di un assurdo ¦ Initial assumption of a contradiction
 Per dimostrare per assurdo «se $x$ è razionale e $y$ è irrazionale, $x+y$ è irrazionale» si suppone che:
 @ To prove by contradiction "if $x$ is rational and $y$ is irrational, $x+y$ is irrational" we suppose that:
 ( ) $x$ sia irrazionale. | Così si cambia un'ipotesi; per assurdo si nega la tesi.
@@ -251,7 +251,7 @@ Per dimostrare per assurdo «se $x$ è razionale e $y$ è irrazionale, $x+y$ è 
 ( ) $x+y$ sia irrazionale. | È la tesi: supporla è girare in tondo.
 @ $x+y$ is irrational. | It is the thesis: supposing it is going round in circles.
 :::
-::: domanda Che cosa vale un controesempio ¦ What a counterexample is worth
+::: domanda Valore di un controesempio ¦ Value of a counterexample
 Uno studente trova un numero per cui un'affermazione «per ogni $n$» fallisce. Il collega obietta che per tutti gli altri numeri provati funziona. Chi ha ragione?
 @ A student finds a number for which a "for every $n$" claim fails. A colleague objects that it works for all the other numbers tried. Who is right?
 (x) Lo studente: l'affermazione è falsa. | Un'eccezione smentisce un «per ogni».
@@ -261,7 +261,7 @@ Uno studente trova un numero per cui un'affermazione «per ogni $n$» fallisce. 
 ( ) Nessuno: serve una dimostrazione generale. | Per negare «per ogni» il caso singolo è già una dimostrazione.
 @ Neither: a general proof is needed. | To negate "for every" the single case is already a proof.
 :::
-::: domanda Il numero di Euclide ¦ Euclid's number
+::: domanda Prodotto di primi aumentato di uno ¦ Product of primes plus one
 Si moltiplicano i primi $k$ numeri primi e si aggiunge $1$. Il numero $N$ ottenuto:
 @ We multiply the first $k$ prime numbers and add $1$. The number $N$ obtained:
 ( ) È sempre primo. | $30031=59\cdot 509$ smentisce.

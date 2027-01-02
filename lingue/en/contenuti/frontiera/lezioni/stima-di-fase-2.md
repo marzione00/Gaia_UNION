@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Ten digits with ten qubits
+::: problema Binary digits of a phase
 With the [Hadamard test](unit:stima-di-fase-1) one more decimal digit costs a hundred times more runs. For ten binary digits tens of thousands would be needed, each with an uncertain answer. Can the phase be read as a number is read, all the digits together and only once?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the phase has four binary digits, read from the last to the first. The grey hand is the raw one, after the power of the gate; the coloured one is the same after removing the digits already known.
 
-::: previsione Why from the last
+::: previsione Order of reading of the digits
 Why do we start from the least important digit?
 ( ) Because it costs fewer gates than the others.
 ( ) Out of habit: the order is irrelevant.
@@ -79,7 +79,7 @@ $$2^{j-1}\varphi\;\to\;\parte{g}{0.c_jc_{j+1}\dots c_t}\;\xrightarrow{\ \text{kn
 
 **The cost of the powers.** In the law the gate acts $2^t-1$ times: each extra digit doubles the work. For an arbitrary gate this is unavoidable. In some cases, however, $U^{2^k}$ is obtained **without** repeating $U$. If $U$ multiplies by $a$ modulo $N$, then $U^{2^k}$ multiplies by $a^{2^k}$, a number that an ordinary computer finds with $k$ squarings. The cost of each power is the same, and the work grows as $t$ instead of $2^t$. This is why Shor's algorithm is fast.
 
-::: approfondimento A limit that comes from physics
+::: approfondimento Heisenberg limit
 With $M$ uses of the gate the phase is known with an error of about $\tfrac1M$. It is the best possible, because two gates whose phases differ by $\delta$, used $M$ times in any order, lead to states at most $2\pi M\delta$ apart. It is a case of the relation between time and energy: to tell two nearby energies apart a long time is needed. The repeated Hadamard test reaches $\tfrac1{\sqrt M}$; phase estimation reaches the limit.
 :::
 
@@ -91,7 +91,7 @@ With $M$ uses of the gate the phase is known with an error of about $\tfrac1M$. 
 
 ## Worked examples {#esempi}
 
-::: esempio Eleven sixteenths, round by round
+::: esempio Iterative reading of $\tfrac{11}{16}$
 $\varphi=\tfrac{11}{16}=0.1011_2$. Follow the four readings.
 
 **Eight gates.** $8\varphi=5+\tfrac12$: hand at $\tfrac12$, digit $1$.
@@ -103,7 +103,7 @@ $\varphi=\tfrac{11}{16}=0.1011_2$. Follow the four readings.
 **One gate.** $\varphi=\tfrac{11}{16}$. We remove $\tfrac04+\tfrac18+\tfrac1{16}=\tfrac3{16}$: $\tfrac12$ is left, digit $1$. The number is $0.1011_2$.
 :::
 
-::: esempio Recognising a gate
+::: esempio Discrimination between $S$ and $T$
 A box contains $S$ or $T$. How many control qubits are needed to tell which, with a single run?
 
 **The phases.** On the eigenstate $\ket1$: $\tfrac14=0.010_2$ and $\tfrac18=0.001_2$.
@@ -113,7 +113,7 @@ A box contains $S$ or $T$. How many control qubits are needed to tell which, wit
 **With less.** The last digit already tells the two cases apart: with $U^4$ the $S$ gives a whole turn, the $T$ half a turn. A single control and four uses.
 :::
 
-::: esempio The price of twelve digits
+::: esempio Number of gates for twelve digits
 You want twelve binary digits of a phase. How many gates $U$ are needed? How many would the repeated Hadamard test need, for the same error?
 
 **The estimation.** $2^{12}-1=4095$.
@@ -168,21 +168,21 @@ The variable `known` holds the value of the digits already read. At each round i
 
 ## Common mistakes {#errori}
 
-::: errore Assigning the powers to the wrong qubits
+::: errore Powers assigned to the wrong qubits
 The control of weight $2^k$ must command $U^{2^k}$. With the order reversed the inverse transform receives the hands swapped, and the reading is not even the number backwards.
 :::
 
-::: errore Using the direct transform at the end
+::: errore Direct transform in place of the inverse
 The controlled powers have already produced $\mathrm{QFT}\ket x$. The inverse is needed; with the direct one we read $2^t-x$, which is the phase $1-\varphi$.
 :::
 
-::: errore Counting the qubits and forgetting the gates
+::: errore Qubits counted without the gates
 Twenty digits ask for twenty controls, or a single one reused, and a million applications of $U$. The register is the cheap part.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the reading to the phase [base]
+::: esercizio Phase from a five-bit reading [base]
 With five controls we read $10100$. What is $\varphi$? How many times has the gate acted?
 >>> soluzione
 **The phase.** $\tfrac{20}{32}=\tfrac58=0.625$.
@@ -190,7 +190,7 @@ With five controls we read $10100$. What is $\varphi$? How many times has the ga
 **The gates.** $2^5-1=31$. The last two digits are zero: three controls were enough.
 :::
 
-::: esercizio The hands before the transform [base]
+::: esercizio State of the controls before the transform [base]
 For $\varphi=\tfrac38$ and $t=3$ write the three hands of the controls. Which state is it, before the inverse transform?
 >>> soluzione
 **The hands.** Control $0$: $\tfrac38$. Control $1$: $\tfrac34$. Control $2$: $\tfrac{12}8$, that is $\tfrac12$.
@@ -198,7 +198,7 @@ For $\varphi=\tfrac38$ and $t=3$ write the three hands of the controls. Which st
 **The state.** $\mathrm{QFT}\ket3$ on three qubits: we shall read $011$.
 :::
 
-::: esercizio A wrong digit [medio]
+::: esercizio Propagation of a wrong digit [medio]
 $\varphi=0.1011_2$, read one digit at a time. The first round errs, and gives $0$ instead of $1$. Which corrected hand does the second round see? With what probability does it read $1$?
 >>> soluzione
 **The hand.** The raw one is $\tfrac34$. Believing the digit to be null we leave it as it is, and $\tfrac34$ remains.
@@ -208,7 +208,7 @@ $\varphi=0.1011_2$, read one digit at a time. The first round errs, and gives $0
 **The reading.** An initial error propagates. In practice the first round is repeated several times, and the majority is taken.
 :::
 
-::: esercizio Free powers and expensive powers [medio]
+::: esercizio Cost of the powers of a gate [medio]
 For $20$ digits compare the number of gates in two cases: $U$ is a circuit of $1000$ gates with no shortcuts; $U$ is a multiplication modulo $N$, and every power $U^{2^k}$ costs $1000$ gates.
 >>> soluzione
 **Without shortcuts.** $(2^{20}-1)\cdot1000\approx1.05\cdot10^9$.
@@ -218,7 +218,7 @@ For $20$ digits compare the number of gates in two cases: $U$ is a circuit of $1
 **The reading.** Shor's enormous advantage lies here: being able to square a number before switching on the quantum machine.
 :::
 
-::: esercizio The limit of one over M [avanzato]
+::: esercizio Lower bound on the number of applications [avanzato]
 Two gates $U$ and $V$ have on $\ket u$ phases $\varphi$ and $\varphi+\delta$, and coincide elsewhere. Prove that a circuit that uses them $M$ times leads to states at most $2\pi M\delta$ apart. What follows for someone who wants to tell them apart?
 >>> soluzione
 **One use.** $U\ket\psi$ and $V\ket\psi$ differ only in the part along $\ket u$, multiplied by $e^{2\pi i\varphi}(1-e^{2\pi i\delta})$, which has modulus at most $2\pi\delta$.
@@ -230,21 +230,21 @@ Two gates $U$ and $V$ have on $\ket u$ phases $\varphi$ and $\varphi+\delta$, an
 
 ## Did you get it? {#domande}
 
-::: domanda What the inverse transform writes
+::: domanda Function of the inverse transform
 Before the inverse transform the phase is already in the register of the controls. Why do we apply it?
 ( ) To separate the controls from the target. | They are already separate, because $\ket u$ is an eigenstate.
 ( ) To amplify the phase. | The phase has already been multiplied by the powers.
 (x) So that the hands become readable digits. | It takes $\mathrm{QFT}\ket x$ to $\ket x$.
 :::
 
-::: domanda One more digit
+::: domanda Cost of one more control qubit
 You add a control qubit. What changes in the number of applications of $U$, without shortcuts?
 ( ) It increases by one. | The new control commands $2^t$ applications.
 (x) It doubles, roughly. | From $2^t-1$ to $2^{t+1}-1$.
 ( ) It stays the same, and the runs double. | There is a single run, and it becomes longer.
 :::
 
-::: domanda A single control
+::: domanda Reuse of a single control qubit
 When can a single control qubit be used in place of $t$?
 (x) When the machine can read a qubit halfway through the circuit and decide the next rotation. | The digits read replace the controls of the transform.
 ( ) When $U$ can be raised to a power for free. | It is a different matter, about the cost of the gates.

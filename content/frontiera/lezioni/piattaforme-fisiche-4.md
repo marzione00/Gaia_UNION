@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due comunicati
+::: problema Confronto fra due processori
 Il primo annuncia un processore con mille qubit. Il secondo ne ha novantotto, e insiste su un numero con molti nove: $99{,}921\%$. Devi eseguire un programma con cento qubit e mille porte. Quale macchina scegli, e che cosa manca nei due comunicati per decidere?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio un circuito a strati: in ognuno tutti i qubit fanno una porta da soli e poi una in coppia. La curva è la quota di esecuzioni che finiscono senza un solo guasto.
 
-::: previsione Mille porte
+::: previsione Frazione di esecuzioni senza errori
 Cento qubit, venti strati, porte fra due qubit che sbagliano una volta su mille, tutto il resto perfetto. Quante esecuzioni finiscono pulite?
 ( ) $99{,}9\%$
 ( ) $90\%$
@@ -100,7 +100,7 @@ La tabella invecchierà in fretta. Il modo di leggerla resta: larghezza, errore,
 
 **Un numero per tutto.** Il **volume quantistico** prova circuiti quadrati, $n$ qubit per $n$ strati di porte a caso, e cerca il più grande che riesca. Se riesce fino a $n$, il volume è $2^n$. È una prova onesta perché mette alla prova tutto insieme, e ha il limite di essere quadrata: tace su programmi stretti e lunghi, o larghi e corti.
 
-::: approfondimento Togliere il rumore dopo
+::: approfondimento Attenuazione degli errori
 Se le esecuzioni pulite sono poche, il risultato è comunque sepolto nella media. Si può provare a estrarlo: si ripete il circuito aumentando il rumore di proposito, per esempio sostituendo una porta con tre, e si prolunga la curva all'indietro fino al rumore zero. Si chiama **attenuazione** degli errori. Funziona su circuiti brevi, e ha un prezzo: se la quota pulita è $P$, le ripetizioni crescono come $\tfrac1{P^2}$. Con $P=15\%$ sono circa cinquanta volte tante, con $P=0{,}7\%$ ventimila. La correzione degli errori, che lavora **durante** il calcolo, serve a uscire da questa spirale.
 :::
 
@@ -114,7 +114,7 @@ Se le esecuzioni pulite sono poche, il risultato è comunque sepolto nella media
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quaranta qubit, venti strati
+::: esempio Scelta della macchina per un circuito
 Confronta le prime due macchine della tabella su un circuito con $40$ qubit e $20$ strati, con gli errori del laboratorio.
 
 **Le operazioni.** $800$ porte da soli, $400$ in coppia, $40$ letture.
@@ -126,7 +126,7 @@ Confronta le prime due macchine della tabella su un circuito con $40$ qubit e $2
 **E il tempo.** I circuiti fanno uno strato in un decimo di microsecondo, gli ioni in tempi migliaia di volte più lunghi. Anche ripetendo cinque volte tanto, i primi finiscono molto prima.
 :::
 
-::: esempio L'errore da due punti
+::: esempio Errore medio da due lunghezze
 In una prova con porte a caso si ritorna a $\ket0$ nel $93\%$ dei casi dopo $50$ porte e nel $78\%$ dopo $200$. Quanto sbaglia una porta? E la lettura?
 
 **Il ritmo.** Si toglie $\tfrac12$: $0{,}43$ e $0{,}28$. In $150$ porte il fattore è $0{,}651$, cioè $0{,}99714$ per porta.
@@ -136,7 +136,7 @@ In una prova con porte a caso si ritorna a $\ket0$ nel $93\%$ dei casi dopo $50$
 **La partenza.** $A=\tfrac{0{,}43}{0{,}99714^{50}}\approx0{,}496$: preparazione e lettura, insieme, sbagliano circa lo $0{,}4\%$.
 :::
 
-::: esempio Quanto è grande il quadrato
+::: esempio Volume quantistico
 La prova del volume quantistico si supera quando la quota pulita è almeno $48\%$. Ogni strato ha $\tfrac n2$ porte generiche, che valgono tre porte native ciascuna. Quale $n$ si raggiunge con un errore di $7{,}9\cdot10^{-4}$? E di $3{,}3\cdot10^{-3}$?
 
 **L'equazione.** $\tfrac32n^2\varepsilon=\ln\tfrac1{0{,}48}\approx0{,}73$.
@@ -200,21 +200,21 @@ Il rumore del programma ha una direzione, l'errore di lettura è cinque volte pi
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare i qubit
+::: errore Numero di qubit come unica misura
 «Mille qubit battono cento.» Dipende da quanti se ne possono usare nello stesso circuito prima che un errore sia quasi certo. Con porte all'un per cento, cento qubit reggono un solo strato.
 :::
 
-::: errore Confrontare fedeltà diverse
+::: errore Fedeltà non confrontabili
 Una fedeltà per porte su un qubit, una per porte su due, una per l'intero circuito, una **logica** cioè dopo la correzione: sono quattro cose diverse, e un titolo le chiama tutte «fedeltà».
 :::
 
-::: errore Fidarsi della media di porte isolate
+::: errore Errori misurati su porte isolate
 Una coppia che lavora da sola sbaglia meno che insieme a tutte le altre. I dati utili sono quelli misurati con tutte le porte accese nello stesso momento.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Cinquecento porte [base]
+::: esercizio Errori attesi in cinquecento porte [base]
 Un circuito ha $500$ porte con errore dello $0{,}2\%$. Quanti errori ti aspetti? Quante esecuzioni finiscono pulite?
 >>> soluzione
 **Gli errori attesi.** $500\cdot0{,}002=1$.
@@ -222,7 +222,7 @@ Un circuito ha $500$ porte con errore dello $0{,}2\%$. Quanti errori ti aspetti?
 **La quota.** $e^{-1}\approx37\%$.
 :::
 
-::: esercizio Cento letture [base]
+::: esercizio Lettura simultanea di cento qubit [base]
 Cento qubit si leggono con un errore dell'$1\%$ ciascuno. Quante volte le cento risposte sono tutte giuste? E con un errore dello $0{,}05\%$?
 >>> soluzione
 **L'un per cento.** $0{,}99^{100}\approx37\%$.
@@ -230,7 +230,7 @@ Cento qubit si leggono con un errore dell'$1\%$ ciascuno. Quante volte le cento 
 **Lo $0{,}05\%$.** $0{,}9995^{100}\approx95\%$.
 :::
 
-::: esercizio Il costo dei collegamenti [medio]
+::: esercizio Costo della connettività limitata [medio]
 Un circuito chiede $200$ porte fra coppie qualunque. La macchina A le fa direttamente con errore $0{,}2\%$. La macchina B ha errore $0{,}1\%$, e ogni porta richiede in media due scambi, tre porte ciascuno. Quale conviene?
 >>> soluzione
 **La prima.** $200\cdot0{,}002=0{,}4$ errori: $P\approx67\%$.
@@ -240,7 +240,7 @@ Un circuito chiede $200$ porte fra coppie qualunque. La macchina A le fa diretta
 **La lettura.** I collegamenti valgono quanto un errore sette volte più piccolo.
 :::
 
-::: esercizio Tre punti su una curva [medio]
+::: esercizio Stima del decadimento da tre punti [medio]
 Una prova dà ritorni $0{,}97$ per $m=1$, $0{,}83$ per $m=100$. Stima $r$. Quale ritorno prevedi per $m=300$?
 >>> soluzione
 **Il ritmo.** $\tfrac{0{,}33}{0{,}47}\approx0{,}702$ in $99$ porte: $0{,}99643$ per porta, $r\approx1{,}8\cdot10^{-3}$.
@@ -248,7 +248,7 @@ Una prova dà ritorni $0{,}97$ per $m=1$, $0{,}83$ per $m=100$. Stima $r$. Quale
 **La previsione.** $0{,}5+0{,}33\cdot0{,}99643^{200}\approx0{,}5+0{,}33\cdot0{,}489\approx0{,}66$.
 :::
 
-::: esercizio Il prezzo dell'attenuazione [avanzato]
+::: esercizio Costo statistico della mitigazione [avanzato]
 Una media vera $\mu$, fra $-1$ e $1$, arriva ridotta a $P\mu$, perché le esecuzioni guaste danno in media zero. Si divide il risultato per $P$. Dimostra che per la stessa precisione servono $\tfrac1{P^2}$ ripetizioni in più, e trova come crescono con il numero di porte.
 >>> soluzione
 **L'errore della media.** Con $N$ esecuzioni che valgono $\pm1$ la media ha una deviazione al più $\tfrac1{\sqrt N}$, [come per ogni conteggio](unit:programmazione-in-qiskit-e-q-3).
@@ -260,21 +260,21 @@ Una media vera $\mu$, fra $-1$ e $1$, arriva ridotta a $P\mu$, perché le esecuz
 
 ## Hai capito? {#domande}
 
-::: domanda Nove su nove
+::: domanda Effetto di una fedeltà più alta
 Una macchina passa da una fedeltà di $99{,}5\%$ a una di $99{,}95\%$. Quanto possono allungarsi i programmi?
 (x) Di dieci volte. | L'errore scende da $0{,}5\%$ a $0{,}05\%$, e le porte possibili sono circa il suo inverso.
 ( ) Del doppio, circa. | Raddoppierebbero con un errore dimezzato.
 ( ) Dello $0{,}45\%$, la differenza fra i due numeri. | Conta quanto manca a cento, che si è ridotto di dieci volte.
 :::
 
-::: domanda Perché porte a caso
+::: domanda Motivazione delle sequenze casuali
 Perché si misura l'errore con lunghe serie di porte estratte a caso, invece che con una porta sola?
 (x) Per far emergere l'errore della porta da quello di lettura, e mediare su tutte le direzioni. | Il primo si accumula con $m$, il secondo compare una volta.
 ( ) Per scaldare il chip fino alla temperatura di lavoro. | La temperatura è regolata altrove.
 ( ) Per provare la macchina con programmi utili. | I percorsi tornano al punto di partenza: non calcolano nulla.
 :::
 
-::: domanda La voce peggiore
+::: domanda Contributo dominante all'errore
 Su un circuito gli errori attesi sono $0{,}3$ per le porte singole, $1{,}3$ per quelle in coppia, $0{,}3$ per le letture. Hai fondi per dimezzarne uno. Quale?
 ( ) Le letture, perché vengono alla fine. | L'ordine è indifferente: conta la somma.
 (x) Le porte in coppia. | Si passa da $1{,}9$ a $1{,}25$ errori, e la quota pulita quasi raddoppia.

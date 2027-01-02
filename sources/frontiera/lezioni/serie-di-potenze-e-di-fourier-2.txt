@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un guasto invisibile ¦ An invisible breakdown
+::: problema Singolarità complesse e raggio di convergenza ¦ Complex singularities and radius of convergence
 La funzione $\tfrac1{1+x^2}$ è liscia e tranquilla su tutta la retta. Eppure la sua serie, $1-x^2+x^4-x^6+\dots$, smette di funzionare esattamente a $x=1$ e a $x=-1$. Nella lezione precedente il raggio arrivava fino al primo guasto della funzione. Dov'è il guasto, se il grafico non ne mostra alcuno?
 @ The function $\tfrac1{1+x^2}$ is smooth and calm on the whole line. And yet its series, $1-x^2+x^4-x^6+\dots$, stops working exactly at $x=1$ and at $x=-1$. In the previous lesson the radius reached up to the first breakdown of the function. Where is the breakdown, if the graph shows none?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ Ice at the limit either gives way or holds. On the border circle the same series can converge at one point and diverge at the opposite one.
 
 # esperimento
-::: previsione Sul confine ¦ On the border
+::: previsione Comportamento agli estremi dell'intervallo ¦ Behaviour at the endpoints of the interval
 $\sum\tfrac{x^n}n$ ha raggio $1$. Che cosa succede in $x=1$ e in $x=-1$?
 @ $\sum\tfrac{x^n}n$ has radius $1$. What happens at $x=1$ and at $x=-1$?
 ( ) converge in entrambi
@@ -93,7 +93,7 @@ La convergenza punto per punto lascia a ogni $x$ il suo tempo; quella uniforme p
 @ Pointwise convergence leaves every $x$ its own time; uniform convergence demands a common time. $x^n$ on $[0,1)$ tends to zero at every point, and the largest error stays $1$ for every $n$, because there is always a point close enough to $1$ that is late. The limit of continuous functions converging uniformly is continuous, and the integral of the limit is the limit of the integrals. A power series converges uniformly on every disc **smaller** than its own: this is why it can be differentiated and integrated term by term.
 Una funzione uguale alla somma della sua serie attorno a ogni punto si dice **analitica**. Lo sono i polinomi, l'esponenziale, il seno, i quozienti dove il denominatore è diverso da zero. Avere tutte le derivate è una condizione più debole, come mostra l'approfondimento.
 @ A function equal to the sum of its series around every point is called **analytic**. Polynomials, the exponential, the sine, quotients where the denominator is different from zero are analytic. Having all the derivatives is a weaker condition, as the box below shows.
-::: approfondimento Una funzione che inganna Taylor ¦ A function that deceives Taylor
+::: approfondimento Funzione liscia con serie di Taylor nulla ¦ Smooth function with zero Taylor series
 Sia $f(x)=e^{-1/x^2}$ per $x\neq0$ e $f(0)=0$. Vicino a zero è così piatta che tutte le sue derivate in $0$ valgono zero. La sua serie di Taylor è quindi $0+0+0+\dots$, che converge ovunque, e converge alla funzione sbagliata: $f$ è positiva in ogni punto diverso dall'origine. Cauchy la presentò nel 1823 contro l'idea, diffusa da Lagrange, che le derivate in un punto contenessero tutta la funzione. Nel piano complesso il mistero si chiarisce: mettendo $x=iy$ si ha $e^{1/y^2}$, che vicino a zero esplode. L'origine, che sulla retta sembra il punto più tranquillo, è un guasto gravissimo. Funzioni di questo tipo sono preziose per costruire raccordi perfettamente lisci fra due curve, per esempio nella grafica e nella teoria dei segnali.
 @ Let $f(x)=e^{-1/x^2}$ for $x\neq0$ and $f(0)=0$. Near zero it is so flat that all its derivatives at $0$ are zero. Its Taylor series is therefore $0+0+0+\dots$, which converges everywhere, and converges to the wrong function: $f$ is positive at every point different from the origin. Cauchy presented it in 1823 against the idea, spread by Lagrange, that the derivatives at a point contained the whole function. In the complex plane the mystery is cleared up: putting $x=iy$ we have $e^{1/y^2}$, which near zero blows up. The origin, which on the line looks like the calmest point, is a very serious breakdown. Functions of this kind are precious for building perfectly smooth joins between two curves, for example in graphics and in signal theory.
 :::
@@ -108,7 +108,7 @@ La serie geometrica $\sum Mq^n$ converge, e per confronto converge assolutamente
 @ **The ratio formula.** The ratio between two consecutive terms is $\left|\tfrac{a_{n+1}}{a_n}\right||x|$, which tends to $\tfrac{|x|}R$. By the ratio test the series converges if this limit is less than $1$, diverges if it is greater. $\square$
 
 # esempi
-::: esempio Quattro raggi ¦ Four radii
+::: esempio Calcolo di quattro raggi ¦ Computation of four radii
 Trovare $R$ per $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\sum\tfrac{x^{2n}}{9^n}$.
 @ Find $R$ for $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, $\sum\tfrac{x^{2n}}{9^n}$.
 **Il primo.** $\tfrac{a_n}{a_{n+1}}=\tfrac n{2^n}\cdot\tfrac{2^{n+1}}{n+1}=\tfrac{2n}{n+1}\to2$.
@@ -118,7 +118,7 @@ Trovare $R$ per $\sum\tfrac{n}{2^n}x^n$, $\sum\tfrac{x^n}{n!}$, $\sum n!\,x^n$, 
 **Il quarto.** Mancano le potenze dispari, e la formula del rapporto non si applica così com'è. Si pone $u=\tfrac{x^2}9$: la geometrica in $u$ converge per $|u|<1$, cioè $|x|<3$.
 @ **The fourth.** The odd powers are missing, and the ratio formula does not apply as it stands. We set $u=\tfrac{x^2}9$: the geometric series in $u$ converges for $|u|<1$, that is $|x|<3$.
 :::
-::: esempio Il raggio senza i coefficienti ¦ The radius without the coefficients
+::: esempio Raggio dalla distanza delle singolarità ¦ Radius from the distance of the singularities
 Quanto vale il raggio della serie di $f(x)=\tfrac1{x^2-2x+5}$ con centro in $0$? E in $1$?
 @ What is the radius of the series of $f(x)=\tfrac1{x^2-2x+5}$ with centre at $0$? And at $1$?
 **I guasti.** $x^2-2x+5=0$ per $x=1\pm2i$.
@@ -157,21 +157,21 @@ I coefficienti sono frazioni ricavate con somme e prodotti, senza traccia di ang
 @ The coefficients are fractions obtained with sums and products, with no trace of angles. The radius they hide is $\tfrac\pi2$, the point where the tangent blows up.
 
 # errori
-::: errore Fidarsi del grafico reale ¦ Trusting the real graph
+::: errore Raggio dedotto dal grafico reale ¦ Radius inferred from the real graph
 Una funzione liscia su tutta la retta può avere raggio finito. I guasti si cercano nel piano complesso: zeri del denominatore, argomenti proibiti di logaritmi e radici.
 @ A function smooth on the whole line can have a finite radius. The breakdowns are looked for in the complex plane: zeros of the denominator, forbidden arguments of logarithms and roots.
 :::
-::: errore Includere il bordo senza controllare ¦ Including the border without checking
+::: errore Estremi inclusi senza verifica ¦ Endpoints included without checking
 $R=1$ dà l'intervallo aperto $(-1,1)$. I due estremi si esaminano a mano, sostituendo e usando i criteri delle serie numeriche.
 @ $R=1$ gives the open interval $(-1,1)$. The two ends are examined by hand, substituting and using the tests for numerical series.
 :::
-::: errore Scambiare limite e integrale senza garanzia ¦ Swapping limit and integral without a guarantee
+::: errore Scambio illecito fra limite e integrale ¦ Illegitimate exchange of limit and integral
 Le funzioni $f_n(x)=n\,x^{n-1}$ su $[0,1)$ tendono a zero in ogni punto, e $\int_0^1f_n\,dx=1$ per ogni $n$. La massa scappa verso $1$: la convergenza lì è priva di uniformità, e lo scambio fallisce.
 @ The functions $f_n(x)=n\,x^{n-1}$ on $[0,1)$ tend to zero at every point, and $\int_0^1f_n\,dx=1$ for every $n$. The mass escapes towards $1$: convergence there lacks uniformity, and the swap fails.
 :::
 
 # esercizi
-::: esercizio Raggi con il rapporto ¦ Radii with the ratio [base]
+::: esercizio Criterio del rapporto per il raggio ¦ Ratio test for the radius [base]
 Trova il raggio di $\sum\tfrac{x^n}{n\,3^n}$ e di $\sum\tfrac{(2n)!}{(n!)^2}x^n$.
 @ Find the radius of $\sum\tfrac{x^n}{n\,3^n}$ and of $\sum\tfrac{(2n)!}{(n!)^2}x^n$.
 >>> soluzione
@@ -181,7 +181,7 @@ Trova il raggio di $\sum\tfrac{x^n}{n\,3^n}$ e di $\sum\tfrac{(2n)!}{(n!)^2}x^n$
 **La seconda.** $\tfrac{a_{n+1}}{a_n}=\tfrac{(2n+2)(2n+1)}{(n+1)^2}\to4$, quindi $R=\tfrac14$.
 @ **The second.** $\tfrac{a_{n+1}}{a_n}=\tfrac{(2n+2)(2n+1)}{(n+1)^2}\to4$, hence $R=\tfrac14$.
 :::
-::: esercizio Gli estremi dell'intervallo ¦ The ends of the interval [base]
+::: esercizio Insieme di convergenza completo ¦ Complete convergence set [base]
 Trova tutti gli $x$ reali per cui converge $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$.
 @ Find all the real $x$ for which $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$ converges.
 >>> soluzione
@@ -194,7 +194,7 @@ Trova tutti gli $x$ reali per cui converge $\sum_{n\ge1}\tfrac{(x-2)^n}{n\,5^n}$
 **L'insieme.** $-3\le x<7$.
 @ **The set.** $-3\le x<7$.
 :::
-::: esercizio Cercare il guasto ¦ Looking for the breakdown [medio]
+::: esercizio Singolarità e raggio senza coefficienti ¦ Singularities and radius without coefficients [medio]
 Senza calcolare coefficienti, trova il raggio con centro $0$ di $\tfrac{\cos x}{x^2+x-6}$ e di $\tfrac x{e^x-1}$.
 @ Without calculating coefficients, find the radius with centre $0$ of $\tfrac{\cos x}{x^2+x-6}$ and of $\tfrac x{e^x-1}$.
 >>> soluzione
@@ -204,7 +204,7 @@ Senza calcolare coefficienti, trova il raggio con centro $0$ di $\tfrac{\cos x}{
 **La seconda.** $e^x=1$ per $x=2\pi ik$. In $0$ il rapporto tende a $1$ e il guasto è apparente. I successivi sono $\pm2\pi i$: $R=2\pi$.
 @ **The second.** $e^x=1$ for $x=2\pi ik$. At $0$ the ratio tends to $1$ and the breakdown is only apparent. The next ones are $\pm2\pi i$: $R=2\pi$.
 :::
-::: esercizio Uniforme sì, uniforme no ¦ Uniform or otherwise [medio]
+::: esercizio Convergenza uniforme di $x^n$ ¦ Uniform convergence of $x^n$ [medio]
 Mostra che $x^n$ converge uniformemente a zero su $[0,0{,}9]$, e trova quanti passi servono per stare sotto $0{,}001$ su tutto l'intervallo. Che cosa cambia su $[0,1)$?
 @ Show that $x^n$ converges uniformly to zero on $[0,0.9]$, and find how many steps are needed to be below $0.001$ on the whole interval. What changes on $[0,1)$?
 >>> soluzione
@@ -217,7 +217,7 @@ Mostra che $x^n$ converge uniformemente a zero su $[0,0{,}9]$, e trova quanti pa
 **Su $[0,1)$.** Per ogni $n$ si trova $x$ con $x^n>0{,}5$, per esempio $x=0{,}6^{1/n}$. Un numero di passi comune manca.
 @ **On $[0,1)$.** For every $n$ we find $x$ with $x^n>0.5$, for example $x=0.6^{1/n}$. A common number of steps is missing.
 :::
-::: esercizio Una serie risolve un'equazione ¦ A series solves an equation [avanzato]
+::: esercizio Soluzione per serie di un'equazione differenziale ¦ Series solution of a differential equation [avanzato]
 Cerca una serie di potenze $y=\sum a_nx^n$ con $y'=x\,y$ e $y(0)=1$. Trova coefficienti, raggio e somma.
 @ Look for a power series $y=\sum a_nx^n$ with $y'=x\,y$ and $y(0)=1$. Find coefficients, radius and sum.
 >>> soluzione
@@ -232,7 +232,7 @@ Cerca una serie di potenze $y=\sum a_nx^n$ con $y'=x\,y$ e $y(0)=1$. Trova coeff
 :::
 
 # domande
-::: domanda Il centro migliore ¦ The best centre
+::: domanda Scelta del centro dello sviluppo ¦ Choice of the centre of expansion
 Per $\tfrac1{1+x^2}$ quale centro reale dà il raggio più grande?
 @ For $\tfrac1{1+x^2}$ which real centre gives the largest radius?
 ( ) $c=0$, il punto più regolare. | Da $0$ i guasti $\pm i$ distano $1$, il minimo possibile sulla retta.
@@ -242,7 +242,7 @@ Per $\tfrac1{1+x^2}$ quale centro reale dà il raggio più grande?
 (x) Più il centro è lontano da $0$, più il raggio cresce. | $\sqrt{1+c^2}$ aumenta senza limite.
 @ The farther the centre is from $0$, the larger the radius. | $\sqrt{1+c^2}$ increases without limit.
 :::
-::: domanda Dal rapporto al raggio ¦ From the ratio to the radius
+::: domanda Raggio dal limite del rapporto ¦ Radius from the limit of the ratio
 In una serie $\tfrac{a_{n+1}}{a_n}\to-4$. Il raggio è:
 @ In a series $\tfrac{a_{n+1}}{a_n}\to-4$. The radius is:
 ( ) $4$ | È il ritmo di crescita dei coefficienti; il raggio è il suo inverso.
@@ -252,7 +252,7 @@ In una serie $\tfrac{a_{n+1}}{a_n}\to-4$. Il raggio è:
 ( ) La serie diverge sempre, perché il rapporto è negativo. | Il segno indica soltanto che i coefficienti si alternano.
 @ The series always diverges, because the ratio is negative. | The sign only indicates that the coefficients alternate.
 :::
-::: domanda Punto per punto o insieme ¦ Point by point or together
+::: domanda Convergenza puntuale e uniforme ¦ Pointwise and uniform convergence
 Una successione di funzioni continue converge in ogni punto a una funzione con un salto. Si può concludere che:
 @ A sequence of continuous functions converges at every point to a function with a jump. We can conclude that:
 (x) La convergenza è priva di uniformità. | Un limite uniforme di funzioni continue sarebbe continuo.

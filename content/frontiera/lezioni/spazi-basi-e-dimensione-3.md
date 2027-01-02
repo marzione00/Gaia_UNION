@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dodici sensori, quante informazioni
+::: problema Informazione indipendente di dodici sensori
 In una serra dodici sensori registrano ogni ora temperature e umidità. Dopo qualche giorno si sospetta che alcuni siano superflui, perché i loro valori si ricavano da quelli degli altri. Quanti sensori portano informazione nuova? Quali si possono togliere? E come si ricostruiscono i valori di quelli tolti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove leggere la base
+::: previsione Base dello spazio delle colonne
 Una matrice $A$ ha forma ridotta $\begin{pmatrix}1&2&0&3\\0&0&1&-1\\0&0&0&0\end{pmatrix}$. Quale gruppo è una base dello spazio generato dalle colonne di $A$?
 ( ) $(1,0,0)$ e $(0,1,0)$, le colonne con i pivot nella forma ridotta.
 (x) La prima e la terza colonna di $A$.
@@ -86,7 +86,7 @@ $$\parte{x}{\vect{x}}=\parte{P}{P}\,\parte{y}{\vect{y}},\qquad \parte{y}{\vect{y
 
 Il verso è il punto in cui ci si confonde più spesso. La matrice $P$ contiene i vettori nuovi, e trasforma però le coordinate nuove in quelle consuete. Per scrivere un vettore noto nella base nuova serve $P^{-1}$, cioè un sistema da risolvere.
 
-::: approfondimento Passare direttamente da una base a un'altra
+::: approfondimento Cambiamento diretto fra due basi
 Se $P$ ha in colonna una base $\mathcal B$ e $Q$ una base $\mathcal C$, lo stesso vettore si scrive $\vect{x}=P\vect{y}=Q\vect{z}$. Quindi $\vect{z}=Q^{-1}P\,\vect{y}$: la matrice $Q^{-1}P$ traduce le coordinate da $\mathcal B$ a $\mathcal C$ passando per quelle consuete. Un programma di grafica compie questa traduzione per ogni oggetto e per ogni fotogramma: dalle coordinate dell'oggetto a quelle della scena, e da queste a quelle della telecamera.
 :::
 
@@ -100,7 +100,7 @@ In $E$ le colonne con i pivot sono $\vect{e}_1,\dots,\vect{e}_r$, indipendenti, 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre basi da una sola riduzione
+::: esempio Basi dei tre sottospazi di una matrice
 Trovare una base dei tre sottospazi per $A=\begin{pmatrix}1&2&1&2\\2&4&3&3\\1&2&2&1\end{pmatrix}$.
 
 **La forma ridotta.** $E=\begin{pmatrix}1&2&0&3\\0&0&1&-1\\0&0&0&0\end{pmatrix}$, con pivot nelle colonne $1$ e $3$.
@@ -112,7 +112,7 @@ Trovare una base dei tre sottospazi per $A=\begin{pmatrix}1&2&1&2\\2&4&3&3\\1&2&
 **Il conto.** $2+2=4$: rango e dimensione del nucleo ricompongono il numero delle colonne.
 :::
 
-::: esempio Coordinate ruotate
+::: esempio Coordinate in un sistema ruotato
 Una fotografia aerea è ruotata rispetto alla mappa. Le direzioni della foto, lette sulla mappa, sono $\vect{b}_1=(3,1)$ e $\vect{b}_2=(-1,3)$. Un pozzo sta sulla mappa in $(7,9)$: dove cercarlo nella foto?
 
 **La matrice.** $P=\begin{pmatrix}3&-1\\1&3\end{pmatrix}$, con determinante $10$ e $P^{-1}=\tfrac1{10}\begin{pmatrix}3&1\\-1&3\end{pmatrix}$.
@@ -122,7 +122,7 @@ Una fotografia aerea è ruotata rispetto alla mappa. Le direzioni della foto, le
 **Il controllo.** $3(3,1)+2(-1,3)=(7,9)$.
 :::
 
-::: esempio Completare una base
+::: esempio Completamento a una base
 Trovare una base di $\mathbb{R}^3$ che contenga $(1,2,3)$ e $(2,4,7)$.
 
 **Il metodo.** Si affiancano ai due vettori quelli della base consueta e si riduce: $\begin{pmatrix}1&2&1&0&0\\2&4&0&1&0\\3&7&0&0&1\end{pmatrix}$.
@@ -132,7 +132,7 @@ Trovare una base di $\mathbb{R}^3$ che contenga $(1,2,3)$ e $(2,4,7)$.
 **La base.** $(1,2,3)$, $(2,4,7)$, $(1,0,0)$. I vettori dati stanno per primi, e così il procedimento li conserva.
 :::
 
-::: esempio Dai generatori alle equazioni
+::: esempio Equazioni cartesiane di un piano
 Il piano generato da $(1,2,1)$ e $(1,3,2)$ si può descrivere con un'equazione? Quando un vettore $(x,y,z)$ gli appartiene?
 
 **La domanda come sistema.** Si affianca un termine noto generico: $\left(\begin{array}{rr|r}1&1&x\\2&3&y\\1&2&z\end{array}\right)$.
@@ -180,21 +180,21 @@ indispensabili: [1, 2]
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere le colonne della matrice ridotta
+::: errore Colonne della matrice ridotta
 Per lo spazio colonna servono le colonne di $A$. Per lo spazio riga vanno bene le righe di $E$. Le operazioni sulle righe conservano lo spazio riga e cambiano lo spazio colonna.
 :::
 
-::: errore Moltiplicare per $P$ quando serve $P^{-1}$
+::: errore Matrice di passaggio nel verso sbagliato
 Per controllare il verso basta un vettore della base: $\vect{b}_1$ deve avere nuove coordinate $(1,0,\dots,0)$. Infatti $P(1,0,\dots,0)=\vect{b}_1$, quindi $P$ va dalle nuove alle consuete.
 :::
 
-::: errore Fidarsi degli zeri esatti con dati misurati
+::: errore Zeri esatti con dati misurati
 Le letture vere contengono errori, e una colonna quasi dipendente risulta indipendente per pochi millesimi. Con dati reali si chiede quante colonne contano davvero, e lo strumento adatto è la decomposizione ai valori singolari.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Base del nucleo [base]
+::: esercizio Base di un nucleo [base]
 Trova una base del nucleo di $\begin{pmatrix}1&3&-2\\2&6&-4\end{pmatrix}$.
 >>> soluzione
 **La riduzione.** La seconda riga è il doppio della prima: resta $x+3y-2z=0$.
@@ -204,7 +204,7 @@ Trova una base del nucleo di $\begin{pmatrix}1&3&-2\\2&6&-4\end{pmatrix}$.
 **La base.** $(-3,1,0)$ e $(2,0,1)$: il nucleo è un piano.
 :::
 
-::: esercizio Nuove coordinate [base]
+::: esercizio Coordinate in una base non canonica [base]
 Trova le coordinate di $(5,1)$ nella base $\vect{b}_1=(1,1)$, $\vect{b}_2=(1,-1)$.
 >>> soluzione
 **Il sistema.** $y_1+y_2=5$ e $y_1-y_2=1$.
@@ -212,7 +212,7 @@ Trova le coordinate di $(5,1)$ nella base $\vect{b}_1=(1,1)$, $\vect{b}_2=(1,-1)
 **La soluzione.** $y_1=3$, $y_2=2$. Infatti $3(1,1)+2(1,-1)=(5,1)$.
 :::
 
-::: esercizio Lo stesso spazio [medio]
+::: esercizio Uguaglianza di due spazi generati [medio]
 I vettori $(1,1,2),(1,2,3)$ e i vettori $(2,3,5),(0,1,1)$ generano lo stesso piano?
 >>> soluzione
 **L'idea.** Due gruppi generano lo stesso spazio quando, messi in riga, hanno la stessa forma ridotta.
@@ -224,7 +224,7 @@ I vettori $(1,1,2),(1,2,3)$ e i vettori $(2,3,5),(0,1,1)$ generano lo stesso pia
 **La risposta.** Sì: è il piano $z=x+y$.
 :::
 
-::: esercizio Da una base a un'altra [medio]
+::: esercizio Passaggio fra due basi non canoniche [medio]
 Nella base $\mathcal B=\{(1,1),(1,-1)\}$ un vettore ha coordinate $(2,3)$. Trova le sue coordinate nella base $\mathcal C=\{(1,0),(1,1)\}$.
 >>> soluzione
 **Alle coordinate consuete.** $2(1,1)+3(1,-1)=(5,-1)$.
@@ -234,7 +234,7 @@ Nella base $\mathcal B=\{(1,1),(1,-1)\}$ un vettore ha coordinate $(2,3)$. Trova
 **Il controllo.** $6(1,0)-(1,1)=(5,-1)$. Le coordinate cercate sono $(6,-1)$.
 :::
 
-::: esercizio Rango di un prodotto [avanzato]
+::: esercizio Disuguaglianze sul rango di un prodotto [avanzato]
 Dimostra che $\operatorname{rg}(BA)\le\operatorname{rg}A$ e $\operatorname{rg}(BA)\le\operatorname{rg}B$. Spiega che cosa significa per una catena di trasmissione.
 >>> soluzione
 **Con $B$.** Ogni colonna di $BA$ è $B$ applicata a una colonna di $A$, quindi è una combinazione delle colonne di $B$. Allora $\operatorname{Col}(BA)$ sta dentro $\operatorname{Col}B$, e la dimensione è minore o uguale.
@@ -246,21 +246,21 @@ Dimostra che $\operatorname{rg}(BA)\le\operatorname{rg}A$ e $\operatorname{rg}(B
 
 ## Hai capito? {#domande}
 
-::: domanda Dimensioni legate
+::: domanda Dimensioni dei sottospazi dal rango
 Una matrice $5\times 8$ ha rango $3$. Che dimensioni hanno nucleo e spazio colonna?
 ( ) Nucleo $2$, spazio colonna $3$. | Il conto $5-3$ usa le righe; le incognite libere sono le colonne senza pivot.
 (x) Nucleo $5$, spazio colonna $3$. | $8-3=5$ incognite libere, e tre colonne con il pivot.
 ( ) Nucleo $5$, spazio colonna $5$. | Lo spazio colonna sta in $\mathbb{R}^5$, e la sua dimensione è il rango, $3$.
 :::
 
-::: domanda Che cosa cambia riducendo
+::: domanda Invarianti della riduzione a gradini
 Dopo una riduzione a gradini, quale oggetto può essere diverso da quello di partenza?
 ( ) Il nucleo. | Le operazioni conservano le soluzioni di $A\vect{x}=\vect{0}$.
 ( ) Lo spazio riga. | Le nuove righe sono combinazioni delle vecchie, e viceversa.
 (x) Lo spazio colonna. | Con $A=\begin{pmatrix}1\\1\end{pmatrix}$ si passa dalla retta di $(1,1)$ a quella di $(1,0)$.
 :::
 
-::: domanda La colonna di $P$
+::: domanda Significato delle colonne di $P$
 La matrice $P$ porta dalle coordinate nella base $\mathcal B$ a quelle consuete. Che cosa contiene la sua seconda colonna?
 (x) Il vettore $\vect{b}_2$, scritto nelle coordinate consuete. | $P(0,1,0,\dots,0)=\vect{b}_2$.
 ( ) Il vettore $\vect{e}_2$, scritto nella base $\mathcal B$. | Questa è la seconda colonna di $P^{-1}$.

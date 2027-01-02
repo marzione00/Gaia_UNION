@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Contachilometri e tachimetro
+::: problema Relazione fra distanza e velocità
 Sul cruscotto ci sono due strumenti. Uno segna la strada fatta, l'altro la velocità. Chi vede soltanto il tachimetro può ricostruire i chilometri? E chi vede soltanto il contachilometri può ricostruire la velocità? Le due domande sembrano di natura diversa: una chiede una somma infinita, l'altra il limite di un rapporto.
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il massimo dell'area
+::: previsione Massimo della funzione integrale
 $A(x)$ è l'area con segno di una curva $f$ da $0$ fino a $x$. La curva parte positiva, attraversa l'asse in $x=2$ e poi resta negativa. Dove $A(x)$ è massima?
 ( ) dove $f$ è massima
 (x) in $x=2$, dove $f$ si annulla
@@ -82,7 +82,7 @@ Il teorema si legge in due versi.
 
 La seconda riga è la legge di ogni bilancio: la variazione di una popolazione, di una carica elettrica, di un conto è l'integrale del suo ritmo di crescita. Quando il bordo superiore è una funzione $g(x)$, la regola della catena dà $\tfrac d{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))\,g'(x)$.
 
-::: approfondimento Una lite durata una generazione
+::: approfondimento Barrow, Newton e Leibniz
 Isaac Barrow, maestro di Newton a Cambridge, pubblicò nel 1670 un teorema geometrico che lega tangenti e aree: per noi è il teorema fondamentale, per lui era una curiosità fra molte. Newton ne fece un metodo attorno al 1666 e lo mostrò a pochi. Leibniz arrivò alle stesse idee per conto suo nel 1675, con i simboli $\int$ e $dx$ che usiamo ancora, e pubblicò per primo, nel 1684. Seguì una contesa aspra: nel 1712 la Royal Society, presieduta da Newton, diede ragione a Newton con un rapporto scritto in larga parte da Newton stesso. I matematici inglesi rimasero fedeli per un secolo alla notazione del loro campione, più scomoda, e si isolarono dagli sviluppi del continente. Oggi si riconosce che le due scoperte furono indipendenti.
 :::
 
@@ -96,7 +96,7 @@ Isaac Barrow, maestro di Newton a Cambridge, pubblicò nel 1670 un teorema geome
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre aree in tre righe
+::: esempio Integrali definiti elementari
 Calcolare $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 
 **La parabola.** $\left[\tfrac{x^3}3\right]_0^1=\tfrac13$, il numero di Archimede.
@@ -106,7 +106,7 @@ Calcolare $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 **L'iperbole.** $\big[\ln x\big]_1^e=1$. Il numero $e$ si può definire così: il punto in cui l'area sotto $\tfrac1x$, partendo da $1$, raggiunge l'unità.
 :::
 
-::: esempio Il lavoro di una molla e di un gas
+::: esempio Lavoro di una molla e di un gas
 Una molla con costante $200$ N/m viene allungata di $5$ cm. Una mole di gas a $300$ K raddoppia di volume a temperatura costante. Quanto valgono i due lavori?
 
 **La molla.** La forza è $kx$ e cresce lungo il tragitto: $L=\int_0^{0{,}05}200\,x\,dx=\left[100x^2\right]_0^{0{,}05}=0{,}25$ J.
@@ -116,7 +116,7 @@ Una molla con costante $200$ N/m viene allungata di $5$ cm. Una mole di gas a $3
 **Il confronto.** In entrambi i casi «forza per spostamento» è l'altezza per la base di una striscia, e la primitiva fa la somma.
 :::
 
-::: esempio Lo spazio di frenata
+::: esempio Spazio di frenata
 Un'auto a $25$ m/s frena perdendo $5$ m/s ogni secondo. In quanto spazio si ferma?
 
 **La velocità.** $v(t)=25-5t$, nulla dopo $5$ s.
@@ -151,21 +151,21 @@ La seconda e la terza colonna coincidono, e così la quarta e la quinta: accumul
 
 ## Gli errori tipici {#errori}
 
-::: errore Saltare un punto in cui la funzione esplode
+::: errore Formula applicata oltre una singolarità
 $\int_{-1}^1\tfrac{dx}{x^2}$ con la formula darebbe $\left[-\tfrac1x\right]_{-1}^1=-2$, un numero negativo per una funzione positiva. In $0$ la funzione è illimitata e il teorema tace. Prima di applicarlo si controlla la continuità su tutto l'intervallo, estremi compresi; l'ultima lezione della stazione tratta i casi in cui manca.
 :::
 
-::: errore Usare la stessa lettera per bordo e variabile
+::: errore Variabile di integrazione ed estremo
 In $\int_0^xf(x)\,dx$ la stessa $x$ è insieme ferma e in movimento. Si scrive $\int_0^xf(t)\,dt$.
 :::
 
-::: errore Dimenticare la costante quando conta
+::: errore Omissione della costante di integrazione
 Da $v(t)=9{,}8\,t$ segue $s(t)=4{,}9\,t^2+C$. Se la caduta comincia a $20$ m di quota, $C$ e il verso dell'asse decidono la risposta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Primitive a vista [base]
+::: esercizio Integrali di potenze [base]
 Calcola $\int_1^4\sqrt x\,dx$ e $\int_0^2(3x^2-4x+1)\,dx$.
 >>> soluzione
 **La radice.** $\left[\tfrac23x^{3/2}\right]_1^4=\tfrac23(8-1)=\tfrac{14}3$.
@@ -173,7 +173,7 @@ Calcola $\int_1^4\sqrt x\,dx$ e $\int_0^2(3x^2-4x+1)\,dx$.
 **Il polinomio.** $\big[x^3-2x^2+x\big]_0^2=8-8+2=2$.
 :::
 
-::: esercizio Il valore medio della corrente [base]
+::: esercizio Valore medio di una corrente alternata [base]
 Una corrente vale $i(t)=I\sin t$. Trova la sua media su mezzo periodo, da $0$ a $\pi$, e su un periodo intero.
 >>> soluzione
 **Mezzo periodo.** $\tfrac1\pi\int_0^\pi I\sin t\,dt=\tfrac{2I}\pi\approx0{,}637\,I$.
@@ -181,7 +181,7 @@ Una corrente vale $i(t)=I\sin t$. Trova la sua media su mezzo periodo, da $0$ a 
 **Il periodo intero.** L'integrale è zero, e zero è la media: la carica che va avanti torna indietro.
 :::
 
-::: esercizio Derivare un'area [medio]
+::: esercizio Derivata con estremo variabile [medio]
 Deriva $G(x)=\int_0^{x^2}\sin t\,dt$ in due modi: con la regola della catena e calcolando prima l'integrale.
 >>> soluzione
 **La catena.** $G'(x)=\sin(x^2)\cdot2x$.
@@ -189,7 +189,7 @@ Deriva $G(x)=\int_0^{x^2}\sin t\,dt$ in due modi: con la regola della catena e c
 **Il calcolo diretto.** $G(x)=1-\cos(x^2)$, con derivata $2x\sin(x^2)$. In $x=1$ entrambi danno $1{,}683$.
 :::
 
-::: esercizio L'area fra due curve [medio]
+::: esercizio Area fra due curve [medio]
 Trova l'area della regione limitata fra $y=x^3$ e $y=x$.
 >>> soluzione
 **Gli incontri.** $x^3=x$ per $x=-1,0,1$. Fra $0$ e $1$ sta sopra la retta, fra $-1$ e $0$ sta sopra la cubica.
@@ -199,7 +199,7 @@ Trova l'area della regione limitata fra $y=x^3$ e $y=x$.
 **Il totale.** Per simmetria l'altra metà è uguale: $\tfrac12$. Integrare $x-x^3$ da $-1$ a $1$ senza dividere darebbe zero.
 :::
 
-::: esercizio Il logaritmo costruito con un'area [avanzato]
+::: esercizio Definizione integrale del logaritmo [avanzato]
 Si definisca $L(x)=\int_1^x\tfrac{dt}t$ per $x>0$. Usando soltanto il teorema fondamentale mostra che $L(ab)=L(a)+L(b)$.
 >>> soluzione
 **Una derivata.** Fissato $a$, $\tfrac d{dx}L(ax)=\tfrac1{ax}\cdot a=\tfrac1x=L'(x)$.
@@ -211,21 +211,21 @@ Si definisca $L(x)=\int_1^x\tfrac{dt}t$ per $x>0$. Usando soltanto il teorema fo
 
 ## Hai capito? {#domande}
 
-::: domanda La pendenza dell'area
+::: domanda Derivata della funzione integrale
 $A(x)=\int_2^x\sqrt{1+t^3}\,dt$. Quanto vale $A'(2)$?
 ( ) $0$ | Zero è $A(2)$, perché l'intervallo è vuoto. La pendenza è un'altra cosa.
 (x) $3$ | $A'(x)=\sqrt{1+x^3}$, e in $2$ dà $\sqrt9$. Una formula per $A$ è superflua.
 ( ) Non si può sapere, perché manca una primitiva elementare. | Il teorema assicura che $A$ è una primitiva, elementare o meno.
 :::
 
-::: domanda Due primitive
+::: domanda Primitive diverse per una costante
 Uno studente trova $\sin^2x$, un altro $-\cos^2x$ come primitiva di $2\sin x\cos x$. Chi ha ragione?
 ( ) Soltanto il primo. | Si derivi la seconda: $2\cos x\sin x$.
 ( ) Nessuno dei due. | Entrambe le derivate danno la funzione richiesta.
 (x) Tutti e due. | Differiscono per una costante: $\sin^2x-(-\cos^2x)=1$.
 :::
 
-::: domanda Dal ritmo al totale
+::: domanda Interpretazione di un integrale di crescita
 Una popolazione cresce al ritmo $r(t)$ individui all'anno. Che cosa rappresenta $\int_0^{10}r(t)\,dt$?
 ( ) La popolazione dopo dieci anni. | Manca il valore iniziale.
 (x) Di quanti individui è cambiata in dieci anni. | È $P(10)-P(0)$, la variazione totale.

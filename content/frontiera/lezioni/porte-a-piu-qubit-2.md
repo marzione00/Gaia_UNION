@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il controllo che cambia
+::: problema Inversione dei ruoli nella base di Hadamard
 In un CNOT il controllo decide e il bersaglio esegue: così dice la tabella. Un tecnico prepara il controllo in $\ket+$ e il bersaglio in $\ket-$, esegue la porta e controlla i due qubit. Il bersaglio è esattamente com'era. Il controllo è passato da $\ket+$ a $\ket-$, che è lo stato opposto. Chi ha comandato chi?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio si scelgono gli stati di partenza dei due qubit. Le due tabelle mostrano le quattro ampiezze prima e dopo: le righe sono il qubit $1$, il controllo, e le colonne il qubit $0$, il bersaglio.
 
-::: previsione Due stati dell'equatore
+::: previsione CNOT su due stati dell'equatore
 Il controllo è in $\ket-$ e il bersaglio in $\ket-$. Dopo il CNOT dove sono?
 ( ) Fermi entrambi.
 ( ) Il controllo in $\ket-$, il bersaglio in $\ket+$.
@@ -83,7 +83,7 @@ $$\begin{pmatrix}I&0\\0&U\end{pmatrix}.$$
 
 In alto a sinistra il controllo vale $0$ e non succede nulla, in basso a destra vale $1$ e agisce $U$.
 
-::: approfondimento Un rumore che va nel verso sbagliato
+::: approfondimento Propagazione degli errori di segno
 Il rovesciamento vale anche per gli errori. Se il controllo subisce un $X$ accidentale prima di un CNOT, l'errore passa al bersaglio, come ci si aspetta. Se il **bersaglio** subisce un $Z$ accidentale, l'errore passa al **controllo**: $\mathrm{CNOT}\,(I\otimes Z)=(Z\otimes Z)\,\mathrm{CNOT}$. Chi progetta circuiti che resistono agli errori deve seguire entrambe le direzioni.
 :::
 
@@ -101,7 +101,7 @@ $$\mathrm{CNOT}_{10}=\tfrac12(I+Z_1)+\tfrac12(I-Z_1)X_0=\tfrac12\bigl(I+Z_1+X_0-
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una scatola da interrogare una volta
+::: esempio Identificazione di un CNOT con una interrogazione
 Una scatola con due fili contiene un CNOT, oppure niente. La puoi usare una volta, e puoi misurare **soltanto il filo di controllo**. Come scopri che cosa contiene?
 
 **La preparazione.** Controllo in $\ket+$, bersaglio in $\ket-$.
@@ -111,7 +111,7 @@ Una scatola con due fili contiene un CNOT, oppure niente. La puoi usare una volt
 **La lettura.** Una $H$ e una misura: $0$ per la scatola vuota, $1$ per il CNOT, con certezza. Il filo misurato è quello che la porta «lascia com'è».
 :::
 
-::: esempio Una S controllata
+::: esempio Fase acquisita dal controllo di una porta $S$
 Il controllo è in $\ket+$, il bersaglio in $\ket1$, la porta controllata è $S$. Dove finiscono i due qubit?
 
 **Il punto fermo.** $S\ket1=i\ket1$: la fase è $90°$.
@@ -121,7 +121,7 @@ Il controllo è in $\ket+$, il bersaglio in $\ket1$, la porta controllata è $S$
 **La lettura.** Il controllo è diventato una lancetta che segna la fase della porta. Leggere lancette di questo genere, una per ogni cifra della fase, è l'idea della **stima di fase**, uno degli algoritmi quantistici più usati.
 :::
 
-::: esempio Le due matrici
+::: esempio Matrici di CNOT e CZ
 Scrivi $\mathrm{CNOT}_{01}$ e $\mathrm{CZ}$ con le configurazioni in ordine $00,01,10,11$.
 
 **Le configurazioni.** $\mathrm{CNOT}_{01}$ scambia $01$ e $11$; $\mathrm{CZ}$ lascia tutte ferme e cambia segno a $11$.
@@ -167,21 +167,21 @@ L'ultima riga dice che la CZ ottenuta con le $H$ sul qubit $0$ e quella ottenuta
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire che il controllo resta sempre uguale
+::: errore Invariabilità del controllo
 Vale per $\ket0$ e $\ket1$. Un controllo in $\ket+$ con un bersaglio in $\ket0$ perde del tutto il suo stato, perché i due qubit si intrecciano. Con un bersaglio in $\ket-$ passa allo stato opposto.
 :::
 
-::: errore Trascurare la fase di una porta controllata
+::: errore Fase globale di una porta controllata
 Sostituire $Z$ con $R_z(180°)$ in un circuito è lecito finché la porta agisce da sola. Sotto un controllo la sostituzione aggiunge una $S^\dagger$ sul filo di controllo, e il risultato cambia.
 :::
 
-::: errore Mettere A e B in ordine inverso
+::: errore Ordine dei fattori nel prodotto tensoriale
 $H\otimes I$ agisce sul qubit $1$, quello scritto a sinistra. Alcuni programmi stampano le matrici con lo stesso ordine e disegnano il qubit $0$ in alto: prima di confrontare due matrici conviene provare entrambe su $\ket{01}$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro coppie [base]
+::: esercizio CNOT nella base di Hadamard [base]
 Completa la tabella del CNOT con controllo $1$ e bersaglio $0$ per le partenze $\ket{+}\ket{+}$, $\ket{+}\ket{-}$, $\ket{-}\ket{+}$, $\ket{-}\ket{-}$.
 >>> soluzione
 **Bersaglio in più.** $X\ket+=\ket+$: nessun segno, nulla cambia. $\ket+\ket+$ e $\ket-\ket+$ restano fermi.
@@ -189,7 +189,7 @@ Completa la tabella del CNOT con controllo $1$ e bersaglio $0$ per le partenze $
 **Bersaglio in meno.** Il controllo riceve $Z$, che scambia $\ket+$ e $\ket-$: $\ket+\ket-\to\ket-\ket-$ e $\ket-\ket-\to\ket+\ket-$.
 :::
 
-::: esercizio Una T controllata [base]
+::: esercizio Porta $T$ controllata [base]
 Il controllo è in $\ket+$, il bersaglio in $\ket1$, e si esegue una $T$ controllata otto volte. In quale stato è il controllo dopo quattro volte? E dopo otto?
 >>> soluzione
 **Ogni volta.** $T\ket1=e^{i\pi/4}\ket1$: il controllo gira di $45°$ attorno a $z$.
@@ -197,7 +197,7 @@ Il controllo è in $\ket+$, il bersaglio in $\ket1$, e si esegue una $T$ control
 **Dopo quattro e otto.** $180°$: $\ket-$. Dopo otto ha fatto un giro intero ed è di nuovo in $\ket+$.
 :::
 
-::: esercizio Una macchina con la sola CZ [medio]
+::: esercizio CNOT da CZ e Hadamard [medio]
 La tua macchina esegue $H$ e $\mathrm{CZ}$. Scrivi $\mathrm{CNOT}_{10}$ e $\mathrm{CNOT}_{01}$. Poi scrivi lo scambio dei due qubit con sole $H$ e $\mathrm{CZ}$: quante porte servono, cancellando le $H$ che si annullano?
 >>> soluzione
 **I due CNOT.** $H$ sul bersaglio, $\mathrm{CZ}$, $H$ sul bersaglio.
@@ -207,7 +207,7 @@ La tua macchina esegue $H$ e $\mathrm{CZ}$. Scrivi $\mathrm{CNOT}_{10}$ e $\math
 **Il conto.** Tre $\mathrm{CZ}$ e sei $H$: nove porte. Le due $H$ in mezzo a due $\mathrm{CZ}$, una per filo, si eseguono insieme.
 :::
 
-::: esercizio Il rinculo su due controlli [medio]
+::: esercizio Rinculo di fase su due controlli [medio]
 Due qubit di controllo sono in $\ket+\ket+$, e un bersaglio comune è in $\ket-$. Si esegue un CNOT dal primo al bersaglio e uno dal secondo al bersaglio. In quale stato sono i due controlli? E con una Toffoli al posto dei due CNOT, sono ancora indipendenti?
 >>> soluzione
 **Due CNOT.** Ogni controllo riceve la sua $Z$: $\ket-\ket-$. Il segno complessivo è $(-1)^{x+y}$, prodotto di due segni.
@@ -217,7 +217,7 @@ Due qubit di controllo sono in $\ket+\ket+$, e un bersaglio comune è in $\ket-$
 **Il legame.** $\tfrac12(\ket{00}+\ket{01}+\ket{10}-\ket{11})$ ha righe $(1,1)$ e $(1,-1)$, che non sono in proporzione. I due controlli sono intrecciati, senza essersi mai incontrati.
 :::
 
-::: esercizio La fase comune sotto controllo [avanzato]
+::: esercizio Fase globale trasferita al controllo [avanzato]
 Dimostra che la porta $e^{i\alpha}U$ controllata è uguale a $U$ controllata seguita da $P(\alpha)$ sul controllo. Usa il risultato per scrivere $Z$ controllata con $R_z(180°)$ controllata e una porta sul controllo.
 >>> soluzione
 **Sulle due metà.** Se il controllo vale $0$ entrambe non fanno nulla. Se vale $1$ la prima applica $e^{i\alpha}U$, la seconda applica $U$ e poi moltiplica per $e^{i\alpha}$. Coincidono su entrambe, e quindi ovunque.
@@ -227,21 +227,21 @@ Dimostra che la porta $e^{i\alpha}U$ controllata è uguale a $U$ controllata seg
 
 ## Hai capito? {#domande}
 
-::: domanda Il bersaglio giusto
+::: domanda Scelta dello stato del bersaglio
 Vuoi che una porta $X$ controllata cambi il controllo e lasci il bersaglio com'è. In quale stato prepari il bersaglio?
 ( ) $\ket1$. | Il bersaglio passerebbe a $\ket0$ quando il controllo è a $1$.
 ( ) $\ket+$. | $X\ket+=\ket+$ senza segno: non torna indietro nulla.
 (x) $\ket-$. | $X\ket-=-\ket-$: il segno passa al controllo.
 :::
 
-::: domanda Un controllo deciso
+::: domanda Controllo in uno stato di base
 Il controllo è in $\ket1$ e il bersaglio in $\ket-$. Dopo il CNOT quale misura sui due qubit rivela che la porta ha agito?
 ( ) Una misura del controllo. | Il controllo è ancora in $\ket1$.
 ( ) Una misura del bersaglio dopo una $H$. | Il bersaglio è ancora in $\ket-$.
 (x) Nessuna. | Lo stato è $-\ket1\ket-$, e un segno comune è invisibile.
 :::
 
-::: domanda La porta senza comando
+::: domanda Simmetria della porta CZ
 Perché nel disegno della CZ si mettono spesso due pallini uguali, uno per filo?
 ( ) Perché la CZ usa due controlli e un bersaglio nascosto. | Agisce su due qubit soltanto.
 (x) Perché scambiando i due qubit la porta resta la stessa. | Cambia segno a $\ket{11}$, che è uguale letto dai due lati.

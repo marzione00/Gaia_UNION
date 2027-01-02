@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Chi prende la cura guarisce di meno ¦ Those who take the treatment recover less
+::: problema Paradosso di Simpson in una terapia ¦ Simpson's paradox in a therapy
 Un ospedale prova una cura nuova. Fra chi la riceve guarisce il $54\%$, fra gli altri il $70\%$. Va abbandonata? Poi scopri che i medici la danno soprattutto ai casi gravi. In ciascun gruppo, gravi e lievi, chi la prende guarisce di più. Che cosa accadrebbe **dandola** a tutti?
 @ A hospital tries a new treatment. Among those who receive it $54\%$ recover, among the others $70\%$. Should it be abandoned? Then you discover that doctors give it mostly to severe cases. In each group, severe and mild, those who take it recover more. What would happen by **giving** it to everyone?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The croupier has two dice. How many hidden states to use, in a real problem, is a choice.
 
 # esperimento
-::: previsione Sapere come va a finire ¦ Knowing how it ends
+::: previsione Filtraggio e lisciamento ¦ Filtering and smoothing
 Sessanta lanci. Indovini, uno per uno, se il dado era truccato: prima usando soltanto i lanci fino a quel momento, poi rileggendo tutta la fila. Quanti in più ne indovini rileggendo?
 @ Sixty throws. You guess, one by one, whether the die was loaded: first using only the throws up to that moment, then rereading the whole row. How many more do you guess by rereading?
 ( ) Nessuno: i lanci futuri non cambiano il passato.
@@ -93,7 +93,7 @@ Per la cura, con la gravità $G$ che influenza sia chi la riceve sia chi guarisc
 @ | without | $80\%$ | $30\%$ | observed $70\%$, imposing $55\%$ |
 Un esperimento con assegnazione a sorte fa il taglio nella realtà: la moneta decide chi riceve la cura, e nessuna freccia entra più in $T$.
 @ An experiment with random assignment makes the cut in reality: the coin decides who receives the treatment, and no arrow enters $T$ any more.
-::: approfondimento Da Bergamo alle sonde spaziali ¦ From Bergamo to space probes
+::: approfondimento Andrew Viterbi ¦ Andrew Viterbi
 Andrew Viterbi nacque a Bergamo nel $1935$ e lasciò l'Italia bambino, con la famiglia, nel $1939$, per le leggi razziali. Nel $1967$ cercava un modo semplice di spiegare agli studenti la correzione degli errori in un segnale disturbato: la fila di stati nascosti era il messaggio vero. Il suo metodo finì nelle sonde lontane e poi in ogni telefono cellulare. Negli stessi anni Leonard Baum e i suoi colleghi trovavano come imparare le tabelle dalle sole sequenze visibili. Con queste due idee i computer riconobbero la voce per trent'anni, e ancora oggi si cercano i geni lungo il DNA.
 @ Andrew Viterbi was born in Bergamo in $1935$ and left Italy as a child, with his family, in $1939$, because of the racial laws. In $1967$ he was looking for a simple way of explaining to students the correction of errors in a disturbed signal: the row of hidden states was the true message. His method ended up in distant probes and then in every mobile phone. In the same years Leonard Baum and his colleagues were finding how to learn the tables from the visible sequences alone. With these two ideas computers recognised speech for thirty years, and genes are still looked for along DNA today.
 :::
@@ -108,7 +108,7 @@ e dividendo per la somma su $j$ si ottiene $a_t(j)$. $\square$
 @ **The formula of the intervention.** The network gives $P(g,t,r)=P(g)P(t\mid g)P(r\mid g,t)$. Imposing $t$ the table $P(t\mid g)$ is replaced by “always $t$”, that is by $1$: $P(g)P(r\mid g,t)$ remains, and we sum over $g$. Observing, instead, $P(r\mid t)=\sum_gP(g\mid t)P(r\mid g,t)$. The two coincide if $P(g\mid t)=P(g)$, that is when the treatment is assigned without looking at severity. $\square$
 
 # esempi
-::: esempio Due sei di fila ¦ Two sixes in a row
+::: esempio Aggiornamento in un modello di Markov nascosto ¦ Updating in a hidden Markov model
 Dado truccato: $6$ con probabilità $0{,}5$. Scambio a ogni lancio: $0{,}08$. All'inizio i due dadi sono alla pari. Escono due $6$. Quanto vale il sospetto dopo ognuno?
 @ Loaded die: $6$ with probability $0.5$. Swap at every throw: $0.08$. At the beginning the two dice are on a par. Two $6$s come up. What is the suspicion after each?
 **Dopo il primo.** $\tfrac{0{,}5\cdot0{,}5}{0{,}5\cdot0{,}5+0{,}5\cdot\frac16}=0{,}75$.
@@ -118,7 +118,7 @@ Dado truccato: $6$ con probabilità $0{,}5$. Scambio a ogni lancio: $0{,}08$. Al
 **Dopo il secondo.** $\tfrac{0{,}71\cdot0{,}5}{0{,}71\cdot0{,}5+0{,}29\cdot\frac16}\approx 0{,}88$.
 @ **After the second.** $\tfrac{0.71\cdot0.5}{0.71\cdot0.5+0.29\cdot\frac16}\approx 0.88$.
 :::
-::: esempio La cura, vista e imposta ¦ The treatment, seen and imposed
+::: esempio Probabilità osservata e probabilità di intervento ¦ Observational and interventional probability
 Metà dei pazienti è grave. La cura va all'$80\%$ dei gravi e al $20\%$ dei lievi. Guarigioni: lievi $90\%$ con e $80\%$ senza; gravi $45\%$ con e $30\%$ senza. Ritrova i quattro numeri della tabella.
 @ Half the patients are severe. The treatment goes to $80\%$ of the severe and $20\%$ of the mild. Recoveries: mild $90\%$ with and $80\%$ without; severe $45\%$ with and $30\%$ without. Find the four numbers of the table.
 **Osservando.** Fra i curati l'$80\%$ è grave: $0{,}2\cdot0{,}9+0{,}8\cdot0{,}45=0{,}54$. Fra gli altri il $20\%$: $0{,}8\cdot0{,}8+0{,}2\cdot0{,}3=0{,}70$.
@@ -128,7 +128,7 @@ Metà dei pazienti è grave. La cura va all'$80\%$ dei gravi e al $20\%$ dei lie
 **La lettura.** Dando la cura a tutti si guadagnano dodici punti e mezzo. L'osservazione ne mostrava sedici persi.
 @ **The reading.** Giving the treatment to everyone we gain twelve and a half points. The observation showed sixteen lost.
 :::
-::: esempio Accendere l'irrigatore ¦ Turning on the sprinkler
+::: esempio Effetto di un intervento sull'irrigatore ¦ Effect of an intervention on the sprinkler
 Nel giardino della prima lezione trovi l'irrigatore acceso: la pioggia scende dal $34\%$ al $18\%$, perché di solito lo si accende con il sereno. Se lo accendi tu, quanto vale la pioggia?
 @ In the garden of the first lesson you find the sprinkler on: rain falls from $34\%$ to $18\%$, because usually it is turned on when the sky is clear. If you turn it on yourself, what is the probability of rain?
 **Il taglio.** Sparisce la freccia dalle nuvole all'irrigatore. La pioggia resta al $34\%$.
@@ -188,21 +188,21 @@ Trecento lanci hanno $2^{300}$ storie possibili. Il programma ne tiene conto di 
 @ Three hundred throws have $2^{300}$ possible stories. The program takes them all into account with three passes along the row.
 
 # errori
-::: errore Agire sulla base di una correlazione ¦ Acting on the basis of a correlation
+::: errore Intervento fondato su una correlazione ¦ Intervention based on a correlation
 I pazienti con più visite guariscono di meno. Abolire le visite sarebbe spostare la lancetta del barometro. Prima di agire si disegna chi influenza chi.
 @ Patients with more visits recover less. Abolishing visits would be moving the needle of the barometer. Before acting we draw who influences whom.
 :::
-::: errore Credere che la mappa venga dai dati ¦ Believing that the map comes from the data
+::: errore Mappa causale dedotta dai soli dati ¦ Causal map inferred from data alone
 Le stesse tabelle osservate possono nascere da mappe causali diverse, con effetti diversi degli interventi. Una parte delle frecce viene da esperimenti, dal tempo, o dalla conoscenza del campo.
 @ The same observed tables may arise from different causal maps, with different effects of the interventions. Some of the arrows come from experiments, from time, or from knowledge of the field.
 :::
-::: errore Unire gli stati più probabili uno a uno ¦ Joining the most probable states one by one
+::: errore Sequenza degli stati più probabili ¦ Sequence of the most probable states
 Gli stati più probabili presi uno per uno possono formare una storia impossibile. Per la storia intera si usa Viterbi.
 @ The most probable states taken one by one may form an impossible story. For the whole story we use Viterbi.
 :::
 
 # esercizi
-::: esercizio Ombrelli ¦ Umbrellas [base]
+::: esercizio Previsione del tempo dagli ombrelli ¦ Weather inferred from umbrellas [base]
 Lavori in una stanza senza finestre. Se piove il collega porta l'ombrello nel $90\%$ dei giorni, altrimenti nel $20\%$. Il tempo resta uguale da un giorno al seguente con probabilità $0{,}7$. All'inizio pioggia al $50\%$. Lo vedi con l'ombrello per due giorni di fila. Trova la probabilità di pioggia dopo ciascuno.
 @ You work in a room without windows. If it rains your colleague brings an umbrella on $90\%$ of days, otherwise on $20\%$. The weather stays the same from one day to the next with probability $0.7$. At the beginning rain is at $50\%$. You see them with an umbrella two days in a row. Find the probability of rain after each.
 >>> soluzione
@@ -212,7 +212,7 @@ Lavori in una stanza senza finestre. Se piove il collega porta l'ombrello nel $9
 **Il secondo.** Previsione $0{,}818\cdot0{,}7+0{,}182\cdot0{,}3\approx 0{,}627$; poi $\tfrac{0{,}627\cdot0{,}9}{0{,}627\cdot0{,}9+0{,}373\cdot0{,}2}\approx 0{,}883$.
 @ **The second.** Prediction $0.818\cdot0.7+0.182\cdot0.3\approx 0.627$; then $\tfrac{0.627\cdot0.9}{0.627\cdot0.9+0.373\cdot0.2}\approx 0.883$.
 :::
-::: esercizio Vedere o fare ¦ Seeing or doing [base]
+::: esercizio Osservazione e intervento ¦ Observation and intervention [base]
 Per ogni frase di' se è un osservare o un imporre: «fra chi beve caffè gli infarti sono di più»; «se togliamo il caffè alla mensa, gli infarti caleranno»; «chi ha la luce accesa di notte vede peggio»; «spegnendo la luce la vista migliora».
 @ For each sentence say whether it is observing or imposing: “among coffee drinkers heart attacks are more frequent”; “if we remove coffee from the canteen, heart attacks will fall”; “those who keep the light on at night see worse”; “by switching off the light sight improves”.
 >>> soluzione
@@ -222,7 +222,7 @@ Per ogni frase di' se è un osservare o un imporre: «fra chi beve caffè gli in
 **Il passaggio** dall'una all'altra chiede una mappa. Il caffè può accompagnare il fumo, la luce accesa un difetto di vista che c'era già.
 @ **The passage** from one to the other asks for a map. Coffee may accompany smoking, the light an eye defect that was already there.
 :::
-::: esercizio Che cosa tenere fermo ¦ What to hold fixed [medio]
+::: esercizio Insieme di variabili da controllare ¦ Set of variables to control for [medio]
 $G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. Vuoi l'effetto di $T$ su $R$. Quali variabili metti in $Z$? Che cosa succede aggiungendo $M$, oppure $Q$?
 @ $G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. You want the effect of $T$ on $R$. Which variables do you put in $Z$? What happens by adding $M$, or $Q$?
 >>> soluzione
@@ -235,7 +235,7 @@ $G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. Vuoi l'effetto di $T$ s
 **Con $Q$** si apre uno scontro fra $T$ e $R$: compare un legame artificiale.
 @ **With $Q$** we open a collision between $T$ and $R$: an artificial tie appears.
 :::
-::: esercizio Quanto dura un sospetto ¦ How long a suspicion lasts [medio]
+::: esercizio Memoria di uno stato nascosto ¦ Memory of a hidden state [medio]
 Con scambio $c$ a ogni lancio e nessun segno visibile, il sospetto $p$ diventa $p(1-c)+(1-p)c$. Mostra che la distanza da $\tfrac12$ si moltiplica per $1-2c$. Con $c=0{,}08$, dopo quanti lanci un sospetto di $0{,}9$ scende a $0{,}6$?
 @ With swap $c$ at every throw and no visible sign, the suspicion $p$ becomes $p(1-c)+(1-p)c$. Show that the distance from $\tfrac12$ is multiplied by $1-2c$. With $c=0.08$, after how many throws does a suspicion of $0.9$ fall to $0.6$?
 >>> soluzione
@@ -245,7 +245,7 @@ Con scambio $c$ a ogni lancio e nessun segno visibile, il sospetto $p$ diventa $
 **I lanci.** Da $0{,}4$ a $0{,}1$: $0{,}84^k\le\tfrac14$, $k\ge\tfrac{\ln4}{0{,}1744}\approx 7{,}95$. Otto lanci.
 @ **The throws.** From $0.4$ to $0.1$: $0.84^k\le\tfrac14$, $k\ge\tfrac{\ln4}{0.1744}\approx 7.95$. Eight throws.
 :::
-::: esercizio Una storia impossibile ¦ An impossible story [avanzato]
+::: esercizio Stati singoli e percorso più probabile ¦ Single states and most probable path [avanzato]
 Le storie possibili di due passi hanno probabilità $P(a,b)=0{,}3$, $P(a,c)=0{,}3$, $P(b,d)=0{,}4$, le altre zero. Trova lo stato più probabile a ogni passo, e la storia più probabile. Poi spiega perché l'algoritmo che cerca il massimo funziona come quello che somma.
 @ The possible two-step stories have probability $P(a,b)=0.3$, $P(a,c)=0.3$, $P(b,d)=0.4$, the others zero. Find the most probable state at each step, and the most probable story. Then explain why the algorithm that looks for the maximum works like the one that sums.
 >>> soluzione
@@ -260,7 +260,7 @@ Le storie possibili di due passi hanno probabilità $P(a,b)=0{,}3$, $P(a,c)=0{,}
 :::
 
 # domande
-::: domanda Assegnare a sorte ¦ Assigning at random
+::: domanda Funzione dell'assegnazione casuale ¦ Function of random assignment
 Perché un esperimento in cui una moneta decide chi riceve la cura risponde alla domanda sull'azione?
 @ Why does an experiment in which a coin decides who receives the treatment answer the question about the action?
 ( ) Perché i due gruppi hanno la stessa grandezza. | Potrebbero averla diversa, e l'esperimento funzionerebbe.
@@ -270,7 +270,7 @@ Perché un esperimento in cui una moneta decide chi riceve la cura risponde alla
 (x) Perché nessuna causa della guarigione può influenzare chi riceve la cura. | La freccia dalla gravità alla cura è tagliata nella realtà.
 @ Because no cause of recovery can influence who receives the treatment. | The arrow from severity to treatment is cut in reality.
 :::
-::: domanda Un sei dopo venti lanci tranquilli ¦ A six after twenty quiet throws
+::: domanda Aggiornamento dopo un evento raro ¦ Updating after a rare event
 Dopo venti lanci senza alcun $6$ ne esce uno. Il sospetto sul dado diventa alto?
 @ After twenty throws without a $6$ one comes up. Does the suspicion about the die become high?
 ( ) Sì: il dado truccato dà spesso $6$. | Conta anche il sospetto di prima, che era minuscolo.
@@ -280,7 +280,7 @@ Dopo venti lanci senza alcun $6$ ne esce uno. Il sospetto sul dado diventa alto?
 ( ) No, resta identico. | L'indizio lo triplica o quasi, partendo da poco.
 @ No, it stays identical. | The clue almost triples it, starting from little.
 :::
-::: domanda Pesare o no ¦ To weight or not
+::: domanda Controllo per una variabile successiva alla cura ¦ Control for a post-treatment variable
 Conosci età, gravità, e la pressione misurata **dopo** la cura. Vuoi l'effetto della cura sulla guarigione. Quali tieni ferme?
 @ You know age, severity, and the blood pressure measured **after** the treatment. You want the effect of the treatment on recovery. Which do you hold fixed?
 (x) Età e gravità. | Precedono la cura e possono influenzare sia chi la riceve sia chi guarisce.

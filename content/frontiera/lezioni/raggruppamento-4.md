@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro tipi di clienti
+::: problema Verifica di una segmentazione di clienti
 Un consulente presenta quattro tipi di clienti, ognuno con un nome e un colore. I dati erano una nuvola sola, senza alcuna divisione. Il metodo gliene ha dati quattro perché quattro ne aveva chiesti. Come si poteva accorgersene prima della riunione?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Lasciare decidere all'inerzia
+::: previsione Inerzia e numero di gruppi
 Su una nuvola di ottanta punti provi da uno a ottanta gruppi e tieni il numero con l'inerzia più bassa. Quale vince?
 ( ) Il numero vero.
 ( ) Uno.
@@ -83,7 +83,7 @@ Sulle tre nuvole i due metodi concordano. Su quella unica lo scarto risponde **u
 
 **L'accordo fra due divisioni.** Si contano le coppie di punti su cui sono d'accordo, insieme in entrambe o separati in entrambe, e si toglie ciò che farebbe la sorte. L'indice vale $1$ se coincidono e in media $0$ se una è casuale. Serve in due modi: per confrontare i gruppi con etichette note, e per misurare la **stabilità**, rifacendo il raggruppamento su sottocampioni.
 
-::: approfondimento Quanti tipi di cellule in un corpo
+::: approfondimento Tipi cellulari e raggruppamento
 Oggi si può leggere quali geni sono accesi in ogni singola cella, per centinaia di migliaia di cellule. Raggruppandole si scoprono tipi cellulari mai descritti. Nel $2018$ due gruppi di ricerca trovarono così, nelle vie respiratorie, una cellula rara: meno di una su cento, ricchissima del gene che si guasta nella fibrosi cistica. Cambiando il numero di gruppi sarebbe rimasta nascosta dentro un tipo più comune. Per crederci servirono altre prove: colorarla al microscopio, trovarla in laboratori diversi, vedere che cosa succede quando manca.
 :::
 
@@ -101,7 +101,7 @@ che vale $1$ se $I=A=B$ e zero quando $I$ è quello atteso dalla sorte. $\square
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una sagoma a mano
+::: esempio Calcolo della silhouette
 Gruppi $\{1,2,3\}$ e $\{8,10\}$. Trova la sagoma di $3$ e quella di $8$.
 
 **Il $3$.** $a=\tfrac{2+1}2=1{,}5$, $b=\tfrac{5+7}2=6$: $s=\tfrac{4{,}5}6=0{,}75$.
@@ -111,7 +111,7 @@ Gruppi $\{1,2,3\}$ e $\{8,10\}$. Trova la sagoma di $3$ e quella di $8$.
 **La lettura.** Entrambi stanno bene dove sono. Un valore di $0{,}2$ li direbbe di confine.
 :::
 
-::: esempio Quante specie di petali
+::: esempio Scelta con il criterio BIC
 Alle cento larghezze senza nome si adattano una, due, tre campane. Le verosimiglianze, in logaritmo, sono $-55{,}77$, $-47{,}97$, $-45{,}08$. Quante ne consiglia il BIC?
 
 **I parametri.** $2$, $5$, $8$: due per campana, più le quote.
@@ -121,7 +121,7 @@ Alle cento larghezze senza nome si adattano una, due, tre campane. Le verosimigl
 **La lettura.** Vince due, che è la verità, e vince di poco. Con cinquanta fiori invece di cento la risposta potrebbe essere una.
 :::
 
-::: esempio Quando sbagliano tutti
+::: esempio Errore comune a più criteri
 Una nuvola larga di novanta punti ha accanto due nuvolette fitte di quattordici. La sagoma consiglia $2$ gruppi, lo scarto dal caso $7$. Perché?
 
 **La causa comune.** Entrambi giudicano divisioni fatte con le $k$ medie, che tagliano la nuvola larga e non trovano mai la terna giusta.
@@ -168,21 +168,21 @@ Le colonne vanno da uno a cinque gruppi. Nella prima riga il salto è al tre. Ne
 
 ## Gli errori tipici {#errori}
 
-::: errore Provare criteri finché uno dà ragione
+::: errore Criterio scelto in base al risultato
 Ne esistono decine, e su dati dubbi consigliano numeri diversi. Si sceglie prima quale usare, e si racconta anche il disaccordo.
 :::
 
-::: errore Prendere la stabilità per una prova
+::: errore Stabilità scambiata per prova
 Tagliare una nuvola allungata a metà è un risultato stabilissimo, e i gruppi restano inventati. Un risultato instabile va scartato; uno stabile va ancora difeso.
 :::
 
-::: errore Cercare il numero vero quando ne serve uno utile
+::: errore Numero vero e numero utile di gruppi
 Per ridurre i colori di un'immagine, o dividere la città in zone di consegna, conta il costo. Con otto furgoni i gruppi sono otto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere una curva [base]
+::: esercizio Interpretazione della curva delle inerzie [base]
 Le inerzie da uno a sei gruppi sono $900$, $420$, $130$, $112$, $98$, $87$. Dove sta il gomito? Quanto scende in proporzione a ogni passo?
 >>> soluzione
 **I rapporti.** $0{,}47$; $0{,}31$; $0{,}86$; $0{,}88$; $0{,}89$.
@@ -190,7 +190,7 @@ Le inerzie da uno a sei gruppi sono $900$, $420$, $130$, $112$, $98$, $87$. Dove
 **Il gomito** è a tre: fin lì ogni gruppo in più dimezza l'inerzia o fa meglio, poi ne toglie poco più di un decimo.
 :::
 
-::: esercizio Una sagoma negativa [base]
+::: esercizio Silhouette negativa [base]
 Gruppi $\{0,1,6\}$ e $\{7,8\}$. Trova la sagoma di $6$. Che cosa suggerisce?
 >>> soluzione
 **Il conto.** $a=\tfrac{6+5}2=5{,}5$, $b=\tfrac{1+2}2=1{,}5$: $s=\tfrac{1{,}5-5{,}5}{5{,}5}\approx-0{,}73$.
@@ -198,7 +198,7 @@ Gruppi $\{0,1,6\}$ e $\{7,8\}$. Trova la sagoma di $6$. Che cosa suggerisce?
 **Il suggerimento.** Il $6$ starebbe molto meglio con $7$ e $8$.
 :::
 
-::: esercizio L'accordo, corretto [medio]
+::: esercizio Indice di Rand corretto [medio]
 Sei punti: la prima divisione è $(a,a,a,b,b,b)$, la seconda $(c,c,d,d,d,d)$. Conta le coppie insieme in entrambe, e calcola l'indice corretto per la sorte.
 >>> soluzione
 **Le coppie.** Nella prima $3+3=6$; nella seconda $1+6=7$; in entrambe $1$ (i primi due) più $3$ (gli ultimi tre) $=4$. Le coppie totali sono $15$.
@@ -208,7 +208,7 @@ Sei punti: la prima divisione è $(a,a,a,b,b,b)$, la seconda $(c,c,d,d,d,d)$. Co
 **La lettura.** Un punto solo cambia posto, e con sei punti l'accordo scende molto.
 :::
 
-::: esercizio La discesa del caso [medio]
+::: esercizio Statistica gap su dati uniformi [medio]
 Punti uniformi in un quadrato: di quanto cala $\ln W_k$ passando da $k$ a $2k$? E con dieci misure indipendenti? Perché il gomito si vede peggio con molte misure?
 >>> soluzione
 **Il quadrato.** $W_k\propto\tfrac1k$: cala di $\ln2\approx 0{,}69$.
@@ -218,7 +218,7 @@ Punti uniformi in un quadrato: di quanto cala $\ln W_k$ passando da $k$ a $2k$? 
 **Il gomito.** In molte dimensioni la curva è quasi piatta e i punti sono tutti quasi equidistanti: una divisione vera sposta poco l'inerzia.
 :::
 
-::: esercizio Quando conviene una campana in più [avanzato]
+::: esercizio Costo di una componente aggiuntiva [avanzato]
 Aggiungere una campana su una retta costa tre parametri. Con il BIC, di quanto deve crescere $\ln L$ perché convenga, con $n=100$ e con $n=10\,000$? Se due campane vere danno un guadagno di $0{,}078$ per dato, da quale $n$ in poi il criterio le vede?
 >>> soluzione
 **La condizione.** $2\,\Delta\ln L>3\ln n$: $\Delta>6{,}9$ e $\Delta>13{,}8$.
@@ -230,21 +230,21 @@ Aggiungere una campana su una retta costa tre parametri. Con il BIC, di quanto d
 
 ## Hai capito? {#domande}
 
-::: domanda La sagoma e il numero uno
+::: domanda Interpretazione di una silhouette bassa
 La sagoma media è massima per $k=5$ e vale $0{,}28$. Che cosa ne pensi?
 (x) Forse gruppi veri mancano: serve il confronto con il caso. | Valori intorno a $0{,}3$ compaiono anche dove la nuvola è una.
 ( ) I gruppi sono cinque. | Un massimo c'è sempre, anche in una nuvola sola.
 ( ) Bisogna provare con $k$ più grande. | Più gruppi dividono di più, senza rendere la struttura più vera.
 :::
 
-::: domanda Rifare con altri dati
+::: domanda Replicabilità su dati divisi
 Dividi i dati a metà, raggruppi ogni metà, e confronti come assegnano gli stessi punti. L'accordo è $0{,}15$. Che cosa fai?
 ( ) Tieni la metà con l'inerzia più bassa. | Il problema è che le due metà raccontano storie diverse.
 (x) Rinunci a dare un significato a quei gruppi. | Un accordo vicino a zero è quello di due divisioni a caso.
 ( ) Fai la media dei centri. | Centri di gruppi diversi hanno una media priva di senso.
 :::
 
-::: domanda Chi ha l'ultima parola
+::: domanda Convalida esterna dei gruppi
 Tre criteri consigliano quattro gruppi. Che cosa manca per sostenere che i gruppi esistono?
 (x) Una differenza fra i gruppi in qualcosa che il metodo non ha usato. | Un'altra misura, un'altra raccolta, una causa: come per i lampi gamma.
 ( ) Un quarto criterio. | Sarebbe calcolato sugli stessi dati, con gli stessi limiti.

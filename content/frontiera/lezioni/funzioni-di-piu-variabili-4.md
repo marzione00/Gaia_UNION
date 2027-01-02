@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un milione di manopole
+::: problema Gradiente di una rete neurale
 Una rete neurale che riconosce immagini ha milioni di numeri regolabili, i pesi. Mostra un errore, e bisogna sapere in quale verso girare ciascuna manopola per ridurlo. Provarle una alla volta richiederebbe un milione di calcoli completi per un solo aggiustamento. Le reti si addestrano perché esiste un modo di conoscere tutte le derivate parziali al prezzo di due calcoli. Qual è?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Da che parte va il calore
+::: previsione Legge di Fourier del calore
 Una piastra è calda al centro e fredda ai bordi. In un punto il gradiente della temperatura è $\nabla T$. Il calore scorre:
 ( ) nella direzione di $\nabla T$
 (x) nella direzione opposta
@@ -81,7 +81,7 @@ Ogni operazione conosce soltanto la propria derivata: una somma passa il valore 
 
 Il laplaciano misura quanto un punto differisce dalla media di chi gli sta attorno. Se è più freddo dei vicini, $\Delta u>0$ e si scalda. All'equilibrio la differenza è zero ovunque, e per questo la piastra a regime è priva di massimi interni: un massimo supererebbe la media dei vicini.
 
-::: approfondimento Una regola riscoperta molte volte
+::: approfondimento Storia della retropropagazione
 Percorrere la catena all'indietro è un'idea che molti hanno avuto. Seppo Linnainmaa la descrisse nel 1970 nella sua tesi a Helsinki, per stimare come si accumulano gli errori di arrotondamento. Paul Werbos propose nel 1974 di usarla per addestrare modelli. Nel 1986 David Rumelhart, Geoffrey Hinton e Ronald Williams mostrarono in un breve articolo che con essa una rete a più strati impara rappresentazioni utili, e il metodo divenne popolare con il nome di retropropagazione. Restava lento per i calcolatori di allora. Venticinque anni più tardi le schede grafiche, nate per i videogiochi, fecero il resto. Oggi ogni libreria di apprendimento automatico contiene un derivatore che costruisce da solo il percorso di ritorno, qualunque programma gli si dia.
 :::
 
@@ -95,7 +95,7 @@ $$\frac{u(x+h,y)+u(x-h,y)+u(x,y+h)+u(x,y-h)}4-u(x,y)=\frac{h^2}4\,\Delta u+o(h^2
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quale strumento comprare
+::: esempio Contributi all'incertezza di una misura
 Si misura $g$ con un pendolo: $\ell=1{,}000\pm0{,}002$ m, $T=2{,}007\pm0{,}005$ s, $g=\tfrac{4\pi^2\ell}{T^2}$.
 
 **Il valore.** $g=9{,}80$ m/s².
@@ -105,7 +105,7 @@ Si misura $g$ con un pendolo: $\ell=1{,}000\pm0{,}002$ m, $T=2{,}007\pm0{,}005$ 
 **Il totale.** $\sqrt{0{,}20^2+0{,}50^2}=0{,}54\%$, quindi $\pm0{,}05$. Un righello perfetto porterebbe a $0{,}50\%$, un guadagno minimo. Conviene cronometrare dieci oscillazioni: l'errore su $T$ si divide per dieci.
 :::
 
-::: esempio Due neuroni, a mano
+::: esempio Retropropagazione su due neuroni
 $a=\sigma(w_1x+b_1)$, $y=\sigma(w_2a+b_2)$, $E=(y-t)^2$, con $\sigma(z)=\tfrac1{1+e^{-z}}$ e $\sigma'=\sigma(1-\sigma)$. Valori: $x=2$, $t=1$, $w_1=0{,}5$, $b_1=0{,}1$, $w_2=-1{,}2$, $b_2=0{,}3$.
 
 **Avanti.** $z_1=1{,}1$, $a=0{,}750$; $z_2=-0{,}600$, $y=0{,}354$; $E=0{,}417$.
@@ -158,21 +158,21 @@ Le due colonne coincidono: la prima è costata un'andata e un ritorno, la second
 
 ## Gli errori tipici {#errori}
 
-::: errore Sommare gli errori casuali come se si alleassero
+::: errore Somma diretta di errori indipendenti
 Per errori indipendenti $\sigma_z=\sqrt{(f_x\sigma_x)^2+(f_y\sigma_y)^2}$. La somma semplice è il caso peggiore, e serve quando si vuole una garanzia.
 :::
 
-::: errore Dimenticare che una quantità è usata due volte
+::: errore Contributi di una grandezza usata due volte
 Se un peso entra in due punti della rete, la sua derivata è la **somma** dei contributi dei due percorsi. Sovrascrivere il primo con il secondo è l'errore più frequente nei programmi scritti a mano.
 :::
 
-::: errore Credere che un gradiente piccolo significhi un buon risultato
+::: errore Gradiente piccolo e qualità del risultato
 Con $\sigma$ molto vicina a $0$ o a $1$ la sua derivata è quasi zero, e il segnale si spegne risalendo gli strati. La rete smette di imparare anche se sbaglia molto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio La densità di un cubo [base]
+::: esercizio Incertezza sulla densità di un cubo [base]
 Un cubo ha massa $m=540\pm2$ g e lato $\ell=5{,}00\pm0{,}05$ cm. Trova la densità e la sua incertezza. Quale misura conviene migliorare?
 >>> soluzione
 **Il valore.** $\rho=\tfrac{540}{125}=4{,}32$ g/cm³.
@@ -182,7 +182,7 @@ Un cubo ha massa $m=540\pm2$ g e lato $\ell=5{,}00\pm0{,}05$ cm. Trova la densit
 **Il totale.** $3{,}0\%$, cioè $\pm0{,}13$ g/cm³. La bilancia è già ottima: serve un calibro migliore.
 :::
 
-::: esercizio Il flusso di calore [base]
+::: esercizio Direzione del flusso di calore [base]
 $T=100-x^2-4y^2$ in gradi, con $x,y$ in centimetri. In quale direzione scorre il calore in $(3,1)$, e dove è più intenso il flusso fra $(3,1)$ e $(1,2)$?
 >>> soluzione
 **Il gradiente.** $(-2x,-8y)$: in $(3,1)$ vale $(-6,-8)$. Il calore va verso $(6,8)$, cioè $(0{,}6;\,0{,}8)$.
@@ -190,7 +190,7 @@ $T=100-x^2-4y^2$ in gradi, con $x,y$ in centimetri. In quale direzione scorre il
 **Il confronto.** In $(3,1)$ la lunghezza è $10$ gradi al centimetro, in $(1,2)$ è $\sqrt{4+256}=16{,}1$: lì il flusso è più intenso, benché il punto sia più vicino al centro.
 :::
 
-::: esercizio Una griglia di temperature [medio]
+::: esercizio Equazione di Laplace su una griglia [medio]
 Quattro punti interni di una piastra quadrata, disposti a quadrato, hanno ciascuno due vicini interni e due sul bordo. Il bordo superiore è a $100$ gradi, gli altri a $0$. Trova le temperature all'equilibrio.
 >>> soluzione
 **La simmetria.** I due punti alti hanno la stessa temperatura $a$, i due bassi $b$.
@@ -200,7 +200,7 @@ Quattro punti interni di una piastra quadrata, disposti a quadrato, hanno ciascu
 **La soluzione.** Dalla seconda $a=3b$; nella prima $9b=100+b$, quindi $b=12{,}5$ e $a=37{,}5$. Con molti punti si ottiene un grande sistema lineare: così si calcola il calore in un pezzo di motore.
 :::
 
-::: esercizio Il calore che si allarga [medio]
+::: esercizio Soluzione dell'equazione del calore [medio]
 Verifica che $u(x,t)=\tfrac1{\sqrt t}\,e^{-x^2/4t}$ risolve $u_t=u_{xx}$ per $t>0$.
 >>> soluzione
 **In t.** $u_t=u\left(-\tfrac1{2t}+\tfrac{x^2}{4t^2}\right)$.
@@ -210,7 +210,7 @@ Verifica che $u(x,t)=\tfrac1{\sqrt t}\,e^{-x^2/4t}$ risolve $u_t=u_{xx}$ per $t>
 **La lettura.** È una campana la cui larghezza cresce come $\sqrt t$: per diffondersi due volte più lontano il calore impiega quattro volte tanto.
 :::
 
-::: esercizio Quanto costa un gradiente [avanzato]
+::: esercizio Costo del calcolo di un gradiente [avanzato]
 Un calcolo ha $n$ ingressi, un'uscita e $m$ operazioni, ciascuna con al massimo due operandi. Stima il costo del gradiente con le differenze finite, con la catena percorsa in avanti e con quella all'indietro.
 >>> soluzione
 **Differenze finite.** Un calcolo per ingresso, più quello di partenza: circa $(n+1)m$, con un errore di troncamento.
@@ -222,21 +222,21 @@ Un calcolo ha $n$ ingressi, un'uscita e $m$ operazioni, ciascuna con al massimo 
 
 ## Hai capito? {#domande}
 
-::: domanda Due incertezze
+::: domanda Combinazione di incertezze in quadratura
 In una misura i due contributi all'incertezza sono $3\%$ e $4\%$, indipendenti. Il totale è:
 ( ) $7\%$ | È il caso peggiore, che errori indipendenti raggiungono di rado.
 (x) $5\%$ | $\sqrt{3^2+4^2}$.
 ( ) $4\%$ | Il più grande domina, e l'altro pesa ancora.
 :::
 
-::: domanda Il punto più caldo
+::: domanda Principio del massimo
 Una lastra senza sorgenti interne è in equilibrio termico. Il punto più caldo:
 ( ) È al centro, lontano dai bordi freddi. | Al centro la temperatura è la media dei vicini: superarli tutti è impossibile.
 (x) È sul bordo. | Ogni punto interno è la media di quelli attorno.
 ( ) Può essere ovunque. | Lo sarebbe con una sorgente interna.
 :::
 
-::: domanda Perché all'indietro
+::: domanda Convenienza del modo inverso
 La retropropagazione conviene rispetto alla catena in avanti quando:
 (x) Gli ingressi sono molti e i risultati pochi. | Una sola risalita serve per tutti gli ingressi.
 ( ) Gli ingressi sono pochi e i risultati molti. | In quel caso conviene partire dagli ingressi.

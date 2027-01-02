@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Stoffa e pioggia
+::: problema Area e flusso di una calotta
 Un ombrello ha la forma di una calotta. Il sarto vuole sapere quanta stoffa serve. Chi lo porta vuole sapere quanta pioggia raccoglie. La stoffa è più grande dell'ombra che l'ombrello fa a terra. La pioggia raccolta segue la stoffa o l'ombra?
 :::
 
@@ -31,7 +31,7 @@ L'immagine del foglio ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Affettare un'arancia
+::: previsione Aree di fette parallele di una sfera
 Un'arancia perfettamente sferica viene tagliata in dieci fette dello stesso spessore. Quale fetta ha più buccia?
 ( ) quelle centrali, perché sono più larghe
 ( ) le due calotte alle estremità, perché sono più inclinate
@@ -84,7 +84,7 @@ la sorella maggiore della formula per la lunghezza di un grafico.
 | cilindro, raggio $R$, altezza $h$ | $\theta$, $z$ | $R$ | $2\pi Rh$ |
 | ciambella, raggi $R>r$ | $\theta$, $\varphi$ | $r(R+r\cos\varphi)$ | $4\pi^2Rr$ |
 
-::: approfondimento Nessuna carta è fedele
+::: approfondimento Distorsioni cartografiche
 Una carta geografica è una parametrizzazione della sfera, e il fattore di area dice quanto mente. Nella proiezione di Mercatore, nata nel 1569 per i navigatori, gli angoli sono giusti e le aree crescono verso i poli: la Groenlandia sembra grande quanto l'Africa, che è quattordici volte più estesa. Sfruttando il teorema dell'arancia, nel 1772 Johann Heinrich Lambert proiettò la sfera in orizzontale su un cilindro: le aree tornano esatte, e le forme si schiacciano. Si possono salvare insieme angoli, aree e distanze? Nel 1827 Carl Friedrich Gauss dimostrò che è impossibile. La curvatura di una superficie si può misurare restandoci sopra, sommando gli angoli di un triangolo, e nessun modo di piegarla senza strappi la cambia. Quella della sfera è positiva, quella del foglio è zero. Lui stesso chiamò il risultato teorema egregio.
 :::
 
@@ -100,7 +100,7 @@ dove $h$ è la differenza di quota. È il teorema dell'arancia. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio La stoffa e la pioggia
+::: esempio Area e flusso di un ombrello
 L'ombrello è la parte di una sfera di raggio $0{,}8$ m che si apre fino a $50°$ dalla verticale. Quanta stoffa? Quanta pioggia verticale di $5$ millimetri l'ora raccoglie in un'ora?
 
 **La stoffa.** $2\pi Rh$ con $h=0{,}8\,(1-\cos50°)=0{,}286$ m: $1{,}44$ m².
@@ -110,7 +110,7 @@ L'ombrello è la parte di una sfera di raggio $0{,}8$ m che si apre fino a $50°
 **La risposta.** La pioggia segue l'ombra: $5{,}9$ litri. Una forma più bombata costa stoffa e ripara uguale.
 :::
 
-::: esempio Un'antenna parabolica
+::: esempio Area di un paraboloide
 Trovare l'area di $z=\tfrac{x^2+y^2}2$ con $x^2+y^2\le1$.
 
 **Il fattore.** $f_x=x$, $f_y=y$: $\sqrt{1+x^2+y^2}=\sqrt{1+r^2}$.
@@ -118,7 +118,7 @@ Trovare l'area di $z=\tfrac{x^2+y^2}2$ con $x^2+y^2\le1$.
 **In polari.** $2\pi\int_0^1\sqrt{1+r^2}\,r\,dr=\tfrac{2\pi}3\left(2^{3/2}-1\right)=3{,}83$.
 :::
 
-::: esempio Una lampadina in una sfera
+::: esempio Flusso di un campo radiale
 Il campo $\mathbf F=\dfrac{\mathbf r}{|\mathbf r|^3}$ punta verso l'esterno e si indebolisce con il quadrato della distanza. Quanto flusso attraversa una sfera di raggio $R$ centrata nell'origine?
 
 **Sulla sfera.** $\mathbf F$ è perpendicolare alla superficie e vale $\tfrac1{R^2}$ ovunque.
@@ -153,21 +153,21 @@ Anche il cubo dà $4\pi$. Il flusso di questo campo sembra dipendere soltanto da
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare du dv senza il fattore
+::: errore Omissione del fattore di area
 $\int_0^\pi\int_0^{2\pi}d\varphi\,d\theta=2\pi^2$ è l'area del rettangolo dei parametri. L'area della sfera richiede $\sin\theta$, e vale $4\pi$.
 :::
 
-::: errore Scambiare i fattori nel prodotto vettoriale
+::: errore Ordine dei fattori nel prodotto vettoriale
 $\mathbf r_v\times\mathbf r_u=-\mathbf r_u\times\mathbf r_v$: il flusso cambia segno. Per l'area è indifferente, per il flusso va dichiarato il verso scelto.
 :::
 
-::: errore Moltiplicare la forza del campo per l'area
+::: errore Flusso come prodotto di intensità e area
 Vale quando il campo è perpendicolare alla superficie e uniforme. Un vento di $10$ m/s radente a una vela la attraversa con flusso zero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il fattore in un punto [base]
+::: esercizio Vettore normale e fattore di area [base]
 Per $z=x^2+y^2$ trova il vettore normale e il fattore di area in $(1,1,2)$.
 >>> soluzione
 **La normale.** $(-f_x,-f_y,1)=(-2,-2,1)$.
@@ -175,7 +175,7 @@ Per $z=x^2+y^2$ trova il vettore normale e il fattore di area in $(1,1,2)$.
 **Il fattore.** $\sqrt{4+4+1}=3$: lì un centimetro quadrato di pianta corrisponde a tre di superficie.
 :::
 
-::: esercizio Un tetto a falda [base]
+::: esercizio Area di un tetto inclinato [base]
 Un tetto piano segue $z=8-\tfrac34x$ sopra una pianta di $8\times10$ metri. Quanti metri quadrati di tegole servono?
 >>> soluzione
 **Il fattore.** $\sqrt{1+\tfrac9{16}}=\tfrac54$.
@@ -183,7 +183,7 @@ Un tetto piano segue $z=8-\tfrac34x$ sopra una pianta di $8\times10$ metri. Quan
 **L'area.** $80\cdot\tfrac54=100$ m². Su un piano il fattore è costante, l'inverso del coseno dell'inclinazione.
 :::
 
-::: esercizio Il cono [medio]
+::: esercizio Superficie laterale del cono [medio]
 Parametrizza il cono $z=\sqrt{x^2+y^2}\cdot\tfrac hR$, con $r\le R$, e ritrova la formula $A=\pi R\sqrt{R^2+h^2}$.
 >>> soluzione
 **I vettori.** $\mathbf r=(r\cos\theta,r\sin\theta,\tfrac{h}Rr)$. $\mathbf r_r=(\cos\theta,\sin\theta,\tfrac hR)$ è lungo $\sqrt{1+\tfrac{h^2}{R^2}}$; $\mathbf r_\theta$ è lungo $r$ e perpendicolare al primo.
@@ -193,7 +193,7 @@ Parametrizza il cono $z=\sqrt{x^2+y^2}\cdot\tfrac hR$, con $r\le R$, e ritrova l
 **A mano.** Tagliando il cono e stendendolo si ottiene uno spicchio di raggio $\sqrt{R^2+h^2}$: il cono si può spianare senza strappi, la sfera no.
 :::
 
-::: esercizio Il flusso che misura un volume [medio]
+::: esercizio Volume dal flusso di un campo [medio]
 Calcola il flusso uscente di $\mathbf F=(0,0,z)$ attraverso la sfera di raggio $1$. Che numero riconosci?
 >>> soluzione
 **L'integrando.** Sulla sfera la normale è $\mathbf r$, quindi $\mathbf F\cdot\mathbf n=z^2=\cos^2\theta$.
@@ -203,7 +203,7 @@ Calcola il flusso uscente di $\mathbf F=(0,0,z)$ attraverso la sfera di raggio $
 **Il volume della palla.** È una coincidenza che ha una ragione: si vedrà con il teorema della divergenza.
 :::
 
-::: esercizio La pioggia di traverso [avanzato]
+::: esercizio Flusso uniforme attraverso un grafico [avanzato]
 Un telo ha la forma del grafico $z=f(x,y)$ sopra un disco $D$, con il bordo a quota zero. Il vento inclina la pioggia: $\mathbf F=(a,0,-1)$. Mostra che l'acqua raccolta dipende ancora soltanto dall'area di $D$.
 >>> soluzione
 **Il flusso.** $\iint_D(a,0,-1)\cdot(-f_x,-f_y,1)\,dA=-a\iint_Df_x\,dA-|D|$.
@@ -215,21 +215,21 @@ Un telo ha la forma del grafico $z=f(x,y)$ sopra un disco $D$, con il bordo a qu
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice il prodotto vettoriale
+::: domanda Modulo del prodotto vettoriale
 $|\mathbf r_u\times\mathbf r_v|=0{,}5$ in un punto. Significa che lì:
 ( ) La superficie è inclinata di $30°$. | Il fattore da solo non determina un'inclinazione.
 (x) Un quadratino dei parametri arriva con metà area. | È il rapporto fra le aree.
 ( ) La superficie ha area $0{,}5$. | L'area totale è l'integrale di questo fattore.
 :::
 
-::: domanda Una finestra che ruota
+::: domanda Flusso e orientazione della superficie
 Una finestra di $2$ m² è investita da un vento uniforme di $3$ m/s che forma un angolo di $60°$ con la sua normale. Il flusso è:
 ( ) $6$ m³/s | Vale se il vento arriva perpendicolare al vetro.
 (x) $3$ m³/s | Conta la componente lungo la normale: $6\cos60°$.
 ( ) $5{,}2$ m³/s | Usa il seno, cioè la parte di vento che scorre lungo il vetro.
 :::
 
-::: domanda Due calotte
+::: domanda Area di calotte della stessa sfera
 Da una sfera di raggio $10$ si tagliano una calotta alta $2$ e una fascia equatoriale alta $2$. Le loro aree:
 ( ) La fascia ne ha di più. | È più lunga, e in compenso è più ripida, quindi più stretta.
 ( ) La calotta ne ha di più. | È più inclinata, e in compenso il suo cerchio è piccolo.

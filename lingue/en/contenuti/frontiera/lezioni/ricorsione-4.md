@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How an expression is read
+::: problema Interpretation of an arithmetic expression
 A calculator receives the line $2\cdot(3+4)-5$ and answers $9$. For a person it is easy: first the bracket, then the product, finally the difference. How do we explain it to a program, which has to cope even with brackets nested twenty levels deep?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 Let us start from a recursive structure hidden in a number. The exponent $13$ is halved like this: $13\to 6\to 3\to 1\to 0$. By following this chain a power is computed with very few multiplications.
 
-::: previsione Thirteen factors
+::: previsione Number of multiplications for a power
 To compute $2^{13}$ by multiplying $2$ by itself twelve multiplications are needed. Fast exponentiation halves the exponent at every call. How many calls does it open, counting the one with exponent $0$?
 ( ) Thirteen.
 ( ) Seven, that is, half.
@@ -108,7 +108,7 @@ The second result can also be read backwards: to hold a million nodes $20$ level
 
 ## Worked examples {#esempi}
 
-::: esempio Computing an expression
+::: esempio Evaluation of an expression tree
 Represent $2\cdot(3+4)-5$ and compute it.
 
 **The representation.** A number is a number; an operation is a triple: symbol, left, right. The expression becomes `("-", ("*", 2, ("+", 3, 4)), 5)`.
@@ -144,7 +144,7 @@ print(postorder(expression))
 **The execution.** The root asks for the value of the product, which asks for that of $2$ and that of the sum. The sum answers $7$, the product $14$, the root $14-5=9$. The correct order of the operations emerges from the structure, without any additional rule.
 :::
 
-::: esempio Eight queens
+::: esempio Eight queens problem
 In how many ways can eight queens be placed on a chessboard so that none attacks another? Two queens attack each other if they share a row, a column or a diagonal.
 
 **The decision.** Each row contains exactly one queen. We proceed row by row, choosing the column.
@@ -182,7 +182,7 @@ for n in range(4, 9):
 **The saving.** With one queen per row the possible arrangements are $8^8=16\,777\,216$. The program opens only $2057$ calls, because it abandons an arrangement as soon as two queens attack each other.
 :::
 
-::: esempio An infinite curve in a finite space
+::: esempio Koch curve
 The Koch curve is built like this: we divide a segment into three equal parts and replace the middle one with two segments of the same length, forming a spike. Then we repeat on each of the four segments obtained. Starting from the sides of an equilateral triangle we obtain a snowflake. How long is its outline?
 
 **The recurrence.** At each step one segment becomes four segments, each a third as long. The length is multiplied by $\tfrac43$.
@@ -194,21 +194,21 @@ The Koch curve is built like this: we divide a segment into three equal parts an
 
 ## Common mistakes {#errori}
 
-::: errore A stack that is too tall
+::: errore Excessive recursion depth
 Python normally accepts about a thousand nested calls. A function that goes through a list of ten thousand elements with one call per element is interrupted, even if it is correct. It pays to reserve recursion for structures whose depth grows slowly, such as well-filled trees and halvings, and to use a loop to go through long sequences.
 :::
 
-::: errore Forgetting to undo the choice
+::: errore Choice not undone in backtracking
 In backtracking the list of choices is shared by all the calls. If after the return the line that removes the last queen is missing, the following attempts start from an already dirty chessboard and the count comes out wrong, without any error message. The pair “do, undo” should be written together, around the call.
 :::
 
-::: errore Going round in circles in a maze
+::: errore Graph visit without memory of the nodes
 In a tree each node is reached by a single road. In a maze, or in a network of web pages, we can come back to the starting point, and a naive recursive visit goes on for ever. The remedy is to mark the places already visited before carrying on.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three visits [base]
+::: esercizio Traversals of a tree [base]
 Draw the tree of $(1+2)\cdot 3$ and write the preorder, inorder and postorder visits.
 >>> soluzione
 **The tree.** The last operation is the product, which stands at the root. On the left there is the sum, with leaves $1$ and $2$; on the right the leaf $3$.
@@ -220,7 +220,7 @@ Draw the tree of $(1+2)\cdot 3$ and write the preorder, inorder and postorder vi
 **Postorder.** Left, right, node: $1\;2\;+\;3\;\cdot$. Here the brackets are unnecessary.
 :::
 
-::: esercizio Measuring a tree [base]
+::: esercizio Height of an expression tree [base]
 Write the recursive definition of the height of an expression, in levels of nodes, and compute it for $2\cdot(3+4)-5$. Check the relation between numbers and operations.
 >>> soluzione
 **The definition.** A number has height $1$. An operation has height $1$ plus the greater of the heights of the two subtrees.
@@ -230,7 +230,7 @@ Write the recursive definition of the height of an expression, in levels of node
 **The check.** There are four numbers and three operations. The nodes are $7$, fewer than the maximum $2^4-1=15$ allowed by the height.
 :::
 
-::: esercizio The extent of a stain [medio]
+::: esercizio Area of a connected region [medio]
 In a grid some squares are walls. Write a function that counts the squares reachable from a point, moving horizontally and vertically. Why must the visited squares be marked?
 >>> soluzione
 **The definition.** A square outside the grid, a wall or a square already visited contributes $0$. Any other contributes $1$ plus the contributions of its four neighbours.
@@ -263,7 +263,7 @@ print(stain(0, 0))
 **The check.** From the top left corner we go down through three squares, then right by two, and find one more below: $3+2+1=6$. The squares at the top right and the one at the bottom right stay isolated.
 :::
 
-::: esercizio How many steps for the Koch curve [medio]
+::: esercizio Perimeter of the Koch snowflake [medio]
 A Koch snowflake starts from a triangle of side $1$. After how many steps does the perimeter exceed $100$? How many segments make it up at that point?
 >>> soluzione
 **The condition.** $3\left(\tfrac43\right)^n>100$, that is, $\left(\tfrac43\right)^n>33.3$.
@@ -273,7 +273,7 @@ A Koch snowflake starts from a triangle of side $1$. After how many steps does t
 **The segments.** The number of segments is multiplied by $4$ at every step: $3\cdot 4^{13}=201\,326\,592$. Each is $3^{-13}$ long, about six ten-millionths.
 :::
 
-::: esercizio The area of the snowflake [avanzato]
+::: esercizio Area of the Koch snowflake [avanzato]
 Let $A_0$ be the area of the initial triangle of the Koch snowflake. Find the area of the limiting figure.
 >>> soluzione
 **What is added.** At step $k$ a triangle is added on every existing segment. The segments before step $k$ are $3\cdot 4^{k-1}$.
@@ -287,21 +287,21 @@ Let $A_0$ be the area of the initial triangle of the Koch snowflake. Find the ar
 
 ## Did you get it? {#domande}
 
-::: domanda The shape of the data
+::: domanda Recursive data structure
 A document contains paragraphs and sections, and each section contains in turn paragraphs and sections. Which function counts the paragraphs in the most natural way?
 ( ) One loop inside another, one for the sections and one for the paragraphs. | Two loops reach two levels. Sections can be nested to any depth.
 (x) A function that adds up the direct paragraphs and calls itself on each section contained. | The function traces the definition: where the document contains a section, the function contains a call.
 ( ) A function that divides the document into two halves. | Halving is arbitrary: it might cut a section in two. The structure already suggests how to divide.
 :::
 
-::: domanda Reading the postorder form
+::: domanda Evaluation of postfix notation
 What is the value of the expression written in postorder form $5\;\;1\;\;2\;\;+\;\;\cdot$?
 ( ) $7$ | It would be $5\cdot 1+2$. In postorder form an operation acts on the two values that immediately precede it.
 (x) $15$ | The sign $+$ acts on $1$ and $2$ and gives $3$; the sign $\cdot$ acts on $5$ and $3$.
 ( ) $11$ | It would be $5\cdot 2+1$. The addition concerns the two nearest values, $1$ and $2$.
 :::
 
-::: domanda Abandoning a branch
+::: domanda Pruning of the search tree
 In the queens problem, why does the program open only $2057$ calls instead of the millions of possible arrangements?
 ( ) Because it stores the results already computed. | The partial positions are all different, and the program keeps no record of the results.
 ( ) Because it tries only some columns chosen at random. | It tries all the permitted columns of every row: the count is complete.

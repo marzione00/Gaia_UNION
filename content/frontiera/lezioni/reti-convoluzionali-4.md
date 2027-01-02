@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Trenta foto di funghi
+::: problema Classificazione con poche immagini
 Un'associazione di raccoglitori vuole un programma che distingua due funghi simili, uno buono e uno velenoso. Ha trenta foto per specie. Una rete per immagini ha milioni di pesi. Con sessanta foto si può imparare qualcosa? E se il programma funziona, sta guardando il fungo o il prato?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Spegnere una mappa
+::: previsione Ablazione di una mappa
 La rete a filtri del laboratorio riconosce $189$ cifre su duecento. Il suo ultimo strato ha venti mappe. Se se ne spegne **una**, quante cifre riconosce?
 ( ) Circa $180$ in ogni caso: un ventesimo in meno.
 (x) Dipende dalla mappa: da $125$ a $191$.
@@ -86,7 +86,7 @@ Una rete usa **qualunque** regolarità che nei dati di addestramento accompagni 
 
 L'errore su dati presi allo stesso modo resta bassissimo, e il guaio si vede solo su foto prese altrove. Per scoprirlo prima si copre una parte dell'immagine e si guarda se la risposta cambia: coprire il fungo deve contare più che coprire il prato.
 
-::: approfondimento Tre occhi che guardavano altrove
+::: approfondimento Scorciatoie in tre modelli diagnostici
 Nel $2018$ una rete che cercava la polmonite nelle radiografie funzionava bene negli ospedali da cui venivano i dati e peggio in altri: aveva imparato anche a riconoscere **da quale ospedale** veniva la lastra, perché gli ospedali avevano quote di malati diverse. Nel $2019$ Robert Geirhos e colleghi mostrarono a una rete addestrata su ImageNet un gatto con la pelle di un elefante: rispose «elefante». Per lei contava la trama più della forma. Nello stesso periodo si vide che tenere insieme foto dai contesti più vari, e trasformarle in tanti stili, riduce il difetto senza cancellarlo.
 :::
 
@@ -100,7 +100,7 @@ Nel $2018$ una rete che cercava la polmonite nelle radiografie funzionava bene n
 
 ## Esempi svolti {#esempi}
 
-::: esempio I funghi con una rete già pronta
+::: esempio Trasferimento dell'apprendimento per i funghi
 Una rete addestrata su un milione di foto descrive ogni immagine con $512$ numeri. Quanti pesi si imparano per distinguere due specie? Con sessanta foto basta?
 
 **I pesi.** Una logistica sola: $512+1=513$.
@@ -110,7 +110,7 @@ Una rete addestrata su un milione di foto descrive ogni immagine con $512$ numer
 **La lettura.** Con un freno adatto è un problema ordinario. Imparare da zero i milioni di pesi degli altri strati con le stesse foto sarebbe impossibile. Per una decisione da cui dipende un avvelenamento, comunque, il programma aiuta e un esperto decide.
 :::
 
-::: esempio Due riquadri
+::: esempio Rapporto fra intersezione e unione
 Il riquadro vero va da $(2,2)$ a $(8,6)$, quello previsto da $(4,3)$ a $(10,7)$. L'oggetto è trovato?
 
 **La parte comune** va da $(4,3)$ a $(8,6)$: $4\cdot3=12$.
@@ -120,7 +120,7 @@ Il riquadro vero va da $(2,2)$ a $(8,6)$, quello previsto da $(4,3)$ a $(10,7)$.
 **La lettura.** Con la soglia di $0{,}5$ no, anche se a occhio i due riquadri si coprono per metà: metà di ciascuno, un terzo del totale.
 :::
 
-::: esempio Una prova sospetta
+::: esempio Dipendenza fra immagini di prova
 Un modello distingue due specie di uccelli con il $98\%$ di risposte giuste. Coprendo l'uccello con un rettangolo grigio si scende al $91\%$. Che cosa se ne deduce?
 
 **Il conto.** Con due specie ugualmente frequenti tirare a sorte dà il $50\%$. Senza uccello ci si aspetterebbe quello.
@@ -172,21 +172,21 @@ Il filtro cerca l'incrocio di una T. La tabella dice quanto cala il suo voto qua
 
 ## Gli errori tipici {#errori}
 
-::: errore Dare un nome umano a ogni mappa
+::: errore Interpretazione umana di una mappa
 Guardando le dieci immagini che accendono di più una mappa viene spontaneo dire «è la mappa dei gatti». Le altre migliaia che la accendono un po' meno raccontano spesso un'altra storia. Il nome si verifica cercando le eccezioni.
 :::
 
-::: errore Trasferire verso un mondo troppo diverso
+::: errore Trasferimento fra domini lontani
 Una descrizione nata da foto di strada e di animali aiuta con i funghi, meno con le radiografie, poco con gli spettri di una stella. Si prova: se con pochi dati la descrizione riusata va peggio di un modello semplice, è quella sbagliata.
 :::
 
-::: errore Fidarsi di una prova presa nello stesso modo
+::: errore Prova raccolta nelle stesse condizioni
 Dividere a caso le stesse sessanta foto fra imparare e provare lascia in entrambi i gruppi lo stesso prato e la stessa macchina fotografica. La prova che conta usa foto di un altro luogo, di un altro giorno, di un'altra mano.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio L'ultimo strato [base]
+::: esercizio Parametri dell'ultimo strato [base]
 Una rete già pronta descrive un'immagine con $1280$ numeri. Quanti pesi si addestrano per riconoscere $5$ tipi di foglie? Quanti esempi per peso si hanno con $2000$ foto?
 >>> soluzione
 **I pesi.** $5\cdot1281=6405$.
@@ -194,7 +194,7 @@ Una rete già pronta descrive un'immagine con $1280$ numeri. Quanti pesi si adde
 **Gli esempi per peso.** $\tfrac{2000}{6405}\approx 0{,}31$: serve un freno, e dopo la prova si può pensare di liberare qualche altro strato.
 :::
 
-::: esercizio Riquadri che si sovrappongono [base]
+::: esercizio Riquadro contenuto in un altro [base]
 Un riquadro previsto contiene interamente quello vero ed è grande il doppio. Quanto vale l'IoU? E se è grande la metà ed è contenuto in quello vero?
 >>> soluzione
 **Il doppio.** Parte comune $1$, unione $2$: $0{,}5$.
@@ -202,7 +202,7 @@ Un riquadro previsto contiene interamente quello vero ed è grande il doppio. Qu
 **La metà.** Parte comune $0{,}5$, unione $1$: ancora $0{,}5$. La misura punisce allo stesso modo l'eccesso e il difetto.
 :::
 
-::: esercizio Tre mappe, sette prove [medio]
+::: esercizio Ablazione di coppie di mappe [medio]
 Una rete con tre mappe riconosce $90$ immagini su $100$. Senza $A$ ne riconosce $88$, senza $B$ $87$, senza $C$ $70$. Senza $A$ e $B$ insieme $40$. Che cosa si può dire di $A$, $B$ e $C$? Quale prova manca per un quadro completo?
 >>> soluzione
 **$A$ e $B$** perdono $2$ e $3$ da sole e $50$ insieme: dicono quasi la stessa cosa, e la rete ne ha bisogno almeno una.
@@ -212,7 +212,7 @@ Una rete con tre mappe riconosce $90$ immagini su $100$. Senza $A$ ne riconosce 
 **Mancano** le coppie con $C$ e il caso senza nessuna, che dà il punto di partenza.
 :::
 
-::: esercizio Scoprire la scorciatoia [medio]
+::: esercizio Verifica di una scorciatoia [medio]
 Un modello per i nei pericolosi va benissimo in prova. Un medico nota che in quasi tutte le foto dei nei pericolosi compare un righello. Proponi due prove, senza raccogliere foto nuove, per sapere se il modello guarda il righello. Poi proponi un rimedio.
 >>> soluzione
 **Prima prova.** Coprire il righello nelle foto che ce l'hanno: se la probabilità di pericolo scende molto, il modello lo usava.
@@ -222,7 +222,7 @@ Un modello per i nei pericolosi va benissimo in prova. Un medico nota che in qua
 **Il rimedio.** Ritagliare le foto attorno al neo, oppure aggiungere righelli a caso in entrambe le classi, così che smettano di indicare la risposta. Poi riprovare, anche su foto di un altro ambulatorio.
 :::
 
-::: esercizio Una classe per quadretto [avanzato]
+::: esercizio Segmentazione e classi sbilanciate [avanzato]
 Una foto $256\times256$ va divisa in «strada» e «altro». La strada occupa il $10\%$. Un modello risponde sempre «altro». Quanti quadretti indovina? Quanto vale l'IoU della strada? Un secondo modello trova l'$80\%$ della strada e segna come strada anche il $5\%$ del resto: calcola le stesse misure.
 >>> soluzione
 **Il primo.** Indovina il $90\%$ dei quadretti, e l'IoU della strada è $0$: la quota di quadretti giusti qui inganna.
@@ -234,21 +234,21 @@ Una foto $256\times256$ va divisa in «strada» e «altro». La strada occupa il
 
 ## Hai capito? {#domande}
 
-::: domanda Quali strati riusare
+::: domanda Scelta degli strati da riutilizzare
 Hai duecento foto di conchiglie e una rete addestrata su foto di ogni genere. Da dove conviene cominciare?
 (x) Tenere fermi gli strati a filtri e addestrare l'ultimo. | Bordi, trame e forme servono anche alle conchiglie; resta da imparare come leggerli.
 ( ) Tenere fermo l'ultimo strato e addestrare i primi. | L'ultimo parla delle classi vecchie: è proprio quello da cambiare.
 ( ) Riaddestrare tutto da pesi casuali. | Milioni di pesi con duecento foto: ricorderebbe tutto a memoria.
 :::
 
-::: domanda Una mappa inutile
+::: domanda Mappa ridondante
 Spegnendo una mappa le risposte giuste restano le stesse. Che cosa si può concludere?
 (x) Su questi dati le altre bastano a sostituirla. | È una frase sulla mappa e sulle sue compagne, su questi casi.
 ( ) La mappa si può cancellare insieme a tutte quelle con lo stesso risultato. | Più mappe possono coprirsi a vicenda: insieme contano.
 ( ) La mappa si accende di rado. | Può accendersi spesso e ripetere ciò che dicono le altre.
 :::
 
-::: domanda Il novantanove per cento
+::: domanda Affidabilità di un'accuratezza elevata
 Una rete distingue foto di mucche e di cammelli con il $99\%$ di successo. Le mostri una mucca su una spiaggia e risponde «cammello». Qual è la spiegazione più probabile?
 ( ) La rete ha troppi pochi strati. | Più strati userebbero la stessa scorciatoia, forse meglio.
 ( ) Un errore su cento è normale, e questo è capitato. | Può essere, e il tipo di errore suggerisce una causa da verificare.

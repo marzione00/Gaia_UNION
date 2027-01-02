@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The same A, two instruments
+::: problema Timbre and harmonic content
 A flute and a violin play the same note, $440$ vibrations per second. The ear tells them apart in an instant. The two waves repeat with the same period and have different shapes: soft the first, angular the second. How do we describe a shape with numbers, so as to be able to measure it, transmit it and rebuild it?
 :::
 
@@ -31,7 +31,7 @@ The analogy of the swing has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Manufacturing a corner
+::: previsione Square wave as a sum of sines
 The square wave is $1$ for half a period and $-1$ for the other half. It has right angles, sines are smooth. Which harmonics are needed?
 ( ) only the first
 ( ) all of them, with the same weight
@@ -90,7 +90,7 @@ Does the series converge to $f$? **Dirichlet's theorem** gives a convenient answ
 | sawtooth: $x$ on $(-\pi,\pi)$ | $2\left(\sin x-\tfrac{\sin2x}2+\tfrac{\sin3x}3-\dots\right)$ |
 | triangular: $\lvert x\rvert$ on $[-\pi,\pi]$ | $\tfrac\pi2-\tfrac4\pi\left(\cos x+\tfrac{\cos3x}9+\tfrac{\cos5x}{25}+\dots\right)$ |
 
-::: approfondimento The prefect who heated rings
+::: approfondimento Fourier and the propagation of heat
 Joseph Fourier was studying how a metal ring heated at one point cools. In 1807 he presented to the Academy in Paris a scandalous idea: any distribution of temperature, even with jumps, is a sum of sines and cosines. Lagrange opposed it strongly, because a sum of smooth functions seemed to him unable to make a corner. Meanwhile Fourier was prefect of the Isère, had marshes drained and edited the materials collected in Egypt with Napoleon. His treatise came out only in 1822. He was right in substance and wrong in the proofs, and to put things right Dirichlet, Riemann, Cantor and Lebesgue had to clarify what a function, an integral and an infinite set are. Few practical ideas have produced so much theory.
 :::
 
@@ -102,7 +102,7 @@ Joseph Fourier was studying how a metal ring heated at one point cools. In 1807 
 
 ## Worked examples {#esempi}
 
-::: esempio The square wave
+::: esempio Coefficients of the square wave
 $f(x)=1$ on $(0,\pi)$, $-1$ on $(-\pi,0)$.
 
 **Parity.** It is odd: $a_n=0$ for every $n$. For $b_n$ the product of two odd functions is even, and twice half the area is enough.
@@ -114,7 +114,7 @@ $f(x)=1$ on $(0,\pi)$, $-1$ on $(-\pi,0)$.
 **A free check.** At $x=\tfrac\pi2$ the series gives $1=\tfrac4\pi\left(1-\tfrac13+\tfrac15-\dots\right)$, which is Leibniz's formula for $\tfrac\pi4$.
 :::
 
-::: esempio The sawtooth of a violin
+::: esempio Sawtooth wave
 The string of a violin, dragged by the bow, almost follows a sawtooth: $f(x)=x$ on $(-\pi,\pi)$. What are the coefficients?
 
 **Parity.** Odd again: only sines.
@@ -159,21 +159,21 @@ For the mixed wave the ingredients come out exactly. For the other two a hundred
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the half of a₀
+::: errore Coefficient $a_0$ and mean value
 $a_0=\tfrac1\pi\int f$ is twice the mean. In the series $\tfrac{a_0}2$ appears, so that the formula for the $a_n$ holds for $n=0$ too.
 :::
 
-::: errore Integrating over a stretch that is not a period
+::: errore Orthogonality outside a full period
 On $[0,\pi]$ the product of sine and cosine has a non-zero integral in many cases. The sieve works over a whole period.
 :::
 
-::: errore Expecting the value of the function at a jump
+::: errore Value of the series at a jump
 At $x=0$ the series of the square wave is $0$, whatever value was assigned to $f(0)$. At jumps the series always chooses the halfway point.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading without integrating [base]
+::: esercizio Coefficients read directly [base]
 Find the Fourier coefficients of $f(x)=3+2\sin x-\cos4x$ and of $g(x)=\sin^2x$.
 >>> soluzione
 **The first.** It is already written as a series: $a_0=6$, $b_1=2$, $a_4=-1$, the others zero.
@@ -181,7 +181,7 @@ Find the Fourier coefficients of $f(x)=3+2\sin x-\cos4x$ and of $g(x)=\sin^2x$.
 **The second.** $\sin^2x=\tfrac12-\tfrac12\cos2x$: $a_0=1$, $a_2=-\tfrac12$. An identity is worth as much as an integral.
 :::
 
-::: esercizio What is missing [base]
+::: esercizio Parity and zero coefficients [base]
 Without calculating, say which coefficients are zero for $x^3$ on $(-\pi,\pi)$, for $|\sin x|$ and for $x\cos x$ on $(-\pi,\pi)$.
 >>> soluzione
 **The first and the third.** They are odd: all the $a_n$ are zero, mean included.
@@ -189,7 +189,7 @@ Without calculating, say which coefficients are zero for $x^3$ on $(-\pi,\pi)$, 
 **The second.** It is even: $b_n=0$. Moreover it repeats every $\pi$, so the odd harmonics are missing: there remain $\cos2x,\cos4x,\dots$ and the mean $\tfrac2\pi$.
 :::
 
-::: esercizio A repeated pulse [medio]
+::: esercizio Rectangular pulse train [medio]
 $f$ is $1$ for $|x|<\tfrac\pi6$ and $0$ in the rest of the period. Find the coefficients. Which harmonic vanishes first?
 >>> soluzione
 **The mean.** $\tfrac1{2\pi}\cdot\tfrac\pi3=\tfrac16$.
@@ -199,7 +199,7 @@ $f$ is $1$ for $|x|<\tfrac\pi6$ and $0$ in the rest of the period. Find the coef
 **The zero.** $\sin\tfrac{n\pi}6=0$ for the first time at $n=6$: in a pulse one sixth of a period wide fits exactly one full oscillation of $\cos6x$, which cancels out. A narrower pulse shifts the zero higher: short signals occupy many frequencies.
 :::
 
-::: esercizio Changing the period [medio]
+::: esercizio Spectrum of a $1$ kHz square wave [medio]
 A square wave between $-5$ V and $5$ V has frequency $1$ kHz. Which frequencies does it contain, and with what amplitudes the first three?
 >>> soluzione
 **The frequencies.** The odd multiples: $1$, $3$, $5$ kHz and so on.
@@ -207,7 +207,7 @@ A square wave between $-5$ V and $5$ V has frequency $1$ kHz. Which frequencies 
 **The amplitudes.** $5\cdot\tfrac4{\pi n}$: $6.37$ V, $2.12$ V, $1.27$ V. The first harmonic is higher than the wave itself, and the others correct it.
 :::
 
-::: esercizio Euler's sum [avanzato]
+::: esercizio Basel problem [avanzato]
 Calculate the Fourier series of $f(x)=x^2$ on $[-\pi,\pi]$ and, choosing a point, find $\sum_{n\ge1}\tfrac1{n^2}$.
 >>> soluzione
 **The mean.** $\tfrac1{2\pi}\int_{-\pi}^\pi x^2dx=\tfrac{\pi^2}3$.
@@ -221,21 +221,21 @@ Calculate the Fourier series of $f(x)=x^2$ on $[-\pi,\pi]$ and, choosing a point
 
 ## Did you get it? {#domande}
 
-::: domanda What a coefficient measures
+::: domanda Meaning of a zero coefficient
 $b_7=0$ for a certain wave. What does it mean?
 ( ) The wave vanishes seven times in a period. | The coefficient is a mean, and is silent about the zeros.
 (x) The wave is perpendicular to $\sin7x$. | The product of the two has zero mean over a period.
 ( ) Frequency $7$ is completely absent. | $\cos7x$ could be there: $a_7=0$ is needed too.
 :::
 
-::: domanda Smoothness and speed
+::: domanda Regularity and decay of the coefficients
 Of two waves, one has coefficients falling like $\tfrac1n$, the other like $\tfrac1{n^3}$. Which has a jump?
 (x) The first. | A jump leaves in the recipe a slow fall like $\tfrac1n$.
 ( ) The second. | Coefficients that fall fast indicate a very smooth wave.
 ( ) It is impossible to say. | The speed of the fall is precisely the fingerprint of smoothness.
 :::
 
-::: domanda The partial sum
+::: domanda Best quadratic approximation
 We want to approximate $f$ with $\alpha+\beta\sin x$ making the mean squared error smallest. Which values should we choose?
 ( ) Those that make the curve pass through two points of $f$. | The curve would pass through the two points and could be very wrong elsewhere.
 (x) The mean of $f$ and $b_1$. | The Fourier coefficients are the projection, and the projection is the closest point.

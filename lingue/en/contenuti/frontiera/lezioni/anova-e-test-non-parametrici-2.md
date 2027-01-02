@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A torn table
+::: problema Incomplete analysis-of-variance table
 In an old report you find this table, with some of the boxes stained: “between the varieties of wheat: sum $180$, degrees $3$; within: sum illegible, degrees illegible; total: sum $420$, degrees $23$”. The text concludes that the varieties are different. Can you rebuild the rest and check?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The threshold
+::: previsione Critical value and sample size
 With three groups of five data the threshold at $5\%$ for $F$ is $3.9$. With three groups of forty data it will be
 ( ) eight times larger
 ( ) about the same, because there are still three groups
@@ -75,7 +75,7 @@ The test looks at one tail only, the right one: different groups can only enlarg
 
 **When the variances are different.** With groups of the same size the test holds up well. With groups very different in number and in spread it can err in both directions: if the small group is the most spread, the false alarms greatly exceed $5\%$. In that case Welch's version is used.
 
-::: approfondimento A letter as a tribute
+::: approfondimento Origin of the letter $F$
 Fisher never called the ratio $F$. He published the tables of $z=\tfrac12\ln F$, convenient because its law is almost symmetric. It was the American George Snedecor, in $1934$, who prepared tables of the ratio itself, easier to use without logarithms, and chose the letter in honour of Fisher. Snedecor directed in Ames, Iowa, one of the first university institutes of statistics, born to help those who studied maize and pigs. Fisher, it is said, would have preferred people to go on using his $z$. The letter won, as convenient notations usually do.
 :::
 
@@ -89,7 +89,7 @@ For normal data of equal variance the coordinates in any perpendicular axes are 
 
 ## Worked examples {#esempi}
 
-::: esempio Repairing the table
+::: esempio Reconstruction of a table
 Complete the torn table and check the conclusion, knowing that the threshold at $5\%$ with $3$ and $20$ degrees is $3.10$.
 
 **The differences.** Within: $420-180=240$, degrees $23-3=20$.
@@ -99,7 +99,7 @@ Complete the torn table and check the conclusion, knowing that the threshold at 
 **The ratio.** $F=5$, beyond $3.10$: the conclusion holds. There were four varieties, and if the groups were equal each had six plots.
 :::
 
-::: esempio An experiment to be designed
+::: esempio Sample size for a given effect
 Three means $10$, $10$, $12$ with $\sigma=3$ are foreseen. How many data per group are needed for $F$ to be around $5$?
 
 **The means.** The overall one is $10.67$, the sum of the squared deviations $0.44+0.44+1.78=2.67$.
@@ -144,21 +144,21 @@ In all three cases the groups have the same mean, and every alarm is false. The 
 
 ## Common mistakes {#errori}
 
-::: errore Comparing sums instead of mean squares
+::: errore Sums of squares in place of mean squares
 A sum of squares grows with the number of items it contains. Between the groups $20$ and within $80$ can be a huge effect, if there are $80$ degrees within.
 :::
 
-::: errore Getting the degrees wrong
+::: errore Wrong degrees of freedom
 The degrees within the groups are $N-k$, one lost for each estimated mean. Writing $N-1$ mixes the “within” item with the total. The check is immediate: the degrees must add up.
 :::
 
-::: errore Publishing only F and p
+::: errore Result reduced to $F$ and $p$
 The reader wants to know which means, how different, with what uncertainty. A table without the means is a verdict without the news.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Another table [base]
+::: esercizio Table for five diets [base]
 Five diets, eight mice per diet. $SQ_f=48$, $SQ_d=105$. Complete the table and compare $F$ with the threshold $2.64$.
 >>> soluzione
 **The degrees.** $4$, $35$ and $39$.
@@ -168,7 +168,7 @@ Five diets, eight mice per diet. $SQ_f=48$, $SQ_d=105$. Complete the table and c
 **The ratio.** $F=4$, beyond the threshold. The explained share is $\tfrac{48}{153}\approx 0.31$.
 :::
 
-::: esercizio Intervals with the common variance [base]
+::: esercizio Intervals with pooled variance [base]
 In the example of the plants $QM_d=0.389$ with $27$ degrees and $t_{27}=2.05$. Write the interval at $95\%$ for the mean of treatment $2$, $5.53$, with ten plants.
 >>> soluzione
 **The error.** $\sqrt{0.0389}\approx 0.197$.
@@ -176,7 +176,7 @@ In the example of the plants $QM_d=0.389$ with $27$ degrees and $t_{27}=2.05$. W
 **The interval.** $5.53\pm 0.40$: from $5.12$ to $5.93$. Using all three groups for the variance has taken the degrees from $9$ to $27$.
 :::
 
-::: esercizio Changing units [medio]
+::: esercizio Invariance of $F$ under linear transformations [medio]
 We switch from grams to milligrams, then add to every weight the tare of $20$ milligrams. What changes in the table and what stays? Why?
 >>> soluzione
 **The tare.** It moves all the means by the same quantity: the deviations, and therefore the table, stay identical.
@@ -186,7 +186,7 @@ We switch from grams to milligrams, then add to every weight the tare of $20$ mi
 **The ratio.** $F$ is a ratio of quantities with the same unit and stays the same, like $p$ and $\eta^2$.
 :::
 
-::: esercizio From the summaries to the table [medio]
+::: esercizio Table from means and deviations [medio]
 An article reports only the means and standard deviations of three groups of $12$: $20\pm4$, $23\pm5$, $26\pm4$. Rebuild $F$.
 >>> soluzione
 **Within.** With equal groups $QM_d$ is the mean of the variances: $\tfrac{16+25+16}3=19$, with $33$ degrees.
@@ -196,7 +196,7 @@ An article reports only the means and standard deviations of three groups of $12
 **The ratio.** $F\approx 5.7$, beyond the threshold $3.28$. Means, standard deviations and numbers are enough to redo someone else's calculation.
 :::
 
-::: esercizio Many degrees in the denominator [avanzato]
+::: esercizio Chi-squared limit of the $F$ distribution [avanzato]
 Show that for $b\to\infty$ the law $F_{a,b}$ approaches that of $\tfrac{\chi^2_a}a$. Check with the threshold at $5\%$ of a chi-square with two degrees, which is found exactly from $P(\chi^2_2>x)=e^{-x/2}$.
 >>> soluzione
 **The denominator.** $\tfrac Vb$ is the mean of $b$ squares of standard normals: by the law of large numbers it tends to $1$.
@@ -208,21 +208,21 @@ Show that for $b\to\infty$ the law $F_{a,b}$ approaches that of $\tfrac{\chi^2_a
 
 ## Did you get it? {#domande}
 
-::: domanda One tail only
+::: domanda Right tail of the $F$ test
 Why does the $F$ test look only at the right tail, even though the means can differ in any direction?
 ( ) Because the $F$ law has only positive values. | It is true, and alone it would not explain which tail to look at.
 (x) Any difference between the means enters squared and can only enlarge the numerator. | The direction is lost, the distance remains.
 ( ) To have more power, at the choice of the analyst. | There is no choice: the left tail collects means that are too similar.
 :::
 
-::: domanda Two experiments with the same F
+::: domanda Same $F$ with different sample sizes
 Two experiments give $F=4$, the first with $N=15$ and the second with $N=1500$, three groups each. Where is the explained share larger?
 ( ) It is the same, because $F$ is the same. | The share also depends on the degrees of freedom.
 (x) In the first: about $0.40$ against $0.005$. | With few data a large effect is needed to reach the same ratio.
 ( ) In the second, because there are more data. | With many data even a tiny effect reaches $F=4$.
 :::
 
-::: domanda The small group
+::: domanda Unequal variances and unbalanced sizes
 A group of four observations is much more spread than the other two, of thirty. What is best?
 ( ) Use the usual table: the $F$ test is robust. | It is so with groups of similar size.
 ( ) Remove the four observations. | The information about that treatment would be thrown away.

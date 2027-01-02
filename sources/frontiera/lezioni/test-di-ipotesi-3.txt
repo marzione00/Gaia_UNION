@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Le classi del Titanic ¦ The classes of the Titanic
+::: problema Indipendenza fra classe e sopravvivenza ¦ Independence of class and survival
 Nel naufragio del Titanic si salvarono $203$ passeggeri di prima classe su $325$, $118$ di seconda su $285$, $178$ di terza su $706$, e $212$ membri dell'equipaggio su $885$. In tutto $711$ su $2201$, il $32\%$. Differenze così possono uscire per caso, se la classe non contava?
 @ In the sinking of the Titanic $203$ first-class passengers out of $325$ were saved, $118$ in second out of $285$, $178$ in third out of $706$, and $212$ members of the crew out of $885$. In all $711$ out of $2201$, $32\%$. Can differences like these come out by chance, if class did not count?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The barista also discovers who it was. The test says that the shares are different; to know where and why we must look at the boxes and at the story.
 
 # esperimento
-::: previsione Le stesse quote, più persone ¦ The same shares, more people
+::: previsione Statistica chi quadro e numerosità ¦ Chi-squared statistic and sample size
 Una cura funziona in $30$ pazienti su $50$, un'altra in $18$ su $50$. In uno studio più grande $300$ su $500$ e $180$ su $500$. Le quote sono identiche. Che cosa fa la distanza $\chi^2$?
 @ One treatment works in $30$ patients out of $50$, another in $18$ out of $50$. In a larger study $300$ out of $500$ and $180$ out of $500$. The shares are identical. What does the distance $\chi^2$ do?
 ( ) Resta uguale: contano le quote.
@@ -86,7 +86,7 @@ La stessa somma confronta i conteggi con una legge dichiarata in anticipo: è il
 @ | does only the order count? | ranks | [rank tests](unit:anova-e-test-non-parametrici-4) |
 Valori oltre i quali il chi quadro è significativo al $5\%$: $3{,}84$ con un grado, $5{,}99$ con due, $7{,}81$ con tre, $11{,}07$ con cinque.
 @ Values beyond which the chi-square is significant at $5\%$: $3.84$ with one degree, $5.99$ with two, $7.81$ with three, $11.07$ with five.
-::: approfondimento Piselli troppo perfetti ¦ Peas too perfect
+::: approfondimento Dati di Mendel ¦ Mendel's data
 In uno dei suoi incroci Gregor Mendel contò $315$ piselli lisci e gialli, $108$ lisci e verdi, $101$ rugosi e gialli, $32$ rugosi e verdi. La sua teoria prevedeva $9:3:3:1$, e la distanza è $0{,}47$ con tre gradi: un accordo splendido. Nel $1936$ Ronald Fisher sommò le distanze di tutti gli esperimenti di Mendel e trovò circa $42$ con $84$ gradi di libertà. Dati genuini danno di solito una distanza vicina al numero dei gradi; un accordo così buono capita meno di una volta su diecimila. Forse un assistente sapeva che cosa ci si aspettava, forse gli esperimenti si fermavano quando i conti tornavano. La discussione dura da allora. La teoria di Mendel è giusta, e i suoi numeri sono un po' troppo belli.
 @ In one of his crosses Gregor Mendel counted $315$ round and yellow peas, $108$ round and green, $101$ wrinkled and yellow, $32$ wrinkled and green. His theory predicted $9:3:3:1$, and the distance is $0.47$ with three degrees: a splendid agreement. In $1936$ Ronald Fisher added up the distances of all Mendel's experiments and found about $42$ with $84$ degrees of freedom. Genuine data usually give a distance close to the number of degrees; an agreement this good happens less than once in ten thousand times. Perhaps an assistant knew what was expected, perhaps the experiments stopped when the sums came out right. The discussion has lasted ever since. Mendel's theory is right, and his numbers are slightly too good.
 :::
@@ -101,7 +101,7 @@ il quadrato di una binomiale standardizzata. Per il teorema limite centrale $Z$ 
 @ **The degrees of a table.** The deviations $O-E$ add up to zero in every row and in every column. Once those of $r-1$ rows and $c-1$ columns are chosen freely, the others are forced: $(r-1)(c-1)$ directions remain. For a $2\times2$ table one remains, and $\chi^2$ is the square of the difference between the two shares divided by its standard error, calculated with the common share. $\square$
 
 # esempi
-::: esempio Il mais di Darwin ¦ Darwin's maize
+::: esempio Dati di Darwin sul mais ¦ Darwin's maize data
 Darwin coltivò quindici coppie di piantine di mais nello stesso vaso: una nata da incrocio, una da autofecondazione. Le differenze di altezza, in pollici, hanno media $2{,}62$ e deviazione $4{,}72$; tredici su quindici sono positive. L'incrocio dà piante più alte?
 @ Darwin grew fifteen pairs of maize seedlings in the same pot: one born of crossing, one of self-fertilisation. The differences in height, in inches, have mean $2.62$ and standard deviation $4.72$; thirteen out of fifteen are positive. Does crossing give taller plants?
 **Il test.** Sono coppie: Student sulle differenze. $t=\tfrac{2{,}62}{4{,}72/\sqrt{15}}\approx 2{,}15$ con $14$ gradi, $p\approx 0{,}050$.
@@ -111,7 +111,7 @@ Darwin coltivò quindici coppie di piantine di mais nello stesso vaso: una nata 
 **La lettura.** I due test danno pesi diversi alle due coppie in cui la pianta autofecondata è molto più alta. Il primo le sente in pieno, il secondo conta due segni meno. Quale usare si decide prima, pensando a quanto sono plausibili valori lontani.
 @ **The reading.** The two tests give different weights to the two pairs in which the self-fertilised plant is much taller. The first feels them fully, the second counts two minus signs. Which to use is decided beforehand, thinking about how plausible far values are.
 :::
-::: esempio Coppie o gruppi? ¦ Pairs or groups?
+::: esempio Dati accoppiati e dati indipendenti ¦ Paired data and independent data
 Quattro situazioni: (a) pressione di venti persone prima e dopo una cura; (b) stipendi di trenta tecnici e quaranta impiegati; (c) voti di due correttori sugli stessi compiti; (d) durata di pile di due marche. Quale test per ognuna?
 @ Four situations: (a) blood pressure of twenty people before and after a treatment; (b) salaries of thirty technicians and forty clerks; (c) marks of two examiners on the same papers; (d) duration of batteries of two brands. Which test for each?
 **Coppie.** (a) e (c): ogni numero del primo gruppo ha un compagno naturale nel secondo.
@@ -149,21 +149,21 @@ Per ogni classe si leggono i salvati visti, quelli attesi e il contributo della 
 @ For each class we read the saved seen, those expected and the contribution of the box.
 
 # errori
-::: errore Mettere percentuali nella tabella ¦ Putting percentages in the table
+::: errore Percentuali al posto dei conteggi ¦ Percentages in place of counts
 Il chi quadro lavora sui conteggi. Con percentuali al loro posto si finge di avere sempre cento osservazioni, e il risultato perde significato.
 @ The chi-square works on counts. With percentages in their place we pretend to have always a hundred observations, and the result loses meaning.
 :::
-::: errore Contare la stessa persona due volte ¦ Counting the same person twice
+::: errore Unità conteggiata più volte ¦ Unit counted several times
 Ogni unità deve stare in una casella sola. Se venti persone assaggiano entrambe le bibite, quaranta risposte in tabella violano l'indipendenza: si lavora sulle coppie.
 @ Every unit must be in one box only. If twenty people taste both drinks, forty answers in the table violate independence: we work on the pairs.
 :::
-::: errore Leggere una causa in una tabella ¦ Reading a cause in a table
+::: errore Causa dedotta da una tabella ¦ Cause inferred from a table
 La terza classe aveva anche più uomini, cabine più lontane dai ponti e regole diverse. Il test esclude il caso; le spiegazioni si confrontano con altri dati.
 @ Third class also had more men, cabins farther from the decks and different rules. The test excludes chance; the explanations are compared with other data.
 :::
 
 # esercizi
-::: esercizio Un dado ¦ A die [base]
+::: esercizio Test di adattamento per un dado ¦ Goodness-of-fit test for a die [base]
 In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con $11{,}07$. Il dado è sospetto?
 @ In $60$ throws a die gives $12,8,10,14,6,10$. Calculate $\chi^2$ and compare it with $11.07$. Is the die suspicious?
 >>> soluzione
@@ -173,7 +173,7 @@ In $60$ lanci un dado dà $12,8,10,14,6,10$. Calcola $\chi^2$ e confrontalo con 
 **La distanza.** $\tfrac{4+4+0+16+16+0}{10}=4$, con cinque gradi: del tutto ordinaria.
 @ **The distance.** $\tfrac{4+4+0+16+16+0}{10}=4$, with five degrees: entirely ordinary.
 :::
-::: esercizio Scegliere ¦ Choosing [base]
+::: esercizio Scelta del test adatto ¦ Choice of the appropriate test [base]
 Quale test per: (a) il giorno della settimana influisce sul numero di incidenti, con sette conteggi; (b) la statura media di un campione è $175$; (c) fumatori e non fumatori per classe di età; (d) lo stesso esercizio svolto con la mano destra e con la sinistra?
 @ Which test for: (a) whether the day of the week affects the number of accidents, with seven counts; (b) whether the mean height of a sample is $175$; (c) smokers and non-smokers by age group; (d) the same exercise done with the right hand and with the left?
 >>> soluzione
@@ -183,7 +183,7 @@ Quale test per: (a) il giorno della settimana influisce sul numero di incidenti,
 **Le misure.** (b) Student su un campione. (d) Student sulle differenze, perché ogni persona ha usato entrambe le mani.
 @ **The measurements.** (b) One-sample Student. (d) Student on the differences, because every person used both hands.
 :::
-::: esercizio Due cure ¦ Two treatments [medio]
+::: esercizio Test chi quadro su due cure ¦ Chi-squared test on two treatments [medio]
 Per la tabella $30,20$ e $18,32$ calcola gli attesi, $\chi^2$ e la statistica $z$ della differenza fra le quote con quota comune $0{,}48$. Verifica che $z^2=\chi^2$.
 @ For the table $30,20$ and $18,32$ calculate the expected counts, $\chi^2$ and the $z$ statistic of the difference between the shares with common share $0.48$. Check that $z^2=\chi^2$.
 >>> soluzione
@@ -196,7 +196,7 @@ Per la tabella $30,20$ e $18,32$ calcola gli attesi, $\chi^2$ e la statistica $z
 **La differenza.** $z=\tfrac{0{,}60-0{,}36}{\sqrt{0{,}48\cdot 0{,}52\cdot\frac2{50}}}=\tfrac{0{,}24}{0{,}0999}\approx 2{,}40$, e $2{,}40^2\approx 5{,}77$.
 @ **The difference.** $z=\tfrac{0.60-0.36}{\sqrt{0.48\cdot 0.52\cdot\frac2{50}}}=\tfrac{0.24}{0.0999}\approx 2.40$, and $2.40^2\approx 5.77$.
 :::
-::: esercizio Una misura che non cresce con i dati ¦ A measure that does not grow with the data [medio]
+::: esercizio Indice $V$ di Cramér ¦ Cramér's $V$ [medio]
 Per le tabelle $2\times2$ si usa $V=\sqrt{\tfrac{\chi^2}n}$. Calcolalo per le due cure, con cento e con mille pazienti. Che cosa misura? Perché accanto a $p$ conviene sempre dare anche le quote?
 @ For $2\times2$ tables we use $V=\sqrt{\tfrac{\chi^2}n}$. Calculate it for the two treatments, with a hundred and with a thousand patients. What does it measure? Why is it always better to give the shares beside $p$?
 >>> soluzione
@@ -209,7 +209,7 @@ Per le tabelle $2\times2$ si usa $V=\sqrt{\tfrac{\chi^2}n}$. Calcolalo per le du
 **Le quote.** $60\%$ contro $36\%$ dice al medico ciò che gli serve. $p$ dice soltanto quanto è difficile dare la colpa al caso.
 @ **The shares.** $60\%$ against $36\%$ tells the doctor what is needed. $p$ only says how hard it is to blame chance.
 :::
-::: esercizio Conteggi piccoli ¦ Small counts [avanzato]
+::: esercizio Test esatto di Fisher ¦ Fisher's exact test [avanzato]
 In uno studio minuscolo guariscono $5$ trattati su $6$ e $1$ controllo su $6$. Calcola $\chi^2$ e poi il $p$ esatto a due versi, come per dodici tazze di tè. Perché i due risultati differiscono?
 @ In a tiny study $5$ treated out of $6$ and $1$ control out of $6$ recover. Calculate $\chi^2$ and then the exact two-sided $p$, as for twelve cups of tea. Why do the two results differ?
 >>> soluzione
@@ -224,7 +224,7 @@ In uno studio minuscolo guariscono $5$ trattati su $6$ e $1$ controllo su $6$. C
 :::
 
 # domande
-::: domanda Un chi quadro vicino a zero ¦ A chi-square close to zero
+::: domanda Statistica chi quadro quasi nulla ¦ Nearly zero chi-squared statistic
 Una tabella con quattro gradi di libertà dà $\chi^2=0{,}02$. Che cosa suggerisce?
 @ A table with four degrees of freedom gives $\chi^2=0.02$. What does it suggest?
 (x) Un accordo quasi troppo buono, da controllare. | Il caso produce di solito distanze vicine a quattro.
@@ -234,7 +234,7 @@ Una tabella con quattro gradi di libertà dà $\chi^2=0{,}02$. Che cosa suggeris
 ( ) Che c'è un errore di segno. | La statistica è una somma di quadrati.
 @ That there is a sign error. | The statistic is a sum of squares.
 :::
-::: domanda Quale atteso ¦ Which expected count
+::: domanda Calcolo di una frequenza attesa ¦ Computation of an expected frequency
 In una tabella una riga ha totale $80$, una colonna $30$, e il totale generale è $240$. Quanto è atteso nella casella comune?
 @ In a table one row has total $80$, one column $30$, and the grand total is $240$. How many are expected in the common box?
 ( ) $55$ | È la media dei due totali, priva di significato qui.
@@ -244,7 +244,7 @@ In una tabella una riga ha totale $80$, una colonna $30$, e il totale generale �
 ( ) $30$ | Lo sarebbe se tutta la colonna stesse in quella riga.
 @ $30$ | It would be if the whole column were in that row.
 :::
-::: domanda Prima e dopo ¦ Before and after
+::: domanda Misure prima e dopo ¦ Before-and-after measurements
 Quaranta persone si pesano prima e dopo un mese di camminate. Un collega usa il test per due gruppi separati. Che cosa succede?
 @ Forty people are weighed before and after a month of walking. A colleague uses the test for two separate groups. What happens?
 (x) Probabilmente perde l'effetto, coperto dalla varietà dei pesi fra persone. | Dentro ogni persona quella varietà si cancella.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una curva presa a novanta all'ora ¦ A bend taken at ninety kilometres an hour
+::: problema Accelerazione in una curva ¦ Acceleration on a bend
 Un'auto percorre una strada di montagna a velocità costante. I passeggeri sentono una spinta di lato che cambia da curva a curva, e in qualche punto si aggrappano alla maniglia. La strada ha una formula. Dove si sentirà la spinta più forte, e quanto è lungo il percorso?
 @ A car travels along a mountain road at constant speed. The passengers feel a sideways push that changes from bend to bend, and at some points they grab the handle. The road has a formula. Where will the strongest push be felt, and how long is the route?
 :::
@@ -29,7 +29,7 @@ L'immagine del viaggio ha due limiti.
 @ If at some instant the velocity vanishes, the road can have a cusp, even with smooth formulas. This is why we almost always ask for a non-zero velocity.
 
 # esperimento
-::: previsione Dove si piega di più un'ellisse ¦ Where an ellipse bends most
+::: previsione Curvatura massima di un'ellisse ¦ Maximum curvature of an ellipse
 Un'ellisse ha semiassi $2$ in orizzontale e $1$ in verticale. La curvatura nella punta di destra, $(2,0)$, rispetto a quella in alto, $(0,1)$, è:
 @ An ellipse has semi-axes $2$ horizontally and $1$ vertically. The curvature at the right-hand tip, $(2,0)$, compared with that at the top, $(0,1)$, is:
 ( ) due volte più grande
@@ -81,7 +81,7 @@ $$\parte{v}{\mathbf v}=|\mathbf v|\,\mathbf T\qquad\mathbf a=\parte{t}{\frac{d|\
 @ **The natural parameter.** Counting the road covered, $s(t)=\int_a^t|\mathbf r'|\,d\tau$, we can use $s$ instead of time: these are the milestones. With this parameter the speed is always $1$, and the curvature becomes the rate at which the direction turns: $\kappa=\tfrac{d\varphi}{ds}$, where $\varphi$ is the angle of the tangent.
 Tre casi da ricordare: una retta ha $\kappa=0$, un cerchio di raggio $R$ ha $\kappa=\tfrac1R$ ovunque, il grafico di $f$ ha $\kappa=\dfrac{f''}{(1+f'^2)^{3/2}}$. Dove il grafico è quasi piatto, la curvatura è la derivata seconda.
 @ Three cases to remember: a line has $\kappa=0$, a circle of radius $R$ has $\kappa=\tfrac1R$ everywhere, the graph of $f$ has $\kappa=\dfrac{f''}{(1+f'^2)^{3/2}}$. Where the graph is almost flat, the curvature is the second derivative.
-::: approfondimento Il giro della morte che faceva male ¦ The loop that hurt
+::: approfondimento Clotoide nelle montagne russe ¦ Clothoid in roller coasters
 Alla fine dell'Ottocento alcune montagne russe avevano un giro della morte perfettamente circolare. Entrando nel cerchio dalla pista piana la curvatura passava in un istante da zero a $\tfrac1R$: la spinta arrivava come un colpo, più forte proprio in basso, dove il vagone è più veloce. Diversi passeggeri si fecero male al collo, e il cerchio fu abbandonato. La soluzione è una curva che Eulero aveva già studiato, la **clotoide**, in cui la curvatura cresce in proporzione alla strada percorsa: $\kappa=s/A^2$. Girando il volante a velocità costante si percorre proprio una clotoide. Le ferrovie e le autostrade la usano per raccordare rettilinei e curve dal secolo scorso, e nel 1976 l'ingegnere Werner Stengel la portò nelle montagne russe: da allora i giri della morte hanno la forma di una goccia.
 @ At the end of the nineteenth century some roller coasters had a perfectly circular loop. On entering the circle from the flat track the curvature went in an instant from zero to $\tfrac1R$: the push came like a blow, strongest at the very bottom, where the car is fastest. Several passengers hurt their necks, and the circle was abandoned. The solution is a curve that Euler had already studied, the **clothoid**, in which the curvature grows in proportion to the road covered: $\kappa=s/A^2$. Turning the steering wheel at a constant rate we travel precisely along a clothoid. Railways and motorways have used it to join straights and bends since the last century, and in 1976 the engineer Werner Stengel brought it to roller coasters: since then loops have been shaped like a teardrop.
 :::
@@ -98,7 +98,7 @@ con $\xi$ e $\eta$ dentro l'intervallo. Se le derivate sono continue, per $h$ pi
 @ **The formula for the curvature.** The angle of the tangent is $\varphi=\arctan\tfrac{y'}{x'}$, and $\varphi'=\tfrac{x'y''-y'x''}{x'^2+y'^2}$. Dividing by the speed, $\tfrac{d\varphi}{ds}$ is the given formula. A circle $(R\cos t,R\sin t)$ gives $\tfrac{R^2}{R^3}=\tfrac1R$. $\square$
 
 # esempi
-::: esempio Il corrimano di una scala a chiocciola ¦ The handrail of a spiral staircase
+::: esempio Lunghezza di un'elica ¦ Length of a helix
 Il corrimano ha raggio $1$ m e sale di $3$ m a ogni giro. Quanto è lungo un giro?
 @ The handrail has radius $1$ m and rises $3$ m at every turn. How long is one turn?
 **La curva.** $\mathbf r(t)=\left(\cos t,\;\sin t,\;\tfrac{3t}{2\pi}\right)$, con $0\le t\le2\pi$.
@@ -108,7 +108,7 @@ Il corrimano ha raggio $1$ m e sale di $3$ m a ogni giro. Quanto è lungo un gir
 **La lunghezza.** $\sqrt{4\pi^2+9}=6{,}96$ m. È l'ipotenusa di un triangolo con cateti $2\pi$ e $3$: srotolando il cilindro l'elica diventa una retta.
 @ **The length.** $\sqrt{4\pi^2+9}=6.96$ m. It is the hypotenuse of a triangle with legs $2\pi$ and $3$: unrolling the cylinder the helix becomes a line.
 :::
-::: esempio La spinta nella curva ¦ The push in the bend
+::: esempio Accelerazione centripeta in automobile ¦ Centripetal acceleration in a car
 A $90$ km/h, cioè $25$ m/s, si percorre una curva di raggio $125$ m. Quale accelerazione laterale si sente? E a $45$ km/h?
 @ At $90$ km/h, that is $25$ m/s, we take a bend of radius $125$ m. What sideways acceleration is felt? And at $45$ km/h?
 **Il conto.** $\tfrac{25^2}{125}=5$ m/s², circa metà della gravità: vicino al limite di aderenza sul bagnato.
@@ -142,21 +142,21 @@ A ogni raddoppio ciò che manca si divide per quattro. Le spezzate restano sempr
 @ At every doubling what is missing is divided by four. The broken lines always stay shorter than the curve: every side is the shortest road between its end points. With a hundred and twenty-eight sides the error is already below one thousandth.
 
 # errori
-::: errore Confondere la curva con il suo grafico ¦ Confusing the curve with its graph
+::: errore Curva confusa con i grafici delle componenti ¦ Curve confused with the graphs of its components
 $\mathbf r(t)=(\cos t,\sin t)$ è un cerchio, e i grafici di $\cos t$ e $\sin t$ sono onde. Le due funzioni dicono **dove** si è all'istante $t$; il tempo nel disegno della strada manca.
 @ $\mathbf r(t)=(\cos t,\sin t)$ is a circle, and the graphs of $\cos t$ and $\sin t$ are waves. The two functions say **where** we are at instant $t$; time is missing from the drawing of the road.
 :::
-::: errore Usare la derivata seconda come curvatura ¦ Using the second derivative as curvature
+::: errore Derivata seconda usata come curvatura ¦ Second derivative used as curvature
 Per $y=x^2$ la derivata seconda è $2$ ovunque, e la parabola si raddrizza salendo: in $x=1$ la curvatura è $\tfrac2{5^{3/2}}=0{,}18$. Il denominatore conta.
 @ For $y=x^2$ the second derivative is $2$ everywhere, and the parabola straightens as it rises: at $x=1$ the curvature is $\tfrac2{5^{3/2}}=0.18$. The denominator counts.
 :::
-::: errore Credere che a rapidità costante l'accelerazione sia zero ¦ Believing that at constant speed the acceleration is zero
+::: errore Accelerazione nulla a rapidità costante ¦ Zero acceleration at constant speed
 Cambia la direzione della velocità, quindi la velocità. L'accelerazione è perpendicolare alla strada, ed è ciò che si sente in curva.
 @ The direction of the velocity changes, hence the velocity. The acceleration is perpendicular to the road, and it is what is felt in a bend.
 :::
 
 # esercizi
-::: esercizio Una lunghezza che si lascia calcolare ¦ A length that can be calculated [base]
+::: esercizio Calcolo di una lunghezza d'arco ¦ Computation of an arc length [base]
 Trova la lunghezza di $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ per $0\le t\le3$.
 @ Find the length of $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ for $0\le t\le3$.
 >>> soluzione
@@ -169,7 +169,7 @@ Trova la lunghezza di $\mathbf r(t)=\left(t,\;\tfrac23t^{3/2}\right)$ per $0\le 
 **Il controllo.** La distanza in linea d'aria è $\sqrt{9+12}=4{,}58$: un po' meno, come deve.
 @ **The check.** The straight-line distance is $\sqrt{9+12}=4.58$: a little less, as it must be.
 :::
-::: esercizio Velocità e accelerazione ¦ Velocity and acceleration [base]
+::: esercizio Moto circolare uniforme ¦ Uniform circular motion [base]
 Per $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ trova rapidità, modulo dell'accelerazione e raggio. Verifica che $|\mathbf a|=\tfrac{|\mathbf v|^2}R$.
 @ For $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ find the speed, the length of the acceleration and the radius. Check that $|\mathbf a|=\tfrac{|\mathbf v|^2}R$.
 >>> soluzione
@@ -179,7 +179,7 @@ Per $\mathbf r(t)=(3\cos2t,\;3\sin2t)$ trova rapidità, modulo dell'accelerazion
 **La verifica.** $R=3$ e $\tfrac{36}3=12$. L'accelerazione punta al centro.
 @ **The check.** $R=3$ and $\tfrac{36}3=12$. The acceleration points to the centre.
 :::
-::: esercizio Le curvature di un'ellisse ¦ The curvatures of an ellipse [medio]
+::: esercizio Curvatura di un'ellisse ¦ Curvature of an ellipse [medio]
 Per $\mathbf r=(a\cos t,b\sin t)$ calcola $\kappa(t)$, e i valori ai quattro vertici con $a=2$, $b=1$.
 @ For $\mathbf r=(a\cos t,b\sin t)$ calculate $\kappa(t)$, and the values at the four vertices with $a=2$, $b=1$.
 >>> soluzione
@@ -192,7 +192,7 @@ Per $\mathbf r=(a\cos t,b\sin t)$ calcola $\kappa(t)$, e i valori ai quattro ver
 **I vertici.** In $(\pm2,0)$: $\tfrac a{b^2}=2$. In $(0,\pm1)$: $\tfrac b{a^2}=0{,}25$. Con $a=b$ si ritrova $\tfrac1a$.
 @ **The vertices.** At $(\pm2,0)$: $\tfrac a{b^2}=2$. At $(0,\pm1)$: $\tfrac b{a^2}=0.25$. With $a=b$ we recover $\tfrac1a$.
 :::
-::: esercizio La velocità sicura ¦ The safe speed [medio]
+::: esercizio Velocità di sicurezza su una parabola ¦ Safe speed on a parabola [medio]
 Una strada segue la parabola $y=\tfrac{x^2}{200}$, in metri. Si vuole un'accelerazione laterale di al massimo $4$ m/s². A quale velocità si può passare per il vertice?
 @ A road follows the parabola $y=\tfrac{x^2}{200}$, in metres. We want a sideways acceleration of at most $4$ m/s². At what speed can we pass through the vertex?
 >>> soluzione
@@ -205,7 +205,7 @@ Una strada segue la parabola $y=\tfrac{x^2}{200}$, in metri. Si vuole un'acceler
 **Il resto della strada.** Lontano dal vertice la parabola si raddrizza, e la velocità ammessa cresce: il vertice è il punto più severo.
 @ **The rest of the road.** Away from the vertex the parabola straightens, and the allowed speed grows: the vertex is the most severe point.
 :::
-::: esercizio La strada di un punto sulla ruota ¦ The road of a point on the wheel [avanzato]
+::: esercizio Cicloide ¦ Cycloid [avanzato]
 Un punto sul bordo di una ruota di raggio $1$ percorre la cicloide $\mathbf r=(t-\sin t,\;1-\cos t)$. Trova la rapidità, la lunghezza di un arco completo e che cosa accade in $t=0$.
 @ A point on the rim of a wheel of radius $1$ travels along the cycloid $\mathbf r=(t-\sin t,\;1-\cos t)$. Find the speed, the length of a complete arch and what happens at $t=0$.
 >>> soluzione
@@ -220,7 +220,7 @@ Un punto sul bordo di una ruota di raggio $1$ percorre la cicloide $\mathbf r=(t
 :::
 
 # domande
-::: domanda Stessa strada, doppia velocità ¦ Same road, twice the speed
+::: domanda Effetto di una rapidità doppia ¦ Effect of a doubled speed
 Si ripercorre una strada con rapidità doppia in ogni punto. Che cosa resta uguale?
 @ A road is travelled again at twice the speed at every point. What stays the same?
 ( ) L'accelerazione laterale. | Si moltiplica per quattro.
@@ -230,7 +230,7 @@ Si ripercorre una strada con rapidità doppia in ogni punto. Che cosa resta ugua
 ( ) Il vettore velocità. | Ha la stessa direzione e modulo doppio.
 @ The velocity vector. | It has the same direction and twice the length.
 :::
-::: domanda Una mappa ingrandita ¦ An enlarged map
+::: domanda Curvatura e cambio di scala ¦ Curvature and change of scale
 Si ingrandisce di dieci volte il disegno di una curva. La curvatura nei punti corrispondenti:
 @ The drawing of a curve is enlarged ten times. The curvature at corresponding points:
 ( ) Resta la stessa, perché la forma è la stessa. | Gli angoli restano, la strada per compierli si allunga.
@@ -240,7 +240,7 @@ Si ingrandisce di dieci volte il disegno di una curva. La curvatura nei punti co
 (x) Si divide per dieci. | È l'inverso di una lunghezza.
 @ Is divided by ten. | It is the inverse of a length.
 :::
-::: domanda Accelerazione di traverso ¦ Acceleration across
+::: domanda Accelerazione perpendicolare alla velocità ¦ Acceleration perpendicular to the velocity
 In un certo tratto l'accelerazione è sempre perpendicolare alla velocità. Allora:
 @ Along a certain stretch the acceleration is always perpendicular to the velocity. Then:
 (x) La rapidità è costante. | La derivata di $|\mathbf v|^2$ è $2\,\mathbf v\cdot\mathbf a=0$.

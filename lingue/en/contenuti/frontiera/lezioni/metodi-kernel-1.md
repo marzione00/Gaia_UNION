@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Infinitely many lines, all right
+::: problema Choice among infinitely many separating lines
 Two groups of points are well separated. Infinitely many lines pass between them, and all make zero errors. Do you choose one at random? A new point will arrive, near the edge of one group, and a line that grazes that group will get it wrong.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Removing a house
+::: previsione Removal of a support vector
 In the laboratory there are twelve points, and the widest road touches three. If you remove one of the other nine and recalculate, what changes?
 (x) Nothing: the road is identical.
 ( ) The road widens a little.
@@ -84,7 +84,7 @@ Substituting, the rule becomes $f(x)=\sum_i\alpha_iy_i\,(x_i\cdot x)+b$. The dat
 | answers with | a probability | a side and a distance |
 | separated classes | endless coefficients | a single solution |
 
-::: approfondimento Moscow, 1963
+::: approfondimento Vapnik and Chervonenkis, 1963
 Vladimir Vapnik and Alexey Chervonenkis were working in the laboratory of Aleksandr Lerner, at the Institute of Control Sciences in Moscow, when, at the beginning of the sixties, they described the border with the widest margin. The idea remained almost unknown in the West. In the same years they were looking for an answer to a more general question: when does the error on the data seen say something about the future one? Their measure of the richness of a family of models, the VC dimension, is a pillar of the theory. The wide road became famous thirty years later, when Vapnik was working in the United States and the method challenged neural networks in reading postal codes.
 :::
 
@@ -102,7 +102,7 @@ Setting to zero the derivatives with respect to $w$ and $b$ we find the two sums
 
 ## Worked examples {#esempi}
 
-::: esempio The laboratory's road, by hand
+::: esempio Computation of the maximum margin
 The three points that touch the edge are $(2.6,\,2.4)$ and $(3.4,\,1.4)$ on one side, $(5,\,3.2)$ on the other. Find the border and the width.
 
 **The direction.** The edge passes through the first two, along $(0.8,\,-1)$. The perpendicular is $(5,4)$.
@@ -112,7 +112,7 @@ The three points that touch the edge are $(2.6,\,2.4)$ and $(3.4,\,1.4)$ on one 
 **The border.** Halfway: $5x+4y=30.2$. With the right scale $f=\tfrac{5x+4y-30.2}{7.6}$, so $w\approx(0.658,\,0.526)$.
 :::
 
-::: esempio In one dimension
+::: esempio Maximum margin in one dimension
 Class $-1$ at $1$ and $2$, class $+1$ at $5$ and $7$. Find border, width, $w$, $b$.
 
 **The border.** Halfway between $2$ and $5$: $3.5$. **The width** is $3$.
@@ -122,7 +122,7 @@ Class $-1$ at $1$ and $2$, class $+1$ at $5$ and $7$. Find border, width, $w$, $
 **The reading.** The points at $1$ and $7$ could be anywhere, provided farther out.
 :::
 
-::: esempio How much it promises
+::: esempio Error bound from the support vectors
 With $200$ data separated by a road, there are $8$ support vectors. What can we say about the error?
 
 **The bound.** Leaving out one datum at a time the errors are at most $8$ out of $200$, $4\%$, without redoing a single calculation.
@@ -170,21 +170,21 @@ The program uses the **perceptron**: at every error it moves the line towards th
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the units of measurement
+::: errore Non-standardised variables
 The width is a distance, so it mixes the measurements. With one in metres and one in millimetres the second rules alone. First all must be brought to the same scale.
 :::
 
-::: errore Reading $f(x)$ as a probability
+::: errore Score read as a probability
 $f(x)=0.8$ says that the point is inside the road, on the positive side. It works as a score. To make it a probability we need one more step, for example a logistic fitted on data kept aside.
 :::
 
-::: errore Believing that few points are enough
+::: errore Sufficiency of the support vectors alone
 A few points decide, and to know which they are we must have seen them all. Throwing away the distant data before starting means guessing the answer.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Distances [base]
+::: esercizio Distance of three points from a line [base]
 The border is $3x+4y-10=0$. How far from it are $(3,4)$, $(2,1)$, $(0,0)$? On which side do they lie?
 >>> soluzione
 **The values.** $f=15$, $0$, $-10$; $\lVert w\rVert=5$.
@@ -192,7 +192,7 @@ The border is $3x+4y-10=0$. How far from it are $(3,4)$, $(2,1)$, $(0,0)$? On wh
 **The distances.** $3$ on the positive side, $0$ on the border, $2$ on the negative side.
 :::
 
-::: esercizio Setting the scale [base]
+::: esercizio Canonical normalisation [base]
 A border has $w=(3,4)$, $b=-10$, and the point nearest to it has $|f|=5$. Find $w$ and $b$ on the scale of the margin, and the width of the road.
 >>> soluzione
 **The scale.** We divide by $5$: $w=(0.6,\,0.8)$, $b=-2$.
@@ -200,7 +200,7 @@ A border has $w=(3,4)$, $b=-10$, and the point nearest to it has $|f|=5$. Find $
 **The width.** $\lVert w\rVert=1$: the road is $2$ wide, provided the nearest point of the other class is at the same distance.
 :::
 
-::: esercizio Three points [medio]
+::: esercizio Maximum margin for three points [medio]
 Class $-1$ at $(0,0)$ and $(0,2)$, class $+1$ at $(4,1)$. Find $w$, $b$ and the three multipliers.
 >>> soluzione
 **The border.** By symmetry $x=2$, with a road $4$ wide: $w=(\tfrac12,0)$, $b=-1$.
@@ -210,7 +210,7 @@ Class $-1$ at $(0,0)$ and $(0,2)$, class $+1$ at $(4,1)$. Find $w$, $b$ and the 
 **The check.** $\sum\alpha_i=\tfrac14=\lVert w\rVert^2$.
 :::
 
-::: esercizio Two rubber bands [medio]
+::: esercizio Margin and convex hulls [medio]
 Stretch a rubber band around each group of points. Explain why the widest road is as wide as the distance between the two bands, and use the idea to find $2.37$ again with the segment between $(2.6,\,2.4)$ and $(3.4,\,1.4)$.
 >>> soluzione
 **The idea.** A strip that leaves the points on the two sides also leaves their weighted means, that is the filled bands: it is at most as wide as their distance. The strip perpendicular to the shortest segment between the two reaches it.
@@ -220,7 +220,7 @@ Stretch a rubber band around each group of points. Explain why the widest road i
 **The check.** The foot of the perpendicular is $\big(5-\tfrac{76}{41},\,3.2-\tfrac{60.8}{41}\big)\approx(3.15,\,1.72)$, inside the segment.
 :::
 
-::: esercizio How many corrections the perceptron makes [avanzato]
+::: esercizio Perceptron convergence theorem [avanzato]
 A border through the origin separates the data at a distance of at least $\gamma$ from every point, and all the points lie within $R$ of the origin. The perceptron starts from $w=0$ and at every error does $w\leftarrow w+y_ix_i$. Show that the corrections are at most $(R/\gamma)^2$.
 >>> soluzione
 **It gets closer.** Let $u$ be the unit vector of the good border: $y_i\,u\cdot x_i\ge\gamma$. After $k$ corrections $u\cdot w\ge k\gamma$.
@@ -232,21 +232,21 @@ A border through the origin separates the data at a distance of at least $\gamma
 
 ## Did you get it? {#domande}
 
-::: domanda A million more points
+::: domanda Addition of points far from the margin
 You add a million points, all on the right side and far from the road. Does the border change?
 (x) No. | Their multipliers are zero: the road is stopped by the same points.
 ( ) Yes, the road widens. | Adding constraints the road can only stay the same or narrow.
 ( ) Yes, it moves towards the larger group. | It happens with methods in which every point weighs.
 :::
 
-::: domanda A new point inside the road
+::: domanda New point inside the margin
 A new case falls halfway between the centre line and the positive edge. What does the rule declare?
 ( ) Nothing: the road is forbidden. | It was forbidden to the data used to build it.
 (x) The positive class, with $f=0.5$: less sure than any case seen. | All the data used have $|f|\ge1$.
 ( ) The negative class, to be cautious. | The sign of $f$ decides, and here it is positive.
 :::
 
-::: domanda An isolated point
+::: domanda Sensitivity to an outlier
 A single positive point, perhaps badly transcribed, lies very close to the negative group. What happens to the road?
 ( ) It stays the same: it is a single point. | A single point, if it is the nearest, decides.
 ( ) It leaves it on the wrong side. | The constraints forbid it: zero errors, at any cost.

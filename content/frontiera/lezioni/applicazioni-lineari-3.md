@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Riflettersi in uno specchio inclinato
+::: problema Riflessione in uno specchio inclinato
 Uno specchio piano è disposto lungo la retta $y=\tfrac12x$. Dove appare l'immagine di un oggetto in $(4,-1)$? Si può calcolare con la trigonometria, con le proiezioni, con le perpendicolari. Esiste un modo che eviti quasi tutti i conti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La matrice nella base giusta
+::: previsione Matrice in una base adattata
 Lo specchio segue la direzione $\vect{b}_1=(2,1)$; la perpendicolare è $\vect{b}_2=(-1,2)$. Un punto ha coordinate $(3,5)$ rispetto a questa base. Quali sono le coordinate dell'immagine, nella stessa base?
 ( ) $(5,3)$
 ( ) $(-3,5)$
@@ -95,7 +95,7 @@ $$\parte{A}{A}\vect{x}=\parte{P}{P}\,\parte{M}{M}\,\parte{i}{P^{-1}}\,\vect{x}$$
 
 Le grandezze che restano uguali appartengono alla trasformazione, le altre alla base scelta per descriverla. Quando una formula dà un risultato che cambia con la base, si sta misurando il punto di vista.
 
-::: approfondimento Tenere conto delle basi con le etichette
+::: approfondimento Notazione con le basi di partenza e di arrivo
 Nei conti lunghi conviene scrivere accanto a ogni matrice da quale base prende le coordinate e in quale le restituisce. Una matrice $M$ che va da $\mathcal B$ a $\mathcal C$ si può moltiplicare a sinistra soltanto per una che parte da $\mathcal C$. Se le etichette combaciano il prodotto ha senso, se una stona c'è una traduzione dimenticata. È lo stesso controllo che in fisica si fa con le unità di misura: non garantisce il risultato e scopre subito gli scambi. In un robot con sette giunti, dove ogni segmento ha il proprio sistema di coordinate, è l'unico modo per non perdersi.
 :::
 
@@ -109,7 +109,7 @@ Nei conti lunghi conviene scrivere accanto a ogni matrice da quale base prende l
 
 ## Esempi svolti {#esempi}
 
-::: esempio La matrice dello specchio
+::: esempio Matrice di una riflessione
 Scrivere nelle coordinate consuete la riflessione rispetto a $y=\tfrac12x$.
 
 **Gli ingredienti.** $P=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, $P^{-1}=\tfrac15\begin{pmatrix}2&1\\-1&2\end{pmatrix}$, $M=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
@@ -119,7 +119,7 @@ Scrivere nelle coordinate consuete la riflessione rispetto a $y=\tfrac12x$.
 **I controlli.** $A(2,1)=(2,1)$: lo specchio resta fermo. $A(4,-1)=\tfrac15(8,19)=(1{,}6,\;3{,}8)$, come nel laboratorio. Traccia $0$ e determinante $-1$, gli stessi di $M$.
 :::
 
-::: esempio La derivata come matrice
+::: esempio Matrice della derivata fra polinomi
 Scrivere la matrice di $D:\mathcal P_3\to\mathcal P_2$ rispetto alle basi $1,x,x^2,x^3$ e $1,x,x^2$.
 
 **Le immagini.** $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, $D(x^3)=3x^2$.
@@ -129,7 +129,7 @@ Scrivere la matrice di $D:\mathcal P_3\to\mathcal P_2$ rispetto alle basi $1,x,x
 **Una prova.** Per $5-x+4x^3$ le coordinate sono $(5,-1,0,4)$, e il prodotto dà $(-1,0,12)$, cioè $-1+12x^2$: la derivata giusta.
 :::
 
-::: esempio Una proiezione nello spazio
+::: esempio Proiezione ortogonale su un piano
 Trovare la matrice della proiezione perpendicolare sul piano $x+y+z=0$.
 
 **L'idea.** La direzione $\vect{n}=(1,1,1)$ è perpendicolare al piano. Da ogni vettore si toglie la sua parte lungo $\vect{n}$, che è $\tfrac{x+y+z}{3}\,\vect{n}$.
@@ -139,7 +139,7 @@ Trovare la matrice della proiezione perpendicolare sul piano $x+y+z=0$.
 **La matrice.** $\tfrac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$. Traccia $2$, quanto la dimensione del piano: in una base adatta la proiezione ha sulla diagonale $1,1,0$.
 :::
 
-::: esempio Una proiezione con i raggi inclinati
+::: esempio Proiezione parallela a una direzione obliqua
 La luce arriva nella direzione $(1,-2)$ e proietta i punti del piano sulla retta $y=0$. Scrivere la matrice.
 
 **Le direzioni comode.** I punti della retta restano fermi: $\vect{b}_1=(1,0)$. I vettori paralleli ai raggi si riducono a zero: $\vect{b}_2=(1,-2)$. Nella base scelta $M=\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
@@ -151,21 +151,21 @@ La luce arriva nella direzione $(1,-2)$ e proietta i punti del piano sulla retta
 
 ## Gli errori tipici {#errori}
 
-::: errore Invertire $P$ e $P^{-1}$
+::: errore Scambio fra $P$ e $P^{-1}$
 Il fattore più a destra agisce per primo, e il primo compito è leggere le coordinate comode: accanto a $\vect{x}$ va $P^{-1}$. Un controllo rapido: $A\vect{b}_1$ deve dare ciò che $T$ fa davvero a $\vect{b}_1$.
 :::
 
-::: errore Scrivere le immagini nella base sbagliata
+::: errore Immagini espresse nella base sbagliata
 Se la base di arrivo è $\mathcal C$, nelle colonne vanno le coordinate rispetto a $\mathcal C$. Copiare le componenti consuete è corretto soltanto se $\mathcal C$ è la base $\vect{e}_1,\dots,\vect{e}_m$.
 :::
 
-::: errore Dedurre la somiglianza da determinante e traccia
+::: errore Somiglianza dedotta da determinante e traccia
 Matrici simili hanno stesso determinante e stessa traccia. Il viceversa è falso: $I$ e $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ li hanno uguali, e l'unica matrice simile a $I$ è $I$, perché $P^{-1}IP=I$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una matrice da costruire [base]
+::: esercizio Matrice nelle basi canoniche [base]
 Scrivi la matrice di $T(x,y,z)=(2x-z,\;x+3y)$ nelle basi consuete.
 >>> soluzione
 **Le immagini.** $T(\vect{e}_1)=(2,1)$, $T(\vect{e}_2)=(0,3)$, $T(\vect{e}_3)=(-1,0)$.
@@ -173,7 +173,7 @@ Scrivi la matrice di $T(x,y,z)=(2x-z,\;x+3y)$ nelle basi consuete.
 **La matrice.** $\begin{pmatrix}2&0&-1\\1&3&0\end{pmatrix}$. Sulle righe si ritrovano i coefficienti delle due formule.
 :::
 
-::: esercizio Derivare in un'altra base [base]
+::: esercizio Derivata in una base diversa [base]
 Scrivi la matrice della derivata $D:\mathcal P_2\to\mathcal P_2$ nella base $1,\,x-1,\,(x-1)^2$ in partenza e in arrivo.
 >>> soluzione
 **Le immagini.** $D(1)=0$, $D(x-1)=1$, $D((x-1)^2)=2(x-1)$.
@@ -181,7 +181,7 @@ Scrivi la matrice della derivata $D:\mathcal P_2\to\mathcal P_2$ nella base $1,\
 **La matrice.** $\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$, la stessa che si ha con $1,x,x^2$: la derivata ignora gli spostamenti.
 :::
 
-::: esercizio Nella base suggerita [medio]
+::: esercizio Diagonalizzazione in una base assegnata [medio]
 Trova la matrice di $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ nella base $(1,1)$, $(2,1)$.
 >>> soluzione
 **Le immagini.** $A(1,1)=(2,2)=2(1,1)$ e $A(2,1)=(6,3)=3(2,1)$.
@@ -191,7 +191,7 @@ Trova la matrice di $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ nella base $(1,1)$
 **La matrice.** $M=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Controllo: traccia $5$ e determinante $6$ per entrambe.
 :::
 
-::: esercizio Allungare in diagonale [medio]
+::: esercizio Dilatazione lungo una direzione obliqua [medio]
 Una lastra di gomma viene allungata del triplo lungo la direzione $(1,1)$ e resta uguale lungo $(1,-1)$. Scrivi la matrice consueta e trova dove va $(1,0)$.
 >>> soluzione
 **Gli ingredienti.** $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $P^{-1}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $M=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
@@ -201,7 +201,7 @@ Una lastra di gomma viene allungata del triplo lungo la direzione $(1,1)$ e rest
 **L'immagine.** $(1,0)$ va in $(2,1)$. La lastra si allunga in diagonale, e la freccia orizzontale viene trascinata verso l'alto.
 :::
 
-::: esercizio Ruotare attorno a un asse inclinato [avanzato]
+::: esercizio Rotazione attorno a un asse inclinato [avanzato]
 Trova la matrice della rotazione di $120°$ attorno alla retta di $(1,1,1)$ che porta $\vect{e}_1$ in $\vect{e}_2$. Quanto vale il suo cubo?
 >>> soluzione
 **La simmetria.** Le tre frecce formano angoli uguali con l'asse e fra loro. Una rotazione di un terzo di giro le permuta: $\vect{e}_1\to\vect{e}_2\to\vect{e}_3\to\vect{e}_1$.
@@ -215,21 +215,21 @@ Trova la matrice della rotazione di $120°$ attorno alla retta di $(1,1,1)$ che 
 
 ## Hai capito? {#domande}
 
-::: domanda Una base di autovettori
+::: domanda Significato di una matrice diagonale
 Nella base $\mathcal B$ la matrice di $T$ è diagonale. Che cosa dicono i vettori di $\mathcal B$?
 ( ) Che $T$ li lascia tutti fermi. | Succede soltanto se tutti gli elementi della diagonale valgono $1$.
 (x) Che $T$ manda ciascuno in un proprio multiplo. | La colonna $j$ ha un solo elemento, al posto $j$: $T(\vect{b}_j)=\lambda_j\vect{b}_j$. Sono autovettori.
 ( ) Che sono perpendicolari fra loro. | Una matrice diagonale non impone alcun angolo ai vettori della base.
 :::
 
-::: domanda Che cosa si conserva
+::: domanda Invarianti per somiglianza
 Due matrici simili hanno sempre uguale:
 ( ) La prima colonna. | La prima colonna dipende dalla base.
 (x) Il determinante. | $\det(P^{-1}AP)=\det A$: il fattore con cui cambiano le aree appartiene alla trasformazione.
 ( ) La somma di tutti gli elementi. | Si conserva la somma della diagonale; con $\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ e $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ le somme totali sono $4$ e $5$.
 :::
 
-::: domanda L'ordine dei fattori
+::: domanda Ordine dei fattori nel cambiamento di base
 Conosci $M$, la matrice semplice nella base delle colonne di $P$. Come ottieni la matrice consueta?
 (x) $PMP^{-1}$ | Prima $P^{-1}$ traduce, poi $M$ agisce, infine $P$ ritraduce.
 ( ) $P^{-1}MP$ | È il verso opposto: porta dalla matrice consueta a quella nella nuova base.

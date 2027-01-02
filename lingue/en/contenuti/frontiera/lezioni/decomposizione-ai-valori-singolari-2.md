@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A table to be told in one line
+::: problema Summary of a sales table
 A table contains the sales of a hundred products in fifty shops: five thousand numbers. Whoever looks at it senses that a large part is explained as follows: there are large and small shops, and products in high and low demand. Fifty numbers for the shops and a hundred for the products are then enough. How do we find the best description of this kind, and how much do we lose by settling for it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The first layer
+::: previsione Best rank-one approximation
 We want to approximate $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ with a matrix of rank $1$. Which layer is the best?
 ( ) $\begin{pmatrix}0&0\\4&5\end{pmatrix}$, the row with the largest numbers.
 ( ) $\begin{pmatrix}3&0\\4&0\end{pmatrix}$, the first column.
@@ -82,7 +82,7 @@ Let $A_k=\sum_{i=1}^{k}\sigma_i\vect{u}_i\vect{v}_i^{\mathsf T}$ be the sum of t
 
 The share $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sigma_1^2+\dots+\sigma_r^2}$ says how much of the matrix, in sum of squares, is explained by the first $k$ layers.
 
-::: approfondimento A theory born five times
+::: approfondimento History of the decomposition
 The decomposition was discovered separately by Beltrami in 1873, by Jordan in 1874, and then by Sylvester, Schmidt and Weyl, each starting from a different problem: bilinear forms, integral equations, inequalities among eigenvalues. Eckart and Young, in 1936, used it for psychology, trying to sum up tables of scores. It remained a theoretical tool until in the 1960s Golub, Kahan and Reinsch found a stable way of calculating it. Since then it has appeared in image compression, in search engines, in genetics, in robot vision. It is a frequent case in mathematics: an idea has been ready for a century when the computer capable of using it arrives.
 :::
 
@@ -98,7 +98,7 @@ Hence $\lVert A-B\rVert\ge\sigma_{k+1}$, and $A_k$ reaches the minimum. The case
 
 ## Worked examples {#esempi}
 
-::: esempio Decomposing a two by two matrix
+::: esempio Decomposition of a matrix of order two
 Write $U$, $\Sigma$, $V$ and the layers of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 
 **The ingredients.** $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$; $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, $\vect{v}_2=\tfrac1{\sqrt2}(1,-1)$; $\vect{u}_1=\tfrac1{\sqrt{10}}(1,3)$, $\vect{u}_2=\tfrac1{\sqrt{10}}(3,-1)$.
@@ -108,7 +108,7 @@ Write $U$, $\Sigma$, $V$ and the layers of $A=\begin{pmatrix}3&0\\4&5\end{pmatri
 **The sum.** $\begin{pmatrix}1.5+1.5&1.5-1.5\\4.5-0.5&4.5+0.5\end{pmatrix}=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. The first layer explains $\tfrac{45}{50}=90\%$ of the sum of the squares.
 :::
 
-::: esempio Three shops and two products
+::: esempio Rank-one matrix
 The sales are $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, shops as rows and products as columns. Find the decomposition.
 
 **The observation.** The second column is twice the first: rank $1$, a single layer. $A=(2,1,3)^{\mathsf T}(1,2)$.
@@ -118,7 +118,7 @@ The sales are $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, shops as rows and p
 **The check.** The sum of the squares of $A$ is $4+16+1+4+9+36=70$. The shops are in the ratio $2:1:3$, the products $1:2$, and six numbers are reduced to five. With large tables the saving becomes enormous.
 :::
 
-::: esempio How much is lost
+::: esempio Error of a truncation
 A $100\times 50$ matrix has singular values $80,\,20,\,5,\,2$ and then only values smaller than $0.1$. How many layers are needed to explain $99\%$ of the sum of the squares, and how many numbers must be stored?
 
 **The sum.** $6400+400+25+4=6829$; the remaining $46$ values add less than $0.5$.
@@ -130,21 +130,21 @@ A $100\times 50$ matrix has singular values $80,\,20,\,5,\,2$ and then only valu
 
 ## Common mistakes {#errori}
 
-::: errore Writing $V$ instead of $V^{\mathsf T}$
+::: errore Omission of the transposition of $V$
 In the product $V^{\mathsf T}$ appears, with the right singular vectors as rows. Many programs return the transpose directly: it is best to check by multiplying the three factors.
 :::
 
-::: errore Choosing the signs of $\vect{u}_i$ and $\vect{v}_i$ independently
+::: errore Independent signs of the singular vectors
 Changing the sign of both, the layer stays the same; changing only one, the layer is reversed. This is why we calculate $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, without looking for it separately.
 :::
 
-::: errore Reading a meaning into every layer
+::: errore Meaning attributed to every component
 The layers are the best for reducing the error, and perpendicularity forces them to contain mixed signs. The first often has a clear interpretation, the next ones are corrections, which can mix several causes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A single layer [base]
+::: esercizio Decomposition of a singular matrix [base]
 Find the decomposition of $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 >>> soluzione
 **The product.** $(2,1)^{\mathsf T}(1,1)$: rank $1$.
@@ -154,7 +154,7 @@ Find the decomposition of $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 **The vectors.** $\vect{u}_1=\tfrac1{\sqrt5}(2,1)$, $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$; $\sigma_2=0$.
 :::
 
-::: esercizio From the shares to the layers [base]
+::: esercizio Share preserved by the first components [base]
 The singular values are $12,\,5,\,1$. What part of the sum of the squares do the first two layers explain, and what is $\lVert A-A_2\rVert_F$?
 >>> soluzione
 **The share.** $\tfrac{144+25}{170}\approx 99.4\%$.
@@ -162,7 +162,7 @@ The singular values are $12,\,5,\,1$. What part of the sum of the squares do the
 **The error.** Only $\sigma_3$ remains: it equals $1$.
 :::
 
-::: esercizio A complete decomposition [medio]
+::: esercizio Complete decomposition [medio]
 Write the decomposition of $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and the best approximation of rank $1$.
 >>> soluzione
 **On the right.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$: $\sigma_1=2\sqrt2$ with $\tfrac1{\sqrt2}(1,1)$, $\sigma_2=\sqrt2$ with $\tfrac1{\sqrt2}(1,-1)$.
@@ -172,7 +172,7 @@ Write the decomposition of $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and the bes
 **The first layer.** $2\sqrt2\,(1,0)^{\mathsf T}\tfrac1{\sqrt2}(1,1)=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. Here the best layer is precisely the first row, because the two rows are perpendicular.
 :::
 
-::: esercizio Orthogonal and symmetric matrices [medio]
+::: esercizio Orthogonal and symmetric cases [medio]
 Describe the singular value decomposition of an orthogonal matrix $Q$ and of a symmetric one with eigenvalues $5$ and $-2$.
 >>> soluzione
 **The orthogonal one.** $Q=Q\,I\,I^{\mathsf T}$: all the singular values are $1$. No layer is more important than the others.
@@ -180,7 +180,7 @@ Describe the singular value decomposition of an orthogonal matrix $Q$ and of a s
 **The symmetric one.** $A=5\vect{q}_1\vect{q}_1^{\mathsf T}-2\vect{q}_2\vect{q}_2^{\mathsf T}$. The singular values must be positive: $5$ and $2$, with $\vect{u}_2=-\vect{q}_2$ and $\vect{v}_2=\vect{q}_2$.
 :::
 
-::: esercizio The distance from singularity [avanzato]
+::: esercizio Distance to the nearest singular matrix [avanzato]
 $A$ is square and invertible. How large, at least, is a change $E$ that makes $A+E$ non-invertible? Apply the result to $\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 >>> soluzione
 **The translation.** $A+E$ has no inverse when it has rank at most $n-1$. We look for the distance of $A$ from the matrices of that rank.
@@ -194,21 +194,21 @@ $A$ is square and invertible. How large, at least, is a change $E$ that makes $A
 
 ## Did you get it? {#domande}
 
-::: domanda The rank from the singular values
+::: domanda Rank from the singular values
 A $5\times 3$ matrix has singular values $7,\,2,\,0$. What is the rank, and how large is the null space?
 (x) Rank $2$, null space of dimension $1$. | Two non-zero values, and $3-2=1$.
 ( ) Rank $3$, zero null space. | The zero counts as a lost direction.
 ( ) Rank $2$, null space of dimension $3$. | The null space lies in the starting space, which has dimension $3$; $5-2=3$ is the dimension of the null space of $A^{\mathsf T}$.
 :::
 
-::: domanda Adding a layer
+::: domanda Increase of the rank of an approximation
 You have already calculated $A_3$ and want $A_4$. What must you do?
 ( ) Recalculate the first three layers. | The layers are perpendicular and stay the same.
 (x) Add $\sigma_4\vect{u}_4\vect{v}_4^{\mathsf T}$. | The squared error drops by exactly $\sigma_4^2$.
 ( ) Look for the best matrix of rank $4$ by trying many combinations. | The theorem gives the answer without trials.
 :::
 
-::: domanda All similar values
+::: domanda Nearly equal singular values
 The singular values of a matrix are $10.2;\;10.1;\;9.9;\;9.8$. What can we say about compression?
 ( ) Two layers are enough, because the values are large. | What counts is the comparison between them: two layers explain about half.
 ( ) The rank is $1$. | The rank is $4$, because four values are different from zero.

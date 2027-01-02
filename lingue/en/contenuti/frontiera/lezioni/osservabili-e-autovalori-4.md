@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A weak wave that flips a qubit
+::: problema Control of a qubit by a weak field
 In a quantum processor a hundred qubits sit on the same piece of silicon, a few centimetres from a cable. From the cable comes a very weak radio wave, for twenty billionths of a second. Qubit number $17$ goes from $\ket0$ to $\ket1$. The other ninety-nine stay where they are. What is special, for them, about that wave?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The wave has strength $1$ megahertz: this means that, with the right frequency, the qubit makes a round trip in one microsecond.
 
-::: previsione Getting the frequency slightly wrong
+::: previsione Off-resonance driving
 The frequency of the qubit is $5000$ megahertz, that of the wave $5001.5$. What, more or less, is the highest probability that can be reached?
 ( ) $100\%$, it is enough to wait a little longer.
 ( ) Almost $100\%$: the error is three parts in ten thousand.
@@ -88,7 +88,7 @@ $$P_1(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\ \sin^2\!\Bigl(\pi\sqrt{\Omega^2+\De
 
 Rotations around $x$ and $y$, plus the rotations around $z$ obtained by waiting, are enough for any gate on one qubit. The station on single-qubit gates will start from here.
 
-::: approfondimento From Rabi to the hospital
+::: approfondimento Nuclear magnetic resonance
 In $1938$ Isidor Rabi flipped the nuclei of a beam of molecules with a radio wave, and saw the probability rise and fall as the field varied. Eight years later the same resonance was found in water and in paraffin. In a magnetic resonance machine the field changes slightly from point to point, and so does the frequency of the hydrogen nuclei: every frequency tells of a different place in the body. The wave used has photons more than a hundred billion times less energetic than X-rays.
 :::
 
@@ -106,7 +106,7 @@ With a tilted axis the circle misses the south pole: this is why with the wrong 
 
 ## Worked examples {#esempi}
 
-::: esempio A gate in twenty nanoseconds
+::: esempio Strength required for an $X$ gate
 A gate $X$ lasting $20$ nanoseconds is wanted. What strength is needed? A neighbouring qubit has a frequency different by $200$ megahertz: how much, at most, does the same wave disturb it?
 
 **The strength.** $\Omega=\tfrac1{2t}=\tfrac1{4\cdot10^{-8}}=25$ megahertz.
@@ -116,7 +116,7 @@ A gate $X$ lasting $20$ nanoseconds is wanted. What strength is needed? A neighb
 **The reading.** Too much, for a long computation. The remedies are pushes that rise and fall gently, frequencies further apart, slower gates. Each costs something.
 :::
 
-::: esempio Why so cold?
+::: esempio Temperature and thermal population
 A superconducting circuit has $f=5$ gigahertz. At what temperature does heat have the energy $hf$ of a jump? How often would the qubit be in $\ket1$ by itself, at $20$ millikelvin and at room temperature? Boltzmann's constant is $1.38\cdot10^{-23}\ \text{J/K}$.
 
 **The temperature.** $\tfrac{6.63\cdot10^{-34}\cdot5\cdot10^9}{1.38\cdot10^{-23}}\approx 0.24$ kelvin.
@@ -126,7 +126,7 @@ A superconducting circuit has $f=5$ gigahertz. At what temperature does heat hav
 **The reading.** The refrigerators of quantum processors serve to begin every computation from $\ket0$.
 :::
 
-::: esempio Listening to the water of the body
+::: esempio Resonance frequency of hydrogen
 A hydrogen nucleus in a field of $1$ tesla has frequency $42.6$ megahertz. In a machine of $1.5$ teslas, what wave is needed? If the field grows by $10$ milliteslas per metre, how much do the frequencies of two points one millimetre apart differ?
 
 **The wave.** $42.6\cdot1.5\approx 63.9$ megahertz, a little below FM radio.
@@ -166,21 +166,21 @@ The program knows only the equation: at each step it updates the two amplitudes 
 
 ## Common mistakes {#errori}
 
-::: errore A qubit left alone stays still
+::: errore Free state believed to be still
 It stays still in $\ket0$ or in $\ket1$. In a superposition it turns around the $z$ axis billions of times a second. The programmer does not notice, because the electronics counts the turns and adjusts the phase of every following wave.
 :::
 
-::: errore Raising the strength to correct the frequency
+::: errore Greater strength in place of the right frequency
 With $\Omega$ much larger than $\Delta$ the error weighs less, and this is true. But the hump widens, and the wave begins to move the neighbouring qubits too. Tuning the frequency costs less.
 :::
 
-::: errore Longer means further
+::: errore Excessive duration of the pulse
 A push twice as long as the right one brings the qubit back to $\ket0$. The probability oscillates, and the time must be measured out: an error of $5\%$ in the length leaves $0.6\%$ of probability in the wrong place.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Half a push [base]
+::: esercizio Half-rotation gate [base]
 With $\Omega=2$ megahertz and the right frequency, how long does a gate $X$ last? After a third of that time, what is $P_1$?
 >>> soluzione
 **The length.** $\tfrac1{2\cdot2}=0.25$ microseconds.
@@ -188,7 +188,7 @@ With $\Omega=2$ megahertz and the right frequency, how long does a gate $X$ last
 **At one third.** The rotation is $60°$ on the sphere, and $P_1=\sin^230°=0.25$.
 :::
 
-::: esercizio Error equal to the strength [base]
+::: esercizio Detuning equal to the strength [base]
 If $\Delta=\Omega=1$ megahertz, what is the largest $P_1$? After how long is it first reached?
 >>> soluzione
 **The maximum.** $\tfrac1{1+1}=0.5$.
@@ -196,7 +196,7 @@ If $\Delta=\Omega=1$ megahertz, what is the largest $P_1$? After how long is it 
 **The time.** $\Omega'=\sqrt2$, and the sine is $1$ at $t=\tfrac1{2\sqrt2}\approx 0.354$ microseconds, earlier than with the right frequency.
 :::
 
-::: esercizio Finding the frequency of a qubit [medio]
+::: esercizio Spectroscopy of a qubit [medio]
 A newly built qubit has unknown frequency. Pushes of strength $0.1$ megahertz and length $5$ microseconds are sent, changing the frequency at every series. What is observed? How wide is the hump, at half height, more or less? And with pushes ten times weaker and longer?
 >>> soluzione
 **The signal.** $P_1$ stays near zero except near the frequency of the qubit, where it rises to $1$, because $\Omega t=\tfrac12$.
@@ -206,7 +206,7 @@ A newly built qubit has unknown frequency. Pushes of strength $0.1$ megahertz an
 **Ten times longer** pushes make it ten times narrower. It pays to begin with strong pushes, to find the region, and then weaken them.
 :::
 
-::: esercizio Turning by waiting [medio]
+::: esercizio Free precession [medio]
 A qubit with $f=5$ gigahertz is in $\ket+$. In which state is it after $50$ picoseconds? And after $100$? How precise must a clock be to know the phase within one degree?
 >>> soluzione
 **The turn.** A full turn takes $\tfrac1{5\cdot10^9}=200$ picoseconds.
@@ -216,7 +216,7 @@ A qubit with $f=5$ gigahertz is in $\ket+$. In which state is it after $50$ pico
 **The clock.** $\tfrac{200}{360}\approx0.56$ picoseconds per degree.
 :::
 
-::: esercizio A small error in the length [avanzato]
+::: esercizio Sensitivity to the duration error [avanzato]
 With the right frequency a push lasts $(1+\varepsilon)$ times the time of the gate $X$. Show that the probability of staying in $\ket0$ is about $\tfrac{\pi^2\varepsilon^2}4$. What is it for $\varepsilon=1\%$? How many such gates can be put in a row before the error, adding up in amplitude always in the same direction, reaches $10\%$?
 >>> soluzione
 **The probability.** $P_0=\cos^2\bigl(\tfrac\pi2(1+\varepsilon)\bigr)=\sin^2\tfrac{\pi\varepsilon}2\approx\tfrac{\pi^2\varepsilon^2}4$.
@@ -228,21 +228,21 @@ With the right frequency a push lasts $(1+\varepsilon)$ times the time of the ga
 
 ## Did you get it? {#domande}
 
-::: domanda A phase for all
+::: domanda Common shift of the levels
 Both levels of a qubit are raised by $1$ joule. What changes in its experiments?
 (x) Nothing: only the difference between the levels counts. | A common, invisible phase is added.
 ( ) It goes to $\ket1$ by itself. | A stationary level stays where it is.
 ( ) It turns faster. | The frequency is the difference of the energies, which stays the same.
 :::
 
-::: domanda Double push
+::: domanda Pulse of double duration
 A push of length $t$ takes $\ket0$ to $\ket1$. What does a push of length $2t$ do?
 ( ) It takes it to $\ket1$ more surely. | At $t$ it was already complete.
 (x) It brings it back to $\ket0$. | It is a full turn on the sphere.
 ( ) It destroys the qubit. | The energy involved is that of a microwave photon.
 :::
 
-::: domanda Rhythm and strength
+::: domanda Ratio between detuning and strength
 A wave has a frequency wrong by $2$ megahertz. With what strength does it disturb a qubit most?
 (x) With $10$ megahertz. | $\tfrac{100}{100+4}$, that is $96\%$.
 ( ) The strength does not matter: only the frequency counts. | What counts is the ratio of the two.

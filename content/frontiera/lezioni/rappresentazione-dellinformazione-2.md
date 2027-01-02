@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il secondo che riporta al 1901
+::: problema Problema dell'anno 2038
 Molti sistemi segnano l'ora contando i secondi passati dal primo gennaio 1970. Alcuni, più vecchi, tengono il conto in trentadue bit con il segno. Alle $03{:}14{:}07$ del 19 gennaio 2038, ora di Greenwich, il conto varrà $2\,147\,483\,647$. Un secondo dopo quegli orologi segneranno il 13 dicembre 1901. Perché proprio quella data, e perché un salto all'indietro?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Cento più cinquanta
+::: previsione Somma che eccede l'intervallo
 Una macchina somma $100$ e $50$ in otto bit e legge il risultato con il segno. Che cosa trova?
 ( ) $150$
 (x) $-106$
@@ -78,7 +78,7 @@ Ecco il motivo del successo di questa scrittura. Un solo circuito addiziona nume
 
 Per passare a una fila più lunga si copia il primo bit nelle caselle nuove. $1011$ con il segno vale $-5$, e $11111011$ anche. Riempire con zeri darebbe $11$: va bene per chi legge senza segno, e per gli altri è un errore. Lo stesso vale per lo spostamento a destra, che dimezza: con il segno, a sinistra entra una copia del primo bit.
 
-::: approfondimento Il razzo e i sedici bit
+::: approfondimento Incidente dell'Ariane 5
 Il 4 giugno 1996 il primo Ariane 5 deviò e fu distrutto circa quaranta secondi dopo l'accensione. Il rapporto della commissione d'inchiesta racconta la catena. Il programma del sistema di navigazione veniva dall'Ariane 4. Una grandezza legata alla velocità orizzontale, calcolata in virgola mobile a sessantaquattro bit, veniva convertita in un intero con il segno a sedici bit. Sull'Ariane 4 quel valore era sempre rimasto sotto $32\,767$. Il nuovo razzo prendeva velocità più in fretta, il valore traboccò, e il calcolatore si fermò, insieme alla sua riserva che eseguiva lo stesso programma. La conversione era stata lasciata senza controllo di proposito, perché si riteneva impossibile che servisse.
 :::
 
@@ -92,7 +92,7 @@ Il 4 giugno 1996 il primo Ariane 5 deviò e fu distrutto circa quaranta secondi 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Meno trentasette in otto bit
+::: esempio Numero negativo in complemento a due
 Scrivi $-37$ in otto bit, poi calcola $-37+50$.
 
 **Il positivo.** $37=32+4+1$: $00100101$.
@@ -102,7 +102,7 @@ Scrivi $-37$ in otto bit, poi calcola $-37+50$.
 **La somma.** $11011011+00110010=1\,00001101$. Il riporto si butta e resta $00001101=13$. I segni erano diversi, quindi il traboccamento era escluso in partenza.
 :::
 
-::: esempio Il punto di mezzo di un elenco lunghissimo
+::: esempio Traboccamento nella ricerca binaria
 Una ricerca su un elenco ordinato calcola a ogni passo la posizione centrale fra $a$ e $b$ con $(a+b)/2$. Con interi a trentadue bit che cosa succede se $a=1\,500\,000\,000$ e $b=1\,600\,000\,000$?
 
 **La somma trabocca.** $3\,100\,000\,000$ supera $2^{31}-1$ e diventa $3\,100\,000\,000-2^{32}=-1\,194\,967\,296$. La metà è $-597\,483\,648$, una posizione che non esiste.
@@ -145,21 +145,21 @@ La seconda e la quarta riga hanno il riporto e un risultato giusto. La prima è 
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere il primo bit come un semplice «meno»
+::: errore Bit di segno letto come simbolo meno
 $10000101$ sembra «meno cinque», e vale $-128+5=-123$. Una scrittura con segno e valore separati è possibile, e i numeri in virgola mobile la usano. Per gli interi avrebbe due zeri e chiederebbe un circuito diverso per ogni combinazione di segni.
 :::
 
-::: errore Allungare una fila con gli zeri
+::: errore Estensione con zeri
 Il byte $11111110$ con il segno vale $-2$. Portato a sedici bit con otto zeri davanti diventa $254$. Quando si passa da un tipo corto a uno lungo bisogna dire se il numero ha il segno. I linguaggi lo fanno guardando il tipo della variabile, e l'assembly ha due istruzioni diverse.
 :::
 
-::: errore Contare su un avviso
+::: errore Segnalazione attesa del traboccamento
 In molti linguaggi il traboccamento passa in silenzio. In C e in C++ quello con il segno è addirittura fuori dalle regole del linguaggio: il compilatore può supporre che non accada mai e togliere il controllo scritto dal programmatore. Il controllo va fatto **prima** della somma, per esempio chiedendo se $a>2^{31}-1-b$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere una fila in due modi [base]
+::: esercizio Lettura con segno e senza segno [base]
 Quanto vale $11110000$ senza segno e con il segno? Come si scrive $-1$ in otto, sedici e trentadue bit, in esadecimale?
 >>> soluzione
 **Le due letture.** $128+64+32+16=240$, e con il segno $240-256=-16$.
@@ -167,7 +167,7 @@ Quanto vale $11110000$ senza segno e con il segno? Come si scrive $-1$ in otto, 
 **Meno uno.** Tutte le caselle accese: `0xFF`, `0xFFFF`, `0xFFFFFFFF`.
 :::
 
-::: esercizio Scrivere un negativo [base]
+::: esercizio Intervallo e scrittura di un negativo [base]
 Scrivi $-100$ in otto bit. Quale intervallo coprono dodici bit con il segno, come quelli di molti convertitori che misurano una tensione?
 >>> soluzione
 **Meno cento.** $100=01100100$, ribaltato $10011011$, più uno $10011100$. Prova: $-128+16+8+4=-100$.
@@ -175,7 +175,7 @@ Scrivi $-100$ in otto bit. Quale intervallo coprono dodici bit con il segno, com
 **Dodici bit.** Da $-2^{11}=-2048$ a $2^{11}-1=2047$.
 :::
 
-::: esercizio Due spie [medio]
+::: esercizio Riporto e traboccamento [medio]
 In otto bit calcola $01111111+00000001$, $\;11111111+00000001$, $\;10000000+10000000$. Per ciascuna di' se esce un riporto e se c'è traboccamento.
 >>> soluzione
 **La prima.** $10000000$: nessun riporto, traboccamento, perché $127+1$ si legge $-128$.
@@ -185,7 +185,7 @@ In otto bit calcola $01111111+00000001$, $\;11111111+00000001$, $\;10000000+1000
 **La terza.** $00000000$ con riporto e traboccamento: $-128-128=-256$ si legge $0$.
 :::
 
-::: esercizio Il valore assoluto che resta negativo [medio]
+::: esercizio Valore assoluto del minimo intero [medio]
 Una funzione restituisce $x$ se $x\ge0$ e $-x$ altrimenti, in trentadue bit con il segno. Per quale ingresso il risultato è negativo? Perché ce n'è uno solo?
 >>> soluzione
 **L'ingresso.** $x=-2^{31}$. Ribaltando $1000\dots0$ si ottiene $0111\dots1$, e aggiungendo uno si torna a $1000\dots0$.
@@ -193,7 +193,7 @@ Una funzione restituisce $x$ se $x\ge0$ e $-x$ altrimenti, in trentadue bit con 
 **Perché è solo.** Il risultato è negativo se l'opposto è fuori dall'intervallo. Per $-2^{31}<x<0$ l'opposto è al più $2^{31}-1$, che ci sta. Manca posto soltanto per $2^{31}$. $\square$
 :::
 
-::: esercizio Confrontare con una sottrazione [avanzato]
+::: esercizio Confronto con segno tramite sottrazione [avanzato]
 Per sapere se $a<b$ con il segno, un processore calcola $a-b$ e guarda due spie: $S$, il primo bit del risultato, e $O$, il traboccamento. Dimostra che $a<b$ esattamente quando $S\neq O$.
 >>> soluzione
 **Senza traboccamento.** $O=0$ e il risultato letto è la differenza vera. È negativa esattamente quando $S=1$, e allora $S\neq O$ equivale a $a<b$.
@@ -205,21 +205,21 @@ Per sapere se $a<b$ con il segno, un processore calcola $a-b$ e guarda due spie:
 
 ## Hai capito? {#domande}
 
-::: domanda Un circuito per due letture
+::: domanda Unicità del circuito di somma
 Perché il processore ha una sola istruzione di somma per interi con e senza segno?
 ( ) Perché prima controlla se i numeri sono negativi. | Il circuito vede soltanto bit, e li tratta tutti allo stesso modo.
 (x) Perché le due letture differiscono di un multiplo di $2^n$, che la somma butta via. | I bit del risultato sono gli stessi in entrambi i casi.
 ( ) Perché i numeri senza segno si convertono prima in numeri con il segno. | Una conversione lascerebbe comunque i bit come sono.
 :::
 
-::: domanda Riconoscere l'errore
+::: domanda Somma di addendi di segno opposto
 Sommando due interi con il segno, uno positivo e uno negativo, si vede uscire un riporto a sinistra. Il risultato è giusto?
 ( ) Dipende da quale dei due è più grande. | Il confronto decide il segno del risultato, e la correttezza è assicurata in ogni caso.
 (x) Sì, sempre. | Con segni diversi la somma vera sta fra i due addendi, quindi nell'intervallo.
 ( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
 :::
 
-::: domanda Da otto a sedici bit
+::: domanda Estensione del segno
 Un byte con il segno vale $-3$. Con quali otto caselle va allungato, a sinistra, perché in sedici bit valga ancora $-3$?
 ( ) Otto caselle spente. | Diventerebbe $253$.
 (x) Otto caselle accese. | Si copia il primo bit, che qui è $1$.

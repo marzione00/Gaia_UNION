@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Mille miliardi di righe
+::: problema Costo della tabella congiunta
 Con quaranta variabili a due valori la tabella completa ha mille miliardi di righe. La rete le racconta con poche centinaia di numeri. Ma per rispondere a una domanda bisogna pur sommare: le due telefonate sono arrivate, quanto è probabile l'intruso? Si può evitare di passare per tutte le righe?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Aspettare l'evento raro
+::: previsione Campionamento per rifiuto
 Simuli trentamila notti e tieni soltanto quelle in cui **entrambi** i vicini hanno telefonato. Quante ne restano?
 ( ) Circa quindicimila.
 ( ) Circa cinquemila.
@@ -82,7 +82,7 @@ Si ripete finché resta la variabile chiesta. Gli indizi si fissano prima di com
 
 **Quando usare che cosa.** Esatta, finché le tabelle intermedie stanno in memoria. Altrimenti un nodo alla volta, partendo da più punti diversi e controllando che arrivino alla stessa risposta.
 
-::: approfondimento Dalle bombe alla statistica
+::: approfondimento Origine del metodo Monte Carlo
 Alla fine degli anni quaranta, a Los Alamos, Stanislaw Ulam pensò di stimare la probabilità di vincere un solitario giocandone molti, e con John von Neumann ne fece un metodo per i neutroni. Lo chiamarono Monte Carlo. Nel $1953$ Nicholas Metropolis, Arianna e Marshall Rosenbluth, Augusta ed Edward Teller mostrarono come esplorare gli stati di un fluido cambiandone una particella alla volta. Trent'anni dopo Stuart e Donald Geman lo portarono alle immagini, con il nome del fisico Gibbs. Negli anni novanta gli statistici se ne accorsero, e modelli considerati impossibili diventarono esercizi.
 :::
 
@@ -96,7 +96,7 @@ Alla fine degli anni quaranta, a Los Alamos, Stanislaw Ulam pensò di stimare la
 
 ## Esempi svolti {#esempi}
 
-::: esempio L'intruso, a mano
+::: esempio Eliminazione di variabili
 Intruso $L$ ($2\%$), temporale $T$ ($10\%$), allarme $A$ con probabilità $0{,}002$; $0{,}20$; $0{,}95$; $0{,}97$ senza nulla, con il solo temporale, con il solo intruso, con entrambi. La vicina chiama con $0{,}85$ se suona e $0{,}03$ se tace; il custode con $0{,}70$ e $0{,}01$. Hanno chiamato entrambi. Quanto vale $P(L)$?
 
 **Gli indizi.** Le due telefonate diventano una tabella su $A$: $0{,}595$ se suona, $0{,}0003$ se tace.
@@ -108,7 +108,7 @@ Intruso $L$ ($2\%$), temporale $T$ ($10\%$), allarme $A$ con probabilità $0{,}0
 **La risposta.** $\tfrac{0{,}02\cdot0{,}56645}{0{,}02\cdot0{,}56645+0{,}98\cdot0{,}01326}=\tfrac{0{,}011329}{0{,}024328}\approx 46{,}6\%$.
 :::
 
-::: esempio L'ordine sbagliato
+::: esempio Ordine di eliminazione sfavorevole
 Una stella: un centro $C$ e venti nodi figli, tutti a due valori. Si vuole la probabilità di una foglia. Quanto costa togliere prima il centro? E prima le altre foglie?
 
 **Prima il centro.** Compare in tutte le tabelle: quella nuova lega le venti foglie, con $2^{20}\approx 10^6$ righe.
@@ -118,7 +118,7 @@ Una stella: un centro $C$ e venti nodi figli, tutti a due valori. Si vuole la pr
 **La lettura.** Stessa risposta, un milione di righe contro due. Trovare l'ordine migliore in generale è difficile; regole semplici, come togliere chi ha meno vicini, vanno quasi sempre bene.
 :::
 
-::: esempio Pesi troppo diversi
+::: esempio Numero effettivo di campioni
 Cinque casi hanno pesi $1$, $1$, $1$, $1$, $1$. Altri cinque hanno pesi $0{,}96$, $0{,}01$, $0{,}01$, $0{,}01$, $0{,}01$. Quanti casi efficaci ci sono?
 
 **I primi.** $\tfrac{25}5=5$.
@@ -178,21 +178,21 @@ Tutti e tre girano attorno a $0{,}466$. Il metodo che scarta usa due notti e mez
 
 ## Gli errori tipici {#errori}
 
-::: errore Fidarsi di una catena appena partita
+::: errore Campioni iniziali di una catena
 Cambiando un nodo alla volta i primi casi risentono della partenza. Se due cause si escludono quasi, il metodo può restare per migliaia di giri su una sola. Si parte da più punti e si confrontano.
 :::
 
-::: errore Contare come indipendenti estrazioni legate
+::: errore Campioni correlati contati come indipendenti
 Diecimila casi in cui ognuno somiglia al precedente ne valgono forse trecento. L'errore standard calcolato con diecimila è troppo piccolo.
 :::
 
-::: errore Dimenticare di dividere
+::: errore Normalizzazione omessa
 Dopo l'eliminazione i due numeri ottenuti sono $P(x,e)$ e $P(\bar x,e)$. La risposta è il primo diviso la loro somma.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una catena di tre [base]
+::: esercizio Inferenza su una catena di tre nodi [base]
 $A\to B\to C$, con $P(A)=0{,}3$; $P(B\mid A)=0{,}8$, $P(B\mid\bar A)=0{,}1$; $P(C\mid B)=0{,}9$, $P(C\mid\bar B)=0{,}2$. Trova $P(C)$ eliminando $A$ e poi $B$.
 >>> soluzione
 **Via $A$.** $P(B)=0{,}24+0{,}07=0{,}31$.
@@ -200,7 +200,7 @@ $A\to B\to C$, con $P(A)=0{,}3$; $P(B\mid A)=0{,}8$, $P(B\mid\bar A)=0{,}1$; $P(
 **Via $B$.** $0{,}31\cdot0{,}9+0{,}69\cdot0{,}2=0{,}417$.
 :::
 
-::: esercizio Quante simulazioni [base]
+::: esercizio Simulazioni necessarie per un evento raro [base]
 Gli indizi hanno probabilità $0{,}5\%$. Quante simulazioni servono in media, scartando, per avere $400$ casi utili? Con $400$ casi, quanto è grande l'errore standard di una stima vicina a $0{,}5$?
 >>> soluzione
 **Le simulazioni.** $\tfrac{400}{0{,}005}=80\,000$.
@@ -208,7 +208,7 @@ Gli indizi hanno probabilità $0{,}5\%$. Quante simulazioni servono in media, sc
 **L'errore.** $\sqrt{\tfrac{0{,}25}{400}}=2{,}5$ punti percentuali.
 :::
 
-::: esercizio Scegliere l'ordine [medio]
+::: esercizio Fattori prodotti da due ordini [medio]
 $A\to C$, $B\to C$, $C\to D$, $C\to E$, tutte a due valori. Si chiede $P(E)$. Qual è la tabella nuova più grande eliminando nell'ordine $C,A,B,D$? E nell'ordine $A,B,D,C$?
 >>> soluzione
 **Prima $C$.** Compare con $A,B,D,E$: tabella nuova di $16$ righe.
@@ -216,7 +216,7 @@ $A\to C$, $B\to C$, $C\to D$, $C\to E$, tutte a due valori. Si chiede $P(E)$. Qu
 **Prima $A$.** Compare con $B$ e $C$: $4$ righe. Poi $B$: tabella su $C$, $2$ righe. $D$: somma a $1$ per ogni $C$. Infine $C$: tabella su $E$.
 :::
 
-::: esercizio Nodi che non servono [medio]
+::: esercizio Nodi irrilevanti per una domanda [medio]
 Mostra che un nodo senza figli, che non è né chiesto né osservato, si può cancellare dalla rete prima di cominciare. Che cosa succede se si ripete il ragionamento? Nella rete dell'allarme, per $P(L\mid V)$, quale nodo si toglie?
 >>> soluzione
 **Il motivo.** Il nodo compare soltanto nella sua tabella, e sommando sui suoi valori quella tabella dà $1$.
@@ -226,7 +226,7 @@ Mostra che un nodo senza figli, che non è né chiesto né osservato, si può ca
 **L'allarme.** Si toglie il custode $C$.
 :::
 
-::: esercizio Una rete contiene un rompicapo [avanzato]
+::: esercizio Difficoltà dell'inferenza esatta [avanzato]
 Una formula logica è un «e» di clausole, ognuna un «o» di tre variabili o loro negazioni. Costruisci una rete in cui un nodo $S$ vale «sì» esattamente quando la formula è soddisfatta, con le variabili estratte da monete oneste. Che cosa rivela $P(S)$? Che cosa ne segue sulla difficoltà del calcolo?
 >>> soluzione
 **La rete.** Una moneta per variabile; un nodo per clausola, con tre genitori e tabella di zeri e uni; poi una catena di «e» con due genitori ciascuno, fino a $S$. I nodi sono pochi e le tabelle piccole.
@@ -238,21 +238,21 @@ Una formula logica è un «e» di clausole, ognuna un «o» di tre variabili o l
 
 ## Hai capito? {#domande}
 
-::: domanda Raccogliere a fattor comune
+::: domanda Correttezza dell'eliminazione
 Perché l'eliminazione dà lo stesso risultato della tabella completa, con meno lavoro?
 ( ) Perché estrae a sorte. | Quella è l'altra strada, e dà una stima.
 ( ) Perché trascura le combinazioni improbabili. | Le conta tutte, ciascuna una volta.
 (x) Perché esegue le stesse somme raccogliendo i fattori comuni. | $ab+ac=a(b+c)$: due prodotti diventano uno.
 :::
 
-::: domanda Molti indizi improbabili
+::: domanda Campionamento con molti indizi
 Hai trenta indizi, e insieme hanno probabilità di uno su un miliardo. Quale modo di estrarre è impraticabile?
 (x) Scartare. | In media servono un miliardo di simulazioni per tenerne una.
 ( ) Cambiare un nodo alla volta. | Parte già in accordo con gli indizi e ci resta.
 ( ) Pesare. | È possibile, benché i pesi possano diventare molto disuguali.
 :::
 
-::: domanda Due catene in disaccordo
+::: domanda Mancata convergenza di due catene
 Due esecuzioni del metodo di Gibbs, da partenze diverse, danno $0{,}15$ e $0{,}82$ dopo diecimila giri. Che cosa fai?
 ( ) La media: $0{,}485$. | Se ognuna è rimasta in una zona, la media dipende da dove sono partite.
 (x) Rimandi la risposta, perché ogni catena ha esplorato soltanto una parte dei casi. | Servono più giri, mosse che cambino più nodi insieme, oppure un metodo esatto.

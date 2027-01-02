@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How much a tiny table can do
+::: problema Maximum behaviour of small tables
 A table with two states has four rows. Starting from a blank tape, either the machine halts soon, or it runs for ever: what else could it do? In $1962$ Tibor Radó proposed a contest: among all the machines with $n$ states that **halt**, which one works longest? With two states the answer is $6$ steps. With three, $21$. With four, $107$. With five it took sixty-two years to know it. What makes a question about tables of ten rows so difficult?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione With one more state
+::: previsione Growth of the busy beaver values
 The records are $6$, $21$, $107$ steps for two, three and four states. How many will the **five**-state champion take?
 ( ) About $500$.
 ( ) About $5000$.
@@ -90,7 +90,7 @@ Rule $110$ is **universal**: with a well-chosen starting row it can imitate any 
 
 Matthew Cook proved it at the end of the nineteen-nineties. A universal system is called **Turing-complete**. So are programming languages, the formulas of a spreadsheet, Conway's game of life, certain decks of a famous card game, and even the `mov` instruction of a [processor](unit:istruzioni-e-assembly-1), on its own.
 
-::: approfondimento A proof written in a chat
+::: approfondimento Collaborative proof of BB(5)
 The problem of the five states was closed by a community born on the Internet in $2022$, the Busy Beaver Challenge. It included students, programmers, people known only by a nickname, scattered over several continents. They divided the machines into families, wrote programs able to prove that a machine never halts, and checked one another's work. A single machine resisted for months: they called it Skelet $1$, and before repeating itself it makes a number of steps with dozens of digits. In the spring of $2024$ a member who signed as mxdys translated everything into a language in which every passage is verified by the computer. It is an example of research done in a new way.
 :::
 
@@ -112,7 +112,7 @@ The reason always lies in the third outcome. To know $BB(n)$ we should know, for
 
 ## Worked examples {#esempi}
 
-::: esempio One step of rule 110
+::: esempio Step of rule $110$
 Starting row $\dots0\,0\,1\,0\,1\,1\,0\dots$, with zeros at the sides. Calculate the next row for the seven cells shown.
 
 **The triplets.** $000,001,010,101,011,110,100$.
@@ -161,21 +161,21 @@ Ten rows of table, and a final tape more than twelve thousand squares long. With
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that simple rules give simple behaviour
+::: errore Simplicity of rules and of behaviours
 Rule $110$ fits in eight answers and can compute everything. By looking at the rules it is hard to tell how it will end, and often they must be run.
 :::
 
-::: errore Confusing universal with convenient
+::: errore Universality confused with convenience
 A Turing-complete system can, in theory, carry out any computation. Programming with rule $110$ would be torment, and extremely slow. Completeness speaks of possibility.
 :::
 
-::: errore Saying that BB(6) does not exist
+::: errore Existence confused with computability
 It exists and is a precise number: the maximum of a finite set. What is missing is a **method** that gives $BB(n)$ for every $n$. For a fixed $n$ the answer is a number, and there may or may not be a proof.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The two-state champion [base]
+::: esercizio Two-state busy beaver [base]
 Run by hand: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarrow A$, $B1:1\rightarrow H$, from the blank tape. How many strokes does it leave?
 >>> soluzione
 **The steps.** Call $0$ the starting square. $1$) it writes in $0$, goes to $1$, $B$. $2$) it writes in $1$, goes to $0$, $A$. $3$) it reads $1$, goes to $-1$, $B$. $4$) it writes in $-1$, goes to $-2$, $A$. $5$) it writes in $-2$, goes to $-1$, $B$. $6$) it reads $1$, halts.
@@ -183,7 +183,7 @@ Run by hand: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarrow 
 **The result.** Four strokes, from $-2$ to $1$, in six steps.
 :::
 
-::: esercizio From the number to the rule [base]
+::: esercizio Table of rule $90$ [base]
 Write the eight answers of rule $90$, and check that the new value is $1$ when the two neighbours differ. Does the cell itself count?
 >>> soluzione
 **In binary.** $90=64+16+8+2=01011010$.
@@ -193,7 +193,7 @@ Write the eight answers of rule $90$, and check that the new value is $1$ when t
 **The reading.** The answers $1$ are the triplets with first and third symbol different, whatever the middle one is: the sum of the neighbours modulo $2$.
 :::
 
-::: esercizio The cars in a queue [medio]
+::: esercizio Traffic model with rule $184$ [medio]
 In rule $184$ a $1$ moves right if there is a $0$ in front, otherwise it stays put. Derive the eight answers and check that they give $184$. Does the number of $1$ change over time?
 >>> soluzione
 **Cell on.** It stays on if the one in front is occupied: $111\to1$, $011\to1$. It goes off if the one in front is free: $110\to0$, $010\to0$.
@@ -203,7 +203,7 @@ In rule $184$ a $1$ moves right if there is a $0$ in front, otherwise it stays p
 **The number.** In the order from $111$ to $000$: $10111000=128+32+16+8=184$. The cars only move: their number stays the same, provided none leaves the edges.
 :::
 
-::: esercizio A beaver solves halting [medio]
+::: esercizio Busy beaver and the halting problem [medio]
 Suppose you know the value of $BB(n)$. Describe a procedure that decides whether a machine with $n$ states, starting from the blank tape, halts. What could be discovered by knowing $BB(27)$, given that a machine with $27$ states looks for a counterexample to the Goldbach conjecture?
 >>> soluzione
 **The procedure.** We run the machine for $BB(n)$ steps. If it has halted, fine. If it is still working, it has exceeded the maximum of those that halt: it will never halt.
@@ -211,7 +211,7 @@ Suppose you know the value of $BB(n)$. Describe a procedure that decides whether
 **Goldbach.** The machine halts if and only if there is an even number greater than $2$ that is not the sum of two primes. A finite calculation, $BB(27)$ steps long, would decide a conjecture of $1742$. The number is so large, though, that the calculation stays an idea.
 :::
 
-::: esercizio Counting with the triangle [avanzato]
+::: esercizio Rule $90$ and the Sierpiński triangle [avanzato]
 Starting from a single lit cell with rule $90$, prove that after $t=2^k$ steps exactly two are lit, at distance $2^k$ from the centre. Hint: represent the row with a polynomial in $x$ and $x^{-1}$, with coefficients modulo $2$.
 >>> soluzione
 **The row as a polynomial.** The lit cell $i$ corresponds to the term $x^i$. The new value is the sum of the neighbours: one step is the multiplication by $x+x^{-1}$, modulo $2$.
@@ -223,21 +223,21 @@ Starting from a single lit cell with rule $90$, prove that after $t=2^k$ steps e
 
 ## Did you get it? {#domande}
 
-::: domanda Why the maximum exists
+::: domanda Well-definedness of the busy beaver
 How do we know that $BB(100)$ is a well-defined number?
 ( ) Because all machines halt sooner or later. | Many work for ever, and stay out of the contest.
 ( ) Because someone has calculated it. | Beyond $n=5$ no value is known.
 (x) Because the machines with a hundred states are finite in number, and some halt. | A finite, non-empty set of numbers has a maximum.
 :::
 
-::: domanda What universal means
+::: domanda Meaning of universality
 Rule $110$ is universal. What does it mean?
 ( ) That it produces all possible drawings from a single cell. | From one cell a single drawing is born.
 (x) That with a suitable starting row it can imitate any Turing machine. | Program and data are written in the initial row.
 ( ) That it appears in many natural phenomena. | The adjective concerns computation.
 :::
 
-::: domanda The beaver and programs
+::: domanda Uncomputable growth
 Why does $BB$ exceed, from a certain point on, every computable function?
 (x) Because a machine that computes the function, with a few more states, enters the contest and makes at least that many steps. | It is the assembly used in the proof.
 ( ) Because machines with many states are faster. | We count steps, speed has nothing to do with it.

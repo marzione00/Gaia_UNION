@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Seven instead of eight
+::: problema Strassen's algorithm
 To multiply two $2\times2$ matrices, following the definition, $8$ products of numbers are needed. In $1969$ Volker Strassen showed how to do it with $7$, adding several sums. It looks like a curiosity: one product fewer and more work around it. And yet used **recursively** it beats the school method by as much as one likes, with matrices large enough. Where does such a large gain come from, out of such a small saving?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Four halves
+::: previsione Cost of four halved subproblems
 An algorithm on $n$ data makes $n$ steps and then solves **four** problems of size $\tfrac n2$. How does the cost grow?
 ( ) Like $n$.
 ( ) Like $n\log n$.
@@ -85,7 +85,7 @@ Two exponents are compared: $p$, the work of the top, and $c$, the number of lea
 
 **What stays out.** Pieces of different sizes, as in quicksort, and works that lie between one power and another, like $n\log n$. In those cases we go back to the tree and add the levels by hand: the theorem is a shortcut for that calculation.
 
-::: approfondimento He wanted to prove the opposite
+::: approfondimento Volker Strassen and the presumed bound
 Strassen, who worked on probability, was trying to prove that eight products are necessary. To understand the problem he reduced it to the poorest case, numbers worth only $0$ and $1$, and looked by hand for all the combinations. He found one with seven. The article he published is three pages long. Since then the exponent has gone down several times: under $2.5$ in $1981$, under $2.38$ in $1990$, and then by a few thousandths at a time, with methods that become convenient for matrices larger than any existing matrix. The known limit from below is $2$, because at least everything must be read. Between $2$ and $2.37$ nobody knows where the truth lies. In $2022$ a program that learns by playing found new recipes for small matrices, and set the research in motion again.
 :::
 
@@ -105,7 +105,7 @@ If $n$ falls between two powers of $b$, $T(n)$ lies between the values at the tw
 
 ## Worked examples {#esempi}
 
-::: esempio How much is gained with seven
+::: esempio Gain for matrices of order $1024$
 Two $1024\times1024$ matrices. How many products of numbers with the school method? And with Strassen all the way down? And if we stop at blocks of $64$?
 
 **School.** $1024^3=2^{30}\approx1.07\cdot10^9$, that is $8^{10}$.
@@ -115,7 +115,7 @@ Two $1024\times1024$ matrices. How many products of numbers with the school meth
 **Half-way.** Four divisions lead to $7^4=2401$ blocks of $64$, each $64^3=262\,144$ products: $6.3\cdot10^8$. In practice it is done this way: below a certain size Strassen's eighteen sums cost more than the product saved.
 :::
 
-::: esempio Choosing between three designs
+::: esempio Comparison of three recurrences
 Three ways of solving the same problem. $A$: five problems half as large, work $n$. $B$: two problems of size $n-1$, constant work. $C$: nine problems a third as large, work $n^2$. Which do you choose?
 
 **A.** $c=\log_25\approx2.32>1$: $\Theta(n^{2.32})$.
@@ -182,21 +182,21 @@ Every line approaches a fixed number: it is the factor that $\Theta$ hides, and 
 
 ## Common mistakes {#errori}
 
-::: errore Believing that dividing is enough
+::: errore Division believed always advantageous
 Dividing a problem into four halves with linear work gives $n^2$, like the naive method. We gain when the pieces are **fewer** than those that would be needed, or when combining costs little.
 :::
 
-::: errore Applying the theorem to pieces that shrink by one
+::: errore Theorem applied to a unit reduction
 $T(n)=2T(n-1)+1$ has $n$ levels, against the $\log n$ of a division. The theorem asks for $\tfrac nb$ with fixed $b>1$.
 :::
 
-::: errore Forgetting the hidden work
+::: errore Neglected copying cost
 Copying the pieces at every call adds $n$ to the work: a search by halves that copies half the list becomes $T(\tfrac n2)+n=\Theta(n)$, and the logarithm is lost.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three recurrences [base]
+::: esercizio Application of the master theorem [base]
 Apply the theorem to $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\tfrac n3)+1$.
 >>> soluzione
 **The first.** $c=2=p$: $\Theta(n^2\log n)$.
@@ -206,7 +206,7 @@ Apply the theorem to $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\
 **The third.** $c=1>0$: $\Theta(n)$. The $n$ leaves count.
 :::
 
-::: esercizio Adding the levels [base]
+::: esercizio Sum of the levels of a recurrence [base]
 For $T(n)=3T(\tfrac n2)+n$ with $T(1)=1$ write the work of every level with $n=8$ and the total. What fraction belongs to the leaves?
 >>> soluzione
 **The levels.** $8$; $3\cdot4=12$; $9\cdot2=18$; $27\cdot1=27$. Total $65$.
@@ -214,7 +214,7 @@ For $T(n)=3T(\tfrac n2)+n$ with $T(1)=1$ write the work of every level with $n=8
 **The fraction.** $\tfrac{27}{65}\approx42\%$, and tends to $1-\tfrac1r=\tfrac13$ as $n$ grows, with $r=\tfrac32$. The rest lies in the levels just above: for the growth they count the same.
 :::
 
-::: esercizio A case outside the theorem [medio]
+::: esercizio Recurrence with a logarithmic factor [medio]
 $T(n)=2T(\tfrac n2)+n\log_2n$, with $T(1)=1$. Why does the theorem not apply? Add the levels for $n=2^m$ and find the growth.
 >>> soluzione
 **Why.** $n\log_2n$ is different from every power $n^p$: it grows more than $n$ and less than $n^{1+\varepsilon}$.
@@ -224,7 +224,7 @@ $T(n)=2T(\tfrac n2)+n\log_2n$, with $T(1)=1$. Why does the theorem not apply? Ad
 **The sum.** $n\bigl(m+(m-1)+\dots+1\bigr)+n=n\tfrac{m(m+1)}2+n$, hence $\Theta(n\log^2n)$.
 :::
 
-::: esercizio A record to beat [medio]
+::: esercizio Block product of order three [medio]
 We look for a method for matrices that divides into $3\times3$ blocks with extra work $n^2$. With how many block products, at most, would it beat Strassen? How many does the naive method use?
 >>> soluzione
 **The condition.** $\log_3a<\log_27\approx2.807$, that is $a<3^{2.807}\approx21.85$.
@@ -234,7 +234,7 @@ We look for a method for matrices that divides into $3\times3$ blocks with extra
 **A curiosity.** The best known uses $23$, since $1976$. Nobody knows whether one can go lower, and $19$ is the proved limit from below.
 :::
 
-::: esercizio A median without luck [avanzato]
+::: esercizio Deterministic linear-time selection [avanzato]
 To choose a safe pivot we divide the row into groups of $5$, find the median of each, and take the median of those medians, calling the same method. Show that at least about $\tfrac3{10}$ of the elements lie on each side of the pivot. Deduce $T(n)\le T(\tfrac n5)+T(\tfrac{7n}{10})+dn$ and prove that $T(n)=O(n)$. What happens with groups of $3$?
 >>> soluzione
 **How many on each side.** Half of the $\tfrac n5$ groups have the median less than or equal to the pivot, and in each of those groups three elements are less than or equal to the median: $3\cdot\tfrac n{10}$. The same on the other side. The remaining stretch thus has at most $\tfrac{7n}{10}$ elements, neglecting rounding.
@@ -246,21 +246,21 @@ To choose a safe pivot we divide the row into groups of $5$, find the median of 
 
 ## Did you get it? {#domande}
 
-::: domanda Who wins
+::: domanda Dominant term of a recurrence
 In $T(n)=5T(\tfrac n2)+n^2$, which part of the tree decides the growth?
 ( ) All the levels in the same way. | It would happen with $a=4$.
 (x) The leaves: $\log_25\approx2.32>2$. | Every level works $\tfrac54$ of the previous one.
 ( ) The root: $n^2$ is the largest work of a single node. | The nodes at the bottom are small and very many.
 :::
 
-::: domanda One product fewer
+::: domanda Number of subproblems and exponent
 Why does going from $8$ to $7$ products change the exponent?
 ( ) Because Strassen's sums are free. | They cost $n^2$ per level, and stay below the leaves.
 (x) Because the saving is repeated at every level. | $(\tfrac78)^{\log_2n}=n^{\log_27-3}$, a power of $n$.
 ( ) Because the work decreases by an eighth. | An eighth less once only would leave $n^3$.
 :::
 
-::: domanda The tie
+::: domanda Condition for the logarithmic factor
 When does a logarithm appear in the solution?
 ( ) Every time we divide in two. | $T(\tfrac n2)+n$ gives $\Theta(n)$, without logarithm.
 (x) When every level costs the same. | Then the total is the cost of a level times their number.

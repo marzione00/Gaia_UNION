@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto fa 8 − 4 − 2 ¦ How much is 8 − 4 − 2
+::: problema Ambiguità di un'espressione aritmetica ¦ Ambiguity of an arithmetic expression
 «Ho visto un uomo con il binocolo»: chi lo teneva in mano, io o lui? La frase è una, le letture sono due. A un calcolatore succede lo stesso con `8-4-2`: può valere $2$, oppure $6$, a seconda di quale sottrazione si raggruppa per prima. Fra persone il dubbio si scioglie con il buon senso. Un programma ha bisogno di una regola scritta **dentro** la grammatica. Come si riconosce una grammatica che ammette due letture, e come si corregge?
 @ "I saw a man with a telescope": who was holding it, he or I? The sentence is one, the readings are two. The same happens to a computer with `8-4-2`: it can be worth $2$, or $6$, depending on which subtraction is grouped first. Among people the doubt is settled by common sense. A program needs a rule written **inside** the grammar. How do we recognise a grammar that allows two readings, and how do we correct it?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ For the furniture it is enough to draw better. For certain languages **every** possible grammar is ambiguous: the double drawing is in the nature of the words.
 
 # esperimento
-::: previsione Quante letture ha una somma lunga ¦ How many readings a long sum has
+::: previsione Numero di alberi di una somma ¦ Number of trees of a sum
 Con le regole $E\to E+E\mid E-E\mid n$, quanti alberi diversi ha un'espressione con **quattro** operazioni, come `8-4-2+1-3`?
 @ With the rules $E\to E+E\mid E-E\mid n$, how many different trees does an expression with **four** operations have, such as `8-4-2+1-3`?
 ( ) Due.
@@ -87,7 +87,7 @@ Per togliere l'ambiguità delle espressioni si decide prima che cosa si vuole. D
 :::
 Può andare peggio. Il linguaggio $\{a^ib^jc^k: i=j\text{ oppure }j=k\}$ è **ambiguo per natura**: ogni grammatica che lo genera dà due alberi a certe parole $a^nb^nc^n$. E nessun programma sa dire, davanti a una grammatica qualunque, se è ambigua: lo dimostreremo con le [riduzioni](unit:indecidibilita-e-riduzioni-3).
 @ It can get worse. The language $\{a^ib^jc^k: i=j\text{ or }j=k\}$ is **inherently ambiguous**: every grammar that generates it gives two trees to certain words $a^nb^nc^n$. And no program can say, given an arbitrary grammar, whether it is ambiguous: we shall prove it with [reductions](unit:indecidibilita-e-riduzioni-3).
-::: approfondimento L'altrimenti di nessuno ¦ Nobody's else
+::: approfondimento Ambiguità del ramo altrimenti ¦ Dangling else
 Nel $1960$ il rapporto su ALGOL permetteva di scrivere: se piove, se fa freddo, prendi il cappotto, altrimenti esci in maglietta. A quale «se» appartiene l'«altrimenti»? Con il primo, chi esce con la pioggia e il caldo non riceve istruzioni; con il secondo le riceve. La grammatica dava due alberi, e se ne accorsero dopo la pubblicazione. Il C scelse una regola a voce: l'«altrimenti» va con il «se» più vicino. Python la rese visibile con i rientri, altri linguaggi con una parola che chiude. È lo stesso difetto di `8-4-2`, e costa ancora errori: chi legge si fida dell'impaginazione, il compilatore dell'albero.
 @ In $1960$ the report on ALGOL allowed one to write: if it rains, if it is cold, take your coat, else go out in a T-shirt. To which "if" does the "else" belong? With the first, whoever goes out in rain and warmth gets no instructions; with the second they do. The grammar gave two trees, and it was noticed after publication. C chose a spoken rule: the "else" goes with the nearest "if". Python made it visible with indentation, other languages with a closing word. It is the same defect as `8-4-2`, and it still costs mistakes: the reader trusts the layout, the compiler trusts the tree.
 :::
@@ -103,7 +103,7 @@ La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogn
 @ **Proof.** By induction on the length. Let $w$ be derived from $E$, and look at the $+$ **outside every parenthesis**. A $T$ produces none: in its rules a $+$ can only be born inside $(E)$. If $w$ has some, the first rule is $E+T$, and the $+$ shown is the **last** of the outer ones, because to its right there is a $T$: the division is forced, and the two pieces, being shorter, have a single tree. If there is none, the first rule is $E\to T$. The same argument holds for $T$ and products. Finally $F$ is decided by the first symbol: a parenthesis or a number. $\square$
 
 # esempi
-::: esempio Leggere 2 · 3 + 4 · 5 con le regole a piani ¦ Reading 2 · 3 + 4 · 5 with the rules in layers
+::: esempio Analisi con una grammatica stratificata ¦ Parsing with a stratified grammar
 **La prima scelta.** Fuori dalle parentesi c'è un $+$: si parte da $E\Rightarrow E+T$.
 @ **The first choice.** Outside the parentheses there is a $+$: we start from $E\Rightarrow E+T$.
 **A sinistra.** $E\Rightarrow T\Rightarrow T\cdot F\Rightarrow F\cdot F\Rightarrow2\cdot3$, che vale $6$.
@@ -113,7 +113,7 @@ La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogn
 **In cima.** $6+20=26$. Leggere $2\cdot(3+4)\cdot5=70$ chiederebbe una $T$ con un $+$ scoperto dentro: impossibile senza parentesi.
 @ **At the top.** $6+20=26$. Reading $2\cdot(3+4)\cdot5=70$ would require a $T$ with an uncovered $+$ inside: impossible without parentheses.
 :::
-::: esempio La potenza si raggruppa da destra ¦ Powers group from the right
+::: esempio Associatività a destra della potenza ¦ Right associativity of exponentiation
 Per convenzione $2^{3^2}=2^9=512$, mentre $(2^3)^2=64$. Come si scrive la regola?
 @ By convention $2^{3^2}=2^9=512$, while $(2^3)^2=64$. How do we write the rule?
 **Un piano in più.** La potenza lega più del prodotto: $T\to T\cdot P\mid P$ e $P\to F\uparrow P\mid F$.
@@ -157,21 +157,21 @@ Quattordici alberi, e sei valori diversi per la stessa scritta. L'ultima riga co
 @ Fourteen trees, and six different values for the same writing. The last line counts the trees as the operations grow: they are again the Catalan numbers, which grow almost like $4^n$.
 
 # errori
-::: errore Dimostrare l'ambiguità con due derivazioni qualunque ¦ Proving ambiguity with any two derivations
+::: errore Derivazioni diverse con lo stesso albero ¦ Different derivations with the same tree
 $E\Rightarrow E+E\Rightarrow1+E\Rightarrow1+2$ e $E\Rightarrow E+E\Rightarrow E+2\Rightarrow1+2$ sono due derivazioni dello **stesso** albero. Servono due alberi, o due derivazioni entrambe sinistre.
 @ $E\Rightarrow E+E\Rightarrow1+E\Rightarrow1+2$ and $E\Rightarrow E+E\Rightarrow E+2\Rightarrow1+2$ are two derivations of the **same** tree. Two trees are needed, or two derivations that are both leftmost.
 :::
-::: errore Fidarsi di un esempio con un albero solo ¦ Trusting an example with a single tree
+::: errore Assenza di ambiguità dedotta da un esempio ¦ Absence of ambiguity inferred from an example
 La parola `1+2` ha un albero anche nella grammatica ambigua. Per dire che una grammatica è ambigua basta una parola; per dire che non lo è serve un ragionamento su tutte.
 @ The word `1+2` has one tree even in the ambiguous grammar. To say that a grammar is ambiguous one word is enough; to say that it is not, an argument about all of them is needed.
 :::
-::: errore Aggiustare con le parentesi nel testo ¦ Fixing it with parentheses in the text
+::: errore Parentesi imposte a chi scrive ¦ Parentheses imposed on the writer
 Chiedere a chi scrive di mettere sempre le parentesi cambia il **linguaggio**: `1+2+3` diventerebbe un errore. Le regole a piani lasciano le parole come sono e tolgono gli alberi di troppo.
 @ Asking the writer always to add parentheses changes the **language**: `1+2+3` would become an error. The rules in layers leave the words as they are and remove the extra trees.
 :::
 
 # esercizi
-::: esercizio Trovare il doppione ¦ Finding the duplicate [base]
+::: esercizio Grammatica ambigua per un linguaggio semplice ¦ Ambiguous grammar for a simple language [base]
 Dimostra che $S\to aS\mid Sa\mid a$ è ambigua, e scrivi una grammatica non ambigua per lo stesso linguaggio.
 @ Prove that $S\to aS\mid Sa\mid a$ is ambiguous, and write an unambiguous grammar for the same language.
 >>> soluzione
@@ -181,7 +181,7 @@ Dimostra che $S\to aS\mid Sa\mid a$ è ambigua, e scrivi una grammatica non ambi
 **La correzione.** Il linguaggio è $a^n$ con $n\ge1$: basta $S\to aS\mid a$.
 @ **The correction.** The language is $a^n$ with $n\ge1$: $S\to aS\mid a$ is enough.
 :::
-::: esercizio Contare gli alberi ¦ Counting the trees [base]
+::: esercizio Numero di alberi con cinque addendi ¦ Number of trees with five addends [base]
 Nella grammatica $E\to E+E\mid n$ quanti alberi ha una somma di quattro numeri? Elenca i raggruppamenti.
 @ In the grammar $E\to E+E\mid n$ how many trees does a sum of four numbers have? List the groupings.
 >>> soluzione
@@ -194,7 +194,7 @@ Nella grammatica $E\to E+E\mid n$ quanti alberi ha una somma di quattro numeri? 
 **L'elenco.** $a+(b+(c+d))$, $a+((b+c)+d)$, $(a+b)+(c+d)$, $(a+(b+c))+d$, $((a+b)+c)+d$.
 @ **The list.** $a+(b+(c+d))$, $a+((b+c)+d)$, $(a+b)+(c+d)$, $(a+(b+c))+d$, $((a+b)+c)+d$.
 :::
-::: esercizio Piani per la logica ¦ Layers for logic [medio]
+::: esercizio Grammatica non ambigua per formule logiche ¦ Unambiguous grammar for logical formulas [medio]
 Scrivi una grammatica non ambigua per formule con lettera $p$, negazione $\lnot$, congiunzione $\land$, disgiunzione $\lor$ e parentesi, dove $\lnot$ lega più di $\land$ e $\land$ più di $\lor$. Come si legge $\lnot p\lor p\land p$?
 @ Write an unambiguous grammar for formulas with letter $p$, negation $\lnot$, conjunction $\land$, disjunction $\lor$ and parentheses, where $\lnot$ binds tighter than $\land$ and $\land$ tighter than $\lor$. How is $\lnot p\lor p\land p$ read?
 >>> soluzione
@@ -204,7 +204,7 @@ Scrivi una grammatica non ambigua per formule con lettera $p$, negazione $\lnot$
 **La lettura.** Fuori dalle parentesi c'è un $\lor$: è l'operazione in cima. A sinistra $\lnot p$, a destra $p\land p$: $(\lnot p)\lor(p\land p)$.
 @ **The reading.** Outside the parentheses there is a $\lor$: it is the operation at the top. On the left $\lnot p$, on the right $p\land p$: $(\lnot p)\lor(p\land p)$.
 :::
-::: esercizio Da destra invece che da sinistra ¦ From the right instead of the left [medio]
+::: esercizio Effetto della ricorsione a destra ¦ Effect of right recursion [medio]
 Con $E\to T-E\mid T$ e $T\to n$, quanto vale `9-4-3-1`? E con $E\to E-T\mid T$?
 @ With $E\to T-E\mid T$ and $T\to n$, how much is `9-4-3-1` worth? And with $E\to E-T\mid T$?
 >>> soluzione
@@ -214,7 +214,7 @@ Con $E\to T-E\mid T$ e $T\to n$, quanto vale `9-4-3-1`? E con $E\to E-T\mid T$?
 **Da sinistra.** $((9-4)-3)-1=1$. Le due grammatiche hanno le stesse parole e nessuna è ambigua: danno però un albero solo **diverso**. Togliere l'ambiguità vuol dire anche scegliere quale lettura tenere.
 @ **From the left.** $((9-4)-3)-1=1$. The two grammars have the same words and neither is ambiguous: they give though a **different** single tree. Removing ambiguity also means choosing which reading to keep.
 :::
-::: esercizio La grammatica delle parentesi che raddoppia ¦ The grammar of parentheses that doubles [avanzato]
+::: esercizio Alberi infiniti per una stessa parola ¦ Infinitely many trees for the same word [avanzato]
 Dimostra che $S\to SS\mid(S)\mid\varepsilon$ dà **infiniti** alberi alla parola `()`, e che $S\to(S)S\mid\varepsilon$ ne dà uno solo a ogni parola.
 @ Prove that $S\to SS\mid(S)\mid\varepsilon$ gives **infinitely many** trees to the word `()`, and that $S\to(S)S\mid\varepsilon$ gives a single one to every word.
 >>> soluzione
@@ -229,7 +229,7 @@ Dimostra che $S\to SS\mid(S)\mid\varepsilon$ dà **infiniti** alberi alla parola
 :::
 
 # domande
-::: domanda Quando una grammatica è ambigua ¦ When a grammar is ambiguous
+::: domanda Criterio di ambiguità ¦ Ambiguity criterion
 Che cosa basta mostrare per dire che una grammatica è ambigua?
 @ What is it enough to show in order to say that a grammar is ambiguous?
 ( ) Che una parola ha due derivazioni. | Possono cambiare soltanto l'ordine delle sostituzioni, con lo stesso albero.
@@ -239,7 +239,7 @@ Che cosa basta mostrare per dire che una grammatica è ambigua?
 (x) Una parola con due alberi diversi. | È la definizione: ne basta una.
 @ One word with two different trees. | It is the definition: one is enough.
 :::
-::: domanda Dove mettere il prodotto ¦ Where to put the product
+::: domanda Precedenza e profondità nell'albero ¦ Precedence and depth in the tree
 Nell'albero di $1+2\cdot3$ letto nel modo abituale, dove sta il prodotto?
 @ In the tree of $1+2\cdot3$ read in the usual way, where is the product?
 ( ) In cima, perché è l'operazione più forte. | Più forte vuol dire che lega i suoi pezzi per prima, quindi sta in basso.
@@ -249,7 +249,7 @@ Nell'albero di $1+2\cdot3$ letto nel modo abituale, dove sta il prodotto?
 (x) Sotto la somma, perché si calcola prima. | I valori salgono dalle foglie: chi sta in basso è pronto prima.
 @ Below the sum, because it is calculated first. | Values rise from the leaves: what is lower is ready first.
 :::
-::: domanda Il lato della ricorsione ¦ The side of the recursion
+::: domanda Ricorsione a sinistra e sottrazione ¦ Left recursion and subtraction
 Per la sottrazione si usa $E\to E-T\mid T$. Che cosa cambierebbe con $E\to T-E\mid T$?
 @ For subtraction we use $E\to E-T\mid T$. What would change with $E\to T-E\mid T$?
 ( ) Nulla, perché entrambe hanno un albero solo. | L'albero è uno, e ha un'altra forma.

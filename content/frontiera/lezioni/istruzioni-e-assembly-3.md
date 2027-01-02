@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La strada del ritorno
+::: problema Indirizzo di ritorno
 Una funzione che calcola il massimo fra due numeri viene chiamata da cento punti diversi di un programma. Ogni volta, finito il lavoro, deve tornare proprio al punto da cui è stata chiamata. Come fa a saperlo? E se la funzione ne chiama un'altra, che ne chiama un'altra ancora, o se chiama se stessa?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti piatti
+::: previsione Profondità della pila in una ricorsione
 Una funzione calcola $n!$ chiamando se stessa con $n-1$, fino a $1$. Prima di ogni chiamata posa anche il proprio $n$. Partendo da $n=4$, quanti valori ci sono sulla pila nel momento più alto?
 ( ) $1$, perché la funzione è una sola.
 ( ) $4$
@@ -86,7 +86,7 @@ C'è anche una regola di allineamento: al momento di ogni `call` il numero in `r
 - **Uscita.** Il risultato va in `rax`, si toglie il posto locale, si riprendono i registri in ordine **inverso**, poi `ret`.
 :::
 
-::: approfondimento Quando il biglietto viene riscritto
+::: approfondimento Sovrascrittura dell'indirizzo di ritorno
 L'indirizzo di ritorno sta nella stessa memoria delle variabili locali. Se una funzione copia un testo in uno spazio locale di $64$ byte senza controllarne la lunghezza, un testo più lungo prosegue oltre e **riscrive il biglietto**: al momento di `ret` il programma salta dove dice il testo. Nel novembre del 1988 il primo programma che si diffuse da solo su migliaia di computer in rete sfruttava, fra gli altri, un errore di questo tipo. Le difese di oggi sono parecchie: un valore segreto posato accanto all'indirizzo e controllato prima di tornare; la pila segnata come zona da cui è vietato eseguire istruzioni; una seconda pila, custodita dal processore, con le sole vie del ritorno. La prima difesa resta controllare la lunghezza, e i linguaggi più recenti lo fanno da soli.
 :::
 
@@ -100,7 +100,7 @@ Per induzione sulla profondità delle chiamate annidate. Una funzione che non ch
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una somma di quadrati
+::: esempio Funzione che chiama un'altra funzione
 Scrivi una funzione che riceve $a$ in `rdi` e $b$ in `rsi` e restituisce $a^2+b^2$, chiamando due volte `quadrato`.
 
 **Che cosa va messo al sicuro.** Dopo la prima chiamata servono ancora $b$ e il primo risultato. `quadrato` può rovinare `rsi` e `rax`. Usiamo `rbx`, dopo averlo salvato.
@@ -140,7 +140,7 @@ rax = 25
 
 Il risultato è $25$, e la seconda riga controlla l'educazione: se `rbx` fosse stato rovinato la somma sarebbe un'altra.
 
-::: esempio Quanto scende la pila
+::: esempio Memoria di pila occupata
 Una funzione ricorsiva occupa $48$ byte per chiamata, ritorno compreso. Lo spazio tipico per la pila di un programma è $8$ MiB. Fino a che profondità può arrivare?
 
 **Il conto.** $8\cdot2^{20}/48\approx174\,000$ chiamate annidate.
@@ -152,21 +152,21 @@ Una funzione ricorsiva occupa $48$ byte per chiamata, ritorno compreso. Lo spazi
 
 ## Gli errori tipici {#errori}
 
-::: errore Riprendere i registri nell'ordine sbagliato
+::: errore Ripristino dei registri in ordine errato
 Dopo `push rbx`, `push r12` bisogna scrivere `pop r12`, `pop rbx`. Con l'ordine uguale i due valori si scambiano, la funzione dà il risultato giusto, e a sbagliare più tardi è chi l'ha chiamata.
 :::
 
-::: errore Lasciare un piatto di troppo
+::: errore Pila sbilanciata
 Un `push` senza il suo `pop` fa trovare a `ret` un dato al posto dell'indirizzo, e il programma salta in un punto qualunque. L'errore si manifesta lontano dalla sua causa: contare le entrate e le uscite è la prima verifica.
 :::
 
-::: errore Fidarsi di un registro libero dopo una chiamata
+::: errore Registro volatile dopo una chiamata
 Un contatore tenuto in `rcx` sopravvive a `quadrato`, che lo lascia stare. Sostituendo `quadrato` con un'altra funzione il ciclo impazzisce. L'accordo vale più di ciò che si osserva: se il registro è nella lista dei liberi, dopo una chiamata va considerato perso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Posare e riprendere [base]
+::: esercizio Esecuzione di `push` e `pop` [base]
 Con `rax` $=1$ e `rbx` $=2$ si eseguono `push rax`, `push rbx`, `pop rax`, `pop rbx`. Che cosa contengono i registri? E di quanto è cambiato `rsp`?
 >>> soluzione
 **I registri.** Il primo `pop` riprende l'ultimo posato, $2$, e lo mette in `rax`. Il secondo mette $1$ in `rbx`: uno scambio.
@@ -174,7 +174,7 @@ Con `rax` $=1$ e `rbx` $=2$ si eseguono `push rax`, `push rbx`, `pop rax`, `pop 
 **La pila.** Due discese e due risalite di $8$: `rsp` è tornato com'era.
 :::
 
-::: esercizio Chi salva che cosa [base]
+::: esercizio Registri preservati dal chiamato [base]
 Una funzione usa `rax`, `rcx`, `r12` e `r13` e non chiama nessuno. Quali registri deve salvare? In quali trova i suoi due argomenti?
 >>> soluzione
 **Da salvare.** `r12` e `r13`, che vanno restituiti come si sono trovati. `rax` e `rcx` sono liberi.
@@ -182,7 +182,7 @@ Una funzione usa `rax`, `rcx`, `r12` e `r13` e non chiama nessuno. Quali registr
 **Gli argomenti.** In `rdi` e `rsi`.
 :::
 
-::: esercizio Il massimo di tre [medio]
+::: esercizio Massimo di tre numeri con due chiamate [medio]
 La funzione `max` restituisce il più grande fra `rdi` e `rsi`. Scrivi `max3`, che riceve tre numeri in `rdi`, `rsi`, `rdx` e la chiama due volte.
 >>> soluzione
 **Che cosa serve dopo.** Il terzo numero: `rdx` è un registro libero e va messo al sicuro.
@@ -192,7 +192,7 @@ La funzione `max` restituisce il più grande fra `rdi` e `rsi`. Scrivi `max3`, c
 **Un risparmio.** Le ultime due righe si riducono a `jmp max`: tornerà lei a chi ha chiamato.
 :::
 
-::: esercizio Il costo di Fibonacci [medio]
+::: esercizio Numero di chiamate di Fibonacci [medio]
 La funzione $F(n)$ restituisce $n$ se $n<2$, altrimenti chiama $F(n-1)$ e $F(n-2)$ e somma. Quante chiamate servono in tutto per $F(5)$? Quante cornici sono aperte insieme, al massimo? Perché i due numeri sono così diversi?
 >>> soluzione
 **Le chiamate.** $C(0)=C(1)=1$ e $C(n)=1+C(n-1)+C(n-2)$: $3,5,9,15$. Quindi $15$.
@@ -202,7 +202,7 @@ La funzione $F(n)$ restituisce $n$ se $n<2$, altrimenti chiama $F(n-1)$ e $F(n-2
 **Il motivo.** La pila tiene un cammino dell'albero delle chiamate, il tempo li percorre tutti. Il primo cresce come $n$, il secondo come $1{,}618^n$.
 :::
 
-::: esercizio Togliere la ricorsione [avanzato]
+::: esercizio Eliminazione della ricorsione in coda [avanzato]
 La funzione $p(n,r)$ restituisce $r$ se $n=0$, altrimenti $p(n-1,\,n\cdot r)$. Dimostra che $p(n,1)=n!$, spiega perché la sua chiamata ricorsiva si può trasformare in un salto, e scrivi il ciclo con $n$ in `rdi` e $r$ in `rax`. Perché la versione $n!=n\cdot(n-1)!$ non si presta?
 >>> soluzione
 **Il valore.** Si dimostra $p(n,r)=n!\cdot r$ per induzione: $p(0,r)=r$, e $p(n,r)=p(n-1,nr)=(n-1)!\cdot nr=n!\,r$. Con $r=1$ si ha $n!$.
@@ -216,21 +216,21 @@ La funzione $p(n,r)$ restituisce $r$ se $n=0$, altrimenti $p(n-1,\,n\cdot r)$. D
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa posa `call`
+::: domanda Valore salvato da `call`
 Quale indirizzo finisce sulla pila eseguendo `call f`?
 (x) Quello dell'istruzione che segue `call`. | È il punto da cui riprendere.
 ( ) Quello della funzione $f$. | Quello serve per saltare, e sta nell'istruzione.
 ( ) Quello di `call` stessa. | Tornando lì la funzione verrebbe chiamata per sempre.
 :::
 
-::: domanda Perché una pila
+::: domanda Motivazione della struttura a pila
 Perché gli indirizzi di ritorno si tengono in una pila, e una coda sarebbe inadatta?
 (x) Perché l'ultima funzione chiamata è la prima a finire. | Chi ha chiamato aspetta sempre chi è stato chiamato.
 ( ) Perché la pila è più veloce da leggere. | Sono la stessa memoria, con la stessa velocità.
 ( ) Perché le funzioni si chiamano in ordine alfabetico. | L'ordine lo decide il programma mentre gira.
 :::
 
-::: domanda Un registro da restituire
+::: domanda Violazione della convenzione di chiamata
 Una funzione usa `rbx` senza salvarlo, e i suoi risultati sono giusti. Chi se ne accorge?
 ( ) La funzione stessa, alla chiamata seguente. | Ricomincia da capo, e `rbx` le serve soltanto durante il lavoro.
 ( ) Il processore, che ferma il programma. | Il processore ignora l'accordo: vale fra chi scrive programmi.

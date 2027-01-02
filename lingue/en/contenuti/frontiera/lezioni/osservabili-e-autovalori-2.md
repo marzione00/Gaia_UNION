@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A two that nobody reads
+::: problema Measurable values of a given matrix
 The manual of an instrument contains only this table: $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$. You prepare the qubit in $\ket0$, and the instrument never writes $2$. It writes $2.41$ or $-0.41$, the first six times out of seven. After a thousand trials you take the mean, and find $2$. What is really written in the table?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The laboratory contains the quantity of the problem. Its axis is at $45°$ on the sphere, and the values are $1\pm\sqrt2$.
 
-::: previsione The mean on $\ket1$
+::: previsione Mean on the second basis state
 On $\ket0$ the mean is $2$. What is it on $\ket1$, that is with the state at $180°$?
 ( ) $-2$
 ( ) $1$
@@ -109,7 +109,7 @@ For the matrix of the problem $m=1$ and $\vers r=(1,0,1)$, of length $\sqrt2$: v
 
 **More qubits.** A quantity on a register is a larger Hermitian matrix. $Z\otimes Z$ multiplies the signs of the two qubits: it is $+1$ on $\ket{00}$ and $\ket{11}$, $-1$ on the other two. It is the question about parity of the previous station, written with a number.
 
-::: approfondimento Matrices before vectors
+::: approfondimento Matrix mechanics
 In the summer of $1925$ Werner Heisenberg, on an island of the North Sea to escape the pollen, looked for a physics made only of observable quantities: the frequencies and intensities of the light emitted by atoms. He obtained tables of numbers with an unusual multiplication rule, in which the order mattered. Max Born recognized that they were matrices, a subject few physicists had studied. The description with states came the following year, with Schrödinger, and turned out to be equivalent.
 :::
 
@@ -125,7 +125,7 @@ In the summer of $1925$ Werner Heisenberg, on an island of the North Sea to esca
 
 ## Worked examples {#esempi}
 
-::: esempio The manual, read in full
+::: esempio Values, axes and probabilities of a matrix
 For $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ and the state $\ket0$, derive values, probabilities, mean and deviation.
 
 **The values.** $1\pm\sqrt2$: $2.414$ and $-0.414$.
@@ -135,7 +135,7 @@ For $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ and the state $\ket0$, derive value
 **The mean.** $0.854\cdot2.414-0.146\cdot0.414\approx 2.00$, equal to the top left entry. **The deviation.** $\sqrt{2-1}=1$.
 :::
 
-::: esempio A mean that vanishes and one that stays
+::: esempio Correlations in a Bell state
 Two qubits are in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Compute the means of $Z\otimes I$, of $I\otimes Z$ and of $Z\otimes Z$.
 
 **The first qubit.** $+1$ on $\ket{00}$ and $-1$ on $\ket{11}$, evenly: mean $0$. The same for the second.
@@ -145,7 +145,7 @@ Two qubits are in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Compute the means of $Z\o
 **The reading.** The state is an eigenstate of the question about the pair, while the questions about the single qubits have the greatest uncertainty. The product of the means, $0\cdot0$, differs from the mean of the product: this is the signature of a bond.
 :::
 
-::: esempio Measuring $X$ with an instrument for $Z$
+::: esempio Change of basis before the measurement
 A laboratory has only the measurement gate. How does it obtain the mean of $X$ on a state $\ket\psi$?
 
 **The identity.** $HZH=X$, as is checked by multiplying. So $\bra\psi X\ket\psi=\bra\psi HZH\ket\psi$, that is the mean of $Z$ on the state $H\ket\psi$.
@@ -189,21 +189,21 @@ The two central columns are the mean computed with the matrix and with the spher
 
 ## Common mistakes {#errori}
 
-::: errore Applying the matrix to “do” the measurement
+::: errore Applying the matrix mistaken for measuring
 $A\ket\psi$ is not the state after the measurement, and often has length different from $1$. The measurement projects onto an eigenvector at random, with its probabilities. The matrix serves to compute means, values and axes.
 :::
 
-::: errore Reading the values on the diagonal
+::: errore Diagonal entries read as values
 On the diagonal are the **means** on the basis states. They coincide with the possible values only when the matrix is diagonal, like $Z$. For $X$ the diagonal is zero and the values are $\pm1$.
 :::
 
-::: errore Adding the eigenvalues
+::: errore Sum of the eigenvalues of different matrices
 The values of $X+Z$ are $\pm\sqrt2$, while the sums of the values would be $-2$, $0$ and $2$. The **means** always add up, the values of the single readings do not: $X$, $Z$ and $X+Z$ are three different questions.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A diagonal matrix [base]
+::: esercizio Diagonal observable [base]
 For $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ find values, axis and mean on the state $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$.
 >>> soluzione
 **Values and axis.** $3$ and $-1$, on the $z$ axis. Indeed $m=1$ and $\vers r=(0,0,2)$.
@@ -211,7 +211,7 @@ For $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ find values, axis and mean on the 
 **The mean.** $\tfrac34\cdot3-\tfrac14\cdot1=2$.
 :::
 
-::: esercizio Building a yes-or-no question [base]
+::: esercizio Projector as a two-valued observable [base]
 Write the matrix of the quantity that is $1$ on $\ket+$ and $0$ on $\ket-$. What is its mean on $\ket0$, and what does it mean?
 >>> soluzione
 **The matrix.** $1\cdot\ket+\bra++0\cdot\ket-\bra-=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
@@ -219,7 +219,7 @@ Write the matrix of the quantity that is $1$ on $\ket+$ and $0$ on $\ket-$. What
 **The mean** on $\ket0$ is the top left entry, $\tfrac12$. For a quantity that is $0$ or $1$ the mean is the probability of the one: every projector is a quantity.
 :::
 
-::: esercizio With complex numbers [medio]
+::: esercizio Hermitian matrix with complex entries [medio]
 For $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ find $m$, $\vers r$, the possible values and the means on $\ket0$, $\ket1$ and $\ket+$.
 >>> soluzione
 **The decomposition.** $m=2$ and $\vers r=(2,1,-1)$, of length $\sqrt6\approx2.449$.
@@ -229,7 +229,7 @@ For $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ find $m$, $\vers r$, the possib
 **The means.** $1$, $3$ and, on $\ket+$, $m+r_x=4$, that is half the sum of the entries.
 :::
 
-::: esercizio The energy of a bond [medio]
+::: esercizio Energy of a pair of spins [medio]
 Two spins have energy $E=J\,Z\otimes Z$, with $J>0$. What values can the measurement give? Which basis states have the lowest energy? If a field is added, $E=J\,Z\otimes Z+B\,(Z\otimes I+I\otimes Z)$, what is the energy of the four basis states? For what $B>0$ does the lowest state change?
 >>> soluzione
 **Without a field.** $+J$ and $-J$; the lowest are $\ket{01}$ and $\ket{10}$, with opposite spins.
@@ -239,7 +239,7 @@ Two spins have energy $E=J\,Z\otimes Z$, with $J>0$. What values can the measure
 **The change.** $J-2B<-J$ when $B>J$: the field beats the bond and aligns the spins.
 :::
 
-::: esercizio Means that are always real [avanzato]
+::: esercizio Reality of the means [avanzato]
 Prove that $\bra\psi A\ket\psi$ is real for every $\ket\psi$ if $A$ is Hermitian. Then compute $\bra\psi N\ket\psi$ for $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $\ket\psi=\tfrac{\ket0+i\ket1}{\sqrt2}$. Why can $N$ not be a quantity?
 >>> soluzione
 **The mean is real.** The conjugate of $\bra\psi A\ket\psi$ is $\bra\psi A^\dagger\ket\psi$, which for $A^\dagger=A$ is the same number.
@@ -251,21 +251,21 @@ Prove that $\bra\psi A\ket\psi$ is real for every $\ket\psi$ if $A$ is Hermitian
 
 ## Did you get it? {#domande}
 
-::: domanda What the diagonal says
+::: domanda Meaning of a diagonal entry
 A Hermitian matrix has the number $5$ at the top left. What does it mean?
 ( ) That $5$ is one of the possible values. | The possible values are the eigenvalues.
 (x) That over many copies of $\ket0$ the mean of the readings is $5$. | It is $\bra0A\ket0$.
 ( ) That on $\ket0$ the instrument always reads $5$. | This holds only if $\ket0$ is an eigenvector.
 :::
 
-::: domanda Two matrices, one question
+::: domanda Observables with the same eigenvectors
 Do $Z$ and $3Z+7I$ question the qubit differently?
 ( ) Yes, the second disturbs more. | The final state is the same.
 (x) No: only the numbers written change, $10$ and $4$ instead of $1$ and $-1$. | They are the same answers in another unit.
 ( ) Yes, the axes are different. | Both have eigenvectors $\ket0$ and $\ket1$.
 :::
 
-::: domanda Mean without eigenvalues
+::: domanda Direct computation of the mean
 You want only the mean of a quantity on a known state, with a $1000\times1000$ matrix. What is it best to compute?
 ( ) The largest eigenvalue. | It is the largest possible value, the mean is something else.
 (x) $\bra\psi A\ket\psi$: a matrix-vector product and an inner product. | A million multiplications, little more.

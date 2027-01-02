@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il record che nessuno raggiunge
+::: problema Insieme limitato privo di massimo
 Un'auto accelera e a ogni secondo la sua velocità è $\tfrac{n}{n+1}$ della velocità massima dichiarata. Qual è la velocità più alta che raggiunge? Se la risposta «nessuna» sembra scomoda, come si può descrivere il tetto che la frena?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il soffitto dei quadrati piccoli
+::: previsione Estremo superiore irrazionale
 Si considerano tutte le frazioni positive il cui quadrato è minore di $2$. Qual è il loro soffitto più basso, cercandolo fra le frazioni?
 ( ) $1{,}41$
 ( ) $1{,}5$
@@ -82,7 +82,7 @@ Dall'assioma discendono quattro fatti di uso continuo.
 3. **Radici.** Ogni reale positivo ha una radice $n$-esima.
 4. **Intervalli incastrati.** Intervalli chiusi, ciascuno dentro il precedente, hanno un punto in comune.
 
-::: approfondimento Costruire i reali con le forbici
+::: approfondimento Sezioni di Dedekind
 L'assioma si può anche dimostrare, a patto di costruire i numeri reali partendo dalle frazioni. Richard Dedekind lo fece nel 1872 con un'idea semplice: tagliare la retta delle frazioni in due parti, una tutta a sinistra dell'altra. Se il taglio cade su una frazione, indica quella frazione. Se cade in un buco, il taglio stesso viene promosso a numero. $\sqrt2$ diventa la coppia di insiemi «frazioni negative o con quadrato minore di $2$» e «tutte le altre». Le operazioni si definiscono sui tagli, e l'estremo superiore di un insieme di numeri è l'unione delle loro parti sinistre. Dedekind scrisse che ciò che lo aveva spinto era il disagio di insegnare il calcolo differenziale appoggiandosi, nei punti decisivi, su un disegno.
 :::
 
@@ -98,7 +98,7 @@ L'assioma si può anche dimostrare, a patto di costruire i numeri reali partendo
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trovare e dimostrare un estremo
+::: esempio Calcolo e dimostrazione di un estremo
 Trovare $\sup$ e $\inf$ di $A=\left\{\tfrac{3n+1}{n+2}: n\ge 1\right\}$.
 
 **Riscrivere.** $\tfrac{3n+1}{n+2}=3-\tfrac5{n+2}$: cresce con $n$, e resta sotto $3$.
@@ -108,7 +108,7 @@ Trovare $\sup$ e $\inf$ di $A=\left\{\tfrac{3n+1}{n+2}: n\ge 1\right\}$.
 **L'estremo superiore.** $3$ è un maggiorante. Dato $\varepsilon$, serve $\tfrac5{n+2}<\varepsilon$, cioè $n>\tfrac5\varepsilon-2$, e un tale $n$ esiste per Archimede. Quindi $\sup A=3$, e il massimo manca.
 :::
 
-::: esempio La bisezione
+::: esempio Metodo di bisezione
 Trovare una soluzione di $x^3=x+1$ con tre decimali.
 
 **L'intervallo di partenza.** $f(x)=x^3-x-1$: $f(1)=-1$, $f(2)=5$. La curva passa da sotto a sopra lo zero.
@@ -120,7 +120,7 @@ Trovare una soluzione di $x^3=x+1$ con tre decimali.
 **Che cosa garantisce il risultato.** Gli intervalli sono incastrati: la completezza assicura che stringono un numero vero.
 :::
 
-::: esempio Prestazioni garantite
+::: esempio Stima asintotica di un tempo di calcolo
 Un algoritmo su $n$ dati impiega $T(n)=5n+20\sqrt n$ operazioni. Qual è la costante più piccola $C$ per cui $T(n)\le C\,n$ per ogni $n\ge 1$? E per $n\ge 100$?
 
 **Un estremo superiore.** La costante migliore è $\sup\tfrac{T(n)}n=\sup\left(5+\tfrac{20}{\sqrt n}\right)$.
@@ -157,21 +157,21 @@ Dieci passi per ogni tre cifre: è lento e sicuro. Il metodo antico della lezion
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare massimo ogni estremo superiore
+::: errore Estremo superiore scambiato per massimo
 $[0,1)$ ha estremo superiore $1$ e nessun massimo. In un problema di ottimo la differenza conta: può darsi che il valore migliore si avvicini senza che nessuna scelta lo realizzi.
 :::
 
-::: errore Verificare soltanto metà della definizione
+::: errore Verifica parziale della definizione
 «$3$ è un maggiorante» lo rende un soffitto, uno fra infiniti. Per dire che è il più basso bisogna mostrare che sotto, a distanza $\varepsilon$, qualcuno sporge.
 :::
 
-::: errore Usare intervalli aperti al posto di quelli chiusi
+::: errore Intervalli aperti incastrati
 Gli intervalli $\left(0,\tfrac1n\right)$ sono incastrati e sempre più corti, e nessun numero sta in tutti. Il punto che manca è proprio l'estremo, $0$, che gli intervalli aperti escludono.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro insiemi [base]
+::: esercizio Estremi, massimo e minimo di quattro insiemi [base]
 Trova estremo superiore, estremo inferiore, massimo e minimo di $(2,5]$, $\left\{(-1)^n\right\}$, $\left\{1-\tfrac1n\right\}$ e $\{x:|x-1|<3\}$.
 >>> soluzione
 **I primi due.** $(2,5]$: $\sup=\max=5$, $\inf=2$, minimo assente. $\{(-1)^n\}$: massimo $1$, minimo $-1$.
@@ -179,7 +179,7 @@ Trova estremo superiore, estremo inferiore, massimo e minimo di $(2,5]$, $\left\
 **Gli altri.** $\left\{1-\tfrac1n\right\}$: minimo $0$, $\sup=1$, massimo assente. L'ultimo è $(-2,4)$: $\sup=4$, $\inf=-2$, niente massimo né minimo.
 :::
 
-::: esercizio Quanto avanti bisogna andare [base]
+::: esercizio Termine oltre il quale vale una tolleranza [base]
 Per $\tfrac n{n+1}$ trova il primo $n$ che arriva a meno di $0{,}001$ da $1$.
 >>> soluzione
 **La distanza.** $1-\tfrac n{n+1}=\tfrac1{n+1}$.
@@ -187,7 +187,7 @@ Per $\tfrac n{n+1}$ trova il primo $n$ che arriva a meno di $0{,}001$ da $1$.
 **La condizione.** $\tfrac1{n+1}<0{,}001$ dà $n>999$, quindi $n=1000$.
 :::
 
-::: esercizio Somma di insiemi [medio]
+::: esercizio Estremo superiore di una somma di insiemi [medio]
 Dimostra che $\sup(A+B)=\sup A+\sup B$, dove $A+B$ contiene tutte le somme $a+b$. Vale la stessa cosa per $\sup(f+g)$ di due funzioni?
 >>> soluzione
 **È un soffitto.** $a\le\sup A$ e $b\le\sup B$ danno $a+b\le\sup A+\sup B$.
@@ -197,7 +197,7 @@ Dimostra che $\sup(A+B)=\sup A+\sup B$, dove $A+B$ contiene tutte le somme $a+b$
 **Per le funzioni.** Vale soltanto $\sup(f+g)\le\sup f+\sup g$, perché $x$ è lo stesso per entrambe. Con $f=\sin x$ e $g=-\sin x$: $0$ contro $2$.
 :::
 
-::: esercizio Bisezione a tempo [medio]
+::: esercizio Ricerca di un valore per soglie [medio]
 Un sensore sa dire soltanto se la temperatura supera una soglia che scegli tu. La temperatura è fra $0$ e $100$ gradi. Quante misure servono per conoscerla entro $0{,}1$ gradi? E entro $0{,}01$?
 >>> soluzione
 **La lunghezza.** Dopo $n$ misure l'intervallo è lungo $\tfrac{100}{2^n}$.
@@ -207,7 +207,7 @@ Un sensore sa dire soltanto se la temperatura supera una soglia che scegli tu. L
 **Un legame.** Ogni misura porta un bit: è lo stesso conto delle domande da sì o no nella stazione sull'entropia.
 :::
 
-::: esercizio Un punto fisso senza calcoli [avanzato]
+::: esercizio Punto fisso di una funzione crescente [avanzato]
 Una funzione $f$ da $[0,1]$ in $[0,1]$ è crescente, anche con salti: $x\le y$ implica $f(x)\le f(y)$. Dimostra che esiste $c$ con $f(c)=c$.
 >>> soluzione
 **L'insieme giusto.** Sia $A=\{x:x\le f(x)\}$. Contiene $0$ ed è limitato da $1$: esiste $c=\sup A$.
@@ -221,21 +221,21 @@ Una funzione $f$ da $[0,1]$ in $[0,1]$ è crescente, anche con salti: $x\le y$ i
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa manca alle frazioni
+::: domanda Lacune dei numeri razionali
 Perché l'insieme delle frazioni con quadrato minore di $2$ è l'esempio tipico?
 ( ) È illimitato. | Sta tutto sotto $1{,}5$.
 (x) È limitato, e fra le frazioni il più piccolo maggiorante manca. | Il suo estremo superiore è $\sqrt2$.
 ( ) È vuoto. | Contiene $1$, $1{,}4$ e infinite altre frazioni.
 :::
 
-::: domanda Riconoscere un estremo superiore
+::: domanda Maggiorante ed estremo superiore
 Nessun elemento di $A$ supera $7$. Che cosa serve ancora per dire $\sup A=7$?
 ( ) Che $7$ appartenga ad $A$. | Basterebbe, e chiede troppo: allora $7$ sarebbe il massimo.
 ( ) Che $A$ sia infinito. | $\{7\}$ è finito e ha estremo superiore $7$.
 (x) Che per ogni $\varepsilon>0$ ci sia un elemento di $A$ maggiore di $7-\varepsilon$. | Così ogni soffitto più basso fallisce.
 :::
 
-::: domanda Un passo più piccolo di tutto
+::: domanda Proprietà archimedea
 Esiste un numero reale positivo minore di $\tfrac1n$ per ogni intero $n$?
 (x) No. | Se $x>0$, per Archimede un intero supera $\tfrac1x$, e allora $\tfrac1n<x$.
 ( ) Sì, $0{,}000\dots1$ con infiniti zeri. | Una cifra dopo infiniti zeri è priva di posto: nella scrittura decimale ogni cifra ha una posizione finita.

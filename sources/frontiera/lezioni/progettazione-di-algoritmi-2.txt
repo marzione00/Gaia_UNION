@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il correttore e le parole simili ¦ The spell checker and similar words
+::: problema Distanza di modifica fra parole ¦ Edit distance between words
 Scrivi «gelatto» e il telefono propone «gelato». Per farlo misura **quanto** le due parole si somigliano: il minimo numero di lettere da aggiungere, togliere o cambiare per passare dall'una all'altra. Fra due parole di dieci lettere i modi di trasformare la prima nella seconda sono più di otto milioni, e fra due pagine un numero con migliaia di cifre. Il telefono risponde per ogni parola del vocabolario in un istante. Come fa a trovare il migliore senza provarli?
 @ You type "icce" and the phone suggests "ice". To do so it measures **how much** the two words resemble each other: the minimum number of letters to add, remove or change to go from one to the other. Between two words of ten letters the ways of transforming the first into the second are more than eight million, and between two pages a number with thousands of digits. The phone answers for every word of the dictionary in an instant. How does it find the best without trying them?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ If the journey has a single tank of petrol, the fastest part as far as Rome may leave you dry. The principle fails when the pieces influence each other, and is repaired by adding the missing information.
 
 # esperimento
-::: previsione Due oggetti o tre ¦ Two objects or three
+::: previsione Zaino con oggetti interi ¦ Knapsack with whole items
 Uno zaino porta $8$ kg. Oggetti: tenda $4$ kg, valore $10$; fornello $3$ kg, $7$; corda $5$ kg, $11$; libro $2$ kg, $3$. Quale scelta vale di più?
 @ A knapsack carries $8$ kg. Objects: tent $4$ kg, value $10$; stove $3$ kg, $7$; rope $5$ kg, $11$; book $2$ kg, $3$. Which choice is worth most?
 ( ) Tenda e fornello.
@@ -86,7 +86,7 @@ con il secondo termine soltanto se $p_i\le c$, e $V(0,c)=0$.
 :::
 Le caselle sono $(n+1)(C+1)$. **Attenzione al parametro $C$**: è un numero, e scriverlo richiede soltanto $\log_{10}C$ cifre. Aggiungere una cifra alla capienza moltiplica il lavoro per dieci. Con pesi piccoli il metodo è ottimo; con pesi di venti cifre è inutilizzabile.
 @ The boxes are $(n+1)(C+1)$. **Beware of the parameter $C$**: it is a number, and writing it takes only $\log_{10}C$ digits. Adding a digit to the capacity multiplies the work by ten. With small weights the method is excellent; with weights of twenty digits it is unusable.
-::: approfondimento Un nome scelto per un ministro ¦ A name chosen for a minister
+::: approfondimento Origine del nome programmazione dinamica ¦ Origin of the name dynamic programming
 Negli anni Cinquanta Richard Bellman studiava decisioni in più passi per un centro di ricerca militare. Il responsabile della Difesa, ha raccontato, provava una paura e un odio patologici per la parola «ricerca», e a maggior ragione per la parola «matematica». Gli serviva un nome che nessuno potesse contestare. «Programmazione» voleva dire pianificazione, e suonava pratico. «Dinamica» aveva un senso fisico preciso, e aveva scoperto che è impossibile usarla in modo spregiativo. Così nacque un termine che da allora confonde gli studenti: con la scrittura di programmi c'entra poco. Vladimir Levenshtein definì la distanza fra parole nel $1965$, pensando agli errori di trasmissione, e la stessa tabella dal $1970$ confronta sequenze di proteine e di DNA.
 @ In the Fifties Richard Bellman studied decisions in several steps for a military research centre. The head of Defence, he told, felt a pathological fear and hatred of the word "research", and all the more of the word "mathematics". He needed a name nobody could object to. "Programming" meant planning, and sounded practical. "Dynamic" had a precise physical sense, and he had discovered that it is impossible to use it in a pejorative way. Thus was born a term that has confused students ever since: it has little to do with writing programs. Vladimir Levenshtein defined the distance between words in $1965$, thinking of transmission errors, and the same table has compared sequences of proteins and DNA since $1970$.
 :::
@@ -100,7 +100,7 @@ Tolta l'ultima colonna resta un affiancamento di due parole più corte, e deve e
 @ **The knapsack.** An optimal choice among the first $i$ objects with capacity $c$ excludes object $i$, and then it is optimal for $(i-1,c)$; or it contains it, and then the rest is optimal for $(i-1,c-p_i)$, for the same reason. $\square$
 
 # esempi
-::: esempio Da gatto a gelato, a mano ¦ From gatto to gelato, by hand
+::: esempio Tabella delle distanze fra due parole ¦ Distance table for two words
 Riempi la tabella per $x=$ «gatto» e $y=$ «gelato» e trova le modifiche.
 @ Fill the table for the Italian words $x=$ "gatto" (cat) and $y=$ "gelato" (ice cream) and find the changes.
 **La tabella.** Righe g, a, t, t, o; colonne g, e, l, a, t, o.
@@ -118,7 +118,7 @@ Riempi la tabella per $x=$ «gatto» e $y=$ «gelato» e trova le modifiche.
 **La risposta.** In basso a destra c'è $3$. Risalendo: si aggiungono «e» e «l», si toglie una «t».
 @ **The answer.** At the bottom right there is $3$. Climbing back: "e" and "l" are added, one "t" is removed.
 :::
-::: esempio Lo zaino, riga per riga ¦ The knapsack, row by row
+::: esempio Tabella dello zaino ¦ Knapsack table
 Oggetti: tenda $(4,10)$, fornello $(3,7)$, corda $(5,11)$, con capienza $8$. Riempi le righe e risali.
 @ Objects: tent $(4,10)$, stove $(3,7)$, rope $(5,11)$, with capacity $8$. Fill the rows and climb back.
 | capienza | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
@@ -188,21 +188,21 @@ Le parole giuste arrivano per prime, e lo zaino elenca anche che cosa portare. I
 @ The right words come first, and the knapsack also lists what to carry. In both cases the way back used the table already prepared, without further calculations.
 
 # errori
-::: errore Sottoproblemi che dimenticano qualcosa ¦ Subproblems that forget something
+::: errore Stato incompleto di un sottoproblema ¦ Incomplete state of a subproblem
 «Il miglior valore con i primi $i$ oggetti», senza dire quanto spazio resta, impedisce di scrivere la ricorrenza. Se una casella non sa ciò che serve per decidere, si aggiunge un parametro.
 @ "The best value with the first $i$ objects", without saying how much space is left, prevents the recurrence from being written. If a box does not know what is needed to decide, a parameter is added.
 :::
-::: errore Tenere una tabella dove basta una riga ¦ Keeping a table where a row is enough
+::: errore Tabella intera al posto di due righe ¦ Full table in place of two rows
 Se serve soltanto il valore finale, due righe bastano: quella corrente e la precedente. Con parole di un milione di lettere è la differenza fra qualche megabyte e mille miliardi di caselle. Per ricostruire le scelte la tabella intera serve, oppure un metodo più furbo.
 @ If only the final value is needed, two rows are enough: the current one and the previous. With words of a million letters it is the difference between a few megabytes and a thousand billion boxes. To rebuild the choices the whole table is needed, or a cleverer method.
 :::
-::: errore Usarla quando i sottoproblemi sono tutti diversi ¦ Using it when the subproblems are all different
+::: errore Tabella senza sottoproblemi ripetuti ¦ Table without repeated subproblems
 Nell'ordinamento per fusione nessun pezzo si ripete: conservare i risultati occupa memoria e fa risparmiare zero. Il guadagno viene dalle **ripetizioni**.
 @ In merge sort no piece is repeated: keeping the results takes up memory and saves nothing. The gain comes from the **repetitions**.
 :::
 
 # esercizi
-::: esercizio Tre vicine ¦ Three neighbours [base]
+::: esercizio Aggiornamento di una casella ¦ Updating a cell [base]
 Una casella ha sopra $4$, a sinistra $3$, in diagonale $3$. Quanto vale se le lettere sono uguali? E se sono diverse? Quali modifiche racconta, nei due casi?
 @ A box has $4$ above, $3$ on the left, $3$ diagonally. What is it worth if the letters are equal? And if they are different? Which changes does it tell, in the two cases?
 >>> soluzione
@@ -212,7 +212,7 @@ Una casella ha sopra $4$, a sinistra $3$, in diagonale $3$. Quanto vale se le le
 **Diverse.** $\min(5,4,4)=4$: a pari merito, cambiare la lettera oppure aggiungerne una. Le trasformazioni ottime possono essere più d'una.
 @ **Different.** $\min(5,4,4)=4$: on a tie, changing the letter or adding one. There can be more than one optimal transformation.
 :::
-::: esercizio Mai due vicine ¦ Never two neighbours [base]
+::: esercizio Somma massima senza elementi adiacenti ¦ Maximum sum without adjacent elements [base]
 In una fila di vasi con valori $5,1,2,9,4$ se ne scelgono alcuni, mai due vicini, per il valore massimo. Scrivi la ricorrenza per $M(i)$, il meglio con i primi $i$, e calcola.
 @ In a row of vases with values $5,1,2,9,4$ we choose some, never two neighbours, for the maximum value. Write the recurrence for $M(i)$, the best with the first $i$, and calculate.
 >>> soluzione
@@ -222,7 +222,7 @@ In una fila di vasi con valori $5,1,2,9,4$ se ne scelgono alcuni, mai due vicini
 **I valori.** $5$; $\max(5,1)=5$; $\max(5,7)=7$; $\max(7,14)=14$; $\max(14,11)=14$. Si prendono $5$ e $9$.
 @ **The values.** $5$; $\max(5,1)=5$; $\max(5,7)=7$; $\max(7,14)=14$; $\max(14,11)=14$. We take $5$ and $9$.
 :::
-::: esercizio La salita più lunga ¦ The longest climb [medio]
+::: esercizio Sottosequenza crescente più lunga ¦ Longest increasing subsequence [medio]
 Nella fila $3,1,4,1,5,9,2,6$ si cancellano dei numeri perché i rimasti crescano strettamente. Quanti ne possono restare al massimo? Definisci $L(i)$, la salita più lunga che **finisce** in $x_i$, scrivi la ricorrenza e calcola. Quanto costa?
 @ In the row $3,1,4,1,5,9,2,6$ some numbers are deleted so that those left increase strictly. How many can remain at most? Define $L(i)$, the longest climb that **ends** at $x_i$, write the recurrence and calculate. How much does it cost?
 >>> soluzione
@@ -235,7 +235,7 @@ Nella fila $3,1,4,1,5,9,2,6$ si cancellano dei numeri perché i rimasti crescano
 **Il costo.** $n$ caselle, ognuna guarda le precedenti: $\Theta(n^2)$. La parola «finisce» nella definizione è ciò che rende possibile la ricorrenza.
 @ **The cost.** $n$ boxes, each looks at the previous ones: $\Theta(n^2)$. The word "ends" in the definition is what makes the recurrence possible.
 :::
-::: esercizio Una riga sola ¦ A single row [medio]
+::: esercizio Zaino con una sola riga ¦ Knapsack with a single row [medio]
 Lo zaino si può risolvere con una riga $V[0..C]$, aggiornata per ogni oggetto. Perché la capienza va percorsa **dall'alto in basso**? Prova con un solo oggetto da $3$ kg, valore $7$, capienza $6$, nei due versi. Che cosa risolve il verso «sbagliato»?
 @ The knapsack can be solved with a single row $V[0..C]$, updated for every object. Why must the capacity be gone through **from top to bottom**? Try with a single object of $3$ kg, value $7$, capacity $6$, in the two directions. What does the "wrong" direction solve?
 >>> soluzione
@@ -248,7 +248,7 @@ Lo zaino si può risolvere con una riga $V[0..C]$, aggiornata per ogni oggetto. 
 **Che cosa risolve.** Lo zaino con **copie illimitate** di ogni oggetto, lo stesso problema delle monete. La direzione decide se la casella letta appartiene alla riga vecchia o alla nuova.
 @ **What it solves.** The knapsack with **unlimited copies** of every object, the same problem as the coins. The direction decides whether the box read belongs to the old row or to the new one.
 :::
-::: esercizio Il concerto e le prove ¦ The concert and the rehearsals [avanzato]
+::: esercizio Selezione di attività pesate ¦ Weighted activity selection [avanzato]
 Ora ogni impegno ha un guadagno, e si vuole il massimo totale. In ordine di fine: $1$–$4$ vale $5$; $3$–$5$, $1$; $0$–$6$, $8$; $4$–$7$, $4$; $3$–$8$, $6$; $5$–$9$, $3$; $6$–$10$, $2$; $8$–$11$, $4$. Trova la ricorrenza e la soluzione. Quanto costa per $n$ impegni?
 @ Now every engagement has a profit, and we want the maximum total. In order of end: $1$–$4$ is worth $5$; $3$–$5$, $1$; $0$–$6$, $8$; $4$–$7$, $4$; $3$–$8$, $6$; $5$–$9$, $3$; $6$–$10$, $2$; $8$–$11$, $4$. Find the recurrence and the solution. How much does it cost for $n$ engagements?
 >>> soluzione
@@ -266,7 +266,7 @@ Ora ogni impegno ha un guadagno, e si vuole il massimo totale. In ordine di fine
 :::
 
 # domande
-::: domanda Quando conviene ¦ When it pays
+::: domanda Condizione per la programmazione dinamica ¦ Condition for dynamic programming
 Che cosa rende utile una tabella di sottoproblemi?
 @ What makes a table of subproblems useful?
 ( ) Il problema ha una sola soluzione. | Può averne molte, e se ne trova una ottima.
@@ -276,7 +276,7 @@ Che cosa rende utile una tabella di sottoproblemi?
 ( ) I sottoproblemi sono tutti diversi. | Allora ricordarli è inutile.
 @ The subproblems are all different. | Then remembering them is useless.
 :::
-::: domanda Una cifra in più ¦ One more digit
+::: domanda Costo pseudopolinomiale ¦ Pseudo-polynomial cost
 Nello zaino la capienza passa da $1000$ a $10\,000$. Che cosa succede al lavoro della tabella?
 @ In the knapsack the capacity goes from $1000$ to $10\,000$. What happens to the work of the table?
 ( ) Aumenta di una cifra, quindi di poco. | Una cifra in più nel dato vale dieci volte le colonne.
@@ -286,7 +286,7 @@ Nello zaino la capienza passa da $1000$ a $10\,000$. Che cosa succede al lavoro 
 (x) Si moltiplica per dieci. | Le caselle sono $(n+1)(C+1)$.
 @ It is multiplied by ten. | The boxes are $(n+1)(C+1)$.
 :::
-::: domanda Pezzi ottimi ¦ Optimal pieces
+::: domanda Principio di ottimalità ¦ Principle of optimality
 Che cosa dice il principio di ottimalità?
 @ What does the principle of optimality say?
 (x) Che ogni pezzo di una soluzione ottima è ottimo per il suo sottoproblema. | Altrimenti lo si sostituirebbe, migliorando il tutto.

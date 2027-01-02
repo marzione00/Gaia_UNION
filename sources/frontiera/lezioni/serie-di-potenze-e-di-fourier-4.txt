@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Le ruote che girano all'indietro ¦ The wheels that turn backwards
+::: problema Aliasing nelle riprese cinematografiche ¦ Aliasing in film footage
 Nei film le ruote di una diligenza sembrano a volte ferme, a volte girano al contrario, mentre i cavalli corrono in avanti. Un registratore musicale, se il suono contiene frequenze troppo alte, ne inventa di basse che nessuno ha suonato. Sono lo stesso errore. Che cosa si perde quando si guarda un fenomeno continuo soltanto a istanti separati, e quando invece si perde niente?
 @ In films the wheels of a stagecoach sometimes look still, sometimes turn backwards, while the horses run forward. A music recorder, if the sound contains frequencies that are too high, invents low ones that nobody played. They are the same error. What is lost when we look at a continuous phenomenon only at separate instants, and when is nothing lost instead?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ A score is a summary. The complete recipe is reversible, without any loss.
 
 # esperimento
-::: previsione Il ricciolo vicino al salto ¦ The curl near the jump
+::: previsione Fenomeno di Gibbs ¦ Gibbs phenomenon
 Con molte armoniche la somma copia quasi ovunque l'onda quadra, che vale al massimo $1$. Accanto al salto la somma supera $1$ di un poco. Con cento armoniche quel superamento:
 @ With many harmonics the sum copies the square wave almost everywhere, whose maximum is $1$. Next to the jump the sum exceeds $1$ by a little. With a hundred harmonics that overshoot:
 ( ) è cento volte più piccolo che con una
@@ -91,7 +91,7 @@ Con $N$ campioni la ricetta ha $N$ ingredienti, e si chiama **trasformata discre
 @ | derivative | harmonic $n$ is multiplied by $n$ |
 | calore in un anello | l'armonica $n$ si smorza come $e^{-n^2kt}$ |
 @ | heat in a ring | harmonic $n$ fades like $e^{-n^2kt}$ |
-::: approfondimento Un algoritmo scoperto due volte ¦ An algorithm discovered twice
+::: approfondimento Trasformata veloce di Fourier ¦ Fast Fourier transform
 Nel 1965 James Cooley e John Tukey pubblicarono la trasformata veloce. Una delle spinte veniva dalla guerra fredda: per vietare gli esperimenti nucleari sotterranei bisognava riconoscerli dai sismogrammi, e servivano analisi di frequenza rapide su molti strumenti. Il metodo si diffuse in pochi anni in ogni laboratorio. Più tardi si scoprì che Gauss lo aveva usato attorno al 1805 per interpolare l'orbita di un asteroide, due anni prima della memoria di Fourier, in un manoscritto in latino pubblicato dopo la sua morte e rimasto a lungo inosservato. L'idea è dividere i campioni in pari e dispari, trasformare le due metà e ricomporle: la stessa strategia dell'ordinamento per fusione. La versione quantistica di questa trasformata sta al centro dell'algoritmo di Shor.
 @ In 1965 James Cooley and John Tukey published the fast transform. One of the motives came from the cold war: to ban underground nuclear tests it was necessary to recognise them from seismograms, and fast frequency analyses on many instruments were needed. Within a few years the method spread to every laboratory. Later it was discovered that Gauss had used it around 1805 to interpolate the orbit of an asteroid, two years before Fourier's memoir, in a manuscript in Latin published after his death and long overlooked. The idea is to divide the samples into even and odd, transform the two halves and put them back together: the same strategy as merge sort. The quantum version of this transform is at the heart of Shor's algorithm.
 :::
@@ -103,7 +103,7 @@ Nel 1965 James Cooley e John Tukey pubblicarono la trasformata veloce. Una delle
 @ **The deception of the samples.** At the instants $t_j=\tfrac j{f_s}$ we have $\cos(2\pi ft_j)=\cos\left(2\pi\tfrac{f}{f_s}j\right)$. Removing $2\pi j$ from the angle, which is a whole number of turns, leaves the value unchanged: $\cos\left(2\pi\tfrac{f-f_s}{f_s}j\right)$. Hence $f$ and $|f-f_s|$ give the same numbers, and no later calculation can separate them. $\square$
 
 # esempi
-::: esempio Quanta onda in poche armoniche ¦ How much wave in few harmonics
+::: esempio Energia delle prime armoniche ¦ Energy of the first harmonics
 Che parte dell'energia dell'onda quadra sta nelle prime tre armoniche diverse da zero?
 @ What part of the energy of the square wave lies in the first three non-zero harmonics?
 **Il totale.** La media di $f^2$ è $1$.
@@ -113,7 +113,7 @@ Che parte dell'energia dell'onda quadra sta nelle prime tre armoniche diverse da
 **Il risultato.** Il $93{,}3\%$ dell'energia in tre numeri. Il restante $6{,}7\%$ è sparso su infinite frequenze, e tiene dritti gli spigoli.
 @ **The result.** $93.3\%$ of the energy in three numbers. The remaining $6.7\%$ is spread over infinitely many frequencies, and keeps the corners straight.
 :::
-::: esempio Il calore cancella i dettagli ¦ Heat erases the details
+::: esempio Equazione del calore su un anello ¦ Heat equation on a ring
 In un anello di metallo la temperatura $u(x,t)$ obbedisce a $u_t=k\,u_{xx}$. All'inizio $u=10\sin x+4\sin5x$. Come evolve?
 @ In a metal ring the temperature $u(x,t)$ obeys $u_t=k\,u_{xx}$. At the start $u=10\sin x+4\sin5x$. How does it evolve?
 **Un'armonica alla volta.** Si prova $u=c(t)\sin nx$: l'equazione diventa $c'=-n^2k\,c$, con soluzione $c(t)=c(0)e^{-n^2kt}$.
@@ -154,21 +154,21 @@ Le due note emergono con ampiezze vicine a $1$ e a $0{,}5$. Il rumore, che nel t
 @ The two notes emerge with amplitudes close to $1$ and to $0.5$. The noise, which in time submerged the second one, spreads over all the frequencies and in each stays low.
 
 # errori
-::: errore Campionare esattamente al doppio ¦ Sampling at exactly twice
+::: errore Campionamento alla frequenza limite ¦ Sampling at the limiting frequency
 Con $f_s=2f$ si può cadere sempre negli zeri dell'onda e registrare silenzio. La condizione è stretta, $f_s>2B$, e in pratica si lascia un margine.
 @ With $f_s=2f$ we may always fall on the zeros of the wave and record silence. The condition is strict, $f_s>2B$, and in practice a margin is left.
 :::
-::: errore Filtrare dopo avere campionato ¦ Filtering after sampling
+::: errore Filtro applicato dopo il campionamento ¦ Filter applied after sampling
 Una frequenza ripiegata cade fra quelle buone, con lo stesso aspetto. Il filtro va messo prima del campionatore.
 @ A folded frequency falls among the good ones, looking just like them. The filter must be placed before the sampler.
 :::
-::: errore Aggiungere armoniche per togliere il ricciolo ¦ Adding harmonics to remove the curl
+::: errore Armoniche aggiunte contro il picco di Gibbs ¦ Harmonics added against the Gibbs peak
 Il picco di Gibbs resta alto $0{,}18$ con qualunque numero di armoniche. Si attenua abbassando gradualmente le ultime invece di troncarle di colpo, e accettando un salto meno ripido.
 @ The Gibbs peak stays $0.18$ high with any number of harmonics. It is softened by lowering the last ones gradually instead of cutting them off at once, and accepting a less steep jump.
 :::
 
 # esercizi
-::: esercizio Una nota inventata ¦ An invented note [base]
+::: esercizio Frequenza apparente di un ultrasuono ¦ Apparent frequency of an ultrasound [base]
 Un ultrasuono di $30$ kHz arriva a un convertitore che campiona a $44{,}1$ kHz senza filtro. Quale nota si registra?
 @ An ultrasound of $30$ kHz reaches a converter sampling at $44.1$ kHz without a filter. Which note is recorded?
 >>> soluzione
@@ -178,7 +178,7 @@ Un ultrasuono di $30$ kHz arriva a un convertitore che campiona a $44{,}1$ kHz s
 **La frequenza apparente.** $|30-44{,}1|=14{,}1$ kHz, ben udibile. Il filtro d'ingresso serve a questo.
 @ **The apparent frequency.** $|30-44.1|=14.1$ kHz, clearly audible. This is what the input filter is for.
 :::
-::: esercizio Una somma dall'energia ¦ A sum from the energy [base]
+::: esercizio Somma dei reciproci dei quadrati dispari ¦ Sum of the reciprocals of the odd squares [base]
 Applica Parseval all'onda quadra e trova $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 @ Apply Parseval to the square wave and find $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 >>> soluzione
@@ -188,7 +188,7 @@ Applica Parseval all'onda quadra e trova $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 **La somma.** $\tfrac{\pi^2}8\approx1{,}2337$.
 @ **The sum.** $\tfrac{\pi^2}8\approx1.2337$.
 :::
-::: esercizio Un filtro che ammorbidisce ¦ A filter that softens [medio]
+::: esercizio Effetto di un filtro sulla regolarità ¦ Effect of a filter on regularity [medio]
 Un circuito attenua la frequenza $n$ del fattore $\tfrac1{\sqrt{1+n^2}}$. Riceve l'onda quadra $\tfrac4\pi\sum\tfrac{\sin nx}n$ con $n$ dispari. Confronta la terza armonica con la prima, prima e dopo.
 @ A circuit attenuates frequency $n$ by the factor $\tfrac1{\sqrt{1+n^2}}$. It receives the square wave $\tfrac4\pi\sum\tfrac{\sin nx}n$ with $n$ odd. Compare the third harmonic with the first, before and after.
 >>> soluzione
@@ -201,7 +201,7 @@ Un circuito attenua la frequenza $n$ del fattore $\tfrac1{\sqrt{1+n^2}}$. Riceve
 **Dopo.** $\tfrac13\cdot\tfrac{0{,}316}{0{,}707}=15\%$. Le ampiezze calano ora circa come $\tfrac1{n^2}$, e i salti sono diventati rampe: l'uscita somiglia a un'onda triangolare.
 @ **After.** $\tfrac13\cdot\tfrac{0.316}{0.707}=15\%$. The amplitudes now fall roughly like $\tfrac1{n^2}$, and the jumps have become ramps: the output resembles a triangular wave.
 :::
-::: esercizio Quando resta una sola onda ¦ When a single wave remains [medio]
+::: esercizio Decadimento selettivo delle armoniche ¦ Selective decay of the harmonics [medio]
 Nell'anello dell'esempio l'inizio è $u=\sin x+\sin3x$. Dopo quanto tempo la terza armonica è l'$1\%$ della prima?
 @ In the ring of the example the start is $u=\sin x+\sin3x$. After how long is the third harmonic $1\%$ of the first?
 >>> soluzione
@@ -211,7 +211,7 @@ Nell'anello dell'esempio l'inizio è $u=\sin x+\sin3x$. Dopo quanto tempo la ter
 **Il tempo.** $8kt=\ln100$, quindi $kt=0{,}576$. In quel momento la prima vale ancora $e^{-0{,}576}=0{,}56$: ogni distribuzione di temperatura, prima di spegnersi, diventa una sinusoide.
 @ **The time.** $8kt=\ln100$, hence $kt=0.576$. At that moment the first is still $e^{-0.576}=0.56$: every distribution of temperature, before dying out, becomes a sine wave.
 :::
-::: esercizio Il conto della trasformata veloce ¦ The cost of the fast transform [avanzato]
+::: esercizio Complessità della trasformata veloce ¦ Complexity of the fast transform [avanzato]
 Mostra che la trasformata di $N$ campioni si ottiene da due trasformate di $\tfrac N2$ campioni, e che il costo soddisfa $T(N)=2T\left(\tfrac N2\right)+cN$. Quanto vale $T(N)$ per $N=2^m$?
 @ Show that the transform of $N$ samples is obtained from two transforms of $\tfrac N2$ samples, and that the cost satisfies $T(N)=2T\left(\tfrac N2\right)+cN$. What is $T(N)$ for $N=2^m$?
 >>> soluzione
@@ -226,7 +226,7 @@ Mostra che la trasformata di $N$ campioni si ottiene da due trasformate di $\tfr
 :::
 
 # domande
-::: domanda Raccogliere energia ¦ Gathering energy
+::: domanda Errore quadratico e numero di armoniche ¦ Quadratic error and number of harmonics
 Si tengono $N$ armoniche di un'onda. Passando a $N+1$, lo scarto quadratico medio:
 @ We keep $N$ harmonics of a wave. Passing to $N+1$, the mean squared error:
 ( ) Può crescere, se la nuova armonica è sbagliata. | Il coefficiente di Fourier è il migliore possibile, al peggio zero.
@@ -236,7 +236,7 @@ Si tengono $N$ armoniche di un'onda. Passando a $N+1$, lo scarto quadratico medi
 ( ) Si dimezza. | Dipende da quanta energia sta nella nuova armonica.
 @ Halves. | It depends on how much energy lies in the new harmonic.
 :::
-::: domanda La ruota ferma ¦ The still wheel
+::: domanda Ruota apparentemente ferma ¦ Apparently stationary wheel
 Un film ha $24$ fotogrammi al secondo. Una ruota con $8$ raggi uguali appare ferma. Quale velocità è compatibile?
 @ A film has $24$ frames per second. A wheel with $8$ identical spokes appears still. Which speed is compatible?
 ( ) Soltanto zero. | Una rotazione che riporta un raggio sul vicino è invisibile.
@@ -246,7 +246,7 @@ Un film ha $24$ fotogrammi al secondo. Una ruota con $8$ raggi uguali appare fer
 ( ) $4$ giri al secondo. | In un fotogramma farebbe un sesto di giro, che con $8$ raggi si vede.
 @ $4$ turns per second. | In one frame it would make a sixth of a turn, which with $8$ spokes can be seen.
 :::
-::: domanda Che cosa si può buttare ¦ What can be thrown away
+::: domanda Regolarità e compressione ¦ Regularity and compression
 Una fotografia di un cielo sfumato si comprime molto meglio di una pagina di testo stampato, con lo stesso metodo a frequenze. Perché?
 @ A photograph of a hazy sky compresses much better than a page of printed text, with the same frequency method. Why?
 ( ) Il cielo ha meno pixel. | A parità di dimensioni il numero di pixel è lo stesso.

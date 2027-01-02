@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three roads or five
+::: problema Shortest path with weighted edges
 The navigator must take you from $A$ to $H$. There is a route of three roads that takes $25$ minutes, and one of five that takes $23$. Which does it suggest? And how can it be sure that among all the routes of the city there is no better one?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A traffic light on every road
+::: previsione Effect of an extra cost per edge
 In the city the fastest route from $A$ to $H$ takes $23$ minutes. A traffic light is added on **every** road, and every road takes two minutes more. Does the fastest route stay the same?
 ( ) Yes, because all the roads get worse in the same way.
 (x) It may change.
@@ -83,7 +83,7 @@ $$\parte{c}{r_A}=\frac{1-d}4+d\left(\parte{i}{\frac{r_C}2+r_D}\right)$$
 
 Behind the formula there is an absent-minded surfer. From every page, with probability $d$ they follow a random reference; with probability $1-d$ they tire and jump to any page. After a long time, $r_v$ is the probability of finding them on $v$. With matrices the definition says that $\vect r$ is an eigenvector: the same idea as vibrations and populations, applied to billions of pages.
 
-::: approfondimento Small worlds
+::: approfondimento Small-world networks
 In the nineteen-sixties the psychologist Stanley Milgram entrusted some letters to people chosen in the Midwest, with the rule of passing them only to acquaintances, up to a stockbroker in Boston. Fewer than a third of the letters arrived, with five or six steps on average: from there come the "six degrees of separation". In 2011 a study of $721$ million users of a social network found a mean distance of $4.74$. The rough count is encouraging: with a hundred acquaintances each, in five steps we reach $100^5=10^{10}$ people. In reality a person's acquaintances know one another, and the steps are wasted. Duncan Watts and Steven Strogatz showed in 1998 that very few distant links, added to an entirely local network, are enough to make the distances collapse. The same structure makes news and epidemics fast.
 :::
 
@@ -95,7 +95,7 @@ In the nineteen-sixties the psychologist Stanley Milgram entrusted some letters 
 
 ## Worked examples {#esempi}
 
-::: esempio The navigator's table
+::: esempio Execution of Dijkstra's algorithm
 Town of the laboratory, from $A$ to $H$. Every row fixes a node; only the numbers that change are written.
 
 | Fixed | Updates | Open afterwards |
@@ -113,7 +113,7 @@ Town of the laboratory, from $A$ to $H$. Every row fixes a node; only the number
 **The gift.** The same table contains the best routes from $A$ to all the other nodes.
 :::
 
-::: esempio Where the network splits
+::: esempio Bridges and articulation points
 Six offices: $1,2,3$ connected in a ring, $4,5,6$ connected in a ring, and a single cable between $3$ and $4$.
 
 **The critical edges.** One, $34$: it is the only one outside the cycles.
@@ -123,7 +123,7 @@ Six offices: $1,2,3$ connected in a ring, $4,5,6$ connected in a ring, and a sin
 **The remedy.** A cable between $1$ and $6$. Now $34$ lies on the cycle $1\,3\,4\,6$, and removing any node the others stay joined. A cable between $3$ and $5$ would have saved the edge and left node $3$ critical.
 :::
 
-::: esempio Importance with pen and paper
+::: esempio PageRank computation
 The four pages of the reading, with $d=1$: $A$ refers to $B$ and $C$, $B$ to $C$, $C$ to $A$ and $D$, $D$ to $A$.
 
 **The equations.** $r_B=\tfrac{r_A}2$, $\;r_D=\tfrac{r_C}2$, $\;r_C=\tfrac{r_A}2+r_B=r_A$, $\;r_A=\tfrac{r_C}2+r_D=r_C$.
@@ -183,21 +183,21 @@ The surfer always starts from $B$, and the start disappears from the result. Wit
 
 ## Common mistakes {#errori}
 
-::: errore Using Dijkstra with negative weights
+::: errore Dijkstra's algorithm with negative weights
 Directed edges $A\to B$ of cost $2$, $A\to C$ of cost $3$, $C\to B$ of cost $-2$. The algorithm fixes $B$ at $2$, while going through $C$ it costs $1$. With gains along the road other methods are needed, such as that of Bellman and Ford, which rechecks all the edges several times.
 :::
 
-::: errore Confusing minimum tree and shortest paths
+::: errore Minimum tree and shortest paths
 The minimum-cost tree minimises the total cost of the network. Inside that tree the road between two nodes may be much longer than necessary. They are two questions, and two algorithms.
 :::
 
-::: errore Believing that many references make an important page
+::: errore Importance measured by the number of links
 A reference from an authoritative page that makes few is worth more than a hundred references from pages nobody visits. PageRank moreover measures how much a page is cited: whether it tells the truth is another matter.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A navigator by hand [base]
+::: esercizio Shortest path with a table [base]
 Roads: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Find with Dijkstra the distances from $A$ and the best route to $D$. How many times does the number of $B$ change?
 >>> soluzione
 **Fix $A$.** $B\,4$, $C\,1$.
@@ -209,7 +209,7 @@ Roads: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Find with Dijkstra the dista
 **The route.** $A\,C\,B\,D$, of length $8$. The number of $B$ goes from $\infty$ to $4$ to $3$: two changes.
 :::
 
-::: esercizio The indispensable cable [base]
+::: esercizio Critical edges of a network [base]
 A network has the cables $AB,BC,CA,CD,DE,EF,FD$. Which cables are critical, and which nodes? Add a single cable so that no node is critical any more.
 >>> soluzione
 **The cables.** Only $CD$, outside the two triangles.
@@ -219,7 +219,7 @@ A network has the cables $AB,BC,CA,CD,DE,EF,FD$. Which cables are critical, and 
 **The new cable.** One between $\{A,B\}$ and $\{E,F\}$, for example $BE$. Without $C$ we go through $BE$, and likewise without $D$.
 :::
 
-::: esercizio Three pages [medio]
+::: esercizio PageRank of three pages [medio]
 $A$ refers to $B$ and to $C$, $B$ refers to $C$, $C$ refers to $A$. Calculate the importance with $d=1$. $B$ and $A$ receive one reference each: why is $A$ more important?
 >>> soluzione
 **The equations.** $r_B=\tfrac{r_A}2$, $r_C=\tfrac{r_A}2+r_B=r_A$, $r_A=r_C$.
@@ -229,7 +229,7 @@ $A$ refers to $B$ and to $C$, $B$ refers to $C$, $C$ refers to $A$. Calculate th
 **The reason.** $A$ receives all the importance of $C$, $B$ only half of that of $A$.
 :::
 
-::: esercizio The most reliable route [medio]
+::: esercizio Path of maximum reliability [medio]
 Every link works with a certain probability, independent of the others: $AB\;0.9$, $BD\;0.9$, $AC\;0.99$, $CD\;0.8$, $AD\;0.75$. Which route from $A$ to $D$ has the highest probability? How can Dijkstra, which adds and looks for the minimum, be used?
 >>> soluzione
 **By hand.** $ABD$: $0.81$. $ACD$: $0.792$. $AD$: $0.75$. $ABD$ wins.
@@ -239,7 +239,7 @@ Every link works with a certain probability, independent of the others: $AB\;0.9
 **The weights are allowed.** With $0<p\le1$ we have $-\log p\ge0$, and the smallest sum corresponds to the largest product.
 :::
 
-::: esercizio A link farm [avanzato]
+::: esercizio Manipulation of PageRank [avanzato]
 In a network of $n$ pages someone creates $k$ fake ones. Each refers only to page $X$, and $X$ refers only to them. Nobody else cites these pages. Calculate $r_X$ and compare it with the mean importance $\tfrac1n$ when $k=100$ and $d=0.85$. How does a search engine defend itself?
 >>> soluzione
 **A fake page.** It receives from $X$ one part in $k$: $f=\tfrac{1-d}n+\tfrac{d\,r_X}k$.
@@ -255,21 +255,21 @@ In a network of $n$ pages someone creates $k$ fake ones. Each refers only to pag
 
 ## Did you get it? {#domande}
 
-::: domanda When breadth-first is enough
+::: domanda Equivalence of breadth-first search and Dijkstra
 In which case do the breadth-first visit and Dijkstra's algorithm certainly give the same distances?
 (x) When all the edges weigh $1$. | The sum of the weights coincides with the number of edges.
 ( ) When the graph is connected. | With different weights the distances change even in a connected graph.
 ( ) When the weights are all positive. | It is the condition for Dijkstra to work; breadth-first ignores the weights.
 :::
 
-::: domanda A fixed node
+::: domanda Invariant of Dijkstra's algorithm
 In Dijkstra, why does the number of a fixed node stay still?
 ( ) Because all its neighbours have already been fixed. | Usually some are still open.
 ( ) Because the algorithm stops looking at it, although it could be improved. | Improving it is impossible, and the proof guarantees it.
 (x) Because every other road goes through an open node, which is at least as far. | With non-negative weights the rest of the road can only add.
 :::
 
-::: domanda Two references
+::: domanda Contributions of two links
 A page receives a reference from $P$, importance $0.10$ with two outgoing references, and one from $Q$, importance $0.20$ with a hundred outgoing references. Which counts more?
 ( ) That of $Q$, which is more important. | Its importance is divided by a hundred: $0.002$.
 (x) That of $P$. | $\tfrac{0.10}2=0.05$, twenty-five times the other.

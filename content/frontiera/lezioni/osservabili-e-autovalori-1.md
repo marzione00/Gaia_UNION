@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due macchie invece di una striscia
+::: problema Esperimento di Stern e Gerlach
 A Francoforte, nel $1922$, Otto Stern e Walther Gerlach mandano atomi d'argento attraverso un magnete e li raccolgono su una lastra. Ogni atomo è una piccola calamita, puntata in una direzione qualunque. Il magnete devia di più chi punta in su, meno chi è inclinato, al contrario chi punta in giù. Ci si aspetta una striscia continua. Sulla lastra compaiono due segni separati, e in mezzo niente. Dove sono finiti gli atomi inclinati?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Uno strumento scrive $+1$ quando il qubit risponde lungo il suo asse, $-1$ quando risponde dalla parte opposta. Lo stato è a $60°$ dall'asse, sulla sfera di Bloch.
 
-::: previsione Duecento letture
+::: previsione Media campionaria di duecento letture
 Quanto vale, più o meno, la media di duecento letture?
 ( ) $1$, perché lo stato è più vicino a $+1$.
 (x) $0{,}5$
@@ -92,7 +92,7 @@ Quando $\theta=0$ la risposta è certa, e $\Delta A=0$. Quando $\theta=90°$ l'i
 
 Uno stato in cui $\Delta A=0$ si chiama **autostato** di $A$, e il valore che dà sempre è il suo **autovalore**. I nomi vengono dall'algebra lineare, e la prossima lezione spiega perché.
 
-::: approfondimento Un risultato capito tre anni dopo
+::: approfondimento Scoperta dello spin
 Stern e Gerlach volevano mettere alla prova una regola dell'atomo di Bohr, e pensarono di averla confermata. L'argento, però, secondo quella regola avrebbe dovuto dare un numero diverso di macchie. Nel $1925$ George Uhlenbeck e Samuel Goudsmit proposero che ogni elettrone avesse un momento proprio, lo **spin**, con due soli valori lungo qualunque asse. Le due macchie erano la prima fotografia di un qubit.
 :::
 
@@ -108,7 +108,7 @@ $$p_a(a-\mu)^2+p_b(\mu-b)^2=\frac{(a-\mu)(\mu-b)\bigl[(a-\mu)+(\mu-b)\bigr]}{a-b
 
 ## Esempi svolti {#esempi}
 
-::: esempio L'energia di un qubit
+::: esempio Energia media di un qubit
 Un circuito superconduttore ha due livelli separati da $hf$ con $f=5$ gigahertz. Il qubit è in $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$. Quali energie si leggono? Quanto valgono la media e la deviazione?
 
 **Le letture.** $0$ nel $75\%$ dei casi, $hf=6{,}63\cdot10^{-34}\cdot5\cdot10^9\approx 3{,}3\cdot10^{-24}$ joule nel $25\%$.
@@ -118,7 +118,7 @@ Un circuito superconduttore ha due livelli separati da $hf$ con $f=5$ gigahertz.
 **La lettura.** Chi legge $hf$ ne trova il quadruplo della media. L'energia in più viene dallo strumento, che con il qubit scambia energia a ogni misura.
 :::
 
-::: esempio Quante letture per una media?
+::: esempio Numero di letture per una precisione assegnata
 Con lo stato a $60°$ si vuole la media di $Z$ con errore tipico $0{,}01$. Quante copie servono? E con lo stato a $5°$?
 
 **La regola.** L'errore della media di $n$ letture è $\tfrac{\Delta A}{\sqrt n}$, quindi $n=\tfrac{(\Delta A)^2}{\varepsilon^2}$.
@@ -128,7 +128,7 @@ Con lo stato a $60°$ si vuole la media di $Z$ con errore tipico $0{,}01$. Quant
 **A $5°$.** $\sin^25°\approx0{,}0076$: ne bastano $76$. Vicino a un autostato le letture sono quasi tutte uguali.
 :::
 
-::: esempio Uno strumento con numeri scomodi
+::: esempio Strumento con valori arbitrari
 Uno strumento scrive $5$ o $-1$, e il suo asse sta a $20°$ dallo stato, sulla sfera. Quali sono media e deviazione?
 
 **Le probabilità.** $\tfrac{1+\cos20°}2\approx 0{,}970$ e $0{,}030$.
@@ -162,21 +162,21 @@ L'ultima colonna elenca i valori comparsi: due, con dieci letture come con cento
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare la media «il valore»
+::: errore Media scambiata per un valore
 Dire che $Z$ vale $0{,}5$ è comodo e fuorviante. Nessuna lettura dà $0{,}5$, e un conto che la usasse come valore di un singolo atomo sbaglierebbe tutto: per esempio $Z^2$ vale sempre $1$, mentre $0{,}5^2=0{,}25$.
 :::
 
-::: errore Attribuire la deviazione allo strumento
+::: errore Deviazione attribuita allo strumento
 $\Delta A$ resta anche con uno strumento perfetto. Un difetto dello strumento si aggiunge, e si riconosce misurando un autostato: lì la dispersione dovrebbe essere zero.
 :::
 
-::: errore Contare come copie le letture ripetute
+::: errore Letture ripetute contate come copie
 Rileggere cento volte lo stesso qubit dà cento volte lo stesso numero, con deviazione zero. La media di quelle letture è la prima risposta, ripetuta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dall'altra parte [base]
+::: esercizio Media per uno stato a 120 gradi [base]
 Uno stato è a $120°$ dall'asse. Con quale probabilità si legge $+1$? Quanto valgono media e deviazione?
 >>> soluzione
 **La probabilità.** $\tfrac{1+\cos120°}2=\tfrac14$.
@@ -184,7 +184,7 @@ Uno stato è a $120°$ dall'asse. Con quale probabilità si legge $+1$? Quanto v
 **La media** è $\cos120°=-0{,}5$, la deviazione $\sin120°\approx 0{,}866$, la stessa di $60°$.
 :::
 
-::: esercizio Risalire all'angolo [base]
+::: esercizio Stima dell'angolo dai conteggi [base]
 Su $1000$ letture $+1$ è comparso $640$ volte. Stima la media, l'angolo sulla sfera e l'errore tipico della media.
 >>> soluzione
 **La media.** $0{,}64-0{,}36=0{,}28$.
@@ -194,7 +194,7 @@ Su $1000$ letture $+1$ è comparso $640$ volte. Stima la media, l'angolo sulla s
 **L'errore.** $\Delta A=\sqrt{1-0{,}28^2}=0{,}96$, e $\tfrac{0{,}96}{\sqrt{1000}}\approx 0{,}03$.
 :::
 
-::: esercizio Contare gli uno [medio]
+::: esercizio Numero di uni in un registro [medio]
 Dieci qubit indipendenti sono tutti a $60°$ da $\ket0$. La grandezza «numero di uno» è la somma dei dieci bit. Quali valori può assumere? Quanto valgono media e deviazione?
 >>> soluzione
 **I valori.** Gli interi da $0$ a $10$.
@@ -204,7 +204,7 @@ Dieci qubit indipendenti sono tutti a $60°$ da $\ket0$. La grandezza «numero d
 **La deviazione.** Le varianze di qubit indipendenti si sommano: $\sqrt{10\cdot0{,}25\cdot0{,}75}\approx 1{,}37$.
 :::
 
-::: esercizio Quando la deviazione è massima? [medio]
+::: esercizio Massimo della deviazione tipica [medio]
 Uno strumento scrive $a$ o $b$, con $a>b$. Per quale media la deviazione è più grande, e quanto vale? Applica il risultato a $a=5$ e $b=-1$.
 >>> soluzione
 **Il massimo.** $(a-\mu)(\mu-b)$ è una parabola in $\mu$ con zeri in $a$ e $b$: è massima in mezzo, $\mu=\tfrac{a+b}2$.
@@ -212,7 +212,7 @@ Uno strumento scrive $a$ o $b$, con $a>b$. Per quale media la deviazione è più
 **Il valore.** $\Delta A=\tfrac{a-b}2$. Con $5$ e $-1$: media $2$, deviazione $3$.
 :::
 
-::: esercizio Una media che inganna [avanzato]
+::: esercizio Sorgenti diverse con la stessa media [avanzato]
 Due sorgenti danno entrambe media zero per $Z$. La prima emette sempre $\ket+$. La seconda lancia una moneta ed emette $\ket0$ o $\ket1$. Mostra che le letture di $Z$ hanno la stessa media e la stessa deviazione. Quale altra grandezza le separa, e con quali medie?
 >>> soluzione
 **$Z$.** In entrambi i casi $+1$ e $-1$ sono ugualmente probabili: media $0$, deviazione $1$.
@@ -224,21 +224,21 @@ Due sorgenti danno entrambe media zero per $Z$. La prima emette sempre $\ket+$. 
 
 ## Hai capito? {#domande}
 
-::: domanda Una lettura impossibile
+::: domanda Letture possibili e media
 Uno strumento ha valori $+1$ e $-1$, e la media prevista è $0{,}2$. In una lettura può comparire $0{,}2$?
 ( ) Sì, è il valore più probabile. | Ha probabilità zero.
 ( ) Sì, ma solo con uno strumento preciso. | La precisione non aggiunge risposte possibili.
 (x) No: compaiono solo $+1$, nel $60\%$ dei casi, e $-1$. | La media nasce dopo, sommando.
 :::
 
-::: domanda Girare il magnete
+::: domanda Rotazione dell'asse di misura
 Si ruota il magnete di Stern e Gerlach di $90°$. Quante macchie si vedono, con gli stessi atomi usciti dal forno?
 ( ) Quattro. | Le due risposte precedenti non sono state chieste.
 (x) Ancora due, allineate lungo il nuovo asse. | Due è il numero di risposte per qualunque asse.
 ( ) Una sola, al centro. | Vorrebbe dire una media letta in un colpo solo.
 :::
 
-::: domanda Deviazione zero
+::: domanda Significato di una deviazione nulla
 Mille copie danno tutte la stessa lettura $-1$. Che cosa si conclude sullo stato, rispetto a quell'asse?
 (x) Che è, a meno di errori piccolissimi, l'autostato di valore $-1$. | Una deviazione zero caratterizza gli autostati.
 ( ) Che la media è zero. | La media è $-1$.

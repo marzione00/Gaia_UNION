@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Venti consegne
+::: problema Problema del commesso viaggiatore
 Un corriere parte dal deposito, fa diciannove consegne e torna. In che ordine, per fare meno strada? I giri possibili sono $\tfrac{19!}2$, circa sessanta milioni di miliardi: controllandone un miliardo al secondo ci vogliono due anni. Con dieci consegne in più, il tempo supera di molto l'età dell'universo. Nessuno ha mai trovato un metodo veloce che dia **sempre** il giro migliore, e si pensa che non esista. Eppure i corrieri partono ogni mattina. Che cosa si fa?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sempre alla più vicina
+::: previsione Euristica del vicino più prossimo
 Dal deposito vai alla consegna più vicina, da lì alla più vicina fra le rimaste, e così via, poi torni. Con mille consegne sparse a caso, com'è il giro, di solito?
 ( ) Il migliore possibile.
 (x) Un quarto più lungo del migliore, circa, con un ritorno molto lungo.
@@ -80,7 +80,7 @@ Se le distanze rispettano la **disuguaglianza triangolare**, $d(a,c)\le d(a,b)+d
 | albero e scorciatoie | $n^2$ | al più $2\,OPT$ |
 | la più vicina, poi scambi | poche volte $n^2$ | niente, e va bene |
 
-::: approfondimento Quarantanove città, una dopo l'altra
+::: approfondimento Problema delle quarantanove città
 Nel $1954$ George Dantzig, Delbert Fulkerson e Selmer Johnson presero una città per ognuno degli Stati Uniti di allora, più Washington: quarantanove. Stesero uno spago su una carta e trovarono un buon giro. Poi scrissero disuguaglianze che ogni giro deve rispettare, e a mano, aggiungendone poche per volta, dimostrarono che quello spago era il più corto possibile. Nel $2006$ lo stesso metodo, cresciuto per cinquant'anni, trovò il giro ottimo fra $85\,900$ punti di un circuito. Sul lato delle garanzie, Nicos Christofides scese nel $1976$ da $2$ a $\tfrac32$. Per quarantaquattro anni nessuno fece meglio. Nel $2020$ tre ricercatori hanno abbassato quel fattore di un numero con trentacinque zeri dopo la virgola: quasi niente, e una porta che si credeva chiusa si è aperta.
 :::
 
@@ -92,7 +92,7 @@ Nel $1954$ George Dantzig, Delbert Fulkerson e Selmer Johnson presero una città
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un certificato senza ottimo
+::: esempio Stima della qualità di una soluzione
 Su trenta città l'albero minimo pesa $410$ km. Con gli scambi hai trovato un giro di $498$ km. Quanto può essere lontano dal migliore?
 
 **Il limite.** $OPT\ge410$.
@@ -102,7 +102,7 @@ Su trenta città l'albero minimo pesa $410$ km. Con gli scambi hai trovato un gi
 **In realtà.** L'albero di solito sta parecchio sotto il giro migliore, quindi l'eccesso vero è molto minore. Un limite dal basso più alto darebbe un certificato più bello, **con lo stesso giro**: metà del lavoro sui problemi difficili è migliorare i limiti.
 :::
 
-::: esempio Dividere il lavoro fra macchine
+::: esempio Bilanciamento del carico fra macchine
 Lavori di durata $5,5,4,4,3,3,3$ su $3$ macchine uguali. Si dà ogni lavoro alla macchina più libera. Quando si finisce? Quanto si può sbagliare?
 
 **In quest'ordine.** $5,5,4$; poi $4$ alla terza ($8$), $3$ e $3$ alle prime due ($8,8$), $3$ a una qualunque: $11$.
@@ -194,21 +194,21 @@ L'albero sta sotto l'ottimo, i due giri rapidi poco sopra, gli scambi quasi lo t
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire «è buono» senza un confronto
+::: errore Qualità dichiarata senza un limite
 Un giro di $498$ km può essere eccellente o pessimo. Senza un limite dal basso, o un altro metodo, il numero da solo è muto.
 :::
 
-::: errore Credere che un minimo locale sia il migliore
+::: errore Minimo locale creduto globale
 Quando nessuno scambio aiuta, si è in fondo a **una** valle. Si riparte da altri giri, o si accetta ogni tanto un passo in salita, e si tiene il migliore trovato.
 :::
 
-::: errore Dimenticare l'ipotesi delle scorciatoie
+::: errore Disuguaglianza triangolare non verificata
 Con i prezzi dei biglietti aerei un volo diretto può costare più di due voli con scalo. Allora la garanzia del doppio cade, perché le scorciatoie possono allungare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i giri [base]
+::: esercizio Numero di percorsi chiusi [base]
 Quanti giri diversi ci sono fra $5$ città? E fra $10$? A un miliardo al secondo, quanto si impiega per $15$?
 >>> soluzione
 **La formula.** Fissata la partenza, $(n-1)!$ ordini, e ogni giro è contato nei due versi: $\tfrac{(n-1)!}2$. Quindi $12$ e $181\,440$.
@@ -216,7 +216,7 @@ Quanti giri diversi ci sono fra $5$ città? E fra $10$? A un miliardo al secondo
 **Quindici.** $\tfrac{14!}2\approx4{,}36\cdot10^{10}$: quarantaquattro secondi.
 :::
 
-::: esercizio Città su una strada [base]
+::: esercizio Caso sfavorevole del vicino più prossimo [base]
 Le città sono sui chilometri $0,1,-2,5$ di una strada dritta, e si parte da $0$. Quanto è lungo il giro della più vicina? E il migliore? Trova la regola generale.
 >>> soluzione
 **La più vicina.** $0\to1\to-2\to5\to0$: $1+3+7+5=16$. Da $1$ la città a $-2$ dista $3$, quella a $5$ ne dista $4$.
@@ -224,7 +224,7 @@ Le città sono sui chilometri $0,1,-2,5$ di una strada dritta, e si parte da $0$
 **Il migliore.** Fino a un estremo, poi all'altro, poi a casa: $2\cdot7=14$. In generale il doppio della distanza fra gli estremi, perché ogni punto intermedio va attraversato almeno due volte.
 :::
 
-::: esercizio Prima i lavori grandi [medio]
+::: esercizio Ordine dei lavori e carico massimo [medio]
 Sulle macchine dell'esempio prova i lavori nell'ordine $3,3,3,4,4,5,5$, sempre alla macchina più libera. Quando si finisce? Perché conviene cominciare dai lavori lunghi?
 >>> soluzione
 **Dal piccolo.** $3,3,3$; $4$ e $4$: $7,7,3$; $5$ alla terza: $8$; $5$ a una da $7$: $12$.
@@ -234,7 +234,7 @@ Sulle macchine dell'esempio prova i lavori nell'ordine $3,3,3,4,4,5,5$, sempre a
 **Perché.** Il guaio lo fa un lavoro lungo arrivato alla fine, quando le macchine sono pari. Mettendo i grandi per primi l'ultimo lavoro è piccolo: la garanzia migliora da $2$ a $\tfrac43$, e si dimostra.
 :::
 
-::: esercizio Sciogliere un incrocio [medio]
+::: esercizio Eliminazione di un incrocio [medio]
 In un giro nel piano due tratti $a\to b$ e $c\to d$ si incrociano in un punto $x$. Dimostra che sostituendoli con $a\to c$ e $b\to d$ il giro si accorcia. Che cosa segue sul giro migliore?
 >>> soluzione
 **Le disuguaglianze.** $|ac|<|ax|+|xc|$ e $|bd|<|bx|+|xd|$, strette perché i punti non sono allineati.
@@ -244,7 +244,7 @@ In un giro nel piano due tratti $a\to b$ e $c\to d$ si incrociano in un punto $x
 **La conseguenza.** Il giro migliore nel piano è senza incroci. Il contrario è falso: un giro senza incroci può essere lungo.
 :::
 
-::: esercizio Senza scorciatoie, nessuna garanzia [avanzato]
+::: esercizio Inapprossimabilità senza disuguaglianza triangolare [avanzato]
 Un **ciclo hamiltoniano** di un grafo è un giro che tocca ogni nodo una volta sola, usando soltanto archi del grafo. Decidere se esiste è un problema per cui nessuno conosce un metodo veloce. Supponi che esista una $\rho$-approssimazione veloce per i giri con distanze **qualunque**. Costruisci distanze che le facciano decidere se un grafo ha un ciclo hamiltoniano. Che cosa concludi?
 >>> soluzione
 **Le distanze.** Fra due nodi collegati nel grafo $1$, fra gli altri $\rho n+1$.
@@ -256,21 +256,21 @@ Un **ciclo hamiltoniano** di un grafo è un giro che tocca ogni nodo una volta s
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa promette un'approssimazione
+::: domanda Significato di un fattore di approssimazione
 Un algoritmo è una $\tfrac32$-approssimazione per un problema di minimo. Che cosa è certo?
 (x) Che il costo trovato è sempre al più una volta e mezza quello ottimo. | Anche se l'ottimo resta sconosciuto.
 ( ) Che sbaglia sempre del $50\%$. | È il caso peggiore, e spesso fa molto meglio.
 ( ) Che trova l'ottimo in due casi su tre. | Il fattore riguarda il costo, e vale su ogni ingresso.
 :::
 
-::: domanda A che serve un limite dal basso
+::: domanda Utilità di un limite inferiore
 Hai un giro di $120$ km e sai che ogni giro è lungo almeno $100$. Che cosa puoi dire?
 ( ) Che esiste un giro da $110$. | Nessuna delle due informazioni lo assicura.
 ( ) Che il migliore è lungo $100$ km. | Il limite può essere irraggiungibile.
 (x) Che il tuo è al più il $20\%$ sopra il migliore. | $OPT\ge100$, quindi $\tfrac{120}{OPT}\le1{,}2$.
 :::
 
-::: domanda Potare un ramo
+::: domanda Potatura nella ricerca esatta
 Quando la ricerca esatta può abbandonare un gruppo di giri senza esaminarli?
 ( ) Quando i primi tratti sembrano lunghi. | Un inizio lungo può finire bene.
 ( ) Quando ne ha già visti abbastanza. | Perderebbe la garanzia dell'ottimo.

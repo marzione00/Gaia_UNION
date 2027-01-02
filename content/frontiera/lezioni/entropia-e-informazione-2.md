@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto dice la pioggia sul treno
+::: problema Informazione della pioggia sul ritardo
 Piove tre giorni su dieci, e quando piove il treno tarda più spesso. Guardando fuori dalla finestra impari qualcosa sul ritardo. Quanto, in bit? E il ritardo del treno dice altrettanto sulla pioggia?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due previsori
+::: previsione Confronto fra due previsori
 In una località c'è il sole nove giorni su dieci. Il previsore A dice sempre «$50\%$». Il previsore B dice sempre «$99{,}99\%$ sole». Chi viene sorpreso di più, in media, dai giorni che arrivano?
 ( ) A, che dice qualcosa di inutile.
 (x) B, che è troppo sicuro.
@@ -82,7 +82,7 @@ Da questa riga discendono, scegliendo bene $p$ e $q$, le proprietà che si usano
 
 La divergenza somiglia a una distanza e si comporta in modo diverso: scambiando $p$ e $q$ il valore cambia. Per una moneta equa creduta $90/10$ vale $0{,}737$ bit; per una moneta $90/10$ creduta equa vale $0{,}531$.
 
-::: approfondimento Cancellare un bit scalda
+::: approfondimento Principio di Landauer
 Nel 1961 Rolf Landauer osservò che dimenticare ha un prezzo fisico. Cancellare un bit di memoria riduce i possibili stati di un oggetto da due a uno, e quell'entropia deve finire nell'ambiente sotto forma di calore: almeno $kT\ln2$, cioè $2{,}9\cdot 10^{-21}$ joule a temperatura ambiente. I processori di oggi ne spendono migliaia di volte tanti per ogni operazione. Il limite è stato misurato in laboratorio nel 2012 su una singola particella. Le operazioni che si possono percorrere all'indietro sfuggono a questa tassa, almeno in linea di principio: è uno dei motivi per cui nel calcolo quantistico le porte sono tutte reversibili.
 :::
 
@@ -98,7 +98,7 @@ Nel 1961 Rolf Landauer osservò che dimenticare ha un prezzo fisico. Cancellare 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La pioggia e il treno
+::: esempio Informazione mutua dalla tabella
 Senza pioggia le caselle sono $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$, per ritardi di $0$, $10$, $20$ minuti. Quanto dice la pioggia sul ritardo?
 
 **I margini.** Pioggia $0{,}7$ e $0{,}3$: $H(X)=0{,}881$. Ritardi $0{,}55$, $0{,}25$, $0{,}20$: $H(Y)=1{,}439$.
@@ -108,7 +108,7 @@ Senza pioggia le caselle sono $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$
 **L'informazione.** $0{,}881+1{,}439-2{,}085=0{,}235$ bit. La finestra toglie un sesto dell'incertezza sul treno, e il treno dice altri $0{,}235$ bit sulla pioggia a chi sta in una stanza cieca.
 :::
 
-::: esempio Una notizia che confonde
+::: esempio Aumento dell'entropia dopo un'osservazione
 Con gli stessi dati, l'incertezza sul ritardo può aumentare dopo aver guardato fuori?
 
 **Giorno asciutto.** Ritardi con probabilità $\tfrac57$, $\tfrac{3}{14}$, $\tfrac1{14}$: $1{,}095$ bit.
@@ -118,7 +118,7 @@ Con gli stessi dati, l'incertezza sul ritardo può aumentare dopo aver guardato 
 **La media.** $0{,}7\cdot 1{,}095+0{,}3\cdot 1{,}459=1{,}204$. Un singolo indizio può confondere le idee; in media gli indizi aiutano.
 :::
 
-::: esempio Un legame che la correlazione ignora
+::: esempio Informazione mutua e correlazione nulla
 $X$ vale $-1$, $0$ o $1$ con la stessa probabilità, e $Y=X^2$. Quanto valgono covarianza e informazione mutua?
 
 **La covarianza.** $E(X^3)-E(X)E(X^2)=0$.
@@ -153,21 +153,21 @@ X e X quadro     0.918
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire che la divergenza è una distanza
+::: errore Divergenza intesa come distanza
 Manca la simmetria, e manca la disuguaglianza triangolare. Prima di calcolarla va deciso chi è la verità e chi è il modello: $D(p\,\|\,q)$ fa la media secondo $p$.
 :::
 
-::: errore Leggere l'informazione mutua come causa
+::: errore Informazione mutua letta come causa
 È simmetrica, quindi incapace di indicare un verso. Il ritardo del treno informa sulla pioggia senza provocarla.
 :::
 
-::: errore Assegnare probabilità zero per comodità
+::: errore Probabilità nulla in un modello
 Un evento mai visto nei dati può accadere domani. Un modello che gli dà zero paga un prezzo infinito; si usa un piccolo valore positivo, scelto con criterio.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due dadi e la loro somma [base]
+::: esercizio Informazione di un dado sulla somma [base]
 L'entropia di un dado è $2{,}585$ bit, quella della somma di due dadi è $3{,}274$. Quanto vale l'entropia della coppia? Quanta incertezza resta sulla coppia, nota la somma?
 >>> soluzione
 **La coppia.** I dadi sono indipendenti: $5{,}170$ bit.
@@ -175,7 +175,7 @@ L'entropia di un dado è $2{,}585$ bit, quella della somma di due dadi è $3{,}2
 **Il resto.** La somma dipende dalla coppia, quindi $H(\text{coppia}\mid S)=5{,}170-3{,}274=1{,}896$ bit.
 :::
 
-::: esercizio Una moneta creduta truccata [base]
+::: esercizio Divergenza fra due monete [base]
 Una moneta è equa e qualcuno la crede $\tfrac34$, $\tfrac14$. Quanto vale lo spreco?
 >>> soluzione
 **Il conto.** $\tfrac12\log_2\tfrac{1/2}{3/4}+\tfrac12\log_2\tfrac{1/2}{1/4}=\tfrac12(-0{,}585)+\tfrac12\cdot1\approx 0{,}208$ bit per lancio.
@@ -183,7 +183,7 @@ Una moneta è equa e qualcuno la crede $\tfrac34$, $\tfrac14$. Quanto vale lo sp
 **Un uso.** Dopo cento lanci la spiegazione giusta è in media $2^{20{,}8}$ volte più credibile dell'altra, circa due milioni: la divergenza dice quanto in fretta i dati smascherano un modello.
 :::
 
-::: esercizio Un bit trasmesso male [medio]
+::: esercizio Informazione mutua di un canale binario [medio]
 $X$ è un bit equo. $Y$ è la copia ricevuta, sbagliata una volta su dieci. Quanto vale $I(X;Y)$? E se l'errore capita una volta su due?
 >>> soluzione
 **L'incertezza che resta.** Vista $Y$, il bit spedito è uguale con probabilità $0{,}9$: $H(X\mid Y)=h(0{,}1)=0{,}469$.
@@ -193,7 +193,7 @@ $X$ è un bit equo. $Y$ è la copia ricevuta, sbagliata una volta su dieci. Quan
 **Il caso estremo.** Con errore $\tfrac12$, $h=1$ e $I=0$: la copia è una moneta lanciata a parte.
 :::
 
-::: esercizio Pari o dispari [medio]
+::: esercizio Regola della catena per l'entropia [medio]
 $X$ è uniforme fra $1$ e $8$, e $Y$ dice se è pari. Calcola $H(X)$, $H(Y)$, $I(X;Y)$ e $H(X\mid Y)$. Che cosa cambia se $Y$ dice se $X$ è uguale a $8$?
 >>> soluzione
 **Pari o dispari.** $H(X)=3$, $H(Y)=1$, $I=1$, $H(X\mid Y)=2$: restano quattro casi uguali.
@@ -201,7 +201,7 @@ $X$ è uniforme fra $1$ e $8$, e $Y$ dice se è pari. Calcola $H(X)$, $H(Y)$, $I
 **È otto?** $H(Y)=h\!\left(\tfrac18\right)\approx 0{,}544$, $I=0{,}544$ e $H(X\mid Y)\approx 2{,}456$. Se $Y$ dipende da $X$, l'informazione è tutta l'entropia di $Y$.
 :::
 
-::: esercizio Tre variabili, coppie mute [avanzato]
+::: esercizio Dipendenza a tre senza dipendenza a coppie [avanzato]
 $X$ e $Y$ sono bit equi e indipendenti, e $Z$ vale $1$ quando sono diversi, $0$ quando sono uguali. Calcola $I(X;Y)$, $I(X;Z)$, $I(Y;Z)$ e l'informazione che la coppia $(X,Y)$ dà su $Z$. Quanto vale $I(X;Y)$ per chi conosce già $Z$?
 >>> soluzione
 **Le coppie.** Noto $X$, $Z$ dipende da $Y$ ed è ancora un bit equo: $I(X;Z)=0$, e così $I(Y;Z)=0$. Per ipotesi $I(X;Y)=0$.
@@ -215,21 +215,21 @@ $X$ e $Y$ sono bit equi e indipendenti, e $Z$ vale $1$ quando sono diversi, $0$ 
 
 ## Hai capito? {#domande}
 
-::: domanda Informazione zero
+::: domanda Significato di un'informazione nulla
 $I(X;Y)=0$. Che cosa si può concludere?
 ( ) Soltanto che la correlazione è zero. | La conclusione è più forte: esclude ogni tipo di legame.
 ( ) Che $X$ e $Y$ hanno la stessa distribuzione. | Due monete uguali e separate danno zero, e anche una moneta e un dado.
 (x) Che $X$ e $Y$ sono indipendenti. | È il caso di uguaglianza nella disuguaglianza di Gibbs.
 :::
 
-::: domanda Elaborare i dati
+::: domanda Disuguaglianza di elaborazione dei dati
 Da una fotografia si ricava una versione ritoccata con un programma, senza usare altri dati. L'informazione sulla scena:
 (x) Può soltanto restare uguale o diminuire. | L'elaborazione rende più leggibile ciò che c'era già.
 ( ) Aumenta, se il programma è buono. | Un buon programma mette in evidenza; per aggiungere dettagli veri servono altri dati.
 ( ) Aumenta soltanto se l'immagine cresce di dimensioni. | Più pixel calcolati dagli stessi pixel contengono la stessa informazione.
 :::
 
-::: domanda Scegliere un modello
+::: domanda Entropia incrociata e scelta del modello
 Sugli stessi dati il modello A ha entropia incrociata $1{,}9$ bit, il modello B $1{,}6$. L'entropia vera è ignota. Quale ha la divergenza minore?
 ( ) È impossibile dirlo senza l'entropia vera. | L'entropia vera è la stessa per entrambi e nella differenza si cancella.
 (x) B, di $0{,}3$ bit. | Entropia incrociata e divergenza differiscono per una quantità comune ai due modelli.

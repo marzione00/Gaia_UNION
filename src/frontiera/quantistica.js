@@ -1,7 +1,7 @@
 /** I conti di Quantumbra, raccolti dalle loro parti: strade e interferenza, misure, osservabili, coppie intrecciate (3.16.0);
  * giri, registri, compilazione, programmi (3.17.0); oracoli, ricerca, trasformata di Fourier, stima di fase, periodo (3.18.0);
  * miscele e rumori, macchine, codici correttori (3.19.0); catene di spin, molecola di idrogeno, metodi variazionali, dati
- * codificati in uno stato (3.22.0).
+ * codificati in uno stato (3.22.0); teletrasporto, distribuzione di chiavi, reticoli, migrazione (3.24.0).
  * I circuiti stanno in circuiti.js, la sfera di un qubit in bloch.js. */
 export * from './quantistica/strade.js';
 export * from './quantistica/misure.js';
@@ -23,3 +23,7 @@ export * from './quantistica/catene.js';
 export * from './quantistica/molecola.js';
 export * from './quantistica/variazioni.js';
 export * from './quantistica/codifiche.js';
+export * from './quantistica/trasporto.js';
+export * from './quantistica/chiavi.js';
+export * from './quantistica/reticoli.js';
+export * from './quantistica/migrazione.js';

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Larger and more stupid
+::: problema Degradation of very deep networks
 Take a network of $20$ layers that recognises images well, and add another $36$. The deeper network can do everything the first one did: the new layers only have to copy their input. Yet in $2015$, with the same method, the $56$-layer network got more wrong, even on images **already seen**. How is that possible?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One fifth less
+::: previsione Initial weight scale and depth
 Thirty layers with $\tanh$ receive starting weights of the right spread, and a gradient of size $0.16$ reaches the first layer. We start again with weights $20\%$ narrower. What is the gradient at the first layer now?
 ( ) About $0.13$, $20\%$ less.
 ( ) About $0.08$, half.
@@ -86,7 +86,7 @@ $$\hat z_i=\gamma_i\,\frac{z_i-\mu}{s}+\beta_i.$$
 | normalisation | the volume, layer by layer | at every step |
 | shortcut | a direct path for signal and gradient | always |
 
-::: approfondimento The $2015$ of images
+::: approfondimento Residual networks, 2015
 The $56$-layer network worse than the $20$-layer one opens the paper by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun that introduced shortcuts. With them depth became an advantage again: a network of $152$ layers won that year's ImageNet recognition contest, with an error of $3.57\%$ on the top five answers. Batch normalisation is from the same year, by Sergey Ioffe and Christian Szegedy. The same sum of input and correction is found today in every network that writes texts.
 :::
 
@@ -108,7 +108,7 @@ There are $2^L$ terms, one for every choice of blocks crossed. The first is $1$ 
 
 ## Worked examples {#esempi}
 
-::: esempio The spread of the first weights
+::: esempio Initial standard deviation for the ReLU
 A layer has $256$ inputs and the ramp. With what deviation do we draw the weights? What happens after $20$ layers if we use $\tfrac1{16}$ instead?
 
 **The right choice.** $\sqrt{\tfrac2{256}}\approx 0.088$.
@@ -118,7 +118,7 @@ A layer has $256$ inputs and the ramp. With what deviation do we draw the weight
 **The reading.** Between $0.088$ and $0.0625$ there is a difference that looks harmless. Multiplied over twenty layers it is worth a factor of a thousand.
 :::
 
-::: esempio Normalising four values
+::: esempio Normalisation of four values
 A layer produces $2$, $4$, $6$, $8$. What does layer normalisation make of them, with $\gamma=1$ and $\beta=0$? And if all the values were ten times larger?
 
 **Mean and deviation.** $\mu=5$, $s=\sqrt{\tfrac{9+1+1+9}4}=\sqrt5\approx 2.236$.
@@ -128,7 +128,7 @@ A layer produces $2$, $4$, $6$, $8$. What does layer normalisation make of them,
 **Ten times as much.** Mean and deviation grow ten times and the result is identical: the volume of the input is erased.
 :::
 
-::: esempio Removing a block
+::: esempio Paths of a residual network
 A network with shortcuts has $10$ blocks. How many paths does it have from input to output? How many are left if, once trained, we remove one block? And in a network without shortcuts?
 
 **The paths.** Every block is either crossed or skipped: $2^{10}=1024$.
@@ -174,21 +174,21 @@ Every row gives the size of the signal after $10$, $20$, $30$ and $40$ layers. T
 
 ## Common mistakes {#errori}
 
-::: errore Mistaking a null gradient for a minimum
+::: errore Vanishing gradient mistaken for a minimum
 A loss that stands still may mean that the first layers receive a gradient of $10^{-15}$. We look at the size of the gradient **layer by layer**, before concluding that the network has learned everything.
 :::
 
-::: errore Leaving dropout on when using the network
+::: errore Dropout active at prediction time
 Random switching off serves for learning. If it stays on afterwards, the same question gets a different answer each time. The same holds for batch normalisation, which in use relies on means already fixed.
 :::
 
-::: errore Adding different sizes
+::: errore Sum of incompatible dimensions
 The shortcut adds the input and output of the block: they must have the same shape. When a block changes the number of values, the shortcut too needs a small matrix to adapt it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Almost one [base]
+::: esercizio Gradient attenuation [base]
 Every layer multiplies the gradient by $0.9$. How much is left after $50$ layers? And if the factor is $1.1$?
 >>> soluzione
 **With $0.9$.** $0.9^{50}\approx 0.0052$.
@@ -196,7 +196,7 @@ Every layer multiplies the gradient by $0.9$. How much is left after $50$ layers
 **With $1.1$.** $1.1^{50}\approx 117$. Between the two cases the ratio is over twenty thousand.
 :::
 
-::: esercizio Neurons switched off [base]
+::: esercizio Computation of dropout [base]
 A layer passes on $(2,4,6)$ and dropout is used with $p=0.5$. What comes out if only the second is switched off? What is the mean of the sum of the three outputs?
 >>> soluzione
 **The outputs.** Those that remain are divided by $0.5$: $(4,0,12)$.
@@ -204,7 +204,7 @@ A layer passes on $(2,4,6)$ and dropout is used with $p=0.5$. What comes out if 
 **On average** every output keeps its value, so the sum is $12$, as without switching anything off.
 :::
 
-::: esercizio How many layers to vanish [medio]
+::: esercizio Attenuation with an unsuitable initialisation [medio]
 With the ramp and $\sigma^2=\tfrac1n$, after how many layers is the size reduced a thousand times? And with the logistic, counting one quarter per layer?
 >>> soluzione
 **The ramp.** The mean square is halved, so the size is divided by $\sqrt2$: it takes $\tfrac{\ln1000}{\ln\sqrt2}\approx 20$ layers.
@@ -212,7 +212,7 @@ With the ramp and $\sigma^2=\tfrac1n$, after how many layers is the size reduced
 **The logistic.** $\tfrac{\ln1000}{\ln4}\approx 5$ layers. That is why deep networks have given it up in the hidden layers.
 :::
 
-::: esercizio Mean and deviation that vanish [medio]
+::: esercizio Invariance of layer normalisation [medio]
 Show that layer normalisation gives the same result for $z$ and for $cz+d$, with $c>0$. What does it mean for the weights of the preceding layer? And why then do we add $\gamma$ and $\beta$?
 >>> soluzione
 **The calculation.** The mean becomes $c\mu+d$ and the deviation $cs$: $\tfrac{cz_i+d-c\mu-d}{cs}=\tfrac{z_i-\mu}s$.
@@ -222,7 +222,7 @@ Show that layer normalisation gives the same result for $z$ and for $cz+d$, with
 **Scale and offset.** Without them every layer would be forced to have mean $0$ and deviation $1$. This way the network can recover the scale it needs, with two numbers per neuron that are easy to learn.
 :::
 
-::: esercizio The dose of the correction [avanzato]
+::: esercizio Scale of the residual blocks [avanzato]
 In a network with $L$ shortcut blocks every correction is multiplied by $\tfrac1{\sqrt L}$ before the sum. If the derivatives of the corrections have mean zero and variance $1$, how much can the size of the gradient grow, whatever $L$ is? And without that dose?
 >>> soluzione
 **With the dose** the variance of every factor is $\tfrac1L$, and the mean square is $\big(1+\tfrac1L\big)^L$.
@@ -234,21 +234,21 @@ In a network with $L$ shortcut blocks every correction is multiplied by $\tfrac1
 
 ## Did you get it? {#domande}
 
-::: domanda The deeper network gets worse
+::: domanda Training error and depth
 You add twenty layers and the error grows **on the training data**. What is the right diagnosis?
 (x) The descent struggles to find good weights. | A solution at least as good as the previous one exists: the new layers only have to copy.
 ( ) More data are needed. | More data help on new cases, here the problem is already on those seen.
 ( ) The network is learning by heart. | In that case the error on the data seen would fall.
 :::
 
-::: domanda Why the shortcut helps
+::: domanda Function of the residual connection
 What does the sum $a+F(a)$ guarantee when the weights of $F$ are almost zero?
 ( ) The block stops learning. | The gradient arrives, and the weights of $F$ can grow if needed.
 ( ) The block produces zero. | It produces its input: copying is different from being silent.
 (x) Signal and gradient pass almost intact. | The factor of the way back is $1+F'$, close to one.
 :::
 
-::: domanda The starting spread
+::: domanda Weight scale and layer width
 You double the number of neurons in every layer and leave the deviation of the starting weights the same. What happens to the signal, with many layers?
 ( ) Nothing: every neuron works on its own. | Every neuron adds up all those of the layer before, and now there are twice as many.
 (x) It grows at every layer, until it explodes or saturates. | The mean square is multiplied by $n\sigma^2$, which has doubled: the deviation must be reduced by $\sqrt2$.

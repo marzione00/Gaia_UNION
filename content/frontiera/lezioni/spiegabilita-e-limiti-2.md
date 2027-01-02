@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il conto del taxi
+::: problema Ripartizione di un costo comune
 Tre amiche tornano a casa con lo stesso taxi. Una abita vicino, una a metà strada, la terza lontano. Alla fine il tassametro segna $42$ euro. Quanto deve pagare ognuna, perché nessuna si senta imbrogliata?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Un modello stima la probabilità di salvarsi per ognuna delle $2201$ persone a bordo del Titanic, da classe, sesso ed età. In media risponde $32{,}3\%$. Per una donna adulta di terza classe risponde $44{,}9\%$.
 
-::: previsione Quanto toglie la terza classe
+::: previsione Contributo dipendente dall'ordine
 Se la prima cosa che si viene a sapere è «terza classe», la stima scende di $9{,}3$ punti. E se si sa già che è una donna, di quanto scende sapendo la classe?
 ( ) Ancora di $9{,}3$: la classe è la stessa.
 ( ) Di meno, perché le donne si salvarono.
@@ -78,7 +78,7 @@ C'è un solo modo di dividere $v(\text{tutte})-v(\varnothing)$ che rispetti insi
 - **Una retta lì vicino.** Si prova il modello su tanti casi simili a quello dato e si adatta una retta a quelle risposte: i suoi coefficienti sono la spiegazione.
 - **La derivata.** Per una rete si calcola quanto cambierebbe la risposta muovendo appena ogni entrata, e su un'immagine se ne fa una mappa.
 
-::: approfondimento Da un gioco alle macchine
+::: approfondimento Lloyd Shapley e i modelli predittivi
 Il matematico Lloyd Shapley trovò la formula nel $1953$, studiando giochi in cui i partecipanti si alleano. Nel $2012$ ricevette il premio Nobel per l'economia, per un altro lavoro, quello sugli abbinamenti stabili. L'idea di usare il suo valore per spiegare i modelli si è diffusa dopo il $2017$. Nel frattempo era servita a dividere i costi di una pista fra aerei di grandezza diversa, e a misurare il potere di uno stato in un consiglio che vota.
 :::
 
@@ -94,7 +94,7 @@ Il matematico Lloyd Shapley trovò la formula nel $1953$, studiando giochi in cu
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il taxi, finalmente
+::: esempio Valori di Shapley di un percorso comune
 Da sole le tre amiche pagherebbero $6$, $12$ e $42$ euro, e le case stanno sulla stessa strada. Come si divide il conto di $42$?
 
 **A pezzi di strada.** Il primo tratto, da $6$, serve a tutte e tre: $2$ a testa. Il secondo, altri $6$, serve a due: $3$ a testa. L'ultimo, da $30$, a una sola.
@@ -104,7 +104,7 @@ Da sole le tre amiche pagherebbero $6$, $12$ e $42$ euro, e le case stanno sulla
 **La lettura.** La media sui sei ordini dà gli stessi numeri. Ognuna paga in parti uguali ciò che usa.
 :::
 
-::: esempio La classe, dagli otto valori
+::: esempio Contributo della classe per un passeggero
 Per la donna di terza classe: $v(\varnothing)=32{,}3$; solo classe $23{,}0$; solo sesso $75{,}4$; classe e sesso $45{,}4$; solo età $31{,}4$; classe ed età $22{,}6$; sesso ed età $74{,}9$; tutto $44{,}9$. Quanto merita la classe?
 
 **I gradini della classe.** $-9{,}3$ se entra per prima; $-30{,}0$ dopo il sesso; $-8{,}8$ dopo l'età; $-30{,}0$ per ultima.
@@ -114,7 +114,7 @@ Per la donna di terza classe: $v(\varnothing)=32{,}3$; solo classe $23{,}0$; sol
 **La lettura.** Al sesso toccano $+32{,}8$ punti e all'età $-0{,}6$: la somma, $12{,}6$, porta da $32{,}3$ a $44{,}9$.
 :::
 
-::: esempio Nessuno dei due da solo
+::: esempio Contributi in presenza di interazione
 Un allarme suona solo se c'è fumo **e** calore. Il modello vale $1$ con entrambi, $0$ altrimenti, e di solito mancano tutti e due. Oggi ci sono entrambi: come si divide il merito?
 
 **I valori.** $v(\varnothing)=0$, fumo $0$, calore $0$, insieme $1$.
@@ -163,21 +163,21 @@ Le prime due righe sono esatte. Le ultime stimano la quota della prima, della se
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere il merito per una causa
+::: errore Contributo interpretato come causa
 Un merito di $+32{,}8$ al sesso dice come il modello è passato dalla media alla risposta. Perché le donne si salvarono lo dice la storia: l'ordine di far salire prima donne e bambini, e chi lo fece rispettare.
 :::
 
-::: errore Dimenticare con chi si confronta
+::: errore Popolazione di riferimento trascurata
 I meriti misurano la distanza da una media. Se la media è fatta su tutti i passeggeri il sesso conta molto; se è fatta sulle sole donne il suo merito è zero. Un grafico di meriti senza il gruppo di confronto è incompleto.
 :::
 
-::: errore Credere innocente ciò che ha merito zero
+::: errore Contributo nullo e discriminazione indiretta
 Un modello che ignora l'origine di una persona e usa il quartiere darà merito zero all'origine. Se nel quartiere abita quasi solo un gruppo, la decisione dipende dall'origine lo stesso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due soci [base]
+::: esercizio Valori di Shapley per due soci [base]
 Da soli due artigiani guadagnano $10$ e $20$ al giorno, insieme $50$. Come si divide il guadagno secondo Shapley? Perché dividere in proporzione a ciò che guadagnano da soli dà un risultato diverso?
 >>> soluzione
 **I gradini.** Per il primo $10$ se arriva prima, $50-20=30$ se arriva dopo: media $20$. Per il secondo $20$ e $40$: media $30$.
@@ -185,7 +185,7 @@ Da soli due artigiani guadagnano $10$ e $20$ al giorno, insieme $50$. Come si di
 **In proporzione** sarebbero $16{,}7$ e $33{,}3$. Shapley divide a metà i $20$ in più che nascono solo dallo stare insieme.
 :::
 
-::: esercizio Un modello lineare [base]
+::: esercizio Valori di Shapley di un modello lineare [base]
 $f(x)=2+3x_1-x_2$, con medie $\bar x_1=1$ e $\bar x_2=4$. Per il caso $(3;2)$ trova la risposta media, i due meriti e la risposta. La somma torna?
 >>> soluzione
 **La media.** $2+3-4=1$. **I meriti.** $3(3-1)=6$ e $-1(2-4)=2$.
@@ -193,7 +193,7 @@ $f(x)=2+3x_1-x_2$, con medie $\bar x_1=1$ e $\bar x_2=4$. Per il caso $(3;2)$ tr
 **La risposta.** $2+9-2=9=1+6+2$.
 :::
 
-::: esercizio Quattro sulla stessa strada [medio]
+::: esercizio Ripartizione fra quattro persone [medio]
 Quattro persone, da sole, pagherebbero $4$, $8$, $14$ e $20$. Quanto paga ognuna? Verifica la somma. Che cosa succede se una quinta persona abita accanto alla prima?
 >>> soluzione
 **A tratti.** $\tfrac44=1$; poi $1+\tfrac43\approx 2{,}33$; poi $2{,}33+\tfrac62=5{,}33$; infine $5{,}33+6=11{,}33$. La somma è $20$.
@@ -201,7 +201,7 @@ Quattro persone, da sole, pagherebbero $4$, $8$, $14$ e $20$. Quanto paga ognuna
 **La quinta** divide il primo tratto in cinque: paga $0{,}8$ come la prima, e tutte le altre pagano $0{,}2$ in meno.
 :::
 
-::: esercizio Con chi ti confronti [medio]
+::: esercizio Dipendenza dal riferimento [medio]
 Un modello dà $f=20+50s-20c$, con $s=1$ per una donna e $c=1$ per la terza classe. Fra tutti i passeggeri $\bar s=0{,}2$ e $\bar c=0{,}5$; fra le sole donne $\bar s=1$ e $\bar c=0{,}4$. Trova base e meriti per una donna di terza classe nei due confronti.
 >>> soluzione
 **Con tutti.** Base $20+10-10=20$; sesso $50\cdot0{,}8=40$; classe $-20\cdot0{,}5=-10$. Totale $50$.
@@ -211,7 +211,7 @@ Un modello dà $f=20+50s-20c$, con $s=1$ per una donna e $c=1$ per la terza clas
 **La lettura.** La risposta è la stessa, e la storia raccontata è un'altra: «si è salvata perché donna» oppure «rischiò più delle altre perché in terza classe».
 :::
 
-::: esercizio Quanti ordini bastano [avanzato]
+::: esercizio Stima con ordini casuali [avanzato]
 Con $n=20$ misure quanti insiemi ci sono? Se i gradini di una misura hanno deviazione $10$ punti fra gli ordini, quanti ordini a caso servono per un errore tipico di $0{,}5$ punti? Quante risposte del modello costano, se ogni $v(S)$ richiede $100$ persone di confronto? Come si riduce il numero per le misure che contano poco?
 >>> soluzione
 **Gli insiemi.** $2^{20}=1\,048\,576$.
@@ -223,21 +223,21 @@ Con $n=20$ misure quanti insiemi ci sono? Se i gradini di una misura hanno devia
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa somma a che cosa
+::: domanda Somma dei contributi
 I meriti di tutte le misure per una persona, sommati, danno…
 (x) la differenza fra la sua risposta e la risposta media. | Si parte dalla media e si arriva alla persona.
 ( ) la risposta del modello per quella persona. | Manca il punto di partenza.
 ( ) uno. | Sono punti della risposta, e possono essere negativi.
 :::
 
-::: domanda Merito negativo
+::: domanda Interpretazione di un contributo negativo
 L'età ha merito $-0{,}6$ per la donna di terza classe. Vuol dire che…
 ( ) l'età conta poco per tutti. | Per una bambina della stessa classe il merito è $+16{,}7$.
 ( ) se fosse più giovane si salverebbe di certo. | Il merito parla di questa persona rispetto alla media, e di un effetto minuscolo.
 (x) sapere che è adulta abbassa di pochissimo la stima, in media sugli ordini. | Quasi tutti a bordo erano adulti: la notizia sposta poco.
 :::
 
-::: domanda Perché la media degli ordini
+::: domanda Ragione della media sugli ordini
 Perché non scegliere un ordine solo, per esempio dalla misura più importante alla meno importante?
 ( ) Perché la somma sarebbe sbagliata. | La somma torna in ogni ordine.
 ( ) Perché costa di più. | Costerebbe molto meno.

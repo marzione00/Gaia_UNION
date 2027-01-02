@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The same program, two destinies
+::: problema Extension by types and by operations
 Two teams start from the same drawing program, three shapes and three operations. The first writes one class per shape; the second one file per operation. After a year the first adds shapes in an afternoon, and to add "export to PDF" it had to reopen eighteen classes. The exact opposite happens to the second. Neither has programmed badly. What did they choose, on the first day, without knowing it?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One more operation
+::: previsione Cost of an additional operation
 A program has $4$ types and $3$ operations, with one class per type. One operation is added. How many existing files must be reopened?
 ( ) None, a new file is written.
 ( ) One.
@@ -71,7 +71,7 @@ The useful question is a forecast: **what will arrive more often?** In a game ch
 
 **Effects at the edges.** A program must after all read, write, ask the time. It pays to do so in a thin outer layer, and to have a heart of pure functions: they receive data, they return decisions. The heart is tested with one line, without a screen and without a network.
 
-::: approfondimento A problem with a name
+::: approfondimento Expression problem
 John Reynolds described the two cuts in $1975$, and William Cook compared them again in $1990$. The name used today, "expression problem", comes from a message that Philip Wadler sent in $1998$ to a discussion list: to find a language in which both types and operations can be added, without reopening the existing files and without giving up type checking. Solutions exist. Multimethods choose the cell by looking at the row and the column together; Haskell's type classes and Rust's traits allow a cell to be written in a separate file. They cost some complication, and the count of the table remains useful for deciding when to pay for it. The recipes with a name were collected in a book of $1994$ by four authors, Gamma, Helm, Johnson and Vlissides.
 :::
 
@@ -87,7 +87,7 @@ The minimum is reached when all the operations arrive before the types, the maxi
 
 ## Worked examples {#esempi}
 
-::: esempio A year of novelties
+::: esempio Comparison of two code organisations
 We start from $T=3$ types and $O=4$ operations. In a year there arrive, in order: a type, a type, an operation, a type.
 
 **One class per type.** The two types: nothing to reopen. The operation finds $5$ classes: $5$ files reopened. The last type: nothing. Total $5$.
@@ -138,21 +138,21 @@ Today's version has a thousand and one nodes, and almost all of them are the sam
 
 ## Common mistakes {#errori}
 
-::: errore Looking for the best style in absolute terms
+::: errore Search for an always better style
 The two cuts are symmetric: what one makes easy, the other makes laborious. The right question is about the project, and the forecast can be wrong: in that case it pays to transpose the table early, while it is still small.
 :::
 
-::: errore Using a recipe where a function is enough
+::: errore Superfluous design pattern
 A strategy written with an interface, three classes and a factory in order to pass a sorting criterion is one line: `sorted(names, key=len)`. Many recipes were born in languages in which handing over a function was awkward.
 :::
 
-::: errore Preparing for everything
+::: errore Premature generality
 A program ready to grow in every direction pays the complication at once, and often the novelty that arrives is a different one. One prepares for what has already arrived twice.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting files [base]
+::: esercizio Files modified by an extension [base]
 A program has $6$ types and $2$ operations. How many files are reopened by adding three operations, (a) with one class per type, (b) with one function per operation? And how many cells are written?
 >>> soluzione
 **(a)** Each operation reopens $6$ classes: $18$. **(b)** None: three new files.
@@ -160,7 +160,7 @@ A program has $6$ types and $2$ operations. How many files are reopened by addin
 **The cells.** $3\cdot6=18$ in both cases.
 :::
 
-::: esercizio Choosing the cut [base]
+::: esercizio Choice of the code organisation [base]
 Types or operations? Say what will grow and how you would cut: (a) a music player that opens more and more file formats, and always does the same three things with them; (b) a program that analyses chess games, with six fixed pieces and ever new statistics; (c) a calculator with four arithmetic operations, which one also wants to differentiate, simplify, draw.
 >>> soluzione
 **(a)** The formats grow, and they are the types: one class per format.
@@ -170,7 +170,7 @@ Types or operations? Say what will grow and how you would cut: (a) a music playe
 **(c)** The kinds of node of the expression are few and stable, the things to do with them increase: one function for each. It is the example from which the problem takes its name.
 :::
 
-::: esercizio Moving effects to the edge [medio]
+::: esercizio Separation of computation and effects [medio]
 A function reads the time from the clock, decides between "Good morning" (before $13$), "Good afternoon" (before $18$) and "Good evening", adds the user's name read from a file and prints. Divide it into a pure heart and an edge. How many tests are enough for the heart, and which values is it best to choose?
 >>> soluzione
 **The heart.** `greeting(hour, name)` returns the text: no clock, no file, no screen.
@@ -180,7 +180,7 @@ A function reads the time from the clock, decides between "Good morning" (before
 **The tests.** The boundaries: $12$, $13$, $17$, $18$. Four tests also catch someone who had written `<=` in place of `<`. With the original function, to test $18$ one had to wait until $18$.
 :::
 
-::: esercizio The best order [medio]
+::: esercizio Optimal order of the changes [medio]
 We start from $3$ types and $2$ operations, and $2$ types and $2$ operations must arrive. With one class per type, how many files are reopened in the best and in the worst case? And with one function per operation? Is there an order that is best for both styles?
 >>> soluzione
 **Classes.** Best: the operations first, $2\cdot3=6$. Worst: after the types, $2\cdot5=10$.
@@ -190,7 +190,7 @@ We start from $3$ types and $2$ operations, and $2$ types and $2$ operations mus
 **No.** Classes want the operations first, functions the types first: each style prefers to deal early with what costs it, while the table is small.
 :::
 
-::: esercizio A thousand versions [avanzato]
+::: esercizio Persistent structures and sharing [avanzato]
 An immutable balanced tree contains $n=2^{20}-1$ keys, so it has $20$ levels. $1000$ changes are made, one at a time, and all the versions are to be kept. (a) How many nodes are created at most? (b) How many would be needed by copying everything each time? (c) With an immutable linked list of $n$ elements, how much does it cost to change the first element, and how much the last?
 >>> soluzione
 **(a)** A change remakes at most one node per level, $20$. In all $1000\cdot20=20\,000$, about two per cent of the tree.
@@ -202,21 +202,21 @@ An immutable balanced tree contains $n=2^{20}-1$ keys, so it has $20$ levels. $1
 
 ## Did you get it? {#domande}
 
-::: domanda What changes between the two cuts
+::: domanda Number of modules in the two styles
 A program with $5$ types and $4$ operations is rewritten, moving from classes to functions. What stays the same?
 ( ) The effort needed to add a type. | That is exactly what gets swapped.
 (x) The number of pieces of code to write. | They are the twenty cells of the table.
 ( ) The number of files. | There were $5$, they become $4$.
 :::
 
-::: domanda A pure heart
+::: domanda Pure core and effectful shell
 Why is it worth pushing reads and writes towards the edge of a program?
 ( ) Because reading a file is slow. | The time stays the same, wherever the reading is done.
 (x) So that the decisions can be tested by giving values and looking at the result. | Without a clock, without files, without a network.
 ( ) Because pure functions are forbidden elsewhere. | They can be used anywhere.
 :::
 
-::: domanda A shared node
+::: domanda Safety of node sharing
 Two versions of an immutable tree have almost all their nodes in common. Why is this harmless?
 (x) Because nobody can change a node already built. | The risk of double names comes only from changes.
 ( ) Because the second version is a complete copy. | If it were, the shared nodes would be zero.

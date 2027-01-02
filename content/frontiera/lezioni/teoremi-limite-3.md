@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Trecento prove senza un guasto
+::: problema Collaudi senza guasti
 Un pezzo ha superato trecento collaudi su trecento. Il produttore scrive «probabilità di guasto: zero». Quale affermazione sarebbe corretta? E quanti collaudi servono per dichiarare un guasto su diecimila?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Zero su trecento
+::: previsione Regola del tre
 Trecento collaudi, nessun guasto. Quale probabilità di guasto è ancora compatibile con questo risultato, se si accetta di sbagliare al massimo una volta su venti?
 ( ) Soltanto zero.
 ( ) Fino a $\tfrac1{300}$.
@@ -79,7 +79,7 @@ Per i conteggi c'è un ritocco utile. Una variabile che assume valori interi ha 
 
 Prima di raccogliere i dati conviene quindi fare tre passi. Si stabilisce quale errore è accettabile per la decisione da prendere. Si stima $\sigma$, con una prova ridotta o con il caso peggiore. Si calcola $n$, e ci si chiede se è raggiungibile. Se è troppo grande, è meglio saperlo subito: si può accettare un errore maggiore, ridurre la variabilità delle misure, oppure rinunciare senza sprecare tempo.
 
-::: approfondimento Che cosa vuol dire novantacinque per cento
+::: approfondimento Interpretazione della confidenza
 Un intervallo calcolato, per esempio fra $0{,}49$ e $0{,}55$, contiene il valore vero oppure no. Il $95\%$ descrive il procedimento: applicato a molti campioni, colpisce diciannove volte su venti. Dire «c'è il $95\%$ di probabilità che il valore stia qui» richiede un passo in più, assegnare una probabilità ai valori possibili prima di vedere i dati, come nella stazione sul teorema di Bayes. Con molti dati e nessuna opinione forte di partenza le due letture danno numeri quasi uguali. Con pochi dati possono separarsi molto, e conviene dichiarare quale si sta usando.
 :::
 
@@ -93,7 +93,7 @@ Un intervallo calcolato, per esempio fra $0{,}49$ e $0{,}55$, contiene il valore
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sessanta teste su cento
+::: esempio Correzione di continuità
 Con una moneta equa, quanto è probabile ottenere almeno $60$ teste in $100$ lanci?
 
 **La campana semplice.** Media $50$, deviazione $5$: $z=2$, e $1-\Phi(2)\approx 0{,}0228$.
@@ -103,7 +103,7 @@ Con una moneta equa, quanto è probabile ottenere almeno $60$ teste in $100$ lan
 **Il valore esatto.** $0{,}0284$, sommando la binomiale. Mezzo punto di attenzione ha ridotto l'errore di venti volte.
 :::
 
-::: esempio Due versioni di una pagina
+::: esempio Confronto fra due proporzioni
 La versione A di una pagina è vista da $10\,000$ persone e $300$ comprano; la B da altre $10\,000$ e $340$ comprano. La B è migliore?
 
 **La differenza.** $0{,}034-0{,}030=0{,}004$.
@@ -115,7 +115,7 @@ La versione A di una pagina è vista da $10\,000$ persone e $300$ comprano; la B
 **Quanti servivano.** Per portare quella differenza a $1{,}96$ deviazioni, circa $15\,000$ visite per versione. Questo conto andava fatto prima.
 :::
 
-::: esempio Dodici giorni di traffico
+::: esempio Intervallo per un tempo medio
 In $144$ intervalli il tempo medio di risposta è $20$ ms, con deviazione $6$ ms. Intervallo di confidenza al $95\%$ e al $99\%$?
 
 **La deviazione della media.** $\tfrac6{12}=0{,}5$ ms.
@@ -152,21 +152,21 @@ Con $p=0{,}02$ e cento prove la rete dichiara $95$ e prende $87$: gli eventi att
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere l'intervallo come dispersione dei dati
+::: errore Intervallo confuso con dispersione dei dati
 $20\pm 0{,}98$ ms riguarda la media. I singoli tempi, con deviazione $6$, vanno da circa $8$ a $32$ ms.
 :::
 
-::: errore Fermarsi quando il risultato piace
+::: errore Interruzione anticipata di una prova
 Guardare i dati ogni giorno e chiudere la prova appena la differenza supera due deviazioni porta a scoperte false molto più spesso del $5\%$. Il numero di osservazioni si fissa prima, oppure si usano metodi pensati per i controlli ripetuti.
 :::
 
-::: errore Usare la campana con due o tre eventi
+::: errore Approssimazione normale con pochi eventi
 Se gli eventi osservati sono pochi si usano la binomiale o Poisson direttamente. Il calcolatore somma cento termini in un istante.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Millecinquecento voli [base]
+::: esercizio Limite superiore per un rischio [base]
 Un drone ha completato $1500$ voli senza incidenti. Quale probabilità di incidente per volo si può escludere, con fiducia del $95\%$?
 >>> soluzione
 **La regola.** $\tfrac3{1500}=0{,}002$.
@@ -174,7 +174,7 @@ Un drone ha completato $1500$ voli senza incidenti. Quale probabilità di incide
 **La lettura.** Si escludono probabilità superiori a due su mille. Un uso quotidiano richiede molto di più.
 :::
 
-::: esercizio Il diametro medio [base]
+::: esercizio Numerosità per una media [base]
 La deviazione di un processo è $0{,}08$ mm. Quanti pezzi misurare per stimare il diametro medio entro $0{,}01$ mm al $95\%$? E al $99\%$?
 >>> soluzione
 **Al 95%.** $\left(\tfrac{1{,}96\cdot 0{,}08}{0{,}01}\right)^2=15{,}68^2\approx 246$.
@@ -182,7 +182,7 @@ La deviazione di un processo è $0{,}08$ mm. Quanti pezzi misurare per stimare i
 **Al 99%.** $\left(2{,}58\cdot 8\right)^2\approx 426$.
 :::
 
-::: esercizio Fra quarantacinque e cinquantacinque [medio]
+::: esercizio Binomiale approssimata con e senza correzione [medio]
 Con la campana, con e senza correzione, calcola la probabilità di ottenere fra $45$ e $55$ teste, estremi compresi, in $100$ lanci. Il valore esatto è $0{,}7287$.
 >>> soluzione
 **Senza.** $z=\pm1$: $0{,}683$.
@@ -192,7 +192,7 @@ Con la campana, con e senza correzione, calcola la probabilità di ottenere fra 
 **La ragione.** Le due mezze barre agli estremi valgono quasi cinque centesimi.
 :::
 
-::: esercizio Prima o dopo [medio]
+::: esercizio Numerosità per il confronto di due cure [medio]
 Si vuole scoprire se un farmaco alza la guarigione dal $50\%$ al $60\%$. Con due gruppi di $n$ persone, quale $n$ rende la differenza pari a $2{,}8$ deviazioni standard, valore usato in genere per avere l'$80\%$ di probabilità di accorgersene?
 >>> soluzione
 **La varianza della differenza.** $\tfrac{0{,}25+0{,}24}n=\tfrac{0{,}49}n$.
@@ -202,7 +202,7 @@ Si vuole scoprire se un farmaco alza la guarigione dal $50\%$ al $60\%$. Con due
 **Il numero.** $n\approx 385$ per gruppo. Per una differenza di cinque punti ne servirebbero circa quattro volte tanti.
 :::
 
-::: esercizio Mille domande insieme [avanzato]
+::: esercizio Confidenza simultanea [avanzato]
 Si stimano mille proporzioni sugli stessi $n$ dati, e si vuole che tutte abbiano errore minore di $0{,}05$ con probabilità almeno $95\%$. Con Hoeffding quanto deve valere $n$? E per una sola proporzione?
 >>> soluzione
 **Una sola.** $2e^{-2n\cdot 0{,}0025}\le 0{,}05$: $n\ge\tfrac{\ln 40}{0{,}005}\approx 738$.
@@ -214,21 +214,21 @@ Si stimano mille proporzioni sugli stessi $n$ dati, e si vuole che tutte abbiano
 
 ## Hai capito? {#domande}
 
-::: domanda Più sicuri, stessi dati
+::: domanda Ampiezza e livello di confidenza
 Con gli stessi dati si passa dal $95\%$ al $99\%$. L'intervallo:
 (x) Si allarga. | $z$ passa da $1{,}96$ a $2{,}58$: la sicurezza si paga in precisione.
 ( ) Si restringe. | Una rete più stretta mancherebbe più spesso il bersaglio.
 ( ) Resta uguale. | Resta uguale il centro.
 :::
 
-::: domanda Il significato della rete
+::: domanda Lettura corretta di un intervallo
 Un intervallo al $95\%$ è $[0{,}49;\,0{,}55]$. Quale lettura è corretta?
 ( ) Il $95\%$ dei dati sta fra $0{,}49$ e $0{,}55$. | L'intervallo riguarda la media; i dati sono molto più dispersi.
 ( ) Il prossimo campione darà una media in quell'intervallo nel $95\%$ dei casi. | Anche il prossimo campione oscilla, attorno al valore vero e lontano da questo centro.
 (x) Il procedimento usato contiene il valore vero in circa $95$ campioni su $100$. | La percentuale descrive l'affidabilità del metodo.
 :::
 
-::: domanda Pochi eventi
+::: domanda Scelta della legge per eventi rari
 Su $50\,000$ persone si osservano $4$ casi di una malattia. Perché la formula con la campana è inaffidabile?
 ( ) Il campione è troppo piccolo. | Il campione è enorme; sono pochi gli eventi.
 (x) Gli eventi sono troppo pochi. | Con quattro casi la distribuzione è asimmetrica: conviene Poisson.

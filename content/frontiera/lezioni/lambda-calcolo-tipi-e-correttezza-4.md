@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un miliardo di prove, e nessuna certezza
+::: problema Limiti del collaudo esaustivo
 Una funzione riceve due numeri interi da $64$ bit. Le coppie possibili sono $2^{128}$, più di trecento miliardi di miliardi di miliardi di miliardi. Provandone un miliardo al secondo dall'inizio dell'universo, se ne sarebbe vista una parte trascurabile. Le prove possono **mostrare** un errore. Per sapere che manca serve un ragionamento che valga per tutte le coppie insieme. Si può far fare quel ragionamento a una macchina?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due righe, al contrario
+::: previsione Calcolo a ritroso di una condizione
 Il programma è `x = x + 1` e poi `y = 2 * x`. Alla fine si vuole $y>6$, con numeri interi. Qual è la condizione più debole su $x$ all'inizio che lo garantisce?
 ( ) $x>3$
 (x) $x>2$
@@ -77,7 +77,7 @@ $$\parte{f}{y>6}\;\;\longrightarrow\;\;\parte{m}{2x>6}\;\;\longrightarrow\;\;\pa
 
 Un verificatore moderno li passa a un programma per [SAT](unit:p-np-e-np-completezza-4) che conosce anche l'aritmetica: cerca un controesempio, e se dimostra che manca, l'obbligo è soddisfatto.
 
-::: approfondimento Il compilatore dimostrato
+::: approfondimento CompCert
 Xavier Leroy e i suoi colleghi hanno scritto CompCert, un compilatore per il linguaggio C accompagnato da una dimostrazione, controllata da una macchina, che il programma tradotto si comporta come l'originale. Nel $2011$ un gruppo dell'università dello Utah costruì un generatore di programmi C a caso, Csmith, e con quello mise alla prova i compilatori più usati per tre anni. Trovò oltre $325$ errori fino ad allora ignoti. Anche in CompCert ne trovò alcuni, e stavano tutti nelle parti **senza dimostrazione**: nelle parti dimostrate, nessuno. È forse la prova sperimentale più convincente a favore delle prove.
 :::
 
@@ -91,7 +91,7 @@ Xavier Leroy e i suoi colleghi hanno scritto CompCert, un compilatore per il lin
 
 ## Esempi svolti {#esempi}
 
-::: esempio Scambiare senza un posto in più
+::: esempio Scambio senza variabile ausiliaria
 **Il programma.** `a = a + b`, `b = a - b`, `a = a - b`. Alla fine si vuole $a=y$ e $b=x$.
 
 **Terza riga.** $a-b=y$ e $b=x$.
@@ -101,7 +101,7 @@ Xavier Leroy e i suoi colleghi hanno scritto CompCert, un compilatore per il lin
 **Prima riga.** Con $a+b$ al posto di $a$: $b=y$ e $a+b-b=x$, cioè $a=x$. È proprio lo stato di partenza: lo scambio è dimostrato per **tutti** gli interi, in tre sostituzioni.
 :::
 
-::: esempio La parte che mancava
+::: esempio Invariante rafforzato
 **Il programma.** `s = 0`, `i = 0`, e finché `i < n`: `i = i + 1`, `s = s + i`. Si vuole $2s=n(n+1)$, partendo da $n\ge0$.
 
 **Il primo tentativo.** Con $I$: $2s=i(i+1)$ un giro la conserva. All'uscita però si sa soltanto $i\ge n$, e serve $i=n$. Un controesempio: $n=0$, $i=1$, $s=1$.
@@ -168,21 +168,21 @@ massimo: nessun controesempio
 
 ## Gli errori tipici {#errori}
 
-::: errore Sostituire in avanti
+::: errore Sostituzione nel verso sbagliato
 Per `x = x + 1` e fine $x>3$ la condizione iniziale è $x+1>3$. Chi ragiona in avanti scrive spesso $x>4$, che è troppo, oppure lascia $x>3$. All'indietro la regola è una sostituzione, senza casi speciali.
 :::
 
-::: errore Dimostrare la cosa sbagliata
+::: errore Specifica incompleta
 «Il risultato è una lista ordinata» è soddisfatto da un programma che restituisce sempre la lista vuota. Una dimostrazione garantisce che il programma rispetta il **contratto**; che il contratto dica ciò che si voleva resta da leggere con cura.
 :::
 
-::: errore Prendere un invariante che si rompe per un programma sbagliato
+::: errore Obbligo fallito letto come errore del programma
 Un obbligo fallito dice che la proprietà scelta è troppo debole, oppure troppo forte. Il controesempio indica che cosa aggiungere, e a volte mostra uno stato in cui il programma non può trovarsi mai.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una riga alla volta [base]
+::: esercizio Condizione più debole di un assegnamento [base]
 Calcola la condizione più debole: (a) `x = x - 4`, fine $x\ge0$; (b) `y = x * x`, fine $y=9$, con interi; (c) `t = a`, `a = b`, `b = t`, fine $a=3$ e $b=7$.
 >>> soluzione
 **(a)** $x-4\ge0$, cioè $x\ge4$.
@@ -192,7 +192,7 @@ Calcola la condizione più debole: (a) `x = x - 4`, fine $x\ge0$; (b) `y = x * x
 **(c)** Terza riga: $a=3$, $t=7$. Seconda: $b=3$, $t=7$. Prima: $b=3$, $a=7$.
 :::
 
-::: esercizio Una scelta [base]
+::: esercizio Condizione più debole di una scelta [base]
 `if x < 0: y = -x` altrimenti `y = x`. Calcola la condizione più debole per $y\ge0$ e per $y=5$.
 >>> soluzione
 **Per $y\ge0$.** $(x<0\land-x\ge0)\lor(x\ge0\land x\ge0)$: $x<0$ oppure $x\ge0$, sempre vero. Il programma garantisce $y\ge0$ senza condizioni.
@@ -200,7 +200,7 @@ Calcola la condizione più debole: (a) `x = x - 4`, fine $x\ge0$; (b) `y = x * x
 **Per $y=5$.** $(x<0\land-x=5)\lor(x\ge0\land x=5)$: $x=-5$ oppure $x=5$.
 :::
 
-::: esercizio I tre obblighi della divisione [medio]
+::: esercizio Obblighi di prova della divisione intera [medio]
 Per `q = 0`, `r = x`, `while r >= y: r = r - y; q = q + 1` prendi $I$: $x=qy+r$ e $r\ge0$. Scrivi e controlla i tre obblighi, con $x\ge0$ e $y>0$ all'inizio e fine $x=qy+r$, $0\le r<y$.
 >>> soluzione
 **All'inizio.** $x=0\cdot y+x$ e $x\ge0$: vero per ipotesi.
@@ -210,7 +210,7 @@ Per `q = 0`, `r = x`, `while r >= y: r = r - y; q = q + 1` prendi $I$: $x=qy+r$ 
 **All'uscita.** $I$ e $r<y$ sono insieme la fine richiesta. Dove serve $y>0$? Per terminare: è ciò che fa calare $r$.
 :::
 
-::: esercizio Trovare la parte che manca [medio]
+::: esercizio Invariante del calcolo di una potenza [medio]
 `p = 1`, `k = 0`, `while k < n: p = 2 * p; k = k + 1`. Si vuole $p=2^n$, con $n\ge0$. Quale invariante serve? Che cosa succede se si dimentica una sua parte?
 >>> soluzione
 **L'invariante.** $p=2^k$ e $k\le n$.
@@ -220,7 +220,7 @@ Per `q = 0`, `r = x`, `while r >= y: r = r - y; q = q + 1` prendi $I$: $x=qy+r$ 
 **Senza $k\le n$.** L'uscita fallisce, per esempio con $k=1$, $p=2$, $n=0$. **Senza $p=2^k$** resta soltanto $k=n$, che su $p$ tace.
 :::
 
-::: esercizio Perché per i cicli serve un aiuto [avanzato]
+::: esercizio Indecidibilità della condizione per i cicli [avanzato]
 Supponi che un algoritmo calcoli, per ogni programma $S$ con cicli, se $\{\text{vero}\}\;S\;\{\text{falso}\}$ è un contratto rispettato. Dimostra che deciderebbe l'arresto. Che cosa ne segue per gli invarianti?
 >>> soluzione
 **Che cosa dice il contratto.** «Se $S$ termina, alla fine vale falso». Falso non vale mai, quindi il contratto è rispettato esattamente quando $S$ **non termina**, da qualunque stato si parta.
@@ -232,21 +232,21 @@ Supponi che un algoritmo calcoli, per ogni programma $S$ con cicli, se $\{\text{
 
 ## Hai capito? {#domande}
 
-::: domanda Risalire una riga
+::: domanda Condizione prima di un'istruzione
 Dopo `x = 3 * x` si vuole $x+y=10$. Che cosa deve valere prima?
 ( ) $x+3y=10$ | Si sostituisce soltanto la variabile assegnata, che è $x$.
 (x) $3x+y=10$ | Al posto di $x$ si mette ciò che le viene assegnato.
 ( ) $x+y=30$ | La sostituzione riguarda la $x$, e il resto della frase rimane.
 :::
 
-::: domanda Che cosa resta alla fine
+::: domanda Implicazione finale della verifica
 Dopo aver risalito tutto il programma, che cosa bisogna ancora fare?
 (x) Dimostrare qualche implicazione fra formule, senza più programmi. | È il compito di un risolutore, o di un po' di algebra.
 ( ) Riscrivere il programma in lambda calcolo. | Il calcolo lavora sulle formule, e il programma resta com'è.
 ( ) Eseguire il programma su molti casi. | Le prove aiutano a trovare errori, e la dimostrazione ne fa a meno.
 :::
 
-::: domanda I limiti di una dimostrazione
+::: domanda Limiti di una verifica formale
 Un programma è stato dimostrato corretto. Che cosa può ancora andare storto?
 ( ) Niente: una dimostrazione è definitiva. | È definitiva rispetto al contratto scritto.
 (x) Il contratto può descrivere qualcosa di diverso da ciò che serviva. | Leggere il contratto resta un lavoro umano.

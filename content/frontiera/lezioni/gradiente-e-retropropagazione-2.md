@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un milione di manopole
+::: problema Derivate rispetto a un milione di pesi
 Una rete ha un milione di pesi e risponde male. Per sapere come cambiare un peso si può spostarlo di pochissimo, rifare tutto il conto e guardare se l'errore scende. Con un milione di pesi sono un milione di conti completi, per **un solo** passo di discesa. Si può fare di meglio?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Chi ha più colpa
+::: previsione Confronto fra le derivate di due pesi
 Un neurone logistico riceve $x_1=2$ e $x_2=1$, con pesi $w_1=1$, $w_2=-1$ e soglia $0$. La risposta giusta era $0$, e l'errore è il quadrato dello scarto. Quale derivata è più grande in valore assoluto?
 (x) Quella rispetto a $w_1$.
 ( ) Quella rispetto a $w_2$.
@@ -87,7 +87,7 @@ $$\parte{s}{\frac{\partial L}{\partial w}=0{,}8+(-0{,}3)=0{,}5}$$
 
 **Si può andare anche nell'altro verso.** Spingendo in avanti la derivata rispetto a **un** ingresso si ottiene la sua influenza su tutte le uscite. Conviene quando gli ingressi sono pochi e le uscite molte. Per una rete vale il contrario: milioni di ingressi, i pesi, e una perdita sola.
 
-::: approfondimento Un'idea trovata più volte
+::: approfondimento Storia della retropropagazione
 L'accumulo all'indietro compare nella tesi di Seppo Linnainmaa, a Helsinki nel $1970$, come metodo per seguire gli errori di arrotondamento. Paul Werbos ne propose l'uso per modelli simili alle reti nella sua tesi del $1974$. Il lavoro che lo rese popolare è del $1986$, di David Rumelhart, Geoffrey Hinton e Ronald Williams: mostrava che i neuroni nascosti, addestrati così, inventano da soli rappresentazioni utili. Oggi nessuno scrive queste derivate a mano: programmi come PyTorch e JAX registrano il conto mentre avviene e lo ripercorrono al contrario.
 :::
 
@@ -111,7 +111,7 @@ $$\frac{dL}{dz}=\Big(-\frac yp+\frac{1-y}{1-p}\Big)p(1-p)=-y(1-p)+(1-y)p=p-y.\qq
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un neurone, tutto il giro
+::: esempio Retropropagazione in un neurone logistico
 Con i numeri dell'esperimento, $L=(\sigma(w_1x_1+w_2x_2+b)-y)^2$: calcola le derivate rispetto ai pesi.
 
 **Avanti.** $z=2-1+0=1$, $a=\sigma(1)=0{,}7311$, $L=0{,}7311^2\approx 0{,}534$.
@@ -123,7 +123,7 @@ Con i numeri dell'esperimento, $L=(\sigma(w_1x_1+w_2x_2+b)-y)^2$: calcola le der
 **La lettura.** Tutte positive: per avvicinare la risposta a $0$ i tre numeri devono scendere, $w_1$ più degli altri.
 :::
 
-::: esempio Due strati in fila
+::: esempio Retropropagazione in due strati
 $L=(v\tanh(wx)-y)^2$ con $x=1$, $w=1{,}5$, $v=2$, $y=1$. Trova le derivate rispetto a $v$ e a $w$.
 
 **Avanti.** $a=\tanh1{,}5=0{,}9051$, risposta $1{,}8103$, scarto $0{,}8103$.
@@ -133,7 +133,7 @@ $L=(v\tanh(wx)-y)^2$ con $x=1$, $w=1{,}5$, $v=2$, $y=1$. Trova le derivate rispe
 **La lettura.** Il fattore $1-a^2$ è piccolo, perché la $\tanh$ è già quasi piatta: il primo strato riceve un segnale ridotto. Con molti strati questi fattori si accumulano.
 :::
 
-::: esempio Un peso, due usi
+::: esempio Peso condiviso fra due rami
 $L=(\tanh(wx_1)+wx_2)^2$ con $w=0{,}5$, $x_1=2$, $x_2=-1$. Quanto vale $\tfrac{dL}{dw}$?
 
 **Avanti.** $\tanh1=0{,}7616$, somma $0{,}2616$, quindi $\tfrac{\partial L}{\partial s}=0{,}5232$.
@@ -195,21 +195,21 @@ La prima riga è il risultato del motore, le altre le differenze finite con spos
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare di sommare
+::: errore Somma dei contributi omessa
 Se un valore entra in due operazioni, la sua derivata è la somma dei due contributi. Un programma che scrive il secondo sopra il primo funziona su tutte le reti senza valori condivisi, e sbaglia in silenzio sulle altre.
 :::
 
-::: errore Confondere retropropagazione e addestramento
+::: errore Calcolo del gradiente e aggiornamento dei pesi
 La retropropagazione calcola il gradiente, e basta. Che cosa farne lo decide il metodo di discesa: quanto lungo il passo, con quale memoria, su quanti esempi.
 :::
 
-::: errore Partire con tutti i pesi uguali
+::: errore Inizializzazione con pesi uguali
 Se i neuroni di uno strato hanno gli stessi pesi, ricevono lo stesso errore e cambiano nello stesso modo: restano copie per sempre. Si comincia con pesi scelti a caso, piccoli e diversi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Indietro di un passo [base]
+::: esercizio Derivate di un neurone a rampa [base]
 Un neurone calcola $a=\max(0,wx+b)$ con $w=3$, $x=2$, $b=-1$. Dal seguito della rete arriva $\tfrac{\partial L}{\partial a}=-0{,}5$. Trova le derivate rispetto a $w$, $b$ e $x$. Che cosa cambia se $b=-7$?
 >>> soluzione
 **Avanti.** $z=5>0$: la rampa ha pendenza $1$ e $\delta=-0{,}5$.
@@ -219,7 +219,7 @@ Un neurone calcola $a=\max(0,wx+b)$ con $w=3$, $x=2$, $b=-1$. Dal seguito della 
 **Con $b=-7$** si ha $z=-1$: la pendenza è zero e tutte le derivate si annullano. Per questo esempio il neurone smette di imparare.
 :::
 
-::: esercizio Le misure che devono tornare [base]
+::: esercizio Dimensioni delle matrici nel ritorno [base]
 Uno strato passa da $50$ a $30$ neuroni. Che misure hanno $W$, $\delta$, $a^{(k-1)}$ e il gradiente rispetto a $W$? Controlla che la formula le rispetti.
 >>> soluzione
 **Le misure.** $W$: $30\times50$. $\delta$: $30$ righe. $a^{(k-1)}$: $50$ righe.
@@ -227,7 +227,7 @@ Uno strato passa da $50$ a $30$ neuroni. Che misure hanno $W$, $\delta$, $a^{(k-
 **Il gradiente** $\delta\,(a^{(k-1)})^{\mathsf T}$ è $30\times1$ per $1\times50$, cioè $30\times50$: come $W$. All'indietro $W^{\mathsf T}\delta$ dà $50$ numeri, uno per neurone dello strato prima.
 :::
 
-::: esercizio Quanto si risparmia [medio]
+::: esercizio Costo rispetto alle differenze finite [medio]
 Una rete densa ha strati di $100$, $100$, $100$ e $1$ neuroni. Conta le moltiplicazioni di una passata in avanti. Quante ne servono per tutte le derivate con le differenze finite, spostando un peso alla volta? E con la retropropagazione, contando per ogni peso un prodotto per l'errore che torna e uno per la derivata?
 >>> soluzione
 **Avanti.** Una per peso: $100\cdot100+100\cdot100+100=20\,100$.
@@ -237,7 +237,7 @@ Una rete densa ha strati di $100$, $100$, $100$ e $1$ neuroni. Conta le moltipli
 **All'indietro.** Due per peso, più l'andata: $3\cdot20\,100\approx 6\cdot10^4$. Il rapporto è circa $6700$, e cresce con la rete.
 :::
 
-::: esercizio Rispetto agli ingressi [medio]
+::: esercizio Derivate rispetto agli ingressi [medio]
 La retropropagazione dà gratis anche $\tfrac{\partial L}{\partial x}$. Scrivi la formula, e proponi due usi di questo gradiente che lasciano i pesi come sono.
 >>> soluzione
 **La formula.** $\tfrac{\partial L}{\partial x}=\big(W^{(1)}\big)^{\mathsf T}\delta^{(1)}$.
@@ -247,7 +247,7 @@ La retropropagazione dà gratis anche $\tfrac{\partial L}{\partial x}$. Scrivi l
 **Ingannare.** Spostando l'ingresso nel verso del gradiente la perdita cresce: è il modo più semplice di costruire un esempio che la rete sbaglia.
 :::
 
-::: esercizio La memoria del ritorno [avanzato]
+::: esercizio Memoria richiesta dal ritorno [avanzato]
 Al ritorno servono i valori dell'andata, uno strato dopo l'altro. Con $n$ strati di fila si possono conservare solo alcuni strati e ricalcolare gli altri. Mostra che conservandone uno ogni $\sqrt n$ la memoria scende a circa $2\sqrt n$ strati, e che il lavoro in avanti al massimo raddoppia.
 >>> soluzione
 **La memoria fissa.** I valori conservati sono $\tfrac{n}{\sqrt n}=\sqrt n$ strati.
@@ -259,21 +259,21 @@ Al ritorno servono i valori dell'andata, uno strato dopo l'altro. Con $n$ strati
 
 ## Hai capito? {#domande}
 
-::: domanda Due strade verso la perdita
+::: domanda Somma di due contributi
 Un valore entra in due neuroni. Dal primo torna una derivata $0{,}6$, dal secondo $-0{,}6$. Che cosa si può dire?
 ( ) Il conto è sbagliato, perché una derivata ha un segno solo. | La derivata totale ha un segno, i contributi delle strade possono averne due diversi.
 (x) Uno spostamento piccolo di quel valore lascia la perdita quasi uguale. | I due contributi si sommano e danno zero.
 ( ) Conta il primo che arriva. | L'ordine è indifferente: si sommano tutti.
 :::
 
-::: domanda Perché all'indietro
+::: domanda Vantaggio dell'accumulo all'indietro
 Una rete ha dieci milioni di pesi e una perdita sola. Perché le derivate si calcolano partendo dalla fine?
 ( ) Perché in avanti la regola della catena non vale. | Vale in entrambi i versi; in avanti servirebbe una passata per peso.
 ( ) Perché i pesi degli ultimi strati contano di più. | Il verso dipende da quante sono le uscite e gli ingressi, i pesi si trattano tutti allo stesso modo.
 (x) Perché una sola passata le dà tutte. | Con una uscita sola si raccoglie in ogni nodo la somma delle strade che vanno a finire lì.
 :::
 
-::: domanda Un gradiente nullo
+::: domanda Significato di un gradiente nullo
 Per un certo esempio la derivata rispetto a tutti i pesi di un neurone a rampa è zero. Qual è la spiegazione più semplice?
 (x) Per quell'esempio la sua somma è negativa. | La rampa è piatta sotto lo zero, e la sua pendenza nulla cancella tutto ciò che torna.
 ( ) Il neurone ha già i pesi migliori. | Può essere, e un solo esempio dice troppo poco per saperlo.

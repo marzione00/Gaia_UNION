@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre domande in una centrale
+::: problema Domande diverse sullo stesso processo
 In una centrale operativa arrivano in media tre chiamate al minuto. Di venti sensori ciascuno può guastarsi in un giorno con probabilità $0{,}05$. Un modem riprova la connessione finché riesce, una volta su cinque. Quante chiamate avrà il prossimo minuto? Quanti sensori si guasteranno oggi? Quanti tentativi serviranno?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre chiamate al minuto
+::: previsione Probabilità di un minuto senza chiamate
 Con una media di tre chiamate al minuto, quanto è probabile che nel prossimo minuto ne arrivino esattamente tre?
 ( ) Quasi certo.
 ( ) Circa $50\%$.
@@ -77,7 +77,7 @@ $$P(X=2)=\parte{c}{\binom52}\,\parte{s}{p^2}\,\parte{f}{(1-p)^3}$$
 [f] $(1-p)^3$ : tre insuccessi; ogni sequenza con due successi ha questo stesso peso
 :::
 
-::: approfondimento Calci di cavallo
+::: approfondimento Dati di Bortkiewicz
 Nel 1898 Ladislaus von Bortkiewicz contò i soldati prussiani uccisi dal calcio di un cavallo, corpo d'armata per corpo d'armata e anno per anno. In duecento osservazioni i morti furono $122$, in media $0{,}61$. La legge di Poisson con questa media prevede circa $109$ osservazioni senza morti, $66$ con uno, $20$ con due, $4$ con tre; i registri ne riportavano $109$, $65$, $22$ e $3$, più una con quattro. Nessuna causa speciale spiegava gli anni peggiori: molte occasioni, un rischio minimo in ciascuna, e il caso produce da solo gli addensamenti. Lo stesso confronto si usa oggi per capire se un gruppo di malattie o di guasti richiede davvero una spiegazione.
 :::
 
@@ -95,7 +95,7 @@ Nel 1898 Ladislaus von Bortkiewicz contò i soldati prussiani uccisi dal calcio 
 
 ## Esempi svolti {#esempi}
 
-::: esempio I venti sensori
+::: esempio Legge binomiale per venti sensori
 Venti sensori indipendenti, ciascuno guasto con probabilità $0{,}05$. Quanto è probabile che se ne guasti al massimo uno?
 
 **La legge.** Binomiale con $n=20$, $p=0{,}05$; la media è $1$.
@@ -105,7 +105,7 @@ Venti sensori indipendenti, ciascuno guasto con probabilità $0{,}05$. Quanto è
 **Con Poisson.** $e^{-1}(1+1)\approx 0{,}736$: con eventi rari le due leggi danno quasi la stessa risposta.
 :::
 
-::: esempio Il modem ostinato
+::: esempio Legge geometrica per i tentativi
 Ogni tentativo riesce con probabilità $0{,}2$. Quanti ne servono in media, e quanto è probabile che cinque non bastino?
 
 **La media.** $\tfrac1{0{,}2}=5$.
@@ -115,7 +115,7 @@ Ogni tentativo riesce con probabilità $0{,}2$. Quanti ne servono in media, e qu
 **La dispersione.** $\sigma=\sqrt{\tfrac{0{,}8}{0{,}04}}=\sqrt{20}\approx 4{,}5$, quasi quanto la media: attese molto lunghe sono normali.
 :::
 
-::: esempio Dieci dadi
+::: esempio Media e deviazione di una somma di dadi
 Si sommano i punteggi di dieci dadi. Media e deviazione standard del totale?
 
 **Un dado.** Media $3{,}5$; varianza $\tfrac{91}{6}-3{,}5^2=\tfrac{35}{12}\approx 2{,}92$.
@@ -125,7 +125,7 @@ Si sommano i punteggi di dieci dadi. Media e deviazione standard del totale?
 **Il confronto.** Lanciando un solo dado e moltiplicando per dieci la media è ancora $35$, e la deviazione è $10\cdot 1{,}71=17{,}1$: manca la compensazione.
 :::
 
-::: esempio Dal minuto all'ora
+::: esempio Cambio di scala nella legge di Poisson
 Le chiamate sono in media tre al minuto. Quanto è probabile che mezzo minuto passi in silenzio? Quante chiamate arrivano in un'ora, e con quale incertezza?
 
 **Mezzo minuto.** La media è proporzionale al tempo: $\lambda=1{,}5$, e $P(0)=e^{-1{,}5}\approx 0{,}223$. Capita più di una volta su cinque.
@@ -139,21 +139,21 @@ Le chiamate sono in media tre al minuto. Quanto è probabile che mezzo minuto pa
 
 ## Gli errori tipici {#errori}
 
-::: errore Sommare le deviazioni standard
+::: errore Somma delle deviazioni standard
 Con variabili indipendenti si sommano le varianze. Due errori di $3$ e di $4$ danno un errore di $5$, come i cateti e l'ipotenusa.
 :::
 
-::: errore Usare la binomiale quando le prove si influenzano
+::: errore Legge binomiale per prove dipendenti
 Estraendo cinque carte dallo stesso mazzo la probabilità cambia a ogni estrazione. La binomiale vale se si rimette la carta o se il mazzo è molto più grande del numero di estrazioni.
 :::
 
-::: errore Credere che un arrivo mancato renda più probabile il prossimo
+::: errore Memoria attribuita alla legge geometrica
 La geometrica è priva di memoria: dopo dieci insuccessi l'attesa media residua è ancora $\tfrac1p$. Il passato conta soltanto se fa cambiare idea su $p$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riscalare [base]
+::: esercizio Trasformazione lineare di media e deviazione [base]
 Una temperatura in gradi Celsius ha media $20$ e deviazione standard $5$. Quanto valgono media e deviazione in gradi Fahrenheit, $F=1{,}8\,C+32$?
 >>> soluzione
 **La media.** $36+32=68$.
@@ -161,7 +161,7 @@ Una temperatura in gradi Celsius ha media $20$ e deviazione standard $5$. Quanto
 **La deviazione.** $1{,}8\cdot 5=9$: il termine $32$ sposta tutto insieme e lascia uguali gli scarti.
 :::
 
-::: esercizio Errori di stampa [base]
+::: esercizio Errori di stampa e legge di Poisson [base]
 Un libro ha in media due errori per pagina, distribuiti secondo Poisson. Quanto è probabile una pagina senza errori? E una con almeno quattro?
 >>> soluzione
 **Nessuno.** $e^{-2}\approx 0{,}135$.
@@ -169,7 +169,7 @@ Un libro ha in media due errori per pagina, distribuiti secondo Poisson. Quanto 
 **Almeno quattro.** $1-e^{-2}\left(1+2+2+\tfrac43\right)=1-0{,}1353\cdot 6{,}333\approx 0{,}143$.
 :::
 
-::: esercizio Senza memoria [medio]
+::: esercizio Assenza di memoria della legge geometrica [medio]
 Dimostra che per la geometrica $P(X>m+n\mid X>m)=P(X>n)$.
 >>> soluzione
 **La coda.** $X>n$ significa $n$ insuccessi iniziali: $P(X>n)=(1-p)^n$.
@@ -177,7 +177,7 @@ Dimostra che per la geometrica $P(X>m+n\mid X>m)=P(X>n)$.
 **Il quoziente.** $\dfrac{P(X>m+n)}{P(X>m)}=\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n$.
 :::
 
-::: esercizio Il quiz a caso [medio]
+::: esercizio Risposte casuali a un questionario [medio]
 Un quiz ha dieci domande con quattro alternative. Rispondendo a caso, quanto è probabile indovinarne almeno cinque? Quante se ne indovinano in media?
 >>> soluzione
 **La legge.** Binomiale con $n=10$ e $p=\tfrac14$: in media $2{,}5$.
@@ -187,7 +187,7 @@ Un quiz ha dieci domande con quattro alternative. Rispondendo a caso, quanto è 
 **La risposta.** Circa $0{,}078$: succede a otto persone su cento.
 :::
 
-::: esercizio Somme di Poisson [avanzato]
+::: esercizio Somma di variabili di Poisson [avanzato]
 $X$ e $Y$ sono indipendenti, di Poisson con medie $\lambda$ e $\mu$. Dimostra che $X+Y$ è di Poisson con media $\lambda+\mu$.
 >>> soluzione
 **I casi.** $P(X+Y=n)=\sum_{k=0}^{n}P(X=k)\,P(Y=n-k)=e^{-\lambda-\mu}\sum_{k=0}^{n}\dfrac{\lambda^k\mu^{n-k}}{k!\,(n-k)!}$.
@@ -199,21 +199,21 @@ $X$ e $Y$ sono indipendenti, di Poisson con medie $\lambda$ e $\mu$. Dimostra ch
 
 ## Hai capito? {#domande}
 
-::: domanda Quale legge
+::: domanda Scelta della legge
 Si controllano le lampadine una dopo l'altra finché se ne trova una difettosa. Quante se ne controllano?
 ( ) Binomiale. | La binomiale conta i successi in un numero di prove fissato prima.
 (x) Geometrica. | È il numero di prove fino al primo evento.
 ( ) Poisson. | Poisson conta gli eventi in un intervallo, senza un numero massimo.
 :::
 
-::: domanda Varianza della somma
+::: domanda Deviazione di una somma indipendente
 $X$ e $Y$ sono indipendenti, entrambe con deviazione standard $2$. La deviazione di $X-Y$ è:
 ( ) $0$. | Le medie si sottraggono; gli errori delle due variabili restano entrambi.
 ( ) $4$. | È la somma delle deviazioni; vanno sommate le varianze.
 (x) $2\sqrt2$. | $\operatorname{Var}(X-Y)=4+(-1)^2\cdot 4=8$.
 :::
 
-::: domanda Media e varianza uguali
+::: domanda Varianza maggiore della media
 In cento minuti le chiamate hanno media $4$ e varianza $12$. Che cosa suggerisce il confronto con Poisson?
 (x) Gli arrivi sono a gruppi, oppure la media cambia da un minuto all'altro. | In una legge di Poisson la varianza è uguale alla media; qui è tripla.
 ( ) Gli arrivi sono troppo regolari. | Una regolarità eccessiva darebbe una varianza più piccola della media.

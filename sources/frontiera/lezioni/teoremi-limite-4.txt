@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Misurare un lago con i sassi ¦ Measuring a lake with stones
+::: problema Stima di un'area con punti casuali ¦ Estimate of an area with random points
 Un lago dalla forma irregolare sta dentro un campo quadrato di area nota. Hai soltanto dei sassi e un elicottero. Come puoi stimarne la superficie? E con quale precisione?
 @ A lake of irregular shape lies inside a square field of known area. You have only some stones and a helicopter. How can you estimate its surface? And with what precision?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ If in a corner of the barrel there is a drop of extremely strong essence, a hundred tastings can all miss it. Rare and huge contributions make the mean deceptive.
 
 # esperimento
-::: previsione Una cifra in più ¦ One more digit
+::: previsione Costo di una cifra di precisione ¦ Cost of one digit of precision
 Si stima $\pi$ lanciando punti a caso in un quadrato e contando quelli dentro il cerchio. Con diecimila punti si ottengono circa due cifre giuste. Quanti ne servono per una cifra in più?
 @ We estimate $\pi$ by throwing random points into a square and counting those inside the circle. With ten thousand points we get about two correct digits. How many are needed for one more digit?
 ( ) Ventimila.
@@ -86,7 +86,7 @@ Per un sondaggio i punti sono le persone, e la difficoltà sta nell'estrarle dav
 @ | like $x^{-\alpha}$, $1<\alpha\le 2$ | finite | infinite | file sizes, cities |
 | come $x^{-\alpha}$, $\alpha\le 1$ | infinita | infinita | energia di alcuni terremoti |
 @ | like $x^{-\alpha}$, $\alpha\le 1$ | infinite | infinite | energy of some earthquakes |
-::: approfondimento Due milioni di risposte sbagliate ¦ Two million wrong answers
+::: approfondimento Sondaggio del Literary Digest ¦ Literary Digest poll
 Nel 1936 la rivista americana *Literary Digest* spedì dieci milioni di schede e ne ricevette indietro più di due milioni. Previde che Roosevelt avrebbe perso le elezioni con il $43\%$ dei voti. Ne prese il $61\%$. George Gallup, con un campione di circa cinquantamila persone, aveva previsto la vittoria. Gli indirizzi della rivista venivano da elenchi telefonici e registri di automobilisti, cioè dalle famiglie più agiate, e a rispondere erano stati i più scontenti. L'errore casuale, con due milioni di risposte, era di tre centesimi di punto; la distorsione, di diciotto punti. La rivista chiuse poco dopo. La domanda «quanti sono?» viene sempre dopo la domanda «come sono arrivati fin qui?».
 @ In 1936 the American magazine *Literary Digest* mailed ten million ballots and received more than two million back. It predicted that Roosevelt would lose the election with $43\%$ of the vote. He took $61\%$. George Gallup, with a sample of about fifty thousand people, had predicted the victory. The magazine's addresses came from telephone directories and car registers, that is from the better-off families, and those who replied were the most discontented. The random error, with two million answers, was three hundredths of a point; the bias, eighteen points. The magazine closed shortly afterwards. The question “how many are they?” always comes after the question “how did they get here?”.
 :::
@@ -100,7 +100,7 @@ Nel 1936 la rivista americana *Literary Digest* spedì dieci milioni di schede e
 @ **The total error.** Let $m=E(\hat I)$ and $b=m-I$. Then $E((\hat I-I)^2)=E((\hat I-m)^2)+2b\,E(\hat I-m)+b^2$, and the middle term is zero. $\square$
 
 # esempi
-::: esempio La stessa area con meno punti ¦ The same area with fewer points
+::: esempio Confronto fra stime Monte Carlo ¦ Comparison of Monte Carlo estimates
 $\pi$ si può scrivere anche come $\int_0^1 4\sqrt{1-x^2}\,dx$. Confrontare la stima per media di $4\sqrt{1-U^2}$ con il conteggio dei punti.
 @ $\pi$ can also be written as $\int_0^1 4\sqrt{1-x^2}\,dx$. Compare the estimate by averaging $4\sqrt{1-U^2}$ with the counting of points.
 **La varianza della media.** $E(16(1-U^2))-\pi^2=16\cdot\tfrac23-\pi^2\approx 0{,}797$.
@@ -110,7 +110,7 @@ $\pi$ si può scrivere anche come $\int_0^1 4\sqrt{1-x^2}\,dx$. Confrontare la s
 **La ragione.** Il secondo metodo usa l'altezza esatta della curva invece di estrarla a caso: ogni parte che si sa calcolare va tolta al caso.
 @ **The reason.** The second method uses the exact height of the curve instead of drawing it at random: every part that we know how to calculate should be taken away from chance.
 :::
-::: esempio Quanto mettere da parte ¦ How much to set aside
+::: esempio Riserva di una compagnia assicurativa ¦ Reserve of an insurance company
 Una compagnia ha $10\,000$ polizze indipendenti; ciascuna, con probabilità $0{,}01$, costa $10\,000$ euro. Quanto capitale copre le perdite nel $99\%$ degli anni? E una compagnia con $100$ polizze?
 @ A company has $10\,000$ independent policies; each, with probability $0.01$, costs $10\,000$ euros. How much capital covers the losses in $99\%$ of years? And a company with $100$ policies?
 **La grande.** Sinistri: media $100$, deviazione $\sqrt{99}\approx 9{,}95$. Al $99\%$: $100+2{,}33\cdot 9{,}95\approx 123$, cioè $1{,}23$ milioni, $123$ euro per polizza.
@@ -120,7 +120,7 @@ Una compagnia ha $10\,000$ polizze indipendenti; ciascuna, con probabilità $0{,
 **La lettura.** Il rischio condiviso fra molti costa quasi quanto la perdita media. L'ipotesi delicata è l'indipendenza: un'alluvione colpisce mille case insieme.
 @ **The reading.** Risk shared among many costs almost as much as the mean loss. The delicate assumption is independence: a flood hits a thousand houses together.
 :::
-::: esempio Dove sta la massa ¦ Where the mass lies
+::: esempio Concentrazione in una legge di potenza ¦ Concentration in a power law
 Le dimensioni dei file di un server hanno $P(X>x)=x^{-1{,}2}$ per $x\ge 1$, in megabyte. Quanto pesa in media un file? Quale parte dello spazio occupano i file oltre i cento megabyte?
 @ The sizes of the files on a server have $P(X>x)=x^{-1.2}$ for $x\ge 1$, in megabytes. What does a file weigh on average? What part of the space is taken by the files beyond a hundred megabytes?
 **La media.** La densità è $1{,}2\,x^{-2{,}2}$, e $\int_1^\infty 1{,}2\,x^{-1{,}2}dx=\tfrac{1{,}2}{0{,}2}=6$ megabyte.
@@ -162,21 +162,21 @@ A ogni passo i punti si moltiplicano per cento e l'errore si divide per dieci, i
 @ At every step the points are multiplied by a hundred and the error is divided by ten, in both methods. The second starts with an advantage and keeps it.
 
 # errori
-::: errore Dare la stima senza l'errore ¦ Giving the estimate without the error
+::: errore Stima priva di incertezza ¦ Estimate without uncertainty
 $\hat\pi=3{,}16$ da solo è inutilizzabile. $3{,}16\pm 0{,}02$ dice che il valore vero sta ragionevolmente vicino. L'errore standard costa una riga di programma.
 @ $\hat\pi=3.16$ alone is unusable. $3.16\pm 0.02$ says that the true value is reasonably close. The standard error costs one line of program.
 :::
-::: errore Aumentare $n$ quando il problema è la distorsione ¦ Increasing $n$ when the problem is the bias
+::: errore Distorsione e numerosità ¦ Bias and sample size
 Dieci volte più risposte dallo stesso elenco sbagliato stringono la rete attorno al numero sbagliato.
 @ Ten times more answers from the same wrong list tighten the net around the wrong number.
 :::
-::: errore Stimare un evento raro senza averlo mai visto ¦ Estimating a rare event without ever having seen it
+::: errore Evento raro mai osservato ¦ Rare event never observed
 Per una probabilità di un milionesimo, un milione di simulazioni ne produce in media una. Per un errore del $10\%$ ne servono cento milioni, oppure un metodo che forzi l'evento e corregga i pesi.
 @ For a probability of one in a million, a million simulations produce one on average. For an error of $10\%$ we need a hundred million, or a method that forces the event and corrects the weights.
 :::
 
 # esercizi
-::: esercizio Quanti punti per pi greco ¦ How many points for pi [base]
+::: esercizio Numero di punti per stimare $\pi$ ¦ Number of points for estimating $\pi$ [base]
 Con il metodo dei punti, quanti ne servono perché due errori standard valgano $0{,}001$?
 @ With the method of points, how many are needed for two standard errors to equal $0.001$?
 >>> soluzione
@@ -186,7 +186,7 @@ Con il metodo dei punti, quanti ne servono perché due errori standard valgano $
 **Il numero.** Circa $1{,}1\cdot 10^7$.
 @ **The number.** About $1.1\cdot 10^7$.
 :::
-::: esercizio Il lago ¦ The lake [base]
+::: esercizio Area di un lago ¦ Area of a lake [base]
 Il campo misura $4$ km²; su $400$ sassi $130$ finiscono in acqua. Stima l'area del lago e il suo errore standard.
 @ The field measures $4$ km²; out of $400$ stones $130$ end up in the water. Estimate the area of the lake and its standard error.
 >>> soluzione
@@ -196,7 +196,7 @@ Il campo misura $4$ km²; su $400$ sassi $130$ finiscono in acqua. Stima l'area 
 **L'errore.** $4\sqrt{\tfrac{0{,}325\cdot 0{,}675}{400}}\approx 0{,}094$ km².
 @ **The error.** $4\sqrt{\tfrac{0.325\cdot 0.675}{400}}\approx 0.094$ km².
 :::
-::: esercizio Distorsione e numero ¦ Bias and number [medio]
+::: esercizio Compromesso fra distorsione e varianza ¦ Trade-off between bias and variance [medio]
 Un metodo A ha distorsione $0{,}03$ e deviazione per osservazione $0{,}5$; un metodo B è senza distorsione, con deviazione $1$. Con $n=100$ quale ha l'errore quadratico medio minore? E con $n=2500$?
 @ Method A has bias $0.03$ and standard deviation per observation $0.5$; method B has no bias and standard deviation $1$. With $n=100$ which has the smaller mean squared error? And with $n=2500$?
 >>> soluzione
@@ -209,7 +209,7 @@ Un metodo A ha distorsione $0{,}03$ e deviazione per osservazione $0{,}5$; un me
 **La lettura.** Una piccola distorsione può valere la pena con pochi dati, e domina quando i dati sono molti.
 @ **The reading.** A small bias can be worthwhile with few data, and dominates when the data are many.
 :::
-::: esercizio Media e varianza di una coda ¦ Mean and variance of a tail [medio]
+::: esercizio Momenti di una legge di potenza ¦ Moments of a power law [medio]
 $P(X>x)=x^{-\alpha}$ per $x\ge 1$. Per quali $\alpha$ esiste la media, e quanto vale? Per quali esiste la varianza? Calcola la media per $\alpha=1{,}5$ e $\alpha=3$.
 @ $P(X>x)=x^{-\alpha}$ for $x\ge 1$. For which $\alpha$ does the mean exist, and what is it? For which does the variance exist? Calculate the mean for $\alpha=1.5$ and $\alpha=3$.
 >>> soluzione
@@ -222,7 +222,7 @@ $P(X>x)=x^{-\alpha}$ per $x\ge 1$. Per quali $\alpha$ esiste la media, e quanto 
 **La lettura.** Con $\alpha=1{,}5$ la media esiste e i campioni la raggiungono lentissimamente.
 @ **The reading.** With $\alpha=1.5$ the mean exists and samples reach it extremely slowly.
 :::
-::: esercizio Forzare un evento raro ¦ Forcing a rare event [avanzato]
+::: esercizio Campionamento per importanza ¦ Importance sampling [avanzato]
 Si vuole stimare $p=P(X>10)$ per $X$ esponenziale di media $1$, cioè $e^{-10}\approx 4{,}5\cdot 10^{-5}$. Invece di estrarre $X$, si estrae $Y$ esponenziale di media $10$ e si fa la media di $w(Y)=\dfrac{e^{-Y}}{\frac1{10}e^{-Y/10}}$ quando $Y>10$, zero altrimenti. Perché il valore atteso è $p$? Quante estrazioni utili si hanno su mille?
 @ We want to estimate $p=P(X>10)$ for $X$ exponential with mean $1$, that is $e^{-10}\approx 4.5\cdot 10^{-5}$. Instead of drawing $X$, we draw $Y$ exponential with mean $10$ and average $w(Y)=\dfrac{e^{-Y}}{\frac1{10}e^{-Y/10}}$ when $Y>10$, zero otherwise. Why is the expected value $p$? How many useful draws do we get out of a thousand?
 >>> soluzione
@@ -240,7 +240,7 @@ Si vuole stimare $p=P(X>10)$ per $X$ esponenziale di media $1$, cioè $e^{-10}\a
 :::
 
 # domande
-::: domanda Venti dimensioni ¦ Twenty dimensions
+::: domanda Monte Carlo in dimensione elevata ¦ Monte Carlo in high dimension
 Perché in venti dimensioni il metodo Monte Carlo batte una griglia regolare?
 @ Why in twenty dimensions does the Monte Carlo method beat a regular grid?
 ( ) Il suo errore diminuisce più in fretta con $n$. | Va sempre come $\tfrac1{\sqrt n}$, che in una dimensione è lento.
@@ -250,7 +250,7 @@ Perché in venti dimensioni il metodo Monte Carlo batte una griglia regolare?
 ( ) È sempre esatto. | Dà una stima con un errore casuale.
 @ It is always exact. | It gives an estimate with a random error.
 :::
-::: domanda Un sondaggio enorme ¦ An enormous survey
+::: domanda Campione volontario numeroso ¦ Large voluntary sample
 Un sito raccoglie tre milioni di risposte volontarie. Il risultato è affidabile?
 @ A website collects three million voluntary answers. Is the result reliable?
 ( ) Sì: con tre milioni l'errore è minuscolo. | È minuscolo l'errore casuale; la distorsione resta intera.
@@ -260,7 +260,7 @@ Un sito raccoglie tre milioni di risposte volontarie. Il risultato è affidabile
 (x) Descrive chi visita il sito e sceglie di rispondere. | Per il paese intero serve un campione estratto a caso.
 @ It describes those who visit the site and choose to answer. | For the whole country we need a sample drawn at random.
 :::
-::: domanda Una media che si muove ¦ A mean that moves
+::: domanda Media instabile e code pesanti ¦ Unstable mean and heavy tails
 Dopo mille osservazioni la media delle perdite è stabile; la millesima e una la raddoppia. Che cosa suggerisce?
 @ After a thousand observations the mean of the losses is stable; the thousand and first doubles it. What does this suggest?
 (x) Una coda pesante: la media è dominata da pochi casi enormi. | La singola osservazione vale quanto le altre mille insieme.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A thousand voices for a country
+::: problema Margin of error of a poll
 A survey interviews a thousand people and announces that $52\%$ are in favour of a proposal, with an error of three points. The inhabitants are fifty million. How can a sample of one in fifty thousand say anything serious? And where does that three come from?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Halving the error
+::: previsione Sample size to halve the error
 With a thousand people interviewed the error is about three points. How many people are needed to get down to one and a half?
 ( ) $1500$.
 ( ) $2000$.
@@ -80,7 +80,7 @@ Every answer is a variable worth one for “in favour” and zero otherwise. Its
 
 For a small share, for example $5\%$, the standard deviation of one answer drops to $\sqrt{0.05\cdot 0.95}\approx 0.22$ and the absolute error is smaller. In proportion to the value sought, however, the error is larger: with a thousand people a $5\%$ is known within $1.4$ points, that is with an uncertainty of over a quarter.
 
-::: approfondimento The coin without remorse
+::: approfondimento Gambler's fallacy
 After a run of heads many people expect more tails, because “in the end the accounts must balance”. The accounts balance in the proportion, while the difference between heads and tails grows. After a hundred tosses the typical gap is ten, after ten thousand it is a hundred, after a million it is a thousand. As a percentage, however, those gaps are ten points, one point, a tenth of a point. The coin reaches one half by diluting the initial advantage in an ever larger number of tosses, without ever giving it back. John Kerrich, a prisoner in Denmark during the Second World War, tossed a coin ten thousand times to pass the time: he obtained $5067$ heads, $67$ more than half, an entirely ordinary gap.
 :::
 
@@ -92,7 +92,7 @@ After a run of heads many people expect more tails, because “in the end the ac
 
 ## Worked examples {#esempi}
 
-::: esempio A survey on the edge
+::: esempio Uncertain outcome of a poll
 Out of $1000$ people $520$ are in favour. Can we say that the majority of the country is?
 
 **The standard deviation.** If the country were exactly divided, the share would have standard deviation $\tfrac{0.5}{\sqrt{1000}}\approx 0.0158$.
@@ -102,7 +102,7 @@ Out of $1000$ people $520$ are in favour. Can we say that the majority of the co
 **The reading.** In a country split in half a result of at least $520$ happens about one time in ten. It is a clue, still a weak one. With $4000$ people and the same percentage the distance would be $2.5$ standard deviations.
 :::
 
-::: esempio A hundred weighings
+::: esempio Precision of the mean of a hundred weighings
 A scale has a random error of standard deviation $5$ grams. How many independent weighings are needed for the mean to have standard deviation $0.5$? And if the scale were out of calibration by two grams?
 
 **The weighings.** $\tfrac5{\sqrt n}=0.5$ gives $n=100$.
@@ -112,7 +112,7 @@ A scale has a random error of standard deviation $5$ grams. How many independent
 **The distinction.** Random error is reduced by repeating, systematic error by comparing with a known standard.
 :::
 
-::: esempio The casino and the player
+::: esempio Risk of the casino and of the player
 At roulette every euro on red returns $-0.027$ on average, with standard deviation about $1$. Compare a hundred bets with a million.
 
 **A hundred.** Mean $-2.7$ euros, standard deviation $10$: we end up winning about two times in five.
@@ -124,21 +124,21 @@ At roulette every euro on red returns $-0.027$ on average, with standard deviati
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that small samples behave like large ones
+::: errore Law of small numbers
 In a hospital with ten births a day the days with at least seven boys are far more numerous than in one with a hundred births and at least seventy boys. Extreme percentages almost always come from small groups.
 :::
 
-::: errore Expecting a compensation
+::: errore Compensation expected from future outcomes
 Future chance ignores past chance. The mean settles because the new observations are many, and the old ones weigh less and less.
 :::
 
-::: errore Believing that a huge sample corrects a bad choice
+::: errore Large sample and biased selection
 The formula holds if every person has the same probability of being chosen. A million voluntary answers on a website describe those who visit that site and feel like answering.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How many people [base]
+::: esercizio Sample size for a given margin [base]
 How many people must be interviewed for an error of two points, at two standard deviations, in the worst case $p=\tfrac12$?
 >>> soluzione
 **The formula.** $2\cdot\tfrac{0.5}{\sqrt n}=0.02$.
@@ -146,7 +146,7 @@ How many people must be interviewed for an error of two points, at two standard 
 **The number.** $\sqrt n=50$, $n=2500$.
 :::
 
-::: esercizio Thirty-six dice [base]
+::: esercizio Mean of thirty-six dice [base]
 Thirty-six dice are thrown. What are the mean and standard deviation of the average score? In what interval does it fall about $95\%$ of the time?
 >>> soluzione
 **One die.** $\mu=3.5$, $\sigma\approx 1.71$.
@@ -156,7 +156,7 @@ Thirty-six dice are thrown. What are the mean and standard deviation of the aver
 **The interval.** $3.5\pm 0.57$: between $2.93$ and $4.07$.
 :::
 
-::: esercizio The two hospitals [medio]
+::: esercizio Variability and number of births [medio]
 One hospital has $15$ births a day, another $45$. In which are days with more than $60\%$ boys more frequent? Compare the standard deviations of the shares.
 >>> soluzione
 **The standard deviations.** $\tfrac{0.5}{\sqrt{15}}\approx 0.129$ and $\tfrac{0.5}{\sqrt{45}}\approx 0.075$.
@@ -166,7 +166,7 @@ One hospital has $15$ births a day, another $45$. In which are days with more th
 **The answer.** In the small one. The question, by Kahneman and Tversky, misleads most people who read it for the first time.
 :::
 
-::: esercizio Difference and proportion [medio]
+::: esercizio Absolute and relative deviation [medio]
 After $n$ tosses of a fair coin let $D$ be the number of heads minus that of tails. Find the standard deviation of $D$ and of $\tfrac Dn$, and calculate them for $n=10\,000$.
 >>> soluzione
 **One toss.** It is $+1$ or $-1$, with mean $0$ and variance $1$.
@@ -176,7 +176,7 @@ After $n$ tosses of a fair coin let $D$ be the number of heads minus that of tai
 **The numbers.** $100$ and $0.01$.
 :::
 
-::: esercizio Errors with a common part [avanzato]
+::: esercizio Errors with a common component [avanzato]
 A hundred observers estimate a quantity. Every error is the sum of a common part, of standard deviation $1$, and a personal one, of standard deviation $3$, all independent. What is the standard deviation of the mean? What value does it tend to with infinitely many observers?
 >>> soluzione
 **The mean of the errors.** The common part stays whole; the personal ones become $\tfrac{3}{\sqrt{100}}=0.3$.
@@ -190,21 +190,21 @@ A hundred observers estimate a quantity. Every error is the sum of a common part
 
 ## Did you get it? {#domande}
 
-::: domanda The larger country
+::: domanda Independence of the population size
 The same survey of $1000$ people is made in a country of one million inhabitants and in one of a hundred million. The error:
 ( ) Is a hundred times larger in the second. | The population is absent from the formula: what counts is the number of people interviewed.
 (x) Is practically the same. | The sample is a tiny part in both cases.
 ( ) Is ten times larger in the second. | The square root concerns the size of the sample.
 :::
 
-::: domanda Nine times the data
+::: domanda Standard deviation with nine times the data
 Nine times as many independent measurements are collected. The standard deviation of the mean:
 ( ) Is divided by nine. | This would happen if the errors cancelled perfectly.
 ( ) Stays the same. | What stays the same is the standard deviation of the single measurement.
 (x) Is divided by three. | $\tfrac{\sigma}{\sqrt{9n}}=\tfrac13\cdot\tfrac{\sigma}{\sqrt n}$.
 :::
 
-::: domanda The best school
+::: domanda Rankings of small groups
 The schools with the highest mean results in a region are almost all small. So are those with the lowest. The simplest explanation?
 (x) In small schools the mean fluctuates more. | The standard deviation of the mean is $\tfrac{\sigma}{\sqrt n}$: with few pupils extremes are frequent.
 ( ) Small schools teach better. | This would explain the top places and leave the bottom ones without a reason.

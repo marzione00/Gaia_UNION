@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Forgetting in two ways
+::: problema Energy loss and phase loss
 A superconducting qubit prepared in $\ket1$ stays there, on average, about seventy millionths of a second. Prepared in $\ket+$ it loses its memory even sooner, without $\ket0$ and $\ket1$ having changed their shares. How many computing steps can be done? And why are there two times?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory fifteen hands turn each at its own speed. The yellow arrow is their average, that is the contrast that is measured. At the bottom right, the probability that the qubit is still in $\ket1$.
 
-::: previsione A limit between the two times
+::: previsione Maximum value of $T_2$
 The energy is lost with $T_1=60$ microseconds. Without any other disturbance, what is the largest possible value of the time $T_2$ of the sign?
 ( ) $30$ microseconds.
 ( ) $60$ microseconds.
@@ -98,7 +98,7 @@ No gate can err less than this, because even the best gate takes some time.
 4. Compute the minimum error per gate and compare it with the stated one.
 :::
 
-::: approfondimento From a microsecond to an hour
+::: approfondimento Progress in coherence times
 In $1999$ the first superconducting qubit lost its coherence in a few billionths of a second. In $2025$ a Princeton group published a transmon of tantalum on silicon with $T_1$ up to $1.68$ milliseconds. In the same year neutral atoms held by tweezers of light reached $12.6$ seconds of coherence, with more than six thousand atoms together. A single ytterbium ion, protected by a long series of echoes, passed the hour in $2021$. The ranking is misleading, however: the gates of atoms and ions last much longer than those of circuits, and what decides is the ratio between the two times.
 :::
 
@@ -114,7 +114,7 @@ In $1999$ the first superconducting qubit lost its coherence in a few billionths
 
 ## Worked examples {#esempi}
 
-::: esempio A processor of 2024
+::: esempio Characteristic times of a processor
 A superconducting processor has $T_1=68$ and $T_2=89$ microseconds. What is $T_\varphi$? What is the minimum error of a gate of $25$ nanoseconds? And of a wait of $500$ nanoseconds, while other qubits are being read?
 
 **The sign.** $\tfrac1{89}-\tfrac1{136}\approx0.00388$: $T_\varphi\approx258$ microseconds.
@@ -126,7 +126,7 @@ A superconducting processor has $T_1=68$ and $T_2=89$ microseconds. What is $T_\
 **The reading.** In a crowded circuit the idle qubits err more than those at work. That is why echo pulses are given even to those that wait.
 :::
 
-::: esempio What the echo says
+::: esempio Comparison of measurements with and without echo
 Without the echo the contrast falls to $\tfrac1e$ in $5$ microseconds, with the echo in $60$. How much do the frequencies wobble?
 
 **The spread.** Neglecting $T_2$, $\tfrac{(\sigma t)^2}2=1$ with $t=5$: $\sigma=\tfrac{\sqrt2}5\approx0.28$ radians per microsecond.
@@ -136,7 +136,7 @@ Without the echo the contrast falls to $\tfrac1e$ in $5$ microseconds, with the 
 **The reading.** The gain of twelve times says that the disturbance is slow: it stays fixed for the whole duration of a trial.
 :::
 
-::: esempio A long circuit
+::: esempio Error accumulated in a long circuit
 A program has a thousand layers of $50$ nanoseconds, on a qubit with $T_1=68$ microseconds. With what probability does a $\ket1$ reach the end?
 
 **The duration.** $50$ microseconds.
@@ -190,21 +190,21 @@ With fixed frequencies the echo leaves only the loss $e^{-t/T_2}$. If the freque
 
 ## Common mistakes {#errori}
 
-::: errore Believing that after T₁ the qubit is dead
+::: errore Time $T_1$ understood as a deadline
 $T_1$ is a time scale, with no precise deadline. After $T_1$ one qubit in three is still in $\ket1$, and the computation had become unreliable long before.
 :::
 
-::: errore Comparing different machines by the seconds
+::: errore Absolute times compared across machines
 Ten seconds with one-microsecond gates and a hundred microseconds with twenty-nanosecond gates are compared by dividing: ten million gates against five thousand. Then one looks at the error of the gates, which is often the real limit.
 :::
 
-::: errore Expecting the echo to repair everything
+::: errore Echo applied to the energy loss
 The echo cancels what stays fixed during the trial. The lost energy and the fast disturbances remain. It is a correction made without knowing what the error was, and so it can repair only one type of error.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Still on? [base]
+::: esercizio Survival probability [base]
 $T_1=100$ microseconds. With what probability does $\ket1$ last $30$ microseconds? After how long does $90\%$ remain?
 >>> soluzione
 **The probability.** $e^{-0.3}\approx0.74$.
@@ -212,7 +212,7 @@ $T_1=100$ microseconds. With what probability does $\ket1$ last $30$ microsecond
 **The time.** $-100\ln0.9\approx10.5$ microseconds.
 :::
 
-::: esercizio The disturbance of the sign [base]
+::: esercizio Pure dephasing time [base]
 $T_1=80$ and $T_2=100$ microseconds. What is $T_\varphi$? If $T_1$ is doubled, what does $T_2$ become?
 >>> soluzione
 **The sign.** $\tfrac1{100}-\tfrac1{160}=0.00375$: $T_\varphi\approx267$ microseconds.
@@ -220,7 +220,7 @@ $T_1=80$ and $T_2=100$ microseconds. What is $T_\varphi$? If $T_1$ is doubled, w
 **Doubling.** $\tfrac1{320}+0.00375=0.006875$: $T_2\approx145$ microseconds, less than double.
 :::
 
-::: esercizio A suspicious announcement [medio]
+::: esercizio Values incompatible with the limit [medio]
 A press release states $T_1=70$ and $T_2=150$ microseconds. What does not add up? What explanation may have produced it?
 >>> soluzione
 **The limit.** $T_2$ can reach $140$ microseconds, twice $T_1$.
@@ -228,7 +228,7 @@ A press release states $T_1=70$ and $T_2=150$ microseconds. What does not add up
 **The explanations.** The two measurements were made on different qubits, or at different moments: $T_1$ fluctuates from hour to hour. Or they are the best values of each, instead of the averages.
 :::
 
-::: esercizio Ten kilohertz [medio]
+::: esercizio Dephasing from a frequency distribution [medio]
 The frequencies of a qubit are spread in a bell curve with deviation $10$ kilohertz. After how long is the contrast one half, without the echo and neglecting $T_2$?
 >>> soluzione
 **The width.** $\sigma=2\pi\cdot0.01\approx0.0628$ radians per microsecond.
@@ -236,7 +236,7 @@ The frequencies of a qubit are spread in a bell curve with deviation $10$ kilohe
 **The time.** $\tfrac{(\sigma t)^2}2=\ln2$: $t=\tfrac{\sqrt{2\ln2}}\sigma\approx\tfrac{1.177}{0.0628}\approx18.7$ microseconds.
 :::
 
-::: esercizio Two pulses instead of one [avanzato]
+::: esercizio Double echo with linear drift [avanzato]
 During the trial the frequency shifts at constant speed: $\delta(t)=\delta_0+vt$. How much phase remains after an echo halfway? And with two pulses, at one quarter and three quarters of the duration $T$?
 >>> soluzione
 **One pulse.** First half: $\delta_0\tfrac T2+\tfrac{vT^2}8$, with the sign reversed. Second half: $\delta_0\tfrac T2+\tfrac{3vT^2}8$. What remains is $\tfrac{vT^2}4$.
@@ -248,21 +248,21 @@ During the trial the frequency shifts at constant speed: $\delta(t)=\delta_0+vt$
 
 ## Did you get it? {#domande}
 
-::: domanda Two times
+::: domanda Useful measures against dephasing
 A qubit has $T_1=100$ and $T_2=10$ microseconds. What is it best to improve?
 ( ) The contact with the environment that steals energy. | It contributes $\tfrac1{200}$ to the rate $\tfrac1{10}$: almost nothing.
 ( ) The temperature, because $\ket1$ empties too quickly. | $\ket1$ lasts ten times longer than the agreement.
 (x) The disturbances that make the frequency wobble. | $\tfrac1{T_\varphi}=0.1-0.005$: almost all the rate comes from there.
 :::
 
-::: domanda The pulse halfway
+::: domanda Timing of the echo pulse
 Why is the echo pulse given exactly halfway through the trial?
 ( ) To give the energy time to come back. | The lost energy stays in the environment.
 ( ) Because halfway the fan is widest. | The fan opens more and more, until something stops it.
 (x) So that the phase accumulated afterwards is equal to that before, with the opposite sign. | With different times $\delta$ times the difference would remain.
 :::
 
-::: domanda Waiting costs
+::: domanda Gate duration and quality of the computation
 Two machines have the same $T_1$ and $T_2$. In the first the gates last $20$ nanoseconds, in the second $200$. What minimum error per gate do they have?
 ( ) The first is larger, because fast gates are imprecise. | It can happen, for other reasons: the limit due to coherence goes the opposite way.
 ( ) The same, because the coherence times are equal. | What counts is the ratio of duration to coherence.

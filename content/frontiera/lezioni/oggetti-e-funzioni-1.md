@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Meno un libro
+::: problema Stato incoerente di un oggetto
 Una mattina il programma di una biblioteca annuncia che di un romanzo sono disponibili $-1$ copie. Il numero sta in una variabile, e nel programma ci sono quarantatré punti che la modificano, scritti in sei anni da cinque persone. Uno di loro ha sbagliato, e per trovarlo bisogna leggerli tutti. Si poteva fare in modo che i sospettati fossero **tre**?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante mosse per rompere un intervallo?
+::: previsione Sequenza minima che viola un invariante
 Un oggetto Intervallo ha due campi, `basso` e `alto`, e promette `basso <= alto`. Ha tre metodi: `sali` sposta tutti e due di uno, `allarga` alza `alto`, `stringi` lo abbassa se `basso < alto`. Si parte da $2$ e $5$, e i campi sono chiusi. Quante chiamate servono per avere `basso` più grande di `alto`?
 ( ) Quattro, una più della larghezza di partenza.
 ( ) Dipende dall'ordine delle chiamate.
@@ -69,7 +69,7 @@ Durante un metodo la promessa può essere falsa per un istante: `sali` alza `bas
 
 **Lo stesso oggetto, oppure uno uguale.** Un nome porta a un oggetto, e due nomi possono portare allo **stesso**: ciò che si cambia attraverso l'uno si vede attraverso l'altro. In Python `a is b` chiede se l'oggetto è lo stesso, `a == b` se i due valgono uguale. Due banconote da dieci euro sono uguali e sono due; il tuo conto e «il conto numero $17$» possono essere uno solo.
 
-::: approfondimento Da un'isola di navi alle finestre
+::: approfondimento Simula e la nascita degli oggetti
 Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano programmi che simulavano porti e fabbriche. Ogni nave aveva i suoi dati e il suo comportamento, e conveniva tenerli nello stesso posto. Il linguaggio che ne nacque, Simula $67$, aveva già classi, oggetti e discendenza. Nel $1972$ David Parnas, su una rivista per ingegneri del software, diede la ragione più profonda: un programma si divide in parti **secondo le decisioni che potrebbero cambiare**, e ogni parte nasconde la sua. Nello stesso decennio, in California, il gruppo di Alan Kay costruì con Smalltalk un ambiente fatto di soli oggetti, finestre comprese. C++, Java, Python e JavaScript discendono in modi diversi da questi antenati.
 :::
 
@@ -83,7 +83,7 @@ Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano program
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una fila in cinque posti
+::: esempio Coda circolare come oggetto
 Una fila d'attesa è tenuta in un vettore di $N=5$ posti, disposti ad anello. I campi sono `inizio`, il posto del primo, e `quanti`. La promessa è $0\le\text{quanti}\le N$ e $0\le\text{inizio}<N$.
 
 **Entrare.** Se `quanti` è minore di $5$, il nuovo va al posto $(\text{inizio}+\text{quanti})\bmod 5$ e `quanti` cresce di uno. Con `inizio` $=3$ e `quanti` $=4$ i posti occupati sono $3,4,0,1$, e il nuovo va in $(3+4)\bmod 5=2$.
@@ -148,21 +148,21 @@ Le prime quattro righe mostrano due prestiti riusciti e due rifiutati, con la pr
 
 ## Gli errori tipici {#errori}
 
-::: errore Un metodo per leggere e uno per scrivere, per ogni campo
+::: errore Metodi di lettura e scrittura per ogni campo
 Se `scrivi_basso` e `scrivi_alto` accettano qualunque numero, il vetro è aperto e in più c'è un cartello. I metodi utili hanno il nome di un'azione completa, `sali`, `presta`, `trasferisci`, e portano da uno stato buono a un altro stato buono.
 :::
 
-::: errore Confondere lo stesso con uguale
+::: errore Identità confusa con uguaglianza
 `b = a` aggiunge un nome, e l'oggetto resta uno. Chi scrive `b = a` per avere una copia di sicurezza scopre che la copia cambia insieme all'originale. Una copia si chiede esplicitamente, per esempio con `list(a)`.
 :::
 
-::: errore Controllare la promessa soltanto in alcuni metodi
+::: errore Invariante controllato in parte dei metodi
 Un metodo aggiunto per ultimo, come `scarta` nel laboratorio, è spesso quello che la rompe: chi lo scrive pensa alle copie e dimentica i prestiti. L'invariante va scritto in cima alla classe, dove chiunque aggiunga un metodo lo legge.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un orologio [base]
+::: esercizio Invariante di un orologio [base]
 Un Orologio promette `0 <= ore <= 23` e `0 <= minuti <= 59`. Il metodo `avanti` è: `minuti = minuti + 1`, poi `if minuti == 60:` con `minuti = 0` e `ore = ore + 1`. Mantiene la promessa? Se no, correggilo.
 >>> soluzione
 **Il caso che la rompe.** Da $23$ ore e $59$ minuti si arriva a $24$ ore e $0$ minuti: la promessa è falsa. Da ogni altro stato va bene.
@@ -170,7 +170,7 @@ Un Orologio promette `0 <= ore <= 23` e `0 <= minuti <= 59`. Il metodo `avanti` 
 **La correzione.** `ore = (ore + 1) % 24`: il resto della divisione per $24$ sta sempre fra $0$ e $23$.
 :::
 
-::: esercizio Quanti oggetti? [base]
+::: esercizio Numero di oggetti creati [base]
 Si esegue `a = [1, 2]`, poi `b = a`, poi `c = [1, 2]`, poi `b.append(3)`. Quanti oggetti lista esistono? Quanto valgono `a`, `c`, `a is b`, `a == b`, `a == c`?
 >>> soluzione
 **Due liste.** Ogni coppia di parentesi quadre ne costruisce una; `b = a` ne riusa una.
@@ -178,7 +178,7 @@ Si esegue `a = [1, 2]`, poi `b = a`, poi `c = [1, 2]`, poi `b.append(3)`. Quanti
 **I valori.** `a` è `[1, 2, 3]` e `c` è `[1, 2]`. `a is b` e `a == b` sono vere, `a == c` è falsa: prima di `append` era vera.
 :::
 
-::: esercizio Un triangolo [medio]
+::: esercizio Invariante di un triangolo [medio]
 Un Triangolo ha i lati $a\ge b\ge c>0$ e promette $a<b+c$. Il metodo `allunga(d)` aggiunge $d>0$ al lato $a$. Per quali $d$ mantiene la promessa? Il metodo `scala(k)`, che moltiplica i tre lati per $k>0$, ha bisogno di un controllo?
 >>> soluzione
 **Allungare.** Dopo il metodo serve $a+d<b+c$, cioè $d<b+c-a$. Il numero a destra è positivo proprio perché la promessa valeva prima.
@@ -188,7 +188,7 @@ Un Triangolo ha i lati $a\ge b\ge c>0$ e promette $a<b+c$. Il metodo `allunga(d)
 **La lezione.** Il controllo di un metodo si ricava dalla promessa scritta **dopo** il metodo, risalendo.
 :::
 
-::: esercizio Contare gli stati [medio]
+::: esercizio Stati di una coda circolare [medio]
 Nella fila ad anello con $N$ posti, quante coppie (`inizio`, `quanti`) rispettano la promessa? Quante rappresentano la fila vuota? Perché chi confronta due file non può limitarsi a confrontare i campi?
 >>> soluzione
 **Tutte.** `inizio` ha $N$ valori e `quanti` ne ha $N+1$, da $0$ a $N$: sono $N(N+1)$ coppie. Con $N=5$ sono $30$.
@@ -198,7 +198,7 @@ Nella fila ad anello con $N$ posti, quante coppie (`inizio`, `quanti`) rispettan
 **Il confronto.** Due file vuote con `inizio` diverso hanno campi diversi e sono la stessa fila per chi le usa. L'uguaglianza va decisa sul **significato**: le persone in attesa, nell'ordine.
 :::
 
-::: esercizio Dal dentro al significato [avanzato]
+::: esercizio Funzione di astrazione [avanzato]
 Un Insieme di numeri è tenuto in una lista. Nella versione A la lista è crescente e senza ripetizioni; nella versione B non c'è alcuna promessa. (a) Quante liste di lunghezza $3$ rappresentano $\{1,2\}$ in ciascuna versione? (b) Dimostra che nella versione A due insiemi sono uguali se e solo se le liste sono uguali. (c) Quale delle due rende veloce aggiungere e quale cercare?
 >>> soluzione
 **(a)** Nella A nessuna: l'unica lista è $[1,2]$, lunga $2$. Nella B tutte quelle fatte di $1$ e $2$ in cui compaiono tutti e due: $2^3-2=6$.
@@ -210,21 +210,21 @@ Un Insieme di numeri è tenuto in una lista. Nella versione A la lista è cresce
 
 ## Hai capito? {#domande}
 
-::: domanda A che cosa serve il vetro
+::: domanda Scopo dell'incapsulamento
 Perché conviene chiudere i campi di un oggetto?
 ( ) Per rendere il programma più veloce. | Un metodo in più costa semmai qualcosa.
 ( ) Per tenere segreti i dati agli altri programmatori. | Il codice è leggibile da tutti: si regola chi scrive, più che chi guarda.
 (x) Perché la promessa si possa controllare guardando soltanto i metodi. | È l'ipotesi che regge tutta la prova.
 :::
 
-::: domanda A metà di un metodo
+::: domanda Violazione temporanea di un invariante
 Dentro `sali`, dopo la prima riga, `basso` è più grande di `alto`. L'oggetto è guasto?
 ( ) Sì, un invariante deve valere dopo ogni riga. | Così sarebbe impossibile cambiare due campi legati fra loro.
 ( ) Dipende dal linguaggio. | L'idea è la stessa in tutti.
 (x) No, la promessa deve valere quando il metodo finisce. | Purché nessuno guardi l'oggetto nel frattempo.
 :::
 
-::: domanda Una lista consegnata
+::: domanda Esposizione della rappresentazione interna
 Un metodo restituisce la lista interna dell'oggetto. Qual è il rischio?
 (x) Chi la riceve può cambiare lo stato senza passare dai metodi. | Ha in mano un secondo nome per la stessa lista.
 ( ) La lista occupa il doppio della memoria. | Al contrario: è una sola, ed è questo il guaio.

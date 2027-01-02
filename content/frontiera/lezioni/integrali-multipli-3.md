@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un irrigatore al centro del campo
+::: problema Volume sotto una funzione radiale
 Un irrigatore bagna un campo in modo uguale in ogni direzione: a distanza $r$ cadono $e^{-r^2}$ centimetri d'acqua. Quanta ne esce in tutto? In $x$ e $y$ serve integrare $e^{-x^2-y^2}$, e nessuna primitiva aiuta. Eppure il disegno è fatto di cerchi: possibile che la griglia di quadretti sia la scelta giusta?
 :::
 
@@ -31,7 +31,7 @@ L'analogia della gomma ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Vicino e lontano dal centro
+::: previsione Area di due celle polari
 Due celle polari hanno gli stessi $dr=0{,}4$ e $d\theta=30°$. Una è centrata a distanza $0{,}2$, l'altra a distanza $1{,}8$. La seconda è più grande di:
 ( ) $3$
 (x) $9$
@@ -80,7 +80,7 @@ Due segnali suggeriscono di cambiare. Uno viene dalla regione: dischi, corone, s
 
 **Un controllo sempre disponibile.** Con $f=1$ la formula deve dare l'area della regione. Per il disco di raggio $R$ in polari $\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=\pi R^2$; per l'ellisse di semiassi $a$ e $b$, che è l'immagine del disco di raggio uno, il fattore $ab\,r$ dà $\pi ab$. Un determinante sbagliato si scopre in una riga. Vale anche una regola di composizione: facendo due cambi uno dopo l'altro i fattori si moltiplicano, e tornando indietro il fattore è l'inverso, come accade per i determinanti di matrici.
 
-::: approfondimento Perché proprio la campana
+::: approfondimento Caratterizzazione della funzione gaussiana
 Il trucco dell'irrigatore, reso popolare da Poisson, sembra un colpo di fortuna: il prodotto di due campane uguali, $e^{-x^2}e^{-y^2}$, dipende soltanto dalla distanza. John Herschel nel 1850 e James Clerk Maxwell nel 1860 capirono che il discorso si può rovesciare. Se gli errori di un tiro al bersaglio in orizzontale e in verticale sono indipendenti, e se nessuna direzione è privilegiata, allora la loro legge **deve** essere una campana. Maxwell applicò il ragionamento alle velocità delle molecole di un gas, ottenendo la distribuzione che porta il suo nome senza seguire un solo urto. La funzione che rende facile l'integrale è la stessa che la simmetria impone, e l'integrale è facile per colpa della simmetria.
 :::
 
@@ -102,7 +102,7 @@ Il fattore $r$, portato in dono dalla cella, è ciò che mancava per avere una p
 
 ## Esempi svolti {#esempi}
 
-::: esempio L'acqua dell'irrigatore
+::: esempio Integrale gaussiano in coordinate polari
 Con $r$ in metri e $e^{-r^2}$ in centimetri, quanta acqua cade nel primo metro, e quanta in tutto?
 
 **Entro R.** $2\pi\int_0^Re^{-r^2}r\,dr=\pi\left(1-e^{-R^2}\right)$.
@@ -110,7 +110,7 @@ Con $r$ in metri e $e^{-r^2}$ in centimetri, quanta acqua cade nel primo metro, 
 **I numeri.** In tutto $\pi$ centimetri per metro quadrato, cioè $31{,}4$ litri. Nel primo metro il $63\%$, $19{,}9$ litri.
 :::
 
-::: esempio Una cupola di paraboloide
+::: esempio Volume sotto un paraboloide
 Trovare il volume fra $z=4-x^2-y^2$ e il piano $z=0$.
 
 **La regione.** Il tetto tocca terra su $x^2+y^2=4$: un disco di raggio $2$.
@@ -120,7 +120,7 @@ Trovare il volume fra $z=4-x^2-y^2$ e il piano $z=0$.
 **Il controllo.** Il cilindro che la contiene ha volume $16\pi$: la cupola ne occupa la metà, come sapeva già Archimede.
 :::
 
-::: esempio Un parallelogramma
+::: esempio Integrale su un parallelogramma
 $D$ è dato da $0\le x+y\le2$, $0\le x-y\le1$. Calcolare $\iint_D(x+y)^2e^{x-y}\,dA$.
 
 **Le variabili.** $u=x+y$, $v=x-y$, quindi $x=\tfrac{u+v}2$, $y=\tfrac{u-v}2$.
@@ -161,21 +161,21 @@ I numeri sono gli errori. Nelle celle polari l'errore si divide per quattro a og
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la r
+::: errore Omissione del fattore $r$
 $\int_0^{2\pi}\int_0^2dr\,d\theta=4\pi$ sembra l'area di un disco di raggio $2$, per caso. Con raggio $3$ darebbe $6\pi$ al posto di $9\pi$. L'elemento di area è $r\,dr\,d\theta$.
 :::
 
-::: errore Usare il determinante della mappa inversa
+::: errore Determinante della trasformazione inversa
 Con $u=x+y$, $v=x-y$ il determinante di $(u,v)$ rispetto a $(x,y)$ è $-2$; quello che serve, di $(x,y)$ rispetto a $(u,v)$, è l'inverso. Un controllo rapido: il quadrato unitario in $u,v$ corrisponde a un'area più piccola.
 :::
 
-::: errore Trasformare la funzione e lasciare la regione
+::: errore Regione non trasformata
 Gli estremi vanno riscritti nelle variabili nuove. Il quadrato $[0,1]\times[0,1]$ in polari ha un bordo scomodo, $r=\tfrac1{\cos\theta}$: a volte è il segno che conveniva restare in $x$ e $y$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un integrale su un disco [base]
+::: esercizio Integrale di $x^2+y^2$ su un disco [base]
 Calcola $\iint_D(x^2+y^2)\,dA$ sul disco di raggio $3$.
 >>> soluzione
 **In polari.** $\int_0^{2\pi}\int_0^3r^2\cdot r\,dr\,d\theta$.
@@ -183,7 +183,7 @@ Calcola $\iint_D(x^2+y^2)\,dA$ sul disco di raggio $3$.
 **Il conto.** $2\pi\cdot\tfrac{81}4=\tfrac{81\pi}2=127{,}2$.
 :::
 
-::: esercizio Uno spicchio di corona [base]
+::: esercizio Area di un settore di corona [base]
 Trova l'area della regione $1\le r\le2$, $0\le\theta\le\tfrac\pi3$.
 >>> soluzione
 **Il conto.** $\tfrac\pi3\int_1^2r\,dr=\tfrac\pi3\cdot\tfrac32=\tfrac\pi2$.
@@ -191,7 +191,7 @@ Trova l'area della regione $1\le r\le2$, $0\le\theta\le\tfrac\pi3$.
 **Il controllo.** La corona intera ha area $4\pi-\pi=3\pi$, e lo spicchio ne è un sesto, perché $\tfrac\pi3$ è un sesto di giro.
 :::
 
-::: esercizio Tiro al bersaglio [medio]
+::: esercizio Distribuzione di Rayleigh [medio]
 Gli errori orizzontale e verticale di un tiro sono indipendenti, con densità $\tfrac1{\sqrt{2\pi}}e^{-x^2/2}$ ciascuno, in centimetri. Con quale probabilità si colpisce entro $1$ cm dal centro? Quale cerchio raccoglie la metà dei tiri?
 >>> soluzione
 **La densità congiunta.** $\tfrac1{2\pi}e^{-r^2/2}$.
@@ -201,7 +201,7 @@ Gli errori orizzontale e verticale di un tiro sono indipendenti, con densità $\
 **La metà.** $e^{-R^2/2}=\tfrac12$: $R=\sqrt{2\ln2}=1{,}18$ cm.
 :::
 
-::: esercizio Il volume della sfera [medio]
+::: esercizio Volume della sfera in coordinate polari [medio]
 In polari la mezza sfera di raggio $R$ è il volume sotto $z=\sqrt{R^2-r^2}$. Trova il volume della sfera. Poi ritrovalo con le coordinate sferiche.
 >>> soluzione
 **Con le polari.** $2\cdot2\pi\int_0^R\sqrt{R^2-r^2}\,r\,dr=4\pi\Big[-\tfrac13(R^2-r^2)^{3/2}\Big]_0^R=\tfrac43\pi R^3$.
@@ -211,7 +211,7 @@ In polari la mezza sfera di raggio $R$ è il volume sotto $z=\sqrt{R^2-r^2}$. Tr
 **Da guardare.** In sferiche la palla è una scatola, e l'integrale si spezza in tre fattori: il giro, l'altezza, la distanza dal centro.
 :::
 
-::: esercizio Quanto può esplodere una funzione [avanzato]
+::: esercizio Convergenza vicino a una singolarità [avanzato]
 Per quali $\alpha$ converge $\iint_{r\le1}\dfrac{dA}{r^\alpha}$? Confronta con $\int_0^1\tfrac{dx}{x^\alpha}$, e prevedi che cosa accade in tre dimensioni.
 >>> soluzione
 **In polari.** $2\pi\int_0^1r^{1-\alpha}\,dr$, che converge per $1-\alpha>-1$, cioè $\alpha<2$.
@@ -223,21 +223,21 @@ Per quali $\alpha$ converge $\iint_{r\le1}\dfrac{dA}{r^\alpha}$? Confronta con $
 
 ## Hai capito? {#domande}
 
-::: domanda Raddoppiare la distanza
+::: domanda Dipendenza dell'area dal raggio
 Una cella polare con $dr$ e $d\theta$ fissati viene spostata a distanza doppia dal centro. La sua area:
 ( ) Resta la stessa. | Resta la stessa la sua immagine nel piano $(r,\theta)$.
 (x) Raddoppia. | L'arco $r\,d\theta$ raddoppia, lo spessore $dr$ resta.
 ( ) Quadruplica. | Accadrebbe se raddoppiasse anche lo spessore.
 :::
 
-::: domanda Un determinante negativo
+::: domanda Valore assoluto del determinante
 In un cambio di variabili $\det J=-3$ ovunque. Nell'integrale doppio va messo il fattore:
 ( ) $-3$ | Darebbe un'area negativa.
 (x) $3$ | Il segno dice che la mappa rovescia il foglio; le aree si moltiplicano per tre.
 ( ) $\tfrac13$ | È il fattore della trasformazione inversa.
 :::
 
-::: domanda Dalla campana doppia a quella semplice
+::: domanda Integrale gaussiano su una retta
 Il volume sotto $e^{-x^2-y^2}$ su tutto il piano è $\pi$. L'area sotto $e^{-x^2}$ su tutta la retta è:
 ( ) $\tfrac\pi2$ | Dividere per due supporrebbe che il volume sia una somma.
 ( ) $\pi$ | È il quadrato di ciò che si cerca.

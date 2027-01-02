@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One litre with two containers
+::: problema Water-jug problem and Bézout's identity
 We have a $7$-litre container and a $5$-litre one, without marks, and a fountain. Can we obtain exactly $1$ litre? And with containers of $6$ and $4$?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many steps
+::: previsione Number of steps of Euclid's algorithm
 Two numbers of $20$ digits. How many divisions are needed, at most, to find the greatest common divisor by Euclid's method?
 ( ) About $10^{10}$.
 ( ) About a million.
@@ -87,7 +87,7 @@ When $\gcd(a,n)=d>1$ the equation $ax\equiv b\pmod n$ has two destinies. If $d$ 
 
 If $n=p$ is prime, all the numbers from $1$ to $p-1$ are invertible. In $\mathbb Z_p$ we can divide by any element other than zero, as among fractions. It is a **field**, and on it the methods of linear algebra hold. In $\mathbb Z_{12}$ we can divide only by $1,5,7,11$.
 
-::: approfondimento The uniqueness of factorisation
+::: approfondimento Uniqueness of factorisation
 That $60=2^2\cdot3\cdot5$ can be written in one way only seems evident, because we learnt it early. It is instead a theorem, and its proof passes through Bézout's identity. The point is this: if a prime $p$ divides a product $ab$, it divides $a$ or $b$. To understand that a reason is needed, a world where it is false is enough. Take only the even numbers, $2,4,6,8,\dots$, and call "prime" those out of reach of a product of two even numbers: $2,6,10,14,18,30,\dots$ Then $180=6\cdot30=10\cdot18$, two factorisations into different "primes". Among the even numbers $1$ is missing, Bézout is missing, and with them uniqueness. In the nineteenth century the discovery that uniqueness fails in certain number systems stopped some attempts to prove Fermat's last theorem, and led to the birth of modern algebra.
 :::
 
@@ -103,7 +103,7 @@ That $60=2^2\cdot3\cdot5$ can be written in one way only seems evident, because 
 
 ## Worked examples {#esempi}
 
-::: esempio All the steps, for 240 and 46
+::: esempio Extended Euclidean algorithm
 Find $d=\gcd(240,46)$ and write it as a combination.
 
 **The divisions.** $240=5\cdot46+10$; $46=4\cdot10+6$; $10=1\cdot6+4$; $6=1\cdot4+2$; $4=2\cdot2+0$. Hence $d=2$.
@@ -113,7 +113,7 @@ Find $d=\gcd(240,46)$ and write it as a combination.
 **The end.** $=2\cdot46-9(240-5\cdot46)=47\cdot46-9\cdot240$. Check: $2162-2160=2$.
 :::
 
-::: esempio A congruence to solve
+::: esempio Solution of a linear congruence
 $17x\equiv10\pmod{43}$.
 
 **The inverse.** From the reading, $17^{-1}\equiv38$. Check: $17\cdot38=646=15\cdot43+1$.
@@ -123,7 +123,7 @@ $17x\equiv10\pmod{43}$.
 **The check.** $17\cdot36=612=14\cdot43+10$.
 :::
 
-::: esempio Coins to combine
+::: esempio Amounts obtainable with two tokens
 A machine accepts only tokens of $15$ and $21$, and gives change with the same tokens. Which amounts can be paid exactly?
 
 **The divisor.** $\gcd(15,21)=3$: every amount is a multiple of $3$.
@@ -164,21 +164,21 @@ From Python $3.8$ on `pow(a, -1, n)` gives the inverse, and raises an error when
 
 ## Common mistakes {#errori}
 
-::: errore Dividing the number and forgetting the modulus
+::: errore Division without reducing the modulus
 From $6x\equiv4\pmod{10}$ we pass to $3x\equiv2\pmod5$. Writing $3x\equiv2\pmod{10}$ loses the solution $x=9$.
 :::
 
-::: errore Looking for the inverse by factoring
+::: errore Inverse sought by factorisation
 The greatest common divisor can also be found from the factorisations, and for large numbers it is a closed road: factoring is hard, Euclid is fast. Cryptography lives on this difference.
 :::
 
-::: errore Believing that the combination is unique
+::: errore Uniqueness attributed to the Bézout coefficients
 $1=3\cdot5-2\cdot7$ and also $1=-4\cdot5+3\cdot7$. We can always add $7$ to the first coefficient and take $5$ from the second. What is unique is the inverse modulo $7$: $3\equiv-4$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Common divisors [base]
+::: esercizio Greatest common divisor and coefficients [base]
 With Euclid's algorithm find $\gcd(1071,462)$ and $\gcd(97,35)$.
 >>> soluzione
 **The first.** $1071=2\cdot462+147$; $462=3\cdot147+21$; $147=7\cdot21$: $21$.
@@ -186,7 +186,7 @@ With Euclid's algorithm find $\gcd(1071,462)$ and $\gcd(97,35)$.
 **The second.** Remainders $27,8,3,2,1$: they are coprime.
 :::
 
-::: esercizio Table of inverses [base]
+::: esercizio Inverses modulo seven and modulo eight [base]
 Find the inverse of every non-zero element modulo $7$. Then solve $3x\equiv5\pmod7$.
 >>> soluzione
 **The table.** $1\to1$, $2\to4$, $3\to5$, $4\to2$, $5\to3$, $6\to6$.
@@ -194,7 +194,7 @@ Find the inverse of every non-zero element modulo $7$. Then solve $3x\equiv5\pmo
 **The equation.** $x\equiv5\cdot5=25\equiv4$. Check: $3\cdot4=12\equiv5$.
 :::
 
-::: esercizio With and without solutions [medio]
+::: esercizio Number of solutions of a congruence [medio]
 How many solutions do these have, modulo the number indicated: $4x\equiv6\pmod{14}$; $4x\equiv5\pmod{14}$; $15x\equiv9\pmod{24}$?
 >>> soluzione
 **The first.** $d=2$ divides $6$: $2x\equiv3\pmod7$, $x\equiv5$. Two solutions, $5$ and $12$.
@@ -204,7 +204,7 @@ How many solutions do these have, modulo the number indicated: $4x\equiv6\pmod{1
 **The third.** $d=3$: $5x\equiv3\pmod8$, the inverse of $5$ is $5$, $x\equiv15\equiv7$. Three solutions: $7,15,23$.
 :::
 
-::: esercizio A crate of oranges [medio]
+::: esercizio Diophantine equation with positive solutions [medio]
 Oranges are sold in bags of $12$ and of $17$. A shop has ordered $200$ in all. How many bags of each type?
 >>> soluzione
 **The equation.** $12x+17y=200$. Modulo $12$: $5y\equiv200\equiv8$.
@@ -214,7 +214,7 @@ Oranges are sold in bags of $12$ and of $17$. A shop has ordered $200$ in all. H
 **The bags.** $y=4$ gives $12x=132$, $x=11$. With $y=16$ the oranges would already be $272$: unique solution.
 :::
 
-::: esercizio The worst case [avanzato]
+::: esercizio Lamé's theorem [avanzato]
 Prove that if Euclid, starting from $a>b$, makes $k$ divisions, then $b\ge F_{k+1}$, where $F_1=F_2=1$ are the Fibonacci numbers. What follows for the number of steps?
 >>> soluzione
 **Read the remainders from the bottom.** The last non-zero remainder is at least $1=F_2$. The one before it, which is a larger multiple of it, at least $2=F_3$.
@@ -228,21 +228,21 @@ Prove that if Euclid, starting from $a>b$, makes $k$ divisions, then $b\ge F_{k+
 
 ## Did you get it? {#domande}
 
-::: domanda Who has an inverse
+::: domanda Invertible elements modulo $30$
 Which of these numbers has an inverse modulo $30$?
 ( ) $9$ | It shares the factor $3$ with $30$.
 (x) $7$ | $7\cdot13=91=3\cdot30+1$.
 ( ) $25$ | It shares the factor $5$.
 :::
 
-::: domanda Reading Bézout
+::: domanda Inverse from Bézout's identity
 We know that $4\cdot25-9\cdot11=1$. What is the inverse of $11$ modulo $25$?
 ( ) $9$ | The sign matters: $11\cdot9=99\equiv-1$.
 ( ) $4$ | It is the coefficient of $25$, which vanishes modulo $25$.
 (x) $16$ | $-9\equiv16$, and $11\cdot16=176=7\cdot25+1$.
 :::
 
-::: domanda Cancelling
+::: domanda Cancellation of a coprime factor
 From $5x\equiv5y\pmod{12}$ can we conclude $x\equiv y\pmod{12}$?
 (x) Yes, because $5$ and $12$ are coprime. | Multiply by the inverse of $5$, which is $5$.
 ( ) Yes, because $5$ is a prime number. | With $n=10$ the $5$ is still prime and cancelling fails.

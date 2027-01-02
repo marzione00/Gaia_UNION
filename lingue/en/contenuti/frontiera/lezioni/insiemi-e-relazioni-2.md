@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Duplicate cards in an archive
+::: problema Duplicate records and transitivity
 A hospital has five cards. $1$ and $2$ have the same email address, $2$ and $3$ the same telephone, $4$ and $5$ the same customer code. How many people are there?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The friend of a friend
+::: previsione Relations that generate a partition
 Which of these relations between people splits everyone into separate groups, without overlaps?
 ( ) "Is a friend of"
 ( ) "Is taller than"
@@ -90,7 +90,7 @@ In the third example try to make the function injective; in the fourth try to ma
 
 Between finite sets the arrows count the elements. An injective function from $A$ to $B$ exists only if $|A|\le|B|$; a surjective one, with $A$ non-empty, only if $|A|\ge|B|$. The first observation, read backwards, is the **pigeonhole principle**: if there are more objects than drawers, in one there are at least two. If $|A|=|B|$, injective and surjective are the same thing. In the infinite world this coincidence breaks, and that is the theme of the next lesson.
 
-::: approfondimento Fractions are classes
+::: approfondimento Fractions as equivalence classes
 What is one half? $\tfrac12$, $\tfrac24$ and $\tfrac{50}{100}$ are different notations, and none has more right to the title than the others. Mathematics answers as follows: take all the pairs $(a,b)$ of integers with $b\neq0$, declare $(a,b)\sim(c,d)$ when $ad=bc$, and call a whole class a **rational number**. One half is the set of all its notations. To add two classes choose a notation of each, do the sum, and take the class of the result. At this point there is a check to be made, the most important one: if the chosen notations change, the result must fall in the same class. We say that the operation is **well defined**. An example that fails: "adding above and below", that is $\tfrac ab\star\tfrac cd=\tfrac{a+c}{b+d}$, gives $\tfrac12\star\tfrac13=\tfrac25$ and $\tfrac24\star\tfrac13=\tfrac37$. Same numbers in, different ones out: it is an operation on notations, and numbers escape it.
 :::
 
@@ -104,7 +104,7 @@ What is one half? $\tfrac12$, $\tfrac24$ and $\tfrac{50}{100}$ are different not
 
 ## Worked examples {#esempi}
 
-::: esempio Four relations under examination
+::: esempio Properties of four relations
 On the integers: $a\le b$; $a-b$ is even; $a\cdot b>0$; $|a-b|\le1$.
 
 **$a\le b$.** Reflexive, transitive, antisymmetric: an order.
@@ -116,7 +116,7 @@ On the integers: $a\le b$; $a-b$ is even; $a\cdot b>0$; $|a-b|\le1$.
 **$|a-b|\le1$.** Reflexive and symmetric. $1$ is linked to $2$, $2$ to $3$, and $1$ is at distance $2$ from $3$: transitivity is missing.
 :::
 
-::: esempio A function that forgets
+::: esempio Dependence on domain and codomain
 $f(x)=x^2$, considered on different sets.
 
 **From $\mathbb R$ to $\mathbb R$.** Neither injective, $f(2)=f(-2)$, nor surjective: the negatives are left out.
@@ -126,7 +126,7 @@ $f(x)=x^2$, considered on different sets.
 **The moral.** Domain and codomain are part of the function. Changing them changes the answers, with the same formula.
 :::
 
-::: esempio File fingerprints
+::: esempio Collisions of a hash function
 A program computes a fingerprint of $256$ bits for every file. Can it be injective?
 
 **Counting.** The fingerprints are $2^{256}$, the possible files unlimited. By the pigeonhole principle there are different files with the same fingerprint.
@@ -165,21 +165,21 @@ Every group has a head, and merging two groups means making one head point to th
 
 ## Common mistakes {#errori}
 
-::: errore Deducing reflexivity from the other two
+::: errore Reflexivity inferred from symmetry and transitivity
 "If $a\,R\,b$, by symmetry $b\,R\,a$, by transitivity $a\,R\,a$." The step requires that some $b$ linked to $a$ exists. An isolated element may be unrelated even to itself, like $0$ in $a\cdot b>0$.
 :::
 
-::: errore Taking antisymmetric for the opposite of symmetric
+::: errore Antisymmetry mistaken for lack of symmetry
 Equality has both properties. A relation with one mutual pair and one one-way pair has lost both.
 :::
 
-::: errore Swapping the two conditions
+::: errore Function confused with injectivity
 "Every $x$ has exactly one $y$" is the definition of function; "every $y$ has at most one $x$" is injectivity. The inverse exists when the reversed relation is itself a function.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Checking a table [base]
+::: esercizio Properties read from a table [base]
 On $\{1,2,3\}$ let $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Which properties does it have? Which pairs must be added to make it an equivalence?
 >>> soluzione
 **The properties.** Reflexive. For symmetry $(3,2)$ is missing. For transitivity, from $(1,2)$ and $(2,3)$, $(1,3)$ is missing. Antisymmetry fails on $(1,2)$ and $(2,1)$.
@@ -187,7 +187,7 @@ On $\{1,2,3\}$ let $R=\{(1,1),(2,2),(3,3),(1,2),(2,1),(2,3)\}$. Which properties
 **The closure.** Add $(3,2)$, $(1,3)$ and $(3,1)$: they are all the pairs, and there is a single class.
 :::
 
-::: esercizio What type of function [base]
+::: esercizio Classification of functions between integers [base]
 Say whether they are injective, surjective or bijective from $\mathbb Z$ to $\mathbb Z$: $n\mapsto n+3$; $n\mapsto 2n$; $n\mapsto\lfloor n/2\rfloor$ (the integer part).
 >>> soluzione
 **$n+3$.** Bijective, with inverse $n-3$.
@@ -197,7 +197,7 @@ Say whether they are injective, surjective or bijective from $\mathbb Z$ to $\ma
 **$\lfloor n/2\rfloor$.** Surjective, because $k$ is reached from $2k$; $2k+1$ gets there too, so injectivity is missing.
 :::
 
-::: esercizio Parallel lines [medio]
+::: esercizio Direction as a class of parallel lines [medio]
 Among the lines of the plane, is "having the same direction" an equivalence? And "being perpendicular"? Describe the classes.
 >>> soluzione
 **The same direction.** Yes. A class is a bundle of parallel lines, and corresponds to an angle in $[0,\pi)$: the quotient can be thought of as the set of directions.
@@ -205,7 +205,7 @@ Among the lines of the plane, is "having the same direction" an equivalence? And
 **Perpendicular.** Only symmetric. No line is perpendicular to itself, and two perpendiculars to a third are parallel.
 :::
 
-::: esercizio Counting equivalences [medio]
+::: esercizio Number of equivalence relations [medio]
 How many equivalence relations are there on a set of $3$ elements? And on one of $4$?
 >>> soluzione
 **Count the partitions.** With $3$: a single part, $1$ way; a pair and a single, $3$ ways; three singles, $1$. In all $5$.
@@ -215,7 +215,7 @@ How many equivalence relations are there on a set of $3$ elements? And on one of
 **The comparison.** The relations on $4$ elements are $2^{16}=65\,536$: equivalences are extremely rare.
 :::
 
-::: esercizio Hidden drawers [avanzato]
+::: esercizio Pigeonhole principle and divisibility [avanzato]
 Prove that among any $n+1$ integers there are always two whose difference is divisible by $n$.
 >>> soluzione
 **The drawers.** The function $f(a)=$ remainder of $a$ divided by $n$ has $n$ possible values, from $0$ to $n-1$.
@@ -227,21 +227,21 @@ Prove that among any $n+1$ integers there are always two whose difference is div
 
 ## Did you get it? {#domande}
 
-::: domanda What is missing
+::: domanda Missing property of a relation
 "$x$ and $y$ have at least one parent in common." Among people, why does it fail to be an equivalence?
 ( ) Reflexivity is missing. | Everyone has their own parents in common with themselves.
 ( ) Symmetry is missing. | Having something in common is mutual.
 (x) Transitivity is missing. | A half-sibling on the mother's side and one on the father's side may be unrelated.
 :::
 
-::: domanda Reading the arrows
+::: domanda Functions between finite sets of equal size
 A function from a set of $5$ elements to one of $5$ is surjective. Then:
 (x) It is also injective. | With the same finite number of elements the two things coincide.
 ( ) It may reach the same element twice. | The arrows are five: one wasted would leave someone out.
 ( ) We need the formula to know. | Counting is enough.
 :::
 
-::: domanda Where the classes end up
+::: domanda Cardinality of the classes
 On a set with $12$ elements there is an equivalence, and one class has $5$ elements. What is certain?
 ( ) All classes have $5$ elements. | The classes may have different sizes, and $12$ has no factor $5$.
 ( ) There are at least three classes. | They could be two, of $5$ and of $7$.

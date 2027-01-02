@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il cancello della biblioteca
+::: problema Formalizzazione di un regolamento
 Il regolamento dice: «Il cancello si apre se il badge è valido e non è notte o c'è il custode». È notte, il custode è al suo posto, il tuo badge è scaduto. Il cancello si apre?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il contrario di «tutti»
+::: previsione Negazione di un'affermazione universale
 Il professore dice: «Tutti gli studenti hanno superato l'esame». Quale frase è vera esattamente quando la sua è falsa?
 ( ) Nessuno studente ha superato l'esame.
 (x) Almeno uno studente non ha superato l'esame.
@@ -85,7 +85,7 @@ $$\parte{r}{\forall x\,\exists y}\;R(x,y)\qquad\qquad\parte{c}{\exists y\,\foral
 
 Laboratorio e tavole hanno un costo che conviene conoscere. Con $n$ lettere le righe sono $2^n$: otto con tre lettere, più di un milione con venti. Le colonne possibili sono $2^{2^n}$, cioè sedici con due lettere. Tutte e sedici si costruiscono usando soltanto $\lnot$ e $\land$, perché $p\lor q\equiv\lnot(\lnot p\land\lnot q)$. Basta perfino un connettivo solo, $\lnot(p\land q)$, ed è il motivo per cui un intero processore si può costruire con un unico tipo di porta.
 
-::: approfondimento Vero a vuoto
+::: approfondimento Verità vacua
 «Tutti i miei elicotteri sono rossi». Chi è privo di elicotteri dice la verità? In logica sì. La frase $\forall x\,\big(H(x)\to R(x)\big)$ si smentisce mostrando un elicottero di un altro colore, e mostrarlo è impossibile. Lo stesso vale per la gemella «tutti i miei elicotteri sono blu», e le due insieme vanno d'accordo: affermano soltanto che gli elicotteri sono zero. La convenzione sembra un cavillo e invece fa risparmiare eccezioni ovunque. Il programma che controlla se tutti gli elementi di un elenco sono positivi risponde di sì davanti all'elenco vuoto, e così l'elenco spezzato in due parti, una delle quali vuota, dà lo stesso risultato dell'elenco intero. Python fa proprio questo: `all([])` vale `True`, `any([])` vale `False`.
 :::
 
@@ -99,7 +99,7 @@ Laboratorio e tavole hanno un costo che conviene conoscere. Con $n$ lettere le r
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una condizione da raddrizzare
+::: esempio Semplificazione di una condizione
 In un programma si legge: `if not (età < 18 or not iscritto)`. Riscriverla senza la negazione esterna.
 
 **I pezzi.** $p$: età sotto $18$; $q$: iscritto. La condizione è $\lnot(p\lor\lnot q)$.
@@ -109,7 +109,7 @@ In un programma si legge: `if not (età < 18 or not iscritto)`. Riscriverla senz
 **Il risultato.** `if età >= 18 and iscritto`: maggiorenne e iscritto. La stessa macchina, scritta in modo leggibile.
 :::
 
-::: esempio Negare la definizione di limite
+::: esempio Negazione della definizione di limite
 $a_n\to L$ significa $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varepsilon$. Che cosa significa che $L$ è estraneo al limite?
 
 **La negazione attraversa.** $\exists\varepsilon>0\;\forall N\;\exists n>N\;\;|a_n-L|\ge\varepsilon$.
@@ -119,7 +119,7 @@ $a_n\to L$ significa $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\v
 **Un caso.** Per $(-1)^n$ e $L=1$: con $\varepsilon=1$ ogni $n$ dispari sta a distanza $2$, e di dispari ce ne sono oltre ogni $N$.
 :::
 
-::: esempio Il più grande dei numeri
+::: esempio Ordine dei quantificatori sui naturali
 Sui numeri naturali, $\forall x\,\exists y\;(y>x)$ e $\exists y\,\forall x\;(y>x)$ sono vere o false?
 
 **La prima.** Vera: dato $x$ si prende $y=x+1$. Il testimone cambia con $x$.
@@ -159,21 +159,21 @@ La seconda coppia è l'errore più comune: negando una «o» si dimentica di tra
 
 ## Gli errori tipici {#errori}
 
-::: errore Negare una frase cambiandone soltanto l'inizio
+::: errore Negazione limitata al quantificatore
 La negazione di «ogni libro ha un errore» è «c'è un libro senza errori». «Ogni libro è senza errori» è un'altra affermazione, molto più forte.
 :::
 
-::: errore Leggere $\lor$ come un'alternativa secca
+::: errore Disgiunzione letta come esclusiva
 «Sconto per chi ha meno di $18$ anni o è studente» vale anche per lo studente di sedici anni. L'alternativa che esclude ha un simbolo suo, $\oplus$, e va dichiarata.
 :::
 
-::: errore Scambiare i quantificatori
+::: errore Scambio di quantificatori diversi
 «Per ogni malattia esiste una cura» e «esiste una cura per ogni malattia» si distinguono a fatica nel parlato. Nella formula sono $\forall m\,\exists c$ e $\exists c\,\forall m$, e la seconda promette la medicina universale.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il cancello, due volte [base]
+::: esercizio Due interpretazioni di una frase ambigua [base]
 Con $b$ badge valido, $n$ notte, $c$ custode, scrivi le due letture del regolamento e trova una riga in cui differiscono, diversa da quella del problema.
 >>> soluzione
 **Le letture.** $(b\land\lnot n)\lor c$ e $b\land(\lnot n\lor c)$.
@@ -183,7 +183,7 @@ Con $b$ badge valido, $n$ notte, $c$ custode, scrivi le due letture del regolame
 **La riga.** Di giorno, custode presente, badge scaduto: $b$ falsa, $n$ falsa, $c$ vera.
 :::
 
-::: esercizio Negare quattro frasi [base]
+::: esercizio Negazione di proposizioni composte [base]
 Nega: «piove e fa freddo»; «se studio passo l'esame»; «c'è un volo ogni giorno della settimana»; «esiste un numero primo pari».
 >>> soluzione
 **Le prime due.** «È asciutto oppure fa caldo», cioè $\lnot p\lor\lnot q$. «Studio e non passo l'esame», cioè $p\land\lnot q$.
@@ -191,7 +191,7 @@ Nega: «piove e fa freddo»; «se studio passo l'esame»; «c'è un volo ogni gi
 **Le altre.** «C'è un giorno senza voli». «Tutti i numeri primi sono dispari», che è falsa per colpa del $2$.
 :::
 
-::: esercizio Tautologie [medio]
+::: esercizio Riconoscimento delle tautologie [medio]
 Quali sono tautologie? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to p)$; $\big((p\to q)\land p\big)\to q$.
 >>> soluzione
 **La prima e la quarta.** Tautologie: il terzo escluso e il *modus ponens* scritto in una formula sola.
@@ -201,7 +201,7 @@ Quali sono tautologie? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to
 **La terza.** Falsa con $p$ falsa e $q$ vera: è il passaggio da una frase alla conversa.
 :::
 
-::: esercizio Tradurre con i quantificatori [medio]
+::: esercizio Traduzione con due quantificatori [medio]
 Sia $A(x,y)$ «$x$ ammira $y$». Scrivi: «qualcuno è ammirato da tutti»; «ognuno ammira qualcuno»; «qualcuno non ammira nessuno». Poi nega la prima.
 >>> soluzione
 **Le prime due.** $\exists y\,\forall x\,A(x,y)$ e $\forall x\,\exists y\,A(x,y)$: colonna piena, righe mai vuote.
@@ -211,7 +211,7 @@ Sia $A(x,y)$ «$x$ ammira $y$». Scrivi: «qualcuno è ammirato da tutti»; «og
 **La negazione della prima.** $\forall y\,\exists x\,\lnot A(x,y)$: ogni persona ha almeno qualcuno che è lontano dall'ammirarla.
 :::
 
-::: esercizio Un connettivo per tutti [avanzato]
+::: esercizio Completezza del connettivo di Sheffer [avanzato]
 Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ usando soltanto $\mid$.
 >>> soluzione
 **La negazione.** $p\mid p\equiv\lnot(p\land p)\equiv\lnot p$.
@@ -225,21 +225,21 @@ Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ us
 
 ## Hai capito? {#domande}
 
-::: domanda Una negazione da scegliere
+::: domanda Negazione di una frase quantificata
 «Ogni utente ha una password lunga almeno dodici caratteri.» La negazione è:
 ( ) Ogni utente ha una password più corta di dodici caratteri. | Troppo: per smentire «ogni» basta un caso.
 (x) C'è un utente con una password più corta di dodici caratteri. | Il quantificatore si scambia e la proprietà si nega.
 ( ) C'è un utente con una password di almeno dodici caratteri. | Il quantificatore è cambiato, la proprietà è rimasta com'era.
 :::
 
-::: domanda Quando la freccia è vera
+::: domanda Valori di verità dell'implicazione
 «Se il treno è in ritardo, il biglietto è rimborsato.» Il treno arriva puntuale e il biglietto non viene rimborsato. La frase è:
 ( ) Falsa. | Lo sarebbe con un ritardo senza rimborso.
 (x) Vera. | Con la premessa falsa la promessa è rispettata.
 ( ) Né vera né falsa. | Ogni proposizione ha uno dei due valori, e la tavola dice quale.
 :::
 
-::: domanda L'ordine dei quantificatori
+::: domanda Quantificatori sui numeri reali
 Sui numeri reali, quale frase è vera?
 ( ) $\exists y\,\forall x\;(x+y=0)$ | Servirebbe un solo opposto per tutti i numeri.
 (x) $\forall x\,\exists y\;(x+y=0)$ | Ogni numero ha il suo opposto, $y=-x$.

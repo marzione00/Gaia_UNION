@@ -4,7 +4,7 @@ sottotitolo: Testi da interpretare, dogane da presidiare, guasti da annunciare: 
 applica: formalismo esempi esercizi
 
 # problema
-::: problema Una sonda perduta per un'unità di misura ¦ A probe lost for a unit of measurement
+::: problema Perdita della Mars Climate Orbiter ¦ Loss of the Mars Climate Orbiter
 Il $23$ settembre $1999$ la sonda Mars Climate Orbiter arrivò a Marte dopo nove mesi di viaggio, passò dietro il pianeta e non tornò più. Le istruzioni erano corrette, i calcoli pure. Un programma a terra scriveva in un file la spinta dei piccoli motori in libbre per secondo; un altro la leggeva credendola in newton per secondo, $4{,}45$ volte più piccola. Quel numero passò da un programma all'altro per mesi. Che cosa sarebbe servito per fermarlo?
 @ On $23$ September $1999$ the probe Mars Climate Orbiter reached Mars after a journey of nine months, passed behind the planet and never came back. The instructions were correct, and so were the calculations. A program on the ground wrote the thrust of the small engines in a file in pound-force seconds; another read it believing it to be in newton seconds, $4.45$ times smaller. That number passed from one program to the other for months. What would have been needed to stop it?
 :::
@@ -26,7 +26,7 @@ L'analogia ha due limiti.
 @ A refused suitcase goes back. A refused datum must be told to somebody, otherwise it disappears, and a line that has disappeared is worse than a wrong line.
 
 # esperimento
-::: previsione Dieci monete da dieci centesimi ¦ Ten ten-cent coins
+::: previsione Importi decimali in virgola mobile ¦ Decimal amounts in floating point
 Un programma parte da `s = 0.0` e per dieci volte esegue `s = s + 0.1`. Che cosa risponde `s == 1.0`?
 @ A program starts from `s = 0.0` and ten times runs `s = s + 0.1`. What does `s == 1.0` answer?
 ( ) Vero.
@@ -81,13 +81,13 @@ Se un dato è sbagliato, più vicino al suo ingresso compare l'errore, meno righ
 :::
 **Unità e formati.** Un numero nudo è un'informazione a metà. Il nome della colonna deve dire l'unità, `spinta_N_s`, `prezzo_cent`; le date si scrivono `2027-03-04`, che ha una sola lettura e si ordina come testo; la codifica dei caratteri si dichiara.
 @ **Units and formats.** A bare number is half a piece of information. The name of the column must say the unit, `thrust_N_s`, `price_cent`; dates are written `2027-03-04`, which has a single reading and sorts as text; the encoding of the characters is declared.
-::: approfondimento Il file che nessuno contestò ¦ The file nobody challenged
+::: approfondimento Contratti fra componenti ¦ Contracts between components
 L'inchiesta sulla sonda perduta racconta più di un'unità sbagliata. La specifica del file esisteva e chiedeva i newton per secondo. Per i primi mesi il file fu inutilizzabile per altri difetti, e i valori arrivarono per posta. Quando i dati cominciarono a scorrere, i navigatori notarono che la traiettoria si spostava più del previsto, e lo dissero a voce, senza aprire una segnalazione formale. L'ultima correzione portò la sonda a passare a circa $57$ chilometri dal suolo invece di oltre $200$: troppo in basso per l'atmosfera. La commissione scrisse che le cause erano la mancanza di prove da un capo all'altro e la fiducia in un programma già usato. Una dogana sull'unità di misura sarebbe costata una riga: una colonna con il nome giusto e un confronto con un valore atteso.
 @ The inquiry on the lost probe tells of more than a wrong unit. The specification of the file existed and asked for newton seconds. For the first months the file was unusable because of other defects, and the values arrived by mail. When the data began to flow, the navigators noticed that the trajectory was shifting more than expected, and said so aloud, without opening a formal report. The last correction led the probe to pass at about $57$ kilometres from the ground instead of over $200$: too low for the atmosphere. The board wrote that the causes were the lack of end-to-end tests and the trust in a program already used. A customs post on the unit of measurement would have cost one line: a column with the right name and a comparison with an expected value.
 :::
 
 # esempi
-::: esempio Leggere un prezzo ¦ Reading a price
+::: esempio Lettura e convalida di un prezzo ¦ Reading and validation of a price
 Un negozio riceve i prezzi come testo: «12,50», «12.5», « 7 », «1.250,00», «gratis». Scrivi le regole della dogana e il valore in centesimi.
 @ A shop receives prices as text: "12,50", "12.5", " 7 ", "1.250,00", "free". Write the rules of the customs post and the value in cents.
 **La regola.** Si tolgono gli spazi ai bordi. Si accettano una o più cifre, poi facoltativamente un separatore, virgola o punto, e **una o due** cifre. Tutto il resto si rifiuta.
@@ -97,7 +97,7 @@ Un negozio riceve i prezzi come testo: «12,50», «12.5», « 7 », «1.250,00�
 **Il caso insidioso.** «1.250»: per un italiano è milleduecentocinquanta, per un inglese uno e un quarto. Tre cifre dopo il separatore si rifiutano. Una dogana preferisce chiedere piuttosto che indovinare.
 @ **The insidious case.** "1.250": for an Italian it is one thousand two hundred and fifty, for an English speaker one and a quarter. Three digits after the separator are refused. A customs post prefers asking to guessing.
 :::
-::: esempio Una spia per l'unità sbagliata ¦ A warning light for the wrong unit
+::: esempio Controllo di plausibilità di una misura ¦ Plausibility check of a measurement
 Un motorino dà a ogni accensione una spinta fra $3$ e $5$ newton per secondo. Nel file compaiono $0{,}81$, $0{,}95$, $1{,}02$. Che cosa può fare il programma?
 @ A small engine gives a thrust between $3$ and $5$ newton seconds at every firing. The file contains $0.81$, $0.95$, $1.02$. What can the program do?
 **L'intervallo.** I valori sono fuori da $[3,5]$: la dogana li rifiuta. Basta questo a fermare tutto.
@@ -159,21 +159,21 @@ Il nucleo, il ciclo che somma, è di due righe e ignora virgole, spazi e parole.
 @ The core, the loop that adds, is two lines long and ignores commas, spaces and words. All the effort is at the door, and it is the only place to touch if tomorrow files written in another way arrive.
 
 # errori
-::: errore Catturare tutto e tacere ¦ Catching everything and keeping silent
+::: errore Cattura indiscriminata delle eccezioni ¦ Indiscriminate exception catching
 Un blocco che cattura **qualunque** errore e prosegue nasconde anche gli sbagli di chi programma: un nome scritto male diventa una riga saltata. Si cattura il tipo di errore previsto, e lo si annota.
 @ A block that catches **any** error and goes on also hides the programmer's own mistakes: a misspelt name becomes a skipped line. We catch the expected kind of error, and note it.
 :::
-::: errore Sostituire un dato mancante con zero ¦ Replacing a missing datum with zero
+::: errore Valore assente sostituito con zero ¦ Missing value replaced by zero
 Una temperatura assente registrata come $0$ abbassa la media e sembra un giorno di gelo. «Assente» è un valore a sé, da tenere distinto fino alla fine.
 @ A missing temperature recorded as $0$ lowers the average and looks like a freezing day. "Missing" is a value of its own, to be kept distinct to the end.
 :::
-::: errore Tagliare a mano un formato noto ¦ Cutting a known format by hand
+::: errore Analisi manuale di un formato standard ¦ Manual parsing of a standard format
 Dividere una riga alla virgola funziona fino al giorno in cui un nome contiene una virgola fra virgolette. Per CSV, JSON, date esistono lettori già provati da milioni di persone.
 @ Splitting a line at the comma works until the day a name contains a comma between quotation marks. For CSV, JSON, dates there are readers already tested by millions of people.
 :::
 
 # esercizi
-::: esercizio Che cosa passa ¦ What passes [base]
+::: esercizio Testi accettati da una convalida ¦ Texts accepted by a validation [base]
 Una dogana accetta un voto se il testo, tolti gli spazi, è fatto di sole cifre e il numero sta fra $1$ e $10$. Che cosa succede a «8», « 10 », «7,5», «011», «zero», «»?
 @ A customs post accepts a mark if the text, with the spaces removed, is made of digits only and the number lies between $1$ and $10$. What happens to "8", " 10 ", "7,5", "011", "zero", ""?
 >>> soluzione
@@ -183,7 +183,7 @@ Una dogana accetta un voto se il testo, tolti gli spazi, è fatto di sole cifre 
 **Rifiutati.** «7,5» per la virgola, «zero» per le lettere, il testo vuoto perché senza cifre. «011» ha sole cifre e vale $11$: rifiutato dall'intervallo. «07» sarebbe passato, e bisogna decidere se va bene.
 @ **Refused.** "7,5" for the comma, "zero" for the letters, the empty text because it has no digits. "011" has digits only and is worth $11$: refused by the interval. "07" would have passed, and one must decide whether that is fine.
 :::
-::: esercizio Il resto in centesimi ¦ The change in cents [base]
+::: esercizio Calcolo del resto in centesimi ¦ Computation of the change in cents [base]
 Un caffè costa $1{,}10$ euro e si paga con $2$. In virgola mobile `2 - 1.10` stampa `0.8999999999999999`. Riscrivi il conto e spiega perché il risultato è esatto.
 @ A coffee costs $1.10$ euros and is paid for with $2$. In floating point `2 - 1.10` prints `0.8999999999999999`. Rewrite the calculation and explain why the result is exact.
 >>> soluzione
@@ -193,7 +193,7 @@ Un caffè costa $1{,}10$ euro e si paga con $2$. In virgola mobile `2 - 1.10` st
 **Perché.** Gli interi si rappresentano senza approssimazioni e la sottrazione fra interi è esatta. L'unica divisione avviene alla fine, per mostrare il numero.
 @ **Why.** Integers are represented without approximations and subtraction between integers is exact. The only division takes place at the end, to show the number.
 :::
-::: esercizio Una data che non esiste ¦ A date that does not exist [medio]
+::: esercizio Convalida di una data ¦ Validation of a date [medio]
 Scrivi in parole la dogana per una data `aaaa-mm-gg`. Che cosa risponde a `2027-02-29`, `2028-02-29`, `2027-13-01`, `27-1-5`? Quale funzione della lezione precedente serve?
 @ Write in words the customs post for a date `yyyy-mm-dd`. What does it answer to `2027-02-29`, `2028-02-29`, `2027-13-01`, `27-1-5`? Which function of the previous lesson is needed?
 >>> soluzione
@@ -206,7 +206,7 @@ Scrivi in parole la dogana per una data `aaaa-mm-gg`. Che cosa risponde a `2027-
 **L'ordine.** Il mese si controlla prima del giorno: chiedere quanti giorni ha il tredicesimo mese violerebbe il contratto della funzione.
 @ **The order.** The month is checked before the day: asking how many days the thirteenth month has would break the contract of the function.
 :::
-::: esercizio Invertire un dizionario ¦ Inverting a dictionary [medio]
+::: esercizio Inversione di un dizionario ¦ Inversion of a dictionary [medio]
 Un dizionario associa a ogni studente la sua classe. Si vuole l'elenco degli studenti di ogni classe. Descrivi il ciclo. Che cosa succede se si usa un dizionario che associa a ogni classe **uno** studente?
 @ A dictionary associates every student with his or her class. We want the list of the students of every class. Describe the loop. What happens if we use a dictionary that associates with every class **one** student?
 >>> soluzione
@@ -219,7 +219,7 @@ Un dizionario associa a ogni studente la sua classe. Si vuole l'elenco degli stu
 **Con un solo valore.** Ogni nuovo studente cancella il precedente, e resta l'ultimo di ogni classe. Se una funzione dà lo stesso valore a più persone, la sua inversa smette di essere una funzione: servono gli insiemi delle controimmagini.
 @ **With a single value.** Every new student erases the previous one, and the last of each class remains. If a function gives the same value to several people, its inverse stops being a function: we need the sets of the preimages.
 :::
-::: esercizio Quanto vale una cifra di controllo ¦ What a check digit is worth [avanzato]
+::: esercizio Errori rilevati da una cifra di controllo ¦ Errors detected by a check digit [avanzato]
 Il codice di un articolo ha dodici cifre $c_1,\dots,c_{12}$ e una tredicesima scelta in modo che $c_1+3c_2+c_3+3c_4+\dots+3c_{12}+c_{13}$ sia multiplo di $10$. Dimostra che un errore in una sola cifra è sempre scoperto. Quali scambi di due cifre vicine sfuggono?
 @ The code of an article has twelve digits $c_1,\dots,c_{12}$ and a thirteenth chosen so that $c_1+3c_2+c_3+3c_4+\dots+3c_{12}+c_{13}$ is a multiple of $10$. Prove that a mistake in a single digit is always discovered. Which swaps of two adjacent digits escape?
 >>> soluzione
@@ -234,7 +234,7 @@ Il codice di un articolo ha dodici cifre $c_1,\dots,c_{12}$ e una tredicesima sc
 :::
 
 # domande
-::: domanda Dove mettere i controlli ¦ Where to put the checks
+::: domanda Posizione dei controlli in un programma ¦ Position of the checks in a program
 Un programma di venti funzioni usa quantità lette da un file. Dove conviene controllare che siano positive?
 @ A program with twenty functions uses quantities read from a file. Where is it best to check that they are positive?
 ( ) Da nessuna parte: il file è affidabile. | Lo era anche quello della sonda, finché qualcuno lo cambiò.
@@ -244,7 +244,7 @@ Un programma di venti funzioni usa quantità lette da un file. Dove conviene con
 (x) Dove il testo diventa numero, una volta sola. | Da lì in poi ogni funzione può contarci.
 @ Where the text becomes a number, once only. | From there on every function can count on it.
 :::
-::: domanda Una riga illeggibile ¦ An unreadable line
+::: domanda Trattamento delle righe illeggibili ¦ Handling of unreadable rows
 Su diecimila righe tre sono illeggibili. Qual è il comportamento migliore?
 @ Out of ten thousand lines three are unreadable. What is the best behaviour?
 ( ) Leggerle come zero. | Uno zero inventato è indistinguibile da uno vero.
@@ -254,7 +254,7 @@ Su diecimila righe tre sono illeggibili. Qual è il comportamento migliore?
 ( ) Saltarle senza dire nulla. | Il totale sarebbe sbagliato, e nessuno lo saprebbe.
 @ Skipping them without saying anything. | The total would be wrong, and nobody would know.
 :::
-::: domanda A che cosa serve un'eccezione ¦ What an exception is for
+::: domanda Funzione di un'eccezione ¦ Function of an exception
 Perché una funzione che riceve un importo illeggibile solleva un'eccezione?
 @ Why does a function that receives an unreadable amount raise an exception?
 (x) Perché chi chiama non possa scambiare un guasto per un risultato. | Un valore qualunque verrebbe usato senza sospetto.

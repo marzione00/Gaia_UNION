@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A clock made of atoms
+::: problema Caesium atomic clock
 Since 1967 the second has been defined by counting $9\,192\,631\,770$ oscillations of the radiation that separates two levels of the caesium atom. A microwave oscillator has to stay tuned to that frequency. How do we discover that it has drifted by a few ten-thousandths of a hertz, one part in thirty thousand billion?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 The circuit in the lab prepares the qubit with $H$, adds a phase of $60°$ with the $P$ gate, closes with another $H$.
 
-::: previsione Sixty degrees of phase
+::: previsione Probability from an accumulated phase
 The hand has rotated by a sixth of a turn. With what probability does the final measurement give $0$?
 ( ) $100\%$
 (x) $75\%$
@@ -102,7 +102,7 @@ For the frequency we divide by $2\pi T$ as well: $\Delta\delta=\tfrac{1}{2\pi T\
 
 ## Worked examples {#esempi}
 
-::: esempio The precision of a caesium clock
+::: esempio Precision of a fountain clock
 In a fountain clock the atoms are launched upwards and fall back: the wait is $T=0.5\ \text{s}$. With a million atoms, what is the error on the frequency in a single cycle?
 
 **The phase.** $\Delta\varphi=\tfrac{1}{\sqrt{10^6}}=10^{-3}$ radians.
@@ -114,7 +114,7 @@ In a fountain clock the atoms are launched upwards and fall back: the wait is $T
 **Beyond.** By repeating the cycle for days and taking the average we arrive at a few parts in $10^{16}$. Satellite positioning lives on this precision: an error of a billionth of a second shifts the position by thirty centimetres.
 :::
 
-::: esempio Reconstructing a state
+::: esempio Reconstruction of a state from counts
 Three series of a thousand trials gave the result “plus” $810$ times along $x$, $801$ along $y$, $752$ along $z$. Which state was prepared?
 
 **The coordinates.** $x=2\cdot 0.810-1=0.620$; $y=0.602$; $z=0.504$.
@@ -126,7 +126,7 @@ Three series of a thousand trials gave the result “plus” $810$ times along $
 **The error.** With a thousand trials each coordinate has an uncertainty of about $0.03$, that is, a couple of degrees. The data are compatible with $\theta=60°$ and $\varphi=45°$.
 :::
 
-::: esempio How long it pays to wait
+::: esempio Choice of the waiting time
 We simulate an oscillator that is wrong by $0.02$ hertz and try to discover it. To work where the curve is steep a known phase of $-90°$ is added, so the probability becomes $\tfrac{1+\sin\varphi}{2}$ and the sign of $\delta$ can be seen.
 
 ```python Estimating a frequency
@@ -154,21 +154,21 @@ T = 10.0 s   estimate 0.0201 Hz   typical error 0.0002 Hz
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the complete turns
+::: errore Ambiguity of full turns
 From $p_0=0.75$ we obtain $\varphi=60°$, but also $300°$, $420°$ and so on. A long wait is precise and ambiguous. In practice we begin with short waits, which indicate the right turn, and lengthen them gradually. To distinguish $\varphi$ from $-\varphi$ the measurement is repeated with an additional phase of $90°$.
 :::
 
-::: errore Neglecting disturbances
+::: errore Omission of the loss of contrast
 During the wait the environment disturbs the phase, a little differently at each trial. The height of the fringes is reduced: $p_0=\tfrac{1+V\cos\varphi}{2}$, with the **contrast** $V$ smaller than $1$ and decreasing in time. Beyond a certain point waiting makes the result worse.
 :::
 
-::: errore Calling the numbers of a simulator quantum
+::: errore Quantum randomness attributed to a simulator
 The lab on this page computes the probabilities and then draws the results with an ordinary generator, which starts from a seed. It reproduces the right frequencies, and its sequence remains predictable. Unpredictability in principle requires a real physical device.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From frequency to phase [base]
+::: esercizio Phases compatible with an observed frequency [base]
 In a Ramsey experiment the result $0$ appears in $25\%$ of the cases. Which phases between $0°$ and $360°$ are compatible? With $T=2\ \text{s}$, which values of $\delta$ correspond to the two phases?
 >>> soluzione
 **The cosine.** $\tfrac{1+\cos\varphi}{2}=0.25$ gives $\cos\varphi=-\tfrac12$.
@@ -180,7 +180,7 @@ In a Ramsey experiment the result $0$ appears in $25\%$ of the cases. Which phas
 **The ambiguity.** To the two values others are added, spaced by $\tfrac{1}{T}=0.5\ \text{Hz}$, one for each complete turn.
 :::
 
-::: esercizio Three filters [base]
+::: esercizio Photon through three filters [base]
 A photon polarised horizontally meets a vertical filter: with what probability does it pass? And if before that one a filter inclined by $45°$ is inserted? Interpret the result on the sphere.
 >>> soluzione
 **One filter only.** $\cos^2 90°=0$: the photon is absorbed.
@@ -192,7 +192,7 @@ A photon polarised horizontally meets a vertical filter: with what probability d
 **On the sphere.** The axes are at $0°$, $90°$ and $180°$. It is the chain of measurements with $n=2$ of the previous lesson, which drags $\ket{0}$ into $\ket{1}$ with probability $\tfrac14$.
 :::
 
-::: esercizio Correcting an imperfect coin [medio]
+::: esercizio Von Neumann extractor [medio]
 A defective quantum generator gives $1$ with probability $0.6$, independently at each trial. Von Neumann proposed reading the bits in pairs: from $01$ we obtain $0$, from $10$ we obtain $1$, the pairs $00$ and $11$ are discarded. Prove that the result is fair and compute how many good bits are obtained on average per trial.
 >>> soluzione
 **The two useful pairs.** $01$ has probability $0.4\cdot 0.6=0.24$. $10$ has probability $0.6\cdot 0.4=0.24$. They are equal, whatever the imbalance.
@@ -204,7 +204,7 @@ A defective quantum generator gives $1$ with probability $0.6$, independently at
 **The essential hypothesis.** The trials must be independent. If one result influences the next, the procedure lets the imbalance through.
 :::
 
-::: esercizio The price of disturbances [medio]
+::: esercizio Phase error with reduced contrast [medio]
 With contrast $V$ the probability is $p_0=\tfrac{1+V\cos\varphi}{2}$. Find the error on the phase, show that it is smallest at $\varphi=90°$ and compute how many more trials are needed with $V=0.8$ to have the precision of the ideal case.
 >>> soluzione
 **The noise.** $p_0(1-p_0)=\tfrac{1-V^2\cos^2\varphi}{4}$, so $\Delta p=\tfrac{\sqrt{1-V^2\cos^2\varphi}}{2\sqrt N}$.
@@ -218,7 +218,7 @@ With contrast $V$ the probability is $p_0=\tfrac{1+V\cos\varphi}{2}$. Find the e
 **The trials.** To compensate, $1.25^2\approx 1.56$ times the trials are needed, $56\%$ more.
 :::
 
-::: esercizio The best wait [avanzato]
+::: esercizio Optimal waiting time [avanzato]
 The contrast decays as $V=e^{-T/T_2}$, where $T_2$ is a constant of the device. A total time $\tau$ is available, to be divided into trials of duration $T$, so $N=\tau/T$. Which $T$ makes the error on the frequency smallest, working at $90°$?
 >>> soluzione
 **The error.** $\Delta\delta=\dfrac{1}{2\pi T\,V\sqrt N}=\dfrac{1}{2\pi\,T\,e^{-T/T_2}\sqrt{\tau/T}}=\dfrac{e^{T/T_2}}{2\pi\sqrt{\tau\,T}}$.
@@ -232,21 +232,21 @@ The contrast decays as $V=e^{-T/T_2}$, where $T_2$ is a constant of the device. 
 
 ## Did you get it? {#domande}
 
-::: domanda Why start from the equator
+::: domanda Role of the first Hadamard gate
 In Ramsey interferometry, what would happen without the first $H$ gate?
 ( ) The phase would accumulate more slowly. | The speed of rotation depends on $\delta$, and it would stay the same.
 (x) The phase would be unobservable, because $\ket{0}$ lies on a pole. | Rotating around the vertical axis leaves the poles still. A state with both amplitudes is needed.
 ( ) The fringes would have twice the period. | The fringes would disappear: the final probability would be $\tfrac12$ for every wait.
 :::
 
-::: domanda Improving the precision
+::: domanda Reduction of the frequency error
 We want to halve the error on the frequency, with negligible disturbances. Which choice is enough?
 ( ) Doubling the number of trials. | The error is reduced by $\sqrt2$, about $29\%$ less. To halve it four times the trials would be needed.
 (x) Doubling the waiting time. | The error is inversely proportional to $T$.
 ( ) Measuring the same qubit several times at the end of each trial. | The readings after the first repeat its result and carry no new information.
 :::
 
-::: domanda How many axes are needed
+::: domanda Allocation of the copies among the axes
 Three thousand copies of an unknown state are prepared. How is it best to use them to reconstruct it?
 ( ) Measure them all along $z$, to have the greatest precision. | The height would be well known, and the relative phase would remain unknown.
 ( ) Measure each copy along $x$, then along $y$, then along $z$. | The first measurement changes the state, and the other two describe what the first has left.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A fox reading the newspaper
+::: problema Image generated from a sentence
 You write “a fox reading the newspaper, watercolour”, and a few seconds later the watercolour is there. Nobody had painted it. How does a sentence guide a generator that only knows how to remove noise? And when tomorrow you see a photo of the mayor shaking hands with a thief, how will you know whether it happened?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Insisting more
+::: previsione Guidance strength and variety
 We ask for points of the second class, and with insistence $1$ $96.9\%$ meet the request. Raising the insistence to $6$, what happens to the $160$ invented points?
 ( ) They become perfect: all right and as varied as the true examples.
 (x) They all meet the request, and pile up in a narrow area.
@@ -84,7 +84,7 @@ Without a fingerprint, saying “a machine wrote this” is a diagnosis, with fa
 - **People.** Putting a real face into a scene that never happened can destroy a reputation in an hour. In many places it is forbidden, and everywhere it does harm.
 - **Mirror.** “A doctor”, “a person cleaning”: without other indications the generator gives back what was most frequent in the data, stereotypes included, and with insistence exaggerates them.
 
-::: approfondimento Signing the origin
+::: approfondimento Certification of origin
 Instead of looking for fakes we can certify what is true. A camera can sign every shot with a cryptographic key, and every program that modifies it can add a signed line: crop, brightness, generated element. Whoever looks reads the story of the image. An open standard for these stories was published in $2022$ by a group of companies and broadcasters. A photo without a story remains possible: it only means that nobody vouches for it.
 :::
 
@@ -102,7 +102,7 @@ At every step we climb towards the images for which $p(x)\,p(c\mid x)^w$ is larg
 
 ## Worked examples {#esempi}
 
-::: esempio How much is saved by working small
+::: esempio Diffusion in a latent space
 An image is $512\times512$ with three colours. The hourglass reduces it to $64\times64$ with four channels. How many times fewer numbers? If the cost of attention grows with the square of the places, how much is saved there, counting one place per square?
 
 **The numbers.** $786\,432$ against $16\,384$: $48$ times fewer.
@@ -112,7 +112,7 @@ An image is $512\times512$ with three colours. The hourglass reduces it to $64\t
 **The reading.** It is the reason why these programs work even on a home computer.
 :::
 
-::: esempio Counting the greens
+::: esempio Statistical detection of a watermark
 A text of $200$ words contains $130$ green ones. Is it chance? And $58$ out of $100$?
 
 **The first.** $z=\tfrac{130-100}{\sqrt{50}}\approx 4.24$: by chance it happens about once in a hundred thousand times.
@@ -122,7 +122,7 @@ A text of $200$ words contains $130$ green ones. Is it chance? And $58$ out of $
 **The reading.** The share of greens is similar, $65\%$ and $58\%$. The length makes the difference: on a short message the fingerprint is silent.
 :::
 
-::: esempio The unjust accusation
+::: esempio False positives of a detector
 A detector without a key recognises $90\%$ of the essays written by a machine and wrongly accuses $2\%$ of those written by students. In a school $5\%$ of the essays are generated. An essay is flagged: with what probability is it really generated?
 
 **The flags.** $0.05\cdot0.9=0.045$ right and $0.95\cdot0.02=0.019$ wrong.
@@ -169,21 +169,21 @@ In order: a text without a fingerprint, one with it, the same with $30\%$ of the
 
 ## Common mistakes {#errori}
 
-::: errore Raising the insistence to get more quality
+::: errore Excessive guidance
 Up to a point the images improve, because the off-topic ones vanish. Beyond it, colours saturate, subjects all become alike, and stereotypes are accentuated.
 :::
 
-::: errore Trusting the eye
+::: errore Visual recognition of fakes
 Hands with six fingers were a defect of a certain era. Today's signs will be corrected tomorrow. For an important photo we look for the source: who took it, where, who else was present, where it first appeared.
 :::
 
-::: errore Thinking that a fingerprint proves everything
+::: errore Absence of a watermark taken as proof
 The fingerprint is there if whoever generates puts it there. Its absence says little: the text may come from a person, from another model, or have been rewritten.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A guided step [base]
+::: esercizio Guided diffusion step [base]
 Without the request the network estimates $\epsilon=(0.2;-0.4)$, with the request $(0.5;-0.1)$. Calculate $\hat\epsilon$ with $w=0$, $w=1$ and $w=4$.
 >>> soluzione
 **The difference** is $(0.3;0.3)$.
@@ -191,7 +191,7 @@ Without the request the network estimates $\epsilon=(0.2;-0.4)$, with the reques
 **The three cases.** $(0.2;-0.4)$; $(0.5;-0.1)$; $(0.2+1.2;-0.4+1.2)=(1.4;0.8)$.
 :::
 
-::: esercizio Looking for the fingerprint [base]
+::: esercizio Watermark detection threshold [base]
 How many green words are needed, out of $400$, to reach $z=4$? And out of $100$? What percentages are they?
 >>> soluzione
 **Out of $400$.** $200+4\cdot10=240$, $60\%$.
@@ -199,7 +199,7 @@ How many green words are needed, out of $400$, to reach $z=4$? And out of $100$?
 **Out of $100$.** $50+4\cdot5=70$, $70\%$.
 :::
 
-::: esercizio Captions and images [medio]
+::: esercizio Contrastive loss between texts and images [medio]
 In a batch of four pairs, the similarities between the first image and the four captions are $5$, $2$, $1$, $1$. With a softmax, what probability does the right caption, the first, receive? What loss? Why do larger batches make the task more instructive?
 >>> soluzione
 **The exponentials.** $148.4$; $7.39$; $2.72$; $2.72$, sum $161.2$.
@@ -209,7 +209,7 @@ In a batch of four pairs, the similarities between the first image and the four 
 **Large batches** contain almost right captions: to tell “fox sleeping” from “fox reading” the network must look at the details.
 :::
 
-::: esercizio When it is worth flagging [medio]
+::: esercizio Frequency needed for a reliable report [medio]
 With the detector of the example, what must the share of generated essays be for a flag to be right in $95\%$ of cases? And, staying at $5\%$ generated, how low must the share of wrong accusations fall?
 >>> soluzione
 **The share.** We need $\tfrac{0.9q}{0.02(1-q)}=19$, that is $\tfrac q{1-q}=0.422$ and $q\approx 30\%$.
@@ -217,7 +217,7 @@ With the detector of the example, what must the share of generated essays be for
 **The accusations.** $\tfrac{0.045}{0.95f}=19$ gives $f\approx 0.25\%$: eight times stricter.
 :::
 
-::: esercizio Mixing two requests [avanzato]
+::: esercizio Composition of two conditions [avanzato]
 You want images described **together** by $c_1$ and by $c_2$, and you have a network that estimates the noise with one request at a time. Assuming that, given the image, the two labels are independent, write the estimate to use. How does it change if you want $c_1$ and **never** $c_2$? What risk do you see?
 >>> soluzione
 **Together.** $p(x)\,p(c_1\mid x)\,p(c_2\mid x)$ gives $\hat\epsilon=\epsilon(x)+w_1\big(\epsilon(x,c_1)-\epsilon(x)\big)+w_2\big(\epsilon(x,c_2)-\epsilon(x)\big)$.
@@ -229,21 +229,21 @@ You want images described **together** by $c_1$ and by $c_2$, and you have a net
 
 ## Did you get it? {#domande}
 
-::: domanda What the request does
+::: domanda Role of the condition in the network
 In a generator from noise the user's sentence enters…
 ( ) at the end, to discard off-topic images. | That can be done too, and it is an extra check.
 (x) at every step, and shifts the estimate of the noise. | The same network estimates with and without the sentence, and the difference guides the step.
 ( ) only once, to choose an image from an archive. | No archive is consulted: the image forms from the noise.
 :::
 
-::: domanda A known face
+::: domanda Verification of a suspicious image
 You receive the photo of a politician in an embarrassing situation. What is the most solid check?
 (x) Trace who published it first and look for independent confirmation. | Provenance remains a good criterion even when fakes become perfect.
 ( ) Pass it through an automatic detector. | It gives a probability, with false alarms in both directions.
 ( ) Enlarge it and look for wrong fingers or shadows. | Today it may help, tomorrow it will not, and a true photo may have defects.
 :::
 
-::: domanda A missing mark
+::: domanda Interpretation of a low score
 You look for the fingerprint of a certain model in an article, and $z=0.3$. What do you conclude?
 ( ) A person wrote it. | It could come from another model, or have been rewritten.
 ( ) That model wrote it, with little insistence. | Such a value is typical of any text.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che cosa segna il tachimetro
+::: problema Velocità media e velocità istantanea
 Un'auto percorre $150$ km in due ore. La media è $75$ km/h, e il tachimetro ha segnato $30$ in città e $130$ in autostrada. Che cosa misura il tachimetro, se in un istante l'auto percorre zero chilometri?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La secante si avvicina
+::: previsione Secanti e tangente
 Per $f(x)=x^2$ la retta che passa per i punti di ascissa $1$ e $1+h$ ha pendenza $2+h$. Quale pendenza ha la retta che sfiora la curva in $x=1$?
 ( ) $1$
 (x) $2$
@@ -83,7 +83,7 @@ Derivando $f'$ si ottiene la **derivata seconda** $f''$, che misura quanto in fr
 
 La derivata ha un'unità di misura: quella di $f$ divisa per quella di $x$. Metri al secondo, euro per chilogrammo, gradi per chilometro. Controllarla scopre molti errori prima di fare i conti.
 
-::: approfondimento Due notazioni, due uomini
+::: approfondimento Notazioni di Newton e di Leibniz
 Newton scriveva $\dot x$ e pensava a grandezze che scorrono nel tempo. Leibniz scriveva $\tfrac{dy}{dx}$ e pensava a differenze piccolissime fra termini vicini. Le due scuole litigarono per decenni sulla priorità dell'invenzione, che oggi si attribuisce a entrambi in modo indipendente. La notazione di Leibniz vinse nel continente, perché suggerisce da sola le regole: nella derivata di una funzione composta, $\tfrac{dy}{dx}=\tfrac{dy}{du}\cdot\tfrac{du}{dx}$ sembra una semplificazione fra frazioni. La somiglianza aiuta a ricordare e ha bisogno di una dimostrazione, che arriva nella prossima lezione. I matematici inglesi, fedeli al punto di Newton, restarono indietro per un secolo: anche una buona scrittura fa parte della matematica.
 :::
 
@@ -99,7 +99,7 @@ Newton scriveva $\dot x$ e pensava a grandezze che scorrono nel tempo. Leibniz s
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una tangente
+::: esempio Retta tangente e approssimazione lineare
 Trovare la tangente a $f(x)=x^3$ in $x=2$ e usarla per stimare $2{,}01^3$.
 
 **La derivata.** $f'(x)=3x^2$, $f'(2)=12$.
@@ -109,7 +109,7 @@ Trovare la tangente a $f(x)=x^3$ in $x=2$ e usarla per stimare $2{,}01^3$.
 **La stima.** $8+12\cdot0{,}01=8{,}12$. Il valore vero è $8{,}120601$: lo scarto è seicento milionesimi.
 :::
 
-::: esempio Leggere una derivata con le unità
+::: esempio Unità di misura di una derivata
 Il costo di produrre $q$ chilogrammi è $C(q)=500+12q-0{,}01q^2$ euro. Quanto vale $C'(100)$ e che cosa dice?
 
 **La derivata.** $C'(q)=12-0{,}02q$, quindi $C'(100)=10$ euro per chilogrammo.
@@ -119,7 +119,7 @@ Il costo di produrre $q$ chilogrammi è $C(q)=500+12q-0{,}01q^2$ euro. Quanto va
 **La differenza dalla media.** Il costo medio è $\tfrac{1600}{100}=16$ euro. Per decidere se produrre di più conta il costo del prossimo, che è la derivata.
 :::
 
-::: esempio Il caffè che si raffredda
+::: esempio Legge di raffreddamento
 La temperatura di una tazza è $T(t)=20+70\,e^{-t/20}$ gradi, con $t$ in minuti. A che velocità si raffredda all'inizio e dopo $20$ minuti?
 
 **La derivata.** $T'(t)=-3{,}5\,e^{-t/20}$: il fattore $-\tfrac1{20}$ esce dall'esponente, come spiegherà la regola della catena.
@@ -129,7 +129,7 @@ La temperatura di una tazza è $T(t)=20+70\,e^{-t/20}$ gradi, con $t$ in minuti.
 **Una regola nascosta.** $T'=-\tfrac1{20}(T-20)$: la rapidità è proporzionale alla differenza con la stanza. Molte leggi della natura si scrivono così, come legami fra una grandezza e la sua derivata.
 :::
 
-::: esempio Una curva senza tangente
+::: esempio Punti privi di derivata
 Studiare la derivata di $f(x)=\sqrt[3]x$ e di $g(x)=|x|$ in zero.
 
 **La radice cubica.** $\dfrac{\sqrt[3]h}h=\dfrac1{\sqrt[3]{h^2}}\to+\infty$: la tangente è verticale, e la derivata come numero manca.
@@ -159,21 +159,21 @@ Riducendo $h$ di dieci volte il primo errore si divide per dieci, il secondo per
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere il valore con la pendenza
+::: errore Confusione fra valore e pendenza
 Una funzione può essere altissima e piatta, oppure valere zero ed essere ripidissima. $f(c)$ dice dove si è, $f'(c)$ dice come si sta andando.
 :::
 
-::: errore Sostituire h = 0 nel rapporto
+::: errore Sostituzione prematura di $h=0$
 Si ottiene $\tfrac00$. Prima si semplifica, con $h$ diverso da zero, poi si passa al limite.
 :::
 
-::: errore Usare la regola della potenza con l'esponenziale
+::: errore Regola della potenza sull'esponenziale
 La derivata di $x^3$ è $3x^2$; quella di $3^x$ è $3^x\ln3$. Nel primo caso varia la base, nel secondo l'esponente.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla definizione [base]
+::: esercizio Derivata dalla definizione [base]
 Calcola con il rapporto incrementale la derivata di $f(x)=\tfrac1x$ e di $g(x)=5x-3$.
 >>> soluzione
 **La prima.** $\dfrac1h\left(\dfrac1{x+h}-\dfrac1x\right)=\dfrac{-1}{x(x+h)}\to-\dfrac1{x^2}$.
@@ -181,7 +181,7 @@ Calcola con il rapporto incrementale la derivata di $f(x)=\tfrac1x$ e di $g(x)=5
 **La seconda.** $\dfrac{5h}h=5$: una retta coincide con la propria tangente.
 :::
 
-::: esercizio Tangenti [base]
+::: esercizio Equazioni di rette tangenti [base]
 Scrivi la tangente a $e^x$ in $0$ e a $\sin x$ in $\pi$. Usa la prima per stimare $e^{0{,}03}$.
 >>> soluzione
 **Le rette.** $y=1+x$; $y=-(x-\pi)$, perché $\cos\pi=-1$.
@@ -189,7 +189,7 @@ Scrivi la tangente a $e^x$ in $0$ e a $\sin x$ in $\pi$. Usa la prima per stimar
 **La stima.** $1{,}03$, contro $1{,}030455$.
 :::
 
-::: esercizio Una tangente da un punto esterno [medio]
+::: esercizio Tangenti da un punto esterno [medio]
 Trova le tangenti alla parabola $y=x^2$ che passano per $(1,-3)$.
 >>> soluzione
 **La tangente generica.** In $a$: $y=a^2+2a(x-a)=2ax-a^2$.
@@ -199,7 +199,7 @@ Trova le tangenti alla parabola $y=x^2$ che passano per $(1,-3)$.
 **Le rette.** $y=6x-9$ e $y=-2x-1$.
 :::
 
-::: esercizio Raccordare due strade [medio]
+::: esercizio Raccordo derivabile di due funzioni [medio]
 $f(x)=x^2$ per $x\le1$ e $f(x)=ax+b$ per $x>1$. Trova $a$ e $b$ perché la curva sia priva di salti e di spigoli.
 >>> soluzione
 **Nessun salto.** $a+b=1$.
@@ -209,7 +209,7 @@ $f(x)=x^2$ per $x\le1$ e $f(x)=ax+b$ per $x>1$. Trova $a$ e $b$ perché la curva
 **Il resto.** La curvatura cambia di colpo da $2$ a $0$: chi guida un treno lo sentirebbe, e per questo i raccordi ferroviari sono più elaborati.
 :::
 
-::: esercizio Derivabile con derivata che oscilla [avanzato]
+::: esercizio Derivata discontinua [avanzato]
 $f(x)=x^2\sin\tfrac1x$ per $x\neq0$, $f(0)=0$. Dimostra che è derivabile in $0$, e che $f'$ è priva di limite per $x\to0$. Usa che per $x\neq0$ vale $f'(x)=2x\sin\tfrac1x-\cos\tfrac1x$.
 >>> soluzione
 **In zero.** $\dfrac{h^2\sin(1/h)}h=h\sin\tfrac1h$, compreso fra $-|h|$ e $|h|$: tende a $0$, quindi $f'(0)=0$.
@@ -221,21 +221,21 @@ $f(x)=x^2\sin\tfrac1x$ per $x\neq0$, $f(0)=0$. Dimostra che è derivabile in $0$
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere un segno
+::: domanda Interpretazione del segno della derivata
 In un punto $f(c)=5$ e $f'(c)=-2$. Che cosa accade appena a destra di $c$?
 ( ) $f$ è negativa. | Vale circa $5$: è la pendenza a essere negativa.
 (x) $f$ è un poco minore di $5$. | Scende di circa $2$ per ogni unità.
 ( ) $f$ vale $3$. | Sarebbe la stima a distanza $1$, lontano dal punto.
 :::
 
-::: domanda Continua o derivabile
+::: domanda Continuità senza derivabilità
 Quale funzione è continua in $0$ senza essere derivabile lì?
 ( ) $\operatorname{sgn}x$ | Ha un salto: manca già la continuità.
 ( ) $x|x|$ | Il rapporto incrementale è $|h|\to0$: è derivabile.
 (x) $\sqrt{|x|}$ | Continua, con pendenze che crescono senza limite ai due lati.
 :::
 
-::: domanda L'unità giusta
+::: domanda Significato fisico di una derivata
 $T(h)$ è la temperatura in gradi alla quota $h$ in metri. $T'(1000)=-0{,}0065$ significa che:
 (x) A mille metri la temperatura scende di circa $6{,}5$ gradi per chilometro. | Unità della derivata: gradi al metro.
 ( ) A mille metri ci sono $-0{,}0065$ gradi. | Quello sarebbe $T(1000)$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dieci volte la stessa trasformazione
+::: problema Applicazione ripetuta di una matrice
 Un programma di grafica deforma un disegno spostando ogni punto secondo una regola fissa: il punto $(x,y)$ finisce in $(2x+y,\;x+2y)$. Il punto $(1,0)$ va quindi in $(2,1)$. Applicando di nuovo la regola si arriva a $(5,4)$, poi a $(14,13)$, poi a $(41,40)$.
 
 Dove si trova il punto dopo dieci applicazioni? E perché le due coordinate diventano quasi uguali, anche se all'inizio una valeva $1$ e l'altra $0$?
@@ -41,7 +41,7 @@ L'analogia ha due limiti, che conviene tenere presenti.
 
 Il laboratorio mostra un vettore $\vect{v}$ di lunghezza $1$, in azzurro, e la sua immagine $A\vect{v}$, in arancio. Il cerchio tratteggiato contiene tutte le posizioni possibili di $\vect{v}$; la curva arancione contiene tutte le immagini corrispondenti. Prima di toccare qualcosa, formula una previsione.
 
-::: previsione Un giro completo
+::: previsione Direzioni invarianti di una matrice
 Fai ruotare $\vect{v}$ di un giro intero, con la matrice $A$ del problema. Quante volte $\vect{v}$ e $A\vect{v}$ si troveranno sulla stessa retta?
 ( ) Mai: una matrice con quattro coefficienti diversi da zero sposta ogni direzione.
 ( ) Due volte.
@@ -65,7 +65,7 @@ Tre osservazioni meritano una pausa.
 
 Passiamo allo *scorrimento*, la trasformazione che inclina un quadrato in un parallelogramma, come una pila di fogli spinta di lato.
 
-::: previsione Una pila di fogli spinta di lato
+::: previsione Autovettori di uno scorrimento
 Lo scorrimento ha matrice $\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Quante direzioni conserva?
 ( ) Nessuna.
 (x) Una.
@@ -148,7 +148,7 @@ La stessa tecnica, che consiste nel calcolare una quantità in due modi e confro
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una proiezione, senza calcoli
+::: esempio Autovettori di una proiezione
 Trovare autovettori e autovalori della matrice $P$ che proietta ogni vettore, perpendicolarmente, sulla bisettrice $y=x$.
 
 **Da dove partire.** La matrice si può scrivere, ma conviene ragionare sulla figura: cerchiamo i vettori che la proiezione lascia sulla loro retta.
@@ -162,7 +162,7 @@ Trovare autovettori e autovalori della matrice $P$ che proietta ogni vettore, pe
 **Controllo.** La matrice è $P=\begin{pmatrix}1/2&1/2\\1/2&1/2\end{pmatrix}$. Infatti $P(1,1)=(1,1)$ e $P(1,-1)=(0,0)$, come previsto. Nel laboratorio si trova sotto il nome «Proiezione».
 :::
 
-::: esempio Il problema iniziale
+::: esempio Decima potenza applicata a un punto
 Calcolare la posizione del punto $(1,0)$ dopo dieci applicazioni di $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
 
 **Che cosa sappiamo.** Il laboratorio ha indicato due autovettori: $\vect{v}=(1,1)$ con $\lambda=3$ e $\vect{w}=(1,-1)$ con $\lambda=1$. Verifichiamo: $A(1,1)=(2+1,\;1+2)=(3,3)$ e $A(1,-1)=(2-1,\;1-2)=(1,-1)$.
@@ -178,21 +178,21 @@ $$A^{10}\begin{pmatrix}1\\0\end{pmatrix}=\tfrac12\,3^{10}\begin{pmatrix}1\\1\end
 
 ## Gli errori tipici {#errori}
 
-::: errore «Un autovettore resta fermo»
+::: errore Autovettore inteso come vettore fisso
 La frase convince perché l'analogia dell'asse terrestre parla di punti fermi, e perché con $\lambda=1$ è vera. Cede appena l'autovalore cambia: con $\lambda=3$ il vettore $(1,1)$ diventa $(3,3)$ e si sposta parecchio. A restare è la retta. Con $\lambda<0$ il vettore passa addirittura dalla parte opposta dell'origine, sempre sulla stessa retta.
 :::
 
-::: errore «Autovalore zero significa nessun autovettore»
+::: errore Autovalore nullo e vettore nullo
 Qui si confondono due zeri. Il vettore nullo è escluso dalla definizione; il numero zero è ammesso come autovalore. Dire $\lambda=0$ significa che esiste un vettore diverso da zero mandato nell'origine, come accade nella proiezione. È un'informazione importante: una matrice con autovalore zero schiaccia una direzione intera, e per questo è impossibile tornare indietro.
 :::
 
-::: errore «Se conosco gli autovalori conosco la matrice»
+::: errore Matrice determinata dai soli autovalori
 L'ingrandimento di fattore $1$, cioè la matrice identica, e lo scorrimento hanno lo stesso autovalore $1$. La prima conserva tutte le direzioni, il secondo una sola. Gli autovalori vanno sempre letti insieme alle direzioni a cui appartengono.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre candidati [base]
+::: esercizio Riconoscimento di autovettori [base]
 La matrice $D=\begin{pmatrix}3&0\\0&2\end{pmatrix}$ allunga di tre volte lungo l'asse $x$ e di due lungo l'asse $y$. Quali fra $(1,0)$, $(0,1)$ e $(1,1)$ sono autovettori? Con quale autovalore?
 >>> soluzione
 **Il criterio.** Per ogni candidato si calcola $D\vect{v}$ e si guarda se il risultato è un multiplo di $\vect{v}$.
@@ -204,7 +204,7 @@ La matrice $D=\begin{pmatrix}3&0\\0&2\end{pmatrix}$ allunga di tre volte lungo l
 **Terzo.** $D(1,1)=(3,2)$. Un multiplo di $(1,1)$ ha le due coordinate uguali, mentre $3$ e $2$ sono diversi. Il vettore $(1,1)$ cambia direzione, quindi si esclude.
 :::
 
-::: esercizio Verificare due direzioni [base]
+::: esercizio Verifica di due direzioni [base]
 Sia $B=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. Verifica che $(1,1)$ e $(1,-2)$ sono autovettori e trova gli autovalori. Le due direzioni sono perpendicolari?
 >>> soluzione
 **Primo vettore.** $B(1,1)=(4+1,\;2+3)=(5,5)=5\,(1,1)$, quindi $\lambda=5$.
@@ -214,7 +214,7 @@ Sia $B=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. Verifica che $(1,1)$ e $(1,-2)$ so
 **L'angolo.** Il prodotto scalare è $1\cdot 1+1\cdot(-2)=-1$. È diverso da zero, perciò le direzioni sono oblique. La matrice infatti manca di simmetria: fuori dalla diagonale compaiono $1$ e $2$.
 :::
 
-::: esercizio Con la figura soltanto [medio]
+::: esercizio Autovettori per via geometrica [medio]
 Senza scrivere matrici, trova direzioni proprie e autovalori di queste trasformazioni del piano: la riflessione rispetto alla retta $y=x$; la rotazione di $90°$; la rotazione di $180°$.
 >>> soluzione
 **Riflessione.** Un vettore sullo specchio resta identico: la direzione $(1,1)$ ha $\lambda=1$. Un vettore perpendicolare allo specchio si ribalta: la direzione $(1,-1)$ ha $\lambda=-1$. Ogni altro vettore passa dall'altra parte dello specchio e cambia retta.
@@ -224,7 +224,7 @@ Senza scrivere matrici, trova direzioni proprie e autovalori di queste trasforma
 **Rotazione di 180°.** Ogni vettore finisce nel suo opposto, che sta sulla stessa retta. Tutte le direzioni sono proprie, con $\lambda=-1$.
 :::
 
-::: esercizio Scomporre e applicare tre volte [medio]
+::: esercizio Potenza cubica con gli autovettori [medio]
 Con $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ e $\vect{u}=(5,1)$, calcola $A\vect{u}$ e $A^3\vect{u}$ usando gli autovettori $(1,1)$ e $(1,-1)$.
 >>> soluzione
 **Scomposizione.** Cerchiamo $a(1,1)+b(1,-1)=(5,1)$. Le condizioni sono $a+b=5$ e $a-b=1$. Sommandole si ha $2a=6$, quindi $a=3$ e $b=2$.
@@ -234,7 +234,7 @@ Con $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ e $\vect{u}=(5,1)$, calcola $A\vect
 **Tre applicazioni.** Il primo pezzo si moltiplica per $3^3=27$: $A^3\vect{u}=81\,(1,1)+2\,(1,-1)=(83,79)$.
 :::
 
-::: esercizio Autovalori di un'espressione [avanzato]
+::: esercizio Autovalori di un polinomio in $A$ [avanzato]
 Sia $\vect{v}$ un autovettore di $A$ con autovalore $\lambda$. Dimostra che $\vect{v}$ è autovettore di $A^2$ e di $A+3I$, e trova gli autovalori. Usa il risultato per calcolare $C=A^2-4A+5I$ quando $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, senza moltiplicare matrici.
 >>> soluzione
 **Il quadrato.** $A^2\vect{v}=A(A\vect{v})=A(\lambda\vect{v})=\lambda A\vect{v}=\lambda^2\vect{v}$. L'autovalore è $\lambda^2$.
@@ -248,21 +248,21 @@ Sia $\vect{v}$ un autovettore di $A$ con autovalore $\lambda$. Dimostra che $\ve
 
 ## Hai capito? {#domande}
 
-::: domanda Un multiplo
+::: domanda Multipli di un autovettore
 Il vettore $\vect{v}$ è un autovettore di $A$ con autovalore $-2$. Che cosa si può dire di $-3\vect{v}$?
 ( ) È un autovettore con autovalore $6$. | Il fattore $-3$ moltiplica il vettore, mentre l'autovalore appartiene alla direzione. $A(-3\vect{v})=-3A\vect{v}=6\vect{v}$, che è $-2$ volte $-3\vect{v}$.
 (x) È un autovettore con autovalore $-2$. | $A(-3\vect{v})=-3(-2\vect{v})=-2(-3\vect{v})$. Ogni multiplo diverso da zero di un autovettore ha lo stesso autovalore.
 ( ) Punta nel verso opposto, quindi smette di essere un autovettore. | Il verso opposto sta sulla stessa retta, e la definizione chiede soltanto che la retta si conservi.
 :::
 
-::: domanda Una matrice che schiaccia
+::: domanda Autovalore nullo e singolarità
 Una matrice $2\times 2$ ha autovalore $0$. Quale affermazione è vera?
 ( ) Tutti i vettori finiscono nell'origine. | Succede solo alla matrice nulla. La proiezione ha autovalore $0$ e lascia invariati i vettori della bisettrice.
 (x) Almeno una direzione intera finisce nell'origine. | Esiste $\vect{v}\neq\vect{0}$ con $A\vect{v}=0\cdot\vect{v}=\vect{0}$, e lo stesso vale per tutti i suoi multipli.
 ( ) L'autovettore corrispondente è il vettore nullo. | Il vettore nullo è escluso dalla definizione. L'autovettore esiste, è diverso da zero, e a essere nulla è la sua immagine.
 :::
 
-::: domanda Molte applicazioni
+::: domanda Direzione dominante dopo molte applicazioni
 Una matrice ha autovettori $\vect{v}$ e $\vect{w}$ con autovalori $2$ e $\tfrac12$. Si parte da $\vect{u}=\vect{v}+\vect{w}$ e si applica la matrice molte volte. Verso quale direzione tende il risultato?
 (x) Quella di $\vect{v}$. | Dopo $n$ applicazioni si ha $2^n\vect{v}+\left(\tfrac12\right)^n\vect{w}$: il primo pezzo cresce, il secondo svanisce.
 ( ) Quella di $\vect{w}$. | Il pezzo lungo $\vect{w}$ si dimezza a ogni applicazione, e presto diventa trascurabile.

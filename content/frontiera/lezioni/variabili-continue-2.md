@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due lampadine
+::: problema Durata residua di due lampadine
 Una lampadina nuova dura in media mille ore. Una identica è già accesa da mille ore e funziona ancora. Quale delle due durerà più a lungo? E se al posto delle lampadine ci fossero due automobili?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Mille ore dopo
+::: previsione Sopravvivenza oltre la durata media
 Per una lampadina con durata esponenziale di media mille ore, quanto è probabile che una accesa da mille ore ne duri altre mille?
 ( ) Quasi zero: ha già raggiunto la media.
 ( ) Metà della probabilità di una nuova.
@@ -81,7 +81,7 @@ I valori di $\Phi$ per $z$ negativi si ricavano dalla simmetria: $\Phi(-z)=1-\Ph
 Se $X$ e $Y$ sono normali e indipendenti, $X+Y$ è normale, con media $\mu_X+\mu_Y$ e varianza $\sigma_X^2+\sigma_Y^2$. Anche $aX+b$ è normale, con media $a\mu_X+b$ e deviazione $|a|\sigma_X$.
 :::
 
-::: approfondimento Da dove viene il pi greco
+::: approfondimento Storia della legge normale
 La campana comparve nel 1733 in un opuscolo di Abraham de Moivre, che approssimava le probabilità di molti lanci di moneta. Gauss la ritrovò nel 1809 cercando la legge degli errori per la quale la media aritmetica è la stima migliore, e se ne servì per seguire l'asteroide Cerere. Il $\pi$ nella costante sorprende, perché manca qualsiasi cerchio. Il cerchio appare considerando due errori indipendenti insieme: la densità di una coppia $(x,y)$ dipende soltanto da $x^2+y^2$, quindi dalla distanza dal centro, e le curve di livello sono circonferenze. Il conto della costante si fa proprio così, passando alle coordinate polari.
 :::
 
@@ -97,7 +97,7 @@ La campana comparve nel 1733 in un opuscolo di Abraham de Moivre, che approssima
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il prossimo pacchetto
+::: esempio Intervallo fra due richieste
 A un server arrivano in media trenta richieste al minuto. Quanto è probabile che passino più di cinque secondi senza richieste?
 
 **Il tasso.** $\lambda=0{,}5$ al secondo, attesa media due secondi.
@@ -107,7 +107,7 @@ A un server arrivano in media trenta richieste al minuto. Quanto è probabile ch
 **La lettura.** Un silenzio di cinque secondi capita una volta su dodici attese. Uno di trenta secondi avrebbe probabilità $e^{-15}\approx 3\cdot 10^{-7}$, e segnala un guasto.
 :::
 
-::: esempio Un pezzo in tolleranza
+::: esempio Frazione di pezzi in tolleranza
 Il diametro di un perno è normale con media $10$ mm e deviazione $0{,}02$ mm. Va bene fra $9{,}95$ e $10{,}05$. Quanti si scartano?
 
 **In deviazioni.** $z=\tfrac{0{,}05}{0{,}02}=2{,}5$ dalle due parti.
@@ -117,7 +117,7 @@ Il diametro di un perno è normale con media $10$ mm e deviazione $0{,}02$ mm. V
 **Se la macchina si sposta.** Con media $10{,}02$ i due limiti stanno a $1{,}5$ e a $3{,}5$ deviazioni, e gli scarti salgono a circa $6{,}7\%$: spostarsi di una deviazione li moltiplica per cinque.
 :::
 
-::: esempio Due pesate
+::: esempio Differenza di due variabili normali
 Il peso di una scatola piena è normale con media $500$ g e deviazione $6$; quello della scatola vuota è normale con media $50$ g e deviazione $2{,}5$, indipendente dal contenuto. Il peso $S$ del solo contenuto, sapendo che pieno uguale vuoto più contenuto, quanto vale?
 
 **La media.** $500-50=450$ g.
@@ -127,7 +127,7 @@ Il peso di una scatola piena è normale con media $500$ g e deviazione $6$; quel
 **L'attenzione.** Il peso pieno e quello vuoto sono dipendenti, e sommare $36$ e $6{,}25$ sarebbe sbagliato. L'indipendenza sta fra scatola vuota e contenuto.
 :::
 
-::: esempio A che ora partire
+::: esempio Orario di partenza per un rischio assegnato
 Il tragitto fino alla stazione dura in media $35$ minuti con deviazione standard $5$, e i ritardi nascono da molti semafori e incroci: la normale è ragionevole. Il treno parte alle nove. A che ora conviene uscire per perderlo al massimo una volta su cento?
 
 **La soglia.** $\Phi(2{,}33)\approx 0{,}990$: servono $35+2{,}33\cdot 5\approx 46{,}7$ minuti.
@@ -139,21 +139,21 @@ Il tragitto fino alla stazione dura in media $35$ minuti con deviazione standard
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere tasso e media
+::: errore Tasso confuso con media
 Un tasso di $0{,}5$ al secondo corrisponde a un'attesa media di $2$ secondi. Molti programmi chiedono l'uno, altri l'altra: conviene controllare con una probabilità facile.
 :::
 
-::: errore Usare la normale per tutto
+::: errore Legge normale applicata a dati asimmetrici
 Redditi, durate, dimensioni dei file hanno code lunghe da una parte sola. Una campana adattata a quei dati assegna probabilità a redditi negativi e giudica impossibili valori che si vedono ogni giorno.
 :::
 
-::: errore Dividere per la varianza
+::: errore Standardizzazione con la varianza
 $z=\tfrac{x-\mu}{\sigma}$ usa la deviazione standard. Se il problema dà la varianza $25$, si divide per $5$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Alla cassa [base]
+::: esercizio Tempo di servizio esponenziale [base]
 Il tempo di servizio a una cassa è esponenziale di media $4$ minuti. Quanto è probabile che superi gli $8$ minuti? E che stia sotto un minuto?
 >>> soluzione
 **Oltre otto.** $e^{-8/4}=e^{-2}\approx 0{,}135$.
@@ -161,7 +161,7 @@ Il tempo di servizio a una cassa è esponenziale di media $4$ minuti. Quanto è 
 **Sotto uno.** $1-e^{-1/4}\approx 0{,}221$.
 :::
 
-::: esercizio Altezze [base]
+::: esercizio Percentuali di una legge normale [base]
 Le altezze in un gruppo sono normali con media $175$ cm e deviazione $7$ cm. Quante persone superano $189$ cm? Quante stanno fra $168$ e $182$?
 >>> soluzione
 **Oltre 189.** $z=2$: metà di ciò che sta fuori da due deviazioni, $\tfrac{1-0{,}954}{2}\approx 2{,}3\%$.
@@ -169,7 +169,7 @@ Le altezze in un gruppo sono normali con media $175$ cm e deviazione $7$ cm. Qua
 **Fra 168 e 182.** Una deviazione dalle due parti: $68{,}3\%$.
 :::
 
-::: esercizio Il tempo che dimezza [medio]
+::: esercizio Mediana e tempo di dimezzamento [medio]
 Trova la mediana di un'esponenziale di tasso $\lambda$. Un isotopo ha tempo di dimezzamento di $5730$ anni: qual è la vita media di un suo atomo?
 >>> soluzione
 **La mediana.** $e^{-\lambda t}=\tfrac12$ dà $t=\tfrac{\ln 2}{\lambda}$.
@@ -179,7 +179,7 @@ Trova la mediana di un'esponenziale di tasso $\lambda$. Un isotopo ha tempo di d
 **La lettura.** È il carbonio $14$. La media supera la mediana perché alcuni atomi durano moltissimo.
 :::
 
-::: esercizio Una soglia dal basso [medio]
+::: esercizio Punteggio corrispondente a un percentile [medio]
 Un esame ha punteggi normali con media $60$ e deviazione $12$. Si vuole premiare il $10\%$ migliore. Da quale punteggio?
 >>> soluzione
 **Dalla tabella.** $\Phi(1{,}28)\approx 0{,}900$.
@@ -187,7 +187,7 @@ Un esame ha punteggi normali con media $60$ e deviazione $12$. Si vuole premiare
 **Il punteggio.** $60+1{,}28\cdot 12\approx 75{,}4$.
 :::
 
-::: esercizio Dove la campana cambia piega [avanzato]
+::: esercizio Flessi della densità normale [avanzato]
 Dimostra che la densità normale standard ha punti di flesso in $z=\pm 1$, e che per $z>0$ la coda soddisfa $1-\Phi(z)<\tfrac1z\,\varphi(z)$, dove $\varphi$ è la densità. Confronta con il valore vero per $z=3$.
 >>> soluzione
 **I flessi.** $\varphi'(z)=-z\varphi(z)$ e $\varphi''(z)=(z^2-1)\varphi(z)$, che cambia segno in $z=\pm1$.
@@ -201,21 +201,21 @@ Dimostra che la densità normale standard ha punti di flesso in $z=\pm 1$, e che
 
 ## Hai capito? {#domande}
 
-::: domanda Quale legge
+::: domanda Scelta fra legge esponenziale e normale
 Quale fra queste grandezze è descritta meglio da un'esponenziale?
 ( ) L'età a cui si guasta un'automobile. | L'usura rende il guasto più probabile con l'età, e la memoria conta.
 (x) Il tempo fra due decadimenti radioattivi. | Gli atomi ignorano quanto tempo è passato.
 ( ) La somma degli errori di cento misure. | Una somma di molti contributi porta alla normale.
 :::
 
-::: domanda Confrontare due voti
+::: domanda Confronto di punteggi standardizzati
 In un esame con media $24$ e deviazione $2$ hai preso $27$; in uno con media $20$ e deviazione $4$ hai preso $25$. Dove sei andato meglio rispetto agli altri?
 (x) Nel primo: $z=1{,}5$ contro $1{,}25$. | Conta la distanza dalla media in deviazioni standard.
 ( ) Nel secondo, perché sei cinque punti sopra la media. | Cinque punti sono molti dove i voti sono raccolti, meno dove sono sparsi.
 ( ) È uguale: entrambi sono sopra la media. | Le distanze in deviazioni standard sono diverse.
 :::
 
-::: domanda Sotto la media
+::: domanda Frazione inferiore alla media
 Quale parte delle attese esponenziali è più breve della media?
 ( ) Metà. | Vale per le leggi simmetriche, come la normale.
 ( ) Dipende dalla media. | Il rapporto con la media è lo stesso per ogni tasso.

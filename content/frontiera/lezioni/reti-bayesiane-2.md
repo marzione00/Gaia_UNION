@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Attori belli e senza talento
+::: problema Correlazione prodotta da una selezione
 Fra gli attori famosi, quelli molto belli sembrano recitare peggio. Bellezza e talento si escludono? Nella popolazione, per quanto ne sappiamo, sono privi di legame. Eppure fra i famosi il legame c'è, ed è negativo. Da dove viene?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due rubinetti insieme
+::: previsione Dipendenza fra cause con un effetto comune
 Nel giardino, sapere se l'irrigatore era acceso dice qualcosa sulla **strada**? Ci sono due cammini: uno passa per l'erba, dove due frecce si scontrano; l'altro sale alle nuvole e scende per la pioggia. Conosci il cielo, e vedi l'erba bagnata. Allora…
 ( ) nessuna informazione passa: il cielo chiude tutto.
 (x) passa dall'erba, che ora è aperta.
@@ -83,7 +83,7 @@ Il contrario vale quasi sempre: se un cammino è aperto, per quasi tutte le scel
 
 **Scegliere che cosa tenere fermo.** Per confrontare come in un esperimento si tiene ferma la fonte comune. Tenere fermo il punto di uno scontro fa il danno opposto: crea un legame che non c'era.
 
-::: approfondimento Il paradosso dell'ospedale
+::: approfondimento Paradosso di Berkson
 Nel $1946$ il medico e statistico Joseph Berkson osservò che, fra i **ricoverati**, due malattie senza legame appaiono legate. Si entra in ospedale per l'una o per l'altra, quindi chi è dentro senza la prima ha più probabilità di avere la seconda. Ogni studio fatto soltanto su chi è passato da un filtro corre lo stesso rischio: gli assunti di un'azienda, gli articoli pubblicati, chi risponde a un sondaggio. Il criterio per leggere le indipendenze sulla mappa arrivò quarant'anni dopo, con Judea Pearl, Dan Geiger e Thomas Verma.
 :::
 
@@ -99,7 +99,7 @@ La legge generale si ottiene componendo questi tre casi lungo i cammini; la dimo
 
 ## Esempi svolti {#esempi}
 
-::: esempio Irrigatore e strada
+::: esempio Cammini fra irrigatore e strada
 Nella rete $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, quali nodi separano $I$ da $S$?
 
 **I cammini.** $I\,E\,P\,S$, con uno scontro in $E$; $I\,N\,P\,S$, con una fonte in $N$ e una catena in $P$.
@@ -109,7 +109,7 @@ Nella rete $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, quali nodi separa
 **Se si vede l'erba** il primo si apre, e serve $P$: lui sta su entrambi i cammini.
 :::
 
-::: esempio Fama, bellezza, talento
+::: esempio Dipendenza condizionata alla fama
 Bellezza e talento sono indipendenti, ciascuno presente nel $10\%$ delle persone. Si diventa famosi se si ha almeno uno dei due. Quanti famosi belli hanno talento? E fra i famosi non belli?
 
 **I famosi.** $0{,}1+0{,}1-0{,}01=19\%$. Fra loro il talento è al $\tfrac{0{,}10}{0{,}19}\approx 53\%$.
@@ -119,7 +119,7 @@ Bellezza e talento sono indipendenti, ciascuno presente nel $10\%$ delle persone
 **La lettura.** La fama è il punto dello scontro. Chi guarda soltanto i famosi ha già aperto il rubinetto.
 :::
 
-::: esempio Prevedere con poche misure
+::: esempio Coperta di Markov
 Vuoi prevedere se ha piovuto e puoi interrogare tutti gli altri nodi del giardino. Quali servono davvero?
 
 **La coperta di $P$.** Genitore $N$, figli $E$ e $S$, altro genitore di $E$: $I$. Qui sono tutti.
@@ -170,21 +170,21 @@ Nessuna probabilità compare nel programma. Le indipendenze stanno tutte nel dis
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che conoscere di più separi sempre
+::: errore Separazione attribuita a ogni condizionamento
 Un nodo in più può chiudere un cammino e aprirne un altro. Aggiungere colonne a un modello «per sicurezza» può creare il legame che si voleva evitare.
 :::
 
-::: errore Dimenticare i discendenti
+::: errore Discendenti di un nodo di scontro
 Per aprire uno scontro basta un indizio indiretto: una telefonata della vicina che ha sentito l'allarme lega l'intruso al temporale, anche se l'allarme non l'hai sentito tu.
 :::
 
-::: errore Tenere fermo il punto di arrivo
+::: errore Condizionamento sull'esito
 Per studiare se una dieta fa bene al cuore, confrontare soltanto i sopravvissuti a dieci anni tiene fermo un effetto della dieta e di molte altre cause.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riconoscere i pezzi [base]
+::: esercizio Riconoscimento dei tre schemi elementari [base]
 Per ogni terna di' che pezzo è, e se conoscere il nodo di mezzo apre o chiude: fumo, catrame nei polmoni, tumore; caldo, gelati venduti e annegamenti (il caldo nel mezzo); gemello identico A, gene, gemello B; benzina finita, auto ferma, batteria scarica.
 >>> soluzione
 **Le prime tre.** Catena, chiude. Fonte comune, chiude. Fonte comune, chiude.
@@ -192,7 +192,7 @@ Per ogni terna di' che pezzo è, e se conoscere il nodo di mezzo apre o chiude: 
 **L'ultima.** Scontro, apre: se l'auto è ferma e c'è benzina, la batteria diventa sospetta.
 :::
 
-::: esercizio Leggere una mappa [base]
+::: esercizio Indipendenze lette da una rete [base]
 $A\to B\to D$, $A\to C\to D$, $D\to E$. $B$ e $C$ sono indipendenti senza sapere nulla? Dato $A$? Dati $A$ e $E$?
 >>> soluzione
 **Nulla.** No: il cammino per $A$ è aperto.
@@ -202,7 +202,7 @@ $A\to B\to D$, $A\to C\to D$, $D\to E$. $B$ e $C$ sono indipendenti senza sapere
 **Dati $A$ ed $E$.** No: $E$ discende da $D$ e apre lo scontro.
 :::
 
-::: esercizio Il filtro dell'università [medio]
+::: esercizio Correlazione negativa dopo una selezione [medio]
 Matematica e lettere sono indipendenti, ciascuna con punteggio $0$ o $1$ in parti uguali. Un'università ammette chi ha somma almeno $1$. Trova, fra gli ammessi, la probabilità di essere bravi in lettere per chi è bravo in matematica e per chi non lo è. Quanto vale la correlazione?
 >>> soluzione
 **Gli ammessi.** $(1,0)$, $(0,1)$, $(1,1)$, un terzo ciascuno.
@@ -212,7 +212,7 @@ Matematica e lettere sono indipendenti, ciascuna con punteggio $0$ o $1$ in part
 **La correlazione.** Media $\tfrac23$ per ciascuna, prodotto medio $\tfrac13$: covarianza $\tfrac13-\tfrac49=-\tfrac19$, varianze $\tfrac29$, correlazione $-\tfrac12$.
 :::
 
-::: esercizio Mappe gemelle [medio]
+::: esercizio Reti equivalenti [medio]
 Quali di queste mappe su tre nodi promettono le stesse indipendenze: $A\to B\to C$; $A\leftarrow B\to C$; $A\to B\leftarrow C$; $A\leftarrow B\leftarrow C$? Che cosa bisognerebbe osservare per riconoscere quella diversa?
 >>> soluzione
 **Le tre uguali.** Prima, seconda e quarta: $A$ e $C$ indipendenti dato $B$, legate senza.
@@ -220,7 +220,7 @@ Quali di queste mappe su tre nodi promettono le stesse indipendenze: $A\to B\to 
 **La diversa.** Lo scontro: $A$ e $C$ indipendenti da sole, legate dato $B$. Bastano dati osservati, abbastanza numerosi.
 :::
 
-::: esercizio La coperta basta [avanzato]
+::: esercizio Sufficienza della coperta di Markov [avanzato]
 Mostra, usando il prodotto delle tabelle, che la probabilità di un nodo $X$ dati **tutti** gli altri dipende soltanto da genitori, figli e altri genitori dei figli. Perché questo è prezioso per estrarre a sorte un nodo alla volta?
 >>> soluzione
 **Il prodotto.** $P(x\mid\text{resto})$ è proporzionale al prodotto di tutte le tabelle, visto come funzione di $x$. Le tabelle in cui $x$ non compare sono costanti e si cancellano.
@@ -232,21 +232,21 @@ Mostra, usando il prodotto delle tabelle, che la probabilità di un nodo $X$ dat
 
 ## Hai capito? {#domande}
 
-::: domanda Aggiungere una colonna
+::: domanda Controllo per un effetto comune
 Studi l'effetto dell'istruzione sul reddito. Hai anche il quartiere in cui la persona abita **oggi**, scelto in base al reddito e alla cultura. Lo tieni fermo nel confronto?
 ( ) È indifferente. | Confrontare persone dello stesso quartiere cambia, e di molto, la risposta.
 (x) No: è un effetto di entrambi, e tenerlo fermo crea un legame artificiale. | È un punto di scontro.
 ( ) Sì: più cose si tengono ferme, meglio è. | Dipende da dove stanno sulla mappa.
 :::
 
-::: domanda Il cielo chiude
+::: domanda Blocco di un cammino
 Conosci il cielo. Scoprire che l'irrigatore era spento cambia la tua opinione sulla pioggia?
 ( ) Sì, la rende meno probabile. | Nessun cammino aperto porta quell'informazione.
 (x) No, se non hai guardato l'erba. | La fonte comune è nota e lo scontro è chiuso.
 ( ) Sì, la rende più probabile. | Succede senza conoscere il cielo: irrigatore spento fa pensare alle nuvole.
 :::
 
-::: domanda Che cosa resta da dire ai numeri
+::: domanda Cammino aperto e dipendenza numerica
 Sulla mappa un cammino fra due nodi è aperto. Che cosa si può concludere?
 ( ) Che uno è causa dell'altro. | Il cammino può passare da una fonte comune.
 ( ) Che il legame è forte. | La mappa dice se può esserci, e quanto lo dicono le tabelle.

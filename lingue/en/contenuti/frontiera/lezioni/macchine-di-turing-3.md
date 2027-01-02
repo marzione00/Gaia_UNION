@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One machine for every job?
+::: problema Existence of a universal machine
 A blender blends, an iron irons. A [Turing machine](unit:macchine-di-turing-1) that adds can only add: to multiply we build another, with another table. The telephone in your pocket is a calculator, a map, a piano, and the circuits stay the same. How can a machine, built only once, do the work of all of them, including those that nobody has yet thought of?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Correcting one character
+::: previsione Program as modifiable data
 The machine below is written as text and adds two numbers made of strokes. In the second line we change only the symbol written in place of the $+$: from `1` to `_`. What does it leave on the tape with `111+11`?
 ( ) Five strokes again.
 (x) Four strokes, with a gap in the middle.
@@ -76,7 +76,7 @@ It is a **thesis**, and stays one: it relates an intuitive idea, "procedure", to
 | $U$ | processor, or interpreter |
 | changing $\langle M\rangle$ | installing a program |
 
-::: approfondimento Fifty-two minutes in Manchester
+::: approfondimento First stored program
 To make the first electronic computers change job, cables and switches were moved, for days. In $1945$ John von Neumann, who knew Turing's article, described a machine in which instructions and data lie in the same memory; Turing designed one of his own a few months later. On $21$ June $1948$, in Manchester, a prototype with a memory of $32$ words ran the first program ever kept in an electronic memory: it looked for the largest divisor of $2^{18}$ by trying all the numbers from the top down. It answered $131\,072$ after $52$ minutes and three and a half million operations. The program, written by Tom Kilburn, was seventeen instructions long.
 :::
 
@@ -96,7 +96,7 @@ We build $U$ with three tapes, which can then be [reduced to one](unit:macchine-
 
 ## Worked examples {#esempi}
 
-::: esempio A machine written as a number
+::: esempio Numerical encoding of a machine
 **The digits.** We use $1$ to give numbers in strokes and $0$ as a separator. States $q_1,q_2,\dots$; symbols $a_1=\sqcup$, $a_2=1$; moves $m_1=\leftarrow$, $m_2=\rightarrow$, $m_3=\cdot$.
 
 **One row.** $\delta(q_1,a_2)=(q_2,a_1,m_2)$ becomes $1\,0\,11\,0\,11\,0\,1\,0\,11$.
@@ -148,21 +148,21 @@ The function is written once, and the jobs arrive as data; the second machine do
 
 ## Common mistakes {#errori}
 
-::: errore Saying that the Church-Turing thesis is a theorem
+::: errore Church-Turing thesis understood as a theorem
 The theorem is the existence of $U$, and it is proved. The thesis connects a definition to our idea of procedure, and is supported by experience.
 :::
 
-::: errore Believing that the universal machine knows what the other will do
+::: errore Prediction attributed to the universal machine
 $U$ runs, one step after another. If $M$ works for ever, $U$ stays at work with it, without finding out.
 :::
 
-::: errore Confusing power and speed
+::: errore Computational power confused with speed
 A telephone and a supercomputer, with enough memory, solve the same problems. The time changes, sometimes by a factor of billions, and in practice it counts a great deal.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading an encoding [base]
+::: esercizio Decoding of a table row [base]
 With the conventions of the example, which row of a table is $11\,0\,1\,0\,1\,0\,11\,0\,1$?
 >>> soluzione
 **The five numbers.** $2,1,1,2,1$.
@@ -170,7 +170,7 @@ With the conventions of the example, which row of a table is $11\,0\,1\,0\,1\,0\
 **The row.** $\delta(q_2,a_1)=(q_1,a_2,m_1)$: in state $q_2$, on a blank square, it writes $1$, goes left and passes to $q_1$.
 :::
 
-::: esercizio What this machine does [base]
+::: esercizio Analysis of a given machine [base]
 In the format of the program: `A11>B B11>A A__=H`. On which inputs of only $1$ does it halt in state `H`? And on the others?
 >>> soluzione
 **Even length.** It passes from `A` to `B` at every stroke; if it finds an even number of them it reaches the end in state `A`, and goes to `H`.
@@ -178,7 +178,7 @@ In the format of the program: `A11>B B11>A A__=H`. On which inputs of only $1$ d
 **Odd length.** It reaches the end in `B`, where a row for the blank square is missing: it halts there. Read this way, `H` means yes and `B` means no.
 :::
 
-::: esercizio How many machines in a kilobyte [medio]
+::: esercizio Number of programs of bounded length [medio]
 How many texts of at most $1000$ characters can be written with $100$ symbols? How many different machines, at most, have such a short encoding? Why does it follow that certain words of $10\,000$ binary digits are not produced by any machine so short, starting from the blank tape?
 >>> soluzione
 **The texts.** Fewer than $101^{1000}$, counting the "empty" character for shorter lengths: about $10^{2004}$.
@@ -188,7 +188,7 @@ How many texts of at most $1000$ characters can be written with $100$ symbols? H
 **The count.** Every machine produces at most one word: they are not enough. Almost all long words are **incompressible**, and no short program generates them.
 :::
 
-::: esercizio Interpreting an interpreter [medio]
+::: esercizio Composition of interpreters [medio]
 $U$ runs $M$ slowing it down by a factor of $20$. What happens when $U$ is given the encoding of $U$ with the encoding of $M$ and an input? How much does it cost? Where have you already seen something similar?
 >>> soluzione
 **The result.** $U(\langle U,\langle M,w\rangle\rangle)=U(\langle M,w\rangle)=M(w)$: the answer is the same.
@@ -198,7 +198,7 @@ $U$ runs $M$ slowing it down by a factor of $20$. What happens when $U$ is given
 **In everyday life.** A Python program is run by the interpreter, which is a program run by the processor, sometimes inside a virtual machine: layers of universal machines.
 :::
 
-::: esercizio A program that prints itself [avanzato]
+::: esercizio Self-printing program [avanzato]
 Write a program that prints exactly its own text, without reading files. Hint: divide the work between a "data" part and a part that uses the data **twice**. What does it say about Turing machines?
 >>> soluzione
 **The obstacle.** A `print("...")` would have to contain itself between the quotation marks, and would never end.
@@ -210,21 +210,21 @@ Write a program that prints exactly its own text, without reading files. Hint: d
 
 ## Did you get it? {#domande}
 
-::: domanda What the universal machine receives
+::: domanda Input of the universal machine
 To run the machine $M$ on the input $w$, what is on the tape of $U$?
 (x) The table of $M$ written as a word, and $w$. | The machine to imitate arrives as a datum.
 ( ) The answer of $M$, to be checked. | It is what $U$ has yet to discover.
 ( ) Only $w$: $U$ already knows all the machines. | $U$ has a finite table, and the machines are infinite in number.
 :::
 
-::: domanda The number of states
+::: domanda Simulation of machines with many states
 $M$ has a million states, $U$ has a few hundred. How does $U$ follow it?
 ( ) It groups the states of $M$ into a few classes. | It would lose information, and the answer might change.
 ( ) It is impossible: so a different $U$ is needed for every size. | One is enough, and it is the point of the theorem.
 (x) It keeps the number of the state on the tape, and compares it digit by digit. | What grows lies on the tape.
 :::
 
-::: domanda What would refute the thesis
+::: domanda Possible refutation of the thesis
 Which discovery would put the Church-Turing thesis in trouble?
 ( ) A problem that nobody can solve. | The absence of a method is compatible with the thesis.
 (x) A clear and repeatable procedure that solves a problem impossible for every Turing machine. | It would be a computation outside the definition.

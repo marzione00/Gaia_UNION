@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Che cosa vuol dire calcolare ¦ What computing means
+::: problema Definizione di calcolo ¦ Definition of computation
 Nel $1900$ David Hilbert chiese ai matematici un procedimento per decidere se certe equazioni hanno soluzioni. Trovarlo vorrebbe dire scriverlo. E dimostrare che **manca**? Bisognerebbe parlare di tutti i procedimenti possibili, compresi quelli che nessuno ha ancora inventato. Per farlo serve una definizione di «procedimento» così semplice da poterci ragionare sopra e così larga da non lasciare fuori nulla. Qual è il minimo indispensabile per calcolare?
 @ In $1900$ David Hilbert asked mathematicians for a procedure to decide whether certain equations have solutions. Finding it would mean writing it down. And proving that there is **none**? We would have to speak of all possible procedures, including those that nobody has yet invented. To do so we need a definition of "procedure" so simple that we can reason about it and so broad that nothing is left out. What is the bare minimum needed to compute?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ We write on sheets, in two dimensions. Turing laid the paper out in a **strip** of squares: it is awkward and takes nothing away, because every sheet can be copied in a row.
 
 # esperimento
-::: previsione Aggiungere uno ¦ Adding one
+::: previsione Incremento di un numero binario ¦ Increment of a binary number
 La macchina deve aggiungere $1$ a un numero scritto in binario. La testina parte sulla prima cifra a sinistra. Quanti stati servono, oltre a quello in cui si ferma?
 @ The machine must add $1$ to a number written in binary. The head starts on the first digit on the left. How many states are needed, besides the one in which it stops?
 ( ) Uno per ogni cifra del numero.
@@ -85,7 +85,7 @@ Una **computazione** è una successione di configurazioni, ognuna ricavata dalla
 4. Per ogni stato chiediti che cosa succede con **ogni** simbolo, compresa la casella vuota.
 @ For every state ask yourself what happens with **every** symbol, the blank square included.
 :::
-::: approfondimento Una dimostrazione cercata per sbaglio di mestiere ¦ A proof found by someone from another trade
+::: approfondimento Alan Turing e la nozione di algoritmo ¦ Alan Turing and the notion of algorithm
 Turing arrivò al problema seguendo un corso a Cambridge, in cui il docente domandò se esistesse un procedimento «meccanico» per decidere ogni affermazione matematica. Prese la parola alla lettera e immaginò una macchina. L'articolo uscì alla fine del $1936$. Pochi mesi prima, a Princeton, Alonzo Church aveva risposto alla stessa domanda con un sistema fatto di sole funzioni, che incontreremo nel [lambda calcolo](unit:lambda-calcolo-tipi-e-correttezza-1). I due metodi erano lontanissimi, e Turing dimostrò che calcolano esattamente le stesse cose. Quando il primo calcolatore elettronico con il programma in memoria si accese, dodici anni dopo, la sua teoria era già scritta.
 @ Turing came to the problem by attending a course in Cambridge, in which the lecturer asked whether there was a "mechanical" procedure to decide every mathematical statement. He took the word literally and imagined a machine. The article came out at the end of $1936$. A few months earlier, in Princeton, Alonzo Church had answered the same question with a system made of functions alone, which we shall meet in the [lambda calculus](unit:lambda-calcolo-tipi-e-correttezza-1). The two methods were very far apart, and Turing proved that they compute exactly the same things. When the first electronic computer with its program in memory was switched on, twelve years later, its theory was already written.
 :::
@@ -105,7 +105,7 @@ Partendo dalla scrittura binaria di $n$, la macchina a due stati si ferma con la
 @ **It halts.** Every step in "carry" goes left, and after the first digit it finds the blank square. $\square$
 
 # esempi
-::: esempio Una computazione per intero ¦ A computation in full
+::: esempio Configurazioni di una computazione ¦ Configurations of a computation
 Scrivere le configurazioni su $101$, con $s$ per «scorri» e $r$ per «riporto».
 @ Write the configurations on $101$, with $s$ for "scan" and $r$ for "carry".
 **In fondo.** $s101$, $1s01$, $10s1$, $101s\sqcup$.
@@ -156,21 +156,21 @@ Quando la tabella tace, la macchina si ferma dov'è: se lo stato è diverso da �
 @ When the table is silent, the machine halts where it is: if the state is other than "yes" the word is rejected. On $20$ symbols going to and fro costs $221$ steps: the work grows like the square.
 
 # errori
-::: errore Mettere nello stato ciò che cresce ¦ Putting in the state what grows
+::: errore Quantità illimitata codificata negli stati ¦ Unbounded quantity encoded in the states
 Uno stato «ho visto $5$ lettere $a$», uno per $6$, uno per $7$: servirebbero infiniti stati. La tabella è finita, scritta prima di conoscere l'ingresso. I conti senza limite stanno sul nastro.
 @ A state "I have seen $5$ letters $a$", one for $6$, one for $7$: infinitely many states would be needed. The table is finite, written before knowing the input. Unlimited counts go on the tape.
 :::
-::: errore Dimenticare la casella vuota ¦ Forgetting the blank square
+::: errore Simbolo vuoto trascurato ¦ Neglected blank symbol
 La fine della parola si riconosce soltanto così. Una riga mancante per $\sqcup$ ferma la macchina a metà lavoro, o la manda per sempre a destra.
 @ The end of the word is recognised only like this. A missing row for $\sqcup$ stops the machine halfway through its work, or sends it to the right for ever.
 :::
-::: errore Pensare che il nastro infinito sia un trucco ¦ Thinking that the infinite tape is a trick
+::: errore Nastro illimitato inteso come infinito attuale ¦ Unbounded tape understood as actual infinity
 A ogni istante le caselle scritte sono finite. Conta che se ne possa sempre aggiungere una: un calcolatore vero si ferma per mancanza di memoria, e la domanda «si può calcolare?» riguarda il metodo, prima del magazzino.
 @ At every instant the written squares are finite in number. What counts is that one can always be added: a real computer stops for lack of memory, and the question "can it be computed?" concerns the method, before the warehouse.
 :::
 
 # esercizi
-::: esercizio Tre passi a mano ¦ Three steps by hand [base]
+::: esercizio Traccia dell'incremento ¦ Trace of the increment [base]
 Sulla parola $011$ scrivi tutte le configurazioni della macchina che aggiunge uno. Quanti passi fa?
 @ On the word $011$ write all the configurations of the machine that adds one. How many steps does it take?
 >>> soluzione
@@ -183,7 +183,7 @@ Sulla parola $011$ scrivi tutte le configurazioni della macchina che aggiunge un
 **I passi.** $n+k+2=3+2+2=7$.
 @ **The steps.** $n+k+2=3+2+2=7$.
 :::
-::: esercizio Pari o dispari ¦ Even or odd [base]
+::: esercizio Macchina per la parità ¦ Machine for parity [base]
 Scrivi la tabella di una macchina che accetta le parole di soli $1$ di lunghezza pari. La scrittura serve?
 @ Write the table of a machine that accepts the words of only $1$ of even length. Is writing needed?
 >>> soluzione
@@ -196,7 +196,7 @@ Scrivi la tabella di una macchina che accetta le parole di soli $1$ di lunghezza
 **Senza scrivere.** La macchina riscrive ciò che legge e va sempre a destra: è un automa finito. Ogni automa finito è una macchina di Turing di questo tipo.
 @ **Without writing.** The machine rewrites what it reads and always goes right: it is a finite automaton. Every finite automaton is a Turing machine of this kind.
 :::
-::: esercizio Togliere uno ¦ Subtracting one [medio]
+::: esercizio Decremento di un numero binario ¦ Decrement of a binary number [medio]
 Modifica la macchina dell'incremento perché tolga $1$ a un numero positivo in binario. Che cosa resta scritto partendo da $1000$?
 @ Modify the increment machine so that it subtracts $1$ from a positive number in binary. What is left written starting from $1000$?
 >>> soluzione
@@ -209,7 +209,7 @@ Modifica la macchina dell'incremento perché tolga $1$ a un numero positivo in b
 **Il risultato.** $0111$: vale $7$, con uno zero di troppo davanti. Per toglierlo serve una fase in più.
 @ **The result.** $0111$: it is worth $7$, with an extra zero in front. To remove it one more phase is needed.
 :::
-::: esercizio Raddoppiare i trattini ¦ Doubling the strokes [medio]
+::: esercizio Raddoppio di un numero unario ¦ Doubling of a unary number [medio]
 Descrivi a parole, fase per fase, una macchina che trasforma $n$ trattini in $2n$ trattini. Quanti stati ti servono all'incirca, e come cresce il numero di passi?
 @ Describe in words, phase by phase, a machine that turns $n$ strokes into $2n$ strokes. Roughly how many states do you need, and how does the number of steps grow?
 >>> soluzione
@@ -222,7 +222,7 @@ Descrivi a parole, fase per fase, una macchina che trasforma $n$ trattini in $2n
 **Il costo.** Quattro o cinque stati. Ogni giro percorre circa $2n$ caselle, e i giri sono $n$: passi dell'ordine di $n^2$.
 @ **The cost.** Four or five states. Every round covers about $2n$ squares, and the rounds are $n$: steps of the order of $n^2$.
 :::
-::: esercizio Quante macchine diverse ¦ How many different machines [avanzato]
+::: esercizio Numero di tabelle possibili ¦ Number of possible tables [avanzato]
 Conta le tabelle possibili con $n$ stati, più uno di arresto, e due simboli ($\sqcup$ e $1$), quando a ogni passo la testina si sposta per forza a destra o a sinistra. Quante sono per $n=1,2,3$? Che cosa ne segue sul loro insieme, al variare di $n$?
 @ Count the possible tables with $n$ states, plus a halting one, and two symbols ($\sqcup$ and $1$), when at every step the head must move right or left. How many are there for $n=1,2,3$? What follows about their set, as $n$ varies?
 >>> soluzione
@@ -240,7 +240,7 @@ Conta le tabelle possibili con $n$ stati, più uno di arresto, e due simboli ($\
 :::
 
 # domande
-::: domanda Da che cosa dipende una mossa ¦ What a move depends on
+::: domanda Dati che determinano una mossa ¦ Data that determine a move
 Che cosa guarda una macchina di Turing per decidere la prossima mossa?
 @ What does a Turing machine look at to decide its next move?
 ( ) Tutto il nastro. | Vede una casella sola per volta.
@@ -250,7 +250,7 @@ Che cosa guarda una macchina di Turing per decidere la prossima mossa?
 ( ) Lo stato e tutto ciò che ha letto finora. | Il passato conta soltanto per i segni che ha lasciato.
 @ The state and everything it has read so far. | The past counts only for the marks it has left.
 :::
-::: domanda Che cosa cambia rispetto a un automa finito ¦ What changes compared with a finite automaton
+::: domanda Differenza rispetto a un automa finito ¦ Difference from a finite automaton
 Qual è la capacità in più che permette di riconoscere $a^nb^n$?
 @ What is the extra ability that makes it possible to recognise $a^nb^n$?
 (x) Scrivere sul nastro e tornare a rileggere. | I segni fanno da memoria senza limite.
@@ -260,7 +260,7 @@ Qual è la capacità in più che permette di riconoscere $a^nb^n$?
 ( ) Leggere più in fretta. | La velocità non cambia che cosa si può riconoscere.
 @ Reading faster. | Speed does not change what can be recognised.
 :::
-::: domanda I tre esiti ¦ The three outcomes
+::: domanda Esiti possibili di una computazione ¦ Possible outcomes of a computation
 Una macchina legge una parola. Quali sono gli esiti possibili?
 @ A machine reads a word. What are the possible outcomes?
 (x) Sì, no, oppure lavorare per sempre. | Il terzo caso è quello che renderà difficili tante domande.

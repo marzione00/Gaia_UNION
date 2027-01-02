@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four thousand numbers attached
+::: problema Automatic generation of test cases
 A sorting function has twenty hand-written tests, all passed. A customer writes that it is wrong and attaches the file that throws it off: four thousand numbers. The result is almost sorted, and "almost" is all that can be seen. Two questions: why did the twenty tests not find it, and **which part** of those four thousand numbers is troublesome?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many random cases are needed?
+::: previsione Probability of discovering a defect
 A function sorts a list by swapping neighbours, and has a defect: it never compares the element in first place. Lists of $0$ to $9$ numbers are drawn at random. How many are usually needed to find the defect?
 (x) One or two.
 ( ) About a hundred.
@@ -74,7 +74,7 @@ $$\parte{t}{\text{fails: keep it}}\qquad\parte{p}{\text{is fine: go back}}\qquad
 
 **When it started.** The same idea of halving works in time. If the March version was fine and today's is not, we try the middle one, then half of the half. With $1000$ versions $10$ tests are enough to know which one introduced the error: a [search by halving](unit:fondamenti-di-programmazione-3) in the history of the project.
 
-::: approfondimento A stormy night
+::: approfondimento Barton Miller and fuzz testing
 On a stormy night in $1988$ Barton Miller was working from home, connected to the university of Wisconsin by telephone. Noise on the line slipped random characters into his commands, and he was surprised: the system programs **crashed**, instead of refusing with a message. He made it an exercise for his students, who tried dozens of Unix commands with random inputs and brought down more than one in four. The method is called **fuzzing**, and today whole machines use it day and night on the programs on which security depends, guided by coverage: an input that lights up new lines is kept and varied. Properties with automatic shrinking were born in $2000$ with QuickCheck, by Koen Claessen and John Hughes, for the language Haskell.
 :::
 
@@ -88,7 +88,7 @@ On a stormy night in $1988$ Barton Miller was working from home, connected to th
 
 ## Worked examples {#esempi}
 
-::: esempio From a thousand versions to one
+::: esempio Bisection of a project history
 A site has become slow. A year ago it was fast, and since then there have been $1000$ versions. Trying one takes six minutes.
 
 **One at a time.** On average half the versions are looked at: $500\cdot6$ minutes, fifty hours.
@@ -146,21 +146,21 @@ With letters alone a thousand cases pass: the generator was too kind. As soon as
 
 ## Common mistakes {#errori}
 
-::: errore A property that is easily satisfied
+::: errore Property too weak
 "The result has the same length" is true even of a function that sorts by returning all zeros. Before trusting it, it pays to invent two or three wrong programs and check that the property fails them, as with [mutants](unit:test-versioni-e-progettazione-1).
 :::
 
-::: errore A case that is rare by construction
+::: errore Rarely satisfied precondition
 Two random numbers among a billion are almost always different: an error on duplicates would stay hidden forever. The generator must often produce the awkward cases, that is empty lists, equal elements, zero, negatives.
 :::
 
-::: errore Losing the seed
+::: errore Random seed not recorded
 A random test that fails one night and passes the next morning leaves only a suspicion. The seed must be printed, and the shrunk case becomes a fixed test, repeated from that day on forever.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding properties [base]
+::: esercizio Properties of three functions [base]
 Write two properties, without knowing the expected outcome case by case, for: (a) a function that reverses a list; (b) one that computes the square root; (c) one that translates a number into words and another that does the opposite.
 >>> soluzione
 **(a)** Reversing twice gives back the list; the first element becomes the last.
@@ -170,7 +170,7 @@ Write two properties, without knowing the expected outcome case by case, for: (a
 **(c)** There and back: number, words, number. And two different numbers have different spellings.
 :::
 
-::: esercizio How many cases [base]
+::: esercizio Number of random cases needed [base]
 An error shows in one per cent of the inputs. (a) What is the probability of finding it with $100$ cases? (b) How many are needed to reach $95$ per cent? (c) You have tried $3000$ cases without errors: what can you say?
 >>> soluzione
 **(a)** $1-0.99^{100}\approx1-0.366=0.634$.
@@ -180,7 +180,7 @@ An error shows in one per cent of the inputs. (a) What is the probability of fin
 **(c)** With a confidence of $95$ per cent, fewer than one input in a thousand reveals an error. This holds for inputs **drawn in that way**: if the generator ignores a case, the count ignores it too.
 :::
 
-::: esercizio Failing the false sorts [medio]
+::: esercizio Properties that characterise sorting [medio]
 Three properties of a sort: P, each element is at most the next; Q, the length stays the same; R, the elements are the same, with the same repetitions. Which are passed by: (a) one that returns the empty list; (b) one that returns $0,1,2,\dots,n-1$; (c) one that returns the input as it is; (d) one that sorts and removes duplicates? Which pair of properties is enough?
 >>> soluzione
 **(a)** Only P, with no pairs to compare. **(b)** P and Q.
@@ -190,7 +190,7 @@ Three properties of a sort: P, each element is at most the next; Q, the length s
 **P and R are enough.** There is a single increasing list with the same elements and the same repetitions: the sorted one. Q follows from R.
 :::
 
-::: esercizio Halving the history [medio]
+::: esercizio Number of bisection steps [medio]
 Between a good version and a faulty one there are $1023$ in between. (a) How many tests are needed at most? (b) One test in ten gives a wrong verdict. With what probability are ten tests in a row all right? (c) If each test is repeated three times and the majority wins, what does it become?
 >>> soluzione
 **(a)** The candidates for being the first faulty one are $1024=2^{10}$: ten tests.
@@ -200,7 +200,7 @@ Between a good version and a faulty one there are $1023$ in between. (a) How man
 **(c)** The majority of three is wrong with probability $3\cdot0.1^2\cdot0.9+0.1^3=0.028$. Ten right in a row: $0.972^{10}\approx0.75$. It is the trick of [repeated trials](unit:spazio-casualita-e-bqp-2).
 :::
 
-::: esercizio How much shrinking costs [avanzato]
+::: esercizio Cost of shrinking a case [avanzato]
 A list of $n=2^m$ elements fails because of a **single** one. (a) Removing one element at a time, how many attempts are needed at most in one round? (b) Trying first halves, then quarters and so on, how many attempts lead to a single element? (c) If the culprits are two, at opposite ends, what happens at the first halving, and how do we go on?
 >>> soluzione
 **(a)** $n$: each is removed once, and only one must be put back.
@@ -212,21 +212,21 @@ A list of $n=2^m$ elements fails because of a **single** one. (a) Removing one e
 
 ## Did you get it? {#domande}
 
-::: domanda What replaces the expected outcome
+::: domanda Verification without an expected result
 With inputs drawn at random, how do we know whether the result is right?
 (x) A property that must hold for all is checked. | For example there and back.
 ( ) It is computed by hand for each. | A thousand cases per night are too many.
 ( ) We look only at whether the program crashes. | It is the weakest property, and already useful: fuzzing starts from there.
 :::
 
-::: domanda The shrunk case
+::: domanda Local minimality of a shrunk case
 Shrinking stopped at $[1,0]$. What is guaranteed?
 ( ) That it is the only failing case. | There are infinitely many others, $[2,1]$ too.
 ( ) That the error is in the number $1$. | The error is in the program: the case brings it to light.
 (x) That every one-step simplification would make it succeed. | Everything that is left is needed for the failure.
 :::
 
-::: domanda A thousand cases and no error
+::: domanda Upper bound on the defect rate
 A thousand random cases without errors. Which conclusion is correct?
 ( ) Random tests are useless for this program. | They have ruled out every frequent error.
 ( ) The program is correct. | Silence limits the frequency of errors, and leaves them possible.

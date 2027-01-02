@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il conto alla romana
+::: problema Somma di un sottoinsieme
 Hai in tasca otto scontrini: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euro. Ne devi scegliere alcuni che facciano **esattamente** $150$. Provaci: ci vuole un po'. Ora qualcuno ti dice «$14+23+45+68$». Fai la somma: $150$. Due secondi. Con otto scontrini anche la ricerca finisce presto. Con sessanta, controllare una risposta richiede sempre pochi secondi. E trovarla?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sessanta scontrini
+::: previsione Crescita del numero di scelte
 Con $8$ numeri le scelte possibili sono $256$. Un calcolatore ne prova un miliardo al secondo. Quanto impiega a provarle tutte con $60$ numeri?
 ( ) Un minuto.
 ( ) Un giorno.
@@ -89,7 +89,7 @@ $$P\subseteq NP\subseteq EXP,$$
 dove $EXP$ raccoglie i problemi che si decidono in tempo $2^{p(n)}$, con $p$ un polinomio. Se la prima inclusione sia un'uguaglianza è ignoto.
 :::
 
-::: approfondimento Una lettera ritrovata
+::: approfondimento Lettera di Gödel a von Neumann
 Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, gravemente malato, una lettera di auguri con una domanda. Supponiamo che una macchina cerchi una dimostrazione lunga al più $n$ righe: di quanto si può migliorare la ricerca alla cieca? Se bastassero $n$, o $n^2$ passi, scriveva, il lavoro mentale di un matematico davanti a una domanda da sì o no potrebbe essere sostituito del tutto da una macchina. È il problema P e NP, con quindici anni di anticipo. La lettera restò fra le carte e fu riscoperta alla fine degli anni Ottanta. Nel frattempo Stephen Cook, nel $1971$, e Leonid Levin, a Mosca, avevano posto la stessa domanda. Dal $2000$ la fondazione Clay offre un milione di dollari a chi risponde, in un senso o nell'altro.
 :::
 
@@ -103,7 +103,7 @@ Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, gravemente malato, 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Scrivere un verificatore
+::: esempio Verificatore per la colorazione di un grafo
 **Il problema.** Dato un grafo, si possono colorare i nodi con tre colori in modo che i vicini siano diversi?
 
 **Il certificato.** Un colore per nodo: $n$ simboli.
@@ -158,21 +158,21 @@ A ogni riga ci sono due scontrini in più: controllare costa un'addizione in pi�
 
 ## Gli errori tipici {#errori}
 
-::: errore «NP vuol dire non polinomiale»
+::: errore Significato errato della sigla NP
 Vuol dire non deterministico polinomiale. Tutti i problemi di P stanno in NP. Se esistano problemi in NP fuori da P è proprio la domanda aperta.
 :::
 
-::: errore Dare un certificato per il no
+::: errore Certificato per una risposta negativa
 «Questi numeri **non** fanno $100$» ha la stessa forma della domanda, e nessun esempio basta a dimostrarlo. I problemi con un certificato breve per il no formano un'altra classe, **coNP**. Se le due coincidano è ignoto.
 :::
 
-::: errore Contare il valore al posto della lunghezza
+::: errore Valore di un numero e lunghezza dell'ingresso
 La lunghezza di un numero $N$ è il numero delle sue cifre, circa $\log_2N$ bit. Un algoritmo che fa $N$ passi è **esponenziale** nella lunghezza dell'ingresso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare il certificato [base]
+::: esercizio Certificati per quattro problemi [base]
 Per ciascun problema proponi un certificato e il controllo: (a) $n$ è il prodotto di due numeri maggiori di $1$; (b) in una classe ci sono cinque persone che si conoscono tutte; (c) un testo contiene la parola `gaia`.
 >>> soluzione
 **(a)** Un divisore $d$ con $1<d<n$: una divisione.
@@ -182,7 +182,7 @@ Per ciascun problema proponi un certificato e il controllo: (a) $n$ è il prodot
 **(c)** La posizione. Qui il certificato è superfluo: cercare la parola è già veloce, e il problema sta in P.
 :::
 
-::: esercizio Quanto si guadagna con una macchina migliore [base]
+::: esercizio Effetto di una macchina più veloce [base]
 Con un algoritmo da $2^n$ passi, in un'ora si risolvono problemi con $n=50$. Con un calcolatore $1000$ volte più veloce, a quale $n$ si arriva? E con un algoritmo da $n^2$ passi, partendo da $n=50\,000$?
 >>> soluzione
 **Esponenziale.** $2^{n}=1000\cdot2^{50}$: $n=50+\log_2 1000\approx60$. Dieci in più.
@@ -190,7 +190,7 @@ Con un algoritmo da $2^n$ passi, in un'ora si risolvono problemi con $n=50$. Con
 **Quadratico.** $n^2=1000\cdot50\,000^2$: $n=50\,000\sqrt{1000}\approx1{,}58$ milioni. Trentadue volte tanto.
 :::
 
-::: esercizio Dal sì alla soluzione [medio]
+::: esercizio Ricerca ricondotta alla decisione [medio]
 Una funzione magica $S(\text{numeri},T)$ risponde soltanto sì o no: esiste una scelta che fa $T$? Usala per **trovare** la scelta con al più $n+1$ domande.
 >>> soluzione
 **Prima domanda.** Su tutti i numeri: se è no, si finisce.
@@ -200,7 +200,7 @@ Una funzione magica $S(\text{numeri},T)$ risponde soltanto sì o no: esiste una 
 **La morale.** Decidere e trovare hanno, qui, la stessa difficoltà a meno di un fattore $n$. È per questo che si può studiare la sola domanda da sì o no.
 :::
 
-::: esercizio Il doppio certificato [medio]
+::: esercizio Divisori limitati in NP e coNP [medio]
 Mostra che «il numero $N$ ha un divisore $d$ con $1<d\le k$» sta sia in NP sia in coNP. Suggerimento: per il no serve la scomposizione in fattori primi, e dal $2002$ sappiamo controllare in tempo polinomiale che un numero è primo.
 >>> soluzione
 **Il sì.** Il divisore $d$: si controlla con una divisione e un confronto.
@@ -210,7 +210,7 @@ Mostra che «il numero $N$ ha un divisore $d$ con $1<d\le k$» sta sia in NP sia
 **Che cosa se ne ricava.** Scomporre in fattori è difficile per quanto si sa, e ha certificati brevi per entrambe le risposte: è un indizio che stia in una zona intermedia, fuori dai problemi più difficili di NP.
 :::
 
-::: esercizio Se P fosse uguale a NP [avanzato]
+::: esercizio Conseguenze di $P=NP$ [avanzato]
 Supponi $P=NP$. Dimostra che allora anche questo problema sarebbe in P: «esistono valori di $x_1,\dots,x_n$ tali che **per ogni** valore di $y_1,\dots,y_n$ la formula $\varphi(x,y)$ è vera?».
 >>> soluzione
 **La parte interna.** Fissati i valori di $x$, «esiste $y$ che rende falsa $\varphi$» sta in NP, con certificato $y$. Se $P=NP$ si decide in tempo polinomiale, e scambiando sì e no si decide «per ogni $y$ è vera».
@@ -222,21 +222,21 @@ Supponi $P=NP$. Dimostra che allora anche questo problema sarebbe in P: «esisto
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa vuol dire stare in NP
+::: domanda Significato dell'appartenenza a NP
 Un problema sta in NP. Che cosa sappiamo con certezza?
 ( ) Che ogni no ha una prova breve. | Questo riguarda coNP.
 (x) Che ogni sì ha una prova breve, controllabile in fretta. | È la definizione, con il verificatore.
 ( ) Che nessun algoritmo veloce lo risolve. | Anche i problemi di P stanno in NP.
 :::
 
-::: domanda Il certificato sbagliato
+::: domanda Certificato non valido
 Il verificatore riceve gli scontrini, il totale e una scelta che **non** fa il totale. Risponde no. Che cosa si conclude?
 ( ) Che nessuna scelta funziona. | Quella non funziona; altre potrebbero.
 ( ) Che il problema è fuori da NP. | L'appartenenza dipende dal verificatore, che ha fatto il suo dovere.
 (x) Soltanto che quel certificato è sbagliato. | Per il sì ne basta uno buono, per il no servirebbe escluderli tutti.
 :::
 
-::: domanda Perché i polinomi
+::: domanda Motivazione del tempo polinomiale
 Perché si sceglie il tempo polinomiale come confine di «trattabile»?
 (x) Perché regge quando si combinano algoritmi e quando si cambia macchina. | Polinomi composti con polinomi danno polinomi.
 ( ) Perché gli esponenziali sono incalcolabili. | Si calcolano, e il tempo diventa presto enorme.

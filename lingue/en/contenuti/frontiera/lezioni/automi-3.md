@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two almost identical requests
+::: problema Two conditions on the number of occurrences
 Consider the words made of $a$ and $b$. A first client asks for an automaton that accepts those in which the pair $ab$ appears as many times as the pair $ba$. A second client asks for an automaton that accepts those in which the letter $a$ appears as many times as the letter $b$. Which of the two can be satisfied?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 Let us recognise the multiples of $4$ in binary. The rule of remainders, seen in the first lesson, suggests four states: $r'=(2r+b)\bmod 4$.
 
-::: previsione Four remainders, how many states?
+::: previsione Minimal automaton for the multiples of four
 The automaton in the lab has one state for each remainder on division by $4$, and accepts when the remainder is $0$. What is the minimum number of states with which the same language can be recognised?
 ( ) Four, because there are four remainders.
 (x) Three.
@@ -113,7 +113,7 @@ There are more words than states, so at least two of them, $a^i$ and $a^j$ with 
 
 The argument uses the **pigeonhole principle**: if $k+1$ objects are placed in $k$ drawers, some drawer contains at least two. The machine has lost count of the $a$s, and nothing it reads afterwards can give the count back.
 
-::: approfondimento The pumping lemma
+::: approfondimento Pumping lemma
 The same idea can be stated as a property of all regular languages. If $L$ is recognised by an automaton with $p$ states, every word $w\in L$ of length at least $p$ passes through the same state twice within the first $p$ symbols. The stretch between the two passages is a cycle, and it can be followed as many times as we like. Hence $w=xyz$, with $y$ different from the empty word and $xy$ of length at most $p$, and all the words $xy^mz$ with $m\ge 0$ belong to $L$.
 
 The lemma serves to prove that a language **lies outside** the regular ones: we find a word for which every possible division leads to a contradiction.
@@ -121,7 +121,7 @@ The lemma serves to prove that a language **lies outside** the regular ones: we 
 
 ## Worked examples {#esempi}
 
-::: esempio Satisfying the first client
+::: esempio Equality of occurrences of $ab$ and $ba$
 Build the automaton for the words in which $ab$ and $ba$ appear the same number of times.
 
 **What to remember.** The first letter and the last. Before reading, both are missing.
@@ -141,7 +141,7 @@ Build the automaton for the words in which $ab$ and $ba$ appear the same number 
 **The expression.** $\varepsilon\mid a\mid b\mid a(a\mid b)^*a\mid b(a\mid b)^*b$.
 :::
 
-::: esempio Reducing step by step
+::: esempio Minimisation of an automaton
 Apply the method to the automaton of the multiples of $4$.
 
 **The first two groups.** Final $\{r_0\}$; non-final $\{r_1,r_2,r_3\}$.
@@ -153,7 +153,7 @@ Apply the method to the automaton of the multiples of $4$.
 **The result.** Three states. Each pair is separated by a continuation: $r_0$ and $r_2$ by the empty word, $r_2$ and $r_1$ by the word $0$, $r_0$ and $r_1$ again by the empty word.
 :::
 
-::: esempio Counting words with an expression
+::: esempio Words without two consecutive ones
 How many binary words of length $n$ are free of two consecutive $1$s?
 
 **The expression.** Each $1$ must be followed by $0$, except possibly the last: $(0\mid 10)^*(1\mid\varepsilon)$.
@@ -185,21 +185,21 @@ True
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the precedence of the star
+::: errore Precedence of the star operator
 $ab^*$ describes $a$, $ab$, $abb$, $abbb$: the star concerns only $b$. To repeat the pair brackets are needed: $(ab)^*$ describes $\varepsilon$, $ab$, $abab$.
 :::
 
-::: errore Believing that infinite means irregular
+::: errore Infinite language believed non-regular
 Almost all interesting automata accept infinitely many words. A language leaves the regular ones when it requires infinitely many past situations to be told apart, while the number of words matters little. On the other hand, every finite language is regular: it is enough to list its words with the union.
 :::
 
-::: errore Using the pumping lemma backwards
+::: errore Pumping lemma used as a sufficient condition
 The lemma says that regular languages have a certain property. There are irregular languages that have it all the same. Having verified it therefore leaves the question open. To prove that a language is regular we build an automaton or an expression.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Writing and reading [base]
+::: esercizio Writing and reading regular expressions [base]
 Write a regular expression for the words over $\{a,b\}$ that begin with $a$ and end with $b$. Then list the words of length $3$ described by $(ab\mid b)^*$.
 >>> soluzione
 **The expression.** $a(a\mid b)^*b$. The shortest word is $ab$.
@@ -209,7 +209,7 @@ Write a regular expression for the words over $\{a,b\}$ that begin with $a$ and 
 **The list.** $abb$, $bab$, $bbb$. They are the words in which every $a$ is followed by $b$.
 :::
 
-::: esercizio After every one, a zero [base]
+::: esercizio Automaton from a regular expression [base]
 Build a deterministic automaton for the language $(0\mid 10)^*$, that is, the words in which every $1$ is immediately followed by $0$.
 >>> soluzione
 **What to remember.** Whether there is a $1$ waiting for its $0$, and whether a rule has already been broken.
@@ -221,7 +221,7 @@ Build a deterministic automaton for the language $(0\mid 10)^*$, that is, the wo
 **The comparison.** By making $B$ final as well we obtain the language of the worked example, in which the last $1$ may be left without a follower.
 :::
 
-::: esercizio A combination to be reduced [medio]
+::: esercizio Automaton of a conjunction and its reduction [medio]
 Build an automaton for the words over $\{a,b\}$ that contain an even number of $a$s and end with $b$. Start from the product of two automata, then reduce. How many states are left?
 >>> soluzione
 **The product.** The states are pairs: parity of the $a$s (even or odd) and last symbol equal to $b$ (yes or no). Four in all, with (even, yes) final and (even, no) initial.
@@ -233,7 +233,7 @@ Build an automaton for the words over $\{a,b\}$ that contain an even number of $
 **The result.** Three states: odd; even without a final $b$; even with a final $b$. As long as the number of $a$s is odd, the last letter is irrelevant.
 :::
 
-::: esercizio What is missing [medio]
+::: esercizio Non-regularity of the palindromes [medio]
 Prove that the language of the palindromes over $\{a,b\}$, that is, of the words that read the same in both directions, lies outside the regular ones.
 >>> soluzione
 **The test words.** Suppose an automaton with $k$ states recognises the palindromes. Consider $b$, $ab$, $aab$, up to $a^kb$: they are $k+1$ words.
@@ -245,7 +245,7 @@ Prove that the language of the palindromes over $\{a,b\}$, that is, of the words
 **The reason.** To check a palindrome we have to remember the whole first half, which can be as long as we like.
 :::
 
-::: esercizio The second client [avanzato]
+::: esercizio Non-regularity of equal counts [avanzato]
 Prove that the words with as many $a$s as $b$s, in any order, form an irregular language. Use the result on $a^nb^n$ and the product of automata.
 >>> soluzione
 **The hypothesis.** Suppose an automaton $M$ recognises the words with as many $a$s as $b$s.
@@ -261,21 +261,21 @@ Prove that the words with as many $a$s as $b$s, in any order, form an irregular 
 
 ## Did you get it? {#domande}
 
-::: domanda Reading an expression
+::: domanda Words described by an expression
 Which of these words is described by $a(b\mid c)^*$?
 ( ) $bca$ | Every word described begins with $a$, which appears only once, at the beginning.
 ( ) $aab$ | After the first letter only $b$ and $c$ are allowed.
 (x) $acbbc$ | After $a$ there follow $c$, $b$, $b$, $c$: four choices between $b$ and $c$.
 :::
 
-::: domanda A language out of reach
+::: domanda Recognition of a non-regular language
 Which of these languages is recognised by no finite automaton?
 ( ) The words with at least a thousand $a$s. | It takes $1001$ states, one for each count up to a thousand. They are many, and finite in number.
 ( ) The words whose length is a multiple of $7$. | Seven states are enough, one for each remainder.
 (x) The words with more $a$s than $b$s. | We have to remember the difference between the two counts, which can take infinitely many values.
 :::
 
-::: domanda Why two states merge
+::: domanda Equivalence of states
 Two non-final states of a deterministic automaton have the same transitions for every symbol. What can we conclude?
 (x) They can be merged: every continuation produces the same answer from both. | After the first symbol they are in the same state, and before anything else is read both are rejected.
 ( ) One of the two is unreachable. | They can both be reachable, like the remainders $1$ and $3$ in the automaton of the multiples of $4$.

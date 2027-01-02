@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Che giorno era ¦ What day it was
+::: problema Scomposizione di un problema sul calendario ¦ Decomposition of a calendar problem
 Si vuole un programma che, data una data di nascita, dica che giorno della settimana era e stampi il mese intero, con i giorni in colonna. Chi comincia a scrivere si perde presto: anni bisestili, mesi di lunghezza diversa, il primo giorno da spostare a destra. Dopo cento righe qualcosa è sbagliato, e l'errore può stare ovunque. Come si affronta un problema troppo grande per tenerlo in testa tutto insieme?
 @ We want a program that, given a date of birth, says which day of the week it was and prints the whole month, with the days in columns. Whoever starts writing soon gets lost: leap years, months of different lengths, the first day to be shifted to the right. After a hundred lines something is wrong, and the mistake can be anywhere. How do we face a problem too large to be held in one's head all at once?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ At the counter one hands in a copy of the document. A function is handed the **original**: if it modifies it, the modification remains.
 
 # esperimento
-::: previsione Uno scambio dentro una funzione ¦ An exchange inside a function
+::: previsione Scambio di parametri in una funzione ¦ Swapping parameters in a function
 La funzione `scambia(x, y)` esegue `t = x`, `x = y`, `y = t` e basta. Con `a = 1`, `b = 2`, che cosa valgono `a` e `b` dopo `scambia(a, b)`?
 @ The function `swap(x, y)` runs `t = x`, `x = y`, `y = t` and nothing else. With `a = 1`, `b = 2`, what are `a` and `b` worth after `swap(a, b)`?
 ( ) $2$ e $1$.
@@ -81,7 +81,7 @@ Se due funzioni rispettano lo stesso contratto, una può prendere il posto dell'
 @ It is the reason why it pays to hide the **how**. Whoever uses `days_in_month` must know the question and the answer. If tomorrow it becomes faster, no other piece notices.
 **Dove tagliare.** Tre segnali dicono che un pezzo di codice vuole diventare una funzione: gli si può dare un nome che dice **che cosa** fa; compare due volte; per spiegarlo si scriverebbe un commento.
 @ **Where to cut.** Three signs say that a piece of code wants to become a function: it can be given a name that says **what** it does; it appears twice; to explain it one would write a comment.
-::: approfondimento Che cosa nascondere ¦ What to hide
+::: approfondimento Occultamento dell'informazione ¦ Information hiding
 Nel $1972$ David Parnas prese un programma piccolo, che produceva un indice di titoli, e lo divise in due modi. Il primo seguiva l'ordine delle operazioni: leggere, ruotare, ordinare, stampare. Era quello che chiunque avrebbe disegnato alla lavagna. Il secondo assegnava a ogni pezzo una **decisione** da tenere segreta: come sono conservate le righe, come si ordina. Poi immaginò i cambiamenti probabili. Nel primo modo una decisione diversa sulla memoria costringeva a toccare quasi tutti i pezzi; nel secondo, uno solo. Da allora la regola è questa: si elencano le decisioni che potrebbero cambiare, e se ne chiude una in ogni pezzo. È anche il modo in cui è fatta una rete, dove ogni strato ignora il lavoro degli altri.
 @ In $1972$ David Parnas took a small program, which produced an index of titles, and divided it in two ways. The first followed the order of the operations: read, rotate, sort, print. It was what anybody would have drawn on the blackboard. The second assigned to every piece a **decision** to be kept secret: how the lines are stored, how they are sorted. Then he imagined the likely changes. In the first way a different decision about memory forced almost all the pieces to be touched; in the second, only one. Since then the rule is this: list the decisions that could change, and shut one inside every piece. It is also how a network is made, where every layer ignores the work of the others.
 :::
@@ -93,7 +93,7 @@ Nel $1972$ David Parnas prese un programma piccolo, che produceva un indice di t
 @ **Finding a mistake by halving.** A calculation has $n$ steps in a row. The initial datum is right, the result is wrong. We check the value half-way: if it is right the mistake lies in the second part, otherwise in the first. The invariant is "right at step $a$, wrong at step $b$". When $b=a+1$, the step from $a$ to $b$ has turned a right value into a wrong one: there it is. The interval is halved every time, hence $\lceil\log_2n\rceil$ checks are enough. $\square$
 
 # esempi
-::: esempio Il giorno della settimana ¦ The day of the week
+::: esempio Calcolo del giorno della settimana ¦ Computation of the day of the week
 Dai gli sportelli del calendario e trova il giorno del $20$ luglio $1969$. Il $1$° gennaio $1900$ era lunedì.
 @ Give the counters of the calendar and find the day of $20$ July $1969$. $1$ January $1900$ was a Monday.
 **I pezzi.** `bisestile(a)`; `giorni_del_mese(m, a)`, che la usa; `giorni_dal_1900(g, m, a)`, che somma gli anni interi, i mesi interi e i giorni; `giorno(g, m, a)`, il resto diviso $7$.
@@ -103,7 +103,7 @@ Dai gli sportelli del calendario e trova il giorno del $20$ luglio $1969$. Il $1
 **I mesi e i giorni.** Da gennaio a giugno $181$ giorni, più $19$ di luglio già passati: in tutto $25\,402=7\cdot3628+6$. Sei giorni dopo un lunedì è **domenica**: quella domenica due uomini camminarono sulla Luna.
 @ **The months and the days.** From January to June $181$ days, plus $19$ of July already past: $25\,402=7\cdot3628+6$ in all. Six days after a Monday is **Sunday**: on that Sunday two men walked on the Moon.
 :::
-::: esempio Una settimana di lavoro perduta ¦ A week of lost work
+::: esempio Ricerca binaria di un errore fra le versioni ¦ Binary search for an error among versions
 Un programma funzionava lunedì e oggi sbaglia. In mezzo ci sono $300$ modifiche, ciascuna conservata. Quante prove servono per trovare quella colpevole?
 @ A program worked on Monday and today it is wrong. In between there are $300$ changes, each of them kept. How many tests are needed to find the guilty one?
 **Il conto.** $2^8=256<300\le512=2^9$: nove. Una prova ogni cinque minuti, tre quarti d'ora.
@@ -154,21 +154,21 @@ Febbraio $2027$ comincia di lunedì e ha $28$ giorni: riempie un rettangolo perf
 @ February $2027$ starts on a Monday and has $28$ days: it fills a perfect rectangle. Every function could be tested on its own, and the last reads like a sentence.
 
 # errori
-::: errore Una funzione che fa due cose ¦ A function that does two things
+::: errore Funzione con due responsabilità ¦ Function with two responsibilities
 Una funzione che calcola la media e la stampa obbliga a stampare chi voleva soltanto il numero. Calcolare e mostrare sono due compiti: due funzioni.
 @ A function that calculates the average and prints it forces whoever only wanted the number to print. Calculating and showing are two tasks: two functions.
 :::
-::: errore Modificare ciò che si è ricevuto ¦ Modifying what was received
+::: errore Modifica del dato ricevuto ¦ Modification of the received data
 Una funzione che per comodità ordina la lista ricevuta la cambia anche a chi l'ha chiamata, magari cento righe più in là. O si lavora su una copia, o il contratto lo dichiara.
 @ A function that for convenience sorts the list received changes it also for the caller, perhaps a hundred lines away. Either we work on a copy, or the contract declares it.
 :::
-::: errore Il nome globale ¦ The global name
+::: errore Dipendenza da una variabile globale ¦ Dependence on a global variable
 Una funzione che legge un nome esterno, per esempio `sconto`, dà risposte diverse a parità di argomenti, e per provarla bisogna ricostruire il mondo. Ciò che serve si passa come parametro.
 @ A function that reads an outside name, for example `discount`, gives different answers for equal arguments, and to test it one must rebuild the world. What is needed is passed as a parameter.
 :::
 
 # esercizi
-::: esercizio Due versioni quasi uguali ¦ Two almost equal versions [base]
+::: esercizio Riassegnamento e modifica sul posto ¦ Rebinding and in-place modification [base]
 `f(v)` esegue `v = v + [1]`; `g(v)` esegue `v += [1]`, che allunga la lista sul posto. Con `a = [0]`, che cosa contiene `a` dopo `f(a)`? E dopo `g(a)`?
 @ `f(v)` runs `v = v + [1]`; `g(v)` runs `v += [1]`, which lengthens the list in place. With `a = [0]`, what does `a` contain after `f(a)`? And after `g(a)`?
 >>> soluzione
@@ -178,7 +178,7 @@ Una funzione che legge un nome esterno, per esempio `sconto`, dà risposte diver
 **La seconda.** L'oggetto stesso si allunga: `a` diventa $[0,1]$. Una differenza di un segno, e due contratti diversi.
 @ **The second.** The object itself gets longer: `a` becomes $[0,1]$. A difference of one sign, and two different contracts.
 :::
-::: esercizio Pura o impura ¦ Pure or impure [base]
+::: esercizio Funzioni pure e funzioni con effetti ¦ Pure functions and functions with effects [base]
 Quali di queste funzioni sono pure: l'area di un cerchio dato il raggio; il numero di secondi dalla mezzanotte; la lista ricevuta, ordinata in una copia; un numero estratto a caso; la stampa di una riga?
 @ Which of these functions are pure: the area of a circle given the radius; the number of seconds since midnight; the list received, sorted in a copy; a random number; the printing of a line?
 >>> soluzione
@@ -188,7 +188,7 @@ Quali di queste funzioni sono pure: l'area di un cerchio dato il raggio; il nume
 **Impure.** I secondi dipendono dall'orologio, l'estrazione da uno stato nascosto, la stampa cambia il mondo. Sono utili: conviene tenerle ai margini, e passare i loro valori a funzioni pure.
 @ **Impure.** The seconds depend on the clock, the random number on a hidden state, the printing changes the world. They are useful: it pays to keep them at the edges, and pass their values to pure functions.
 :::
-::: esercizio Dividere uno scontrino ¦ Dividing a receipt [medio]
+::: esercizio Scomposizione del calcolo di uno scontrino ¦ Decomposition of a receipt computation [medio]
 Un programma legge un elenco di prodotti con prezzo e quantità, applica il «tre per due» sui prodotti segnati, aggiunge l'imposta e stampa lo scontrino. Proponi le funzioni, con che cosa ricevono e restituiscono. Quali si provano senza stampare nulla?
 @ A program reads a list of products with price and quantity, applies "three for the price of two" to the marked products, adds the tax and prints the receipt. Propose the functions, with what they receive and return. Which are tested without printing anything?
 >>> soluzione
@@ -201,7 +201,7 @@ Un programma legge un elenco di prodotti con prezzo e quantità, applica il «tr
 **Un cambiamento.** Se domani l'offerta diventa «cinque per tre» si tocca una sola funzione.
 @ **A change.** If tomorrow the offer becomes "five for three" a single function is touched.
 :::
-::: esercizio Quante strade da provare ¦ How many roads to test [medio]
+::: esercizio Numero di percorsi da collaudare ¦ Number of paths to test [medio]
 Un blocco unico contiene dieci scelte `if` indipendenti, una dopo l'altra. Quante strade diverse lo attraversano? Se invece si divide in dieci funzioni con una scelta ciascuna, quante prove bastano per percorrere ogni strada di ogni funzione? Che cosa resta da controllare?
 @ A single block contains ten independent `if` choices, one after the other. How many different roads go through it? If instead it is divided into ten functions with one choice each, how many tests are enough to walk every road of every function? What remains to be checked?
 >>> soluzione
@@ -214,7 +214,7 @@ Un blocco unico contiene dieci scelte `if` indipendenti, una dopo l'altra. Quant
 **Che cosa resta.** Che i pezzi si parlino bene: poche prove del programma intero, sui casi che attraversano più funzioni. Il guadagno c'è se le scelte sono davvero indipendenti; se una dipende dall'altra il taglio è nel posto sbagliato.
 @ **What remains.** That the pieces talk to each other well: a few tests of the whole program, on the cases that go through several functions. The gain is there if the choices are really independent; if one depends on another the cut is in the wrong place.
 :::
-::: esercizio Dimezzare anche quando l'errore va e viene ¦ Halving even when the mistake comes and goes [avanzato]
+::: esercizio Correttezza della ricerca con errori intermittenti ¦ Correctness of the search with intermittent errors [avanzato]
 Le versioni sono $0,\dots,n$; la $0$ è giusta, la $n$ è sbagliata. Fra le due l'errore può essere comparso, sparito e ricomparso più volte. Dimostra che la ricerca a metà trova comunque una versione giusta seguita da una sbagliata. Che cosa invece può mancare?
 @ The versions are $0,\dots,n$; number $0$ is right, number $n$ is wrong. Between the two the mistake may have appeared, disappeared and appeared again several times. Prove that the search by halves still finds a right version followed by a wrong one. What on the other hand may it miss?
 >>> soluzione
@@ -229,7 +229,7 @@ Le versioni sono $0,\dots,n$; la $0$ è giusta, la $n$ è sbagliata. Fra le due 
 :::
 
 # domande
-::: domanda Che cosa esce da una funzione ¦ What comes out of a function
+::: domanda Valore restituito in assenza di `return` ¦ Returned value in the absence of `return`
 Una funzione calcola `r` e finisce senza `return`. Chi l'ha chiamata può usare `r`?
 @ A function calculates `r` and ends without `return`. Can the caller use `r`?
 (x) No: il nome è sparito con la chiamata. | Per consegnare un valore serve `return`.
@@ -239,7 +239,7 @@ Una funzione calcola `r` e finisce senza `return`. Chi l'ha chiamata può usare 
 ( ) Sì, scrivendo lo stesso nome. | Quel nome vive nello spazio della chiamata, che è sparito.
 @ Yes, by writing the same name. | That name lives in the space of the call, which has disappeared.
 :::
-::: domanda Una lista cambiata da lontano ¦ A list changed from afar
+::: domanda Condivisione di un riferimento ¦ Sharing of a reference
 Una lista risulta modificata, e nessuna riga vicina la tocca. Qual è la prima ipotesi?
 @ A list turns out to be modified, and no nearby line touches it. What is the first hypothesis?
 ( ) La memoria si è guastata. | È l'ultima ipotesi, dopo tutte le altre.
@@ -249,7 +249,7 @@ Una lista risulta modificata, e nessuna riga vicina la tocca. Qual è la prima i
 ( ) Le liste si riordinano da sole. | Una lista cambia soltanto quando una riga lo ordina.
 @ Lists rearrange themselves. | A list changes only when a line orders it.
 :::
-::: domanda Il pezzo migliore ¦ The best piece
+::: domanda Criterio di una buona scomposizione ¦ Criterion of a good decomposition
 Quale descrizione indica un pezzo tagliato bene?
 @ Which description indicates a well-cut piece?
 ( ) «Legge i dati, li corregge e poi manda la posta.» | Tre compiti: cambieranno per ragioni diverse.

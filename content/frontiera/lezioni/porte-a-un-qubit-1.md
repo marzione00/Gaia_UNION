@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un'operazione da fare due volte
+::: problema Radice quadrata della negazione
 Cerca un'operazione su un solo bit che, eseguita una volta, faccia qualcosa, e che eseguita due volte di seguito faccia esattamente NOT: lo $0$ diventa $1$ e l'$1$ diventa $0$. Quante ne trovi?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la porta è $\sqrt X$, un quarto di giro attorno a $x$. Si parte da $\ket0$.
 
-::: previsione Due volte la metà
+::: previsione Composizione di due radici
 Dopo la prima $\sqrt X$ una lettura darebbe $0$ o $1$ con probabilità $\tfrac12$. Si applica la seconda $\sqrt X$ senza leggere. Che cosa si trova adesso?
 ( ) Ancora metà e metà: il caso si aggiunge al caso.
 ( ) $0$ tre volte su quattro.
@@ -95,7 +95,7 @@ Ecco le porte che si incontrano più spesso, lette come giri della [sfera](unit:
 
 $S$ è una radice di $Z$, e $T$ una radice di $S$. Sul bit classico queste porte sembrano inutili: lasciano $0$ e $1$ dove sono. Sull'equatore spostano ogni punto, e da lì nasce il loro effetto.
 
-::: approfondimento La lista delle istruzioni
+::: approfondimento Insieme delle porte native
 Una macchina offre poche porte vere, e le altre si ottengono componendole. In molti processori a circuiti superconduttori le porte a un qubit sono $\sqrt X$, $X$ e i giri attorno a $z$ di un angolo qualunque. $\sqrt X$ è un impulso di microonde di una certa durata e altezza; $X$ è lo stesso impulso, alto il doppio. Perché bastino queste tre lo spiega la [terza lezione](unit:porte-a-un-qubit-3).
 :::
 
@@ -113,7 +113,7 @@ Dopo due passi chi parte da $0$ si trova in $0$ con probabilità $a^2+(1-b)(1-a)
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dove si trova il qubit a metà strada?
+::: esempio Stato intermedio e fasi
 Calcola lo stato $\sqrt X\ket0$, le probabilità di una lettura e il punto della sfera.
 
 **La colonna.** $\sqrt X\ket0=\tfrac{1+i}2\ket0+\tfrac{1-i}2\ket1$.
@@ -125,7 +125,7 @@ Calcola lo stato $\sqrt X\ket0$, le probabilità di una lettura e il punto della
 **La lettura.** Uno stato con tutte e due le probabilità uguali a $\tfrac12$ ha comunque una posizione precisa. La seconda porta parte da quella posizione.
 :::
 
-::: esempio Che cosa rimane di un lancio di moneta
+::: esempio Confronto con un processo casuale
 Due laboratori lavorano su un bit a $0$. Il primo applica due volte $\sqrt X$. Il secondo, due volte, lancia una moneta e scrive l'esito al posto del bit. Confronta le letture.
 
 **Dopo un passo.** Entrambi trovano $1$ nel $50\%$ dei casi. Da questi dati nessuno li distingue.
@@ -135,7 +135,7 @@ Due laboratori lavorano su un bit a $0$. Il primo applica due volte $\sqrt X$. I
 **La lettura.** Per riconoscere una porta da una moneta serve un secondo passo. Una statistica raccolta in una sola posizione lascia ignoto ciò che è successo prima.
 :::
 
-::: esempio Che cosa fa H a un giro
+::: esempio Coniugazione di $X$ con $H$
 Si applica $H$, poi $X$, poi ancora $H$. Quale porta si ottiene?
 
 **Con la sfera.** $H$ è mezzo giro attorno alla direzione a metà fra $x$ e $z$, e scambia questi due assi. Il giro attorno a $x$, visto dopo lo scambio, è un giro attorno a $z$.
@@ -171,21 +171,21 @@ La colonna «porta» è la probabilità di leggere $1$: sale, arriva a $1$, ridi
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere la radice di X per una moneta
+::: errore Radice di $X$ scambiata per casualità
 Dopo una $\sqrt X$ la lettura è a caso, e viene spontaneo dire che la porta ha reso casuale il bit. Se fosse così la seconda porta troverebbe un bit già estratto a sorte, e il risultato resterebbe casuale. Il caso entra con la lettura.
 :::
 
-::: errore Cercare fra le porte «rimetti a zero»
+::: errore Azzeramento cercato fra le porte
 Portare a $\ket0$ qualunque stato cancella la partenza, e nessun giro può farlo: due punti diversi della sfera restano diversi. Le macchine rimettono a zero un qubit misurandolo, e girandolo se l'esito è $1$.
 :::
 
-::: errore Credere che Z e S non servano
+::: errore Porte di fase ritenute inutili
 Chi prova $Z$ su $\ket0$ e su $\ket1$ conclude che non fa nulla di visibile. Su $\ket+$ la stessa porta produce $\ket-$, che è lo stato opposto. Una porta si giudica su tutta la sfera.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quante si possono disfare? [base]
+::: esercizio Funzioni reversibili su due bit [base]
 Una funzione trasforma due bit in due bit. Quante funzioni di questo tipo esistono? Quante si possono disfare?
 >>> soluzione
 **Tutte.** Le configurazioni di partenza sono $4$, e per ognuna l'arrivo si sceglie fra $4$: $4^4=256$.
@@ -193,7 +193,7 @@ Una funzione trasforma due bit in due bit. Quante funzioni di questo tipo esisto
 **Le reversibili.** Due partenze diverse devono arrivare in posti diversi: si tratta di riordinare quattro oggetti, e i modi sono $4!=24$.
 :::
 
-::: esercizio Tre volte [base]
+::: esercizio Tre radici consecutive [base]
 Si applica $\sqrt X$ tre volte a $\ket0$. Qual è la probabilità di leggere $1$? Quante altre volte bisogna applicarla per tornare a $\ket0$?
 >>> soluzione
 **Il punto.** Tre quarti di giro: il punto è di nuovo sull'equatore, e la probabilità è $\tfrac12$.
@@ -201,7 +201,7 @@ Si applica $\sqrt X$ tre volte a $\ket0$. Qual è la probabilità di leggere $1$
 **Il ritorno.** Manca un quarto di giro: una volta sola. Tre applicazioni di $\sqrt X$ disfano quindi una $\sqrt X$.
 :::
 
-::: esercizio Una terza parte [medio]
+::: esercizio Radice cubica della negazione [medio]
 Costruisci una porta che, applicata tre volte, dia $X$. Partendo da $\ket0$, qual è la probabilità di leggere $1$ dopo una, due e tre applicazioni?
 >>> soluzione
 **La porta.** Un giro di $60°$ attorno a $x$.
@@ -211,7 +211,7 @@ Costruisci una porta che, applicata tre volte, dia $X$. Partendo da $\ket0$, qua
 **L'osservazione.** La probabilità cresce in modo irregolare, l'angolo in modo uniforme. Chi guarda le sole probabilità perde la regolarità del movimento.
 :::
 
-::: esercizio Riconoscere una porta [medio]
+::: esercizio Discriminazione fra $Z$ e identità [medio]
 Una scatola contiene $Z$, oppure la porta che non fa nulla. Puoi usare la scatola una volta sola, e mettere altre porte prima e dopo. Come scopri con certezza che cosa contiene?
 >>> soluzione
 **L'idea.** Su $\ket0$ e $\ket1$ le due porte si comportano allo stesso modo. Serve uno stato dell'equatore.
@@ -219,7 +219,7 @@ Una scatola contiene $Z$, oppure la porta che non fa nulla. Puoi usare la scatol
 **Il circuito.** $H$, la scatola, $H$, e poi si legge. Se la scatola non fa nulla si ha $HH=I$, e si legge $0$. Se contiene $Z$ si ha $HZH=X$, e si legge $1$.
 :::
 
-::: esercizio Quante radici ha NOT? [avanzato]
+::: esercizio Numero delle radici di $X$ [avanzato]
 Le porte sono giri della sfera, e la fase comune non conta. Quanti giri, ripetuti due volte, danno mezzo giro attorno a $x$? E quanti, ripetuti due volte, riportano tutto al suo posto?
 >>> soluzione
 **L'asse.** Un giro ripetuto conserva il proprio asse. Se il doppio gira attorno a $x$, anche il giro di partenza gira attorno a $x$.
@@ -231,21 +231,21 @@ Le porte sono giri della sfera, e la fase comune non conta. Quanti giri, ripetut
 
 ## Hai capito? {#domande}
 
-::: domanda Quattro porte uguali
+::: domanda Ordine della radice di $X$
 Si applica $\sqrt X$ quattro volte di seguito a $\ket1$, senza leggere nel mezzo. Che cosa dà la lettura finale?
 (x) $1$, sempre. | Quattro quarti di giro riportano ogni punto al suo posto.
 ( ) $0$ o $1$ con probabilità uguali. | Succede dopo un numero dispari di porte.
 ( ) $0$, sempre. | Servirebbe mezzo giro, cioè due porte oppure sei.
 :::
 
-::: domanda Una porta impossibile
+::: domanda Operazioni non unitarie
 Quale di queste operazioni non può essere una porta?
 (x) Quella che porta sia $\ket0$ sia $\ket1$ in $\ket+$. | Due stati opposti finirebbero nello stesso punto, e nessun giro lo fa.
 ( ) Quella che gira la sfera di un angolo di $1°$ attorno a $z$. | Un giro piccolo è una porta come le altre.
 ( ) Quella che scambia $\ket+$ e $\ket-$ e lascia fermo $\ket0$. | È $Z$, mezzo giro attorno all'asse verticale.
 :::
 
-::: domanda Perché proprio le ampiezze
+::: domanda Ampiezze complesse e radici di porte
 Che cosa permette a $\sqrt X$ di esistere su un qubit, quando nessuna macchina con le monete può imitarla?
 ( ) Il qubit è più veloce della moneta. | Il tempo di esecuzione non entra nel ragionamento.
 (x) Le ampiezze di due strade possono avere segni opposti e cancellarsi. | Le probabilità sono positive, e sommandosi crescono soltanto.

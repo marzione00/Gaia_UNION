@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il quaderno dell'osservatorio
+::: problema Archivio di osservazioni astronomiche
 Un gruppo di appassionati annota ogni notte quali stelle ha visto, chi le ha viste e quanto brillavano. Dopo un anno ci sono diecimila righe. Le domande arrivano a voce: quali stelle di Orione abbiamo osservato più di una volta? Quale non abbiamo mai guardato? Chi ha fatto la maggior parte delle misure? Per ognuna si potrebbe scrivere un programma con i suoi cicli. Domani le domande saranno altre. Si può **chiedere** senza programmare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia con il ristorante ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Righe che si moltiplicano
+::: previsione Numero di righe di una giunzione
 La tabella delle stelle ha $5$ righe, quella delle osservazioni $7$, ognuna con il numero della stella osservata. Si uniscono scrivendo accanto a ogni osservazione i dati della sua stella. Quante righe ha il risultato?
 ( ) $5$
 (x) $7$
@@ -79,7 +79,7 @@ $$\parte{s}{\pi}\Big(\parte{g}{\sigma_{n>1}\big(\gamma_{\text{nome}}}(\parte{f}{
 Con $V$ vero, $F$ falso e $?$ ignoto: $V\land{?}={?}$, $\;F\land{?}=F$, $\;V\lor{?}=V$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. Il risultato è certo soltanto quando sarebbe lo stesso con qualunque valore al posto del vuoto.
 :::
 
-::: approfondimento Un linguaggio che nessuno voleva
+::: approfondimento Nascita di SQL
 Codd lavorava all'IBM, che vendeva già una base di dati di tipo diverso: i dati formavano un albero, e i programmi vi camminavano dentro un passo alla volta. Le tabelle erano viste come una minaccia per quel prodotto. Due ricercatori, Donald Chamberlin e Raymond Boyce, cercarono un modo di scrivere le domande di Codd senza simboli matematici, leggibile da chi non programma, e nel 1974 pubblicarono SEQUEL, poi accorciato in SQL. La Relational Software, una piccola azienda che aveva letto gli articoli, vendette il primo prodotto nel 1979, prima dell'IBM; oggi si chiama Oracle. Codd ricevette il premio Turing nel 1981. Da allora il linguaggio è stato dato per superato molte volte, e chi lo sostituiva ha finito di solito per aggiungergli qualcosa.
 :::
 
@@ -93,7 +93,7 @@ Sembra una pignoleria, ed è la ragione per cui SQL può essere veloce. La macch
 
 ## Esempi svolti {#esempi}
 
-::: esempio Costruire le tabelle e chiedere
+::: esempio Creazione e interrogazione di due tabelle
 Crea le due tabelle, poi trova le stelle osservate più di una volta e quelle mai osservate.
 
 **I rimandi.** `stella` è una chiave esterna: la macchina rifiuta un'osservazione di una stella che nell'elenco manca.
@@ -128,7 +128,7 @@ Error: FOREIGN KEY constraint failed
 
 La prima riga di ogni risposta contiene i nomi delle colonne. L'ultima istruzione cita una stella numero $9$ che nessuno ha registrato, e viene respinta.
 
-::: esempio Tre conteggi della stessa cosa
+::: esempio Conteggi con valori assenti
 Betelgeuse ha tre osservazioni, e in una manca lo splendore. Che cosa danno `COUNT(*)`, `COUNT(splendore)` e `AVG(splendore)`?
 
 **I conteggi.** $3$ righe, $2$ valori presenti.
@@ -159,21 +159,21 @@ Carla | 2
 
 ## Gli errori tipici {#errori}
 
-::: errore Mettere in `WHERE` una condizione sul gruppo
+::: errore Condizione sul gruppo in `WHERE`
 `WHERE COUNT(*) > 1` viene rifiutata: `WHERE` guarda una riga alla volta, prima che i gruppi esistano. Le condizioni sulle righe vanno in `WHERE`, quelle sui gruppi in `HAVING`.
 :::
 
-::: errore Sommare dopo un'unione che moltiplica
+::: errore Somme dopo una giunzione multipla
 Se una stella ha tre osservazioni e due fotografie, unendo le tre tabelle compare in $3\cdot2=6$ righe, e ogni somma è gonfiata. Si riassume **prima** di unire, oppure si contano valori distinti.
 :::
 
-::: errore Scrivere `= NULL`
+::: errore Confronto con `NULL`
 Il confronto con l'ignoto è ignoto, anche fra due vuoti: `splendore = NULL` restituisce sempre zero righe, senza nessun errore. Si scrive `IS NULL`.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla domanda al linguaggio [base]
+::: esercizio Traduzione di richieste in SQL [base]
 Scrivi in SQL: i nomi delle stelle di Orione, dalla più lontana. Poi: in quante notti diverse ha osservato Ada?
 >>> soluzione
 **La prima.** `SELECT nome FROM stelle WHERE costellazione = 'Orione' ORDER BY anni_luce DESC`. Rigel, Betelgeuse.
@@ -181,7 +181,7 @@ Scrivi in SQL: i nomi delle stelle di Orione, dalla più lontana. Poi: in quante
 **La seconda.** `SELECT COUNT(DISTINCT notte) FROM osservazioni WHERE chi = 'Ada'`. Senza `DISTINCT` darebbe $3$, le osservazioni; le notti sono $2$.
 :::
 
-::: esercizio Seguire le righe [base]
+::: esercizio Ordine logico delle clausole [base]
 Nei dati dell'esempio, quante righe restano dopo ciascuna clausola di `SELECT chi, COUNT(*) FROM osservazioni WHERE splendore < 0.5 GROUP BY chi`?
 >>> soluzione
 **`FROM`.** $7$.
@@ -191,7 +191,7 @@ Nei dati dell'esempio, quante righe restano dopo ciascuna clausola di `SELECT ch
 **`GROUP BY` e `SELECT`.** Tre gruppi: Ada $2$, Bruno $1$, Carla $1$.
 :::
 
-::: esercizio Contare anche gli zeri [medio]
+::: esercizio Conteggio con giunzione esterna [medio]
 Si vuole, per ogni stella, quante volte è stata osservata, compreso lo zero. Perché `COUNT(*)` con `LEFT JOIN` dà un risultato sbagliato per Altair? Scrivi la versione giusta.
 >>> soluzione
 **Il difetto.** Altair compare in una riga, con i vuoti dalla parte delle osservazioni: `COUNT(*)` conta quella riga e dà $1$.
@@ -199,7 +199,7 @@ Si vuole, per ogni stella, quante volte è stata osservata, compreso lo zero. Pe
 **La versione giusta.** `SELECT nome, COUNT(stella) AS volte FROM stelle LEFT JOIN osservazioni ON stella = id GROUP BY nome`. Conta i valori presenti: Altair $0$, Sirio $1$, Vega $1$, Rigel $2$, Betelgeuse $3$.
 :::
 
-::: esercizio Il più brillante di ogni notte [medio]
+::: esercizio Minimo per gruppo [medio]
 Lo splendore è una magnitudine: più è **piccola**, più la stella brilla. Per ogni notte trova la stella più brillante fra quelle misurate. Perché `SELECT notte, stella, MIN(splendore) … GROUP BY notte` è ambigua? Come si aggira?
 >>> soluzione
 **L'ambiguità.** In un gruppo ci sono più stelle, e `stella` da sola non dice quale. Molti sistemi rifiutano la domanda.
@@ -209,7 +209,7 @@ Lo splendore è una magnitudine: più è **piccola**, più la stella brilla. Per
 **Il risultato.** Notte $1$: Sirio. Notte $2$: Vega. Notte $3$: Rigel. Se due stelle fossero pari, comparirebbero entrambe.
 :::
 
-::: esercizio Chi le ha viste tutte [avanzato]
+::: esercizio Divisione relazionale [avanzato]
 Trova chi ha osservato **tutte** le stelle di Orione. SQL non ha un «per ogni». Usa una doppia negazione, poi un conteggio, e spiega perché le due strade danno lo stesso risultato. Che cosa rispondono se la costellazione è priva di stelle?
 >>> soluzione
 **Doppia negazione.** «Ha visto tutte» equivale a «nessuna stella di Orione gli è sfuggita», cioè a due `NOT EXISTS` annidati. È la legge $\forall x\,P\equiv\lnot\exists x\,\lnot P$.
@@ -223,21 +223,21 @@ Trova chi ha osservato **tutte** le stelle di Orione. SQL non ha un «per ogni»
 
 ## Hai capito? {#domande}
 
-::: domanda L'ordine delle clausole
+::: domanda Visibilità delle colonne calcolate
 Perché in molti sistemi una colonna calcolata in `SELECT` è inutilizzabile in `WHERE`?
 ( ) Per evitare confusione fra nomi uguali. | Il motivo è l'ordine in cui le clausole agiscono.
 (x) Perché `WHERE` lavora prima, quando quella colonna deve ancora nascere. | L'ordine di scrittura inganna.
 ( ) Perché `WHERE` accetta soltanto numeri. | Accetta ogni condizione sulle righe che riceve.
 :::
 
-::: domanda Unire e perdere
+::: domanda Righe escluse da una giunzione interna
 Unendo clienti e ordini con `JOIN`, il numero di clienti nel risultato è minore di quello di partenza. Che cosa è successo?
 ( ) Alcuni clienti sono stati cancellati. | Una domanda legge e lascia tutto com'era.
 ( ) I clienti con molti ordini sono stati uniti in uno. | Quelli compaiono più volte, una per ordine.
 (x) Quelli privi di ordini sono spariti. | Per tenerli serve `LEFT JOIN`.
 :::
 
-::: domanda Un vuoto in un elenco
+::: domanda Valori assenti in un filtro
 Dieci persone, due senza età registrata. `WHERE eta <> 30` restituisce sei righe. Quante hanno trent'anni?
 ( ) Quattro. | I due senza età mancano da entrambe le parti.
 (x) Due, fra quelle con età nota. | $10-2-6=2$; per gli ignoti il confronto dà «ignoto», e la riga è scartata.

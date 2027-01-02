@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The treatment that loses while winning
+::: problema Comparison of two treatments for kidney stones
 Two treatments for kidney stones were compared on seven hundred patients. Treatment A was more successful for small stones, and also for large ones. In the total treatment B was more successful. The figures were correct. Which treatment should be chosen?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Winning twice and losing
+::: previsione Simpson's paradox
 Treatment A succeeds in $93\%$ of small stones and $73\%$ of large ones; treatment B in $87\%$ and $69\%$. Can B have a better total?
 ( ) No, it is arithmetically impossible.
 (x) Yes, if B was used mostly in the easy cases.
@@ -82,7 +82,7 @@ The best way to remove confounders, known and unknown, is random assignment. If 
 If we observe $X'=X+\varepsilon$, with independent noise of variance $\sigma_\varepsilon^2$, then $\rho(X',Y)=\rho(X,Y)\,\sqrt{\dfrac{\sigma_X^2}{\sigma_X^2+\sigma_\varepsilon^2}}$.
 :::
 
-::: approfondimento Links created by the entrance door
+::: approfondimento Berkson's paradox
 In 1946 Joseph Berkson noticed that among the patients of a hospital two independent diseases can look linked. To be admitted one is enough: whoever is in hospital without the first almost certainly has the second, and a negative correlation arises. The entrance door selects, and the selection produces the link. The same happens between talent and luck in those who have been successful, between beauty and skill in famous actors, between speed and accuracy in the programs that people go on using. Outside the door the link vanishes. Before interpreting a correlation it is best to ask how those data arrived on the table.
 :::
 
@@ -96,7 +96,7 @@ In 1946 Joseph Berkson noticed that among the patients of a hospital two indepen
 
 ## Worked examples {#esempi}
 
-::: esempio The two hospitals
+::: esempio Mortality and severity of the patients
 A large hospital has a mortality of $3\%$, a small one of $2\%$. In the large one $600$ patients in a thousand are serious, with mortality $4.5\%$, and the others have mortality $0.75\%$; in the small one the serious are $100$ in a thousand, with mortality $6.5\%$, and the others have mortality $1.5\%$. Which is safer?
 
 **The totals.** Large: $27+3=30$ in a thousand. Small: $6.5+13.5=20$ in a thousand.
@@ -106,7 +106,7 @@ A large hospital has a mortality of $3\%$, a small one of $2\%$. In the large on
 **The reading.** A ranking based on the totals would reward whoever treats easy cases, and would push hospitals to avoid serious ones.
 :::
 
-::: esempio How much noise hides
+::: esempio Attenuation due to measurement noise
 Hours of sleep and quickness of reflexes have correlation $0.6$. Sleep is measured with an imprecise questionnaire: the error has the same variance as the quantity. What correlation is observed?
 
 **The factor.** $\sqrt{\tfrac{1}{1+1}}\approx 0.707$.
@@ -116,7 +116,7 @@ Hours of sleep and quickness of reflexes have correlation $0.6$. Sleep is measur
 **The remedy.** With the mean of four independent measurements the variance of the error drops to a quarter, and the observed correlation climbs back to $0.6\sqrt{0.8}\approx 0.54$.
 :::
 
-::: esempio Searching in a thousand pairs
+::: esempio Spurious correlations in multiple comparisons
 A thousand pairs of quantities that in reality ignore each other are compared, and every pair with a link so strong that it would occur by chance one time in a hundred is called “interesting”. How many turn up?
 
 **The mean.** $1000\cdot 0.01=10$ discoveries, all false.
@@ -154,21 +154,21 @@ In the population there is no link. Among the famous those with little talent ha
 
 ## Common mistakes {#errori}
 
-::: errore Always splitting into groups
+::: errore Stratification by a consequence
 Separating by $Z$ helps if $Z$ is a common cause. If $Z$ is a consequence of $X$ and $Y$, like admission to hospital, separating creates the link we wanted to avoid. The choice depends on how the phenomenon works, and the numbers alone leave it open.
 :::
 
-::: errore Taking $\rho$ for the size of an effect
+::: errore Correlation confused with effect size
 A correlation of $0.95$ can accompany a tiny effect, measured with great precision. The size is in the slope of the line.
 :::
 
-::: errore Concluding that a weak correlation rules out a cause
+::: errore Absence of cause inferred from a weak correlation
 Measurement noise lowers it, and an effect that is strong in a few cases is diluted in the mean.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the puppeteer [base]
+::: esercizio Identification of a common cause [base]
 Propose a plausible common cause for each pair. (a) Number of firefighters called and damage from the fire. (b) Children's shoe size and reading ability. (c) Number of storks and of births in the regions of Europe.
 >>> soluzione
 **(a)** The size of the fire.
@@ -178,7 +178,7 @@ Propose a plausible common cause for each pair. (a) Number of firefighters calle
 **(c)** The area of the region, and life in the countryside: large territories have more of everything.
 :::
 
-::: esercizio Redoing the mean [base]
+::: esercizio Standardisation of a comparison [base]
 Method A succeeds in $18$ easy cases out of $20$ and in $40$ hard ones out of $80$; B in $64$ easy out of $80$ and in $8$ hard out of $20$. Compare the totals and the single groups, then recalculate with equal weights for easy and hard.
 >>> soluzione
 **The totals.** A: $58\%$. B: $72\%$.
@@ -188,7 +188,7 @@ Method A succeeds in $18$ easy cases out of $20$ and in $40$ hard ones out of $8
 **With equal weights.** A $70\%$, B $60\%$.
 :::
 
-::: esercizio Correlation from a confounder [medio]
+::: esercizio Correlation produced by a confounder [medio]
 $Z$, $\varepsilon_1$, $\varepsilon_2$ are independent with variance $1$; $X=Z+\varepsilon_1$ and $Y=Z+\varepsilon_2$. What is the correlation between $X$ and $Y$? And with $X=2Z+\varepsilon_1$?
 >>> soluzione
 **The first case.** Covariance $1$, variances $2$ and $2$: $\rho=\tfrac12$.
@@ -198,7 +198,7 @@ $Z$, $\varepsilon_1$, $\varepsilon_2$ are independent with variance $1$; $X=Z+\v
 **The reading.** A considerable correlation, and neither of the two acts on the other.
 :::
 
-::: esercizio Two diseases in the ward [medio]
+::: esercizio Correlation induced by selection [medio]
 Two independent diseases each affect $10\%$ of people. Whoever has at least one is admitted to hospital. Among the patients, how likely is it to have the second for those who have the first? And for those without the first?
 >>> soluzione
 **Those with the first.** They are admitted anyway: the second has probability $10\%$.
@@ -208,7 +208,7 @@ Two independent diseases each affect $10\%$ of people. Whoever has at least one 
 **The conclusion.** Inside the hospital the first disease seems to protect from the second. Outside they are independent.
 :::
 
-::: esercizio Reversing a total [avanzato]
+::: esercizio Construction of a Simpson reversal [avanzato]
 In easy cases A succeeds with probability $0.9$ and B with $0.8$; in hard ones $0.5$ and $0.4$. Let $f$ be the share of easy cases treated with A and $g$ that with B. For which $f$ and $g$ does the total of B exceed that of A?
 >>> soluzione
 **The totals.** A: $0.5+0.4f$. B: $0.4+0.4g$.
@@ -222,21 +222,21 @@ In easy cases A succeeds with probability $0.9$ and B with $0.8$; in hard ones $
 
 ## Did you get it? {#domande}
 
-::: domanda What the coin is for
+::: domanda Function of random assignment
 In a study the treatment is assigned by tossing a coin. Why?
 ( ) To have two groups of the same size. | Equal size can also be obtained by choosing; chance is for something else.
 (x) To make the composition of the groups similar, even for what no one has measured. | Chance ignores every characteristic of the patients, and so breaks the links with the confounders.
 ( ) To rule out that the result is due to chance. | Random fluctuations remain, and are assessed with statistics.
 :::
 
-::: domanda Among the graduates of a hard course
+::: domanda Conditioning on a common effect
 Among the graduates of a very selective course those who studied less turn out to be more gifted. In the population the two traits are independent. The explanation?
 ( ) Studying reduces talent. | The link comes from the selection, and is absent outside the course.
 ( ) Talent takes away the wish to study. | It is possible, and the data can be explained without it.
 (x) Those who graduate have enough of one or the other. | Among those selected, little study reveals a lot of talent.
 :::
 
-::: domanda Imprecise measurements
+::: domanda Effect of noise on the correlation
 A noisy instrument measures $X$. Compared with the true correlation, on average the observed one is:
 (x) Closer to zero. | Noise increases the variance of $X$ and leaves the covariance the same.
 ( ) Larger. | Noise independent of $Y$ adds only spread.

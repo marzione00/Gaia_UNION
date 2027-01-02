@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How much must be remembered?
+::: problema Bounded memory on a stream of symbols
 A probe transmits billions of symbols, each either $0$ or $1$, one after the other. On board there is a tiny device which, at the end, has to say whether the number of $1$s received was even. How much memory does it need?
 :::
 
@@ -39,7 +39,7 @@ The analogy has two limits.
 
 In the lab the turnstile reads a sequence of events: $1$ is a coin, $0$ is a push. The double circle marks the state in which we want to find the turnstile at the end of the day, that is, locked.
 
-::: previsione Two coins and two pushes
+::: previsione Evolution of a turnstile
 The turnstile starts locked. In this order there arrive coin, coin, push, push: the word $1100$. In what state is the turnstile at the end, and how many people have gone through?
 ( ) Locked, and two people have gone through.
 (x) Locked, and one person has gone through.
@@ -130,7 +130,7 @@ The argument holds with any divisor $m$ in place of $3$: at most $m$ states are 
 
 ## Worked examples {#esempi}
 
-::: esempio Reading a number
+::: esempio Divisibility by three of a binary number
 Establish with the three-state automaton whether $13$ is a multiple of $3$.
 
 **The word.** $13$ in binary is $1101$.
@@ -144,7 +144,7 @@ Establish with the three-state automaton whether $13$ is a multiple of $3$.
 **The conclusion.** The state at the end of the reading is $1$: the word is rejected, and indeed $13=3\cdot 4+1$. The intermediate states also say that $1$, $3$ and $6$, that is, the initial parts $1$, $11$ and $110$, have remainders $1$, $0$ and $0$.
 :::
 
-::: esempio Two faults in a row
+::: esempio Recognition of two consecutive errors
 A plant signals $1$ when a check fails and $0$ when it succeeds. Build an automaton that accepts the sequences in which at least two consecutive failures have occurred.
 
 **What to remember.** There are three situations: the last check succeeded, or we are at the start; the last check failed, the one before did not; the two consecutive failures have already occurred.
@@ -162,7 +162,7 @@ A plant signals $1$ when a check fails and $0$ when it succeeds. Build an automa
 **The check.** On $01011$ the states are $A,A,B,A,B,C$: accepted. On $10101$ they are $A,B,A,B,A,B$: rejected.
 :::
 
-::: esempio The automaton as a program
+::: esempio Automaton implemented as a program
 An automaton translates into a very short program: the table becomes a dictionary, the reading a loop.
 
 ```python An automaton as a table
@@ -191,21 +191,21 @@ True
 
 ## Common mistakes {#errori}
 
-::: errore Judging before the end
+::: errore Acceptance judged before the end
 During the reading the automaton may pass through a final state and leave it. Only the state it is in when the word has ended counts. Reading $11$ with the parity automaton we start from a final state, leave it and return to it.
 :::
 
-::: errore Naming the states after the position
+::: errore States tied to positions
 Beginners tend to create a state for each symbol of the word: “first symbol”, “second symbol”. An automaton of this kind works only on short words, because the states run out. A state describes a situation that can come up many times, for example “the number of $1$s read so far is odd”.
 :::
 
-::: errore Leaving empty cells
+::: errore Missing transitions
 In a deterministic automaton an arrow must leave every state for every symbol. If a situation is beyond remedy, a dedicated state is added, often called a **sink**, from which it is impossible to leave. Forgetting it leaves the behaviour unspecified precisely in the wrong cases, which are the ones to be rejected.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following parity [base]
+::: esercizio Trace of the parity automaton [base]
 Write the sequence of states of the parity automaton on the word $0110$ and establish whether it is accepted. What changes if a $1$ is added at the end?
 >>> soluzione
 **The reading.** We start from even. With $0$ we stay in even, with $1$ we move to odd, with $1$ we return to even, with $0$ we stay in even.
@@ -215,7 +215,7 @@ Write the sequence of states of the parity automaton on the word $0110$ and esta
 **The longer word.** With another $1$ we move to odd, and $01101$ is rejected. Adding a $1$ always reverses the answer.
 :::
 
-::: esercizio People at the turnstile [base]
+::: esercizio Sequence of events at the turnstile [base]
 The turnstile, initially locked, records the events $10110100$, where $1$ is a coin and $0$ a push. How many people go through? How many coins are wasted?
 >>> soluzione
 **The states.** Starting from locked: unlocked, locked, unlocked, unlocked, locked, unlocked, locked, locked.
@@ -225,7 +225,7 @@ The turnstile, initially locked, records the events $10110100$, where $1$ is a c
 **The coins.** Four were inserted. Three unlocked the turnstile, one found it already unlocked and was wasted.
 :::
 
-::: esercizio Even numbers [medio]
+::: esercizio Automaton for the even numbers [medio]
 Build an automaton that accepts the binary words representing an even number, taking the empty word as zero. How many states are needed?
 >>> soluzione
 **What to remember.** A binary number is even when its last digit is $0$. It is enough to remember the last digit read.
@@ -237,7 +237,7 @@ Build an automaton that accepts the binary words representing an even number, ta
 **The comparison with remainders.** The rule $r'=(2r+b)\bmod 2$ gives $r'=b$: the new remainder depends only on the digit read, and we find the same two states again.
 :::
 
-::: esercizio Multiples of five [medio]
+::: esercizio Automaton for the multiples of five [medio]
 Write the table of the automaton that recognises the multiples of $5$ in binary and check it on the word $11001$.
 >>> soluzione
 **The rule.** $r'=(2r+b)\bmod 5$, with five states.
@@ -247,7 +247,7 @@ Write the table of the automaton that recognises the multiples of $5$ in binary 
 **The check.** On $11001$ the states are $0,1,3,1,2,0$. The word is accepted, and $11001$ is $16+8+1=25$.
 :::
 
-::: esercizio Two questions together [avanzato]
+::: esercizio Product automaton [avanzato]
 Build an automaton that accepts the binary words satisfying both conditions: the number of $1$s is even and the number represented is a multiple of $3$. How many states are needed? Try $110$, $1001$ and $10101$.
 >>> soluzione
 **The idea.** We make the two automata work in parallel. The state of the new automaton is a pair: the parity of the $1$s and the remainder.
@@ -263,21 +263,21 @@ Build an automaton that accepts the binary words satisfying both conditions: the
 
 ## Did you get it? {#domande}
 
-::: domanda What the automaton knows
+::: domanda Words leading to the same state
 An automaton has read two different words, $u$ and $v$, and is in the same state. What can we conclude?
 ( ) That $u$ and $v$ have the same length. | Words of any length can lead to the same state: $1$ and $111$, for example, with the parity automaton.
 (x) That from that moment on it will behave in the same way in both cases. | The future depends only on the state and on the symbols still to be read. The automaton has lost every difference between $u$ and $v$.
 ( ) That $u$ and $v$ are both accepted. | They are if the state is final; if it is another state, they are both rejected.
 :::
 
-::: domanda Really counting
+::: domanda Limit of counting with finite states
 Can an automaton with four states say, at the end, how many $1$s the word contained, for words of any length?
 ( ) Yes, by using the states to count in binary. | With four states at most four situations can be told apart, however their names are interpreted.
 ( ) Yes, if the word is read twice. | The automaton reads only once, and a second reading would still leave four states.
 (x) No: it can tell four situations apart, while the possible counts are infinitely many. | It can, however, remember the remainder on division by $4$, which takes only four values.
 :::
 
-::: domanda The word made of zeros
+::: domanda Word of zeros only
 The parity automaton reads $0000$. What is the answer?
 (x) Accepted, because there are zero $1$s and zero is even. | The automaton stays in the initial state, which is final.
 ( ) Rejected, because there are no $1$s. | The condition concerns the number of $1$s. Zero satisfies the condition of being even.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Installing a program
+::: problema Dependency resolution of a program
 You press "install". The program wants library A from version $2$ upwards, A wants B below $5$, another program already present wants B at least $4$, and so on for thousands of pieces. Finding versions that all agree is an **NP-complete** problem. And yet after a second it is done. Where has the difficulty gone?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where the effort lies
+::: previsione Phase transition of 3-SAT
 We take random formulas with $20$ variables and three literals per clause, and increase the number of clauses. When does the search meet the most dead ends?
 ( ) With very few clauses.
 ( ) With very many clauses.
@@ -78,7 +78,7 @@ $$\text{steps}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{m}$$
 In a random formula with $n$ variables and $m$ clauses of three literals, the mean number of solutions is $2^n\left(\tfrac78\right)^m$. If $\tfrac mn>5.2$, as $n$ grows the probability that a solution exists tends to zero.
 :::
 
-::: approfondimento A proof of two hundred terabytes
+::: approfondimento Pythagorean triples and SAT solvers
 Can the integers be coloured with two colours so that no triple like $3,4,5$, with $a^2+b^2=c^2$, is of a single colour? In $2016$ Marijn Heule, Oliver Kullmann and Victor Marek translated the question into a formula and handed it to a program for SAT, for two days, on eight hundred processors. Up to $7824$ a colouring exists. With $7825$ it is impossible, and the proof of that "no" took up two hundred terabytes, checked by a second program. The secret of these programs, since the nineteen-nineties, is **learning from mistakes**: faced with a dead end they derive a new clause that explains the reason for it, and never enter that dead end again.
 :::
 
@@ -96,7 +96,7 @@ The probability that there is at least one is at most this mean. The bracket is 
 
 ## Worked examples {#esempi}
 
-::: esempio Twelve cameras in two hundred rooms
+::: esempio Bounded search tree
 A museum with $200$ rooms and $300$ corridors wants to know whether $12$ cameras are enough.
 
 **Exhaustively.** The groups of $12$ rooms are $\binom{200}{12}\approx6.1\cdot10^{18}$: at a billion per second, almost two centuries.
@@ -154,21 +154,21 @@ In the first four rows the graph becomes eight times larger and the calls are al
 
 ## Common mistakes {#errori}
 
-::: errore Giving up at the word "NP-complete"
+::: errore Giving up in the face of NP-completeness
 It is a statement about the worst case, as $n$ grows without limit. With $n=30$ we try everything; with $n=10\,000$ and a good structure it is often solved all the same. Before giving up we look at the real data.
 :::
 
-::: errore Mistaking a good habit for a guarantee
+::: errore Heuristic mistaken for a guarantee
 A method that has given good answers so far is a **heuristic**: it can fail tomorrow. An approximation algorithm carries with it a proof that the failure is limited. In a technical report the difference must be written down.
 :::
 
-::: errore Founding a secret on any NP-complete problem
+::: errore Cryptography based on an NP-complete problem
 Cryptography needs the cases **drawn at random** when a key is created to be hard. Many NP-complete problems have easy typical cases, and the first systems based on the knapsack were broken within a few years.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Choosing the road [base]
+::: esercizio Choice of the strategy [base]
 What would you recommend? (a) Assigning $9$ shifts once a year. (b) Deciding every morning the tour of $400$ deliveries. (c) Inviting as many employees as possible to a dinner, without a boss and a direct subordinate being there together.
 >>> soluzione
 **(a)** Try everything: $9!=362\,880$ orders, less than a second.
@@ -178,7 +178,7 @@ What would you recommend? (a) Assigning $9$ shifts once a year. (b) Deciding eve
 **(c)** The structure: the relations between bosses and subordinates form a tree, and on trees the independent set is easy (exercise $3$).
 :::
 
-::: esercizio Two ways of being exponential [base]
+::: esercizio Exponential in the parameter and in the size [base]
 A network has $n=1000$ nodes and $m=1000$ edges, and we look for a cover with $k=20$ nodes. At a billion operations per second, how long does the algorithm with $2^k\,m$ steps take? And trying all the groups, which are $3.4\cdot10^{41}$?
 >>> soluzione
 **With the parameter.** $2^{20}\cdot1000\approx1.05\cdot10^9$: one second.
@@ -186,7 +186,7 @@ A network has $n=1000$ nodes and $m=1000$ edges, and we look for a cover with $k
 **Exhaustively.** Counting one operation per group, $3.4\cdot10^{32}$ seconds, about $10^{25}$ years.
 :::
 
-::: esercizio The company dinner [medio]
+::: esercizio Independent set in a tree [medio]
 In a tree, for every node $v$ let $s(v)$ be the largest number of guests in the subtree of $v$ if $v$ comes, and $a(v)$ if $v$ stays at home. Write the two rules and solve for a boss with two subordinates, each with three subordinates.
 >>> soluzione
 **The rules.** If $v$ comes, the children stay at home: $s(v)=1+\sum a(f)$. If $v$ is absent, each can do what is best: $a(v)=\sum\max(s(f),a(f))$.
@@ -196,7 +196,7 @@ In a tree, for every node $v$ let $s(v)$ be the largest number of guests in the 
 **The boss.** $s=1+3+3=7$, $a=3+3=6$. We invite the boss and the six at the bottom: seven people. The work is proportional to the number of nodes.
 :::
 
-::: esercizio The forced nodes [medio]
+::: esercizio Forced nodes and kernelisation [medio]
 You are looking for a cover with at most $k$ nodes. Prove that a node with more than $k$ edges must be taken. After taking all the nodes of this kind, a budget $k'$ remains: show that, if more than $k\,k'$ edges remain, the answer is no.
 >>> soluzione
 **The forced node.** Leaving it out, we need all its neighbours, which are more than $k$.
@@ -206,7 +206,7 @@ You are looking for a cover with at most $k$ nodes. Prove that a node with more 
 **The consequence.** After a quick cleaning, the problem reduces to a **kernel** with at most $k^2$ edges, whatever the size of the graph. $\square$
 :::
 
-::: esercizio Longer clauses [avanzato]
+::: esercizio Threshold for longer clauses [avanzato]
 Repeat the reasoning on the mean number of solutions for clauses with $q$ literals. Prove that beyond $2^q\ln2$ clauses per variable random formulas are almost always without solution. Use $\ln(1-t)\le-t$.
 >>> soluzione
 **The mean.** A clause is false with probability $2^{-q}$: the mean number is $2^n(1-2^{-q})^{m}$.
@@ -218,21 +218,21 @@ Repeat the reasoning on the mean number of solutions for clauses with $q$ litera
 
 ## Did you get it? {#domande}
 
-::: domanda What NP-completeness promises
+::: domanda Conclusions allowed by NP-completeness
 The problem of compatible versions is NP-complete, and your computer solves it in a second. How do the two things fit together?
 (x) The difficulty concerns the worst cases, and the real ones usually have a favourable structure. | The program exploits it with forced deductions.
 ( ) The computer uses a secret algorithm for P equal to NP. | Nobody knows one.
 ( ) The answer found is only approximate. | The versions chosen respect all the constraints.
 :::
 
-::: domanda The right parameter
+::: domanda Fixed-parameter tractability
 Two algorithms for the same problem take $2^k\,n$ and $n^k$ steps. With $n=10^6$ and $k=10$, which do you choose?
 ( ) The second, because it is a polynomial in $n$. | The exponent grows with $k$: $10^{60}$ steps.
 ( ) They are equivalent, since $k$ is fixed. | They differ by fifty-one orders of magnitude.
 (x) The first: about a billion steps. | $2^{10}\cdot10^6\approx10^9$, against $10^{60}$.
 :::
 
-::: domanda Beyond the threshold
+::: domanda Ease beyond the threshold
 With eight clauses per variable almost no random formula has a solution. Why does the search meet less effort than near five?
 ( ) Because there are more solutions. | They have almost all vanished.
 (x) Because every wrong choice is discovered earlier. | Many constraints soon produce a contradiction.

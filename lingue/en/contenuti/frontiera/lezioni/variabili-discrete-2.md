@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three questions in a control room
+::: problema Different questions on the same process
 A control room receives three calls a minute on average. Of twenty sensors each can fail in a day with probability $0.05$. A modem retries its connection until it succeeds, one time in five. How many calls will the next minute bring? How many sensors will fail today? How many attempts will be needed?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three calls a minute
+::: previsione Probability of a minute without calls
 With a mean of three calls a minute, how likely is it that exactly three arrive in the next minute?
 ( ) Almost certain.
 ( ) About $50\%$.
@@ -77,7 +77,7 @@ $$P(X=2)=\parte{c}{\binom52}\,\parte{s}{p^2}\,\parte{f}{(1-p)^3}$$
 [f] $(1-p)^3$ : three failures; every sequence with two successes has this same weight
 :::
 
-::: approfondimento Horse kicks
+::: approfondimento Bortkiewicz's data
 In 1898 Ladislaus von Bortkiewicz counted the Prussian soldiers killed by the kick of a horse, army corps by army corps and year by year. In two hundred observations the deaths were $122$, on average $0.61$. The Poisson distribution with this mean predicts about $109$ observations with no deaths, $66$ with one, $20$ with two, $4$ with three; the records showed $109$, $65$, $22$ and $3$, plus one with four. No special cause explained the worst years: many occasions, a tiny risk in each, and chance alone produces the clusters. The same comparison is used today to understand whether a group of illnesses or failures really needs an explanation.
 :::
 
@@ -95,7 +95,7 @@ In 1898 Ladislaus von Bortkiewicz counted the Prussian soldiers killed by the ki
 
 ## Worked examples {#esempi}
 
-::: esempio The twenty sensors
+::: esempio Binomial distribution for twenty sensors
 Twenty independent sensors, each failing with probability $0.05$. How likely is it that at most one fails?
 
 **The distribution.** Binomial with $n=20$, $p=0.05$; the mean is $1$.
@@ -105,7 +105,7 @@ Twenty independent sensors, each failing with probability $0.05$. How likely is 
 **With Poisson.** $e^{-1}(1+1)\approx 0.736$: with rare events the two distributions give almost the same answer.
 :::
 
-::: esempio The stubborn modem
+::: esempio Geometric distribution for attempts
 Every attempt succeeds with probability $0.2$. How many are needed on average, and how likely is it that five are not enough?
 
 **The mean.** $\tfrac1{0.2}=5$.
@@ -115,7 +115,7 @@ Every attempt succeeds with probability $0.2$. How many are needed on average, a
 **The spread.** $\sigma=\sqrt{\tfrac{0.8}{0.04}}=\sqrt{20}\approx 4.5$, almost as much as the mean: very long waits are normal.
 :::
 
-::: esempio Ten dice
+::: esempio Mean and deviation of a sum of dice
 The scores of ten dice are added. What are the mean and standard deviation of the total?
 
 **One die.** Mean $3.5$; variance $\tfrac{91}{6}-3.5^2=\tfrac{35}{12}\approx 2.92$.
@@ -125,7 +125,7 @@ The scores of ten dice are added. What are the mean and standard deviation of th
 **The comparison.** Throwing a single die and multiplying by ten the mean is still $35$, and the standard deviation is $10\cdot 1.71=17.1$: there is no compensation.
 :::
 
-::: esempio From the minute to the hour
+::: esempio Change of scale in the Poisson distribution
 Calls average three a minute. How likely is it that half a minute passes in silence? How many calls arrive in an hour, and with what uncertainty?
 
 **Half a minute.** The mean is proportional to the time: $\lambda=1.5$, and $P(0)=e^{-1.5}\approx 0.223$. It happens more than one time in five.
@@ -139,21 +139,21 @@ Calls average three a minute. How likely is it that half a minute passes in sile
 
 ## Common mistakes {#errori}
 
-::: errore Adding the standard deviations
+::: errore Sum of the standard deviations
 With independent variables it is the variances that add. Two errors of $3$ and $4$ give an error of $5$, like the legs and the hypotenuse.
 :::
 
-::: errore Using the binomial when the trials influence one another
+::: errore Binomial distribution for dependent trials
 When drawing five cards from the same pack the probability changes at every draw. The binomial holds if the card is put back or if the pack is much larger than the number of draws.
 :::
 
-::: errore Believing that a missed arrival makes the next one more likely
+::: errore Memory attributed to the geometric distribution
 The geometric has no memory: after ten failures the mean remaining wait is still $\tfrac1p$. The past matters only if it changes our mind about $p$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Rescaling [base]
+::: esercizio Linear transformation of mean and deviation [base]
 A temperature in degrees Celsius has mean $20$ and standard deviation $5$. What are the mean and standard deviation in degrees Fahrenheit, $F=1.8\,C+32$?
 >>> soluzione
 **The mean.** $36+32=68$.
@@ -161,7 +161,7 @@ A temperature in degrees Celsius has mean $20$ and standard deviation $5$. What 
 **The standard deviation.** $1.8\cdot 5=9$: the term $32$ shifts everything together and leaves the deviations the same.
 :::
 
-::: esercizio Misprints [base]
+::: esercizio Misprints and the Poisson distribution [base]
 A book has two misprints per page on average, distributed according to Poisson. How likely is a page with none? And one with at least four?
 >>> soluzione
 **None.** $e^{-2}\approx 0.135$.
@@ -169,7 +169,7 @@ A book has two misprints per page on average, distributed according to Poisson. 
 **At least four.** $1-e^{-2}\left(1+2+2+\tfrac43\right)=1-0.1353\cdot 6.333\approx 0.143$.
 :::
 
-::: esercizio Without memory [medio]
+::: esercizio Memorylessness of the geometric distribution [medio]
 Prove that for the geometric $P(X>m+n\mid X>m)=P(X>n)$.
 >>> soluzione
 **The tail.** $X>n$ means $n$ initial failures: $P(X>n)=(1-p)^n$.
@@ -177,7 +177,7 @@ Prove that for the geometric $P(X>m+n\mid X>m)=P(X>n)$.
 **The quotient.** $\dfrac{P(X>m+n)}{P(X>m)}=\dfrac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n$.
 :::
 
-::: esercizio The quiz at random [medio]
+::: esercizio Random answers to a questionnaire [medio]
 A quiz has ten questions with four alternatives. Answering at random, how likely is it to guess at least five? How many are guessed on average?
 >>> soluzione
 **The distribution.** Binomial with $n=10$ and $p=\tfrac14$: on average $2.5$.
@@ -187,7 +187,7 @@ A quiz has ten questions with four alternatives. Answering at random, how likely
 **The answer.** About $0.078$: it happens to eight people in a hundred.
 :::
 
-::: esercizio Sums of Poisson [avanzato]
+::: esercizio Sum of Poisson variables [avanzato]
 $X$ and $Y$ are independent, Poisson with means $\lambda$ and $\mu$. Prove that $X+Y$ is Poisson with mean $\lambda+\mu$.
 >>> soluzione
 **The cases.** $P(X+Y=n)=\sum_{k=0}^{n}P(X=k)\,P(Y=n-k)=e^{-\lambda-\mu}\sum_{k=0}^{n}\dfrac{\lambda^k\mu^{n-k}}{k!\,(n-k)!}$.
@@ -199,21 +199,21 @@ $X$ and $Y$ are independent, Poisson with means $\lambda$ and $\mu$. Prove that 
 
 ## Did you get it? {#domande}
 
-::: domanda Which distribution
+::: domanda Choice of the distribution
 Light bulbs are checked one after another until a defective one is found. How many are checked?
 ( ) Binomial. | The binomial counts the successes in a number of trials fixed beforehand.
 (x) Geometric. | It is the number of trials up to the first event.
 ( ) Poisson. | Poisson counts events in an interval, with no maximum number.
 :::
 
-::: domanda Variance of the sum
+::: domanda Deviation of an independent sum
 $X$ and $Y$ are independent, both with standard deviation $2$. The standard deviation of $X-Y$ is:
 ( ) $0$. | The means are subtracted; the errors of the two variables both remain.
 ( ) $4$. | It is the sum of the standard deviations; it is the variances that must be added.
 (x) $2\sqrt2$. | $\operatorname{Var}(X-Y)=4+(-1)^2\cdot 4=8$.
 :::
 
-::: domanda Equal mean and variance
+::: domanda Variance greater than the mean
 In a hundred minutes the calls have mean $4$ and variance $12$. What does the comparison with Poisson suggest?
 (x) The arrivals come in groups, or the mean changes from minute to minute. | In a Poisson distribution the variance equals the mean; here it is three times as large.
 ( ) The arrivals are too regular. | Excessive regularity would give a variance smaller than the mean.

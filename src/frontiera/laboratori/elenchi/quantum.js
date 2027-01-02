@@ -261,5 +261,57 @@ export const QUANTUM = {
             ['Concentrazione', 'apprendimento-automatico-quantistico-4']
         ],
         apri: () => import('../codifiche.js')
+    },
+    trasporto: {
+        nome: 'Teletrasporto',
+        galassia: 'quantum',
+        stazione: 'teletrasporto-e-codifica-superdensa',
+        testo: 'Metti due bit in un qubit, sposta uno stato con due cifre al telefono, ripulisci coppie imperfette, tendi una linea di mille chilometri a tratti.',
+        banco: [
+            ['Codifica superdensa', 'teletrasporto-e-codifica-superdensa-1'],
+            ['Teletrasporto di uno stato', 'teletrasporto-e-codifica-superdensa-2'],
+            ['Fedeltà e distillazione', 'teletrasporto-e-codifica-superdensa-3'],
+            ['Ripetitori quantistici', 'teletrasporto-e-codifica-superdensa-4']
+        ],
+        apri: () => import('../trasporto.js')
+    },
+    chiavi: {
+        nome: 'Distribuzione di chiavi',
+        galassia: 'quantum',
+        stazione: 'distribuzione-di-chiavi-bb84',
+        testo: 'Scambia una chiave fotone per fotone, metti Eva sulla linea e contane gli errori, rendi uguali due chiavi, misura quanto rende una fibra vera.',
+        banco: [
+            ['Protocollo BB84', 'distribuzione-di-chiavi-bb84-1'],
+            ['Intercettazione', 'distribuzione-di-chiavi-bb84-2'],
+            ['Riconciliazione', 'distribuzione-di-chiavi-bb84-3'],
+            ['Linea in fibra', 'distribuzione-di-chiavi-bb84-4']
+        ],
+        apri: () => import('../chiavi.js')
+    },
+    reticoli: {
+        nome: 'Reticoli',
+        galassia: 'quantum',
+        stazione: 'crittografia-su-reticoli',
+        testo: 'Riduci una base storta, cerca un segreto fra equazioni con un errore piccolo, cifra un bit con un mezzo giro, guarda come i polinomi accorciano le chiavi.',
+        banco: [
+            ['Basi e punto più vicino', 'crittografia-su-reticoli-1'],
+            ['Apprendimento con errori', 'crittografia-su-reticoli-2'],
+            ['Cifrario di Regev', 'crittografia-su-reticoli-3'],
+            ['Moduli e ML-KEM', 'crittografia-su-reticoli-4']
+        ],
+        apri: () => import('../reticoli.js')
+    },
+    migrazione: {
+        nome: 'Migrazione post-quantum',
+        galassia: 'quantum',
+        stazione: 'standard-e-migrazione-post-quantum',
+        testo: 'Conta i dati che resteranno esposti, confronta il lavoro di due attacchi, prova a falsificare una firma di impronte, pesa una stretta di mano ibrida.',
+        banco: [
+            ['Dati esposti', 'standard-e-migrazione-post-quantum-1'],
+            ['Categorie di sicurezza', 'standard-e-migrazione-post-quantum-2'],
+            ['Firme con impronte', 'standard-e-migrazione-post-quantum-3'],
+            ['Stretta di mano ibrida', 'standard-e-migrazione-post-quantum-4']
+        ],
+        apri: () => import('../migrazione.js')
     }
 };

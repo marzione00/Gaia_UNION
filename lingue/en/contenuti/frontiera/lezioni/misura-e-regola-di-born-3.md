@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A bit written in two close directions
+::: problema Encoding of a bit in non-orthogonal states
 Someone sends you a bit inside a single photon. If it is $0$, the photon is polarized at $0°$. If it is $1$, at $45°$. The two cases are equally frequent. You may use any instrument, just once. How often will you guess right? And if errors were forbidden, but you could answer “I don't know”?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The first attempt that comes to mind is to put the arm “first” exactly on the first state. If the other answer comes out, the photon was certainly the second.
 
-::: previsione The aligned cross
+::: previsione Error with the basis aligned to one state
 With that choice, how often does one err on average?
 ( ) Never: one of the two answers is certain.
 ( ) $50\%$
@@ -89,7 +89,7 @@ An instrument with three answers for a single qubit seems impossible, because a 
 
 **Having more copies.** If the same state arrives $n$ times, the overall state is a tensor product, and the overlap becomes $c^n$: it tends to zero, and the two cases become perpendicular for all practical purposes. The error falls exponentially. This is why the properties of a state are learnt from many copies, and never from a single one.
 
-::: approfondimento A spy has the same problem
+::: approfondimento Application to key distribution
 In the distribution of secret keys whoever intercepts a photon must work out which of four states it is in. With the axis at $22.5°$, between the two bases used, the bit is guessed $85$ times out of $100$, as in this lesson. And after measuring it a new one must be sent, which bears the marks of that axis. The receiver notices from the errors. The security rests on a theorem of geometry; in ordinary systems it rests on a calculation that is hard to carry out.
 :::
 
@@ -107,7 +107,7 @@ The minimum is at $\vartheta+2x=90°$, that is $x=45°-\tfrac\vartheta2$, and eq
 
 ## Worked examples {#esempi}
 
-::: esempio Three strategies for the same photon
+::: esempio Three discrimination strategies
 For the two states at $45°$ of the problem, compare three behaviours on $1000$ photons: aligned cross, best cross, three answers.
 
 **Aligned.** $750$ right answers and $250$ wrong. A quarter of the answers, those saying “second”, is certain.
@@ -119,7 +119,7 @@ For the two states at $45°$ of the problem, compare three behaviours on $1000$ 
 **The reading.** Which is best depends on how much an error costs and how much a silence costs.
 :::
 
-::: esempio Five copies together or one at a time
+::: esempio Individual and collective measurements
 Five equal photons arrive for the same bit. They can be measured one by one, each with the best cross, taking a majority vote. Or a single measurement is made on the whole set. How often does one err in the two cases?
 
 **By majority.** At least three errors out of five are needed, each with probability $0.146$: the sum is about $2.5\%$.
@@ -129,7 +129,7 @@ Five equal photons arrive for the same bit. They can be measured one by one, eac
 **The reading.** The collective measurement errs three times less. It requires gates among the five photons, and questions the group about a property that none of them has alone.
 :::
 
-::: esempio When one of the two is rare
+::: esempio States with unequal prior probabilities
 With the same states, the first arrives $80\%$ of the time. What is the smallest error? And answering always “first”?
 
 **The minimum.** $4q_1q_2c^2=4\cdot0.8\cdot0.2\cdot0.5=0.32$, so $E=\tfrac{1-\sqrt{0.68}}2\approx 8.8\%$.
@@ -175,21 +175,21 @@ The search tries $1801$ axes and recovers the formula. The axis is always at $45
 
 ## Common mistakes {#errori}
 
-::: errore Looking for a more precise detector
+::: errore Limit attributed to detector imperfection
 The Helstrom bound holds for perfect instruments. A real detector does worse, an ideal one reaches it, and none beats it. The uncertainty lies in the states, and it is the same for everyone.
 :::
 
-::: errore Measuring the same photon several times
+::: errore Repeated measurements on the same photon
 After the first measurement the photon lies on the chosen axis, and any further question concerns that axis. To gain information more copies prepared afresh are needed.
 :::
 
-::: errore Mistaking “different” for “distinguishable”
+::: errore Different states believed distinguishable
 Two states at $1°$ are different, and over billions of copies they give different frequencies. With a single copy the probability of guessing is $50.9\%$. Only perpendicular states can be told apart with certainty.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Thirty degrees [base]
+::: esercizio Minimum error for states 30 degrees apart [base]
 Two equally probable states form an angle of $30°$. What is the smallest error? How many certain answers, at most, with the three-answer instrument?
 >>> soluzione
 **The error.** $\tfrac{1-\sin30°}2=\tfrac{1-0.5}2=25\%$.
@@ -197,7 +197,7 @@ Two equally probable states form an angle of $30°$. What is the smallest error?
 **The certain answers.** $1-\cos30°\approx 13.4\%$.
 :::
 
-::: esercizio Where do I put the cross? [base]
+::: esercizio Orientation of the optimal measurement [base]
 Two states are at $0°$ and at $60°$. At what angles must the two arms of the best measurement be placed? With what probability does each state give the right answer?
 >>> soluzione
 **The arms.** Each at $45°-30°=15°$ from its state, on the outside: $-15°$ and $75°$, which are perpendicular.
@@ -205,7 +205,7 @@ Two states are at $0°$ and at $60°$. At what angles must the two arms of the b
 **The probability.** $\cos^215°\approx 93.3\%$ for both.
 :::
 
-::: esercizio A reliable code [medio]
+::: esercizio Minimum angle for a given error [medio]
 You want to write a bit in a photon so that the reader errs less than once in a hundred, with two even cases. How large must the angle be at least? Why then not always use $90°$?
 >>> soluzione
 **The angle.** $\tfrac{1-\sin\vartheta}2<0.01$ gives $\sin\vartheta>0.98$, that is $\vartheta>78.5°$.
@@ -213,7 +213,7 @@ You want to write a bit in a photon so that the reader errs less than once in a 
 **Why not.** At $90°$ an interceptor also reads without errors, and can send on a perfect copy. Two close states make life hard for the reader and for the spy.
 :::
 
-::: esercizio How many copies are needed? [medio]
+::: esercizio Number of copies for a given error [medio]
 Two states form an angle of $20°$. How many copies are needed, measured together, for the error to fall below $1\%$?
 >>> soluzione
 **The condition.** $\sqrt{1-c^{2n}}>0.98$, that is $c^{2n}<1-0.9604=0.0396$, with $c=\cos20°\approx0.9397$.
@@ -223,7 +223,7 @@ Two states form an angle of $20°$. How many copies are needed, measured togethe
 **The comparison.** With one copy the error was $32.9\%$.
 :::
 
-::: esercizio The formula with unequal probabilities [avanzato]
+::: esercizio Helstrom bound with generic probabilities [avanzato]
 With probabilities $q_1$ and $q_2$ the error is $E(x)=q_1\sin^2x+q_2\cos^2(\vartheta+x)$. Rewrite it with double angles and find the minimum. Check that for $q_1=1$ it is zero. What is $x$ when $q_1$ is much larger than $q_2$?
 >>> soluzione
 **Double angles.** $E=\tfrac12\bigl(1-[q_1\cos2x-q_2\cos(2x+2\vartheta)]\bigr)$.
@@ -235,21 +235,21 @@ With probabilities $q_1$ and $q_2$ the error is $E(x)=q_1\sin^2x+q_2\cos^2(\vart
 
 ## Did you get it? {#domande}
 
-::: domanda An answer that is always certain
+::: domanda Impossibility of certain discrimination
 A colleague claims to have an instrument that tells $\ket0$ from $\ket+$ without errors and without “I don't know”, on a single qubit. What do you think?
 (x) That it is impossible, because the two states have a nonzero inner product. | Only perpendicular states give answers that always differ.
 ( ) That it is expensive. | No expense overcomes a geometric constraint.
 ( ) That it works only at low temperature. | The bound holds for ideal instruments.
 :::
 
-::: domanda First a gate
+::: domanda Invariance of the angle under unitary gates
 Before measuring, the same well-chosen unitary gate is applied to the two states. Can the smallest error fall?
 ( ) Yes, but only with a gate on several qubits. | Even with an auxiliary the inner product stays the same.
 (x) No: the gate turns the two states together. | It is useful for convenience, because it lets us choose which axis to measure.
 ( ) Yes, if the gate moves them apart. | A gate preserves inner products, and so angles.
 :::
 
-::: domanda The value of “I don't know”
+::: domanda Role of unambiguous discrimination
 With two states at $60°$, on $1000$ photons the three-answer instrument gives $500$ “I don't know”. What are the other $500$ answers like?
 ( ) Half right. | Someone guessing would have this share.
 ( ) $93\%$ right. | That is the share of the best two-answer measurement.

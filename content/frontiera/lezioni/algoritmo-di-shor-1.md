@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due numeri nascosti in uno
+::: problema Scomposizione di un numero di tre cifre
 $391$ è il prodotto di due numeri primi. Quali? Con qualche tentativo si trovano. Per un numero di seicento cifre i tentativi non finirebbero mai, e anche i metodi migliori conosciuti richiederebbero più tempo dell'età dell'universo. Su questa difficoltà poggiano le [chiavi RSA](unit:aritmetica-modulare-4) che proteggono buona parte delle comunicazioni.
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio si sceglie un numero da scomporre e una base $a$. Il disegno mostra il resto di $a^x$ diviso $n$ al crescere di $x$. Le linee tratteggiate cadono dove il resto torna a $1$.
 
-::: previsione Metà delle basi
+::: previsione Frazione di basi utili
 Con $n=21$ le basi senza fattori in comune con $21$ sono dodici. Quante portano ai fattori?
 ( ) Tutte: il metodo è esatto.
 ( ) Nessuna, se non per caso.
@@ -82,7 +82,7 @@ Se $r$ è pari e $a^{r/2}\not\equiv-1\pmod n$, i numeri $\operatorname{MCD}\bigl
 
 **Che cosa resta difficile.** Il massimo comun divisore e le potenze modulo $n$ si calcolano in un attimo anche con seicento cifre, con l'algoritmo di Euclide e con i [quadrati ripetuti](unit:aritmetica-modulare-3). Il periodo no: può essere lungo quasi quanto $n$, e per trovarlo elencando le potenze servirebbero $10^{600}$ passi. Tutta la difficoltà si è raccolta in un punto solo, ed è lì che entra la macchina quantistica.
 
-::: approfondimento Leggere il messaggio senza scomporre
+::: approfondimento Decifrazione senza fattorizzazione
 Mermin osserva che per RSA i fattori non sono nemmeno necessari. Chi intercetta il messaggio cifrato $c\equiv m^e$ può cercare il periodo $r$ di $c$ modulo $n$. Il messaggio $m$ è una potenza di $c$, e $c$ una potenza di $m$, quindi hanno lo stesso periodo. Basta allora trovare $d'$ con $ed'\equiv1\pmod r$: $c^{d'}\equiv m^{ed'}\equiv m$. Con la chiave della lezione su RSA, $n=391$, $e=3$ e $c=189$, il periodo di $189$ è $88$; l'inverso di $3$ modulo $88$ è $59$, e $189^{59}\equiv42$, il messaggio. La macchina quantistica ha lavorato una volta, sul testo cifrato, e la chiave segreta resta ignota.
 :::
 
@@ -98,7 +98,7 @@ Resta da vedere che l'uguaglianza capita al più metà delle volte. I resti modu
 
 ## Esempi svolti {#esempi}
 
-::: esempio Ventuno con la base due
+::: esempio Scomposizione di $21$ con base $2$
 Scomponi $21$ usando $a=2$.
 
 **Le potenze.** $1,2,4,8,16,11$ e poi $22\equiv1$: periodo $6$.
@@ -108,7 +108,7 @@ Scomponi $21$ usando $a=2$.
 **I fattori.** $\operatorname{MCD}(7,21)=7$ e $\operatorname{MCD}(9,21)=3$.
 :::
 
-::: esempio Due basi che falliscono
+::: esempio Basi inefficaci per $21$
 Perché con $n=21$ le basi $4$ e $5$ non danno nulla?
 
 **Quattro.** $4,16,64\equiv1$: periodo $3$, dispari. A metà strada non c'è nessuna potenza.
@@ -118,7 +118,7 @@ Perché con $n=21$ le basi $4$ e $5$ non danno nulla?
 **La lettura.** Si butta la base e se ne prende un'altra. Il periodo trovato era giusto, e del tutto inutile.
 :::
 
-::: esempio Trecentonovantuno
+::: esempio Scomposizione di $391$
 Con $n=391$ e $a=2$ il periodo è $88$, e $2^{44}\equiv254$. Trova i fattori.
 
 **Il controllo.** $254^2=64\,516=165\cdot391+1$.
@@ -179,21 +179,21 @@ Le basi buone sono sempre almeno la metà. L'ultima riga legge il messaggio usan
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare un periodo dispari dividendolo comunque
+::: errore Periodo dispari
 $a^{r/2}$ con $r$ dispari non esiste fra i resti interi. Arrotondare $\tfrac r2$ dà un numero il cui quadrato non è $1$, e il massimo comun divisore sarà quasi sempre $1$.
 :::
 
-::: errore Credere che un fallimento riguardi il numero
+::: errore Insuccesso attribuito al numero
 Un tentativo andato male riguarda la base scelta. Con dieci basi a caso la probabilità di fallire sempre è sotto uno su mille.
 :::
 
-::: errore Dimenticare i casi facili
+::: errore Casi elementari trascurati
 Se $n$ è pari, o è la potenza di un solo primo, il metodo può non funzionare con nessuna base. Sono casi che si riconoscono in un istante con metodi ordinari, e si controllano prima.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quindici con la base due [base]
+::: esercizio Periodo e fattori di $15$ [base]
 Trova il periodo di $2$ modulo $15$ e i fattori. Che cosa succede con $a=14$?
 >>> soluzione
 **La base due.** $2,4,8,16\equiv1$: $r=4$, $b=4$, e $\operatorname{MCD}(3,15)=3$, $\operatorname{MCD}(5,15)=5$.
@@ -201,7 +201,7 @@ Trova il periodo di $2$ modulo $15$ e i fattori. Che cosa succede con $a=14$?
 **La base quattordici.** $14\equiv-1$: $r=2$ e $b=14\equiv-1$. Fallisce, ed è l'unica base fra $2$ e $14$ a farlo.
 :::
 
-::: esercizio Trentacinque [base]
+::: esercizio Fattori di $35$ dal periodo [base]
 $8$ modulo $35$ ha periodo $4$. Trova i fattori.
 >>> soluzione
 **A metà.** $8^2=64\equiv29$. Controllo: $29\equiv-6$ e $36\equiv1$.
@@ -209,7 +209,7 @@ $8$ modulo $35$ ha periodo $4$. Trova i fattori.
 **I divisori.** $\operatorname{MCD}(28,35)=7$ e $\operatorname{MCD}(30,35)=5$.
 :::
 
-::: esercizio Decifrare con il periodo [medio]
+::: esercizio Messaggio RSA decifrato con il periodo [medio]
 La chiave pubblica è $n=55$, $e=3$, e il messaggio cifrato è $c=13$. Trova il periodo di $13$ modulo $55$, e poi il messaggio.
 >>> soluzione
 **Le potenze.** $13^2=169\equiv4$, $13^4\equiv16$, $13^5\equiv208\equiv43$, $13^{10}\equiv43^2=1849\equiv34$, $13^{20}\equiv34^2=1156\equiv1$. Nessun divisore più piccolo di $20$ dà $1$: $r=20$.
@@ -219,7 +219,7 @@ La chiave pubblica è $n=55$, $e=3$, e il messaggio cifrato è $c=13$. Trova il 
 **Il messaggio.** $13^7=13^4\cdot13^2\cdot13\equiv16\cdot4\cdot13=832\equiv7$. Controllo: $7^3=343\equiv13$.
 :::
 
-::: esercizio Quanti tentativi [medio]
+::: esercizio Numero di basi da provare [medio]
 Una base è buona con probabilità almeno $\tfrac12$. Quante basi servono perché la probabilità di fallire scenda sotto uno su un milione? E con $n=391$, dove la quota è il $93{,}75\%$?
 >>> soluzione
 **Nel caso peggiore.** $2^{-k}<10^{-6}$: $k=20$.
@@ -227,7 +227,7 @@ Una base è buona con probabilità almeno $\tfrac12$. Quante basi servono perch�
 **Con 391.** $0{,}0625^k=2^{-4k}<10^{-6}$: $k=5$. La quota è alta perché $16$ contiene quattro volte il $2$ e $22$ una volta sola.
 :::
 
-::: esercizio Una potenza di un primo [avanzato]
+::: esercizio Potenza di un primo dispari [avanzato]
 Sia $n=p^2$ con $p$ primo dispari. Dimostra che se $b^2\equiv1\pmod n$ allora $b\equiv\pm1$. Che cosa ne segue per il metodo?
 >>> soluzione
 **Un fattore solo.** $p^2$ divide $(b-1)(b+1)$. I due numeri differiscono di $2$, e $p$ è dispari: $p$ ne divide uno solo.
@@ -239,21 +239,21 @@ Sia $n=p^2$ con $p$ primo dispari. Dimostra che se $b^2\equiv1\pmod n$ allora $b
 
 ## Hai capito? {#domande}
 
-::: domanda Il passo difficile
+::: domanda Passo intrattabile per un calcolatore classico
 Nel metodo del periodo, quale passo una macchina ordinaria non sa fare in fretta per numeri di seicento cifre?
 ( ) Il massimo comun divisore. | L'algoritmo di Euclide impiega qualche migliaio di passi.
 ( ) Calcolare $a^x$ per $x$ enormi. | Con i quadrati ripetuti bastano poche migliaia di moltiplicazioni.
 (x) Trovare il periodo. | Può essere lungo quasi quanto il numero stesso.
 :::
 
-::: domanda Il valore a metà
+::: domanda Radici non banali dell'unità
 Perché il valore $b$ a metà periodo rivela i fattori?
 ( ) Perché $b$ è la metà di $n$. | Metà si riferisce all'esponente.
 ( ) Perché $b$ è uno dei fattori. | Nel caso di $15$ vale $4$.
 (x) Perché $b^2\equiv1$ senza che $b$ sia $\pm1$, e questo è possibile soltanto se $n$ ha più fattori. | Vale $1$ rispetto a uno e $-1$ rispetto all'altro.
 :::
 
-::: domanda Una base sfortunata
+::: domanda Radice uguale a meno uno
 Hai trovato $r=10$, e $a^5\equiv-1\pmod n$. Che cosa fai?
 ( ) Concludi che $n$ è primo. | Accade anche con numeri composti, come $21$ con la base $5$.
 ( ) Provi con $a^{2}$ modulo $n$. | Dà divisori soltanto per caso.

@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## Il problema {#problema}
 
-::: problema Una parola in mezzo a un romanzo
+::: problema Inserimento in un testo lungo
 Apri un romanzo di un milione di caratteri in un programma di scrittura e aggiungi una virgola a pagina uno. Se il testo è una fila di caselle, tutti i caratteri seguenti devono spostarsi di un posto: un milione di copie, a ogni tasto. Eppure la virgola compare subito. Dove tiene il testo quel programma?
 :::
 
@@ -28,7 +28,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Chi esce per primo
+::: previsione Ordine di uscita di pila e coda
 In un contenitore entrano nell'ordine $A$, $B$, $C$. Una **pila** fa uscire sempre l'ultimo arrivato, una **coda** il primo. Se dopo un'uscita entra $D$ e poi si svuota tutto, in che ordine si esce dalla pila?
 ( ) $A,B,C,D$
 (x) $C,D,B,A$
@@ -81,13 +81,13 @@ Un testo ha le parentesi ben annidate se e solo se, leggendolo da sinistra, ogni
 
 La stessa pila serve a un browser per il tasto «indietro», a un programma di scrittura per «annulla», a un processore per ricordare da dove è stata chiamata una funzione. Una coda sta fra chi produce e chi consuma a ritmi diversi: stampanti, pacchetti di rete, clic del mouse.
 
-::: approfondimento Il buco nel testo
+::: approfondimento Gap buffer
 Un programma di scrittura famoso fra i programmatori tiene il testo in un array con un **buco** nel punto in cui si sta scrivendo. Le lettere nuove riempiono il buco, e nessuno si sposta. Quando il cursore cambia posto, il buco si trasferisce, copiando il tratto di testo che ha scavalcato: chi scrive si muove poco, quindi le copie sono brevi. Altri programmi tengono due magazzini, il testo originale mai modificato e le aggiunte in fondo a un secondo elenco, e una lista di tratti: «da qui a qui dal primo, poi questi dal secondo». Aggiungere una virgola spezza un tratto in tre. Annullare significa rimettere la lista di prima, perché nessun carattere è mai stato cancellato. In tutti e due i casi l'idea è la stessa: osservare **dove** si lavora davvero, e rendere economico quel punto.
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una calcolatrice con due pile
+::: esempio Calcolatrice in notazione postfissa
 Calcola `3 4 + 2 *`, in cui ogni operatore segue i suoi numeri: un numero si mette sulla pila, un operatore toglie due numeri e mette il risultato. Poi scrivi così $(8-3)\cdot(2+5)$.
 
 **La prima.** Pila: $3$; $3,4$; `+` toglie $4$ e $3$, mette $7$; $7,2$; `*` mette $14$.
@@ -97,7 +97,7 @@ Calcola `3 4 + 2 *`, in cui ogni operatore segue i suoi numeri: un numero si met
 **Il vantaggio.** Le parentesi sono sparite. Molti compilatori traducono le espressioni proprio in questa forma.
 :::
 
-::: esempio Una sala d'attesa rotonda
+::: esempio Coda circolare
 Una coda usa un array di $5$ caselle, con testa $t=3$ e $q=4$ elementi. Dove sono gli elementi? Dove entra il prossimo? E dopo un'uscita?
 
 **Occupate.** $3,4,0,1$: la fila continua dall'inizio.
@@ -146,21 +146,21 @@ Scrivendo quattrocento lettere in due punti di un romanzo, l'array semplice spos
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire che la lista inserisce sempre in un passo
+::: errore Inserimento in lista senza costo di ricerca
 Inserire costa un passo **se si è già lì**. Trovare il posto camminando dalla testa ne costa $i$. Una lista conviene quando chi inserisce è già arrivato, per esempio mentre la percorre.
 :::
 
-::: errore Togliere dalla testa di un array
+::: errore Rimozione dalla testa di un array
 In Python `v.pop(0)` sposta tutti gli altri elementi. Una coda fatta così, svuotata per intero, costa circa $\tfrac{n^2}2$ spostamenti. Si usa `collections.deque`, che toglie da tutte e due le estremità in un passo.
 :::
 
-::: errore Perdere il filo
+::: errore Perdita di un riferimento in una lista
 Per inserire un nodo si scrive **prima** la freccia del nodo nuovo, poi quella del precedente. Invertendo i due passi l'indirizzo del resto della lista è cancellato, e tutto ciò che seguiva è irraggiungibile.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire una pila [base]
+::: esercizio Traccia delle operazioni su una pila [base]
 Si esegue: metti $1$, metti $2$, togli, metti $3$, metti $4$, togli, togli. Che cosa esce, nell'ordine, e che cosa resta? E con una coda?
 >>> soluzione
 **La pila.** Escono $2,4,3$. Resta $1$.
@@ -168,7 +168,7 @@ Si esegue: metti $1$, metti $2$, togli, metti $3$, metti $4$, togli, togli. Che 
 **La coda.** Escono $1,2,3$. Resta $4$.
 :::
 
-::: esercizio Un indirizzo da calcolare [base]
+::: esercizio Indirizzo di un elemento di un array [base]
 Un array di interi da $4$ byte comincia all'indirizzo $2000$. Dove sta l'elemento $25$? Una tabella di $10$ colonne, scritta riga dopo riga nello stesso modo, dove mette l'elemento della riga $3$ e colonna $7$?
 >>> soluzione
 **L'array.** $2000+25\cdot4=2100$.
@@ -176,7 +176,7 @@ Un array di interi da $4$ byte comincia all'indirizzo $2000$. Dove sta l'element
 **La tabella.** Prima ci sono $3$ righe da $10$ e $7$ elementi: posto $37$, indirizzo $2000+148=2148$. Si conta da zero.
 :::
 
-::: esercizio Una coda con due pile [medio]
+::: esercizio Coda realizzata con due pile [medio]
 Hai due pile, `entrata` e `uscita`. Chi arriva si mette in `entrata`. Per far uscire: se `uscita` è vuota vi si rovescia tutta `entrata`, poi si toglie da `uscita`. Perché l'ordine è quello di una coda? Quanti movimenti fa in tutto ogni elemento?
 >>> soluzione
 **L'ordine.** Rovesciare una pila ne inverte l'ordine: in cima a `uscita` finisce il più vecchio. Finché `uscita` ha elementi, sono tutti arrivati prima di quelli in `entrata`.
@@ -186,7 +186,7 @@ Hai due pile, `entrata` e `uscita`. Chi arriva si mette in `entrata`. Per far us
 **Il costo.** Una singola uscita può costare molto, se tocca rovesciare. Su $n$ elementi il totale è al più $4n$: in media un numero fisso per operazione.
 :::
 
-::: esercizio Rovesciare una lista [medio]
+::: esercizio Inversione di una lista concatenata [medio]
 Una lista concatenata $A\to B\to C\to D$ va rovesciata cambiando soltanto le frecce, in una passata. Quali tre nomi servono? Scrivi l'invariante e segui i passi.
 >>> soluzione
 **I nomi.** `fatto`, la testa della parte già rovesciata; `ora`, il primo nodo ancora da trattare; `poi`, il suo successore, salvato prima di cambiare la freccia.
@@ -196,7 +196,7 @@ Una lista concatenata $A\to B\to C\to D$ va rovesciata cambiando soltanto le fre
 **I passi.** `fatto`: vuoto, $A$, $B\to A$, $C\to B\to A$, $D\to C\to B\to A$. `ora` arriva alla fine e `fatto` è la risposta. Quattro giri, memoria fissa.
 :::
 
-::: esercizio Quali ordini può dare una pila [avanzato]
+::: esercizio Permutazioni ottenibili con una pila [avanzato]
 I vagoni $1,2,3$ entrano in quest'ordine in un binario morto, e possono uscire in qualunque momento, l'ultimo entrato per primo. Quali ordini d'uscita sono possibili? Dimostra che con $n$ vagoni è impossibile che escano $c$, poi $a$, poi $b$ con $a<b<c$. Quanti ordini restano per $n=4$?
 >>> soluzione
 **Tre vagoni.** $123$, $132$, $213$, $231$, $321$: cinque su sei. Manca $312$.
@@ -208,21 +208,21 @@ I vagoni $1,2,3$ entrano in quest'ordine in un binario morto, e possono uscire i
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere a caso
+::: domanda Accesso casuale per indice
 Un programma legge milioni di volte «l'elemento numero $i$», con $i$ scelto a caso, senza inserire mai nulla. Quale struttura conviene?
 ( ) La lista concatenata. | Ogni lettura percorrerebbe in media metà della lista.
 ( ) La pila. | Mostra soltanto l'ultimo elemento.
 (x) L'array. | L'indirizzo si calcola con una moltiplicazione e una somma.
 :::
 
-::: domanda Il tasto «annulla»
+::: domanda Struttura per il comando di annullamento
 Quale struttura serve al comando «annulla» di un programma di disegno?
 ( ) Una coda: si annullano le operazioni nell'ordine in cui sono state fatte. | Si annullerebbe per prima la più vecchia.
 ( ) Un array ordinato per importanza. | L'importanza qui è indifferente: conta il tempo.
 (x) Una pila: si annulla prima l'ultima operazione. | L'ultima arrivata è la prima a uscire.
 :::
 
-::: domanda Una coda in tondo
+::: domanda Posizione in una coda circolare
 Una coda usa $8$ caselle, la testa è in $6$ e gli elementi sono $3$. Dove entra il prossimo?
 (x) Nella casella $1$. | $(6+3)\bmod8=1$: le occupate sono $6,7,0$.
 ( ) Da nessuna parte: la coda è piena. | Ci sono tre elementi su otto posti.

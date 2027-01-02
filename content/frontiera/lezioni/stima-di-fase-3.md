@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un terzo di giro
+::: problema Fase priva di scrittura binaria finita
 Una porta ha fase $\varphi=\tfrac13$. In base due è $0{,}010101\dots$, senza fine. Con tre qubit di controllo si possono leggere soltanto otto valori: $0,\tfrac18,\tfrac28,\dots,\tfrac78$. Nessuno è $\tfrac13$. Che cosa esce?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio si scelgono la fase e il numero di qubit di controllo. La linea tratteggiata è la fase vera, le colonne sono le probabilità delle letture.
 
-::: previsione Il caso peggiore
+::: previsione Fase meno favorevole
 Per quale fase, con quattro qubit di controllo, la lettura più probabile ha la probabilità più bassa?
 ( ) Una fase vicinissima a un valore leggibile.
 (x) Una fase esattamente a metà fra due valori leggibili.
@@ -85,7 +85,7 @@ Ogni qubit in più raddoppia però gli usi della porta. Esiste una strada più e
 
 **Con un controllo solo.** Leggendo una cifra alla volta si ottengono esattamente le stesse probabilità, perché le due versioni del circuito differiscono soltanto nel momento in cui si misura.
 
-::: approfondimento Smorzare le code
+::: approfondimento Finestre di apodizzazione
 Le code nascono dai bordi: la somma sulle lancette comincia e finisce di colpo, come una nota attaccata e troncata. Chi analizza i suoni conosce il rimedio: far crescere e calare il volume con dolcezza. Qui vuol dire preparare i controlli in uno stato con ampiezze più grandi al centro del registro e quasi nulle ai bordi, invece che tutte uguali. Le letture lontane diventano rarissime, a prezzo di un picco un poco più largo. Le stime più accurate dei costi per la chimica usano questa variante.
 :::
 
@@ -103,7 +103,7 @@ Con $k=2^e-1$ si ottiene $\tfrac1{2(2^e-2)}\le\varepsilon$ quando $2^e\ge2+\tfra
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un terzo con tre qubit
+::: esempio Distribuzione delle letture per un terzo
 $\varphi=\tfrac13$, $t=3$. Calcola la probabilità di leggere $3$ e quella di leggere $2$.
 
 **Le distanze.** $8\varphi=\tfrac83\approx2{,}667$: $\delta=-\tfrac13$ per $3$, $\delta=\tfrac23$ per $2$. In entrambi i casi $\sin^2\pi\delta=\tfrac34$.
@@ -113,7 +113,7 @@ $\varphi=\tfrac13$, $t=3$. Calcola la probabilità di leggere $3$ e quella di le
 **La lettura.** Insieme fanno l'$86\%$, sopra il minimo dell'$81\%$, perché la fase è più vicina a uno dei due.
 :::
 
-::: esempio Dieci cifre affidabili
+::: esempio Dieci cifre con rischio dell'$1\%$
 Vuoi dieci cifre binarie con un rischio dell'$1\%$. Quanti controlli e quanti usi della porta?
 
 **I controlli.** $2+\tfrac1{0{,}02}=52$, e $\log_252\approx5{,}7$: sei in più, $t=16$.
@@ -123,7 +123,7 @@ Vuoi dieci cifre binarie con un rischio dell'$1\%$. Quanti controlli e quanti us
 **Un'altra strada.** Undici controlli costano $2047$ usi. Una lettura cade in uno dei due posti attorno alla fase almeno l'$81\%$ delle volte, e in quel caso l'errore è sotto $\tfrac1{2^{11}}$. La mediana di $15$ letture sbaglia al più nello $0{,}3\%$ dei casi, con $15\cdot2047=30\,705$ usi: meno della metà, e su circuiti $32$ volte più corti.
 :::
 
-::: esempio Vicino al giro intero
+::: esempio Letture vicine al giro completo
 $\varphi=0{,}98$ e $t=4$. Quali letture escono più spesso? Quale media aritmetica darebbero?
 
 **I posti.** $16\varphi=15{,}68$: i vicini sono $15$ e $16$, cioè $0$. Il più vicino è $0$.
@@ -181,21 +181,21 @@ Il rischio vero è circa tre volte più piccolo del limite. Aggiungere un qubit 
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere una sola lettura per buona
+::: errore Affidamento a una sola lettura
 Una lettura su cinque può cadere fuori dai due posti vicini, e qualche volta molto lontano. Servono qubit in più, oppure più letture.
 :::
 
-::: errore Fare la media delle letture
+::: errore Media aritmetica delle letture
 Una sola lettura lontana sposta la media di molto, e vicino allo zero la media perde ogni senso. La mediana, o la somma delle lancette, resiste.
 :::
 
-::: errore Credere che le cifre in più siano precise
+::: errore Cifre aggiuntive ritenute affidabili
 I qubit aggiunti servono a proteggere le prime $m$ cifre. Le ultime $e$ sono quelle in cui si accumula l'errore, e vanno buttate.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quale lettura [base]
+::: esercizio Lettura più probabile [base]
 $\varphi=0{,}3$ e $t=4$. Quale lettura è la più probabile? Quanto dista dalla fase vera?
 >>> soluzione
 **Il posto.** $16\cdot0{,}3=4{,}8$: la lettura $5$.
@@ -203,7 +203,7 @@ $\varphi=0{,}3$ e $t=4$. Quale lettura è la più probabile? Quanto dista dalla 
 **La distanza.** $\tfrac5{16}=0{,}3125$: l'errore è $0{,}0125$, un quinto di posto.
 :::
 
-::: esercizio Contare i controlli [base]
+::: esercizio Controlli per otto cifre affidabili [base]
 Quanti qubit di controllo servono per otto cifre con rischio del $5\%$? E con rischio dell'uno per mille?
 >>> soluzione
 **Cinque per cento.** $2+\tfrac1{0{,}1}=12$, $\log_212\approx3{,}6$: quattro in più, $t=12$.
@@ -211,7 +211,7 @@ Quanti qubit di controllo servono per otto cifre con rischio del $5\%$? E con ri
 **Uno per mille.** $2+500=502$, $\log_2502\approx8{,}97$: nove in più, $t=17$.
 :::
 
-::: esercizio A metà strada [medio]
+::: esercizio Probabilità per una fase intermedia [medio]
 Per $t$ grande e una fase esattamente a metà fra due posti, calcola la probabilità dei due posti a distanza $\tfrac32$ e quella dei due a distanza $\tfrac52$. Quanto resta fuori?
 >>> soluzione
 **La formula.** Per $N$ grande $P=\bigl(\tfrac{\sin\pi\delta}{\pi\delta}\bigr)^2$, e a metà strada $\sin^2\pi\delta=1$: $P=\tfrac1{\pi^2\delta^2}$.
@@ -221,7 +221,7 @@ Per $t$ grande e una fase esattamente a metà fra due posti, calcola la probabil
 **Il resto.** $81{,}1+9{,}0+3{,}2=93{,}3$: fuori resta il $6{,}7\%$. Le code calano, e lentamente.
 :::
 
-::: esercizio Due livelli da distinguere [medio]
+::: esercizio Risoluzione di due livelli vicini [medio]
 Due fasi differiscono di $0{,}003$ giri. Quanti controlli servono perché distino almeno quattro posti? Quante volte agisce la porta?
 >>> soluzione
 **I posti.** $0{,}003\cdot2^t\ge4$ chiede $2^t\ge1333$: $t=11$, con $2048$ posti, e distanza $6{,}1$.
@@ -229,7 +229,7 @@ Due fasi differiscono di $0{,}003$ giri. Quanti controlli servono perché distin
 **Gli usi.** $2047$. È dell'ordine di $\tfrac1{0{,}003}\approx333$, moltiplicato per la sicurezza voluta.
 :::
 
-::: esercizio La mediana sbaglia di rado [avanzato]
+::: esercizio Affidabilità della mediana [avanzato]
 Ogni lettura è buona con probabilità $p>\tfrac12$. Dimostra che la mediana di $n$ letture, $n$ dispari, è buona se lo sono più della metà, e che la probabilità del contrario è al più $\bigl(4p(1-p)\bigr)^{n/2}$.
 >>> soluzione
 **La mediana.** Le letture buone stanno in un intervallo attorno alla fase. Se sono più della metà, a sinistra dell'intervallo ce ne sono meno di metà, e così a destra: quella di mezzo cade dentro.
@@ -241,21 +241,21 @@ Ogni lettura è buona con probabilità $p>\tfrac12$. Dimostra che la mediana di 
 
 ## Hai capito? {#domande}
 
-::: domanda Perché la lettura è incerta
+::: domanda Origine dell'incertezza sulla lettura
 La porta è perfetta e la fase è $\tfrac13$. Da dove viene l'incertezza della lettura?
 ( ) Dagli errori di arrotondamento della macchina. | La macchina è perfetta, e nessuno arrotonda.
 (x) Dal fatto che lo stato dei controlli sta fra due configurazioni leggibili. | La trasformata inversa lo porta in una sovrapposizione di letture vicine.
 ( ) Dal bersaglio, che cambia durante il calcolo. | Lo stato proprio resta identico.
 :::
 
-::: domanda A che servono i qubit in più
+::: domanda Funzione dei qubit di guardia
 Vuoi dieci cifre e usi quattordici controlli. Che cosa fai delle ultime quattro?
 ( ) Le tengo: danno una precisione maggiore. | Sono le cifre in cui cade l'errore.
 ( ) Le uso per correggere le prime con un codice. | Nessun codice: basta arrotondare.
 (x) Le butto dopo aver arrotondato. | Servivano ad assorbire le letture vicine a quella giusta.
 :::
 
-::: domanda La forma del picco
+::: domanda Invarianza della probabilità di successo
 Passi da $t$ a $t+1$ controlli. Come cambia la probabilità di cadere in uno dei due posti che racchiudono la fase?
 (x) Resta fra l'$81\%$ e il $100\%$, e i posti sono larghi la metà. | La precisione raddoppia, la sicurezza no.
 ( ) Raddoppia. | Una probabilità già sopra l'$81\%$ non può raddoppiare.

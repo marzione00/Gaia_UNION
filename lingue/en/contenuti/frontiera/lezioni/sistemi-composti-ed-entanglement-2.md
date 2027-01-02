@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two almost equal states
+::: problema Criterion for recognising entanglement
 Two laboratories send you their pairs. The first is $\tfrac1{\sqrt7}(2,1,-1,1)$, the second $\tfrac1{\sqrt{10}}(2,1,-2,-1)$: the four amplitudes of $\ket{00},\ket{01},\ket{10},\ket{11}$. The numbers look alike. One of the two pairs is made of two qubits that do not know each other, the other of two qubits bound almost as much as possible. Which one? And how much?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the first pair of the problem. The four amplitudes are written before normalizing, and the laboratory divides by the length.
 
-::: previsione How long is the arrow?
+::: previsione Length of the reduced Bloch vector
 The rows are $(2,1)$ and $(-1,1)$, almost perpendicular. How long, on the sphere, is the arrow left to each qubit alone? Length $1$ means a full state, $0$ a coin in every direction.
 ( ) $1$
 (x) $0.52$
@@ -93,7 +93,7 @@ The number of terms is the **rank** of the table: one for products, two for enta
 4. To count it in bits: $S=-p\log_2p-(1-p)\log_2(1-p)$, the entropy of the two weights, which goes from $0$ to $1$.
 :::
 
-::: approfondimento A jealous bond
+::: approfondimento Monogamy of entanglement
 With three qubits a new rule appears. If the first and the second are bound to the maximum, the third is left out: their state is pure, hence a product with everything else. More generally, the squares of the bonds a qubit has with the others add up to no more than $1$. This is called the **monogamy** of entanglement. A spy wanting to bind to Ada's qubit would have to weaken its bond with Bruno's, and the two would notice by comparing a few answers.
 :::
 
@@ -109,7 +109,7 @@ $$\ell^2+C^2=(2p-1)^2+4p(1-p)=1.\qquad\square$$
 
 ## Worked examples {#esempi}
 
-::: esempio The two laboratories
+::: esempio Determinant test on two pairs
 Examine the two pairs of the problem with the method.
 
 **The first.** $ad-bc=\tfrac{2\cdot1-1\cdot(-1)}7=\tfrac37$. $C=\tfrac67\approx 0.857$, $\ell=\tfrac{\sqrt{13}}7\approx 0.515$, weights $0.758$ and $0.242$. In bits, $S\approx0.80$.
@@ -117,7 +117,7 @@ Examine the two pairs of the problem with the method.
 **The second.** $\tfrac{2\cdot(-1)-1\cdot(-2)}{10}=0$. The first row gives $\tfrac{2\ket0+\ket1}{\sqrt5}$, the coefficients $1$ and $-1$ give $\tfrac{\ket0-\ket1}{\sqrt2}$.
 :::
 
-::: esempio An unbalanced pair
+::: esempio Entanglement concentration
 The pair $\sqrt{0.9}\,\ket{00}+\sqrt{0.1}\,\ket{11}$ gives $00$ almost always. How bound is it? What does Ada see measuring in the basis $\ket+,\ket-$?
 
 **The bond.** $C=2\sqrt{0.9\cdot0.1}=0.6$, $\ell=0.8$, $S\approx0.47$ bits.
@@ -127,7 +127,7 @@ The pair $\sqrt{0.9}\,\ket{00}+\sqrt{0.1}\,\ket{11}$ gives $00$ almost always. H
 **The reading.** A single qubit, in $\sqrt{0.9}\ket0+\sqrt{0.1}\ket1$, along $x$ would give $\ket+$ in $80\%$ of cases. Entanglement has wiped out the phase.
 :::
 
-::: esempio Undoing a bond
+::: esempio Removal of entanglement by a gate
 Ada and Bruno have $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ and want to go back to two independent qubits without measuring. Can they do it from afar? And if Bruno measures?
 
 **With local gates** no: $C$ stays $1$. A controlled gate is needed, so the two qubits must meet.
@@ -167,21 +167,21 @@ Bond and arrow are computed along different routes, the first from the determina
 
 ## Common mistakes {#errori}
 
-::: errore Many terms, much bond
+::: errore Number of terms mistaken for entanglement
 $\ket+\ket+$ has four terms and is a product; $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ has two and is maximally entangled. The number of terms depends on the basis in which it is written. What counts is the rank of the table.
 :::
 
-::: errore Using the test on a mixture
+::: errore Determinant applied to a mixture
 The determinant holds for a pair in a pure state, written with four amplitudes. A faulty source that emits sometimes one state and sometimes another calls for different tools, which will come with density matrices.
 :::
 
-::: errore Believing that an entangled qubit is “broken”
+::: errore Entangled qubit believed faulty
 Alone it answers at random, and looks faulty. Together with its partner its answers follow a perfect rule. To tell a fault from a bond the two lists must be compared.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three verdicts [base]
+::: esercizio Classification of three states [base]
 For each state, up to normalization, compute $ad-bc$ and say whether it is separable: $(1,2,2,4)$, $(1,2,2,-4)$, $(0,1,0,3)$.
 >>> soluzione
 **The first.** $4-4=0$: separable. **The second.** $-4-4=-8$: entangled.
@@ -189,7 +189,7 @@ For each state, up to normalization, compute $ad-bc$ and say whether it is separ
 **The third.** $0-0=0$: separable, qubit $0$ is in $\ket1$ and qubit $1$ in $\tfrac{\ket0+3\ket1}{\sqrt{10}}$.
 :::
 
-::: esercizio How strong is it? [base]
+::: esercizio Concurrence and reduced vector [base]
 For the state $(1,2,2,-4)$ of the previous exercise compute $C$, $\ell$ and the two weights.
 >>> soluzione
 **The normalization.** $1+4+4+16=25$.
@@ -199,7 +199,7 @@ For the state $(1,2,2,-4)$ of the previous exercise compute $C$, $\ell$ and the 
 **The weights.** $\tfrac{1\pm0.768}2$: $0.884$ and $0.116$.
 :::
 
-::: esercizio Choosing an angle [medio]
+::: esercizio Chosen concurrence through a rotation [medio]
 A circuit applies to qubit $1$, in $\ket0$, a rotation giving $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$, and then $C_{10}$ onto $\ket0$. What is the bond as a function of $\theta$? For what $\theta$ is it largest? And for what $\theta$ is it $\tfrac12$?
 >>> soluzione
 **The state.** $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$.
@@ -209,7 +209,7 @@ A circuit applies to qubit $1$, in $\ket0$, a rotation giving $\cos\tfrac\theta2
 **One half.** $\sin\theta=\tfrac12$ at $30°$, and again at $150°$.
 :::
 
-::: esercizio A hidden phase [medio]
+::: esercizio Concurrence as a function of a phase [medio]
 What is the bond of $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{11}\bigr)$? For which phases is it separable, for which is it largest? Which two-qubit gate produces this phase?
 >>> soluzione
 **The calculation.** $C=2\cdot\tfrac14|e^{i\varphi}-1|=\left|\sin\tfrac\varphi2\right|$.
@@ -219,7 +219,7 @@ What is the bond of $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{1
 **The gate** is a controlled phase: it multiplies only the configuration $\ket{11}$ by $e^{i\varphi}$. With small phases it creates weak bonds, and many platforms build it like this, letting two qubits interact for a chosen time.
 :::
 
-::: esercizio No local gate helps [avanzato]
+::: esercizio Invariance under local gates [avanzato]
 A pair has bond $C=0.6$. Ada passes her qubit through a filter that weakens the amplitude of $\ket0$ by a factor $\kappa$ and leaves that of $\ket1$ intact; if the qubit is stopped, the pair is thrown away. For $\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$ find the $\kappa$ that makes the bond of what passes largest, and how often it passes. Why does this not contradict the theorem?
 >>> soluzione
 **The filter.** What passes is $\kappa\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$. The two amplitudes are equal for $\kappa=\tfrac13$, and the bond becomes $1$.
@@ -231,21 +231,21 @@ A pair has bond $C=0.6$. Ada passes her qubit through a filter that weakens the 
 
 ## Did you get it? {#domande}
 
-::: domanda The shortened arrow
+::: domanda Purity inferred from the three means
 You measure the three means of a qubit belonging to a pure pair and find an arrow of length $0.6$. What do you know about the bond?
 ( ) Nothing: the other qubit is needed too. | For a pure pair one of the two is enough.
 (x) It is $0.8$. | $0.6^2+0.8^2=1$.
 ( ) It is $0.4$. | It is the squares that add up to one.
 :::
 
-::: domanda A gate for Ada
+::: domanda Local gate and concurrence
 Ada applies an $H$ to her qubit of a pair with bond $0.5$. What is the bond afterwards?
 ( ) $1$ | $H$ creates superpositions, and alone binds nothing.
 ( ) $0$ | Only a measurement or a gate on both can undo it.
 (x) $0.5$ | The modulus of the determinant stays the same.
 :::
 
-::: domanda Two terms are enough
+::: domanda Schmidt decomposition
 A pair has four amplitudes all different from zero. Can it be written with only two terms, in specially chosen bases?
 ( ) Only if it is separable. | In that case one is enough.
 ( ) No, there are four terms. | Four is the number in the basis $\ket0,\ket1$.

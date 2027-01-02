@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un cinque o un nove?
+::: problema Riconoscimento di una cifra manoscritta
 Una cifra scritta a mano arriva come una griglia di otto per otto quadretti, ognuno con diciassette toni di grigio. Le risposte possibili sono dieci. Una sola logistica distingue due specie. Come si passa a dieci, e che cosa vuol dire «è un $5$ al $62\%$»?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Alzare la temperatura
+::: previsione Effetto della temperatura sulle probabilità
 Prima di trasformarli in quote, si dividono i dieci voti per $2$. Quante delle duecento risposte cambiano?
 ( ) La metà.
 ( ) Quelle più incerte.
@@ -81,7 +81,7 @@ Il confine fra due classi è l'iperpiano $z_j=z_k$, e la regione di ogni classe 
 | $1$ | $90{,}6\%$ | $0{,}194$ | $3{,}9\%$ | $189$ |
 | $2$ | $69{,}9\%$ | $0{,}434$ | $24{,}6\%$ | $189$ |
 
-::: approfondimento Il nome viene dal calore
+::: approfondimento Distribuzione di Boltzmann e softmax
 Nella fisica statistica un sistema a temperatura $T$ occupa uno stato di energia $E$ con probabilità proporzionale a $e^{-E/k_BT}$: è la legge di Boltzmann. Con $z=-E$ e unità in cui $k_B=1$, la formula è identica a quella di oggi. A temperatura alta tutti gli stati diventano ugualmente probabili, a temperatura vicina a zero resta soltanto quello di energia minima. Il nome *softmax* arrivò intorno al $1990$ con John Bridle, che cercava un modo di leggere come probabilità le uscite di una rete neurale.
 :::
 
@@ -101,7 +101,7 @@ e con $\tfrac{\partial z_k}{\partial w_k}=x$ segue la formula. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre voti, tre quote
+::: esempio Softmax di tre punteggi
 I punteggi di tre classi sono $2$, $1$, $0$. Quali probabilità danno? E con $T=2$, e con $T=0{,}5$?
 
 **Temperatura uno.** $e^2+e+1\approx 11{,}11$: $0{,}665$, $0{,}245$, $0{,}090$.
@@ -113,7 +113,7 @@ I punteggi di tre classi sono $2$, $1$, $0$. Quali probabilità danno? E con $T=
 **La lettura.** L'ordine è sempre lo stesso. Cambia quanto il primo stacca gli altri.
 :::
 
-::: esempio Le stesse mani
+::: esempio Dati di autori diversi
 Le cinquecento cifre del laboratorio vengono da una raccolta scritta da tredici persone, mescolate fra imparare e provare. Il $94{,}5\%$ vale per la calligrafia di chiunque?
 
 **Il conto della sorte.** Con duecento casi l'errore standard è $\sqrt{\tfrac{0{,}945\cdot0{,}055}{200}}\approx 1{,}6\%$.
@@ -123,7 +123,7 @@ Le cinquecento cifre del laboratorio vengono da una raccolta scritta da tredici 
 **La lettura.** Chi raccolse i dati lo sapeva, e tenne separate le persone: trenta per imparare e altre tredici per provare.
 :::
 
-::: esempio Una fascia alla volta
+::: esempio Verifica della calibrazione
 Un modello dà a $40$ casi una sicurezza media del $95\%$ e ne indovina $36$; ad altri $60$ una del $65\%$ e ne indovina $42$. Quanto vale l'errore di taratura?
 
 **Le fasce.** $\tfrac{36}{40}=90\%$, scarto $5$ punti. $\tfrac{42}{60}=70\%$, scarto $5$ punti.
@@ -179,21 +179,21 @@ Al passo zero tutte le quote sono un terzo, e la sorpresa è $\ln3\approx 1{,}09
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare probabilità qualunque uscita
+::: errore Uscite normalizzate lette come probabilità
 Dieci numeri positivi che sommano a uno hanno la forma di probabilità. Che lo siano davvero si controlla sui dati, con la taratura. Una rete grande, addestrata a lungo, è spesso troppo sicura di sé.
 :::
 
-::: errore Credere che la sicurezza segnali l'ignoto
+::: errore Ingressi estranei e sicurezza del modello
 Davanti a una lettera, il modello delle cifre può dichiarare «$7$, al $98\%$». Le quote confrontano le dieci classi fra loro. Nessuna di esse vuol dire «nessuna delle dieci».
 :::
 
-::: errore Calcolare gli esponenziali così come sono
+::: errore Traboccamento numerico nella softmax
 Con punteggi intorno a $1000$, $e^{1000}$ supera ogni numero rappresentabile. Si sottrae prima il massimo: le probabilità restano uguali, e l'esponente più grande diventa zero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quote esatte [base]
+::: esercizio Probabilità da punteggi logaritmici [base]
 I punteggi sono $0$, $\ln2$, $\ln5$. Trova le tre probabilità e la sorpresa se la classe vera è la seconda.
 >>> soluzione
 **Le quote.** $1$, $2$, $5$ su $8$: $0{,}125$, $0{,}25$, $0{,}625$.
@@ -201,7 +201,7 @@ I punteggi sono $0$, $\ln2$, $\ln5$. Trova le tre probabilità e la sorpresa se 
 **La sorpresa.** $-\ln0{,}25\approx 1{,}39$.
 :::
 
-::: esercizio Leggere gli scambi [base]
+::: esercizio Richiamo e precisione per classe [base]
 Righe vere, colonne dichiarate: gatto $(40,8,2)$, volpe $(5,30,5)$, lupo $(0,4,6)$. Trova la quota di risposte giuste, il richiamo di ogni classe e la precisione di «lupo».
 >>> soluzione
 **In tutto.** $\tfrac{40+30+6}{100}=76\%$. **Richiami.** $\tfrac{40}{50}=80\%$, $\tfrac{30}{40}=75\%$, $\tfrac6{10}=60\%$.
@@ -209,7 +209,7 @@ Righe vere, colonne dichiarate: gatto $(40,8,2)$, volpe $(5,30,5)$, lupo $(0,4,6
 **La precisione di «lupo».** $\tfrac6{2+5+6}\approx 46\%$: più di metà dei lupi annunciati è altro.
 :::
 
-::: esercizio Una maschera di troppo [medio]
+::: esercizio Non unicità dei pesi [medio]
 Mostra che aggiungere lo stesso vettore a tutte le maschere $w_k$ lascia uguali le probabilità. Quanti coefficienti bastano davvero per $K$ classi e $p$ misure? Che cosa fa il freno, in questo caso?
 >>> soluzione
 **Il conto.** Ogni punteggio cresce della stessa quantità $c=v^{\mathsf T}x$, e $\tfrac{e^{z_k+c}}{\sum e^{z_j+c}}=\tfrac{e^{z_k}}{\sum e^{z_j}}$.
@@ -219,7 +219,7 @@ Mostra che aggiungere lo stesso vettore a tutte le maschere $w_k$ lascia uguali 
 **Il freno** sceglie, fra le infinite soluzioni equivalenti, quella con i coefficienti più piccoli: la somma delle maschere è zero.
 :::
 
-::: esercizio Uno contro tutti [medio]
+::: esercizio Classificatori uno contro tutti [medio]
 Tre logistiche separate rispondono «è un gatto?» $0{,}6$, «è una volpe?» $0{,}5$, «è un lupo?» $0{,}1$. Che cosa non torna se le si legge come una distribuzione? Che risposta dai? Quando tre domande separate sono la scelta giusta?
 >>> soluzione
 **La somma** è $1{,}2$. Ogni modello è stato adattato per conto suo, e nessuno sapeva degli altri.
@@ -229,7 +229,7 @@ Tre logistiche separate rispondono «è un gatto?» $0{,}6$, «è una volpe?» $
 **Separate** vanno bene quando le etichette possono valere insieme, come «c'è un albero» e «c'è una casa» nella stessa foto.
 :::
 
-::: esercizio Il modello che indovina sempre [avanzato]
+::: esercizio Temperatura per un modello sempre corretto [avanzato]
 Sui dati di scelta un modello mette sempre al primo posto la classe vera. Quale temperatura rende minima la sorpresa? E se sbaglia un caso su mille? Che cosa insegna sul modo di tarare?
 >>> soluzione
 **Sempre giusto.** La derivata rispetto a $\beta$ è la media di $\sum_jp_jz_j-z_y$. Se $z_y$ è sempre il massimo, ogni termine è negativo: conviene $\beta\to\infty$, cioè $T\to0$. La sicurezza dichiarata va al $100\%$.
@@ -241,21 +241,21 @@ Sui dati di scelta un modello mette sempre al primo posto la classe vera. Quale 
 
 ## Hai capito? {#domande}
 
-::: domanda Sessanta per cento
+::: domanda Significato della calibrazione
 Un modello ben tarato dichiara il $60\%$ per cento casi diversi. Quanti ne sbaglia, circa?
 ( ) Dipende dal numero delle classi. | La promessa riguarda la risposta dichiarata, comunque siano divise le altre quote.
 (x) Quaranta. | È ciò che la taratura promette: ha ragione sei volte su dieci.
 ( ) Nessuno: il $60\%$ basta per vincere sulle altre classi. | Vincere sulle altre classi decide la risposta, e la risposta può essere sbagliata.
 :::
 
-::: domanda Che cosa sposta la temperatura
+::: domanda Effetti della temperatura su errori e sicurezza
 Un modello ha troppi errori e dichiara sicurezze troppo alte. Con la temperatura che cosa si può correggere?
 ( ) Gli errori. | Per quelli servono altre misure, altri dati o un altro modello.
 (x) Le sicurezze. | L'ordine dei punteggi resta, e con lui le risposte.
 ( ) Entrambi. | Dividere tutti i punteggi per lo stesso numero lascia davanti chi era davanti.
 :::
 
-::: domanda Una classe in più
+::: domanda Aggiunta di una classe residuale
 Aggiungi al modello delle cifre un'undicesima classe, «altro», con esempi di lettere. Davanti a un disegno di un gatto sei al sicuro?
 ( ) Sì, purché la sicurezza sia alta. | Lontano dagli esempi un modello lineare è spesso ancora più sicuro.
 ( ) Sì: tutto ciò che è estraneo finisce in «altro». | «Altro» ha imparato le lettere, e un gatto può cadere ovunque.

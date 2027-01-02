@@ -1,0 +1,321 @@
+unit: teletrasporto-e-codifica-superdensa-3
+titolo: Fedeltà e distillazione ¦ Fidelity and distillation
+sottotitolo: Quanto vale una coppia imperfetta, e come ricavarne una buona da molte mediocri ¦ What an imperfect pair is worth, and how to obtain a good one from many mediocre ones
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Valore di una coppia imperfetta ¦ Value of an imperfect pair
+Le due metà di una coppia hanno viaggiato in venti chilometri di fibra, e sono rimaste qualche millisecondo in una memoria. Una verifica dice che il legame è ancora quello giusto otto volte su dieci. Ada la usa per un [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2). Il risultato è migliore di quello che otterrebbe misurando lo stato e raccontando al telefono la cifra letta?
+@ The two halves of a pair have travelled through twenty kilometres of fibre, and have stayed a few milliseconds in a memory. A check says that the bond is still the right one eight times out of ten. Ada uses it for a [teleportation](unit:teletrasporto-e-codifica-superdensa-2). Is the result better than what she would get by measuring the state and telling over the phone the digit she read?
+:::
+Serve una misura di quanto due stati si somigliano, e una soglia oltre la quale il legame quantistico dà qualcosa che il telefono da solo nega. Una volta trovata la soglia nasce una seconda domanda: con molte coppie mediocri, due persone lontane possono fabbricarne una buona?
+@ We need a measure of how similar two states are, and a threshold beyond which the quantum bond gives something that the phone alone denies. Once the threshold is found a second question arises: with many mediocre pairs, can two distant people make a good one?
+
+# idea
+::: idea Due elenchi copiati male ¦ Two badly copied lists
+Ada e Bruno hanno copiato a mano la stessa lunga lista di zeri e uni, e Bruno sbaglia una cifra su cinque. Nessuno dei due sa quali. Prendono allora le cifre a due a due, e ciascuno dice al telefono soltanto se la somma delle sue due è pari o dispari. Se le risposte sono diverse, c'è uno sbaglio, e buttano entrambe le cifre. Se coincidono, buttano la seconda e tengono la prima.
+@ Ada and Bruno have copied by hand the same long list of zeros and ones, and Bruno gets one digit in five wrong. Neither knows which ones. So they take the digits two by two, and each says over the phone only whether the sum of their two is even or odd. If the answers differ, there is a mistake, and they throw away both digits. If they coincide, they throw away the second and keep the first.
+:::
+Una cifra sbagliata sopravvive soltanto quando era sbagliata anche la sua compagna: $0{,}04$ contro $0{,}64$. Fra quelle rimaste gli errori scendono dal $20\%$ al $6\%$. L'elenco si è accorciato, ed è diventato più affidabile di quanto fosse la mano di chi copiava.
+@ A wrong digit survives only when its companion was wrong too: $0.04$ against $0.64$. Among those left the errors fall from $20\%$ to $6\%$. The list has become shorter, and more reliable than the hand that copied it.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una cifra può sbagliare in un modo solo. Una coppia intrecciata può sbagliare in tre, e confrontare le cifre ne scopre due.
+@ A digit can be wrong in one way only. An entangled pair can be wrong in three, and comparing digits uncovers two of them.
+- Le cifre si potevano leggere e conservare. Di una coppia si può leggere soltanto quella che si sacrifica.
+@ The digits could be read and kept. Of the pairs one can read only the one that is sacrificed.
+
+# esperimento
+Nella sezione della sfera la freccia grigia è lo stato spedito, quella gialla lo stato arrivato. L'ovale verde raccoglie gli arrivi di tutti gli stati possibili. A destra la linea tratteggiata è ciò che si ottiene senza nessuna coppia.
+@ In the section of the sphere the grey arrow is the sent state, the yellow one the state that arrived. The green oval gathers the arrivals of all the possible states. On the right the dashed line is what is obtained without any pair.
+::: previsione Giro di distillazione ¦ Distillation round
+Due coppie hanno fedeltà $0{,}80$, con il difetto ripartito in parti uguali fra i tre legami sbagliati. Ada e Bruno fanno il confronto, le risposte coincidono, e una coppia si salva. Quanto vale ora la sua fedeltà?
+@ Two pairs have fidelity $0.80$, with the defect shared equally among the three wrong bonds. Ada and Bruno make the comparison, the answers coincide, and one pair survives. What is its fidelity now?
+( ) $0{,}94$, come per le cifre degli elenchi.
+@ $0.94$, as for the digits of the lists.
+( ) $0{,}64$: due difetti si sommano.
+@ $0.64$: two defects add up.
+(x) $0{,}84$.
+@ $0.84$.
+( ) $0{,}80$: il telefono non può migliorare una coppia.
+@ $0.80$: the telephone cannot improve a pair.
+>>> esito
+$0{,}84$. Il confronto smaschera le cifre scambiate e tace sui segni, che anzi si propagano dalla coppia sacrificata a quella tenuta. Il guadagno c'è, ed è più lento che per gli elenchi.
+@ $0.84$. The comparison unmasks the swapped digits and is silent on the signs, which even spread from the sacrificed pair to the one kept. The gain is there, and it is slower than for the lists.
+:::
+::: laboratorio trasporto
+{"vista":"fedelta","F":0.8,"stato":60,"giri":0,"scelte":[{"nome":"⟦difetto uniforme¦uniform defect⟧","difetto":"bianco"},{"nome":"⟦soltanto segni¦signs only⟧","difetto":"fase"},{"nome":"⟦soltanto scambi¦swaps only⟧","difetto":"scambio"}]}
+---
+Porta la fedeltà a $0{,}5$: dove finisce la barra della media? Torna a $0{,}75$ e aumenta i giri di distillazione fino a superare $0{,}95$: quante coppie di partenza servono per ognuna? Poi prova i difetti di un tipo solo: quali stati arrivano indenni?
+@ Take the fidelity to $0.5$: where does the bar of the mean end up? Go back to $0.75$ and raise the rounds of distillation until you exceed $0.95$: how many starting pairs are needed for each? Then try the defects of a single kind: which states arrive unharmed?
+:::
+A $F=0{,}5$ la barra tocca il tratteggio. Da $0{,}75$ servono sette giri, e quasi cinquecento coppie per averne una sola.
+@ At $F=0.5$ the bar touches the dashed line. From $0.75$ seven rounds are needed, and almost five hundred pairs to get a single one.
+
+# formalismo
+::: definizione Fedeltà ¦ Fidelity
+La **fedeltà** di uno stato $\rho$ rispetto a uno stato puro $\ket\psi$ è la probabilità di trovarlo in $\ket\psi$ quando lo si misura in una base che lo contiene:
+@ The **fidelity** of a state $\rho$ with respect to a pure state $\ket\psi$ is the probability of finding it in $\ket\psi$ when it is measured in a basis that contains it:
+= $$F=\bra\psi\rho\ket\psi.$$
+Per un qubit con freccia $\vect r$ e uno stato puro con freccia $\vect n$ vale $\tfrac{1+\vect r\cdot\vect n}2$.
+@ For a qubit with arrow $\vect r$ and a pure state with arrow $\vect n$ it is $\tfrac{1+\vect r\cdot\vect n}2$.
+:::
+Per una coppia il modello è $\ket{\Phi^+}$. Ada e Bruno possono inoltre rimescolare il difetto, applicando a ogni coppia due rotazioni gemelle, scelte a sorte e annunciate al telefono: la fedeltà resta, e i tre legami sbagliati diventano ugualmente probabili.
+@ For a pair the reference is $\ket{\Phi^+}$. Ada and Bruno can moreover shuffle the defect, applying to every pair two twin rotations, chosen by lot and announced over the phone: the fidelity stays, and the three wrong bonds become equally probable.
+::: definizione Coppia di Werner ¦ Werner pair
+Una **coppia di Werner** di fedeltà $F$ è la [miscela](unit:matrici-densita-e-canali-1) di $\ket{\Phi^+}$ con peso $F$ e degli altri tre stati di Bell con peso $\tfrac{1-F}3$ ciascuno. Con $F=\tfrac14$ è puro caso. È intrecciata quando $F>\tfrac12$.
+@ A **Werner pair** of fidelity $F$ is the [mixture](unit:matrici-densita-e-canali-1) of $\ket{\Phi^+}$ with weight $F$ and of the other three Bell states with weight $\tfrac{1-F}3$ each. With $F=\tfrac14$ it is pure chance. It is entangled when $F>\tfrac12$.
+:::
+::: legge Fedeltà media del teletrasporto ¦ Mean fidelity of teleportation
+Con una coppia che è una miscela di stati di Bell, di fedeltà $F$, la fedeltà media su tutti gli stati spediti è
+@ With a pair that is a mixture of Bell states, of fidelity $F$, the mean fidelity over all the sent states is
+= $$\overline f=\frac{2F+1}3.$$
+Senza coppie il massimo è $\tfrac23$. La coppia serve se $F>\tfrac12$.
+@ Without pairs the maximum is $\tfrac23$. The pair is useful if $F>\tfrac12$.
+:::
+::: lettura Soglia di utilità di una coppia ¦ Usefulness threshold of a pair
+{{fig:sogliaduet}}
+---
+$$\parte{t}{\overline f=\tfrac{2F+1}3}\;>\;\parte{s}{\tfrac23}\quad\Longleftrightarrow\quad F>\tfrac12$$
+[t] $\overline f$ : la fedeltà media con la coppia, da $\tfrac12$ per un legame casuale a $1$ per uno perfetto
+@ the mean fidelity with the pair, from $\tfrac12$ for a random bond to $1$ for a perfect one
+[s] $\tfrac23$ : misurare, telefonare la cifra e preparare di nuovo lo stato letto
+@ measuring, phoning the digit and preparing again the state that was read
+:::
+Il numero $\tfrac23$ è il termine di confronto di ogni esperimento. Un teletrasporto con fedeltà $0{,}80$ dimostra che fra i due luoghi c'era un legame; uno con fedeltà $0{,}60$ si poteva imitare con una telefonata.
+@ The number $\tfrac23$ is the benchmark of every experiment. A teleportation with fidelity $0.80$ proves that there was a bond between the two places; one with fidelity $0.60$ could be imitated with a phone call.
+**Da molte coppie a poche.** Ora il confronto fra elenchi diventa un circuito. Ada e Bruno hanno due coppie. Ciascuno applica una CNOT fra i propri due qubit, con la prima coppia come controllo, e misura il qubit della seconda.
+@ **From many pairs to few.** Now the comparison between lists becomes a circuit. Ada and Bruno have two pairs. Each applies a CNOT between their own two qubits, with the first pair as control, and measures the qubit of the second.
+::: metodo Distillazione dell'entanglement ¦ Entanglement distillation
+1. Si prendono due coppie di Werner di fedeltà $F>\tfrac12$.
+@ 1. Take two Werner pairs of fidelity $F>\tfrac12$.
+2. Ada applica una CNOT dalla prima alla seconda sul proprio lato, Bruno fa lo stesso sul suo.
+@ 2. Ada applies a CNOT from the first to the second on her side, Bruno does the same on his.
+3. Ciascuno misura il qubit della seconda coppia e telefona la cifra.
+@ 3. Each measures the qubit of the second pair and phones the digit.
+4. Cifre uguali: la prima coppia si tiene, e si rimescola il suo difetto. Cifre diverse: si buttano entrambe.
+@ 4. Equal digits: the first pair is kept, and its defect is shuffled. Different digits: both are thrown away.
+5. Si ripete con le coppie sopravvissute.
+@ 5. Repeat with the surviving pairs.
+:::
+::: legge Guadagno di un giro ¦ Gain of one round
+Posto $g=\tfrac{1-F}3$, le cifre coincidono con probabilità $p$ e la coppia tenuta ha fedeltà $F'$:
+@ With $g=\tfrac{1-F}3$, the digits coincide with probability $p$ and the pair kept has fidelity $F'$:
+= $$p=F^2+2Fg+5g^2,\qquad F'=\frac{F^2+g^2}p.$$
+Per $F$ compresa fra $\tfrac12$ e $1$ si ha sempre $F'>F$.
+@ For $F$ between $\tfrac12$ and $1$ one always has $F'>F$.
+:::
+Ogni giro consuma in media $\tfrac2p$ coppie per ognuna che restituisce. Partendo da $F=0{,}75$:
+@ Every round uses up on average $\tfrac2p$ pairs for each one it returns. Starting from $F=0.75$:
+= | ⟦Giri¦Rounds⟧ | $0$ | $1$ | $2$ | $3$ | $5$ | $7$ | $9$ |
+= |---|---|---|---|---|---|---|---|
+= | $F$ | $⟦0{,}750¦0.750⟧$ | $⟦0{,}788¦0.788⟧$ | $⟦0{,}827¦0.827⟧$ | $⟦0{,}864¦0.864⟧$ | $⟦0{,}923¦0.923⟧$ | $⟦0{,}961¦0.961⟧$ | $⟦0{,}981¦0.981⟧$ |
+= | ⟦Coppie per ognuna¦Pairs for each⟧ | $1$ | $⟦2{,}8¦2.8⟧$ | $⟦7{,}3¦7.3⟧$ | $18$ | $101$ | $482$ | $2107$ |
+Il costo è alto perché il rimescolamento, a ogni giro, trasforma errori di un tipo in errori di tutti i tipi. Le ricette successive lo evitano: alternano il controllo delle cifre a quello dei segni, e superano $0{,}98$ in quattro giri, con quaranta coppie al posto di duemila.
+@ The cost is high because the shuffling, at every round, turns errors of one kind into errors of all kinds. Later recipes avoid it: they alternate the check of the digits with that of the signs, and exceed $0.98$ in four rounds, with forty pairs instead of two thousand.
+::: approfondimento Intreccio legato ¦ Bound entanglement
+La distillazione è del $1996$, di Bennett, Brassard, Popescu, Schumacher, Smolin e Wootters. Due anni dopo la famiglia Horodecki, padre e due figli, trovò stati di sistemi più grandi di due qubit che sono intrecciati eppure sterili: nessuna quantità di copie, porte locali e telefonate ne ricava una sola coppia buona. Fu chiamato entanglement **vincolato**. Il legame c'è, è costato qualcosa produrlo, e resta chiuso dentro. Per due qubit il caso è escluso: se sono intrecciati, si possono distillare.
+@ Distillation dates from $1996$, by Bennett, Brassard, Popescu, Schumacher, Smolin and Wootters. Two years later the Horodecki family, a father and two sons, found states of systems larger than two qubits that are entangled and yet sterile: no quantity of copies, local gates and phone calls extracts a single good pair from them. It was called **bound** entanglement. The bond is there, it cost something to produce, and it stays locked inside. For two qubits the case is excluded: if they are entangled, they can be distilled.
+:::
+
+# dimostrazione
+**La fedeltà media.** Con la coppia in $\ket{\Phi^+}$ arriva $\ket\psi$. Con gli altri stati di Bell arriva $\ket\psi$ con una $Z$, una $X$ o una $XZ$ in più, e la fedeltà è $z^2$, $x^2$ o $y^2$, dove $(x,y,z)$ è il punto di $\ket\psi$ sulla sfera. Su tutta la sfera i tre quadrati hanno la stessa media, e la loro somma è $1$: ciascuno vale $\tfrac13$. Quindi $\overline f=F+(1-F)\tfrac13=\tfrac{2F+1}3$, comunque sia ripartito il difetto. $\square$
+@ **The mean fidelity.** With the pair in $\ket{\Phi^+}$ what arrives is $\ket\psi$. With the other Bell states $\ket\psi$ arrives with one extra $Z$, $X$ or $XZ$, and the fidelity is $z^2$, $x^2$ or $y^2$, where $(x,y,z)$ is the point of $\ket\psi$ on the sphere. Over the whole sphere the three squares have the same mean, and their sum is $1$: each is $\tfrac13$. So $\overline f=F+(1-F)\tfrac13=\tfrac{2F+1}3$, however the defect is shared. $\square$
+**La strada del telefono.** Ada misura nella base $0,1$ e telefona la cifra, Bruno prepara $\ket0$ o $\ket1$. Con $P=\tfrac{1+z}2$ la fedeltà è $P^2+(1-P)^2=\tfrac{1+z^2}2$, in media $\tfrac23$. Nessuna altra misura fa meglio: lo provarono Serge Massar e Sandu Popescu nel $1995$. $\square$
+@ **The telephone route.** Ada measures in the $0,1$ basis and phones the digit, Bruno prepares $\ket0$ or $\ket1$. With $P=\tfrac{1+z}2$ the fidelity is $P^2+(1-P)^2=\tfrac{1+z^2}2$, on average $\tfrac23$. No other measurement does better: Serge Massar and Sandu Popescu proved it in $1995$. $\square$
+**Il giro di distillazione.** Ogni stato di Bell si descrive con due cifre: $s$, che vale $1$ se il segno è sbagliato, e $c$, che vale $1$ se le cifre sono scambiate. Le due CNOT copiano lo scambio della prima coppia sulla seconda, e il segno della seconda sulla prima:
+@ **The distillation round.** Every Bell state is described by two digits: $s$, which is $1$ if the sign is wrong, and $c$, which is $1$ if the digits are swapped. The two CNOTs copy the swap of the first pair onto the second, and the sign of the second onto the first:
+= $$(s_1,c_1),(s_2,c_2)\ \longrightarrow\ (s_1\oplus s_2,\,c_1),\ (s_2,\,c_1\oplus c_2).$$
+Le cifre lette sulla seconda coppia coincidono quando $c_1=c_2$. Se $c_1=c_2=0$ ciascuna coppia pesa $F+g$, se $c_1=c_2=1$ pesa $2g$: quindi $p=(F+g)^2+(2g)^2=F^2+2Fg+5g^2$. La coppia tenuta è giusta se inoltre $s_1=s_2$: due coppie perfette, peso $F^2$, oppure due con il solo segno sbagliato, peso $g^2$. $\square$
+@ The digits read on the second pair coincide when $c_1=c_2$. If $c_1=c_2=0$ each pair weighs $F+g$, if $c_1=c_2=1$ it weighs $2g$: so $p=(F+g)^2+(2g)^2=F^2+2Fg+5g^2$. The pair kept is right if moreover $s_1=s_2$: two perfect pairs, weight $F^2$, or two with only the sign wrong, weight $g^2$. $\square$
+
+# esempi
+::: esempio Teletrasporto con fedeltà della coppia 0,8 ¦ Teleportation with pair fidelity 0.8
+Rispondi alla domanda iniziale.
+@ Answer the initial question.
+**La media.** $\tfrac{2\cdot0{,}8+1}3=0{,}867$.
+@ **The mean.** $\tfrac{2\cdot0.8+1}3=0.867$.
+**Il confronto.** Il telefono da solo arriva a $0{,}667$: la coppia serve. Su cento stati verificati, uno per uno, la differenza è di venti riconosciuti in più.
+@ **The comparison.** The phone alone reaches $0.667$: the pair is useful. Over a hundred states checked one by one, the difference is twenty more recognised.
+:::
+::: esempio Lettura di un esperimento ¦ Reading an experiment
+Un gruppo annuncia stati teletrasportati verso un satellite con fedeltà media $0{,}80$. Quale fedeltà avevano le coppie?
+@ A group announces states teleported to a satellite with mean fidelity $0.80$. Which fidelity did the pairs have?
+**Il calcolo.** $F=\tfrac{3\overline f-1}2=\tfrac{2{,}4-1}2=0{,}70$.
+@ **The computation.** $F=\tfrac{3\overline f-1}2=\tfrac{2.4-1}2=0.70$.
+**La lettura.** Sopra $\tfrac12$, quindi legate. Questa stima attribuisce tutto il difetto alle coppie: una parte viene dalla misura di Ada e dalla sorgente, e le coppie erano migliori.
+@ **The reading.** Above $\tfrac12$, hence bonded. This estimate blames the pairs for the whole defect: part of it comes from Ada's measurement and from the source, and the pairs were better.
+:::
+::: esempio Calcolo di un giro di distillazione ¦ Computation of a distillation round
+Da $F=0{,}75$, calcola $p$ e $F'$. Quante coppie restano su mille?
+@ From $F=0.75$, compute $p$ and $F'$. How many pairs are left out of a thousand?
+**I pesi.** $g=\tfrac{0{,}25}3=0{,}0833$.
+@ **The weights.** $g=\tfrac{0.25}3=0.0833$.
+**Il giro.** $p=0{,}5625+0{,}1250+0{,}0347=0{,}7222$ e $F'=\tfrac{0{,}5625+0{,}0069}{0{,}7222}=0{,}7885$.
+@ **The round.** $p=0.5625+0.1250+0.0347=0.7222$ and $F'=\tfrac{0.5625+0.0069}{0.7222}=0.7885$.
+**Le coppie.** Mille coppie sono cinquecento confronti: ne restano in media $361$.
+@ **The pairs.** A thousand pairs are five hundred comparisons: on average $361$ are left.
+:::
+```python Mezzo milione di coppie, giro dopo giro ¦ Half a million pairs, round after round
+import random
+
+def ⟦mescola¦shuffle⟧(s, c, rng):
+    """⟦Il difetto, se c'è, diventa uno dei tre a sorte.¦The defect, if any, becomes one of the three by lot.⟧"""
+    return (0, 0) if (s, c) == (0, 0) else rng.choice([(1, 0), (0, 1), (1, 1)])
+
+def ⟦giro¦round_⟧(⟦coppie¦pairs⟧, rng):
+    ⟦tenute¦kept⟧ = []
+    for (s1, c1), (s2, c2) in zip(⟦coppie¦pairs⟧[::2], ⟦coppie¦pairs⟧[1::2]):
+        if c1 == c2:                                   # ⟦le due cifre lette coincidono¦the two digits read coincide⟧
+            ⟦tenute¦kept⟧.append(⟦mescola¦shuffle⟧(s1 ^ s2, c1, rng))
+    return ⟦tenute¦kept⟧
+
+rng = random.Random(1)
+F = ⟦formula¦formula⟧ = 0.75
+⟦coppie¦pairs⟧ = [(0, 0) if rng.random() < F else rng.choice([(1, 0), (0, 1), (1, 1)]) for _ in range(500_000)]
+print("⟦giro   coppie   contata   formula¦round  pairs    counted   formula⟧")
+for k in range(6):
+    ⟦contata¦counted⟧ = ⟦coppie¦pairs⟧.count((0, 0)) / len(⟦coppie¦pairs⟧)
+    print(f"{k:4} {len(⟦coppie¦pairs⟧):8}   {⟦contata¦counted⟧:.4f}    {⟦formula¦formula⟧:.4f}")
+    g = (1 - ⟦formula¦formula⟧) / 3
+    ⟦formula¦formula⟧ = (⟦formula¦formula⟧**2 + g * g) / (⟦formula¦formula⟧**2 + 2 * ⟦formula¦formula⟧ * g + 5 * g * g)
+    ⟦coppie¦pairs⟧ = ⟦giro¦round_⟧(⟦coppie¦pairs⟧, rng)
+>>> uscita
+⟦giro   coppie   contata   formula¦round  pairs    counted   formula⟧
+   0   500000   0.7510    0.7500
+   1   180984   0.7891    0.7885
+   2    68819   0.8266    0.8270
+   3    27302   0.8645    0.8635
+   4    11434   0.8953    0.8959
+   5     4979   0.9225    0.9231
+```
+Ogni riga ha circa un terzo delle coppie della precedente. La fedeltà sale piano, poi più in fretta quando gli errori diventano rari.
+@ Every row has about a third of the pairs of the previous one. The fidelity rises slowly, then faster when the errors become rare.
+
+# errori
+::: errore Fedeltà del 50% creduta mediocre ¦ Fidelity of 50% thought mediocre
+Una coppia di Werner con $F=\tfrac12$ sembra buona a metà, e vale zero: due persone con un telefono la fabbricano da sole, preparando ciascuna il proprio qubit secondo cifre concordate. Il legame comincia oltre quel valore.
+@ A Werner pair with $F=\tfrac12$ seems half good, and is worth nothing: two people with a telephone make it on their own, each preparing their own qubit according to agreed digits. The bond begins beyond that value.
+:::
+::: errore Distillazione da coppie non intrecciate ¦ Distillation from unentangled pairs
+Porte locali e telefonate trasformano legami esistenti, e sono incapaci di crearne. Partendo da $F\le\tfrac12$ nessuna ricetta porta una coppia di Werner oltre $\tfrac12$.
+@ Local gates and phone calls transform existing bonds, and create none. Starting from $F\le\tfrac12$ no recipe takes a Werner pair beyond $\tfrac12$.
+:::
+::: errore Verifica su uno stato solo ¦ Check on a single state
+Una linea che sbaglia soltanto i segni trasmette $\ket0$ e $\ket1$ senza difetti. Chi la controlla con quei due stati la dichiara perfetta. Servono stati in direzioni diverse della sfera, almeno uno per asse.
+@ A line that errs only on signs transmits $\ket0$ and $\ket1$ without defects. Whoever checks it with those two states declares it perfect. States in different directions of the sphere are needed, at least one per axis.
+:::
+
+# esercizi
+::: esercizio Fedeltà media di tre coppie ¦ Mean fidelity of three pairs [base]
+Calcola $\overline f$ per coppie con $F=0{,}95$, $0{,}60$ e $0{,}45$. Quali conviene usare?
+@ Compute $\overline f$ for pairs with $F=0.95$, $0.60$ and $0.45$. Which are worth using?
+>>> soluzione
+**I valori.** $0{,}967$, $0{,}733$ e $0{,}633$.
+@ **The values.** $0.967$, $0.733$ and $0.633$.
+---
+**La scelta.** Le prime due superano $\tfrac23$. Con la terza è meglio misurare e telefonare.
+@ **The choice.** The first two exceed $\tfrac23$. With the third it is better to measure and phone.
+:::
+::: esercizio Requisito sulla coppia ¦ Requirement on the pair [base]
+Un'applicazione richiede teletrasporti con fedeltà media almeno $0{,}99$. Quale fedeltà devono avere le coppie?
+@ An application requires teleportations with mean fidelity at least $0.99$. Which fidelity must the pairs have?
+>>> soluzione
+**Il calcolo.** $F\ge\tfrac{3\cdot0{,}99-1}2=0{,}985$.
+@ **The computation.** $F\ge\tfrac{3\cdot0.99-1}2=0.985$.
+---
+**La lettura.** L'errore ammesso sulla coppia è una volta e mezza quello sul risultato: un terzo degli errori colpisce stati che non se ne accorgono.
+@ **The reading.** The error allowed on the pair is one and a half times that on the result: a third of the errors hits states that do not notice.
+:::
+::: esercizio Distillazione di coppie già buone ¦ Distillation of already good pairs [medio]
+Da $F=0{,}90$, calcola $p$ e $F'$ dopo un giro. Di quale fattore si riduce l'errore $1-F$? Quante coppie restano su mille?
+@ From $F=0.90$, compute $p$ and $F'$ after one round. By what factor does the error $1-F$ shrink? How many pairs are left out of a thousand?
+>>> soluzione
+**Il giro.** $g=0{,}0333$, $p=0{,}81+0{,}06+0{,}0056=0{,}8756$, $F'=\tfrac{0{,}8111}{0{,}8756}=0{,}9264$.
+@ **The round.** $g=0.0333$, $p=0.81+0.06+0.0056=0.8756$, $F'=\tfrac{0.8111}{0.8756}=0.9264$.
+---
+**L'errore.** Da $0{,}100$ a $0{,}0736$: quasi i tre quarti. Per errori piccoli il fattore tende a $\tfrac23$, perché il confronto scopre due tipi di difetto su tre e raddoppia il terzo.
+@ **The error.** From $0.100$ to $0.0736$: almost three quarters. For small errors the factor tends to $\tfrac23$, because the comparison uncovers two kinds of defect out of three and doubles the third.
+---
+**Le coppie.** $500\cdot0{,}8756\approx438$.
+@ **The pairs.** $500\cdot0.8756\approx438$.
+:::
+::: esercizio Difetto di un tipo solo ¦ Defect of a single kind [medio]
+Le coppie sono $\ket{\Phi^+}$ con probabilità $0{,}8$ e $\ket{\Phi^-}$ con probabilità $0{,}2$. Che cosa succede in un giro di distillazione senza rimescolare? E se prima Ada e Bruno applicano una $H$ ciascuno a ogni qubit?
+@ The pairs are $\ket{\Phi^+}$ with probability $0.8$ and $\ket{\Phi^-}$ with probability $0.2$. What happens in one distillation round without shuffling? And if Ada and Bruno first apply an $H$ each to every qubit?
+>>> soluzione
+**Senza $H$.** Nessuno scambio di cifre: le risposte coincidono sempre. I segni si sommano, e la coppia tenuta è giusta con probabilità $0{,}64+0{,}04=0{,}68$: peggio di prima.
+@ **Without $H$.** No swapped digits: the answers always coincide. The signs add up, and the pair kept is right with probability $0.64+0.04=0.68$: worse than before.
+---
+**Con $H$.** $H\otimes H$ lascia $\ket{\Phi^+}$ com'è e porta $\ket{\Phi^-}$ in $\ket{\Psi^+}$: i segni sbagliati diventano scambi, che il confronto vede. Restano $\tfrac{0{,}64}{0{,}64+0{,}04}=0{,}941$.
+@ **With $H$.** $H\otimes H$ leaves $\ket{\Phi^+}$ as it is and takes $\ket{\Phi^-}$ to $\ket{\Psi^+}$: wrong signs become swaps, which the comparison sees. What is left is $\tfrac{0.64}{0.64+0.04}=0.941$.
+---
+**La lettura.** È il caso degli elenchi copiati male. Conoscere il tipo di errore vale più di un giro in più.
+@ **The reading.** It is the case of the badly copied lists. Knowing the kind of error is worth more than an extra round.
+:::
+::: esercizio Punti fermi della distillazione ¦ Fixed points of distillation [avanzato]
+Mostra che $F'-F$ ha lo stesso segno di $(1-F)(2F-1)(4F-1)$. Che cosa succede a una coppia con $F=0{,}4$, giro dopo giro?
+@ Show that $F'-F$ has the same sign as $(1-F)(2F-1)(4F-1)$. What happens to a pair with $F=0.4$, round after round?
+>>> soluzione
+**Il conto.** $p(F'-F)=F^2+g^2-F(F^2+2Fg+5g^2)$. Moltiplicando per $9$ e ponendo $3g=1-F$ si ottiene $9F^2+(1-F)^2-9F^3-6F^2(1-F)-5F(1-F)^2$.
+@ **The computation.** $p(F'-F)=F^2+g^2-F(F^2+2Fg+5g^2)$. Multiplying by $9$ and setting $3g=1-F$ gives $9F^2+(1-F)^2-9F^3-6F^2(1-F)-5F(1-F)^2$.
+---
+**La scomposizione.** Sviluppando: $1-7F+14F^2-8F^3=(1-F)(2F-1)(4F-1)$. I tre punti fermi sono $\tfrac14$, $\tfrac12$ e $1$.
+@ **The factorisation.** Expanding: $1-7F+14F^2-8F^3=(1-F)(2F-1)(4F-1)$. The three fixed points are $\tfrac14$, $\tfrac12$ and $1$.
+---
+**Il caso $0{,}4$.** Fra $\tfrac14$ e $\tfrac12$ il segno è negativo: la fedeltà scende, e si ferma a $\tfrac14$, il puro caso. Insistere con materiale scadente lo peggiora. $\square$
+@ **The case $0.4$.** Between $\tfrac14$ and $\tfrac12$ the sign is negative: the fidelity falls, and stops at $\tfrac14$, pure chance. Insisting with poor material makes it worse. $\square$
+:::
+
+# domande
+::: domanda Significato della soglia due terzi ¦ Meaning of the two-thirds threshold
+Un esperimento trasferisce stati con fedeltà media $0{,}64$. Che cosa dimostra?
+@ An experiment transfers states with mean fidelity $0.64$. What does it prove?
+(x) Nulla che una telefonata non potesse ottenere. | Misurare e preparare di nuovo arriva a $0{,}667$.
+@ Nothing that a phone call could not achieve. | Measuring and preparing again reaches $0.667$.
+( ) Che la coppia era intrecciata, perché $0{,}64>0{,}5$. | Il confronto giusto è con $\tfrac23$.
+@ That the pair was entangled, because $0.64>0.5$. | The right comparison is with $\tfrac23$.
+( ) Che la misura di Ada era difettosa. | Potrebbe dipendere da molte altre parti.
+@ That Ada's measurement was faulty. | It could depend on many other parts.
+:::
+::: domanda Prezzo della distillazione ¦ Price of distillation
+Perché la coppia sacrificata a ogni giro è indispensabile?
+@ Why is the pair sacrificed at each round indispensable?
+( ) Cede alla prima la propria parte di legame. | I legami restano separati, e si scopre soltanto dove mancano.
+@ It gives its own share of the bond to the first. | The bonds stay separate, and one only discovers where they are missing.
+( ) Serve a teletrasportare la prima. | Nessuno stato viene trasferito.
+@ It is used to teleport the first. | No state is transferred.
+(x) Raccoglie lo scambio della prima coppia, e si può leggere senza rovinare quella che si tiene. | La prima coppia non si può misurare direttamente senza scioglierla.
+@ It collects the swap of the first pair, and can be read without ruining the one that is kept. | The first pair cannot be measured directly without dissolving it.
+:::
+::: domanda Coppie di fedeltà 0,45 ¦ Pairs of fidelity 0.45
+Ada e Bruno hanno un milione di coppie di Werner con $F=0{,}45$. Quante coppie buone possono ricavarne?
+@ Ada and Bruno have a million Werner pairs with $F=0.45$. How many good pairs can they obtain?
+( ) Circa $450\,000$. | La fedeltà non conta le coppie perfette nascoste fra le altre.
+@ About $450\,000$. | The fidelity does not count perfect pairs hidden among the others.
+(x) Nessuna. | Sotto $\tfrac12$ manca il legame, e porte locali e telefonate non lo creano.
+@ None. | Below $\tfrac12$ the bond is missing, and local gates and phone calls do not create it.
+( ) Poche, dopo molti giri. | Ogni giro le peggiora.
+@ A few, after many rounds. | Every round makes them worse.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La fedeltà è la probabilità di ritrovare lo stato voluto, $\bra\psi\rho\ket\psi$.
+@ The fidelity is the probability of finding the desired state again, $\bra\psi\rho\ket\psi$.
+- Con una coppia di fedeltà $F$ il teletrasporto ha in media $\tfrac{2F+1}3$; senza coppia il massimo è $\tfrac23$.
+@ With a pair of fidelity $F$ teleportation has on average $\tfrac{2F+1}3$; without a pair the maximum is $\tfrac23$.
+- Una coppia di Werner serve, ed è intrecciata, quando $F>\tfrac12$.
+@ A Werner pair is useful, and is entangled, when $F>\tfrac12$.
+- La distillazione sacrifica una coppia per controllarne un'altra: meno coppie, migliori.
+@ Distillation sacrifices one pair to check another: fewer pairs, better ones.
+- Il confronto vede gli scambi e ignora i segni; alternare i due controlli risparmia molte coppie.
+@ The comparison sees the swaps and ignores the signs; alternating the two checks saves many pairs.
+:::
+**Prima di questa lezione**: [Teletrasporto di uno stato](unit:teletrasporto-e-codifica-superdensa-2); [Stati misti e matrice densità](unit:matrici-densita-e-canali-1).
+@ **Before this lesson**: [Teleportation of a state](unit:teletrasporto-e-codifica-superdensa-2); [Mixed states and the density matrix](unit:matrici-densita-e-canali-1).
+**Dopo questa lezione**: [Scambio di entanglement e ripetitori](unit:teletrasporto-e-codifica-superdensa-4).
+@ **After this lesson**: [Entanglement swapping and repeaters](unit:teletrasporto-e-codifica-superdensa-4).
+**Per approfondire**: C. H. Bennett e altri, «Purification of noisy entanglement and faithful teleportation via noisy channels», *Physical Review Letters*, 1996; D. Deutsch e altri, «Quantum privacy amplification and the security of quantum cryptography over noisy channels», *Physical Review Letters*, 1996; M. Horodecki, P. Horodecki, R. Horodecki, «Mixed-state entanglement and distillation: is there a bound entanglement in nature?», *Physical Review Letters*, 1998.
+@ **Further reading**: C. H. Bennett and others, “Purification of noisy entanglement and faithful teleportation via noisy channels”, *Physical Review Letters*, 1996; D. Deutsch and others, “Quantum privacy amplification and the security of quantum cryptography over noisy channels”, *Physical Review Letters*, 1996; M. Horodecki, P. Horodecki, R. Horodecki, “Mixed-state entanglement and distillation: is there a bound entanglement in nature?”, *Physical Review Letters*, 1998.

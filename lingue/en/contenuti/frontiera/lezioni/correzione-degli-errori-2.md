@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A remedy that makes things worse
+::: problema Increase of phase errors
 The code with three qubits repairs flips. A sign reversal, $Z$, on any one of the three takes $\alpha\ket{000}+\beta\ket{111}$ to $\alpha\ket{000}-\beta\ket{111}$, and no question notices. The exposed qubits are three, and the damage is three times more likely. And then there are rotations by any angle, losses of energy, lost qubits. Is a code needed for each?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory a type of error is chosen and the qubits are touched. The lights inside the blocks compare the digits of neighbours, the two on the right compare the signs of two blocks.
 
-::: previsione The culprit who cannot be found
+::: previsione Degeneracy of phase errors
 A $Z$ hits qubit $7$. Can the questions tell which of the three qubits of the first block was hit?
 ( ) Yes, with the lights inside the block.
 ( ) Yes, with the two lights on the right.
@@ -98,7 +98,7 @@ A code with five qubits exists, and fills the space exactly. Shor's nine are mor
 3. A $Y$ lights both types of questions, and is repaired by itself with the two steps.
 :::
 
-::: approfondimento A four-page article
+::: approfondimento Origin of quantum codes
 In $1995$ Shor's algorithm was a year old, and many considered it an elegant exercise: noise would destroy any computation before the end. Rolf Landauer suggested that articles on the subject carry a warning: the apparatus had little hope of working. Shor himself answered with the scheme of nine qubits. The next year Andrew Steane found one with seven, and two other groups the one with five. In less than a year a physics thought fragile had become, at least on paper, repairable.
 :::
 
@@ -114,7 +114,7 @@ In $1995$ Shor's algorithm was a year old, and many considered it an elegant exe
 
 ## Worked examples {#esempi}
 
-::: esempio A Y on qubit four
+::: esempio Syndrome and correction of $Y_4$
 Write the eight answers and the remedy for $Y_4$.
 
 **The $X$ part.** Qubit $4$ is in the middle of the second block: answers $00\ 11\ 00$.
@@ -124,7 +124,7 @@ Write the eight answers and the remedy for $Y_4$.
 **The remedy.** $X_4$, and $Z$ on a qubit of the second block, for example $Z_5$. The error $Y_4$ and the remedy together make $Z_4Z_5$, which on $\tfrac{\ket{000}\pm\ket{111}}{\sqrt2}$ has no effect.
 :::
 
-::: esempio A stolen qubit
+::: esempio Loss of a qubit
 Someone removes qubit $4$ and puts any other in its place, without saying so. Is the data saved?
 
 **The noise.** Replacing a qubit with a random one is equivalent to applying $I$, $X$, $Y$ or $Z$ with probability $\tfrac14$ each.
@@ -134,7 +134,7 @@ Someone removes qubit $4$ and puts any other in its place, without saying so. Is
 **The reading.** If a whole qubit can be lost, no qubit by itself contains information about the data: its [density matrix](unit:matrici-densita-e-canali-2) is $\tfrac12I$ for every $\alpha$ and $\beta$.
 :::
 
-::: esempio How much it pays
+::: esempio Advantage of the nine-qubit code
 Each qubit suffers an error with probability $p$, which is $X$, $Y$ or $Z$ equally often. The possible pairs of errors are $36\cdot9=324$, and $144$ deceive the code. What is the final error for $p=1\%$?
 
 **The count.** A given pair of errors has probability $\bigl(\tfrac p3\bigr)^2$: in all $144\cdot\tfrac{p^2}9=16p^2$.
@@ -195,21 +195,21 @@ A flip and a sign together, on different qubits, are always repaired: the two ty
 
 ## Common mistakes {#errori}
 
-::: errore Expecting to know the error
+::: errore Unique identification of the error
 The code gives back the right data. The name of the fault, at times, stays unknown. Different errors with the same effect share the syndrome and the remedy. Such a code is called *degenerate*, and it is an advantage.
 :::
 
-::: errore Thinking that nine qubits withstand nine errors
+::: errore Number of correctable errors
 The code repairs **one** arbitrary error. Some pairs are repaired by luck, others are not. To withstand two arbitrary errors a larger code is needed.
 :::
 
-::: errore Correcting only once
+::: errore Correction performed only once
 The correction repairs the errors that have happened up to that moment, and a second later others arrive. The questions are repeated continuously, for the whole computation, and must be asked before the errors become two.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading the lights [base]
+::: esercizio Interpretation of a complete syndrome [base]
 The answers are $00\ 00\ 01$ inside the blocks and $00$ between the blocks. What remedy do you apply?
 >>> soluzione
 **The block.** The third, with qubits $2,1,0$: $2$ and $1$ equal, $1$ and $0$ different.
@@ -217,7 +217,7 @@ The answers are $00\ 00\ 01$ inside the blocks and $00$ between the blocks. What
 **The remedy.** $X_0$. No sign to correct.
 :::
 
-::: esercizio A sign in the third block [base]
+::: esercizio Phase error in the third block [base]
 $Z_2$ takes place. Which lights go on? What remedy?
 >>> soluzione
 **The lights.** None inside the blocks. Between the blocks: first and second equal, second and third different, that is $01$.
@@ -225,7 +225,7 @@ $Z_2$ takes place. Which lights go on? What remedy?
 **The remedy.** A $Z$ on $2$, on $1$ or on $0$: the effect is the same.
 :::
 
-::: esercizio The count of dimensions [medio]
+::: esercizio Computation of the quantum Hamming bound [medio]
 Check the inequality $2(1+3n)\le2^n$ for $n=3,4,5,7$. How many syndromes are left unused with seven qubits?
 >>> soluzione
 **The cases.** $n=3$: $20>8$. $n=4$: $26>16$. $n=5$: $32=32$. $n=7$: $44<128$.
@@ -233,7 +233,7 @@ Check the inequality $2(1+3n)\le2^n$ for $n=3,4,5,7$. How many syndromes are lef
 **The syndromes.** With seven qubits and one datum there are $\tfrac{128}2=64$ syndromes, and single errors use $22$. The other $42$ correspond to pairs, a flip and a sign, which are repaired all the same.
 :::
 
-::: esercizio An arbitrary rotation [medio]
+::: esercizio Correction of an unwanted $S$ gate [medio]
 Qubit $3$ undergoes $S=\begin{pmatrix}1&0\\0&i\end{pmatrix}$. Write it as $aI+dZ$. With what probability do the questions signal an error?
 >>> soluzione
 **The coefficients.** $a+d=1$ and $a-d=i$: $a=\tfrac{1+i}2$, $d=\tfrac{1-i}2$.
@@ -241,7 +241,7 @@ Qubit $3$ undergoes $S=\begin{pmatrix}1&0\\0&i\end{pmatrix}$. Write it as $aI+dZ
 **The probability.** $|d|^2=\tfrac12$. Half the time the measurement cancels $S$, half it completes it to $Z$, which is repaired. A phase shift of a quarter of a turn has disappeared in every case.
 :::
 
-::: esercizio Commanding the protected data [avanzato]
+::: esercizio Logical operators of the code [avanzato]
 Prove that $\bar Z=X_8X_7X_6$ and $\bar X=Z_8Z_5Z_2$ act on the logical qubit as $Z$ and $X$, commute with all the questions and anticommute with each other.
 >>> soluzione
 **The action.** $X_8X_7X_6$ is $+1$ on $\ket{0_L}$ and $-1$ on $\ket{1_L}$: it is $Z$. $Z_8Z_5Z_2$ reverses the sign of all three blocks, and swaps $\ket{0_L}$ with $\ket{1_L}$: it is $X$.
@@ -253,21 +253,21 @@ Prove that $\bar Z=X_8X_7X_6$ and $\bar X=Z_8Z_5Z_2$ act on the logical qubit as
 
 ## Did you get it? {#domande}
 
-::: domanda How many types of error
+::: domanda Discretisation of continuous errors
 A qubit can be turned by any angle, lose energy, disappear. How many types of error must a code be able to repair?
 ( ) Three, one for each axis, with three separate codes. | Once $X$ and $Z$ are repaired, $Y$ is repaired by itself.
 (x) Two, flip and sign. | $Y$ is their product, and all the rest a combination.
 ( ) Infinitely many, one for each angle. | Every error is a combination of four, and the measurement chooses one.
 :::
 
-::: domanda Two signs in the same block
+::: domanda Pair of phase errors in the same block
 $Z_8$ and $Z_7$ take place. What does the code do?
 ( ) It signals an error and repairs it badly. | No light goes on: the two signs cancel.
 (x) It sees nothing, and the data is intact. | $Z_8Z_7$ is precisely one of the questions: the protected state does not feel it.
 ( ) It sees nothing, and the data is spoiled. | The data is intact, because the sign of the block is back to what it was.
 :::
 
-::: domanda The price of protection
+::: domanda Break-even threshold
 The code with nine qubits has a final error of about $16p^2$. When does it make things worse?
 ( ) When $p$ is very small, because protection is useless. | Precisely there the gain is greatest.
 ( ) Never: more qubits means more protection. | The extra qubits are also extra targets.

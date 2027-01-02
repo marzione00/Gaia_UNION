@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four bytes without a label
+::: problema Interpretation of a bit sequence
 From an old disk thirty-two digits are recovered, `01000111 01000001 01001001 01000001`. Nobody remembers what they were. One program says they are the number $1\,195\,460\,929$. Another that they are a shade of grey. A third reads the word "GAIA". Who is right?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many switches for a thousand things
+::: previsione Number of bits for a thousand cases
 With $8$ switches $256$ different combinations can be formed. How many are needed to give a different combination to each of $1000$ objects?
 ( ) $32$, four times as many.
 ( ) $1000$, one per object.
@@ -79,7 +79,7 @@ To go from base ten to base two divide by two repeatedly and keep the remainders
 | gigabyte, GB | $10^9$ | $1\,\text{GiB}=2^{30}\approx1.07\cdot10^9$ |
 | terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1.10\cdot10^{12}$ |
 
-::: approfondimento Counting while changing one box at a time
+::: approfondimento Gray code
 Going from $7$ to $8$ four bits change, $0111$ and $1000$. If a sensor reads the boxes an instant too early it may find some already changed and others not yet, and believe it is at $15$ or at $0$. Frank Gray, at Bell Laboratories, patented another order in which two neighbouring rows differ in **a single** box: $000$, $001$, $011$, $010$, $110$, $111$, $101$, $100$. It is obtained from $n$ with a single operation, the exclusive "or" between $n$ and $n$ moved one place to the right. The disks that measure the angle of a motor shaft carry this code engraved in sectors, and a reading taken on the border is wrong by at most one step.
 :::
 
@@ -95,7 +95,7 @@ Going from $7$ to $8$ four bits change, $0111$ and $1000$. If a sensor reads the
 
 ## Worked examples {#esempi}
 
-::: esempio The year 2026 in three ways of writing
+::: esempio Conversion to base two and sixteen
 Write $2026$ in base two and in base sixteen.
 
 **The weights that fit.** $2026=1024+1002$, then $1002=512+490$, $490=256+234$, $234=128+106$, $106=64+42$, $42=32+8+2$.
@@ -105,7 +105,7 @@ Write $2026$ in base two and in base sixteen.
 **In base sixteen.** Gather in fours starting from the right: $0111\;1110\;1010$, that is `0x7EA`. The check: $7\cdot256+14\cdot16+10=1792+224+10=2026$.
 :::
 
-::: esempio The shrinking disk
+::: esempio Decimal prefixes and binary prefixes
 A disk is sold as $1$ TB. Connected to the computer, it shows $931$ GB. Where have the others gone?
 
 **Two units with the same name.** The manufacturer counts $10^{12}$ bytes. Some operating systems divide by $2^{30}$ and write "GB", where GiB should be written.
@@ -143,21 +143,21 @@ The last lines hold a surprise. A sixteen-bit counter sometimes makes sixteen bo
 
 ## Common mistakes {#errori}
 
-::: errore Asking the bits what they are
+::: errore Meaning attributed to the bits alone
 The row $01000001$ is $65$, is the letter "A", is a dark grey. Looking at it alone the question "what does it mean?" has no answer. The type of a variable, the extension of a file, the first bytes of an image serve to pass on the convention together with the data.
 :::
 
-::: errore Confusing the number with its writing
+::: errore Number confused with its notation
 $10$ in base two is worth two, in base ten it is worth ten, in base sixteen it is worth sixteen. The number is one and the writings are many: $182$, $10110110_2$ and $\text{B6}_{16}$ are the same quantity of pebbles. A number in base two is even or odd, prime or composite, exactly as before.
 :::
 
-::: errore Mixing up bits and bytes
+::: errore Exchange of bits and bytes
 Transmission lines are measured in bits per second, files in bytes. A connection of $100$ Mbit/s carries at most $12.5$ MB per second, eight times less than the number suggests. The small letter "b" stands for bits, the capital "B" for bytes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio There and back [base]
+::: esercizio Conversions between three bases [base]
 Write $01011001$ in base ten and in base sixteen. Then write $200$ in base two and in base sixteen.
 >>> soluzione
 **The first row.** $64+16+8+1=89$. In groups, $0101$ and $1001$: `0x59`.
@@ -165,7 +165,7 @@ Write $01011001$ in base ten and in base sixteen. Then write $200$ in base two a
 **The second number.** $200=128+64+8$, hence $11001000$, `0xC8`.
 :::
 
-::: esercizio How many bits are enough [base]
+::: esercizio Minimum number of bits [base]
 How many bits are needed to tell apart the $21$ letters of the Italian alphabet? And the $366$ days of a leap year? And the $8$ billion inhabitants of the Earth?
 >>> soluzione
 **The letters.** $2^4=16<21\le32=2^5$: five bits.
@@ -175,7 +175,7 @@ How many bits are needed to tell apart the $21$ letters of the Italian alphabet?
 **The inhabitants.** $2^{32}\approx4.29$ billion is too few, $2^{33}\approx8.59$ billion is enough: thirty-three bits.
 :::
 
-::: esercizio Permissions in three digits [medio]
+::: esercizio File permissions in octal notation [medio]
 In Unix systems every file carries nine bits: read, write, execute, for the owner, for the group and for everybody else. The three groups of three bits are written with one digit each, from $0$ to $7$. What does permission $754$ allow? Which number lets everyone read and only the owner write?
 >>> soluzione
 **The digits.** $7=111$, $5=101$, $4=100$.
@@ -185,7 +185,7 @@ In Unix systems every file carries nine bits: read, write, execute, for the owne
 **The second.** Owner $110=6$, group $100=4$, others $100=4$: $644$.
 :::
 
-::: esercizio Five weights for thirty-one kilos [medio]
+::: esercizio Weighing with base-two weights [medio]
 A two-pan balance has five weights, all to be placed on the same pan. Which should be chosen to weigh every whole number of kilos from $1$ up to the largest possible? Why would four weights not be enough to reach $31$?
 >>> soluzione
 **The choice.** $1,2,4,8,16$: every weight is put on or left out, like a bit on or off. We reach $31$, and every value has its row.
@@ -193,7 +193,7 @@ A two-pan balance has five weights, all to be placed on the same pan. Which shou
 **With four.** The ways of choosing are $2^4=16$, including the empty one: at most $15$ values different from zero, whatever the weights.
 :::
 
-::: esercizio The cost of a counter [avanzato]
+::: esercizio Amortised cost of a counter [avanzato]
 An $n$-bit counter starts from zero and moves on up to $2^n-1$. Prove that the box changes are $2^{n+1}-n-2$ in all, and deduce that the average per step is less than $2$.
 >>> soluzione
 **One box at a time.** Box $i$ changes when a multiple of $2^i$ is reached. Between $1$ and $2^n-1$ the multiples of $2^i$ are $2^{n-i}-1$.
@@ -205,21 +205,21 @@ An $n$-bit counter starts from zero and moves on up to $2^n-1$. Prove that the b
 
 ## Did you get it? {#domande}
 
-::: domanda One more box
+::: domanda Effect of an additional bit
 One bit is added to a row of bits. What happens to the number of values it can take?
 (x) It doubles. | Every previous row appears in two versions, with the new bit off or on.
 ( ) It increases by one. | It is the number of boxes that increases by one.
 ( ) It increases by two. | It would be true only starting from one bit, where $2$ becomes $4$.
 :::
 
-::: domanda Reading hexadecimal
+::: domanda Alignment read from the last digit
 A memory address ends with the hexadecimal digit $0$. What is known about the number?
 ( ) It is even, and nothing else. | Being even requires only that the last of the four bits be zero.
 ( ) It is a multiple of $10$. | Ten is the base of the other way of writing.
 (x) It is a multiple of $16$. | The last four bits are off, and all the other weights are multiples of $16$.
 :::
 
-::: domanda Two programs, two answers
+::: domanda Different reading conventions
 Two programs read the same bytes and show different results, neither reporting an error. What can be concluded?
 ( ) One of the two has damaged the disk. | Reading leaves the bytes as they are.
 ( ) The bytes contain two overlapping pieces of information. | They contain a single row, which is given two meanings.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un'operazione da fare due volte ¦ An operation to do twice
+::: problema Radice quadrata della negazione ¦ Square root of negation
 Cerca un'operazione su un solo bit che, eseguita una volta, faccia qualcosa, e che eseguita due volte di seguito faccia esattamente NOT: lo $0$ diventa $1$ e l'$1$ diventa $0$. Quante ne trovi?
 @ Look for an operation on a single bit that, done once, does something, and that done twice in a row does exactly NOT: $0$ becomes $1$ and $1$ becomes $0$. How many do you find?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la porta è $\sqrt X$, un quarto di giro attorno a $x$. Si parte da $\ket0$.
 @ In the laboratory the gate is $\sqrt X$, a quarter turn about $x$. The start is $\ket0$.
-::: previsione Due volte la metà ¦ Twice a half
+::: previsione Composizione di due radici ¦ Composition of two roots
 Dopo la prima $\sqrt X$ una lettura darebbe $0$ o $1$ con probabilità $\tfrac12$. Si applica la seconda $\sqrt X$ senza leggere. Che cosa si trova adesso?
 @ After the first $\sqrt X$ a reading would give $0$ or $1$ with probability $\tfrac12$. The second $\sqrt X$ is applied without reading. What is found now?
 ( ) Ancora metà e metà: il caso si aggiunge al caso.
@@ -97,7 +97,7 @@ Ecco le porte che si incontrano più spesso, lette come giri della [sfera](unit:
 = | $H$ | ⟦fra $x$ e $z$¦between $x$ and $z$⟧ | $180°$ | ⟦niente¦nothing⟧ |
 $S$ è una radice di $Z$, e $T$ una radice di $S$. Sul bit classico queste porte sembrano inutili: lasciano $0$ e $1$ dove sono. Sull'equatore spostano ogni punto, e da lì nasce il loro effetto.
 @ $S$ is a square root of $Z$, and $T$ a square root of $S$. On the classical bit these gates look useless: they leave $0$ and $1$ where they are. On the equator they move every point, and that is where their effect comes from.
-::: approfondimento La lista delle istruzioni ¦ The list of instructions
+::: approfondimento Insieme delle porte native ¦ Set of native gates
 Una macchina offre poche porte vere, e le altre si ottengono componendole. In molti processori a circuiti superconduttori le porte a un qubit sono $\sqrt X$, $X$ e i giri attorno a $z$ di un angolo qualunque. $\sqrt X$ è un impulso di microonde di una certa durata e altezza; $X$ è lo stesso impulso, alto il doppio. Perché bastino queste tre lo spiega la [terza lezione](unit:porte-a-un-qubit-3).
 @ A machine offers a few real gates, and the others are obtained by composing them. In many processors with superconducting circuits the one-qubit gates are $\sqrt X$, $X$ and the turns about $z$ by any angle. $\sqrt X$ is a microwave pulse of a certain duration and height; $X$ is the same pulse, twice as high. Why these three are enough is explained in the [third lesson](unit:porte-a-un-qubit-3).
 :::
@@ -114,7 +114,7 @@ Dopo due passi chi parte da $0$ si trova in $0$ con probabilità $a^2+(1-b)(1-a)
 @ **Every gate has a square root.** A gate is a turn by a certain angle about an axis. The turn by half the angle about the same axis, repeated twice, gives the gate. The same holds for a third of the angle, and for any other part. $\square$
 
 # esempi
-::: esempio Dove si trova il qubit a metà strada? ¦ Where is the qubit halfway?
+::: esempio Stato intermedio e fasi ¦ Intermediate state and phases
 Calcola lo stato $\sqrt X\ket0$, le probabilità di una lettura e il punto della sfera.
 @ Compute the state $\sqrt X\ket0$, the probabilities of a reading and the point of the sphere.
 **La colonna.** $\sqrt X\ket0=\tfrac{1+i}2\ket0+\tfrac{1-i}2\ket1$.
@@ -126,7 +126,7 @@ Calcola lo stato $\sqrt X\ket0$, le probabilità di una lettura e il punto della
 **La lettura.** Uno stato con tutte e due le probabilità uguali a $\tfrac12$ ha comunque una posizione precisa. La seconda porta parte da quella posizione.
 @ **The reading.** A state with both probabilities equal to $\tfrac12$ still has a definite position. The second gate starts from that position.
 :::
-::: esempio Che cosa rimane di un lancio di moneta ¦ What is left of a coin toss
+::: esempio Confronto con un processo casuale ¦ Comparison with a random process
 Due laboratori lavorano su un bit a $0$. Il primo applica due volte $\sqrt X$. Il secondo, due volte, lancia una moneta e scrive l'esito al posto del bit. Confronta le letture.
 @ Two laboratories work on a bit at $0$. The first applies $\sqrt X$ twice. The second, twice, tosses a coin and writes the outcome in place of the bit. Compare the readings.
 **Dopo un passo.** Entrambi trovano $1$ nel $50\%$ dei casi. Da questi dati nessuno li distingue.
@@ -136,7 +136,7 @@ Due laboratori lavorano su un bit a $0$. Il primo applica due volte $\sqrt X$. I
 **La lettura.** Per riconoscere una porta da una moneta serve un secondo passo. Una statistica raccolta in una sola posizione lascia ignoto ciò che è successo prima.
 @ **The reading.** To tell a gate from a coin a second step is needed. A statistic gathered in a single position leaves unknown what happened before.
 :::
-::: esempio Che cosa fa H a un giro ¦ What H does to a turn
+::: esempio Coniugazione di $X$ con $H$ ¦ Conjugation of $X$ by $H$
 Si applica $H$, poi $X$, poi ancora $H$. Quale porta si ottiene?
 @ We apply $H$, then $X$, then $H$ again. Which gate do we get?
 **Con la sfera.** $H$ è mezzo giro attorno alla direzione a metà fra $x$ e $z$, e scambia questi due assi. Il giro attorno a $x$, visto dopo lo scambio, è un giro attorno a $z$.
@@ -171,21 +171,21 @@ La colonna «porta» è la probabilità di leggere $1$: sale, arriva a $1$, ridi
 @ The column “gate” is the probability of reading $1$: it rises, reaches $1$, comes down again. The column “coin” stops halfway for ever. The program uses the same function for both; what changes is what gets multiplied, amplitudes on one side and probabilities on the other.
 
 # errori
-::: errore Prendere la radice di X per una moneta ¦ Taking the square root of X for a coin
+::: errore Radice di $X$ scambiata per casualità ¦ Root of $X$ mistaken for randomness
 Dopo una $\sqrt X$ la lettura è a caso, e viene spontaneo dire che la porta ha reso casuale il bit. Se fosse così la seconda porta troverebbe un bit già estratto a sorte, e il risultato resterebbe casuale. Il caso entra con la lettura.
 @ After one $\sqrt X$ the reading is random, and it comes naturally to say that the gate has made the bit random. If that were so the second gate would find a bit already drawn by lot, and the result would stay random. Chance enters with the reading.
 :::
-::: errore Cercare fra le porte «rimetti a zero» ¦ Looking for “reset to zero” among the gates
+::: errore Azzeramento cercato fra le porte ¦ Reset sought among the gates
 Portare a $\ket0$ qualunque stato cancella la partenza, e nessun giro può farlo: due punti diversi della sfera restano diversi. Le macchine rimettono a zero un qubit misurandolo, e girandolo se l'esito è $1$.
 @ Taking any state to $\ket0$ erases the start, and no turn can do it: two different points of the sphere stay different. Machines reset a qubit by measuring it, and turning it if the outcome is $1$.
 :::
-::: errore Credere che Z e S non servano ¦ Believing that Z and S are useless
+::: errore Porte di fase ritenute inutili ¦ Phase gates believed useless
 Chi prova $Z$ su $\ket0$ e su $\ket1$ conclude che non fa nulla di visibile. Su $\ket+$ la stessa porta produce $\ket-$, che è lo stato opposto. Una porta si giudica su tutta la sfera.
 @ Whoever tries $Z$ on $\ket0$ and on $\ket1$ concludes that it does nothing visible. On $\ket+$ the same gate produces $\ket-$, which is the opposite state. A gate is judged on the whole sphere.
 :::
 
 # esercizi
-::: esercizio Quante si possono disfare? ¦ How many can be undone? [base]
+::: esercizio Funzioni reversibili su due bit ¦ Reversible functions on two bits [base]
 Una funzione trasforma due bit in due bit. Quante funzioni di questo tipo esistono? Quante si possono disfare?
 @ A function turns two bits into two bits. How many functions of this kind are there? How many can be undone?
 >>> soluzione
@@ -195,7 +195,7 @@ Una funzione trasforma due bit in due bit. Quante funzioni di questo tipo esisto
 **Le reversibili.** Due partenze diverse devono arrivare in posti diversi: si tratta di riordinare quattro oggetti, e i modi sono $4!=24$.
 @ **The reversible ones.** Two different starts must arrive at different places: this is reordering four objects, and the ways are $4!=24$.
 :::
-::: esercizio Tre volte ¦ Three times [base]
+::: esercizio Tre radici consecutive ¦ Three consecutive roots [base]
 Si applica $\sqrt X$ tre volte a $\ket0$. Qual è la probabilità di leggere $1$? Quante altre volte bisogna applicarla per tornare a $\ket0$?
 @ We apply $\sqrt X$ three times to $\ket0$. What is the probability of reading $1$? How many more times must it be applied to return to $\ket0$?
 >>> soluzione
@@ -205,7 +205,7 @@ Si applica $\sqrt X$ tre volte a $\ket0$. Qual è la probabilità di leggere $1$
 **Il ritorno.** Manca un quarto di giro: una volta sola. Tre applicazioni di $\sqrt X$ disfano quindi una $\sqrt X$.
 @ **The return.** A quarter turn is missing: just once. So three applications of $\sqrt X$ undo one $\sqrt X$.
 :::
-::: esercizio Una terza parte ¦ A third part [medio]
+::: esercizio Radice cubica della negazione ¦ Cube root of negation [medio]
 Costruisci una porta che, applicata tre volte, dia $X$. Partendo da $\ket0$, qual è la probabilità di leggere $1$ dopo una, due e tre applicazioni?
 @ Build a gate that, applied three times, gives $X$. Starting from $\ket0$, what is the probability of reading $1$ after one, two and three applications?
 >>> soluzione
@@ -218,7 +218,7 @@ Costruisci una porta che, applicata tre volte, dia $X$. Partendo da $\ket0$, qua
 **L'osservazione.** La probabilità cresce in modo irregolare, l'angolo in modo uniforme. Chi guarda le sole probabilità perde la regolarità del movimento.
 @ **The remark.** The probability grows irregularly, the angle uniformly. Whoever looks only at probabilities misses the regularity of the motion.
 :::
-::: esercizio Riconoscere una porta ¦ Recognizing a gate [medio]
+::: esercizio Discriminazione fra $Z$ e identità ¦ Discrimination between $Z$ and the identity [medio]
 Una scatola contiene $Z$, oppure la porta che non fa nulla. Puoi usare la scatola una volta sola, e mettere altre porte prima e dopo. Come scopri con certezza che cosa contiene?
 @ A box contains $Z$, or the gate that does nothing. You may use the box just once, and put other gates before and after. How do you find out with certainty what it contains?
 >>> soluzione
@@ -228,7 +228,7 @@ Una scatola contiene $Z$, oppure la porta che non fa nulla. Puoi usare la scatol
 **Il circuito.** $H$, la scatola, $H$, e poi si legge. Se la scatola non fa nulla si ha $HH=I$, e si legge $0$. Se contiene $Z$ si ha $HZH=X$, e si legge $1$.
 @ **The circuit.** $H$, the box, $H$, and then we read. If the box does nothing we have $HH=I$, and we read $0$. If it contains $Z$ we have $HZH=X$, and we read $1$.
 :::
-::: esercizio Quante radici ha NOT? ¦ How many square roots does NOT have? [avanzato]
+::: esercizio Numero delle radici di $X$ ¦ Number of roots of $X$ [avanzato]
 Le porte sono giri della sfera, e la fase comune non conta. Quanti giri, ripetuti due volte, danno mezzo giro attorno a $x$? E quanti, ripetuti due volte, riportano tutto al suo posto?
 @ Gates are turns of the sphere, and the common phase does not matter. How many turns, repeated twice, give half a turn about $x$? And how many, repeated twice, put everything back in its place?
 >>> soluzione
@@ -243,7 +243,7 @@ Le porte sono giri della sfera, e la fase comune non conta. Quanti giri, ripetut
 :::
 
 # domande
-::: domanda Quattro porte uguali ¦ Four equal gates
+::: domanda Ordine della radice di $X$ ¦ Order of the root of $X$
 Si applica $\sqrt X$ quattro volte di seguito a $\ket1$, senza leggere nel mezzo. Che cosa dà la lettura finale?
 @ We apply $\sqrt X$ four times in a row to $\ket1$, without reading in between. What does the final reading give?
 (x) $1$, sempre. | Quattro quarti di giro riportano ogni punto al suo posto.
@@ -253,7 +253,7 @@ Si applica $\sqrt X$ quattro volte di seguito a $\ket1$, senza leggere nel mezzo
 ( ) $0$, sempre. | Servirebbe mezzo giro, cioè due porte oppure sei.
 @ $0$, always. | Half a turn would be needed, that is two gates or six.
 :::
-::: domanda Una porta impossibile ¦ An impossible gate
+::: domanda Operazioni non unitarie ¦ Non-unitary operations
 Quale di queste operazioni non può essere una porta?
 @ Which of these operations cannot be a gate?
 (x) Quella che porta sia $\ket0$ sia $\ket1$ in $\ket+$. | Due stati opposti finirebbero nello stesso punto, e nessun giro lo fa.
@@ -263,7 +263,7 @@ Quale di queste operazioni non può essere una porta?
 ( ) Quella che scambia $\ket+$ e $\ket-$ e lascia fermo $\ket0$. | È $Z$, mezzo giro attorno all'asse verticale.
 @ The one that swaps $\ket+$ and $\ket-$ and leaves $\ket0$ fixed. | It is $Z$, half a turn about the vertical axis.
 :::
-::: domanda Perché proprio le ampiezze ¦ Why amplitudes in particular
+::: domanda Ampiezze complesse e radici di porte ¦ Complex amplitudes and roots of gates
 Che cosa permette a $\sqrt X$ di esistere su un qubit, quando nessuna macchina con le monete può imitarla?
 @ What allows $\sqrt X$ to exist on a qubit, when no machine with coins can imitate it?
 ( ) Il qubit è più veloce della moneta. | Il tempo di esecuzione non entra nel ragionamento.

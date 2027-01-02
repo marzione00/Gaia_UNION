@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Domande che litigano ¦ Questions that quarrel
+::: problema Commutatività delle misure di sindrome ¦ Commutativity of the syndrome measurements
 I nove qubit di Shor usano due famiglie di domande molto diverse, sei piccole e due grandi. Vorresti un codice più corto e più ordinato. Le domande, però, vanno scelte con cura. Per esempio $Z_1$ e $X_1$ si [disturbano](unit:osservabili-e-autovalori-3), e la risposta della seconda cancella quella della prima. Come si costruisce un gruppo di domande che si possano fare tutte insieme?
 @ Shor's nine qubits use two very different families of questions, six small and two large. You would like a shorter and tidier code. The questions, however, must be chosen with care. For example $Z_1$ and $X_1$ [disturb each other](unit:osservabili-e-autovalori-3), and the answer to the second erases that of the first. How does one build a group of questions that can all be asked together?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio i sette qubit stanno su un triangolo, e ogni carta è una zona colorata con quattro qubit. In ogni zona ci sono due luci: la prima cerca gli scambi, la seconda i segni.
 @ In the laboratory the seven qubits lie on a triangle, and each card is a coloured area with four qubits. In each area there are two lights: the first looks for flips, the second for signs.
-::: previsione Due scambi ¦ Two flips
+::: previsione Correzione errata di due scambi ¦ Wrong correction of two bit flips
 Vengono colpiti con una $X$ i qubit $3$ e $5$. Quale qubit indicano le tre risposte?
 @ Qubits $3$ and $5$ are hit with an $X$. Which qubit do the three answers point to?
 ( ) Il $3$.
@@ -93,7 +93,7 @@ Una porta **trasversale** agisce separatamente su ogni posto. Se una delle sue p
 :::
 Il codice di Steane ha trasversali $H$, $S$ e CNOT. Manca la $T$, e [senza $T$](unit:universalita-e-compilazione-4) il calcolo non è universale. Nessun codice sfugge: un teorema del $2009$, di Bryan Eastin ed Emanuel Knill, dice che le porte trasversali di un codice non bastano mai per tutte le altre. La $T$ si ottiene consumando stati preparati a parte, ed è per questo che costa tanto.
 @ Steane's code has $H$, $S$ and CNOT transversal. The $T$ is missing, and [without $T$](unit:universalita-e-compilazione-4) the computation is not universal. No code escapes: a theorem of $2009$, by Bryan Eastin and Emanuel Knill, says that the transversal gates of a code never suffice for all the others. The $T$ is obtained by consuming states prepared separately, and that is why it costs so much.
-::: approfondimento Il triangolo cresce ¦ The triangle grows
+::: approfondimento Famiglia dei codici di colore ¦ Family of colour codes
 Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a colori**: con $19$ qubit la distanza è cinque, con $37$ è sette. Nel $2021$ un gruppo di Honeywell, oggi Quantinuum, ripeté la correzione più volte di seguito sul codice a sette, mentre il calcolo era in corso. Nell'ottobre del $2026$ lo stesso gruppo ha pubblicato la prova sui tre triangoli, con ioni di bario: l'errore per giro di domande scende da $5{,}5\cdot10^{-4}$ a $3{,}8\cdot10^{-5}$ e poi a circa $5\cdot10^{-6}$. Ogni allargamento lo divide in media per dodici, a patto di accettare un giro molto più lento di quello dei circuiti superconduttori.
 @ The triangle of seven qubits is the smallest of a family, the **colour codes**: with $19$ qubits the distance is five, with $37$ it is seven. In $2021$ a group at Honeywell, today Quantinuum, repeated the correction several times in a row on the code of seven, while the computation was in progress. In October $2026$ the same group published the test on the three triangles, with barium ions: the error per round of questions falls from $5.5\cdot10^{-4}$ to $3.8\cdot10^{-5}$ and then to about $5\cdot10^{-6}$. Each enlargement divides it by twelve on average, provided one accepts a round much slower than that of superconducting circuits.
 :::
@@ -107,7 +107,7 @@ Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a col
 @ **$H$ on all.** $HXH=Z$ and $HZH=X$: $H^{\otimes7}$ transforms the list of questions into itself, so it takes protected states to protected states. The commands on the data, $\bar X=X^{\otimes7}$ and $\bar Z=Z^{\otimes7}$, swap with each other: that is what an $H$ does. $\square$
 
 # esempi
-::: esempio Una lettura completa ¦ A complete reading
+::: esempio Interpretazione di due sindromi ¦ Interpretation of two syndromes
 Le domande sugli scambi rispondono $101$, quelle sui segni $011$. Che cosa è successo, secondo il codice?
 @ The questions on flips answer $101$, those on signs $011$. What happened, according to the code?
 **Gli scambi.** $101=5$: una $X$ sul qubit $5$.
@@ -117,7 +117,7 @@ Le domande sugli scambi rispondono $101$, quelle sui segni $011$. Che cosa è su
 **La lettura.** Due errori su qubit diversi, uno per tipo, si riparano entrambi. Se le due letture coincidono, il colpevole è una $Y$.
 @ **The reading.** Two errors on different qubits, one per type, are both repaired. If the two readings coincide, the culprit is a $Y$.
 :::
-::: esempio Come sono fatti gli stati ¦ How the states are made
+::: esempio Stati logici di base ¦ Logical basis states
 Scrivi $\ket{0_L}$ e $\ket{1_L}$ del codice di Steane.
 @ Write $\ket{0_L}$ and $\ket{1_L}$ of Steane's code.
 **Lo zero.** Le domande di $X$ mescolano fra loro le configurazioni che si ottengono da $0000000$ rovesciando i qubit delle carte. Sono otto: quella nulla, le tre carte, le loro somme.
@@ -127,7 +127,7 @@ Scrivi $\ket{0_L}$ e $\ket{1_L}$ del codice di Steane.
 **L'uno.** Si rovesciano tutte le cifre: $1111111$ e sette configurazioni con tre uni. Per distinguere $0$ da $1$ si leggono tutti i qubit e si guarda se gli uni sono pari o dispari, anche dopo aver corretto un errore.
 @ **The one.** All the digits are flipped: $1111111$ and seven configurations with three ones. To tell $0$ from $1$ all the qubits are read and one looks at whether the ones are even or odd, even after correcting one error.
 :::
-::: esempio Quando conviene ¦ When it pays
+::: esempio Errore residuo e convenienza ¦ Residual error and advantage
 Ogni qubit si rovescia con probabilità $p$. Quanto vale l'errore finale per $p$ piccolo? Fino a quale $p$ conviene?
 @ Each qubit is flipped with probability $p$. What is the final error for small $p$? Up to what $p$ does it pay?
 **Le coppie.** $\tfrac{7\cdot6}2=21$, e tutte ingannano: $21p^2$.
@@ -180,21 +180,21 @@ Gli uni in $\ket{0_L}$ sono $0$ o $4$, quelli in $\ket{1_L}$ $3$ o $7$. Una $S$ 
 @ The ones in $\ket{0_L}$ are $0$ or $4$, those in $\ket{1_L}$ $3$ or $7$. An $S$ on every qubit multiplies the first by $i^0=i^4=1$ and the second by $i^3=i^7=-i$: on the data it is $S^\dagger$, another transversal gate.
 
 # errori
-::: errore Scegliere domande qualunque ¦ Choosing arbitrary questions
+::: errore Misure di sindrome incompatibili ¦ Incompatible syndrome measurements
 Se due domande hanno in comune un numero dispari di qubit, una con $X$ e una con $Z$, la seconda risposta rimescola la prima. Lo stato non è più protetto da nessuna delle due.
 @ If two questions, one with $X$ and one with $Z$, have an odd number of qubits in common, the second answer reshuffles the first. The state is no longer protected by either.
 :::
-::: errore Togliere la protezione per fare una porta ¦ Removing the protection to make a gate
+::: errore Decodifica per eseguire una porta ¦ Decoding in order to run a gate
 Decodificare, calcolare e codificare di nuovo lascia il dato scoperto proprio mentre lo si tocca. Un errore in quel momento passa inosservato. Le porte si fanno sul dato vestito.
 @ Decoding, computing and encoding again leaves the data uncovered precisely while it is being touched. An error at that moment goes unnoticed. The gates are made on the data with its clothes on.
 :::
-::: errore Usare lo stesso qubit di servizio per tutto ¦ Using the same service qubit for everything
+::: errore Riuso non protetto di un qubit ausiliario ¦ Unprotected reuse of an ancilla qubit
 Una domanda da quattro qubit si raccoglie con quattro CNOT su un qubit di servizio. Se questo si guasta a metà, l'errore può risalire su più qubit del blocco. I circuiti veri usano accorgimenti, un secondo qubit di guardia o un ordine studiato, perché un guasto resti un guasto solo.
 @ A four-qubit question is collected with four CNOTs onto a service qubit. If this fails halfway, the error can travel back to several qubits of the block. Real circuits use precautions, a second guard qubit or a carefully chosen order, so that one fault stays one fault.
 :::
 
 # esercizi
-::: esercizio Tre letture ¦ Three readings [base]
+::: esercizio Sindromi di tre scambi ¦ Syndromes of three bit flips [base]
 Quale sindrome degli scambi danno $X_6$, $X_4$ e $X_7$? Quale qubit indica $001$?
 @ What flip syndrome do $X_6$, $X_4$ and $X_7$ give? Which qubit does $001$ point to?
 >>> soluzione
@@ -204,7 +204,7 @@ Quale sindrome degli scambi danno $X_6$, $X_4$ e $X_7$? Quale qubit indica $001$
 **Il qubit.** $001=1$: il qubit $1$, che sta soltanto sulla terza carta.
 @ **The qubit.** $001=1$: qubit $1$, which is only on the third card.
 :::
-::: esercizio Pari o dispari ¦ Even or odd [base]
+::: esercizio Commutatività di prodotti di Pauli ¦ Commutativity of Pauli products [base]
 $Z_1Z_2Z_3$ e $X_3X_4X_5$ commutano? E $Z_1Z_2Z_3Z_4$ con $X_3X_4X_5X_6$?
 @ Do $Z_1Z_2Z_3$ and $X_3X_4X_5$ commute? And $Z_1Z_2Z_3Z_4$ with $X_3X_4X_5X_6$?
 >>> soluzione
@@ -214,7 +214,7 @@ $Z_1Z_2Z_3$ e $X_3X_4X_5$ commutano? E $Z_1Z_2Z_3Z_4$ con $X_3X_4X_5X_6$?
 **La seconda.** In comune $3$ e $4$: sì.
 @ **The second.** $3$ and $4$ in common: yes.
 :::
-::: esercizio Il lato invisibile ¦ The invisible side [medio]
+::: esercizio Operatore logico di peso tre ¦ Logical operator of weight three [medio]
 Mostra che $X_1X_2X_3$ non accende nessuna luce e scambia $\ket{0_L}$ con $\ket{1_L}$.
 @ Show that $X_1X_2X_3$ lights no light and swaps $\ket{0_L}$ with $\ket{1_L}$.
 >>> soluzione
@@ -224,7 +224,7 @@ Mostra che $X_1X_2X_3$ non accende nessuna luce e scambia $\ket{0_L}$ con $\ket{
 **L'effetto.** $\{1,2,3\}$ è il complemento della carta $4,5,6,7$. Rovesciare tutti i qubit e poi quelli della carta equivale a rovesciare $1,2,3$. La carta non ha effetto, quindi resta $X^{\otimes7}$, lo scambio del dato.
 @ **The effect.** $\{1,2,3\}$ is the complement of the card $4,5,6,7$. Flipping all the qubits and then those of the card is the same as flipping $1,2,3$. The card has no effect, so what remains is $X^{\otimes7}$, the flip of the data.
 :::
-::: esercizio Contare i qubit protetti ¦ Counting the protected qubits [medio]
+::: esercizio Numero di qubit logici ¦ Number of logical qubits [medio]
 Un codice con otto qubit ha queste domande: $X$ su tutti e otto, e quattro prodotti di quattro $Z$ indipendenti e compatibili. Quanti qubit protegge? Quante sindromi ha?
 @ A code with eight qubits has these questions: $X$ on all eight, and four independent and compatible products of four $Z$. How many qubits does it protect? How many syndromes does it have?
 >>> soluzione
@@ -237,7 +237,7 @@ Un codice con otto qubit ha queste domande: $X$ su tutti e otto, e quattro prodo
 **La lettura.** Con una sola domanda di $X$ i segni si scoprono, e nessuno può dire dove: per i segni la distanza è due. In compenso il codice ammette una porta con la $T$ su tutti i qubit, ed è usato per preparare gli stati magici.
 @ **The reading.** With a single question of $X$ the signs are discovered, and nobody can say where: for signs the distance is two. In return the code allows a gate with $T$ on all the qubits, and is used for preparing magic states.
 :::
-::: esercizio Un CNOT fra due blocchi ¦ A CNOT between two blocks [avanzato]
+::: esercizio CNOT trasversale fra due blocchi ¦ Transversal CNOT between two blocks [avanzato]
 Due blocchi di Steane contengono due dati. Fai sette CNOT, dal qubit $k$ del primo al qubit $k$ del secondo. Dimostra che sul dato avviene un CNOT.
 @ Two Steane blocks contain two data. Make seven CNOTs, from qubit $k$ of the first to qubit $k$ of the second. Prove that a CNOT takes place on the data.
 >>> soluzione
@@ -252,7 +252,7 @@ Due blocchi di Steane contengono due dati. Fai sette CNOT, dal qubit $k$ del pri
 :::
 
 # domande
-::: domanda Perché vanno d'accordo ¦ Why they get along
+::: domanda Autodualità del codice di Hamming ¦ Self-duality of the Hamming code
 Perché le stesse tre carte si possono usare per le $X$ e per le $Z$?
 @ Why can the same three cards be used for the $X$s and for the $Z$s?
 (x) Perché due carte hanno sempre in comune un numero pari di qubit. | Quattro con sé stessa, due con ognuna delle altre: i segni meno si annullano.
@@ -262,7 +262,7 @@ Perché le stesse tre carte si possono usare per le $X$ e per le $Z$?
 ( ) Perché le domande di $X$ si fanno dopo quelle di $Z$. | L'ordine non aiuterebbe domande incompatibili.
 @ Because the questions of $X$ are asked after those of $Z$. | The order would not help incompatible questions.
 :::
-::: domanda La distanza ¦ The distance
+::: domanda Distanza e numero di errori correggibili ¦ Distance and number of correctable errors
 Un codice ha distanza $7$. Quanti errori qualunque ripara?
 @ A code has distance $7$. How many arbitrary errors does it repair?
 ( ) Sette. | Sette errori ben disposti possono cambiare il dato senza farsi vedere.
@@ -272,7 +272,7 @@ Un codice ha distanza $7$. Quanti errori qualunque ripara?
 ( ) Sei. | Fino a sei si scoprono; per ripararli bisogna anche riconoscerli.
 @ Six. | Up to six are discovered; to repair them they must also be recognized.
 :::
-::: domanda La porta che manca ¦ The missing gate
+::: domanda Porta $T$ non trasversale ¦ Non-transversal $T$ gate
 Nel codice di Steane $H$, $S$ e CNOT si fanno qubit per qubit. Perché non si cerca un codice in cui si possa fare così anche la $T$?
 @ In Steane's code $H$, $S$ and CNOT are made qubit by qubit. Why not look for a code in which the $T$ can be made that way as well?
 ( ) Perché servirebbero meno di sette qubit. | Il divieto vale per ogni codice, con qualunque numero di qubit.

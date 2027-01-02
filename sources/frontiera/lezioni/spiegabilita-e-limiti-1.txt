@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La risposta che nessuno sa motivare ¦ The answer nobody can justify
+::: problema Motivazione di un rifiuto automatico ¦ Justification of an automatic refusal
 Una banca ti nega un prestito. Chiedi il motivo. L'impiegata guarda lo schermo: c'è scritto «rischio 0,71». Il programma che ha prodotto quel numero ha trecento alberi, o tre milioni di pesi, e nessuno dei suoi autori saprebbe dire perché proprio a te. Che cosa puoi pretendere di sapere?
 @ A bank refuses you a loan. You ask why. The clerk looks at the screen: it says “risk 0.71”. The program that produced that number has three hundred trees, or three million weights, and none of its authors could say why precisely to you. What can you demand to know?
 :::
@@ -35,7 +35,7 @@ Una foresta di sessanta alberi riconosce il vitigno di un vino da tre misure chi
 Ogni barra dice di quanto cala la quota di risposte giuste rimescolando quella misura fra i vini. Quale conta di più? Poi aggiungi altre misure e osserva le barre delle prime.
 @ Each bar says by how much the share of right answers falls when that measurement is shuffled among the wines. Which counts most? Then add other measurements and watch the bars of the first ones.
 :::
-::: previsione Arrivano due gemelle ¦ Two twins arrive
+::: previsione Variabili ridondanti e importanza ¦ Redundant variables and importance
 Con tre misure, rimescolare i flavonoidi fa perdere $22$ punti. Si addestra una foresta nuova aggiungendo i fenoli totali e l'assorbimento, che dicono quasi la stessa cosa. Quanto fa perdere adesso rimescolare i flavonoidi?
 @ With three measurements, shuffling the flavanoids costs $22$ points. We train a new forest adding total phenols and absorbance, which say almost the same thing. How much does shuffling the flavanoids cost now?
 ( ) Ancora circa $22$: la chimica del vino è la stessa.
@@ -92,7 +92,7 @@ Un'importanza, una curva media, una frase riassumono milioni di operazioni in po
 :::
 **Oppure un modello che si legge.** Una somma di pochi termini, un albero basso, una tabella di punti spiegano sé stessi. Su dati in tabella spesso perdono pochissima precisione. Per decisioni che cambiano la vita di qualcuno sono la prima cosa da provare.
 @ **Or a model that can be read.** A sum of a few terms, a shallow tree, a table of points explain themselves. On tabular data they often lose very little accuracy. For decisions that change someone's life they are the first thing to try.
-::: approfondimento L'asma che protegge ¦ The asthma that protects
+::: approfondimento Asma e rischio apparente di polmonite ¦ Asthma and apparent pneumonia risk
 Negli anni novanta alcuni ricercatori addestrarono modelli per stimare il rischio di morte nella polmonite. Uno, fatto di regole leggibili, ne aveva imparata una assurda: chi ha l'asma rischia **meno**. Era vera nei dati. In quell'ospedale i malati di asma con polmonite andavano subito in terapia intensiva, e così morivano di meno. Usata per decidere chi mandare a casa, la regola avrebbe ucciso. Le reti neurali, più precise, avevano quasi certamente imparato la stessa cosa, e nessuno poteva vederlo: furono scartate.
 @ In the nineteen nineties some researchers trained models to estimate the risk of death in pneumonia. One, made of readable rules, had learned an absurd one: whoever has asthma is at **lower** risk. It was true in the data. In that hospital asthma patients with pneumonia went straight to intensive care, and so died less. Used to decide whom to send home, the rule would have killed. The neural networks, more accurate, had almost certainly learned the same thing, and nobody could see it: they were discarded.
 :::
@@ -109,7 +109,7 @@ L'importanza è $I_j=2\beta_j^2\sigma_j^2$. $\square$
 @ **A mean may hide everything.** If $f(x_1,x_2)=x_1x_2$ and $x_2$ is $+1$ or $-1$ half of the time, the average curve of $x_1$ is $\tfrac12v-\tfrac12v=0$: flat. And yet for every single case $x_1$ counts, half in one direction and half in the other. It is worth drawing the curves of the single cases too. $\square$
 
 # esempi
-::: esempio Che cosa dovrei cambiare ¦ What should I change
+::: esempio Spiegazione controfattuale di un prestito ¦ Counterfactual explanation of a loan
 Una banca usa $z=0{,}5r-1{,}2d+0{,}3a-1$, con reddito mensile $r$ in migliaia, rata dei debiti $d$ in migliaia, anni di lavoro $a$, e concede il prestito se $z\ge0$. Chi ha $r=2$, $d=0{,}9$, $a=2$ riceve un no. Quali cambiamenti singoli lo rovesciano?
 @ A bank uses $z=0.5r-1.2d+0.3a-1$, with monthly income $r$ in thousands, debt instalment $d$ in thousands, years of work $a$, and grants the loan if $z\ge0$. Someone with $r=2$, $d=0.9$, $a=2$ gets a no. Which single changes reverse it?
 **Il punteggio.** $1-1{,}08+0{,}6-1=-0{,}48$.
@@ -119,7 +119,7 @@ Una banca usa $z=0{,}5r-1{,}2d+0{,}3a-1$, con reddito mensile $r$ in migliaia, r
 **La lettura.** «Con quattrocento euro di rate in meno avremmo detto sì» è una spiegazione che si può usare. «Il rischio è 0,71» no.
 @ **The reading.** “With four hundred euros less in instalments we would have said yes” is an explanation that can be used. “The risk is 0.71” is not.
 :::
-::: esempio Un'importanza con il suo dubbio ¦ An importance with its doubt
+::: esempio Incertezza di un'importanza ¦ Uncertainty of an importance
 Rimescolando il colore venti volte, il calo medio è $19{,}8$ punti con deviazione $3{,}3$; per la prolina $18{,}7$ con deviazione $3{,}4$. Si può dire che il colore conta di più?
 @ Shuffling the colour twenty times, the mean fall is $19.8$ points with deviation $3.3$; for proline $18.7$ with deviation $3.4$. Can we say that colour counts more?
 **L'errore delle medie.** $\tfrac{3{,}3}{\sqrt{20}}\approx 0{,}74$ e $\tfrac{3{,}4}{\sqrt{20}}\approx 0{,}76$; sulla differenza $\sqrt{0{,}74^2+0{,}76^2}\approx 1{,}06$.
@@ -129,7 +129,7 @@ Rimescolando il colore venti volte, il calo medio è $19{,}8$ punti con deviazio
 **La lettura.** E questo dubbio tiene conto solo del rimescolamento. I vini di prova sono $60$, e un'altra foresta darebbe altre barre ancora.
 @ **The reading.** And this doubt takes only the shuffling into account. The test wines are $60$, and another forest would give yet other bars.
 :::
-::: esempio Neve al posto del lupo ¦ Snow in place of the wolf
+::: esempio Correlazione spuria con lo sfondo ¦ Spurious correlation with the background
 Un classificatore distingue lupi e cani con il $95\%$ di risposte giuste. Coprendo l'animale e lasciando lo sfondo, le giuste restano il $90\%$. Coprendo lo sfondo scendono al $55\%$. Che cosa ha imparato?
 @ A classifier tells wolves from dogs with $95\%$ right answers. Covering the animal and leaving the background, the right ones stay at $90\%$. Covering the background they fall to $55\%$. What has it learned?
 **I cali.** Animale $5$ punti, sfondo $40$, con $50\%$ come tiro a caso.
@@ -166,21 +166,21 @@ Due modelli con quasi lo stesso errore. Le prime due colonne sono gemelle: le ba
 @ Two models with almost the same error. The first two columns are twins: the single bars tell different stories, the last number, that of the group, tells the same.
 
 # errori
-::: errore Leggere un'importanza come una causa ¦ Reading an importance as a cause
+::: errore Importanza interpretata come causa ¦ Importance interpreted as a cause
 Il modello usa il numero di ombrelli venduti per prevedere la pioggia, e l'importanza è altissima. Vietare gli ombrelli lascia il tempo com'è. Un'importanza parla del modello: le cause si cercano con un esperimento, o ragionando sul grafo.
 @ The model uses the number of umbrellas sold to forecast rain, and the importance is very high. Banning umbrellas leaves the weather as it is. An importance speaks about the model: causes are sought with an experiment, or by reasoning on the graph.
 :::
-::: errore Togliere le misure con barra bassa, tutte insieme ¦ Removing the measurements with a low bar, all together
+::: errore Eliminazione simultanea di variabili ridondanti ¦ Simultaneous removal of redundant variables
 Tre gemelle hanno tutte una barra bassa. Eliminarle in blocco cancella l'informazione che conta di più. Se ne toglie una alla volta, e ogni volta si rifanno i conti.
 @ Three twins all have a low bar. Eliminating them as a block deletes the information that counts most. We remove one at a time, and redo the sums every time.
 :::
-::: errore Accontentarsi di una spiegazione che convince ¦ Being content with a convincing explanation
+::: errore Spiegazione plausibile non verificata ¦ Plausible but unverified explanation
 Una frase scorrevole prodotta da un modello che scrive può essere inventata: spiega ciò che suona bene, e il calcolo vero può essere stato un altro. Una spiegazione si verifica cambiando ciò che dice di contare, e guardando se la risposta cambia.
 @ A fluent sentence produced by a writing model may be made up: it explains what sounds good, and the true calculation may have been another. An explanation is verified by changing what it says counts, and seeing whether the answer changes.
 :::
 
 # esercizi
-::: esercizio Contare i cali ¦ Counting the falls [base]
+::: esercizio Importanza per permutazione di due misure ¦ Permutation importance of two measurements [base]
 Un modello indovina $180$ casi su $200$. Rimescolando la misura A ne indovina $150$, la B $178$, la C $110$. Quali sono le importanze in punti? Il modello distingue due classi alla pari: che cosa si può dire di C?
 @ A model guesses $180$ cases out of $200$. Shuffling measurement A it guesses $150$, B $178$, C $110$. What are the importances in points? The model distinguishes two equal classes: what can be said of C?
 >>> soluzione
@@ -190,7 +190,7 @@ Un modello indovina $180$ casi su $200$. Rimescolando la misura A ne indovina $1
 **C.** Senza, il modello quasi tira a sorte: le altre misure servono soprattutto insieme a C.
 @ **C.** Without it, the model almost guesses at random: the other measurements are useful mostly together with C.
 :::
-::: esercizio Il cambiamento più piccolo ¦ The smallest change [base]
+::: esercizio Controfattuale minimo ¦ Minimal counterfactual [base]
 Con il punteggio dell'esempio, una persona ha $r=1{,}6$, $d=0{,}2$, $a=1$. Riceve un sì? Quale cambiamento singolo del reddito basta? E perché «avere cinque anni in più di lavoro» può essere una spiegazione inutile?
 @ With the score of the example, a person has $r=1.6$, $d=0.2$, $a=1$. Do they get a yes? Which single change in income is enough? And why may “having five more years of work” be a useless explanation?
 >>> soluzione
@@ -203,7 +203,7 @@ Con il punteggio dell'esempio, una persona ha $r=1{,}6$, $d=0{,}2$, $a=1$. Ricev
 **Gli anni** passano da soli, e nessuno può affrettarli: una buona spiegazione indica ciò che la persona può davvero cambiare.
 @ **The years** pass on their own, and nobody can hurry them: a good explanation points to what the person can really change.
 :::
-::: esercizio Tre gemelle e più ¦ Three twins and more [medio]
+::: esercizio Importanza di copie della stessa variabile ¦ Importance of copies of the same variable [medio]
 Una misura con varianza $1$ è copiata $k$ volte, e il modello dà a ogni copia il coefficiente $\tfrac1k$ per rispondere $y=x$. Usando $I_j=2\beta_j^2\sigma_j^2$, quanto valgono l'importanza di una copia, la loro somma, e quella del gruppo? Per $k=5$?
 @ A measurement with variance $1$ is copied $k$ times, and the model gives every copy the coefficient $\tfrac1k$ to answer $y=x$. Using $I_j=2\beta_j^2\sigma_j^2$, what are the importance of one copy, their sum, and that of the group? For $k=5$?
 >>> soluzione
@@ -213,7 +213,7 @@ Una misura con varianza $1$ è copiata $k$ volte, e il modello dà a ogni copia 
 **Con $k=5$.** $0{,}08$, $0{,}4$ e $2$: le barre singole valgono un venticinquesimo di quella vera.
 @ **With $k=5$.** $0.08$, $0.4$ and $2$: the single bars are worth a twenty-fifth of the true one.
 :::
-::: esercizio Casi impossibili ¦ Impossible cases [medio]
+::: esercizio Permutazione e casi impossibili ¦ Permutation and impossible cases [medio]
 Un modello usa altezza e peso. Rimescolando il peso, a una persona alta $1{,}90$ metri tocca il peso di un bambino, $25$ chili. Perché questo è un problema per l'importanza? Quali rimedi vedi?
 @ A model uses height and weight. Shuffling the weight, a person $1.90$ metres tall gets the weight of a child, $25$ kilos. Why is this a problem for importance? What remedies do you see?
 >>> soluzione
@@ -223,7 +223,7 @@ Un modello usa altezza e peso. Rimescolando il peso, a una persona alta $1{,}90$
 **I rimedi.** Scambiare i pesi soltanto fra persone di altezza simile. Rimescolare altezza e peso insieme. Oppure riaddestrare senza una delle due, e confrontare: costa di più e risponde a un'altra domanda, se quella misura è **necessaria**.
 @ **The remedies.** Swapping the weights only among people of similar height. Shuffling height and weight together. Or retraining without one of the two, and comparing: it costs more and answers another question, whether that measurement is **necessary**.
 :::
-::: esercizio Una curva piatta ¦ A flat curve [avanzato]
+::: esercizio Dipendenza parziale con interazione ¦ Partial dependence with interaction [avanzato]
 Sia $f(x_1,x_2)=3x_1x_2+x_1$, con $x_2=\pm1$ alla pari, indipendente da $x_1$ che ha media $0$ e varianza $1$. Trova la curva media di $x_1$ e quella di $x_2$. Poi calcola, con l'errore quadratico e $y=f$, l'importanza di entrambe. Che cosa vedono le importanze che le curve nascondono?
 @ Let $f(x_1,x_2)=3x_1x_2+x_1$, with $x_2=\pm1$ equally likely, independent of $x_1$ which has mean $0$ and variance $1$. Find the average curve of $x_1$ and that of $x_2$. Then compute, with the squared error and $y=f$, the importance of both. What do the importances see that the curves hide?
 >>> soluzione
@@ -238,7 +238,7 @@ Sia $f(x_1,x_2)=3x_1x_2+x_1$, con $x_2=\pm1$ alla pari, indipendente da $x_1$ ch
 :::
 
 # domande
-::: domanda Su quali casi ¦ On which cases
+::: domanda Importanza sui dati di prova ¦ Importance on the test data
 Perché l'importanza si misura su casi mai usati per addestrare?
 @ Why is importance measured on cases never used for training?
 ( ) Perché rimescolare rovina i dati di addestramento. | Si rimescola una copia, e l'originale resta com'era.
@@ -248,7 +248,7 @@ Perché l'importanza si misura su casi mai usati per addestrare?
 ( ) Perché quelli usati sono troppi. | Sono spesso di più, e il motivo è un altro.
 @ Because those used are too many. | They are often more numerous, and the reason is another.
 :::
-::: domanda Una barra che non c'è ¦ A bar that is not there
+::: domanda Significato di un'importanza nulla ¦ Meaning of a zero importance
 Una misura ha importanza zero. Quale conclusione è sicura?
 @ A measurement has zero importance. Which conclusion is safe?
 ( ) È indipendente dal risultato. | Può esserne persino la causa, coperta da una gemella.
@@ -258,7 +258,7 @@ Una misura ha importanza zero. Quale conclusione è sicura?
 (x) Questo modello, date le altre misure, ne fa a meno. | La frase riguarda il modello e le sue compagne di tabella.
 @ This model, given the other measurements, does without it. | The sentence concerns the model and its companions in the table.
 :::
-::: domanda A chi si parla ¦ Who is being addressed
+::: domanda Spiegazione adatta al destinatario ¦ Explanation suited to the recipient
 Una persona a cui è stato negato un prestito chiede perché. Quale risposta le è più utile?
 @ A person who has been refused a loan asks why. Which answer is most useful to them?
 (x) «Con una rata più bassa di quattrocento euro la risposta sarebbe stata sì». | Riguarda lei, e indica che cosa si può fare.

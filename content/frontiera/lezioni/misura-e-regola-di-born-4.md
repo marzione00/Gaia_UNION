@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una banconota che nessuno può falsificare
+::: problema Banconota quantistica di Wiesner
 Intorno al $1970$ uno studente, Stephen Wiesner, immaginò una banconota con venti fotoni intrappolati dentro. La banca sceglie a caso la polarizzazione di ognuno fra quattro, e annota l'elenco accanto al numero di serie. Chi la controlla in banca, conoscendo l'elenco, verifica ogni fotone. Il falsario ha la banconota in mano e tutto il tempo che vuole. Perché non riesce a farne due?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 La copiatrice del laboratorio è una porta controllata: il qubit da copiare fa da controllo, un qubit in $\ket0$ fa da foglio bianco.
 
-::: previsione Copiare la metà esatta
+::: previsione Copia di una sovrapposizione
 Su $\ket0$ e $\ket1$ è perfetta. Le si dà $\ket+=\tfrac{\ket0+\ket1}{\sqrt2}$. Con quale probabilità il risultato supera l'esame «siete due copie di $\ket+$»?
 ( ) $100\%$
 ( ) $25\%$
@@ -69,7 +69,7 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 
 - **Uno stato di cui si ha la ricetta** si prepara quante volte si vuole. Le mille esecuzioni di un circuito sono mille preparazioni.
 - **I bit ordinari** si copiano, perché $\ket0$ e $\ket1$ sono perpendicolari. La fotocopiatrice della vita quotidiana è salva.
-- **Uno stato sconosciuto si può spostare**, da un qubit a un altro, purché l'originale vada distrutto. Lo farà il teletrasporto.
+- **Uno stato sconosciuto si può spostare**, da un qubit a un altro, purché l'originale vada distrutto. Lo farà il [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2).
 
 **Contare le prove.** Senza copie, una probabilità si conosce soltanto ripetendo preparazione e misura.
 
@@ -88,7 +88,7 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 
 Il primo tipo di domanda è economico, il secondo caro. Un buon algoritmo quantistico è costruito in modo che la risposta esca intera, con probabilità alta, in poche prove; leggere le ampiezze una per una costerebbe quanto non avere un calcolatore quantistico.
 
-::: approfondimento La copia migliore possibile
+::: approfondimento Clonazione approssimata ottimale
 Se la copia perfetta è vietata, quanto ci si può avvicinare? Vladimír Bužek e Mark Hillery trovarono nel $1996$ una macchina che tratta tutti gli stati allo stesso modo: ognuna delle due copie supera l'esame con probabilità $\tfrac56$, e si dimostrò poi che di meglio non si può. È abbastanza per interessare una spia, e troppo poco per passare inosservata.
 :::
 
@@ -106,7 +106,7 @@ Il numero $z=\braket\psi\varphi$ soddisfa $z=z^2$, quindi è $0$ oppure $1$. Il 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il falsario al lavoro
+::: esempio Probabilità di successo di una contraffazione
 Ogni fotone della banconota è in uno dei quattro stati $\ket0,\ket1,\ket+,\ket-$. Il falsario lo misura nella base $\ket0,\ket1$, e mette in **due** banconote due fotoni nello stato uscito. Con quale probabilità entrambe superano il controllo su quel fotone? E su venti?
 
 **Se la base era quella giusta** le due copie sono perfette: $1$.
@@ -118,7 +118,7 @@ Ogni fotone della banconota è in uno dei quattro stati $\ket0,\ket1,\ket+,\ket-
 **La lettura.** Con la strategia migliore si arriva a $\tfrac34$ per fotone, e bastano poche decine di fotoni in più per tornare al sicuro.
 :::
 
-::: esempio Un algoritmo che riesce una volta su quattro
+::: esempio Ripetizione di un algoritmo verificabile
 Un circuito dà la risposta giusta, che si può controllare, con probabilità $0{,}25$. Quante esecuzioni servono perché la probabilità di non averla mai vista scenda sotto uno su mille?
 
 **Il conto.** $0{,}75^n<0{,}001$ dà $n>\tfrac{\ln0{,}001}{\ln0{,}75}\approx 24{,}01$: $25$ esecuzioni.
@@ -126,7 +126,7 @@ Un circuito dà la risposta giusta, che si può controllare, con probabilità $0
 **La lettura.** Passare da uno su mille a uno su un milione costa altre $24$ esecuzioni. Il rischio cala in modo esponenziale, il lavoro cresce in modo lineare.
 :::
 
-::: esempio Vedere una differenza piccola
+::: esempio Numero di prove per uno scarto piccolo
 Un circuito dovrebbe dare $1$ nel $50\%$ dei casi, e si sospetta che dia il $51\%$. Quante esecuzioni servono perché la differenza valga tre errori tipici? E per distinguere $50\%$ da $50{,}1\%$?
 
 **La prima.** Serve $\varepsilon=\tfrac{0{,}01}3$, quindi $n=\tfrac{0{,}25}{\varepsilon^2}=\tfrac{0{,}25\cdot9}{0{,}0001}=22\,500$.
@@ -169,21 +169,21 @@ Con dieci fotoni il falsario riesce una volta su cento. La banca può rendere la
 
 ## Gli errori tipici {#errori}
 
-::: errore «Allora non si può nemmeno ripetere un esperimento»
+::: errore Ripetibilità degli esperimenti negata dal teorema
 Ripetere vuol dire seguire di nuovo la ricetta. Il divieto riguarda chi riceve uno stato e ne ignora la ricetta.
 :::
 
-::: errore Usare una porta controllata come copia
+::: errore Porta controllata usata come copiatrice
 $C_{10}$ copia le **configurazioni**, e per questo trae in inganno. Su una sovrapposizione produce un intreccio: il primo qubit, da solo, si comporta da quel momento come una moneta, e un'interferenza prevista più avanti sparisce.
 :::
 
-::: errore Aumentare le prove per correggere un errore sistematico
+::: errore Errore sistematico e numero di prove
 Ripetere riduce l'errore casuale. Se la porta ruota sempre di $91°$ invece che di $90°$, un milione di prove danno con grande precisione il valore sbagliato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Vedere un esito raro [base]
+::: esercizio Osservazione di un esito raro [base]
 Un esito ha probabilità $0{,}02$. Quante prove servono per vederlo almeno una volta con probabilità del $95\%$?
 >>> soluzione
 **La condizione.** $0{,}98^n<0{,}05$.
@@ -191,7 +191,7 @@ Un esito ha probabilità $0{,}02$. Quante prove servono per vederlo almeno una v
 **Il conto.** $n>\tfrac{\ln0{,}05}{\ln0{,}98}\approx 148{,}3$: $149$ prove. Regola a mente: circa $\tfrac3p$.
 :::
 
-::: esercizio La copiatrice su un altro stato [base]
+::: esercizio Azione della porta controllata su una sovrapposizione [base]
 Applica la porta controllata a $\bigl(0{,}6\ket0+0{,}8\ket1\bigr)\ket0$. Scrivi il risultato e lo stato di due vere copie, e calcola la probabilità che il primo superi l'esame.
 >>> soluzione
 **Ottenuto.** $0{,}6\ket{00}+0{,}8\ket{11}$.
@@ -201,7 +201,7 @@ Applica la porta controllata a $\bigl(0{,}6\ket0+0{,}8\ket1\bigr)\ket0$. Scrivi 
 **L'esame.** $(0{,}6\cdot0{,}36+0{,}8\cdot0{,}64)^2=0{,}728^2\approx 0{,}53$.
 :::
 
-::: esercizio Un preventivo per il laboratorio [medio]
+::: esercizio Costo di una tomografia a un qubit [medio]
 Per ricostruire lo stato di un qubit si misurano tre assi, e si vuole un errore tipico di $0{,}01$ su ogni probabilità. Quante preparazioni servono, nel caso peggiore? Ogni preparazione dura $200$ microsecondi: quanto tempo occorre? E per un errore di $0{,}001$?
 >>> soluzione
 **Le preparazioni.** $3\cdot\tfrac1{4\cdot0{,}01^2}=3\cdot2500=7500$.
@@ -211,7 +211,7 @@ Per ricostruire lo stato di un qubit si misurano tre assi, e si vuole un errore 
 **Dieci volte più precisi** costa cento volte di più: due minuti e mezzo.
 :::
 
-::: esercizio Votare a maggioranza [medio]
+::: esercizio Amplificazione per voto a maggioranza [medio]
 Una risposta sì o no è giusta con probabilità $\tfrac23$, e manca un modo di verificarla. Con tre esecuzioni e il voto a maggioranza, quanto spesso si indovina? Con cinque? Perché $\tfrac12$ sarebbe un disastro?
 >>> soluzione
 **Con tre.** $\left(\tfrac23\right)^3+3\left(\tfrac23\right)^2\tfrac13=\tfrac8{27}+\tfrac{12}{27}=\tfrac{20}{27}\approx 74\%$.
@@ -221,7 +221,7 @@ Una risposta sì o no è giusta con probabilità $\tfrac23$, e manca un modo di 
 **Con $\tfrac12$** il voto resta una moneta per qualunque numero di prove. Serve un vantaggio, anche piccolo, purché fisso.
 :::
 
-::: esercizio Cancellare è altrettanto vietato [avanzato]
+::: esercizio Teorema di non cancellazione [avanzato]
 Hai due copie dello stesso stato sconosciuto e vorresti una porta che ne azzeri una: $\ket\psi\ket\psi\to\ket\psi\ket0$. Mostra che è impossibile per tutti gli stati. Come si concilia con il fatto che un qubit si può sempre riportare in $\ket0$ misurandolo?
 >>> soluzione
 **L'impossibilità.** Sarebbe l'inversa della copia. Con i prodotti interni: $z^2=z$ per ogni coppia di stati, cioè $z=0$ o $z=1$.
@@ -231,21 +231,21 @@ Hai due copie dello stesso stato sconosciuto e vorresti una porta che ne azzeri 
 
 ## Hai capito? {#domande}
 
-::: domanda Una copia di riserva
+::: domanda Salvataggio dello stato di un calcolo
 Un programmatore vuole salvare lo stato di un calcolo quantistico a metà, per poter ricominciare da lì in caso di guasto. Che cosa può fare?
 ( ) Copiarlo con porte controllate su altri qubit. | Produrrebbe un intreccio, e guasterebbe l'interferenza seguente.
 ( ) Misurarlo e annotare il risultato. | Resterebbe una sola configurazione.
 (x) Rifare il calcolo dall'inizio, oppure proteggerlo con un codice che corregge gli errori. | I codici distribuiscono lo stato su più qubit senza farne copie.
 :::
 
-::: domanda Che cosa si può copiare
+::: domanda Insiemi di stati clonabili
 Una macchina copia perfettamente $\ket+$ e $\ket-$. Che cosa farà su $\ket0$?
 (x) Produce una coppia intrecciata. | $\ket0$ è combinazione di $\ket+$ e $\ket-$, e la linearità decide il resto.
 ( ) Si blocca. | Una porta dà sempre un risultato.
 ( ) Lo copia, perché $\ket0$ è più semplice. | Per questa macchina $\ket0$ è una sovrapposizione.
 :::
 
-::: domanda Precisione doppia
+::: domanda Prove necessarie per una precisione doppia
 Per stimare una probabilità hai usato $10\,000$ prove. Quante ne servono per dimezzare l'errore?
 (x) $40\,000$ | L'errore cala come uno su radice di $n$.
 ( ) $100\,000\,000$ | Ridurrebbe l'errore di cento volte.
@@ -264,6 +264,6 @@ Per stimare una probabilità hai usato $10\,000$ prove. Quante ne servono per di
 
 **Prima di questa lezione**: [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3); [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
 
-**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1).
+**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1); [Teletrasporto di uno stato](unit:teletrasporto-e-codifica-superdensa-2), dove lo stato si sposta senza copie; [Protocollo BB84](unit:distribuzione-di-chiavi-bb84-1), che ne fa una protezione.
 
 **Per approfondire**: W. K. Wootters, W. H. Zurek, «A single quantum cannot be cloned», 1982; S. Wiesner, «Conjugate coding», 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, capitoli 1 e 6.

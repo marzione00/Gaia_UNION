@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una probabilità di 1,3
+::: problema Regressione lineare su una classe binaria
 Codifichi *versicolor* con $0$ e *virginica* con $1$, e adatti una retta alla larghezza del petalo. Per un petalo di $2{,}5$ cm la retta risponde $1{,}3$. Per uno di $1{,}0$ risponde $-0{,}16$. Che cosa vuol dire?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Spostare la soglia di sicurezza
+::: previsione Funzione logistica e variazioni del punteggio
 Il punteggio di un fiore passa da $0$ a $2$, e la sua probabilità di essere *virginica* da $0{,}50$ a $0{,}88$. Un altro fiore passa da $4$ a $6$. Di quanto cambia la sua probabilità?
 ( ) Anche lei di $0{,}38$, perché il passo è uguale.
 (x) Pochissimo: da $0{,}982$ a $0{,}998$.
@@ -85,7 +85,7 @@ La formula del gradiente è identica a quella dei minimi quadrati, con $p$ al po
 | $+1$ in $x_j$ | aggiunge $b_j$ | moltiplica le quote per $e^{b_j}$ |
 | soluzione | in una riga | per passi |
 
-::: approfondimento Una curva nata dalle popolazioni
+::: approfondimento Verhulst e Berkson
 La curva logistica fu introdotta da Pierre-François Verhulst fra il $1838$ e il $1845$, per descrivere una popolazione che cresce in fretta e poi rallenta quando le risorse scarseggiano. Un secolo più tardi Joseph Berkson la propose per dosi e risposte dei farmaci, al posto della curva normale allora in uso, e coniò la parola *logit* per il logaritmo delle quote. Molti colleghi la trovarono un gioco di prestigio. Oggi è lo strato finale di gran parte delle reti neurali.
 :::
 
@@ -103,7 +103,7 @@ Poiché $\tfrac{\partial z}{\partial b_j}=x_j$, sommando sui casi si trova $\tfr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il fiore del problema
+::: esempio Probabilità di un fiore assegnato
 Con il punteggio $-45{,}272+5{,}7545\,\ell+10{,}4467\,w$, che probabilità ha di essere *virginica* un petalo di $5{,}0\times1{,}7$? E uno di $4{,}5\times1{,}5$?
 
 **Il primo.** $z=-45{,}272+28{,}773+17{,}759=1{,}26$, quindi $p=\sigma(1{,}26)\approx 0{,}78$.
@@ -113,7 +113,7 @@ Con il punteggio $-45{,}272+5{,}7545\,\ell+10{,}4467\,w$, che probabilità ha di
 **La lettura.** Il primo sta vicino al confine, e la risposta lo dice: «probabilmente *virginica*» è diverso da «*virginica*».
 :::
 
-::: esempio Un millimetro in più
+::: esempio Interpretazione di un coefficiente come rapporto di quote
 Di quanto si moltiplicano le quote se il petalo si allarga di un millimetro? E se si allunga di un millimetro?
 
 **Largo.** $e^{10{,}4467\cdot0{,}1}\approx 2{,}84$.
@@ -123,7 +123,7 @@ Di quanto si moltiplicano le quote se il petalo si allarga di un millimetro? E s
 **La lettura.** Il confronto fra i due coefficienti vale perché le unità sono le stesse, centimetri. Con unità diverse direbbe poco.
 :::
 
-::: esempio Il conto della sorpresa
+::: esempio Confronto con la perdita logaritmica
 Due previsori dicono la probabilità di pioggia per tre giorni: A dichiara $0{,}9$, $0{,}8$, $0{,}1$; B dichiara $0{,}99$, $0{,}99$, $0{,}30$. Piove i primi due giorni e anche il terzo. Chi paga meno?
 
 **A.** $-\ln0{,}9-\ln0{,}8-\ln0{,}1\approx 0{,}105+0{,}223+2{,}303=2{,}63$.
@@ -165,21 +165,21 @@ La probabilità passa da $0{,}1$ a $0{,}9$ quando il punteggio va da $-2{,}2$ a 
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere il coefficiente come una probabilità
+::: errore Coefficiente letto come variazione di probabilità
 $b_j=0{,}7$ non vuol dire «settanta per cento in più». Le quote si moltiplicano per $e^{0{,}7}\approx 2$, e la probabilità cambia di una quantità che dipende dal punto di partenza.
 :::
 
-::: errore Fidarsi di coefficienti enormi
+::: errore Coefficienti divergenti per classi separabili
 Se il programma restituisce coefficienti di qualche migliaio, o avverte che non si è fermato, le classi sono separate da una retta. La regola divide bene, e le probabilità che dichiara sono quasi tutte $0$ o $1$, senza giustificazione.
 :::
 
-::: errore Credere che il confine sia una curva
+::: errore Forma della frontiera di decisione
 La curva a esse è quella della probabilità. Il confine, dove $p=\tfrac12$, è la retta $z=0$. Per un confine curvo servono colonne curve, come $x^2$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quote e punteggi [base]
+::: esercizio Conversione fra probabilità, quote e punteggio [base]
 Trova quote e punteggio per $p=0{,}5$, $0{,}8$, $0{,}99$. Che probabilità corrisponde a $z=-2$?
 >>> soluzione
 **Quote.** $1$, $4$, $99$. **Punteggi.** $0$, $\ln4\approx 1{,}39$, $\ln99\approx 4{,}60$.
@@ -187,7 +187,7 @@ Trova quote e punteggio per $p=0{,}5$, $0{,}8$, $0{,}99$. Che probabilità corri
 **Il contrario.** $\sigma(-2)=\tfrac1{1+e^2}\approx 0{,}12$.
 :::
 
-::: esercizio Dove sta il confine [base]
+::: esercizio Frontiera e probabilità in una variabile [base]
 Un modello dà $z=-6+2x$. Trova il confine, la probabilità per $x=4$ e l'effetto di un'unità in più.
 >>> soluzione
 **Il confine.** $x=3$.
@@ -195,7 +195,7 @@ Un modello dà $z=-6+2x$. Trova il confine, la probabilità per $x=4$ e l'effett
 **In quattro.** $z=2$, $p\approx 0{,}88$. **Un'unità in più** moltiplica le quote per $e^2\approx 7{,}4$.
 :::
 
-::: esercizio Il modello più povero [medio]
+::: esercizio Modello con la sola costante [medio]
 Con la sola costante $b_0$, mostra che il minimo della sorpresa si ha quando $\sigma(b_0)$ è la quota di uno fra i dati. Con $30$ uno su $100$, quanto valgono $b_0$ e la sorpresa media?
 >>> soluzione
 **Il gradiente.** $\tfrac1n\sum(p-y_i)=p-\bar y=0$, quindi $p=\bar y$.
@@ -203,7 +203,7 @@ Con la sola costante $b_0$, mostra che il minimo della sorpresa si ha quando $\s
 **I numeri.** $b_0=\ln\tfrac{0{,}3}{0{,}7}\approx -0{,}85$ e sorpresa $-0{,}3\ln0{,}3-0{,}7\ln0{,}7\approx 0{,}61$. È l'entropia di una moneta truccata, e il punteggio da battere.
 :::
 
-::: esercizio Un passo di discesa [medio]
+::: esercizio Passo di discesa del gradiente [medio]
 Due casi: $x=1$ con $y=1$ e $x=-1$ con $y=0$, senza costante. Da $b=0$ fai un passo di discesa con lunghezza $1$ sulla sorpresa media. Quanto vale $b$, e quanto è calata la sorpresa?
 >>> soluzione
 **Il gradiente.** Con $p=\tfrac12$ per entrambi, $\tfrac12\big[(\tfrac12-1)\cdot1+(\tfrac12-0)\cdot(-1)\big]=-\tfrac12$.
@@ -213,7 +213,7 @@ Due casi: $x=1$ con $y=1$ e $x=-1$ con $y=0$, senza costante. Da $b=0$ fai un pa
 **Continuando.** I due casi sono separati da una retta: $b$ crescerebbe per sempre.
 :::
 
-::: esercizio Perché proprio la sorpresa [avanzato]
+::: esercizio Perdita logaritmica come regola propria [avanzato]
 La vera probabilità è $q$ e si dichiara $p$. Mostra che la sorpresa media $-q\ln p-(1-q)\ln(1-p)$ è minima per $p=q$. Vale lo stesso per $q(1-p)^2+(1-q)p^2$? E per la perdita $|y-p|$?
 >>> soluzione
 **La sorpresa.** La derivata $-\tfrac qp+\tfrac{1-q}{1-p}$ si annulla per $p=q$, ed è crescente.
@@ -225,21 +225,21 @@ La vera probabilità è $q$ e si dichiara $p$. Mostra che la sorpresa media $-q\
 
 ## Hai capito? {#domande}
 
-::: domanda Un coefficiente negativo
+::: domanda Interpretazione di un coefficiente negativo
 In un modello sul rischio di guasto il coefficiente delle ore di manutenzione è $-0{,}5$. Che cosa dice?
 (x) Ogni ora moltiplica le quote di guasto per circa $0{,}61$. | $e^{-0{,}5}\approx 0{,}607$.
 ( ) Metà dei guasti dipende dalla manutenzione. | Il coefficiente riguarda le quote, e da solo tace sulle cause.
 ( ) Ogni ora toglie il $50\%$ alla probabilità di guasto. | La probabilità cambia in modo diverso secondo il punto di partenza.
 :::
 
-::: domanda La sicurezza sbagliata
+::: domanda Costo di una certezza sbagliata
 Un modello dichiara $p=0$ per qualcosa che poi accade. Quanto vale la sua sorpresa media sui mille casi della prova?
 (x) Infinita. | $-\ln0$ è infinito, e una media con un termine infinito è infinita.
 ( ) Dipende dagli altri casi. | Gli altri possono essere perfetti: il conto resta infinito.
 ( ) Cresce di un millesimo. | Accadrebbe contando gli errori, che pesano tutti uguale.
 :::
 
-::: domanda Un confine ad anello
+::: domanda Frontiera circolare con variabili derivate
 Una classe sta dentro un cerchio, l'altra fuori. Una regressione logistica su $x_1$ e $x_2$ sbaglia metà dei casi. Che cosa fai?
 (x) Aggiungi la colonna $x_1^2+x_2^2$. | Il punteggio diventa una funzione della distanza dal centro, e il confine un cerchio.
 ( ) Rinunci alla logistica. | Basta darle le colonne giuste.

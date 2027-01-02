@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema All the games of noughts and crosses
+::: problema Exhaustive game search in little memory
 You want to know whether at noughts and crosses the first player can always win. You decide to look at **all** the possible games: there are $255\,168$. A friend offers you a warehouse of paper to write them on. Do you really need it? And if the game were larger, and the games a billion billion?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The order of the choices
+::: previsione Order of the quantifiers in a game
 Anna wants $x$ and $y$ to be equal, Bruno wants them different. Each chooses the value of one of the two. Who wins?
 ( ) Always Anna.
 ( ) Always Bruno.
@@ -79,7 +79,7 @@ TQBF is **PSPACE-complete**: it is in PSPACE, and every problem of PSPACE reduce
 
 The certificate of SAT is a list of values. For a game we need a **strategy**, that is an answer to every move of the other, and writing it in full can take an enormous space. This is why PSPACE is thought to be larger than NP. Nobody has proved it: it is open even whether it differs from P.
 
-::: approfondimento The game of cities
+::: approfondimento Generalised geography
 One says "Naples", the other must say a city beginning with S, and so on without repetitions; whoever is left without words loses. On an arbitrary atlas, knowing who wins is a PSPACE-complete problem, as are the enlarged versions of many board games. The link between time and memory has had a recent surprise. Since $1975$ it had been known how to save only a little memory with respect to time. In $2025$ Ryan Williams proved that every computation of $t$ steps, on a machine with several tapes, can be redone with about $\sqrt{t\log t}$ cells: a calculation of a million steps, with a few thousand. Memory is even more precious than was believed.
 :::
 
@@ -99,7 +99,7 @@ Now every level **adds** a fixed length. $cs$ levels are enough to reach $2^{cs}
 
 ## Worked examples {#esempi}
 
-::: esempio Three bookmarks for a word
+::: esempio Palindromes in logarithmic space
 **The problem.** Deciding whether a word $n$ long is a palindrome using logarithmic memory.
 
 **The memory.** A counter $i$ from $1$ to $n$, and one symbol. The symmetric place $n+1-i$ is found by moving and counting, with a second counter.
@@ -155,21 +155,21 @@ Noughts and crosses ends in a draw. Without a notebook we visit more than half a
 
 ## Common mistakes {#errori}
 
-::: errore Counting memory every time it is rewritten
+::: errore Space confused with number of writes
 A thousand writes in the same cell take up one cell. Time counts the writes, space counts the different cells.
 :::
 
-::: errore Swapping the order of the quantifiers
+::: errore Exchange of alternating quantifiers
 $\forall y\,\exists x$ lets $x$ be chosen **after** seeing $y$; $\exists x\,\forall y$ asks for a single $x$ good for all. The second statement implies the first, and the converse is false.
 :::
 
-::: errore Believing that little memory means little time
+::: errore Little memory and short time
 With $s$ bits we can count up to $2^s$. Twenty cells allow a million steps without ever repeating; a hundred, more steps than any computer would make.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Before repeating [base]
+::: esercizio Number of configurations [base]
 A machine has $5$ states, a tape of $10$ cells and two symbols. After how many steps, at most, must it halt or repeat itself?
 >>> soluzione
 **The situations.** State, place of the head, content: $5\cdot10\cdot2^{10}=51\,200$.
@@ -177,7 +177,7 @@ A machine has $5$ states, a tape of $10$ cells and two symbols. After how many s
 **The conclusion.** After $51\,200$ steps, if it is still moving, some situation has already appeared twice.
 :::
 
-::: esercizio True or false [base]
+::: esercizio Value of quantified formulas [base]
 Decide: (a) $\exists x\,\forall y\,(x\lor y)$; (b) $\forall x\,\exists y\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$; (c) $\exists y\,\forall x\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$.
 >>> soluzione
 **(a)** True: $x$ true is enough.
@@ -187,7 +187,7 @@ Decide: (a) $\exists x\,\forall y\,(x\lor y)$; (b) $\forall x\,\exists y\,\bigl(
 **(c)** False: no $y$ differs from both true and false.
 :::
 
-::: esercizio Forty turns [medio]
+::: esercizio Cost of forty quantifiers [medio]
 A formula has $40$ variables with alternating quantifiers, and evaluating it for fixed values costs a billionth of a second. How long does the complete visit last? And with $80$ variables? How many values are remembered?
 >>> soluzione
 **Forty.** $2^{40}\approx1.1\cdot10^{12}$ endings: $1100$ seconds, about $18$ minutes.
@@ -197,7 +197,7 @@ A formula has $40$ variables with alternating quantifiers, and evaluating it for
 **The memory.** $40$ values and then $80$. It doubles, while the time is squared.
 :::
 
-::: esercizio Adding with a carry [medio]
+::: esercizio Addition in logarithmic space [medio]
 Two numbers of $n$ digits are in the input. Describe a machine that writes the sum, one digit at a time on a write-only output, with logarithmic memory. How much memory does it take for $n=1000$?
 >>> soluzione
 **The method.** We start from the units. A counter says which digit we are at; we read the two digits in that position, add them with the carry, write the digit and keep the new carry.
@@ -205,7 +205,7 @@ Two numbers of $n$ digits are in the input. Describe a machine that writes the s
 **The memory.** The counter (and an auxiliary one to reach the position), one digit and the carry: for $n=1000$ about $10+10+4+1=25$ bits.
 :::
 
-::: esercizio With limited memory halting is decidable [avanzato]
+::: esercizio Halting with bounded memory [avanzato]
 [Halting](unit:indecidibilita-e-riduzioni-2) is undecidable in general. Prove that it is decidable for the machines which, on every input $n$ long, use at most $n^2$ cells.
 >>> soluzione
 **The limit.** The situations are at most $T=|Q|\cdot n^2\cdot k^{n^2}$, a number computed from $M$ and $n$.
@@ -217,21 +217,21 @@ Two numbers of $n$ digits are in the input. Describe a machine that writes the s
 
 ## Did you get it? {#domande}
 
-::: domanda Why NP is in PSPACE
+::: domanda Inclusion of NP in PSPACE
 The certificates to try are exponentially many. Why does the memory stay polynomial?
 ( ) Because only some are tried. | All of them are tried: it is time that grows.
 (x) Because every trial reuses the space of the previous one. | We wipe and start again.
 ( ) Because the certificates are compressed. | Each already has polynomial length, and one at a time is enough.
 :::
 
-::: domanda A strategy in place of a list
+::: domanda Certificates and strategies
 Why is there no evident short certificate for TQBF?
 (x) Because the winner must have an answer to every move of the other. | The possible moves multiply at every turn.
 ( ) Because the problem is undecidable. | It is decided with little memory and much patience.
 ( ) Because the formula is longer. | The length is the same as in SAT.
 :::
 
-::: domanda A situation that returns
+::: domanda Repetition of a configuration
 A deterministic machine passes twice through the same situation: same state, same heads, same tape. What happens?
 ( ) It is about to halt. | If it halted, it would have done so the first time.
 ( ) It depends on how much time has passed. | The time elapsed is not part of the situation.

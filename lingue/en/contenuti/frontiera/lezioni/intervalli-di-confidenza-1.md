@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How long the journey takes
+::: problema Interval estimate of a mean duration
 For eight mornings you measure the time of your journey: $31,28,34,30,27,33,29,36$ minutes. The mean is $31$. Another week would give a slightly different mean. You want to write a stretch, from a minimum to a maximum, that contains the true mean duration, and you want to be able to say how often a stretch built this way succeeds.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A hundred nets
+::: previsione Coverage of a hundred intervals
 A hundred nets at $95\%$ are thrown, each with a new sample. What do you expect to see?
 ( ) Exactly five miss the target.
 ( ) All of them catch it: the $95\%$ concerns how close they get.
@@ -77,7 +77,7 @@ $$P\Big(\parte{r}{\bar X-1.96\tfrac\sigma{\sqrt n}}\le\parte{v}{\mu}\le\parte{r}
 
 The $95\%$ is a convention. A higher level pays when missing the true value is expensive, a lower one when only a rough idea is needed.
 
-::: approfondimento A word on trial
+::: approfondimento Jerzy Neyman and confidence
 In $1934$ the Polish mathematician Jerzy Neyman presented in London a new way of building intervals and called them “confidence” intervals. At the end of the meeting the economist Arthur Bowley, who was to thank him, wondered aloud whether that “confidence” was a “confidence trick”, a swindle. The doubt was serious: the sentence “the parameter is here with probability $95\%$” was precisely what everyone would have liked to say, and Neyman's construction spoke of something else, namely how often the method works. Ninety years later the misunderstanding is still the most common in statistics.
 :::
 
@@ -91,7 +91,7 @@ In $1934$ the Polish mathematician Jerzy Neyman presented in London a new way of
 
 ## Worked examples {#esempi}
 
-::: esempio A known scale
+::: esempio Interval with known variance
 A scale has bell-shaped errors with standard deviation $\sigma=2$ grams, measured over years of use. Four weighings of a parcel give on average $503$ grams. Find the interval at $95\%$. How many weighings are needed for a net $2$ grams wide in all?
 
 **The interval.** The standard error is $\tfrac2{\sqrt4}=1$: $503\pm 1.96$, from $501.04$ to $504.96$.
@@ -99,7 +99,7 @@ A scale has bell-shaped errors with standard deviation $\sigma=2$ grams, measure
 **The weighings.** We need $1.96\cdot\tfrac2{\sqrt n}\le 1$, that is $n\ge 15.4$: sixteen weighings.
 :::
 
-::: esempio Twenty intervals in a report
+::: esempio Expected errors in twenty intervals
 A report contains twenty intervals at $95\%$, calculated on independent data. With what probability do they all contain their true value?
 
 **The calculation.** $0.95^{20}\approx 0.36$.
@@ -133,21 +133,21 @@ The second column is the width of the net, the third the frequency of successes.
 
 ## Common mistakes {#errori}
 
-::: errore “The true value is here with probability 95%”
+::: errore Confidence read as a probability of the parameter
 After seeing the data, the interval contains the true value or misses it. The $95\%$ is the frequency with which the method succeeds. For a probability on the parameter we need a starting opinion, as in the update of the [lesson on estimates](unit:stima-4).
 :::
 
-::: errore Believing that it contains 95% of the data
+::: errore Interval referred to the individual data
 The interval for the mean narrows as much as we like as $n$ increases. The data stay as spread as before. With a thousand mornings the mean is known to within a few seconds, and tomorrow's journey is as uncertain as today.
 :::
 
-::: errore Expecting a new study to fall in the interval
+::: errore Interval referred to a replication
 The mean of a replication falls in the old $95\%$ interval about $83$ times out of $100$: both the first and the second mean fluctuate, and their distance has an error larger by a factor $\sqrt2$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Water bottles [base]
+::: esercizio Interval and sample size for a mean [base]
 A machine fills bottles with known standard deviation $\sigma=6$ millilitres. In $36$ bottles the mean is $498$. Write the intervals at $90\%$ and at $99\%$. Is the value $500$ inside?
 >>> soluzione
 **The standard error.** $\tfrac6{\sqrt{36}}=1$.
@@ -155,7 +155,7 @@ A machine fills bottles with known standard deviation $\sigma=6$ millilitres. In
 **The intervals.** At $90\%$: from $496.36$ to $499.65$, and $500$ is outside. At $99\%$: from $495.42$ to $500.58$, and $500$ is inside.
 :::
 
-::: esercizio True or false [base]
+::: esercizio Correct statements about an interval [base]
 An interval at $95\%$ for the mean height of the students of a course is $[168,172]$. Which sentences are correct? (a) $95\%$ of the students are between $168$ and $172$ tall. (b) A method that succeeds $95$ times out of $100$ has produced this stretch. (c) Doubling the students measured halves the width.
 >>> soluzione
 **The first.** False: it concerns the mean, and the individual heights are much more spread out.
@@ -165,7 +165,7 @@ An interval at $95\%$ for the mean height of the students of a course is $[168,1
 **The third.** False: the width is divided by $\sqrt2\approx 1.41$.
 :::
 
-::: esercizio A one-sided interval [medio]
+::: esercizio One-sided confidence bound [medio]
 Of a cable we only care that it is strong enough. With $\sigma=4$, $n=16$ and mean $52$ build a lower limit: a number $A$ with $P(A\le\mu)=0.95$. Why is it higher than the left end of the two-sided interval?
 >>> soluzione
 **The pivot.** $P(Z\le 1.645)=0.95$ is equivalent to $P\big(\mu\ge\bar X-1.645\tfrac\sigma{\sqrt n}\big)=0.95$.
@@ -175,7 +175,7 @@ Of a cable we only care that it is strong enough. With $\sigma=4$, $n=16$ and me
 **The comparison.** With two sides the end is $50.04$. By giving up saying anything about the maximum, the whole $5\%$ of error is spent on one side only.
 :::
 
-::: esercizio The replication [medio]
+::: esercizio Capture probability of a replication [medio]
 Check the number $83\%$ of the common errors. Two independent means have the same known standard error $s$. With what probability does the second fall in $\bar X_1\pm 1.96\,s$?
 >>> soluzione
 **The distance.** $\bar X_2-\bar X_1$ has mean zero and standard deviation $s\sqrt2$.
@@ -183,7 +183,7 @@ Check the number $83\%$ of the common errors. Two independent means have the sam
 **The probability.** $P\big(|Z|\le\tfrac{1.96}{\sqrt2}\big)=P(|Z|\le 1.386)\approx 0.834$.
 :::
 
-::: esercizio The pivot of the maximum [avanzato]
+::: esercizio Interval for the maximum of a uniform distribution [avanzato]
 $X_1,\dots,X_n$ are uniform between $0$ and $\theta$ and $M$ is the largest. Show that $\tfrac M\theta$ is a pivot and build an interval at $95\%$ for $\theta$ starting from $M$. Apply it to $n=4$, $M=60$.
 >>> soluzione
 **The law.** $P\big(\tfrac M\theta\le u\big)=u^n$ for $0\le u\le 1$: all the data must lie below $u\theta$. The parameter has vanished, so it is a pivot.
@@ -195,21 +195,21 @@ $X_1,\dots,X_n$ are uniform between $0$ and $\theta$ and $M$ is the largest. Sho
 
 ## Did you get it? {#domande}
 
-::: domanda What is repeated
+::: domanda Object of the confidence
 In the phrase “confidence of $95\%$”, what does the $95\%$ refer to?
 (x) To the share of samples for which the method produces an interval that contains the true value. | It is the frequency with which the throw succeeds.
 ( ) To the share of data inside the interval. | With many data the interval contains very few of them.
 ( ) To the probability that $\mu$ lies in this interval already calculated. | $\mu$ is fixed and by now so is the interval: only the throw is random.
 :::
 
-::: domanda Is narrower better?
+::: domanda Width and reliability
 Two groups publish intervals at $95\%$ for the same quantity, one $2$ wide and one $10$ wide. What can you say?
 (x) The first used more data, or less spread data. | For the same level the width depends on $\tfrac\sigma{\sqrt n}$.
 ( ) The wider one is more cautious, so more reliable. | The declared reliability is identical.
 ( ) The narrower one is more likely to contain the true value. | The level is the same: they succeed with the same frequency.
 :::
 
-::: domanda One hundred per cent
+::: domanda Confidence of one hundred per cent
 Why does nobody use $100\%$ intervals for the mean?
 ( ) Because the calculation is too long. | The result is immediate and useless.
 ( ) Because infinite data would be needed. | Even with very many data a finite net fails with some probability, however small we want it.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un cavo capriccioso
+::: problema Trasmissione con errori casuali
 Un cavo trasporta qubit. Una volta su dieci, senza avvertire, applica una $X$ e scambia $\ket0$ con $\ket1$. Chi spedisce zeri e uni trova un errore ogni dieci. Un'amica spedisce $\ket+$ e $\ket-$, e giura che il cavo è perfetto. Ha ragione?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio si sceglie un rumore, la probabilità del guasto e quante volte di fila agisce. Il contorno verde è l'immagine della sfera, la freccia gialla l'immagine dello stato scelto.
 
-::: previsione Dieci piccoli guasti
+::: previsione Composizione di dieci canali
 Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $10\%$, per dieci volte di fila. Quanto resta della freccia di $\ket+$?
 ( ) Zero: dieci volte il dieci per cento fa cento.
 (x) Circa un decimo.
@@ -98,7 +98,7 @@ Lo scambio al $10\%$ ha $F\approx93{,}3\%$. Anche una perdita al $13{,}3\%$ ha l
 
 **Le forme proibite.** Per i rumori che lasciano fermo il centro le tre lunghezze devono soddisfare $|k_x\pm k_y|\le|1\pm k_z|$. La frittella $(1,1,0)$ è esclusa: $2\le1$ è falso. È escluso anche $(-1,-1,-1)$, la macchina che rovescerebbe **ogni** stato nel suo opposto.
 
-::: approfondimento Fotografare un rumore sconosciuto
+::: approfondimento Tomografia di processo
 Davanti a una porta vera non si sa quale rumore l'accompagni. Lo si può ricostruire: si preparano quattro stati, come $\ket0$, $\ket1$, $\ket+$ e quello lungo $y$, si fanno passare, e di ognuno si misurano le tre medie. Dodici numeri fissano tutto, tre per lo spostamento e nove per la deformazione. Con due qubit i numeri sono $240$, con tre $4032$: il metodo, che si chiama tomografia di processo, diventa presto impraticabile. Per questo le macchine si valutano con prove più furbe, che danno un numero solo e che vedremo nella [stazione sulle piattaforme](unit:piattaforme-fisiche-4).
 :::
 
@@ -114,7 +114,7 @@ Davanti a una porta vera non si sa quale rumore l'accompagni. Lo si può ricostr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il cavo del problema
+::: esempio Canale di scambio al $10\%$
 Scambio al $10\%$. Trova che cosa esce per $\ket0$, per $\ket+$ e per lo stato a $60°$ dalla verticale.
 
 **I fattori.** $(1;0{,}8;0{,}8)$.
@@ -124,7 +124,7 @@ Scambio al $10\%$. Trova che cosa esce per $\ket0$, per $\ket+$ e per lo stato a
 **La lettura.** L'amica del problema ha trovato la direzione protetta. Un codice correttore, come vedremo, costruisce una direzione protetta anche quando la natura non ne offre.
 :::
 
-::: esempio Una misura che nessuno legge
+::: esempio Misura non registrata come canale
 Qualcuno misura il qubit nella base $0,1$ e butta il risultato. Che rumore è?
 
 **Gli operatori.** $K_0=\ket0\bra0$ e $K_1=\ket1\bra1$: $\rho$ perde gli elementi fuori dalla diagonale.
@@ -134,7 +134,7 @@ Qualcuno misura il qubit nella base $0,1$ e butta il risultato. Che rumore è?
 **La lettura.** Due storie diverse, una spia che guarda e un segno che cambia a caso, producono lo stesso canale. Anche i rumori, come le miscele, hanno molte ricette.
 :::
 
-::: esempio Tre guasti dello stesso peso?
+::: esempio Confronto fra tre canali
 Confronta la fedeltà media di scambio, perdita e caduta, tutti con probabilità $10\%$.
 
 **Lo scambio.** $\tfrac12+\tfrac{1+0{,}8+0{,}8}6\approx0{,}933$.
@@ -199,21 +199,21 @@ Soltanto la caduta sposta il centro: verso $\ket0$, perché è l'unico di questi
 
 ## Gli errori tipici {#errori}
 
-::: errore Sommare le probabilità dei guasti
+::: errore Somma delle probabilità di errore
 Dieci guasti al $10\%$ non portano al $100\%$. I fattori si moltiplicano, e il risultato si avvicina al caso senza raggiungerlo.
 :::
 
-::: errore Provare una macchina con zeri e uni
+::: errore Collaudo con i soli stati di base
 Il rumore del segno lascia passare $\ket0$ e $\ket1$ senza un graffio, e distrugge ogni sovrapposizione. Un collaudo nella sola base $0,1$ lo dichiara assente.
 :::
 
-::: errore Credere che ogni rumore renda più confusi
+::: errore Aumento di entropia attribuito a ogni canale
 Uno stato al centro della palla, dopo molte cadute, è $\ket0$, puro. Perdere energia mette ordine: è il modo più semplice di preparare un qubit, basta aspettare. Il prezzo è che $\ket1$ e ogni altro stato finiscono nello stesso punto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio I tre fattori [base]
+::: esercizio Canale di inversione del segno [base]
 Il segno si rovescia con probabilità $15\%$. Dove finisce lo stato $(0{,}6;0;0{,}8)$? Con quale probabilità si legge $0$?
 >>> soluzione
 **I fattori.** $(0{,}7;0{,}7;1)$: il punto va in $(0{,}42;0;0{,}8)$.
@@ -221,7 +221,7 @@ Il segno si rovescia con probabilità $15\%$. Dove finisce lo stato $(0{,}6;0;0{
 **La lettura.** $\tfrac{1{,}8}2=0{,}9$, come prima del rumore.
 :::
 
-::: esercizio Quante volte [base]
+::: esercizio Numero di porte prima della depolarizzazione [base]
 Una porta perde lo stato con probabilità $1\%$. Dopo quante porte la freccia è lunga la metà?
 >>> soluzione
 **L'equazione.** $0{,}99^n=\tfrac12$.
@@ -229,7 +229,7 @@ Una porta perde lo stato con probabilità $1\%$. Dopo quante porte la freccia è
 **Il numero.** $n=\tfrac{\ln0{,}5}{\ln0{,}99}\approx69$.
 :::
 
-::: esercizio L'ordine conta [medio]
+::: esercizio Composizione di canali diversi [medio]
 Uno scambio al $10\%$ e una caduta con $\gamma=0{,}2$ agiscono uno dopo l'altro su $\ket1$. Calcola $z$ alla fine nei due ordini.
 >>> soluzione
 **Prima lo scambio.** $z=-1\to-0{,}8\to0{,}8\cdot(-0{,}8)+0{,}2=-0{,}44$.
@@ -239,7 +239,7 @@ Uno scambio al $10\%$ e una caduta con $\gamma=0{,}2$ agiscono uno dopo l'altro 
 **Perché.** Lo spostamento $+0{,}2$ viene accorciato dallo scambio soltanto se è già avvenuto. Fra rumori che lasciano fermo il centro, con gli stessi assi, l'ordine è indifferente.
 :::
 
-::: esercizio Un rumore da una porta [medio]
+::: esercizio Canale da un'interazione con l'ambiente [medio]
 Un qubit esterno è in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ e comanda un CNOT sul tuo qubit. Poi si perde. Dimostra che subisci uno scambio con probabilità $p$.
 >>> soluzione
 **Lo stato.** $\sqrt{1-p}\,\ket0_e\ket\psi+\sqrt p\,\ket1_eX\ket\psi$.
@@ -247,7 +247,7 @@ Un qubit esterno è in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ e comanda un CNOT sul 
 **La somma.** Dimenticando l'esterno: $(1-p)\ket\psi\bra\psi+p\,X\ket\psi\bra\psi X$. Gli operatori sono $\sqrt{1-p}\,I$ e $\sqrt p\,X$. $\square$
 :::
 
-::: esercizio La macchina impossibile [avanzato]
+::: esercizio Inversione universale e positività completa [avanzato]
 Una macchina che porta ogni stato nel suo opposto avrebbe fattori $(-1,-1,-1)$. Mescolando $X$, $Y$ e $Z$ con uguale probabilità, quali fattori si ottengono? Con quale probabilità lo stato in uscita è l'opposto di quello in entrata?
 >>> soluzione
 **I fattori.** $X$ dà $(1,-1,-1)$, $Y$ dà $(-1,1,-1)$, $Z$ dà $(-1,-1,1)$. La media è $\bigl(-\tfrac13,-\tfrac13,-\tfrac13\bigr)$.
@@ -259,21 +259,21 @@ Una macchina che porta ogni stato nel suo opposto avrebbe fattori $(-1,-1,-1)$. 
 
 ## Hai capito? {#domande}
 
-::: domanda Un segno a caso
+::: domanda Canale con probabilità un mezzo
 Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $\tfrac12$. Che cosa resta di $\ket+$?
 ( ) $\ket+$ metà delle volte, quindi metà della freccia. | Le altre volte è $\ket-$, che punta dalla parte opposta e cancella.
 (x) Il centro della palla, una moneta. | Il fattore è $1-2\cdot\tfrac12=0$.
 ( ) Uno zero, perché il segno è sparito. | $z$ resta nullo: lo stato è al centro.
 :::
 
-::: domanda Dove scrivere un bit
+::: domanda Base di codifica ottimale
 Un cavo ha fattori $(0{,}3;0{,}3;0{,}95)$. Devi mandare un bit ordinario. Quali stati usi?
 ( ) È uguale: conta la fedeltà media. | La fedeltà media tace sulla direzione, ed è la direzione che decide.
 (x) $\ket0$ e $\ket1$. | Restano a distanza $1{,}9$, e si sbaglia il $2{,}5\%$ delle volte.
 ( ) $\ket+$ e $\ket-$. | Lungo $x$ la distanza scende a $0{,}6$.
 :::
 
-::: domanda Uno scambio certo
+::: domanda Errore certo e canale reversibile
 Il cavo applica $X$ con probabilità $100\%$. Quanto è rumoroso?
 ( ) È il peggiore possibile. | Il peggiore è al $50\%$, dove due direzioni si annullano.
 ( ) Quanto uno al $90\%$, più o meno. | Al $90\%$ resta un fattore $0{,}8$ in modulo, un danno vero.
@@ -291,6 +291,6 @@ Il cavo applica $X$ con probabilità $100\%$. Quanto è rumoroso?
 
 **Prima di questa lezione**: [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2); [Porte come rotazioni della sfera](unit:porte-a-un-qubit-2).
 
-**Dopo questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4).
+**Dopo questa lezione**: [Rilassamento e decoerenza](unit:matrici-densita-e-canali-4); [Fedeltà e distillazione](unit:teletrasporto-e-codifica-superdensa-3), per misurare quanto vale una coppia rovinata.
 
 **Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezioni 8.2 e 8.3; K. Kraus, *States, Effects, and Operations*, 1983; V. Bužek, M. Hillery, R. F. Werner, «Optimal manipulations with qubits: universal-NOT gate», 1999.

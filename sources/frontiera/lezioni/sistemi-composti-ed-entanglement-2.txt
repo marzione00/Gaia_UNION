@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due stati quasi uguali ¦ Two almost equal states
+::: problema Criterio per riconoscere l'intreccio ¦ Criterion for recognising entanglement
 Due laboratori ti mandano le loro coppie. La prima è $\tfrac1{\sqrt7}(2,1,-1,1)$, la seconda $\tfrac1{\sqrt{10}}(2,1,-2,-1)$: le quattro ampiezze di $\ket{00},\ket{01},\ket{10},\ket{11}$. I numeri si somigliano. Una delle due coppie è fatta di due qubit che non si conoscono, l'altra di due qubit legati quasi quanto è possibile. Quale? E quanto?
 @ Two laboratories send you their pairs. The first is $\tfrac1{\sqrt7}(2,1,-1,1)$, the second $\tfrac1{\sqrt{10}}(2,1,-2,-1)$: the four amplitudes of $\ket{00},\ket{01},\ket{10},\ket{11}$. The numbers look alike. One of the two pairs is made of two qubits that do not know each other, the other of two qubits bound almost as much as possible. Which one? And how much?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la prima coppia del problema. Le quattro ampiezze si scrivono prima di normalizzare, e il laboratorio divide per la lunghezza.
 @ In the laboratory the first pair of the problem. The four amplitudes are written before normalizing, and the laboratory divides by the length.
-::: previsione Quanto è lunga la freccia? ¦ How long is the arrow?
+::: previsione Lunghezza del vettore di Bloch ridotto ¦ Length of the reduced Bloch vector
 Le righe sono $(2,1)$ e $(-1,1)$, quasi perpendicolari. Quanto è lunga, sulla sfera, la freccia che resta a ogni qubit da solo? Lunghezza $1$ vuol dire uno stato pieno, $0$ una moneta in ogni direzione.
 @ The rows are $(2,1)$ and $(-1,1)$, almost perpendicular. How long, on the sphere, is the arrow left to each qubit alone? Length $1$ means a full state, $0$ a coin in every direction.
 = ( ) $1$
@@ -91,7 +91,7 @@ Il numero di termini è il **rango** della tabella: uno per i prodotti, due per 
 4. Per contarlo in bit: $S=-p\log_2p-(1-p)\log_2(1-p)$, l'entropia dei due pesi, che va da $0$ a $1$.
 @ To count it in bits: $S=-p\log_2p-(1-p)\log_2(1-p)$, the entropy of the two weights, which goes from $0$ to $1$.
 :::
-::: approfondimento Un legame geloso ¦ A jealous bond
+::: approfondimento Monogamia dell'intreccio ¦ Monogamy of entanglement
 Con tre qubit compare una regola nuova. Se il primo e il secondo sono legati al massimo, il terzo resta fuori: il loro stato è puro, quindi un prodotto con tutto il resto. Più in generale, i quadrati dei legami che un qubit ha con gli altri sommano a non più di $1$. Si chiama **monogamia** dell'intreccio. Una spia che volesse legarsi al qubit di Ada dovrebbe indebolire il legame con quello di Bruno, e i due se ne accorgerebbero confrontando qualche risposta.
 @ With three qubits a new rule appears. If the first and the second are bound to the maximum, the third is left out: their state is pure, hence a product with everything else. More generally, the squares of the bonds a qubit has with the others add up to no more than $1$. This is called the **monogamy** of entanglement. A spy wanting to bind to Ada's qubit would have to weaken its bond with Bruno's, and the two would notice by comparing a few answers.
 :::
@@ -106,7 +106,7 @@ Con tre qubit compare una regola nuova. Se il primo e il secondo sono legati al 
 = $$\ell^2+C^2=(2p-1)^2+4p(1-p)=1.\qquad\square$$
 
 # esempi
-::: esempio I due laboratori ¦ The two laboratories
+::: esempio Prova del determinante su due coppie ¦ Determinant test on two pairs
 Esamina con il metodo le due coppie del problema.
 @ Examine the two pairs of the problem with the method.
 **La prima.** $ad-bc=\tfrac{2\cdot1-1\cdot(-1)}7=\tfrac37$. $C=\tfrac67\approx 0{,}857$, $\ell=\tfrac{\sqrt{13}}7\approx 0{,}515$, pesi $0{,}758$ e $0{,}242$. In bit, $S\approx0{,}80$.
@@ -114,7 +114,7 @@ Esamina con il metodo le due coppie del problema.
 **La seconda.** $\tfrac{2\cdot(-1)-1\cdot(-2)}{10}=0$. La prima riga dà $\tfrac{2\ket0+\ket1}{\sqrt5}$, i coefficienti $1$ e $-1$ danno $\tfrac{\ket0-\ket1}{\sqrt2}$.
 @ **The second.** $\tfrac{2\cdot(-1)-1\cdot(-2)}{10}=0$. The first row gives $\tfrac{2\ket0+\ket1}{\sqrt5}$, the coefficients $1$ and $-1$ give $\tfrac{\ket0-\ket1}{\sqrt2}$.
 :::
-::: esempio Una coppia sbilanciata ¦ An unbalanced pair
+::: esempio Concentrazione dell'intreccio ¦ Entanglement concentration
 La coppia $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$ dà quasi sempre $00$. Quanto è legata? Che cosa vede Ada misurando nella base $\ket+,\ket-$?
 @ The pair $\sqrt{0.9}\,\ket{00}+\sqrt{0.1}\,\ket{11}$ gives $00$ almost always. How bound is it? What does Ada see measuring in the basis $\ket+,\ket-$?
 **Il legame.** $C=2\sqrt{0{,}9\cdot0{,}1}=0{,}6$, $\ell=0{,}8$, $S\approx0{,}47$ bit.
@@ -124,7 +124,7 @@ La coppia $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$ dà quasi sempre $00$.
 **La lettura.** Un qubit da solo, in $\sqrt{0{,}9}\ket0+\sqrt{0{,}1}\ket1$, lungo $x$ darebbe $\ket+$ nell'$80\%$ dei casi. L'intreccio ha cancellato la fase.
 @ **The reading.** A single qubit, in $\sqrt{0.9}\ket0+\sqrt{0.1}\ket1$, along $x$ would give $\ket+$ in $80\%$ of cases. Entanglement has wiped out the phase.
 :::
-::: esempio Sciogliere un legame ¦ Undoing a bond
+::: esempio Rimozione dell'intreccio con una porta ¦ Removal of entanglement by a gate
 Ada e Bruno hanno $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ e vogliono tornare a due qubit indipendenti senza misurare. Ci riescono da lontano? E se Bruno misura?
 @ Ada and Bruno have $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ and want to go back to two independent qubits without measuring. Can they do it from afar? And if Bruno measures?
 **Con porte locali** no: $C$ resta $1$. Serve una porta controllata, quindi i due qubit devono incontrarsi.
@@ -163,21 +163,21 @@ Legame e freccia sono calcolati per strade diverse, il primo dal determinante e 
 @ Bond and arrow are computed along different routes, the first from the determinant and the second from the means of a single qubit. The last column, the sum of the squares, is always $1$.
 
 # errori
-::: errore Tanti termini, tanto legame ¦ Many terms, much bond
+::: errore Numero di termini scambiato per intreccio ¦ Number of terms mistaken for entanglement
 $\ket+\ket+$ ha quattro termini ed è un prodotto; $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ ne ha due ed è intrecciato al massimo. Il numero di termini dipende dalla base in cui si scrive. Quello che conta è il rango della tabella.
 @ $\ket+\ket+$ has four terms and is a product; $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ has two and is maximally entangled. The number of terms depends on the basis in which it is written. What counts is the rank of the table.
 :::
-::: errore Usare la prova su una miscela ¦ Using the test on a mixture
+::: errore Determinante applicato a una miscela ¦ Determinant applied to a mixture
 Il determinante vale per una coppia in uno stato puro, scritto con quattro ampiezze. Una sorgente difettosa che emette a volte uno stato e a volte un altro chiede strumenti diversi, che arriveranno con le matrici densità.
 @ The determinant holds for a pair in a pure state, written with four amplitudes. A faulty source that emits sometimes one state and sometimes another calls for different tools, which will come with density matrices.
 :::
-::: errore Credere che un qubit intrecciato sia «rotto» ¦ Believing that an entangled qubit is “broken”
+::: errore Qubit intrecciato ritenuto difettoso ¦ Entangled qubit believed faulty
 Da solo risponde a caso, e sembra guasto. Insieme al compagno le sue risposte seguono una regola perfetta. Per distinguere un guasto da un legame bisogna confrontare i due elenchi.
 @ Alone it answers at random, and looks faulty. Together with its partner its answers follow a perfect rule. To tell a fault from a bond the two lists must be compared.
 :::
 
 # esercizi
-::: esercizio Tre verdetti ¦ Three verdicts [base]
+::: esercizio Classificazione di tre stati ¦ Classification of three states [base]
 Per ciascuno stato, a meno della normalizzazione, calcola $ad-bc$ e di' se è separabile: $(1,2,2,4)$, $(1,2,2,-4)$, $(0,1,0,3)$.
 @ For each state, up to normalization, compute $ad-bc$ and say whether it is separable: $(1,2,2,4)$, $(1,2,2,-4)$, $(0,1,0,3)$.
 >>> soluzione
@@ -187,7 +187,7 @@ Per ciascuno stato, a meno della normalizzazione, calcola $ad-bc$ e di' se è se
 **Il terzo.** $0-0=0$: separabile, il qubit $0$ è in $\ket1$ e il qubit $1$ in $\tfrac{\ket0+3\ket1}{\sqrt{10}}$.
 @ **The third.** $0-0=0$: separable, qubit $0$ is in $\ket1$ and qubit $1$ in $\tfrac{\ket0+3\ket1}{\sqrt{10}}$.
 :::
-::: esercizio Quanto è forte? ¦ How strong is it? [base]
+::: esercizio Concorrenza e vettore ridotto ¦ Concurrence and reduced vector [base]
 Per lo stato $(1,2,2,-4)$ dell'esercizio precedente calcola $C$, $\ell$ e i due pesi.
 @ For the state $(1,2,2,-4)$ of the previous exercise compute $C$, $\ell$ and the two weights.
 >>> soluzione
@@ -200,7 +200,7 @@ Per lo stato $(1,2,2,-4)$ dell'esercizio precedente calcola $C$, $\ell$ e i due 
 **I pesi.** $\tfrac{1\pm0{,}768}2$: $0{,}884$ e $0{,}116$.
 @ **The weights.** $\tfrac{1\pm0.768}2$: $0.884$ and $0.116$.
 :::
-::: esercizio Scegliere un angolo ¦ Choosing an angle [medio]
+::: esercizio Concorrenza prescelta con una rotazione ¦ Chosen concurrence through a rotation [medio]
 Un circuito applica al qubit $1$, in $\ket0$, una rotazione che dà $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$, e poi $C_{10}$ su $\ket0$. Quanto vale il legame in funzione di $\theta$? Per quale $\theta$ è massimo? E per quale vale $\tfrac12$?
 @ A circuit applies to qubit $1$, in $\ket0$, a rotation giving $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$, and then $C_{10}$ onto $\ket0$. What is the bond as a function of $\theta$? For what $\theta$ is it largest? And for what $\theta$ is it $\tfrac12$?
 >>> soluzione
@@ -213,7 +213,7 @@ Un circuito applica al qubit $1$, in $\ket0$, una rotazione che dà $\cos\tfrac\
 **La metà.** $\sin\theta=\tfrac12$ a $30°$, e di nuovo a $150°$.
 @ **One half.** $\sin\theta=\tfrac12$ at $30°$, and again at $150°$.
 :::
-::: esercizio Una fase nascosta ¦ A hidden phase [medio]
+::: esercizio Concorrenza in funzione di una fase ¦ Concurrence as a function of a phase [medio]
 Quanto vale il legame di $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{11}\bigr)$? Per quali fasi è separabile, per quali è massimo? Quale porta su due qubit produce questa fase?
 @ What is the bond of $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{11}\bigr)$? For which phases is it separable, for which is it largest? Which two-qubit gate produces this phase?
 >>> soluzione
@@ -226,7 +226,7 @@ Quanto vale il legame di $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\
 **La porta** è una fase controllata: moltiplica per $e^{i\varphi}$ la sola configurazione $\ket{11}$. Con fasi piccole crea legami deboli, e molte piattaforme la costruiscono così, lasciando interagire due qubit per un tempo scelto.
 @ **The gate** is a controlled phase: it multiplies only the configuration $\ket{11}$ by $e^{i\varphi}$. With small phases it creates weak bonds, and many platforms build it like this, letting two qubits interact for a chosen time.
 :::
-::: esercizio Nessuna porta locale aiuta ¦ No local gate helps [avanzato]
+::: esercizio Invarianza sotto porte locali ¦ Invariance under local gates [avanzato]
 Una coppia ha legame $C=0{,}6$. Ada fa passare il suo qubit in un filtro che attenua l'ampiezza di $\ket0$ di un fattore $\kappa$ e lascia intatta quella di $\ket1$; se il qubit si ferma, si butta la coppia. Per $\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$ trova $\kappa$ che rende massimo il legame di ciò che passa, e la frequenza con cui passa. Perché questo non contraddice il teorema?
 @ A pair has bond $C=0.6$. Ada passes her qubit through a filter that weakens the amplitude of $\ket0$ by a factor $\kappa$ and leaves that of $\ket1$ intact; if the qubit is stopped, the pair is thrown away. For $\sqrt{0.9}\ket{00}+\sqrt{0.1}\ket{11}$ find the $\kappa$ that makes the bond of what passes largest, and how often it passes. Why does this not contradict the theorem?
 >>> soluzione
@@ -241,7 +241,7 @@ Una coppia ha legame $C=0{,}6$. Ada fa passare il suo qubit in un filtro che att
 :::
 
 # domande
-::: domanda La freccia accorciata ¦ The shortened arrow
+::: domanda Purezza dedotta dalle tre medie ¦ Purity inferred from the three means
 Misuri le tre medie di un qubit che fa parte di una coppia pura e trovi una freccia lunga $0{,}6$. Che cosa sai del legame?
 @ You measure the three means of a qubit belonging to a pure pair and find an arrow of length $0.6$. What do you know about the bond?
 ( ) Nulla: serve anche l'altro qubit. | Per una coppia pura basta uno dei due.
@@ -251,7 +251,7 @@ Misuri le tre medie di un qubit che fa parte di una coppia pura e trovi una frec
 ( ) Vale $0{,}4$. | A sommare a uno sono i quadrati.
 @ It is $0.4$. | It is the squares that add up to one.
 :::
-::: domanda Una porta per Ada ¦ A gate for Ada
+::: domanda Porta locale e concorrenza ¦ Local gate and concurrence
 Ada applica una $H$ al suo qubit di una coppia con legame $0{,}5$. Quanto vale il legame dopo?
 @ Ada applies an $H$ to her qubit of a pair with bond $0.5$. What is the bond afterwards?
 ( ) $1$ | $H$ crea sovrapposizioni, e da sola non lega nulla.
@@ -260,7 +260,7 @@ Ada applica una $H$ al suo qubit di una coppia con legame $0{,}5$. Quanto vale i
 @ $0$ | Only a measurement or a gate on both can undo it.
 = (x) $0{,}5$ | ⟦Il modulo del determinante resta uguale.¦The modulus of the determinant stays the same.⟧
 :::
-::: domanda Due termini bastano ¦ Two terms are enough
+::: domanda Scomposizione di Schmidt ¦ Schmidt decomposition
 Una coppia ha quattro ampiezze tutte diverse da zero. Si può scrivere con due soli termini, in basi scelte apposta?
 @ A pair has four amplitudes all different from zero. Can it be written with only two terms, in specially chosen bases?
 ( ) Solo se è separabile. | In quel caso ne basta uno.

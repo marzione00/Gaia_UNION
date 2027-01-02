@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Lo stesso indirizzo, due valori
+::: problema Indirizzi virtuali e indirizzi fisici
 Si avvia due volte lo stesso programma. Ognuna delle due copie scrive un numero all'indirizzo $4\,210\,688$, il proprio, e poi lo rilegge. La prima trova $1$, la seconda trova $2$, per tutto il tempo che si vuole. In un computer c'è una memoria sola. Come possono due valori diversi stare allo stesso indirizzo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove finisce l'indirizzo
+::: previsione Traduzione di un indirizzo
 Le pagine sono da $16$ byte. La tabella di un programma dice: pagina $0$ nel quadro $5$, pagina $1$ nel quadro $2$. Dove si trova nella memoria vera l'indirizzo $27$ del programma?
 ( ) A $27$
 ( ) A $59$
@@ -77,7 +77,7 @@ Con quattro livelli ogni accesso ne richiederebbe altri quattro per la traduzion
 
 Con $h=0{,}99$ la traduzione costa in media il $4\%$ in più. Funziona per la solita ragione: un programma resta a lungo sulle stesse pagine.
 
-::: approfondimento Copiare senza copiare
+::: approfondimento Copia alla scrittura
 Per avviare un programma i sistemi Unix creano una copia del processo che lo chiede. Copiare un gigabyte di memoria per ogni avvio sarebbe assurdo, e infatti si copia soltanto la **tabella**. Padre e figlio puntano agli stessi quadri, tutti segnati «sola lettura». Finché leggono, la copia unica basta a entrambi. Quando uno dei due scrive, il processore nega il permesso e chiama il sistema. Il sistema riconosce il caso, copia quella pagina soltanto, aggiorna la tabella di chi scriveva e lo fa ripartire. Il programma non si accorge di nulla. Lo stesso meccanismo permette di aprire un file enorme come se fosse già in memoria: le sue pagine arrivano dal disco una per una, quando qualcuno le tocca.
 :::
 
@@ -89,7 +89,7 @@ Per avviare un programma i sistemi Unix creano una copia del processo che lo chi
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tradurre a mano
+::: esempio Traduzione manuale con pagine da $4096$ byte
 Con pagine da $4096$ byte, la pagina `0x403` è nel quadro `0x1F2`. Traduci l'indirizzo `0x403A2C`.
 
 **Il taglio.** $4096=2^{12}$: dodici bit, cioè le ultime tre cifre esadecimali, sono il posto nella pagina. La pagina è `0x403`, il posto `0xA2C`.
@@ -97,7 +97,7 @@ Con pagine da $4096$ byte, la pagina `0x403` è nel quadro `0x1F2`. Traduci l'in
 **La traduzione.** Si cambia la parte sinistra: `0x1F2A2C`. In esadecimale è una sostituzione di cifre, e per questo gli indirizzi si scrivono così.
 :::
 
-::: esempio Quanta memoria copre il TLB
+::: esempio Memoria coperta dal TLB
 Un TLB ha $1536$ traduzioni. Quanta memoria copre con pagine da $4$ KiB? E con pagine da $2$ MiB?
 
 **Pagine piccole.** $1536\cdot4$ KiB $=6$ MiB. Un programma che salta a caso in dieci gigabyte manca quasi sempre anche qui, oltre che nella cache.
@@ -148,21 +148,21 @@ All'inizio i due processi condividono il quadro $2$. Alla prima scrittura ciascu
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che la memoria virtuale sia il disco
+::: errore Memoria virtuale identificata con il disco
 Spesso si chiama così lo spazio su disco usato quando la memoria è piena. La memoria virtuale è la traduzione degli indirizzi, e c'è sempre, anche su una macchina con memoria abbondante. Tenere alcune pagine su disco è uno dei suoi usi.
 :::
 
-::: errore Mandare un indirizzo a un altro programma
+::: errore Puntatore trasferito a un altro processo
 Un puntatore ha senso soltanto dentro il processo che lo ha creato. In un altro lo stesso numero indica un'altra pagina, o nessuna. Fra processi si passano i dati, oppure si chiede al sistema una zona condivisa.
 :::
 
-::: errore Tradurre anche il posto nella pagina
+::: errore Scostamento modificato dalla traduzione
 La tabella cambia soltanto il numero di pagina. Se una traduzione fatta a mano dà un indirizzo le cui ultime cifre sono diverse da quelle di partenza, c'è uno sbaglio.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tradurre con pagine da mille [base]
+::: esercizio Traduzione con pagine da mille byte [base]
 Pagine da $1000$ byte, per fare i conti a mente. La tabella dice $0\to3$, $1\to7$, $2$ assente, $3\to0$. Traduci $1234$, $3999$ e $2500$.
 >>> soluzione
 **Il primo.** Pagina $1$, posto $234$: $7234$.
@@ -172,7 +172,7 @@ Pagine da $1000$ byte, per fare i conti a mente. La tabella dice $0\to3$, $1\to7
 **Il terzo.** Pagina $2$, assente: eccezione di pagina, interviene il sistema.
 :::
 
-::: esercizio Contare pagine e bit [base]
+::: esercizio Numero di pagine e bit di scostamento [base]
 Un indirizzo virtuale ha $32$ bit e le pagine sono da $4$ KiB. Quante pagine ci sono? Quanto occupa una tabella a un livello solo, con $4$ byte per riga? E per cento processi?
 >>> soluzione
 **Le pagine.** $2^{32-12}=2^{20}$, un milione abbondante.
@@ -182,7 +182,7 @@ Un indirizzo virtuale ha $32$ bit e le pagine sono da $4$ KiB. Quante pagine ci 
 **Cento processi.** $400$ MiB, quasi tutti di righe vuote. Anche qui conviene una tabella di tabelle.
 :::
 
-::: esercizio Il tempo con il TLB [medio]
+::: esercizio Tempo medio di accesso con il TLB [medio]
 La memoria risponde in $100$ ns e la tabella ha quattro livelli. Quanto dura in media un accesso con il TLB che copre il $99{,}5\%$ delle richieste? E con il $90\%$? Quale copertura tiene il rallentamento sotto il $10\%$?
 >>> soluzione
 **Le medie.** $100+0{,}005\cdot400=102$ ns. Con il $90\%$: $100+40=140$ ns.
@@ -190,7 +190,7 @@ La memoria risponde in $100$ ns e la tabella ha quattro livelli. Quanto dura in 
 **La soglia.** $4(1-h)\le0{,}1$ dà $h\ge0{,}975$.
 :::
 
-::: esercizio Che cosa si copia davvero [medio]
+::: esercizio Costo effettivo di una copia di processo [medio]
 Un processo usa $1$ GiB in pagine da $4$ KiB e crea una copia di sé con la copia rimandata. La copia modifica $100$ pagine e termina. Quanta memoria si è copiata, tabelle a parte? E se tutti e due modificassero le stesse $100$ pagine? E se il processo avesse pagine da $2$ MiB?
 >>> soluzione
 **Una sola parte scrive.** $100$ pagine: $400$ KiB, meno di un duemillesimo del totale.
@@ -200,7 +200,7 @@ Un processo usa $1$ GiB in pagine da $4$ KiB e crea una copia di sé con la copi
 **Pagine grandi.** Con $100$ scritture sparse si copiano fino a $200$ MiB. La copia rimandata preferisce pagine piccole.
 :::
 
-::: esercizio Quanti livelli [avanzato]
+::: esercizio Numero di livelli della tabella [avanzato]
 Pagine da $2^p$ byte, righe da $8$ byte, indirizzi da $n$ bit. Ogni tabella deve stare in una pagina sola. Quanti livelli servono? Calcola per $n=48$ e $n=57$ con $p=12$, e per $n=48$ con $p=14$. Che cosa si guadagna e che cosa si perde con pagine più grandi?
 >>> soluzione
 **In generale.** Una pagina contiene $2^{p-3}$ righe, cioè $p-3$ bit per livello. I bit da tradurre sono $n-p$: servono $\Big\lceil\dfrac{n-p}{p-3}\Big\rceil$ livelli.
@@ -212,21 +212,21 @@ Pagine da $2^p$ byte, righe da $8$ byte, indirizzi da $n$ bit. Ogni tabella deve
 
 ## Hai capito? {#domande}
 
-::: domanda Chi può leggere la memoria altrui
+::: domanda Protezione fra processi
 Un programma difettoso scrive a un indirizzo a caso. Perché gli altri programmi restano intatti?
 ( ) Perché il compilatore controlla ogni indirizzo. | Molti indirizzi si conoscono soltanto mentre il programma gira.
 (x) Perché nella sua tabella i quadri degli altri non compaiono. | Qualunque numero scriva, la traduzione porta a casa sua o a un'eccezione.
 ( ) Perché ogni programma ha una scheda di memoria separata. | La memoria fisica è una sola.
 :::
 
-::: domanda Le ultime cifre
+::: domanda Invarianza delle ultime cifre
 Con pagine da $4096$ byte, quale coppia può essere un indirizzo virtuale e la sua traduzione?
 (x) `0x12345` e `0x98345` | Cambia la pagina, le ultime tre cifre restano.
 ( ) `0x12345` e `0x12000` | Il posto nella pagina è andato perduto.
 ( ) `0x12345` e `0x98346` | Il posto nella pagina è cambiato, da `345` a `346`.
 :::
 
-::: domanda A che cosa servono i livelli
+::: domanda Vantaggio di una tabella a più livelli
 Perché la tabella delle pagine è divisa in livelli?
 (x) Per evitare di costruire le parti che descrivono memoria mai usata. | Una riga vuota in alto risparmia intere tabelle in basso.
 ( ) Per dare a ogni processo un livello. | Ogni processo ha una tabella completa, con tutti i livelli.

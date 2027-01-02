@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La cassaforte che risponde pari o dispari
+::: problema Stringa segreta e risposte di parità
 Una cassaforte contiene un numero segreto $a$ di $n$ bit. Le si può mostrare un numero $x$, e lei risponde con un bit solo: quanti dei posti accesi in $x$ sono accesi anche in $a$, pari o dispari? Quante domande servono per conoscere $a$?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Il laboratorio tiene un segreto di quattro bit. A sinistra si fanno le domande ordinarie, scegliendo $x$ e guardando la risposta: l'elenco dei segreti ancora possibili si accorcia. Poi si chiede una volta con la macchina quantistica.
 
-::: previsione Dimezzare ogni volta
+::: previsione Informazione di una risposta binaria
 I segreti possibili sono $16$. Con domande ordinarie ben scelte, quanti ne restano dopo tre risposte?
 ( ) Nessuno, con un po' di fortuna.
 ( ) Uno, se si scelgono bene gli $x$.
@@ -79,7 +79,7 @@ Le due spiegazioni parlano dello stesso circuito. La prima fa pensare a $2^n$ ca
 
 **Una costante in più.** Se $f(x)=a\cdot x\oplus b$, il bit $b$ aggiunge un segno comune. La lettura è ancora $a$, e $b$ resta sconosciuto. Con una domanda ordinaria in $x=0$ si trova anche quello.
 
-::: approfondimento Imparare con risposte sbagliate
+::: approfondimento Parità con risposte rumorose
 Se la cassaforte sbaglia ogni tanto, il problema ordinario diventa durissimo: ricostruire $a$ da parità di domande casuali, alcune false, è alla base di cifrari pensati per resistere anche alle macchine quantistiche. Chi può invece interrogare la scatola in sovrapposizione se la cava ancora con poche domande, perché gli errori lasciano comunque su $\ket a$ un'ampiezza grande. La differenza sta nel **modo di accesso**: una raccolta di risposte già scritte su carta non si può interrogare in sovrapposizione.
 :::
 
@@ -93,7 +93,7 @@ Se la cassaforte sbaglia ogni tanto, il problema ordinario diventa durissimo: ri
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre bit a mano
+::: esempio Esecuzione su tre bit
 Il segreto è $a=110$. Scrivi i segni dopo la scatola e controlla l'ampiezza di $\ket{110}$ e di $\ket{100}$.
 
 **I segni.** $a\cdot x=x_2\oplus x_1$: meno per $010,011,100,101$, più per $000,001,110,111$.
@@ -103,7 +103,7 @@ Il segreto è $a=110$. Scrivi i segni dopo la scatola e controlla l'ampiezza di 
 **Verso $100$.** Le ultime $H$ cambiano segno agli $x$ con $x_2=1$. I prodotti sono $+,+,-,-,+,+,-,-$: media $0$.
 :::
 
-::: esempio Domande ordinarie qualunque
+::: esempio Ricostruzione classica della stringa
 Per un segreto di tre bit hai le risposte $f(110)=1$, $f(011)=1$, $f(111)=0$. Quanto vale $a$?
 
 **Le equazioni.** $a_2\oplus a_1=1$, $a_1\oplus a_0=1$, $a_2\oplus a_1\oplus a_0=0$.
@@ -113,7 +113,7 @@ Per un segreto di tre bit hai le risposte $f(110)=1$, $f(011)=1$, $f(111)=0$. Qu
 **La lettura.** Conta che le domande siano indipendenti, cioè che nessuna sia la somma senza riporto delle altre. È il solito [sistema lineare](unit:sistemi-lineari-3), con due sole cifre.
 :::
 
-::: esempio Quanto è grande il circuito
+::: esempio Dimensione del circuito per $100$ bit
 Un segreto di $100$ bit ha $50$ posti accesi. Quante porte ha il circuito quantistico? E quante ne servono, in tutto, a chi fa le domande ordinarie con la stessa scatola?
 
 **Quantistico.** $101$ porte $H$ prima, $100$ dopo, una $X$, $50$ CNOT: $252$ porte.
@@ -161,21 +161,21 @@ La scatola riceve il segreto e gli altri passi no: il programma `Leggi` lo ritro
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare le H sull'uscita
+::: errore Porte di Hadamard omesse sull'uscita
 Con l'uscita in $\ket1$ la scatola intreccia ingressi e uscita. Dopo le ultime $H$ si legge $a$ metà delle volte, e $0\cdots0$ l'altra metà. Il programma sembra guasto a intermittenza, e la causa è una porta mancante.
 :::
 
-::: errore Applicare il metodo a una funzione qualunque
+::: errore Applicazione a funzioni non lineari
 La lettura è un segreto soltanto se $f$ è una parità. Per una funzione diversa escono stringhe varie, con le probabilità della trasformata di Walsh, e nessuna è «la» risposta.
 :::
 
-::: errore Leggere il segreto nell'ordine sbagliato
+::: errore Ordine dei bit nella lettura
 Il qubit $0$ porta il bit meno significativo. I conteggi di Qiskit lo scrivono a destra, gli elenchi di Q# lo mettono per primo. Con un segreto palindromo come $1001$ l'errore passa inosservato: conviene provare con uno asimmetrico.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Parità a mano [base]
+::: esercizio Calcolo di parità [base]
 Il segreto è $a=1011$. Quanto vale $f$ per $x=1111$, $x=0110$, $x=1010$?
 >>> soluzione
 **I posti in comune.** $1111$: tre, quindi $1$. $0110$: uno solo, quindi $1$. $1010$: due, quindi $0$.
@@ -183,7 +183,7 @@ Il segreto è $a=1011$. Quanto vale $f$ per $x=1111$, $x=0110$, $x=1010$?
 **Un controllo.** $1111\oplus0110=1001$, e $f(1001)=1\oplus1=0$: i posti in comune sono infatti due.
 :::
 
-::: esercizio Disegnare la scatola [base]
+::: esercizio Circuito dell'oracolo di parità [base]
 Quali CNOT compongono la scatola di $a=10010$, con l'uscita sul qubit $u$? E la scatola di $f(x)=a\cdot x\oplus1$?
 >>> soluzione
 **La parità.** I bit accesi sono in posizione $4$ e $1$: $\mathrm{CNOT}_{4,u}$ e $\mathrm{CNOT}_{1,u}$, in qualunque ordine.
@@ -191,7 +191,7 @@ Quali CNOT compongono la scatola di $a=10010$, con l'uscita sul qubit $u$? E la 
 **Con la costante.** Si aggiunge una $X$ sull'uscita. Su $\ket-$ produce soltanto un segno comune, e la lettura è ancora $10010$.
 :::
 
-::: esercizio Due segreti a scelta [medio]
+::: esercizio Discriminazione fra due stringhe [medio]
 Sai che il segreto di sei bit è uno fra $a=110100$ e $b=011100$. Quante domande ordinarie bastano? Quali $x$ vanno bene?
 >>> soluzione
 **La differenza.** $a\oplus b=101000$. Le due risposte sono diverse se $x\cdot(a\oplus b)=1$.
@@ -201,7 +201,7 @@ Sai che il segreto di sei bit è uno fra $a=110100$ e $b=011100$. Quante domande
 **Il conto.** Una domanda basta. Il limite di $n$ domande vale quando tutti i $2^n$ segreti sono possibili.
 :::
 
-::: esercizio Una scatola che dorme [medio]
+::: esercizio Oracolo inattivo con probabilità assegnata [medio]
 Con probabilità $q=0{,}3$ la scatola non agisce affatto. Che cosa si legge in quel caso? Quante esecuzioni servono, per un segreto diverso da zero, perché la probabilità di non averlo mai letto scenda sotto l'$1\%$?
 >>> soluzione
 **Se dorme.** Le $H$ si annullano e si legge $0\cdots0$.
@@ -211,7 +211,7 @@ Con probabilità $q=0{,}3$ la scatola non agisce affatto. Che cosa si legge in q
 **La regola.** Appena esce una stringa diversa da zero, quella è il segreto. Se escono soltanto zeri, o il segreto è zero o la scatola ha dormito sempre.
 :::
 
-::: esercizio Sette bit da otto? [avanzato]
+::: esercizio Ricostruzione da interrogazioni casuali [avanzato]
 Un metodo ordinario fa $k$ domande a un segreto di $n$ bit scelto a caso e poi dichiara una stringa. Dimostra che indovina con probabilità al più $2^{k-n}$. Quanto vale per $n=8$ e $k=7$?
 >>> soluzione
 **Una strategia fissata.** Ogni successione di risposte porta a una dichiarazione. Le successioni sono al più $2^k$, e quindi al più $2^k$ segreti vengono dichiarati correttamente.
@@ -223,21 +223,21 @@ Un metodo ordinario fa $k$ domande a un segreto di $n$ bit scelto a caso e poi d
 
 ## Hai capito? {#domande}
 
-::: domanda Il ruolo delle H
+::: domanda Ruolo delle porte di Hadamard
 Nella spiegazione con i CNOT, che cosa fanno le porte $H$?
 (x) Scambiano i ruoli di controllo e bersaglio in ogni CNOT. | L'uscita, che vale $1$, accende i fili giusti.
 ( ) Correggono gli errori della scatola. | Una scatola che sbaglia dà letture sbagliate.
 ( ) Provano tutti i segreti possibili. | I segreti stanno nella scatola, e gli ingressi sono altri numeri.
 :::
 
-::: domanda Una costante nascosta
+::: domanda Effetto di una costante additiva
 Per $f(x)=a\cdot x\oplus1$ l'algoritmo dà la lettura $a$. Dove finisce l'$1$?
 ( ) In un errore, che si presenta metà delle volte. | La lettura è $a$ sempre.
 ( ) Sul qubit di uscita, che si può leggere. | L'uscita è in $\ket-$ in ogni caso.
 (x) In un segno meno davanti a tutto lo stato. | Una fase comune è invisibile.
 :::
 
-::: domanda Una domanda, n bit
+::: domanda Confronto fra bit ricevuti e interrogazioni
 Una risposta ordinaria porta un bit. Come può una sola esecuzione della scatola rivelarne $n$?
 ( ) La macchina esegue la scatola $n$ volte di nascosto. | La esegue una volta sola.
 (x) La scatola agisce su $n+1$ qubit, e il segno tornato sugli ingressi ne interessa molti insieme. | Si leggono gli $n$ ingressi, invece dell'unico bit di uscita.

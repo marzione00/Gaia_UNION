@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La memoria che sale ¦ The memory that rises
+::: problema Accumulo di lavoro in una coda ¦ Accumulation of work in a queue
 Un programma riceve fotografie e ne prepara le miniature. Un filo le legge dalla rete, un altro le rimpicciolisce, e fra i due c'è una lista in cui il primo appoggia e il secondo prende. Di notte arrivano migliaia di foto, più in fretta di quanto si riesca a lavorarle. La lista si allunga, la memoria sale, e alle quattro il sistema operativo chiude il programma. Eppure la lista è protetta, senza corse e senza stalli. Che cosa manca?
 @ A program receives photographs and prepares their thumbnails. One thread reads them from the network, another shrinks them, and between the two there is a list in which the first puts and the second takes. At night thousands of photos arrive, faster than they can be processed. The list grows, the memory rises, and at four the operating system closes the program. And yet the list is protected, without races and without deadlocks. What is missing?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ A plate that has been handed over is elsewhere. If the message is an object that the sender keeps modifying, the two are still sharing data, and the [races](unit:concorrenza-1) come back. After handing it over, the sender must let it go.
 
 # esperimento
-::: previsione Allungare la coda ¦ Lengthening the queue
+::: previsione Capacità della coda e tempo totale ¦ Queue capacity and total time
 Chi produce impiega $1$ secondo a pezzo, chi consuma $2$. I pezzi sono otto. Con un posto in coda si finisce al secondo $17$. E con otto posti?
 @ The producer takes $1$ second per item, the consumer $2$. There are eight items. With one place in the queue we finish at second $17$. And with eight places?
 ( ) Al secondo $9$, circa la metà.
@@ -70,7 +70,7 @@ $$\parte{w}{\max(\text{⟦attese¦waits⟧})}\;\;\le\;\;\text{⟦durata¦duratio
 :::
 Nei linguaggi con `async` e `await`, una funzione dichiara i punti in cui può essere sospesa. Fra un `await` e l'altro nessuno può inserirsi: le alternanze possibili sono poche e si vedono nel testo.
 @ In languages with `async` and `await`, a function declares the points at which it can be suspended. Between one `await` and the next nobody can step in: the possible interleavings are few and can be seen in the text.
-::: approfondimento Processi che si parlano ¦ Processes that talk
+::: approfondimento Processi sequenziali comunicanti ¦ Communicating sequential processes
 Nel $1978$ Tony Hoare propose una matematica in cui i programmi hanno in comune soltanto lo scambio di messaggi, e un incontro fra chi manda e chi riceve è l'unico modo di mettersi d'accordo. Il linguaggio Go ne ha preso i **canali**. Pochi anni prima, nel $1973$, Carl Hewitt e i suoi colleghi avevano descritto gli **attori**, ognuno con la sua casella di posta. Alla Ericsson, negli anni Ottanta, Joe Armstrong e il suo gruppo costruirono su un'idea simile il linguaggio Erlang per le centrali telefoniche: milioni di processi leggeri che non condividono niente, e quando uno si guasta un altro lo fa ripartire. Le centrali che restano in servizio per anni nascono da programmi scritti sapendo che ogni parte, prima o poi, si guasta.
 @ In $1978$ Tony Hoare proposed a mathematics in which programs have nothing in common but the exchange of messages, and a meeting between sender and receiver is the only way of agreeing. The language Go took its **channels** from it. A few years earlier, in $1973$, Carl Hewitt and his colleagues had described **actors**, each with its own mailbox. At Ericsson, in the nineteen-eighties, Joe Armstrong and his group built on a similar idea the language Erlang for telephone exchanges: millions of light processes that share nothing, and when one fails another restarts it. Exchanges that stay in service for years come from programs written knowing that every part, sooner or later, breaks down.
 :::
@@ -82,7 +82,7 @@ Nel $1978$ Tony Hoare propose una matematica in cui i programmi hanno in comune 
 @ **Below a certain time it is impossible to go.** The producer must in any case make all the items, and the consumer process them all after the first: the duration is at least the greater of $\sum p_i+c_n$ and $p_1+\sum c_i$. In the second example of the laboratory the latter is $1+16=17$, and it is already reached with one place. $\square$
 
 # esempi
-::: esempio Quattro pezzi, un posto ¦ Four items, one place
+::: esempio Produttore e consumatore con un solo posto ¦ Producer and consumer with a single slot
 Le durate di produzione sono $1,1,1,6$, quelle di consumo $3,3,1,1$. La coda ha un posto.
 @ The production times are $1,1,1,6$, the consumption times $3,3,1,1$. The queue has one place.
 | pezzo | pronto | entra | esce | finito |
@@ -139,21 +139,21 @@ Tre pagine chieste nello stesso istante, con attese di $20$, $50$ e $30$, sono p
 @ Three pages requested at the same instant, with waits of $20$, $50$ and $30$, are ready at $51$ instead of $103$. Everything happened in a single thread, without locks: the gain comes from having overlapped the waits. If one page required a thousand units of computation, all the others would stand still until the end.
 
 # errori
-::: errore Una coda senza limite ¦ A queue without a limit
+::: errore Coda priva di limite ¦ Unbounded queue
 Funziona benissimo in ogni prova e crolla la notte in cui il lavoro arriva più in fretta. Il limite va scelto, e va deciso che cosa fare quando è raggiunto: far aspettare, rifiutare con un messaggio, buttare il più vecchio.
 @ It works perfectly in every trial and collapses on the night when work arrives faster. The limit must be chosen, and it must be decided what to do when it is reached: make them wait, refuse with a message, throw away the oldest.
 :::
-::: errore Un calcolo lungo nel ciclo di eventi ¦ A long computation in the event loop
+::: errore Calcolo lungo nel ciclo di eventi ¦ Long computation in the event loop
 Il filo è uno. Se una funzione calcola per tre secondi, per tre secondi nessun pulsante risponde e nessun messaggio parte. I calcoli lunghi si affidano ad altri processori, e al ciclo torna il risultato.
 @ The thread is one. If a function computes for three seconds, for three seconds no button responds and no message leaves. Long computations are entrusted to other processors, and the result comes back to the loop.
 :::
-::: errore Spedire e continuare a modificare ¦ Sending and continuing to modify
+::: errore Modifica di un dato già spedito ¦ Modification of data already sent
 `coda.put(v)` seguito da `v.append(x)` consegna una lista e poi la cambia sotto gli occhi di chi la legge. Si spedisce una copia, oppure un valore immutabile.
 @ `queue.put(v)` followed by `v.append(x)` hands over a list and then changes it under the eyes of the reader. Send a copy, or an immutable value.
 :::
 
 # esercizi
-::: esercizio Tre scaricamenti ¦ Three downloads [base]
+::: esercizio Attese di rete sovrapposte ¦ Overlapping network waits [base]
 Tre file richiedono di aspettare la rete per $2$, $5$ e $3$ secondi. Quanto ci vuole (a) scaricandoli uno dopo l'altro; (b) chiedendoli insieme? (c) E se dopo ciascuno serve un secondo di calcolo, su un filo solo?
 @ Three files require waiting for the network for $2$, $5$ and $3$ seconds. How long does it take (a) downloading them one after the other; (b) asking for them together? (c) And if after each a second of computation is needed, on a single thread?
 >>> soluzione
@@ -163,7 +163,7 @@ Tre file richiedono di aspettare la rete per $2$, $5$ e $3$ secondi. Quanto ci v
 **(c)** Il primo è pronto a $2$ e si calcola fino a $3$; in quel momento arriva l'altro, da $3$ a $4$; l'ultimo arriva a $5$ e finisce a $6$. In fila sarebbero $13$.
 @ **(c)** The first is ready at $2$ and is computed until $3$; at that moment the other arrives, from $3$ to $4$; the last arrives at $5$ and ends at $6$. One after the other they would be $13$.
 :::
-::: esercizio Chi si ferma ¦ Who stops [base]
+::: esercizio Blocco del produttore e del consumatore ¦ Blocking of the producer and the consumer [base]
 Una coda ha $3$ posti. Per ciascuna situazione di' chi aspetta: (a) la coda è vuota e chi consuma ha finito; (b) è piena e chi produce ha un pezzo pronto; (c) contiene $2$ pezzi, e tutti e due hanno appena finito il loro lavoro.
 @ A queue has $3$ places. For each situation say who waits: (a) the queue is empty and the consumer has finished; (b) it is full and the producer has an item ready; (c) it contains $2$ items, and both have just finished their job.
 >>> soluzione
@@ -173,7 +173,7 @@ Una coda ha $3$ posti. Per ciascuna situazione di' chi aspetta: (a) la coda è v
 **(c)** Nessuno. C'è un posto libero e c'è qualcosa da prendere.
 @ **(c)** Nobody. There is a free place and there is something to take.
 :::
-::: esercizio Compilare la tabella ¦ Filling in the table [medio]
+::: esercizio Tabella dei tempi di una coda ¦ Timetable of a queue [medio]
 Produzione $1,1,4$, consumo $2,2,2$, un posto. Compila `pronto`, `entra`, `esce`, `finito` per i tre pezzi. Aggiungere posti farebbe finire prima? E togliere la coda, con consegna a mano?
 @ Production $1,1,4$, consumption $2,2,2$, one place. Fill in `ready`, `in`, `out`, `done` for the three items. Would adding places make it finish earlier? And removing the queue, handing over directly?
 >>> soluzione
@@ -186,7 +186,7 @@ Produzione $1,1,4$, consumo $2,2,2$, un posto. Compila `pronto`, `entra`, `esce`
 **I posti.** Il limite è $\sum p_i+c_3=6+2=8$: già raggiunto. Senza coda, il secondo pezzo si consegna a $3$, il terzo parte da $3$ ed è pronto a $7$: si finisce a $9$.
 @ **The places.** The limit is $\sum p_i+c_3=6+2=8$: already reached. Without a queue, the second item is handed over at $3$, the third starts at $3$ and is ready at $7$: we finish at $9$.
 :::
-::: esercizio La legge di Little ¦ Little's law [medio]
+::: esercizio Legge di Little ¦ Little's law [medio]
 In un sistema stabile il numero medio di richieste presenti è $L=\lambda W$: arrivi al secondo per tempo medio di permanenza. (a) Un server riceve $200$ richieste al secondo, e ciascuna resta $0{,}15$ secondi. Quante ne ha in casa in media? (b) Una coda contiene in media $30$ pezzi, e ne escono $12$ al secondo. Quanto aspetta un pezzo? (c) Perché la coda delle fotografie esce dalle ipotesi?
 @ In a stable system the average number of requests present is $L=\lambda W$: arrivals per second times average time spent inside. (a) A server receives $200$ requests per second, and each stays $0.15$ seconds. How many does it have inside on average? (b) A queue contains $30$ items on average, and $12$ per second leave it. How long does an item wait? (c) Why does the queue of photographs fall outside the hypotheses?
 >>> soluzione
@@ -199,7 +199,7 @@ In un sistema stabile il numero medio di richieste presenti è $L=\lambda W$: ar
 **(c)** Gli arrivi superano le uscite: il numero cresce senza fermarsi, e una media di lungo periodo non esiste.
 @ **(c)** The arrivals exceed the departures: the number grows without stopping, and a long-term average does not exist.
 :::
-::: esercizio Uno stallo fatto di messaggi ¦ A deadlock made of messages [avanzato]
+::: esercizio Stallo con passaggio di messaggi ¦ Deadlock with message passing [avanzato]
 A manda a B attraverso una coda di un posto, e B manda ad A attraverso un'altra di un posto. Ciascuno prima mette due messaggi, poi ne prende due. (a) Che cosa succede? (b) Quanti posti servono al minimo perché funzioni sempre? (c) Più fili sono in fila, e ognuno manda soltanto a quelli dopo di lui. Chi vuole prendere accetta da qualunque coda abbia qualcosa, e aspetta soltanto messaggi che qualcuno manderà. Dimostra che lo stallo è impossibile.
 @ A sends to B through a queue of one place, and B sends to A through another of one place. Each first puts two messages, then takes two. (a) What happens? (b) How many places are needed at least for it always to work? (c) Several threads are in a row, and each sends only to those after it. Whoever wants to take accepts from any queue that has something, and waits only for messages that someone will send. Prove that deadlock is impossible.
 >>> soluzione
@@ -214,7 +214,7 @@ A manda a B attraverso una coda di un posto, e B manda ad A attraverso un'altra 
 :::
 
 # domande
-::: domanda A che cosa serve la coda ¦ What the queue is for
+::: domanda Funzione di una coda limitata ¦ Function of a bounded queue
 Chi produce è in media due volte più veloce di chi consuma. Raddoppiare i posti in coda risolve?
 @ The producer is on average twice as fast as the consumer. Does doubling the places in the queue solve it?
 ( ) Sì, purché ci sia una serratura. | La serratura protegge la coda, e il ritmo resta quello.
@@ -224,7 +224,7 @@ Chi produce è in media due volte più veloce di chi consuma. Raddoppiare i post
 ( ) Sì, perché c'è più spazio. | Lo spazio si riempie, e si torna al punto di prima.
 @ Yes, because there is more room. | The room fills up, and we are back where we were.
 :::
-::: domanda Perché un filo basta ¦ Why one thread is enough
+::: domanda Attesa concorrente con un solo filo ¦ Concurrent waiting with a single thread
 Un server con un solo filo tiene aperte diecimila connessioni. Com'è possibile?
 @ A server with a single thread keeps ten thousand connections open. How is it possible?
 ( ) Ogni connessione ha un suo filo nascosto. | Sarebbero diecimila fili, e l'ipotesi dice uno.
@@ -234,7 +234,7 @@ Un server con un solo filo tiene aperte diecimila connessioni. Com'è possibile?
 ( ) Il processore esegue diecimila istruzioni per volta. | Ne esegue una manciata.
 @ The processor executes ten thousand instructions at a time. | It executes a handful.
 :::
-::: domanda Dopo la consegna ¦ After handing over
+::: domanda Proprietà dei dati dopo la consegna ¦ Ownership of data after delivery
 Un filo mette una lista in coda. Che cosa può farne dopo?
 @ A thread puts a list in the queue. What may it do with it afterwards?
 (x) Niente: appartiene a chi la prenderà. | È la regola che tiene lontane le corse.

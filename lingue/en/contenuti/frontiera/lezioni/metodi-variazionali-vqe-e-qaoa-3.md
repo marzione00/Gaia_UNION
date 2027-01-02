@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The laboratory draws a graph and, beside it, the probability of every number of cut edges. The grey columns describe the random choice, the coloured ones the circuit.
 
-::: previsione A single layer on a ring
+::: previsione One-layer QAOA on a ring
 Six nodes in a circle, six edges. Alternating the groups all are cut. At random three are cut on average. How many does the circuit with a single layer and the best angles cut on average?
 ( ) Three: a single layer is not enough to learn anything.
 (x) Four and a half.
@@ -206,7 +206,7 @@ On the cube the maximum cut comes out in $18.6\%$ of cases with one layer and in
 **The conclusion.** Here it pays to go deeper. With an error ten times worse the three layers end intact in $2.5\%$ of cases, and the single layer wins.
 :::
 
-::: esercizio A problem with weights [medio]
+::: esercizio Weighted maximum cut [medio]
 The edges have weights $w_{ab}$ and one wants to cut the largest weight. How do $C$ and the circuit change? With weights $1$ and $\sqrt2$, is the probability still periodic in $\gamma$?
 >>> soluzione
 **Cost and circuit.** $C=\sum w_{ab}\tfrac{1-Z_aZ_b}2$, and every edge receives $R_{zz}(-w_{ab}\gamma)$. The number of gates is the same.

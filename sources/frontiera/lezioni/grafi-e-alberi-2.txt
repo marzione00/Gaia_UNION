@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Venti paesi da collegare ¦ Twenty towns to be connected
+::: problema Rete connessa con il minor numero di archi ¦ Connected network with the fewest edges
 Venti paesi di montagna sono senza strade. Si vogliono costruire **meno strade possibile**, ognuna fra due paesi, in modo che da ogni paese si raggiunga ogni altro, anche passando per paesi intermedi. Quante ne servono? E dipende da come si scelgono?
 @ Twenty mountain towns have no roads. We want to build **as few roads as possible**, each between two towns, so that from every town every other can be reached, possibly passing through intermediate towns. How many are needed? And does it depend on how they are chosen?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ In nature two branches may graft together. Here a single graft is enough, and the network stops being a tree.
 
 # esperimento
-::: previsione Quante strade ¦ How many roads
+::: previsione Numero di archi di un albero ¦ Number of edges of a tree
 Qual è il minor numero di strade che collega i venti paesi?
 @ What is the smallest number of roads that connects the twenty towns?
 ( ) $10$, una ogni due paesi.
@@ -103,7 +103,7 @@ Per un grafo con $n$ nodi le frasi seguenti sono equivalenti.
 :::
 Dentro ogni grafo connesso si trova un albero che ne tocca tutti i nodi: si toglie un arco da un ciclo, poi da un altro, finché i cicli finiscono. Si chiama **albero di copertura**, ed è lo scheletro della rete.
 @ Inside every connected graph there is a tree that touches all its nodes: remove an edge from a cycle, then from another, until the cycles run out. It is called a **spanning tree**, and it is the skeleton of the network.
-::: approfondimento Disegnare senza incroci ¦ Drawing without crossings
+::: approfondimento Grafi planari e formula di Eulero ¦ Planar graphs and Euler's formula
 Un grafo è **planare** se si può disegnare senza che gli archi si taglino. Il disegno divide il foglio in $f$ regioni, contando anche quella esterna. Eulero trovò che per un grafo connesso vale sempre $n-m+f=2$. Con gli alberi si vede perché. Un albero ha $m=n-1$ e una sola regione: $n-(n-1)+1=2$. Ogni arco aggiunto chiude un ciclo e taglia una regione in due: $m$ e $f$ crescono insieme, e il totale resta $2$. Vale anche per i solidi, dove un cubo ha $8-12+6=2$. La formula ha una conseguenza pratica: un circuito stampato su un solo strato può realizzare soltanto grafi planari, e con $n\ge3$ nodi quelli hanno al massimo $3n-6$ archi. Cinque componenti tutti collegati fra loro ne chiedono $10$, uno più dei $9$ permessi: serve un secondo strato.
 @ A graph is **planar** if it can be drawn without the edges cutting one another. The drawing divides the sheet into $f$ regions, counting the outer one too. Euler found that for a connected graph $n-m+f=2$ always holds. With trees we see why. A tree has $m=n-1$ and a single region: $n-(n-1)+1=2$. Every added edge closes a cycle and cuts a region in two: $m$ and $f$ grow together, and the total remains $2$. It holds for solids too, where a cube has $8-12+6=2$. The formula has a practical consequence: a printed circuit on a single layer can realise only planar graphs, and with $n\ge3$ nodes those have at most $3n-6$ edges. Five components all connected to one another ask for $10$, one more than the $9$ allowed: a second layer is needed.
 :::
@@ -119,7 +119,7 @@ Un grafo è **planare** se si può disegnare senza che gli archi si taglino. Il 
 @ **Bipartite graphs and odd cycles.** A graph is bipartite if and only if all its cycles have even length. In a bipartite graph every step changes team, and to return to one's own an even number of steps is needed. Conversely, in every component fix a node and put in one team the nodes at even distance, in the other those at odd distance. An edge between two nodes of the same team would close, together with the two shortest paths, a loop of odd length, which contains an odd cycle. $\square$
 
 # esempi
-::: esempio Triangoli e giri di tre passi ¦ Triangles and three-step tours
+::: esempio Passeggiate dalla matrice di adiacenza ¦ Walks from the adjacency matrix
 Il grafo della lettura ha gli archi $12,13,23,34,45$. Quante passeggiate di due passi partono da $3$ e tornano in $3$? Quanti triangoli contiene?
 @ The graph of the reading has the edges $12,13,23,34,45$. How many two-step walks start from $3$ and return to $3$? How many triangles does it contain?
 **Andata e ritorno.** $(A^2)_{33}=1+1+0+1+0=3$. Sono $3\,1\,3$, $3\,2\,3$, $3\,4\,3$: sulla diagonale di $A^2$ si leggono i gradi.
@@ -129,7 +129,7 @@ Il grafo della lettura ha gli archi $12,13,23,34,45$. Quante passeggiate di due 
 **I triangoli.** Ogni triangolo si percorre partendo da tre nodi e in due versi, quindi conta sei volte: ce n'è $1$. Nelle reti sociali lo stesso conto misura quanto gli amici sono amici fra loro.
 @ **The triangles.** Every triangle is travelled starting from three nodes and in two directions, hence it counts six times: there is $1$. In social networks the same count measures how much friends are friends with one another.
 :::
-::: esempio Perché il propano è $\mathrm{C_3H_8}$ ¦ Why propane is $\mathrm{C_3H_8}$
+::: esempio Struttura ad albero degli alcani ¦ Tree structure of the alkanes
 Negli alcani gli atomi formano un albero. Ogni carbonio ha quattro legami, ogni idrogeno uno. Quanti idrogeni ci sono con $c$ atomi di carbonio?
 @ In alkanes the atoms form a tree. Every carbon has four bonds, every hydrogen one. How many hydrogens are there with $c$ carbon atoms?
 **I nodi e gli archi.** I nodi sono $c+h$. In un albero gli archi sono $c+h-1$.
@@ -181,21 +181,21 @@ Le componenti scendono da cinque a tre, poi il terzo arco chiude il triangolo e 
 @ The components go down from five to three, then the third edge closes the triangle and the number stays still. The last lines confirm a formula of Arthur Cayley: with $n$ numbered nodes the trees are $n^{n-2}$. For twenty towns it makes $20^{18}$, about $2.6\cdot10^{23}$.
 
 # errori
-::: errore Dedurre l'albero dal solo numero di archi ¦ Deducing the tree from the number of edges alone
+::: errore Albero dedotto dal numero di archi ¦ Tree inferred from the number of edges
 Un triangolo e un nodo isolato hanno $n=4$, $m=3=n-1$. Il conto torna, eppure c'è un ciclo e un nodo è tagliato fuori. Oltre al numero serve una delle altre due proprietà.
 @ A triangle and an isolated node have $n=4$, $m=3=n-1$. The count is right, and yet there is a cycle and one node is cut off. Besides the number one of the other two properties is needed.
 :::
-::: errore Contare come cammini le passeggiate ¦ Counting walks as paths
+::: errore Passeggiate contate come cammini ¦ Walks counted as paths
 $A^k$ conta anche chi torna sui propri passi. Nel grafo dell'esempio $(A^3)_{34}=4$, eppure di cammini da $3$ a $4$ ce n'è uno solo. Contare i cammini senza ripetizioni è molto più difficile, e nessuna potenza di matrice lo fa.
 @ $A^k$ also counts whoever retraces their steps. In the graph of the example $(A^3)_{34}=4$, and yet there is only one path from $3$ to $4$. Counting the paths without repetitions is much harder, and no power of a matrix does it.
 :::
-::: errore Credere che una rete senza sprechi sia la migliore ¦ Believing that a network without waste is the best
+::: errore Efficienza confusa con robustezza ¦ Efficiency confused with robustness
 In un albero ogni guasto isola qualcuno. Le reti elettriche e i collegamenti in rete tengono apposta alcuni archi in più: i cicli sono la strada di riserva.
 @ In a tree every failure isolates someone. Power grids and network links keep some extra edges on purpose: the cycles are the spare road.
 :::
 
 # esercizi
-::: esercizio Dalla tabella al disegno ¦ From the table to the drawing [base]
+::: esercizio Grafo da una matrice di adiacenza ¦ Graph from an adjacency matrix [base]
 Una matrice di adiacenza ha le righe $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $\;1\,0\,1\,0$. Trova i gradi, il numero di archi e il disegno. È un albero? È bipartito?
 @ An adjacency matrix has the rows $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $\;1\,0\,1\,0$. Find the degrees, the number of edges and the drawing. Is it a tree? Is it bipartite?
 >>> soluzione
@@ -208,7 +208,7 @@ Una matrice di adiacenza ha le righe $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1
 **Le risposte.** Ha un ciclo e $4>3$ archi: manca la condizione di albero. Il ciclo è pari: le squadre sono $\{1,3\}$ e $\{2,4\}$.
 @ **The answers.** It has a cycle and $4>3$ edges: the condition for a tree fails. The cycle is even: the teams are $\{1,3\}$ and $\{2,4\}$.
 :::
-::: esercizio Boschi ¦ Forests [base]
+::: esercizio Foreste e componenti connesse ¦ Forests and connected components [base]
 Una rete di $30$ computer è formata da $4$ parti separate, tutte senza cicli. Quanti cavi ha? Quanti ne mancano, al minimo, per collegare tutto? Quanti cavi in più si potrebbero aggiungere dopo, al massimo?
 @ A network of $30$ computers is made of $4$ separate parts, all without cycles. How many cables does it have? How many are missing, at least, to connect everything? How many more cables could be added afterwards, at most?
 >>> soluzione
@@ -221,7 +221,7 @@ Una rete di $30$ computer è formata da $4$ parti separate, tutte senza cicli. Q
 **Il massimo.** Il grafo completo ha $\binom{30}2=435$ archi. Dopo averne messi $29$, ne restano $406$.
 @ **The maximum.** The complete graph has $\binom{30}2=435$ edges. After laying $29$, $406$ remain.
 :::
-::: esercizio Contare le foglie ¦ Counting the leaves [medio]
+::: esercizio Numero di foglie di un albero ¦ Number of leaves of a tree [medio]
 Un albero ha tre nodi di grado $4$, due di grado $2$, e tutti gli altri sono foglie. Quante foglie ha? Dimostra poi che ogni albero con almeno due nodi ha almeno due foglie.
 @ A tree has three nodes of degree $4$, two of degree $2$, and all the others are leaves. How many leaves does it have? Then prove that every tree with at least two nodes has at least two leaves.
 >>> soluzione
@@ -231,7 +231,7 @@ Un albero ha tre nodi di grado $4$, due di grado $2$, e tutti gli altri sono fog
 **In generale.** La somma dei gradi è $2n-2$. Se al più un nodo avesse grado $1$, gli altri ne avrebbero almeno $2$ e la somma sarebbe almeno $2(n-1)+1=2n-1$. Troppo. $\square$
 @ **In general.** The sum of the degrees is $2n-2$. If at most one node had degree $1$, the others would have at least $2$ and the sum would be at least $2(n-1)+1=2n-1$. Too much. $\square$
 :::
-::: esercizio Il cavallo degli scacchi ¦ The chess knight [medio]
+::: esercizio Mosse del cavallo e grafi bipartiti ¦ Knight's moves and bipartite graphs [medio]
 Il cavallo si muove di due caselle in una direzione e di una nell'altra. Può visitare tutte le caselle di una scacchiera $5\times5$, ciascuna una volta, e con l'ultima mossa tornare a quella di partenza?
 @ The knight moves two squares in one direction and one in the other. Can it visit all the squares of a $5\times5$ board, each once, and with the last move return to the starting one?
 >>> soluzione
@@ -244,7 +244,7 @@ Il cavallo si muove di due caselle in una direzione e di una nell'altra. Può vi
 **Che cosa resta possibile.** Un giro aperto, che finisce altrove: su $5\times5$ esiste, partendo da una casella del colore più numeroso.
 @ **What remains possible.** An open tour, ending elsewhere: on $5\times5$ it exists, starting from a square of the more numerous colour.
 :::
-::: esercizio Tre case e tre servizi ¦ Three houses and three utilities [avanzato]
+::: esercizio Non planarità di $K_{3,3}$ ¦ Non-planarity of $K_{3,3}$ [avanzato]
 Tre case vanno collegate ciascuna ad acqua, luce e gas, senza che i tubi si incrocino. Dimostra che sul piano è impossibile, usando $n-m+f=2$.
 @ Three houses must each be connected to water, electricity and gas, without the pipes crossing. Prove that in the plane it is impossible, using $n-m+f=2$.
 >>> soluzione
@@ -262,7 +262,7 @@ Tre case vanno collegate ciascuna ad acqua, luce e gas, senza che i tubi si incr
 :::
 
 # domande
-::: domanda Aggiungere un arco ¦ Adding an edge
+::: domanda Aggiunta di un arco a un albero ¦ Addition of an edge to a tree
 A un albero si aggiunge un arco fra due nodi già presenti. Quanti cicli compaiono?
 @ An edge is added to a tree between two nodes already present. How many cycles appear?
 ( ) Nessuno, se i nodi sono lontani. | Fra due nodi di un albero un cammino c'è sempre, vicini o lontani che siano.
@@ -272,7 +272,7 @@ A un albero si aggiunge un arco fra due nodi già presenti. Quanti cicli compaio
 ( ) Dipende dal grado dei due nodi. | Il grado è irrilevante: conta quanti cammini li univano.
 @ It depends on the degree of the two nodes. | The degree is irrelevant: what counts is how many paths joined them.
 :::
-::: domanda Una casella di $A^2$ ¦ An entry of $A^2$
+::: domanda Interpretazione di un elemento di $A^2$ ¦ Interpretation of an entry of $A^2$
 In una rete di amicizie $(A^2)_{ij}=4$ con $i\neq j$. Che cosa significa?
 @ In a network of friendships $(A^2)_{ij}=4$ with $i\neq j$. What does it mean?
 (x) $i$ e $j$ hanno quattro amici in comune. | Ogni passeggiata di due passi passa per un amico di entrambi.
@@ -282,7 +282,7 @@ In una rete di amicizie $(A^2)_{ij}=4$ con $i\neq j$. Che cosa significa?
 ( ) La distanza fra $i$ e $j$ è quattro. | La distanza è al più due, perché due passi bastano.
 @ The distance between $i$ and $j$ is four. | The distance is at most two, because two steps are enough.
 :::
-::: domanda Riconoscere un albero ¦ Recognising a tree
+::: domanda Condizioni che caratterizzano un albero ¦ Conditions that characterise a tree
 Un grafo ha $50$ nodi e $49$ archi. Che cosa si può concludere?
 @ A graph has $50$ nodes and $49$ edges. What can be concluded?
 ( ) È un albero. | Potrebbe avere un ciclo da una parte e un nodo isolato dall'altra.

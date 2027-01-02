@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La mediana degli stipendi
+::: problema Mediana di un insieme molto grande
 Un istituto di statistica ha i redditi di trenta milioni di persone e vuole la **mediana**: il valore che ne lascia metà sotto e metà sopra. Ordinare tutto costa più di settecento milioni di confronti, e dell'ordine completo interessa un elemento solo. Si può trovare quello di mezzo senza mettere in fila gli altri?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il primo della fila
+::: previsione Caso peggiore del primo elemento come perno
 Si sceglie sempre come perno il **primo** elemento. Su quale fila di mille numeri il metodo è più lento?
 ( ) Su una fila mescolata a caso.
 (x) Su una fila già in ordine.
@@ -77,7 +77,7 @@ Se le chiavi sono interi da $0$ a $b-1$, si conta quante volte compare ciascuna,
 Quale metodo cambia di più da una disposizione all'altra? Quale è insensibile a tutto? Perché l'ordinamento per conteggio ha zero confronti?
 :::
 
-::: approfondimento Una scommessa da sei pence
+::: approfondimento Tony Hoare e l'ordinamento rapido
 Nel $1959$ Tony Hoare, venticinquenne, era a Mosca per studiare la traduzione automatica dal russo. Il dizionario stava su un nastro magnetico, in ordine alfabetico: prima di cercare le parole di una frase conveniva metterle in ordine, per leggere il nastro una volta sola. Pensò all'inserimento, lo trovò lento, e inventò la divisione attorno a un perno. Tornato in Inghilterra gli chiesero di programmare un altro metodo, già noto. Disse di conoscerne uno più veloce, e il suo capo scommise sei pence che si sbagliava. Hoare vinse. Mancava però un modo chiaro di scriverlo, finché un corso sul nuovo linguaggio Algol gli fece scoprire che una procedura può chiamare sé stessa: pubblicò l'algoritmo in poche righe nel $1961$. È lo stesso Hoare delle triple sui programmi corretti.
 :::
 
@@ -95,7 +95,7 @@ dove si è scritto $n-\delta=(n+1)-(\delta+1)$. Riordinando, $C_n=2(n+1)H_n-4n$.
 
 ## Esempi svolti {#esempi}
 
-::: esempio La mediana di nove numeri
+::: esempio Selezione della mediana di nove numeri
 Trova il quinto in grandezza fra $7,2,9,4,1,8,3,6,5$ prendendo sempre il primo come perno.
 
 **Perno $7$.** Minori: $2,4,1,3,6,5$, sei. Il $7$ è settimo: si cerca il quinto fra i minori. Otto confronti.
@@ -105,7 +105,7 @@ Trova il quinto in grandezza fra $7,2,9,4,1,8,3,6,5$ prendendo sempre il primo c
 **Perno $4$.** Minore: $3$; è secondo. Resta il primo fra $6,5$. Tre confronti, poi uno: $5$. In tutto $17$, e $1,3$ sono rimasti dov'erano, senza ordine.
 :::
 
-::: esempio Ordinare i codici postali
+::: esempio Ordinamento di codici postali
 Un milione di lettere con codici di cinque cifre. Quanti passi per cifre? Quanti confronti con un metodo a confronti?
 
 **Una cifra alla volta.** $b=10$, $d=5$: cinque passate da un milione, circa $5\cdot10^6$ passi.
@@ -173,21 +173,21 @@ Con il primo come perno una fila ordinata costa cento volte una fila a caso. Con
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare i valori uguali
+::: errore Partizione con valori uguali
 Se tutti gli elementi sono uguali e la partizione li manda tutti da una parte, il costo è quadratico. Si divide in **tre**: minori, uguali, maggiori. Gli uguali sono già a posto.
 :::
 
-::: errore Ordinare per cifre dalla più importante
+::: errore Ordine delle cifre invertito
 Partendo dalla prima cifra e continuando con passate su tutta la fila, la seconda passata disfa il lavoro della prima. Si parte dalla meno importante, con un metodo stabile.
 :::
 
-::: errore Contare chiavi enormi
+::: errore Conteggio su un intervallo troppo ampio
 Il conteggio ha un termine $b$. Per ordinare dieci numeri fra $0$ e un miliardo servirebbero un miliardo di contatori. Conviene quando $b$ è al più dell'ordine di $n$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una partizione [base]
+::: esercizio Traccia di una partizione [base]
 Dividi $6,2,8,5,9,1$ attorno a $6$. Quanti confronti? A che posto finisce il $6$? Quali coppie non saranno mai più confrontate?
 >>> soluzione
 **I gruppi.** Minori $2,5,1$; maggiori $8,9$. Cinque confronti. Il $6$ è al quarto posto.
@@ -195,7 +195,7 @@ Dividi $6,2,8,5,9,1$ attorno a $6$. Quanti confronti? A che posto finisce il $6$
 **Le coppie.** Ogni minore con ogni maggiore: $3\cdot2=6$ coppie, più tutte quelle con il $6$, già confrontate.
 :::
 
-::: esercizio Contare per ordinare [base]
+::: esercizio Ordinamento per conteggio passo per passo [base]
 Ordina $2,0,2,1,0,2,1$ per conteggio. Scrivi i conti, il posto in cui comincia ogni gruppo, e il risultato.
 >>> soluzione
 **I conti.** Due zeri, due uno, tre due.
@@ -203,7 +203,7 @@ Ordina $2,0,2,1,0,2,1$ per conteggio. Scrivi i conti, il posto in cui comincia o
 **Gli inizi.** $0$, $2$, $4$: ogni inizio è la somma dei conti precedenti. Risultato $0,0,1,1,2,2,2$, con $7+3$ passi.
 :::
 
-::: esercizio Tre passate [medio]
+::: esercizio Ordinamento per cifre in tre passate [medio]
 Ordina per cifre $329,457,657,839,436,720,355$, partendo dalle unità. Scrivi la fila dopo ogni passata. In quale punto la stabilità è decisiva?
 >>> soluzione
 **Unità.** $720,355,436,457,657,329,839$.
@@ -213,7 +213,7 @@ Ordina per cifre $329,457,657,839,436,720,355$, partendo dalle unità. Scrivi la
 **Centinaia.** $329,355,436,457,657,720,839$. $329$ e $355$ hanno la stessa cifra delle centinaia: restano nell'ordine delle decine perché l'ultima passata è stabile.
 :::
 
-::: esercizio Due perni sfortunati [medio]
+::: esercizio Partizioni sbilanciate in rapporto costante [medio]
 Se ogni partizione divide sempre nel rapporto $\tfrac1{10}$ e $\tfrac9{10}$, quanti piani ha l'albero delle divisioni, circa, per $n=10^6$? Quanti confronti in tutto, al più? Che cosa dice sulla necessità di scegliere bene il perno?
 >>> soluzione
 **I piani.** Il ramo più lungo ha $n(\tfrac9{10})^p=1$: $p=\tfrac{\ln10^6}{\ln(10/9)}\approx131$.
@@ -223,7 +223,7 @@ Se ogni partizione divide sempre nel rapporto $\tfrac1{10}$ e $\tfrac9{10}$, qua
 **Che cosa dice.** Anche divisioni molto squilibrate danno un numero di piani proporzionale al logaritmo. Per rovinare tutto servono perni pessimi **quasi sempre**, e il caso lo rende improbabile.
 :::
 
-::: esercizio La mediana in tempo lineare [avanzato]
+::: esercizio Tempo atteso della selezione casuale [avanzato]
 Chiama **buono** un perno che lascia in ogni tratto al più $\tfrac34$ degli elementi. Con che probabilità un perno a caso è buono? Dimostra che la ricerca del $k$-esimo fa in media al più $8n$ confronti.
 >>> soluzione
 **La probabilità.** È buono chi sta nella metà centrale in grandezza: circa $\tfrac12$, e mai meno, contando bene gli estremi.
@@ -235,21 +235,21 @@ Chiama **buono** un perno che lascia in ogni tratto al più $\tfrac34$ degli ele
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si sa dopo una partizione
+::: domanda Garanzia fornita da una partizione
 Dopo la prima partizione, che cosa è certo?
 (x) Il perno è al suo posto definitivo. | A sinistra ci sono esattamente gli elementi minori.
 ( ) I due tratti sono ordinati. | Al loro interno l'ordine è qualunque.
 ( ) I due tratti hanno la stessa lunghezza. | Dipende dal perno scelto.
 :::
 
-::: domanda A che serve il caso
+::: domanda Vantaggio della scelta casuale del perno
 Scegliendo il perno a caso, che cosa si ottiene?
 (x) Il costo medio è lo stesso per ogni fila di partenza. | La sfortuna dipende dai lanci, e i dati non possono provocarla.
 ( ) I confronti scendono sotto $\log_2n!$. | Quel limite vale anche per la media.
 ( ) Il caso peggiore diventa impossibile. | Resta possibile, con probabilità trascurabile.
 :::
 
-::: domanda Quando contare
+::: domanda Dati adatti all'ordinamento per conteggio
 Quale elenco conviene ordinare per conteggio?
 (x) Le età di dieci milioni di persone. | Poco più di cento valori possibili.
 ( ) Cento numeri di telefono. | I valori possibili sono miliardi.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Che cosa vede il processore ¦ What the processor sees
+::: problema Traduzione di una formula in istruzioni ¦ Translation of a formula into instructions
 In un programma c'è scritto $y=3x+z$. Il processore che lo esegue ignora le lettere, il segno di uguale e perfino la moltiplicazione scritta così. Riceve otto byte: `48 8D 04 7F 48 01 F0 C3`. Che cosa dicono? E chi li ha scritti?
 @ In a program we read $y=3x+z$. The processor that executes it ignores the letters, the equals sign and even the multiplication written in this way. It receives eight bytes: `48 8D 04 7F 48 01 F0 C3`. What do they say? And who wrote them?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A cook notices if he is adding salt twice. The processor executes the line it finds, even when it is absurd.
 
 # esperimento
-::: previsione Tre righe ¦ Three lines
+::: previsione Esecuzione di tre istruzioni ¦ Execution of three instructions
 Il registro `rax` contiene $10$ e `rbx` contiene $3$. Si eseguono in ordine: `mov rax, rbx`, poi `add rbx, rax`, poi `sub rax, 1`. Che cosa contengono alla fine? Nella notazione di questa lezione la destinazione è scritta per prima.
 @ Register `rax` contains $10$ and `rbx` contains $3$. In order we execute: `mov rax, rbx`, then `add rbx, rax`, then `sub rax, 1`. What do they contain at the end? In the notation of this lesson the destination is written first.
 ( ) `rax` $=9$, `rbx` $=13$
@@ -90,7 +90,7 @@ $$\parte{o}{\texttt{add}}\;\;\parte{d}{\texttt{rax}},\;\parte{s}{\texttt{rsi}}\q
 :::
 Il primo byte, `48`, dice che si lavora su $64$ bit. Il programma che traduce ogni riga nei suoi byte si chiama **assemblatore**. Le istruzioni x86-64 occupano da uno a quindici byte, e i valori più comuni costano meno: `mov eax, 1` ne prende cinque, `xor eax, eax`, che azzera il registro, due.
 @ The first byte, `48`, says that we work on $64$ bits. The program that translates every line into its bytes is called an **assembler**. x86-64 instructions take from one to fifteen bytes, and the most common cases cost less: `mov eax, 1` takes five, `xor eax, eax`, which clears the register, two.
-::: approfondimento Un contratto lungo sessant'anni ¦ A sixty-year contract
+::: approfondimento Architettura e compatibilità ¦ Architecture and compatibility
 Nei primi anni Sessanta ogni computer nuovo aveva istruzioni nuove, e i programmi si riscrivevano a ogni acquisto. Il 7 aprile 1964 la IBM annunciò il System/360: macchine piccole e grandi, costruite in modi diversissimi, con lo **stesso** elenco di istruzioni. Un programma scritto per una girava sulle altre. L'elenco era diventato un contratto fra chi fabbrica i processori e chi scrive programmi, e si chiama **architettura**. Quella dei nostri portatili discende da un chip del 1978, l'8086, e ne conserva ancora le istruzioni. Dentro il processore tutto è cambiato molte volte; il contratto, no. Oggi esiste anche un'architettura aperta, RISC-V, nata all'università di Berkeley nel 2010: chiunque può costruire un processore che la rispetta senza chiedere permessi.
 @ In the early Sixties every new computer had new instructions, and programs were rewritten at every purchase. On 7 April 1964 IBM announced System/360: small and large machines, built in very different ways, with the **same** list of instructions. A program written for one ran on the others. The list had become a contract between those who make processors and those who write programs, and it is called an **architecture**. That of our laptops descends from a chip of 1978, the 8086, and still keeps its instructions. Inside the processor everything has changed many times; the contract has stayed. Today there is also an open architecture, RISC-V, born at the University of Berkeley in 2010: anyone can build a processor that respects it without asking permission.
 :::
@@ -102,7 +102,7 @@ Nei primi anni Sessanta ogni computer nuovo aveva istruzioni nuove, e i programm
 @ **Reasoning about a program.** The method just used always holds. Beside every line we write what the registers contain in terms of the initial values, and every instruction turns one description into the next. At the end we read the result, valid for **all** inputs. A test on the computer checks one at a time. $\square$
 
 # esempi
-::: esempio Il messaggio del problema ¦ The message of the problem
+::: esempio Decodifica di codice macchina ¦ Decoding of machine code
 Decifra `48 8D 04 7F`, `48 01 F0`, `C3`, sapendo che $x$ sta in `rdi`, $z$ in `rsi` e il risultato va in `rax`.
 @ Decipher `48 8D 04 7F`, `48 01 F0`, `C3`, knowing that $x$ is in `rdi`, $z$ in `rsi` and the result goes into `rax`.
 **La prima.** `8D` è `lea`. Gli altri due byte dicono: destinazione `rax`, base `rdi`, più due volte `rdi`. In assembly `lea rax, [rdi + 2*rdi]`: $3x$.
@@ -112,7 +112,7 @@ Decifra `48 8D 04 7F`, `48 01 F0`, `C3`, sapendo che $x$ sta in `rdi`, $z$ in `r
 **La terza.** `C3` è `ret`, il ritorno. Il compilatore ha evitato la moltiplicazione, che è più lenta di una somma.
 @ **The third.** `C3` is `ret`, the return. The compiler has avoided the multiplication, which is slower than an addition.
 :::
-::: esempio Una media fra due voti ¦ An average of two marks
+::: esempio Media di due interi in assembly ¦ Mean of two integers in assembly
 Calcola la media di due interi in `rdi` e `rsi`, arrotondata verso il basso.
 @ Calculate the average of two integers in `rdi` and `rsi`, rounded down.
 **La somma.** `lea rax, [rdi + rsi]` calcola e copia in una mossa sola, senza toccare gli ingressi.
@@ -138,21 +138,21 @@ Con $c=25$ si ha $225$, poi $45$, poi $77$. Cinque istruzioni, meno di dieci mil
 @ With $c=25$ we have $225$, then $45$, then $77$. Five instructions, less than ten billionths of a second, almost all spent in the division.
 
 # errori
-::: errore Invertire destinazione e sorgente ¦ Swapping destination and source
+::: errore Destinazione e sorgente scambiate ¦ Swapped destination and source
 `mov rax, rbx` scrive in `rax`. Nella notazione Intel la destinazione viene prima, come in $a=b$. Esiste anche la notazione AT&T, usata da molti strumenti Unix, che la mette per ultima e scrive `%` davanti ai registri. Prima di leggere un listato si guarda quale delle due è in uso.
 @ `mov rax, rbx` writes into `rax`. In Intel notation the destination comes first, as in $a=b$. There is also the AT&T notation, used by many Unix tools, which puts it last and writes `%` before the registers. Before reading a listing we look at which of the two is in use.
 :::
-::: errore Dimenticare che un registro si sovrascrive ¦ Forgetting that a register is overwritten
+::: errore Registro sovrascritto prima dell'uso ¦ Register overwritten before use
 Per calcolare $x-z$ e $x+z$ con `sub rdi, rsi` e `add rdi, rsi`, la seconda riga lavora su $x-z$ e restituisce $x$. Il valore originale va copiato prima, oppure si usa `lea`, che scrive altrove.
 @ To calculate $x-z$ and $x+z$ with `sub rdi, rsi` and `add rdi, rsi`, the second line works on $x-z$ and returns $x$. The original value must be copied first, or `lea` is used, which writes elsewhere.
 :::
-::: errore Dividere con un vecchio valore in `rdx` ¦ Dividing with an old value in `rdx`
+::: errore Divisione con `rdx` non inizializzato ¦ Division with `rdx` uninitialised
 `idiv` usa anche `rdx`. Se contiene qualcosa rimasto da prima, il numero da dividere è un altro, enorme, e il programma si ferma con un errore o dà un risultato assurdo. Prima della divisione va sempre `cqo`.
 @ `idiv` also uses `rdx`. If it contains something left from before, the number to be divided is another, enormous, and the program stops with an error or gives an absurd result. Before the division `cqo` always goes.
 :::
 
 # esercizi
-::: esercizio Eseguire a mano ¦ Executing by hand [base]
+::: esercizio Esecuzione manuale di una sequenza ¦ Manual execution of a sequence [base]
 All'inizio `rax` $=5$ e `rbx` $=2$. Che cosa contengono dopo `add rax, rbx`, `imul rbx, rax`, `sub rbx, 4`, `mov rax, rbx`?
 @ At the start `rax` $=5$ and `rbx` $=2$. What do they contain after `add rax, rbx`, `imul rbx, rax`, `sub rbx, 4`, `mov rax, rbx`?
 >>> soluzione
@@ -162,7 +162,7 @@ All'inizio `rax` $=5$ e `rbx` $=2$. Che cosa contengono dopo `add rax, rbx`, `im
 **Alla fine.** Tutti e due valgono $10$.
 @ **At the end.** Both are worth $10$.
 :::
-::: esercizio Tradurre una formula ¦ Translating a formula [base]
+::: esercizio Istruzioni per $a-b+c$ ¦ Instructions for $a-b+c$ [base]
 Scrivi le istruzioni per $y=a-b+c$, con $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` e il risultato in `rax`, lasciando intatti gli ingressi.
 @ Write the instructions for $y=a-b+c$, with $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` and the result in `rax`, leaving the inputs intact.
 >>> soluzione
@@ -172,7 +172,7 @@ Scrivi le istruzioni per $y=a-b+c$, con $a$, $b$, $c$ in `rdi`, `rsi`, `rdx` e i
 **Perché la prima.** Senza la copia il risultato distruggerebbe $a$.
 @ **Why the first.** Without the copy the result would destroy $a$.
 :::
-::: esercizio Per dieci senza moltiplicare ¦ Times ten without multiplying [medio]
+::: esercizio Moltiplicazione per dieci con `lea` ¦ Multiplication by ten with `lea` [medio]
 Con due sole istruzioni, e senza `imul`, calcola $10x$ in `rax` da $x$ in `rdi`. Poi fai $7x$.
 @ With two instructions only, and without `imul`, calculate $10x$ in `rax` from $x$ in `rdi`. Then do $7x$.
 >>> soluzione
@@ -182,7 +182,7 @@ Con due sole istruzioni, e senza `imul`, calcola $10x$ in `rax` da $x$ in `rdi`.
 **Sette.** `lea rax, [8*rdi]` dà $8x$, poi `sub rax, rdi`.
 @ **Seven.** `lea rax, [8*rdi]` gives $8x$, then `sub rax, rdi`.
 :::
-::: esercizio Decifrare tre byte ¦ Deciphering three bytes [medio]
+::: esercizio Codifica dei registri ¦ Encoding of the registers [medio]
 I registri `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` hanno i numeri da $0$ a $7$. L'operazione `01` è la somma, `29` la sottrazione. Che istruzioni sono `48 01 D8` e `48 29 F7`? Quali byte ha `add rsi, rax`?
 @ Registers `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` have the numbers from $0$ to $7$. Operation `01` is addition, `29` subtraction. Which instructions are `48 01 D8` and `48 29 F7`? Which bytes does `add rsi, rax` have?
 >>> soluzione
@@ -195,7 +195,7 @@ I registri `rax`, `rcx`, `rdx`, `rbx`, `rsp`, `rbp`, `rsi`, `rdi` hanno i numeri
 **L'ultima.** Sorgente `rax` $=000$, destinazione `rsi` $=110$: $11\,000\,110=$ `C6`. I byte sono `48 01 C6`.
 @ **The last.** Source `rax` $=000$, destination `rsi` $=110$: $11\,000\,110=$ `C6`. The bytes are `48 01 C6`.
 :::
-::: esercizio Quante ciotole servono ¦ How many bowls are needed [avanzato]
+::: esercizio Registri necessari per un'espressione ¦ Registers needed for an expression [avanzato]
 Una formula è un albero: le foglie sono valori da caricare in un registro, i nodi operazioni fra i due rami, che lasciano il risultato in uno dei due registri. Sia $r(t)$ il minimo di registri per calcolare l'albero $t$. Dimostra che se i due rami ne richiedono $p$ e $q$ con $p\neq q$, allora $r=\max(p,q)$, e se $p=q$ ne serve uno in più. Quanti ne vuole $(a+b)\cdot(c+d)$?
 @ A formula is a tree: the leaves are values to be loaded into a register, the nodes operations between the two branches, which leave the result in one of the two registers. Let $r(t)$ be the minimum number of registers to calculate the tree $t$. Prove that if the two branches require $p$ and $q$ with $p\neq q$, then $r=\max(p,q)$, and if $p=q$ one more is needed. How many does $(a+b)\cdot(c+d)$ want?
 >>> soluzione
@@ -210,7 +210,7 @@ Una formula è un albero: le foglie sono valori da caricare in un registro, i no
 :::
 
 # domande
-::: domanda Dopo una copia ¦ After a copy
+::: domanda Effetto di `mov` sulla sorgente ¦ Effect of `mov` on the source
 Dopo `mov rcx, rdx`, che cosa contiene `rdx`?
 @ After `mov rcx, rdx`, what does `rdx` contain?
 ( ) Zero. | Spostare un valore, qui, vuol dire copiarlo.
@@ -220,7 +220,7 @@ Dopo `mov rcx, rdx`, che cosa contiene `rdx`?
 (x) Quello che conteneva prima. | Cambia soltanto la destinazione, `rcx`.
 @ What it contained before. | Only the destination, `rcx`, changes.
 :::
-::: domanda Il contratto ¦ The contract
+::: domanda Stabilità dell'insieme di istruzioni ¦ Stability of the instruction set
 Un programma compilato dieci anni fa per x86-64 gira su un processore uscito oggi della stessa famiglia. Perché?
 @ A program compiled ten years ago for x86-64 runs on a processor of the same family released today. Why?
 ( ) Perché i circuiti interni sono rimasti gli stessi. | Sono cambiati molte volte.
@@ -230,7 +230,7 @@ Un programma compilato dieci anni fa per x86-64 gira su un processore uscito ogg
 ( ) Perché il sistema operativo lo traduce di nuovo. | I suoi byte vengono eseguiti così come sono.
 @ Because the operating system translates it again. | Its bytes are executed as they are.
 :::
-::: domanda Il lavoro di `lea` ¦ The work of `lea`
+::: domanda Funzione dell'istruzione `lea` ¦ Function of the `lea` instruction
 Che cosa fa `lea rax, [rbx + 4*rcx]`?
 @ What does `lea rax, [rbx + 4*rcx]` do?
 ( ) Copia in `rax` ciò che si trova in memoria all'indirizzo $b+4c$. | Lo farebbe `mov` con le stesse parentesi.

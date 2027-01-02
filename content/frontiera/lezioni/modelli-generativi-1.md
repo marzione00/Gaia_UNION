@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il falsario di cifre
+::: problema Discriminazione e generazione
 Una rete sa dire che questo disegno è un $7$. Adesso chiedile il contrario: disegna un $7$ che nessuno ha mai scritto. Le stanze di otto quadretti per otto con diciassette toni sono più degli atomi di una galassia, e quasi tutte sembrano nebbia. Come si trovano, fra tutte, quelle che sembrano una cifra?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione A metà strada
+::: previsione Interpolazione fra due codici
 Nel piano dei codici il centro degli $1$ e il centro dei $7$ sono due punti distinti. Se si chiede al disegnatore il punto a metà del segmento che li unisce, che cosa disegna?
 ( ) Un $1$ e un $7$ sovrapposti, con toni dimezzati.
 ( ) Un $4$, che è a metà fra $1$ e $7$.
@@ -77,7 +77,7 @@ Un modello che **distingue** impara $P(y\mid x)$: data l'immagine, la classe. Un
 
 Generare è molto più difficile. Per distinguere due specie di fiori basta un confine; per disegnarne uno bisogna sapere tutto ciò che un fiore può essere.
 
-::: approfondimento Comprimere per capire
+::: approfondimento Dagli autocodificatori ai modelli variazionali
 Reti che copiano il proprio ingresso passando per una strettoia furono studiate già negli anni Ottanta. Nel $2006$ Geoffrey Hinton e Ruslan Salakhutdinov mostrarono che, con molti strati, riassumono immagini e documenti meglio delle componenti principali. La versione con le campane è del $2013$, di Diederik Kingma e Max Welling: collegava le reti alla statistica bayesiana, e dava per la prima volta un modo semplice di addestrare generatori con la retropropagazione. Una clessidra del genere sta ancora oggi dentro molti programmi che creano immagini.
 :::
 
@@ -95,7 +95,7 @@ perché $\mathbb E_q[(z-\mu)^2]=\sigma^2$ e $\mathbb E_q[z^2]=\mu^2+\sigma^2$. �
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quante griglie
+::: esempio Dimensione dello spazio delle immagini
 Quante cifre diverse di otto quadretti per otto si possono scrivere con diciassette toni? E con immagini di $256\times256$ punti a tre colori e $256$ toni, quante cifre decimali ha il numero delle possibilità?
 
 **Le piccole.** $17^{64}=10^{64\cdot\log_{10}17}=10^{64\cdot1{,}230}\approx 10^{78{,}7}$.
@@ -105,7 +105,7 @@ Quante cifre diverse di otto quadretti per otto si possono scrivere con diciasse
 **La lettura.** Pescare un volto a caso fra queste è impossibile. Un generatore restringe la ricerca a poche centinaia di numeri ben disposti.
 :::
 
-::: esempio Il prezzo di un codice
+::: esempio Divergenza di Kullback-Leibler di un codice
 Un esempio è codificato con $\mu=(1{,}2;-0{,}5)$ e $\sigma=(0{,}4;1)$. Quanto vale la multa, con $\beta=1$?
 
 **Prima coordinata.** $\tfrac12(1{,}44+0{,}16-1-\ln0{,}16)=\tfrac12(0{,}6+1{,}833)\approx 1{,}216$.
@@ -115,7 +115,7 @@ Un esempio è codificato con $\mu=(1{,}2;-0{,}5)$ e $\sigma=(0{,}4;1)$. Quanto v
 **La lettura.** La prima coordinata porta un'informazione precisa e lontana dal centro, e la paga. La seconda dice poco e costa poco.
 :::
 
-::: esempio Riconoscere con un generatore
+::: esempio Classificazione con modelli generativi
 Un generatore per ogni classe dà a un'immagine $P(x\mid\text{gatto})=2\cdot10^{-6}$ e $P(x\mid\text{lince})=5\cdot10^{-6}$. Nel parco i gatti sono venti volte più delle linci. Che cosa si conclude?
 
 **Bayes.** I pesi sono $2\cdot20=40$ e $5\cdot1=5$: gatto con probabilità $\tfrac{40}{45}\approx 89\%$.
@@ -167,21 +167,21 @@ Tre numeri per esempio, uno solo nel codice. La rete trova la direzione $(2,-1,0
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che la clessidra generi da sola
+::: errore Spazio dei codici privo di struttura
 Una clessidra semplice sa riaprire i codici che ha visto. In mezzo possono esserci zone mai provate, dove il disegno è privo di senso. Per generare serve una regola su quali codici estrarre, e un addestramento che riempia i buchi.
 :::
 
-::: errore Dare un nome agli assi
+::: errore Significato attribuito agli assi
 Nel piano delle cifre viene voglia di dire «il primo numero è l'inclinazione». Riaddestrando con altri pesi di partenza il piano può ruotare, riflettersi, deformarsi. Contano le vicinanze.
 :::
 
-::: errore Confondere sfocato e sbagliato
+::: errore Media delle possibilità ed errore quadratico
 Chi rende minimo l'errore quadratico disegna la **media** delle possibilità compatibili col codice, e una media di molte cifre è sfocata. Il difetto viene dalla misura dell'errore, più che dalla rete.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare la clessidra [base]
+::: esercizio Parametri di un autocodificatore [base]
 La rete del laboratorio ha strati $64$, $40$, $2$, $40$, $64$. Quanti pesi ha, soglie comprese? Quanti ne usa chi vuole soltanto inventare?
 >>> soluzione
 **Il codificatore.** $40\cdot65+2\cdot41=2682$. **Il disegnatore.** $40\cdot3+64\cdot41=2744$.
@@ -189,7 +189,7 @@ La rete del laboratorio ha strati $64$, $40$, $2$, $40$, $64$. Quanti pesi ha, s
 **In tutto** $5426$. Per inventare basta il disegnatore.
 :::
 
-::: esercizio Multa zero [base]
+::: esercizio Codice con penalità nulla [base]
 Quale codice paga multa zero? Quanto si paga per $\mu=0$ e $\sigma=0{,}1$? E per $\mu=3$, $\sigma=1$?
 >>> soluzione
 **Zero** per $\mu=0$, $\sigma=1$: un codice uguale per tutti, che non racconta nulla.
@@ -197,7 +197,7 @@ Quale codice paga multa zero? Quanto si paga per $\mu=0$ e $\sigma=0{,}1$? E per
 **Stretto.** $\tfrac12(0{,}01-1+4{,}605)\approx 1{,}81$. **Lontano.** $\tfrac12\cdot9=4{,}5$.
 :::
 
-::: esercizio Regolare la multa [medio]
+::: esercizio Peso della penalità [medio]
 Che cosa succede ai disegni e al piano se $\beta$ è quasi zero? E se è enorme? Come sceglieresti $\beta$?
 >>> soluzione
 **Quasi zero.** Le campane si stringono a punti e si allontanano: disegni fedeli, buchi nel piano, invenzioni cattive.
@@ -207,7 +207,7 @@ Che cosa succede ai disegni e al piano se $\beta$ è quasi zero? E se è enorme?
 **La scelta.** Si guardano entrambe le cose su dati tenuti da parte: quanto bene si ricostruisce, e quanto sono credibili i disegni nati da codici estratti.
 :::
 
-::: esercizio Trovare gli intrusi [medio]
+::: esercizio Rilevazione di anomalie con un autocodificatore [medio]
 Una clessidra è addestrata su suoni di un motore sano. Come la useresti per accorgerti di un guasto, senza aver mai registrato un guasto? Quale rischio corri se la strettoia è troppo larga?
 >>> soluzione
 **L'uso.** Si fa passare il suono nuovo e si misura l'errore di ricostruzione. Un motore sano si rifà bene; un guasto contiene forme mai viste, e l'errore cresce. La soglia si sceglie su suoni sani tenuti da parte.
@@ -215,7 +215,7 @@ Una clessidra è addestrata su suoni di un motore sano. Come la useresti per acc
 **Il rischio.** Con una strettoia larga la rete impara a copiare qualunque cosa, guasti compresi, e l'errore resta basso.
 :::
 
-::: esercizio Media di due possibilità [avanzato]
+::: esercizio Ricostruzione ottima con due possibilità [avanzato]
 Dato un codice $z$, metà delle immagini compatibili ha un certo quadretto a $1$ e metà a $0$. Quale valore disegna una rete che rende minimo l'errore quadratico? E una che rende minimo l'errore assoluto? E una che deve dare una **probabilità** per ogni valore? Che cosa insegna sulle immagini sfocate?
 >>> soluzione
 **Quadratico.** $\tfrac12(v-1)^2+\tfrac12v^2$ è minimo in $v=\tfrac12$: grigio, che nessuna immagine vera ha.
@@ -229,21 +229,21 @@ Dato un codice $z$, metà delle immagini compatibili ha un certo quadretto a $1$
 
 ## Hai capito? {#domande}
 
-::: domanda Il codice più stretto
+::: domanda Funzione del collo di bottiglia
 Che cosa costringe la clessidra a imparare qualcosa di utile, invece di copiare l'ingresso?
 (x) La strettoia. | Con pochi numeri a disposizione sopravvive soltanto ciò che serve a distinguere gli esempi.
 ( ) Le etichette degli esempi. | Qui le etichette mancano: la risposta è l'ingresso.
 ( ) Il numero degli strati. | Una rete profonda senza strettoia può comunque copiare.
 :::
 
-::: domanda Un punto lontano
+::: domanda Codice lontano dai dati
 Chiedi al disegnatore il codice $(9,-9)$, mentre tutti gli esempi stanno fra $-3$ e $3$. Che cosa ottieni?
 ( ) La cifra più vicina a quel punto. | Il disegnatore ignora gli esempi: calcola e basta.
 (x) Un disegno qualunque, su cui nessuno ha mai controllato la rete. | La rete dà sempre un'uscita; lontano dagli esempi manca ogni garanzia.
 ( ) Un errore: il punto è fuori dalla mappa. | La funzione $g$ è definita ovunque.
 :::
 
-::: domanda Distinguere e generare
+::: domanda Modello discriminativo e generazione
 Un modello distingue perfettamente fotografie di gatti e di cani. Se ne può ricavare un generatore di gatti?
 ( ) Sì, invertendo la rete. | Moltissime immagini, quasi tutte nebbia, ricevono «gatto» con sicurezza alta.
 ( ) Sì, scegliendo l'immagine con la probabilità più alta. | Si ottengono spesso trame strane, che convincono solo la rete.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dal testo al risultato ¦ From the text to the result
+::: problema Interpretazione di un'espressione testuale ¦ Interpretation of a textual expression
 Una calcolatrice riceve `2*(3+4)-5`, una fila di nove caratteri. Per rispondere $9$ deve scoprire l'albero nascosto nella fila, e per rispondere «manca una parentesi al posto $6$» deve accorgersi subito dell'errore. Provare tutti gli alberi possibili sarebbe disastroso: sono un numero che cresce come una potenza. Un compilatore legge milioni di righe in pochi secondi, da sinistra a destra, **senza mai tornare indietro**. Come sceglie la regola giusta ogni volta?
 @ A calculator receives `2*(3+4)-5`, a row of nine characters. To answer $9$ it must discover the tree hidden in the row, and to answer "a parenthesis is missing at place $6$" it must notice the mistake at once. Trying all the possible trees would be disastrous: their number grows like a power. A compiler reads millions of lines in a few seconds, from left to right, **without ever going back**. How does it choose the right rule every time?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ A guide is only to be read. Here the guide can be **rewritten**, keeping the same huts, until the crossroads become easy.
 
 # esperimento
-::: previsione Una funzione che si chiama subito ¦ A function that calls itself at once
+::: previsione Ricorsione a sinistra in un analizzatore ¦ Left recursion in a parser
 Traduciamo $E\to E-T\mid T$ in un programma: la funzione `E` per prima cosa chiama `E`, poi legge il segno meno, poi chiama `T`. Che cosa succede con `8-4`?
 @ We translate $E\to E-T\mid T$ into a program: the function `E` first of all calls `E`, then reads the minus sign, then calls `T`. What happens with `8-4`?
 ( ) Calcola $4$.
@@ -92,7 +92,7 @@ La sigla dice: si legge da sinistra, si costruisce la derivazione sinistra, si g
 :::
 Nel ciclo il risultato si accumula da sinistra, e `8-4-2` torna a valere $2$: la grammatica riscritta ha perso la forma dell'albero, e il programma la rimette.
 @ In the loop the result accumulates from the left, and `8-4-2` is worth $2$ again: the rewritten grammar has lost the shape of the tree, and the program puts it back.
-::: approfondimento Far tradurre alla macchina ¦ Letting the machine translate
+::: approfondimento Grace Hopper e i primi compilatori ¦ Grace Hopper and the first compilers
 All'inizio degli anni Cinquanta Grace Hopper, matematica e ufficiale della marina americana, propose di far tradurre i programmi alla macchina stessa. Le risposero che i calcolatori sapevano fare soltanto conti. Il primo compilatore di FORTRAN, nel $1957$, costò a un gruppo di IBM circa diciotto anni di lavoro di una persona, in gran parte perché nessuno sapeva ancora come trattare le espressioni in modo ordinato. Negli anni Sessanta le grammatiche e gli analizzatori diventarono teoria, e dagli anni Settanta un programma, `yacc`, prende una grammatica e **scrive** l'analizzatore. Oggi si costruisce un piccolo linguaggio in un pomeriggio.
 @ In the early nineteen-fifties Grace Hopper, a mathematician and an officer of the American navy, proposed having programs translated by the machine itself. She was told that computers could only do sums. The first FORTRAN compiler, in $1957$, cost a group at IBM about eighteen years of one person's work, largely because nobody yet knew how to treat expressions in an orderly way. In the nineteen-sixties grammars and parsers became theory, and since the nineteen-seventies a program, `yacc`, takes a grammar and **writes** the parser. Today a small language is built in an afternoon.
 :::
@@ -112,7 +112,7 @@ Una grammatica LL(1) è non ambigua, e l'analizzatore accetta una parola se e so
 @ **The cost.** Every rule used puts a node in the tree, and without left recursion between two consecutive readings a limited number of them is used: time grows like the length of the word.
 
 # esempi
-::: esempio Una casella della tabella ¦ A cell of the table
+::: esempio Costruzione di una casella della tabella ¦ Construction of a table cell
 Quale regola usa $S$ quando arriva $+$?
 @ Which rule does $S$ use when $+$ arrives?
 **Prima strada.** $S\to*FS$ comincia con $*$: esclusa.
@@ -189,21 +189,21 @@ Tre funzioni, una per livello di forza. La forma del programma **è** la forma d
 @ Three functions, one per level of strength. The shape of the program **is** the shape of the grammar.
 
 # errori
-::: errore Cominciare chiamando sé stessi ¦ Starting by calling oneself
+::: errore Ricorsione a sinistra non eliminata ¦ Left recursion not eliminated
 Una regola $A\to A\alpha$, o un giro $A\to B\dots$, $B\to A\dots$, fa ripartire la funzione nello stesso punto. Prima si riscrive la grammatica, poi si programma.
 @ A rule $A\to A\alpha$, or a round $A\to B\dots$, $B\to A\dots$, makes the function start again at the same point. First we rewrite the grammar, then we program.
 :::
-::: errore Dimenticare la fine del testo ¦ Forgetting the end of the text
+::: errore Fine dell'ingresso non verificata ¦ End of input not checked
 Con `7 7` la funzione `E` legge il primo numero e torna soddisfatta. Se nessuno controlla che il testo sia finito, il secondo $7$ sparisce in silenzio.
 @ With `7 7` the function `E` reads the first number and returns satisfied. If nobody checks that the text is over, the second $7$ vanishes in silence.
 :::
-::: errore Due strade con lo stesso inizio ¦ Two roads with the same beginning
+::: errore Prefisso comune a due alternative ¦ Common prefix of two alternatives
 $V\to n\mid n(E)$, un nome oppure una chiamata: vedendo $n$ la scelta è impossibile. Si raccoglie la parte comune: $V\to n\,X$, $X\to(E)\mid\varepsilon$, e la decisione si prende un passo dopo.
 @ $V\to n\mid n(E)$, a name or a call: seeing $n$ the choice is impossible. We gather the common part: $V\to n\,X$, $X\to(E)\mid\varepsilon$, and the decision is taken one step later.
 :::
 
 # esercizi
-::: esercizio Seguire la pila ¦ Following the stack [base]
+::: esercizio Traccia della pila di un analizzatore ¦ Trace of a parser stack [base]
 Con la grammatica delle espressioni, scrivi la pila dell'analizzatore su `n*n` a ogni mossa, con la cima a sinistra.
 @ With the grammar of expressions, write the stack of the parser on `n*n` at every move, with the top on the left.
 >>> soluzione
@@ -216,7 +216,7 @@ Con la grammatica delle espressioni, scrivi la pila dell'analizzatore su `n*n` a
 **La fine.** Arriva $\$$: $S$ e $R$ spariscono. Pila $\$$, testo $\$$: accettata.
 @ **The end.** $\$$ arrives: $S$ and $R$ vanish. Stack $\$$, text $\$$: accepted.
 :::
-::: esercizio Primi e seguenti di una lista ¦ First and follow of a list [base]
+::: esercizio Insiemi FIRST e FOLLOW di una lista ¦ FIRST and FOLLOW sets of a list [base]
 Per $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L$ calcola primi e seguenti di $C$ e di $R$.
 @ For $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L$ calculate the first and follow sets of $C$ and of $R$.
 >>> soluzione
@@ -229,7 +229,7 @@ Per $L\to[C]$, $C\to VR\mid\varepsilon$, $R\to,VR\mid\varepsilon$, $V\to n\mid L
 **Il controllo.** Per $C$: $n$ o $[$ per la prima regola, $]$ per la seconda. Per $R$: la virgola e $]$. Nessun conflitto.
 @ **The check.** For $C$: $n$ or $[$ for the first rule, $]$ for the second. For $R$: the comma and $]$. No conflict.
 :::
-::: esercizio Aggiungere la potenza ¦ Adding powers [medio]
+::: esercizio Aggiunta dell'operatore potenza ¦ Addition of the power operator [medio]
 Aggiungi alla calcolatrice l'operazione `^`, che lega più del prodotto e si raggruppa da destra. Scrivi la regola e la funzione. Quanto fa `2^3^2`?
 @ Add to the calculator the operation `^`, which binds tighter than the product and groups from the right. Write the rule and the function. How much is `2^3^2`?
 >>> soluzione
@@ -242,7 +242,7 @@ Aggiungi alla calcolatrice l'operazione `^`, che lega più del prodotto e si rag
 **Il conto.** $2^{(3^2)}=512$.
 @ **The calculation.** $2^{(3^2)}=512$.
 :::
-::: esercizio Il meno davanti ¦ The minus in front [medio]
+::: esercizio Segno meno unario ¦ Unary minus sign [medio]
 Si vuole accettare anche `-3*2` e `4*-2`. Quale regola si aggiunge, e a quale livello? La grammatica resta LL(1)?
 @ We want to accept also `-3*2` and `4*-2`. Which rule is added, and at which level? Does the grammar stay LL(1)?
 >>> soluzione
@@ -255,7 +255,7 @@ Si vuole accettare anche `-3*2` e `4*-2`. Quale regola si aggiunge, e a quale li
 **Il valore.** `-3*2` si legge $(-3)\cdot2=-6$, e `4*-2` vale $-8$.
 @ **The value.** `-3*2` is read $(-3)\cdot2=-6$, and `4*-2` is worth $-8$.
 :::
-::: esercizio La ricorsione a sinistra esclude LL(1) ¦ Left recursion excludes LL(1) [avanzato]
+::: esercizio Ricorsione a sinistra e proprietà LL(1) ¦ Left recursion and the LL(1) property [avanzato]
 Dimostra che una grammatica con una regola $A\to A\alpha$, in cui $A$ è raggiungibile e genera almeno una parola, e $\alpha$ genera almeno una parola piena, è fuori dalla classe LL(1).
 @ Prove that a grammar with a rule $A\to A\alpha$, in which $A$ is reachable and generates at least one word, and $\alpha$ generates at least one non-empty word, is outside the LL(1) class.
 >>> soluzione
@@ -270,7 +270,7 @@ Dimostra che una grammatica con una regola $A\to A\alpha$, in cui $A$ è raggiun
 :::
 
 # domande
-::: domanda Che cosa sta in cima alla pila ¦ What lies at the top of the stack
+::: domanda Significato della cima della pila ¦ Meaning of the top of the stack
 Durante l'analisi, che cosa dice il simbolo in cima alla pila?
 @ During parsing, what does the symbol at the top of the stack say?
 ( ) Il risultato parziale del calcolo. | Questa pila tiene simboli della grammatica.
@@ -280,7 +280,7 @@ Durante l'analisi, che cosa dice il simbolo in cima alla pila?
 (x) Che cosa ci si aspetta di leggere adesso. | Un terminale si confronta, una variabile si sviluppa.
 @ What we expect to read now. | A terminal is compared, a variable is expanded.
 :::
-::: domanda Quando usare la parola vuota ¦ When to use the empty word
+::: domanda Scelta della produzione vuota ¦ Choice of the empty production
 $R\to+TR\mid\varepsilon$. Quando l'analizzatore sceglie $\varepsilon$?
 @ $R\to+TR\mid\varepsilon$. When does the parser choose $\varepsilon$?
 ( ) Quando nessun'altra regola ha funzionato, dopo averle provate. | L'analizzatore decide prima, senza prove.
@@ -290,7 +290,7 @@ $R\to+TR\mid\varepsilon$. Quando l'analizzatore sceglie $\varepsilon$?
 ( ) Quando il testo è finito, e in nessun altro caso. | Anche una parentesi chiusa conclude una somma.
 @ When the text is over, and in no other case. | A closed parenthesis too concludes a sum.
 :::
-::: domanda Il messaggio di errore ¦ The error message
+::: domanda Posizione della segnalazione di errore ¦ Position of the error report
 Su `2+*3` la calcolatrice protesta al secondo segno. Perché proprio lì?
 @ On `2+*3` the calculator protests at the second sign. Why right there?
 (x) Perché fino a `2+` il testo poteva ancora diventare giusto. | L'analizzatore si ferma al primo simbolo senza futuro.

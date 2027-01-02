@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The sine key
+::: problema Computation of the sine with elementary operations
 A calculator can add and multiply. How does it answer when we press $\sin$? Inside the machine there is no circle to measure.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three terms of the sine
+::: previsione Cubic approximation of the sine
 Near zero $\sin x\approx x$. With $x=1.5$ radians the line gives $1.5$, against the true value $0.9975$. What does $x-\tfrac{x^3}6+\tfrac{x^5}{120}$ give?
 ( ) $0.94$
 (x) $1.0008$
@@ -84,7 +84,7 @@ The formula can also be read backwards. If the expansion of a function is known,
 
 The choice of the centre $c$ matters as much as that of the degree. We take a point where the value and the derivatives are known exactly, as close as possible to the one of interest: for $\sqrt{26}$ we start from $25$, for $\cos62°$ from $60°$, for $\ln 1.1$ from $1$.
 
-::: approfondimento An encyclopaedia by Indian hands
+::: approfondimento Kerala school of mathematics
 The series for sine, cosine and arctangent were known in Kerala, in southern India, two and a half centuries before Taylor. The school founded by Mādhava of Sangamagrāma, active around 1400, used them to compile astronomical tables, and corrected the truncation error with a final term calculated for the purpose. His texts are lost; the series have come down to us through his pupils, who attribute them to him in Sanskrit verse. In Europe they were found again by Newton, Gregory and Leibniz in the seventeenth century, and Brook Taylor published the general formula in 1715. The same idea was born twice, in both cases from the need to know precisely the position of the heavenly bodies.
 :::
 
@@ -96,7 +96,7 @@ The series for sine, cosine and arctangent were known in Kerala, in southern Ind
 
 ## Worked examples {#esempi}
 
-::: esempio A root by hand
+::: esempio Approximation of a square root
 Calculate $\sqrt{26}$ to four decimals, without a calculator.
 
 **Move close to one.** $\sqrt{26}=5\sqrt{1+\tfrac1{25}}$, with $x=0.04$.
@@ -106,7 +106,7 @@ Calculate $\sqrt{26}$ to four decimals, without a calculator.
 **The result.** $5\cdot1.0198=5.0990$. The true value is $5.09902$.
 :::
 
-::: esempio Einstein at low speed
+::: esempio Relativistic kinetic energy at low speed
 The energy of a moving body is $E=\dfrac{mc^2}{\sqrt{1-v^2/c^2}}$. What does it become for small speeds?
 
 **The small variable.** $u=\tfrac{v^2}{c^2}$, and $(1-u)^{-1/2}\approx1+\tfrac u2$.
@@ -116,7 +116,7 @@ The energy of a moving body is $E=\dfrac{mc^2}{\sqrt{1-v^2/c^2}}$. What does it 
 **The precision.** At one tenth of the speed of light the true factor is $1.00504$, the approximate one $1.005$. The old physics sits inside the new as its first term.
 :::
 
-::: esempio A polynomial around another point
+::: esempio Taylor polynomial with a non-zero centre
 Write the Taylor polynomial of degree $2$ of $\sqrt x$ at $c=4$ and estimate $\sqrt{4.2}$.
 
 **The derivatives.** $f=2$, $f'=\tfrac1{2\sqrt x}=\tfrac14$, $f''=-\tfrac1{4x^{3/2}}=-\tfrac1{32}$.
@@ -126,7 +126,7 @@ Write the Taylor polynomial of degree $2$ of $\sqrt x$ at $c=4$ and estimate $\s
 **The estimate.** $2+0.05-0.000625=2.049375$, against $2.049390$.
 :::
 
-::: esempio The cosine of sixty-two degrees
+::: esempio Cosine of an angle near 60 degrees
 Calculate $\cos62°$ knowing that $\cos60°=\tfrac12$ and $\sin60°=\tfrac{\sqrt3}2$.
 
 **The distance from the centre.** $2°=0.034907$ radians.
@@ -159,21 +159,21 @@ With $x=6$ the error first grows to forty and then starts to fall: the initial t
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the factorials
+::: errore Omission of the factorials
 The coefficient of $(x-c)^3$ is $\tfrac{f'''(c)}6$. Without the $6$ the third derivative of the polynomial would be six times that of the function.
 :::
 
-::: errore Using degrees
+::: errore Sine expansion with angles in degrees
 $\sin x\approx x-\tfrac{x^3}6$ holds with $x$ in radians. For $10°$ we put $0.1745$.
 :::
 
-::: errore Moving away from the point
+::: errore Use of the polynomial far from the centre
 The polynomial of $\ln(1+x)$ at $x=3$ gives absurd values with any degree. We choose a nearby centre, or transform the problem.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three polynomials [base]
+::: esercizio Polynomials of degree three [base]
 Write the Taylor polynomials of degree $3$ at zero of $e^{2x}$, $\tfrac1{1-x}$ and $x\cos x$.
 >>> soluzione
 **Substituting.** $1+2x+2x^2+\tfrac43x^3$.
@@ -181,7 +181,7 @@ Write the Taylor polynomials of degree $3$ at zero of $e^{2x}$, $\tfrac1{1-x}$ a
 **The others.** $1+x+x^2+x^3$, the geometric series. $x-\tfrac{x^3}2$.
 :::
 
-::: esercizio Mental estimates [base]
+::: esercizio Estimates of exponential and cosine [base]
 Estimate $e^{0.1}$ with degree $2$ and $\cos0.1$ with degree $2$. Compare with $1.105171$ and $0.995004$.
 >>> soluzione
 **The exponential.** $1+0.1+0.005=1.105$: error $1.7\cdot10^{-4}$, about $\tfrac{0.1^3}6$.
@@ -189,7 +189,7 @@ Estimate $e^{0.1}$ with degree $2$ and $\cos0.1$ with degree $2$. Compare with $
 **The cosine.** $1-0.005=0.995$: error $4\cdot10^{-6}$, about $\tfrac{0.1^4}{24}$. In both cases the error is the first term left out.
 :::
 
-::: esercizio The period of the pendulum [medio]
+::: esercizio Pendulum period at finite amplitudes [medio]
 The period of a pendulum with amplitude $\alpha$ is about $T_0\left(1+\tfrac{\alpha^2}{16}\right)$, with $\alpha$ in radians. How wrong are we neglecting the correction at $10°$ and at $30°$?
 >>> soluzione
 **In radians.** $0.1745$ and $0.5236$.
@@ -197,7 +197,7 @@ The period of a pendulum with amplitude $\alpha$ is about $T_0\left(1+\tfrac{\al
 **The corrections.** $0.19\%$ and $1.7\%$. A clock swinging at $10°$ falls behind by almost three minutes a day compared with one with tiny swings.
 :::
 
-::: esercizio A limit with Taylor [medio]
+::: esercizio Limits by the Taylor polynomial [medio]
 Calculate $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ and $\lim_{x\to0}\dfrac{x-\sin x}{x^3}$ by substituting the polynomials.
 >>> soluzione
 **The first.** $\dfrac{x^2/2+x^3/6+\dots}{x^2}\to\dfrac12$.
@@ -205,7 +205,7 @@ Calculate $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ and $\lim_{x\to0}\dfrac{x-\sin x}{x
 **The second.** $\dfrac{x^3/6-\dots}{x^3}\to\dfrac16$. The first term that survives the cancellation decides.
 :::
 
-::: esercizio A function invisible to Taylor [avanzato]
+::: esercizio Smooth non-analytic function [avanzato]
 $f(x)=e^{-1/x^2}$ for $x\neq0$ and $f(0)=0$. Prove that all the derivatives at zero are zero. What follows for its Taylor polynomials?
 >>> soluzione
 **The form of the derivatives.** For $x\neq0$ every derivative is $Q\left(\tfrac1x\right)e^{-1/x^2}$ with $Q$ a polynomial: differentiating we obtain the same form again.
@@ -217,21 +217,21 @@ $f(x)=e^{-1/x^2}$ for $x\neq0$ and $f(0)=0$. Prove that all the derivatives at z
 
 ## Did you get it? {#domande}
 
-::: domanda What a degree adds
+::: domanda Stability of the coefficients
 Going from degree $2$ to degree $3$ at the same point, the coefficients already found:
 (x) Stay the same. | Each depends on a single derivative; only one term is added.
 ( ) Must all be recalculated. | That would happen when making a polynomial pass through given points.
 ( ) Are divided by $3$. | The factorial concerns only the new term.
 :::
 
-::: domanda Recognising from the polynomial
+::: domanda Derivatives from the polynomial
 Near zero $f(x)\approx5-2x+3x^2$. What is $f''(0)$?
 ( ) $3$ | That is the coefficient, that is the second derivative divided by $2$.
 ( ) $\tfrac32$ | The factorial must be multiplied to get back to the derivative.
 (x) $6$ | $a_2=\tfrac{f''(0)}{2!}$, hence $f''(0)=2\cdot3$.
 :::
 
-::: domanda Missing powers
+::: domanda Parity and missing powers
 Why are odd powers missing from the polynomial of the cosine at zero?
 ( ) Because they are negligible. | They are missing entirely, even in the polynomial of degree one thousand.
 (x) Because the cosine is an even function. | $\cos(-x)=\cos x$, and an odd power would change sign.

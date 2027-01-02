@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una coppia descritta, due singoli no
+::: problema Stato di una coppia e stato delle parti
 Ada e Bruno hanno un qubit ciascuno. Un amico fidato scrive su un foglio lo stato della coppia, completo: quattro numeri, nessun dubbio. Ada chiede: «E il mio, da solo, in che stato è?». L'amico guarda il foglio a lungo e risponde: «Nessuno». Che cosa può voler dire conoscere tutto di una coppia e nulla delle sue parti?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 La tabella ha le cifre del qubit $1$, a sinistra nel ket, sulle righe, e quelle del qubit $0$ sulle colonne. Con quattro ampiezze uguali i due qubit sono indipendenti: ognuno è in $\ket+$.
 
-::: previsione Cambiare un segno
+::: previsione Segno relativo e separabilità
 Si cambia soltanto il segno dell'ultima ampiezza, quella di $\ket{11}$. Le quattro probabilità restano $25\%$. Che cosa diventa la coppia?
 ( ) Resta un prodotto: le probabilità sono uguali.
 ( ) Un prodotto di $\ket+$ e $\ket-$.
@@ -93,7 +93,7 @@ Avanza una porta alla volta e guarda le sfere dei due qubit: dopo quale porta le
 
 Partendo dai quattro stati $\ket{00},\ket{01},\ket{10},\ket{11}$ lo stesso circuito produce i quattro **stati di Bell**, $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$ e $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$: una base della coppia fatta solo di stati intrecciati.
 
-::: approfondimento Un articolo scritto per criticare
+::: approfondimento Articolo di Einstein, Podolsky e Rosen
 Nel maggio del $1935$ Albert Einstein, Boris Podolsky e Nathan Rosen pubblicarono un esempio di due particelle con questa proprietà, per sostenere che la meccanica quantistica fosse incompleta: se misurando la prima si può prevedere con certezza la seconda, lontana, la seconda doveva avere già un valore, e la teoria lo ignorava. Schrödinger rispose pochi mesi dopo coniando la parola. Per trent'anni sembrò una discussione filosofica. Nell'ultima lezione di questa stazione diventerà un esperimento, con un punteggio.
 :::
 
@@ -107,7 +107,7 @@ Nel maggio del $1935$ Albert Einstein, Boris Podolsky e Nathan Rosen pubblicaron
 
 ## Esempi svolti {#esempi}
 
-::: esempio Da due qubit alla tabella e ritorno
+::: esempio Prodotto tensoriale e fattorizzazione
 Il qubit $1$ è in $0{,}6\ket0+0{,}8\ket1$, il qubit $0$ in $\tfrac{\ket0-\ket1}{\sqrt2}$. Scrivi la tabella. Quanto è probabile che le due cifre siano uguali?
 
 **La tabella.** $\tfrac1{\sqrt2}\begin{pmatrix}0{,}6&-0{,}6\\0{,}8&-0{,}8\end{pmatrix}$. La seconda riga è la prima moltiplicata per $\tfrac43$.
@@ -117,7 +117,7 @@ Il qubit $1$ è in $0{,}6\ket0+0{,}8\ket1$, il qubit $0$ in $\tfrac{\ket0-\ket1}
 **La lettura.** Tornando indietro: la direzione di una riga dà il qubit $0$, le lunghezze delle due righe, $0{,}6$ e $0{,}8$, il qubit $1$.
 :::
 
-::: esempio Che cosa vede Ada
+::: esempio Misura locale su una coppia intrecciata
 La coppia è $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$ e Ada ha il qubit $1$. Che cosa ottiene misurando nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$? Che cosa può dire di Bruno nei due casi?
 
 **Prima base.** $0$ o $1$ alla pari. Se le esce $0$, Bruno ha $\ket1$, e viceversa.
@@ -127,7 +127,7 @@ La coppia è $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$ e Ada ha il qubit $1$. Che cosa
 **La lettura.** Da sola Ada vede sempre una moneta. Il disegno sta nel confronto fra i due elenchi: opposti nella prima base, uguali nella seconda.
 :::
 
-::: esempio Quanto pesa un registro
+::: esempio Memoria per uno stato di $50$ qubit
 Quanta memoria serve per scrivere uno stato qualunque di $50$ qubit, a $16$ byte per ampiezza? E per uno stato prodotto?
 
 **Qualunque.** $2^{50}\cdot16\approx 1{,}8\cdot10^{16}$ byte: diciotto milioni di miliardi, la memoria di centinaia di migliaia di calcolatori.
@@ -174,21 +174,21 @@ Le porte sono operazioni sulle righe e sulle colonne. Il controllo finale, il de
 
 ## Gli errori tipici {#errori}
 
-::: errore Intrecciato vuol dire correlato
+::: errore Intreccio confuso con correlazione
 Due buste con dentro lo stesso biglietto sono correlate e del tutto ordinarie. L'intreccio dà correlazioni in **ogni** base, più forti di quelle che due buste possono avere. La terza lezione misura la differenza.
 :::
 
-::: errore Quattro probabilità uguali, quindi indipendenti
+::: errore Indipendenza dedotta dalle sole probabilità
 Con segni diversi le stesse probabilità possono venire da un prodotto o da una coppia intrecciata al massimo. Per saperlo servono le ampiezze, oppure misure in più basi.
 :::
 
-::: errore Scambiare righe e colonne
+::: errore Scambio fra righe e colonne
 Il qubit $1$ sta a sinistra nel ket e sulle righe. Con la numerazione opposta la tabella diventa la sua trasposta: l'essere separabile resta, mentre $\ket{01}$ e $\ket{10}$ si scambiano. Prima di copiare un conto conviene controllare la convenzione su $\ket{01}$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riempire la tabella [base]
+::: esercizio Tabelle delle ampiezze [base]
 Scrivi le tabelle di $\ket1\ket+$, di $\ket+\ket1$ e di $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. Quali sono separabili?
 >>> soluzione
 **Le tabelle.** $\tfrac1{\sqrt2}\begin{pmatrix}0&0\\1&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}0&1\\0&1\end{pmatrix}$, $\tfrac1{\sqrt2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
@@ -196,7 +196,7 @@ Scrivi le tabelle di $\ket1\ket+$, di $\ket+\ket1$ e di $\tfrac{\ket{00}-\ket{11
 **Separabili** le prime due. Nella terza le righe sono perpendicolari.
 :::
 
-::: esercizio Probabilità dai bordi [base]
+::: esercizio Probabilità marginali [base]
 Lo stato è $0{,}5\ket{00}+0{,}1\ket{01}+0{,}7\ket{10}+0{,}5\ket{11}$. Verifica che è normalizzato. Con quale probabilità il qubit $1$ dà $1$? E il qubit $0$ dà $0$?
 >>> soluzione
 **La somma.** $0{,}25+0{,}01+0{,}49+0{,}25=1$.
@@ -206,17 +206,17 @@ Lo stato è $0{,}5\ket{00}+0{,}1\ket{01}+0{,}7\ket{10}+0{,}5\ket{11}$. Verifica 
 **Il qubit $0$.** Prima colonna: $0{,}25+0{,}49=0{,}74$.
 :::
 
-::: esercizio Il circuito a rovescio [medio]
+::: esercizio Inversione del circuito di Bell [medio]
 Quale circuito porta $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ in $\ket{00}$? Che cosa dà, applicato agli altri tre stati di Bell? A che cosa può servire?
 >>> soluzione
 **Il circuito.** Le stesse porte nell'ordine opposto: prima $C_{10}$, poi $H_1$, perché ognuna è l'inversa di se stessa.
 ---
 **Gli altri.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
 ---
-**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del teletrasporto e della codifica superdensa.
+**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2) e della [codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1).
 :::
 
-::: esercizio Mandare due bit con un qubit [medio]
+::: esercizio Codifica densa di due bit [medio]
 Ada e Bruno condividono $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applica al suo qubit una fra $I$, $Z$, $X$, $ZX$. Quale stato produce ciascuna? Se poi manda il suo qubit a Bruno, quanti bit gli comunica?
 >>> soluzione
 **Gli stati.** $I$: $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. $Z$: $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$. $X$: $\tfrac{\ket{10}+\ket{01}}{\sqrt2}$. $ZX$: $\tfrac{-\ket{10}+\ket{01}}{\sqrt2}$.
@@ -226,7 +226,7 @@ Ada e Bruno condividono $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applica al suo 
 **Il conto è onesto**: i qubit usati sono due, ma uno era già da Bruno prima che Ada scegliesse il messaggio.
 :::
 
-::: esercizio Tre qubit [avanzato]
+::: esercizio Parametri di uno stato di $n$ qubit [avanzato]
 Quanti numeri reali liberi ha uno stato di $n$ qubit? E uno stato prodotto? Confrontali per $n=3$ e $n=10$. Lo stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ resta intrecciato se si misura il qubit $0$ nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$?
 >>> soluzione
 **I numeri.** $2\cdot2^n-2$ contro $2n$: $14$ contro $6$, e $2046$ contro $20$.
@@ -238,21 +238,21 @@ Quanti numeri reali liberi ha uno stato di $n$ qubit? E uno stato prodotto? Conf
 
 ## Hai capito? {#domande}
 
-::: domanda Quale tabella è un prodotto?
+::: domanda Riconoscimento di uno stato separabile
 Quale di questi stati, a meno della normalizzazione, è separabile?
 (x) $\ket{00}+2\ket{01}+3\ket{10}+6\ket{11}$ | La seconda riga è tre volte la prima.
 ( ) $\ket{00}+\ket{01}+\ket{10}$ | Le righe sono $(1,1)$ e $(1,0)$.
 ( ) $\ket{01}+\ket{10}$ | Le righe sono $(0,1)$ e $(1,0)$.
 :::
 
-::: domanda Creare intreccio da lontano
+::: domanda Operazioni locali e intreccio
 Ada e Bruno, lontani, partono da un prodotto e applicano ciascuno le porte che vogliono al proprio qubit. Possono ottenere una coppia intrecciata?
 ( ) Sì, se entrambi applicano $H$. | Ottengono $\ket+\ket+$, un prodotto.
 ( ) Sì, scegliendo le porte giuste per telefono. | Coordinarsi cambia quale prodotto ottengono.
 (x) No: serve una porta che tocchi entrambi i qubit. | $U\otimes V$ manda prodotti in prodotti.
 :::
 
-::: domanda Il foglio dell'amico
+::: domanda Informazione di una coppia nota
 Sul foglio c'è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Che cosa può prevedere Ada con certezza?
 (x) Che nella base $\ket0,\ket1$ la sua risposta sarà uguale a quella di Bruno. | È una certezza che riguarda la coppia.
 ( ) Nulla. | Il confronto fra le due risposte è prevedibile.
@@ -271,6 +271,6 @@ Sul foglio c'è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Che cosa può prevedere Ada
 
 **Prima di questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1); [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 
-**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2).
+**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2); [Codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1), il primo uso dei quattro stati di Bell.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; A. Einstein, B. Podolsky, N. Rosen, «Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?», 1935; E. Schrödinger, «Discussion of Probability Relations between Separated Systems», 1935.

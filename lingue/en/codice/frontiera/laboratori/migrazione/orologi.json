@@ -1,0 +1,22 @@
+{
+ "Esposizione dei dati registrati oggi": "Exposure of the data recorded today",
+ "{0} anni": "{0} years",
+ "durata della migrazione": "duration of the migration",
+ "anni in cui il dato deve restare segreto": "years in which the datum must stay secret",
+ "la macchina arriva verso il": "the machine arrives around",
+ "tacca sinistra": null,
+ "ultimo dato spedito con i sistemi vecchi": "last datum sent with the old systems",
+ "anno in cui smette di contare": "year in which it stops mattering",
+ "un dato spedito oggi verrà letto in tempo": "a datum sent today will be read in time",
+ "l’ultimo spedito": "the last one sent",
+ "parte esposta di tutti i dati": "exposed part of all the data",
+ "segreto dell’ultimo dato": "secrecy of the last datum",
+ "limite-q uno": null,
+ "limite-q due": null,
+ "tacca sinistra nome-tre": null,
+ "verde: probabilità che la macchina esista già": "green: probability that the machine already exists",
+ "Con queste durate quasi tutti i dati smettono di contare prima che qualcuno possa leggerli.": "With these durations almost all the data stop mattering before anyone can read them.",
+ "Anche ciò che si spedisce oggi verrà letto quando conta ancora: per questi dati si è già in ritardo.": "Even what is sent today will be read while it still matters: for these data one is already late.",
+ "Chi registra oggi potrà leggere una parte dei dati quando contano ancora. Ogni anno di migrazione in meno la riduce.": "Whoever records today will be able to read part of the data while they still matter. Every year less of migration reduces it.",
+ "!migrazione": "migration"
+}

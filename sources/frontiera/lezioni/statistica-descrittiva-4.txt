@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il paese più malato d'Italia ¦ The sickest town in Italy
+::: problema Tassi estremi nei comuni piccoli ¦ Extreme rates in small municipalities
 Un giornale pubblica la classifica dei comuni con la più alta frequenza di una malattia rara. In testa ci sono dieci paesi minuscoli di montagna, e l'articolo si chiede che cosa abbiano nell'acqua. Una lettrice scorre la classifica al contrario: anche i dieci comuni più sani sono paesi minuscoli di montagna. I numeri sono tutti corretti. Che cosa sta mostrando davvero la classifica?
 @ A newspaper publishes the ranking of the towns with the highest frequency of a rare disease. At the top there are ten tiny mountain villages, and the article wonders what is in their water. A reader scrolls the ranking backwards: the ten healthiest towns are tiny mountain villages too. The numbers are all correct. What is the ranking really showing?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ In court one side speaks at a time. In front of a chart, cross-examination is up to the reader.
 
 # esperimento
-::: previsione Quattro gruppi, stessi numeri ¦ Four groups, same numbers
+::: previsione Quartetto di Anscombe ¦ Anscombe's quartet
 Quattro gruppi di undici coppie $(x,y)$ hanno la stessa media di $x$ e di $y$, le stesse deviazioni standard, la stessa correlazione e la stessa retta dei minimi quadrati, fino alla seconda cifra. Quanto si somigliano i quattro disegni?
 @ Four groups of eleven pairs $(x,y)$ have the same mean of $x$ and of $y$, the same standard deviations, the same correlation and the same least squares line, up to the second digit. How much do the four drawings resemble one another?
 ( ) Sono quasi identici.
@@ -93,7 +93,7 @@ I tassi di popolazioni piccole oscillano molto. Con probabilità $p$ e $n$ abita
 @ | Why does it start in that year? | a starting point chosen with care |
 | Che cosa manca? | i gruppi che raccontano il contrario |
 @ | What is missing? | the groups that tell the opposite |
-::: approfondimento La rosa di Florence Nightingale ¦ Florence Nightingale's rose
+::: approfondimento Diagramma di Florence Nightingale ¦ Florence Nightingale's diagram
 Durante la guerra di Crimea Florence Nightingale raccolse le cause di morte negli ospedali militari inglesi. Nel $1858$ le pubblicò in un diagramma a spicchi, uno per mese, con l'area proporzionale ai decessi. Lo spicchio delle malattie prevenibili copriva quasi tutto; quello delle ferite era una striscia. Il disegno, mandato a ministri e generali, sosteneva una riforma igienica, e la riforma arrivò. Nello stesso anno Nightingale fu la prima donna ammessa nella società statistica di Londra. Un grafico onesto può essere anche un argomento potente.
 @ During the Crimean War Florence Nightingale collected the causes of death in the British military hospitals. In $1858$ she published them in a diagram of wedges, one per month, with area proportional to the deaths. The wedge of preventable diseases covered almost everything; that of wounds was a strip. The drawing, sent to ministers and generals, supported a sanitary reform, and the reform came. In the same year Nightingale was the first woman admitted to the statistical society of London. An honest chart can also be a powerful argument.
 :::
@@ -108,7 +108,7 @@ Ogni famiglia con quote di spesa diverse ha quindi un'inflazione diversa dallo s
 @ Every family with different expenditure shares therefore has a different inflation from the same rise in prices. $\square$
 
 # esempi
-::: esempio Due città e un denominatore ¦ Two cities and a denominator
+::: esempio Conteggi e tassi ¦ Counts and rates
 La città A ha avuto $900$ furti con $600\,000$ abitanti, la città B $200$ con $80\,000$. Dove si ruba di più?
 @ City A had $900$ thefts with $600\,000$ inhabitants, city B $200$ with $80\,000$. Where is there more theft?
 **I conteggi.** A ne ha più del quadruplo.
@@ -118,7 +118,7 @@ La città A ha avuto $900$ furti con $600\,000$ abitanti, la città B $200$ con 
 **La lettura.** Il denominatore ribalta il confronto. Resta da chiedersi se sia quello giusto: una città turistica ha molte più persone dei suoi abitanti.
 @ **The reading.** The denominator reverses the comparison. It remains to ask whether it is the right one: a tourist city has many more people than its inhabitants.
 :::
-::: esempio Un paniere di tre beni ¦ A basket of three goods
+::: esempio Indice dei prezzi di un paniere ¦ Price index of a basket
 Una famiglia spende $600$ euro di affitto, $300$ di cibo e $100$ di trasporti. In un anno l'affitto sale del $2\%$, il cibo del $10\%$, i trasporti del $5\%$. Qual è la sua inflazione? E per chi vive in una casa di proprietà, con le altre due voci uguali?
 @ A family spends $600$ euros on rent, $300$ on food and $100$ on transport. In a year rent rises by $2\%$, food by $10\%$, transport by $5\%$. What is its inflation? And for someone who owns their home, with the other two items unchanged?
 **Con l'affitto.** $0{,}6\cdot 2+0{,}3\cdot 10+0{,}1\cdot 5=4{,}7\%$.
@@ -152,21 +152,21 @@ Le colonne sono il tasso minimo e massimo del gruppo, ogni mille abitanti, e qua
 @ The columns are the lowest and highest rate of the group, per thousand inhabitants, and how many of the twenty towns have five hundred: nineteen among the healthiest and fifteen among the sickest. All the others have two thousand, and there is no trace at the extremes of towns of ten thousand. The true risk is ten per thousand everywhere, and the water is innocent.
 
 # errori
-::: errore Due assi verticali per suggerire un legame ¦ Two vertical axes to suggest a link
+::: errore Doppio asse verticale ¦ Double vertical axis
 Con due scale scelte a piacere, due curve qualunque si possono sovrapporre. Per confrontare gli andamenti si parte entrambe da $100$ nello stesso anno, oppure si disegnano in due riquadri.
 @ With two scales chosen at will, any two curves can be made to overlap. To compare trends we start both from $100$ in the same year, or we draw them in two panels.
 :::
-::: errore Confondere punti percentuali e percentuali ¦ Confusing percentage points and percentages
+::: errore Punti percentuali confusi con percentuali ¦ Percentage points confused with percentages
 Un tasso che passa dal $4\%$ al $5\%$ cresce di un punto percentuale e del $25\%$. Entrambe le frasi sono corrette, e chi ne sceglie una sceglie anche l'effetto.
 @ A rate that goes from $4\%$ to $5\%$ grows by one percentage point and by $25\%$. Both sentences are correct, and whoever chooses one also chooses the effect.
 :::
-::: errore Dare un rischio relativo senza quello di partenza ¦ Giving a relative risk without the starting one
+::: errore Rischio relativo privo di riferimento ¦ Relative risk without a baseline
 «Raddoppia il rischio» può voler dire da uno a due su un milione, oppure da uno a due su dieci. Accanto a ogni rapporto servono i due valori.
 @ “Doubles the risk” can mean from one to two in a million, or from one to two in ten. Beside every ratio both values are needed.
 :::
 
 # esercizi
-::: esercizio Misurare l'esagerazione ¦ Measuring the exaggeration [base]
+::: esercizio Fattore di distorsione di un grafico ¦ Lie factor of a chart [base]
 Due barre rappresentano $48$ e $52$, con l'asse che parte da $44$. Quanto vale l'esagerazione?
 @ Two bars represent $48$ and $52$, with the axis starting from $44$. What is the exaggeration?
 >>> soluzione
@@ -179,7 +179,7 @@ Due barre rappresentano $48$ e $52$, con l'asse che parte da $44$. Quanto vale l
 **Il rapporto.** $12$, come dice la formula $\tfrac a{a-t}=\tfrac{48}4$.
 @ **The ratio.** $12$, as the formula $\tfrac a{a-t}=\tfrac{48}4$ says.
 :::
-::: esercizio Monete disegnate ¦ Drawn coins [base]
+::: esercizio Aree e volumi in un'infografica ¦ Areas and volumes in an infographic [base]
 Un'infografica rappresenta un consumo triplicato con una moneta di diametro triplo. Di quanto cresce l'area? Quale diametro sarebbe corretto?
 @ An infographic represents a tripled consumption with a coin of triple diameter. By how much does the area grow? Which diameter would be correct?
 >>> soluzione
@@ -189,7 +189,7 @@ Un'infografica rappresenta un consumo triplicato con una moneta di diametro trip
 **Il diametro giusto.** $\sqrt3\approx 1{,}73$ volte quello di partenza.
 @ **The right diameter.** $\sqrt3\approx 1.73$ times the starting one.
 :::
-::: esercizio Quale mezzo è più sicuro ¦ Which means of transport is safer [medio]
+::: esercizio Scelta del denominatore di un rischio ¦ Choice of the denominator of a risk [medio]
 Un mezzo X ha $2$ incidenti gravi ogni miliardo di chilometri e viaggia in media $1000$ chilometri per tragitto. Un mezzo Y ne ha $6$ ogni miliardo di chilometri e viaggia $10$ chilometri per tragitto. Confronta il rischio per chilometro e per tragitto.
 @ A means X has $2$ serious accidents per billion kilometres and travels on average $1000$ kilometres per trip. A means Y has $6$ per billion kilometres and travels $10$ kilometres per trip. Compare the risk per kilometre and per trip.
 >>> soluzione
@@ -202,7 +202,7 @@ Un mezzo X ha $2$ incidenti gravi ogni miliardo di chilometri e viaggia in media
 **La scelta.** Per lo stesso viaggio conta il chilometro. Per decidere quante volte uscire di casa conta il tragitto. Il denominatore dipende dalla domanda.
 @ **The choice.** For the same journey the kilometre matters. To decide how many times to leave the house the trip matters. The denominator depends on the question.
 :::
-::: esercizio Un indice che cambia base ¦ An index that changes base [medio]
+::: esercizio Dipendenza dell'indice dalla base ¦ Dependence of the index on the base [medio]
 I prezzi di due prodotti sono $P=(10,20)$ nel primo anno e $(20,20)$ nel secondo. Calcola la media semplice degli indici con base il primo anno, poi con base il secondo. Quale paradosso compare?
 @ The prices of two products are $P=(10,20)$ in the first year and $(20,20)$ in the second. Calculate the simple mean of the indices with the first year as base, then with the second as base. Which paradox appears?
 >>> soluzione
@@ -215,7 +215,7 @@ I prezzi di due prodotti sono $P=(10,20)$ nel primo anno e $(20,20)$ nel secondo
 **La ragione.** La media aritmetica dei rapporti dipende dalla base. Quella geometrica dà $\sqrt2$ in un verso e $\tfrac1{\sqrt2}$ nell'altro, coerenti fra loro.
 @ **The reason.** The arithmetic mean of ratios depends on the base. The geometric one gives $\sqrt2$ in one direction and $\tfrac1{\sqrt2}$ in the other, consistent with each other.
 :::
-::: esercizio Una mappa che tenga conto dei piccoli ¦ A map that allows for the small ones [avanzato]
+::: esercizio Correzione dei tassi in comuni piccoli ¦ Correction of rates in small municipalities [avanzato]
 Un comune di $n=500$ abitanti ha $10$ casi di una malattia che nel paese colpisce l'$1\%$. Quante deviazioni standard dista dal valore atteso? Con quattrocento comuni uguali, quanti ne aspetti così lontani per caso, usando la legge di Poisson, per cui $P(X\ge 10)\approx 0{,}032$ con media $5$?
 @ A town of $n=500$ inhabitants has $10$ cases of a disease that in the country affects $1\%$. How many standard deviations is it from the expected value? With four hundred equal towns, how many do you expect that far by chance, using the Poisson law, for which $P(X\ge 10)\approx 0.032$ with mean $5$?
 >>> soluzione
@@ -233,7 +233,7 @@ Un comune di $n=500$ abitanti ha $10$ casi di una malattia che nel paese colpisc
 :::
 
 # domande
-::: domanda Barre che partono da novanta ¦ Bars that start at ninety
+::: domanda Asse troncato in un grafico a barre ¦ Truncated axis in a bar chart
 Un grafico a barre confronta due reparti con $92$ e $96$ pezzi buoni su cento, con l'asse da $90$ a $100$. Che cosa vede chi lo guarda in fretta?
 @ A bar chart compares two departments with $92$ and $96$ good pieces out of a hundred, with the axis from $90$ to $100$. What does a hurried viewer see?
 ( ) Una differenza di circa il quattro per cento. | È la differenza vera, che il taglio dell'asse nasconde.
@@ -243,7 +243,7 @@ Un grafico a barre confronta due reparti con $92$ e $96$ pezzi buoni su cento, c
 (x) Un reparto che produce il triplo dell'altro. | Le barre sono alte $2$ e $6$, e l'occhio confronta le altezze.
 @ One department that produces three times as much as the other. | The bars are $2$ and $6$ high, and the eye compares heights.
 :::
-::: domanda Le scuole migliori ¦ The best schools
+::: domanda Classifiche e numerosità dei gruppi ¦ Rankings and group sizes
 In una classifica di mille scuole per voto medio, le prime venti sono quasi tutte piccole. Qual è la spiegazione da controllare per prima?
 @ In a ranking of a thousand schools by average mark, the top twenty are almost all small. Which explanation should be checked first?
 ( ) Le scuole grandi hanno studenti meno bravi. | Le grandi stanno al centro della classifica, in entrambe le direzioni.
@@ -253,7 +253,7 @@ In una classifica di mille scuole per voto medio, le prime venti sono quasi tutt
 ( ) Le scuole piccole insegnano meglio. | Se fosse così, fra le ultime venti ce ne sarebbero poche: va controllato.
 @ Small schools teach better. | If so, there would be few of them among the last twenty: this must be checked.
 :::
-::: domanda Quale numero manca ¦ Which number is missing
+::: domanda Rischio assoluto mancante ¦ Missing absolute risk
 «Con il nuovo farmaco gli infarti calano del $30\%$.» Che cosa serve per capire quanto conta?
 @ “With the new drug heart attacks fall by $30\%$.” What is needed to understand how much it matters?
 ( ) Un grafico con l'asse che parte da zero. | Aiuta a vedere il confronto, a patto di avere già i due valori.

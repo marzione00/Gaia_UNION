@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un vettore lungo zero ¦ A vector of length zero
+::: problema Lunghezza di un vettore complesso ¦ Length of a complex vector
 Nel piano la lunghezza di $(x,y)$ è $\sqrt{x^2+y^2}$. Con numeri complessi la stessa formula applicata a $(1,i)$ dà $\sqrt{1+i^2}=0$: un vettore diverso da zero avrebbe lunghezza nulla, e sarebbe perpendicolare a se stesso. Come vanno misurati lunghezze e angoli perché abbiano di nuovo senso?
 @ In the plane the length of $(x,y)$ is $\sqrt{x^2+y^2}$. With complex numbers the same formula applied to $(1,i)$ gives $\sqrt{1+i^2}=0$: a non-zero vector would have zero length, and would be perpendicular to itself. How should lengths and angles be measured so that they make sense again?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ In the room every possible action concerns the film or the lights. For two joined systems there are transformations that involve them together, and they are the most interesting.
 
 # esperimento
-::: previsione Agire su un filo solo ¦ Acting on a single wire
+::: previsione Operazione su uno solo di due sistemi ¦ Operation on one of two systems
 Due sistemi a due stati partono da $(1,0)\otimes(1,0)=(1,0,0,0)$. Sul primo agisce $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, sul secondo niente. Quale lista si ottiene?
 @ Two two-state systems start from $(1,0)\otimes(1,0)=(1,0,0,0)$. On the first acts $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, on the second nothing. Which list do we obtain?
 ( ) $\tfrac1{\sqrt2}(1,1,0,0)$
@@ -90,7 +90,7 @@ Quando le dimensioni permettono i prodotti, $(A\otimes B)(C\otimes D)=(AC)\otime
 :::
 Ne segue che il prodotto tensoriale di due unitarie è unitario, quello di due hermitiane è hermitiano, e gli autovalori di $A\otimes B$ sono tutti i prodotti $\lambda_i\mu_j$.
 @ It follows that the tensor product of two unitary matrices is unitary, that of two Hermitian ones is Hermitian, and the eigenvalues of $A\otimes B$ are all the products $\lambda_i\mu_j$.
-::: approfondimento Le unitarie sono reversibili, sempre ¦ Unitary matrices are reversible, always
+::: approfondimento Reversibilità delle matrici unitarie ¦ Reversibility of unitary matrices
 Da $U^\dagger U=I$ segue che ogni unitaria ha un'inversa, e che l'inversa si ottiene senza fatica. Un circuito quantistico prima della misura si può quindi eseguire all'indietro, porta per porta. I circuiti dei calcolatori ordinari hanno un comportamento diverso: la porta AND riceve due bit e ne restituisce uno, e dal risultato $0$ è impossibile risalire agli ingressi. Per eseguire un calcolo ordinario con porte unitarie si conservano gli ingressi accanto al risultato, usando qualche filo in più. Questa contabilità compare in ogni algoritmo quantistico, e nasce tutta da una proprietà di algebra lineare.
 @ From $U^\dagger U=I$ it follows that every unitary matrix has an inverse, and that the inverse is obtained without effort. A quantum circuit before the measurement can therefore be run backwards, gate by gate. The circuits of ordinary computers behave differently: the AND gate receives two bits and returns one, and from the result $0$ it is impossible to trace back the inputs. To perform an ordinary calculation with unitary gates the inputs are kept beside the result, using a few extra wires. This bookkeeping appears in every quantum algorithm, and it all arises from a property of linear algebra.
 :::
@@ -104,7 +104,7 @@ Da $U^\dagger U=I$ segue che ogni unitaria ha un'inversa, e che l'inversa si ott
 @ **The product rule.** Block $(i,j)$ of $(A\otimes B)(C\otimes D)$ is $\sum_k(a_{ik}B)(c_{kj}D)=\left(\sum_ka_{ik}c_{kj}\right)BD=(AC)_{ij}\,BD$, which is block $(i,j)$ of $(AC)\otimes(BD)$. The other equalities are special cases, with vectors seen as matrices with one column. $\square$
 
 # esempi
-::: esempio Lunghezze e angoli complessi ¦ Complex lengths and angles
+::: esempio Lunghezze e prodotti di vettori complessi ¦ Lengths and products of complex vectors
 Per $\vect{u}=(1,i)$ e $\vect{v}=(1,-i)$ calcolare lunghezze e prodotto.
 @ For $\vect{u}=(1,i)$ and $\vect{v}=(1,-i)$ calculate lengths and product.
 **Le lunghezze.** $|1|^2+|i|^2=2$: entrambi sono lunghi $\sqrt2$.
@@ -114,7 +114,7 @@ Per $\vect{u}=(1,i)$ e $\vect{v}=(1,-i)$ calcolare lunghezze e prodotto.
 **Il significato.** Divisi per $\sqrt2$ formano una base ortonormale di $\mathbb{C}^2$. Descrivono, per esempio, le due polarizzazioni circolari della luce.
 @ **The meaning.** Divided by $\sqrt2$ they form an orthonormal basis of $\mathbb{C}^2$. They describe, for example, the two circular polarisations of light.
 :::
-::: esempio Una matrice hermitiana con numeri complessi ¦ A Hermitian matrix with complex numbers
+::: esempio Diagonalizzazione di una matrice hermitiana ¦ Diagonalisation of a Hermitian matrix
 Trovare autovalori e autovettori di $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$.
 @ Find eigenvalues and eigenvectors of $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$.
 **È hermitiana.** La diagonale è reale, e $\overline{1-i}=1+i$.
@@ -124,7 +124,7 @@ Trovare autovalori e autovettori di $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$
 **Gli autovettori.** Per $4$: $-2x+(1-i)y=0$, per esempio $(1-i,\;2)$. Per $1$: $x+(1-i)y=0$, per esempio $(1-i,\;-1)$. Il loro prodotto è $\overline{(1-i)}(1-i)+2\cdot(-1)=2-2=0$.
 @ **The eigenvectors.** For $4$: $-2x+(1-i)y=0$, for example $(1-i,\;2)$. For $1$: $x+(1-i)y=0$, for example $(1-i,\;-1)$. Their product is $\overline{(1-i)}(1-i)+2\cdot(-1)=2-2=0$.
 :::
-::: esempio Tre prodotti a confronto ¦ Three products compared
+::: esempio Prodotti di Kronecker con $X$ ¦ Kronecker products with $X$
 Scrivere $X\otimes I$, $I\otimes X$ e $X\otimes X$, con $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, e dire che cosa fanno alla lista $(a,b,c,d)$.
 @ Write $X\otimes I$, $I\otimes X$ and $X\otimes X$, with $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, and say what they do to the list $(a,b,c,d)$.
 **Le matrici.** $\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix}$, $\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$, $\begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}$.
@@ -136,21 +136,21 @@ Scrivere $X\otimes I$, $I\otimes X$ e $X\otimes X$, con $X=\begin{pmatrix}0&1\\1
 :::
 
 # errori
-::: errore Dimenticare il coniugato ¦ Forgetting the conjugate
+::: errore Omissione del coniugato ¦ Omission of the conjugate
 Senza coniugare, $(1,i)$ risulterebbe perpendicolare a se stesso. Il segnale d'allarme è una lunghezza al quadrato nulla, negativa oppure complessa.
 @ Without conjugating, $(1,i)$ would turn out perpendicular to itself. The warning sign is a squared length that is zero, negative or complex.
 :::
-::: errore Trasporre senza coniugare ¦ Transposing without conjugating
+::: errore Trasposizione senza coniugazione ¦ Transposition without conjugation
 Per $U=\begin{pmatrix}1&0\\0&i\end{pmatrix}$ la trasposta è $U$ stessa, e $UU=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\neq I$. L'inversa è $U^\dagger=\begin{pmatrix}1&0\\0&-i\end{pmatrix}$.
 @ For $U=\begin{pmatrix}1&0\\0&i\end{pmatrix}$ the transpose is $U$ itself, and $UU=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\neq I$. The inverse is $U^\dagger=\begin{pmatrix}1&0\\0&-i\end{pmatrix}$.
 :::
-::: errore Credere che ogni matrice del sistema composto sia un prodotto ¦ Believing that every matrix of the composite system is a product
+::: errore Matrici composte non fattorizzabili ¦ Non-factorisable composite matrices
 $\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$ è unitaria e ha blocchi $I$ e $X$ sulla diagonale. Se fosse $A\otimes B$, i due blocchi sarebbero multipli della stessa $B$, e $I$ e $X$ non lo sono. È una porta che mette in relazione i due sistemi.
 @ $\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$ is unitary and has blocks $I$ and $X$ on the diagonal. If it were $A\otimes B$, the two blocks would be multiples of the same $B$, and $I$ and $X$ are not. It is a gate that relates the two systems.
 :::
 
 # esercizi
-::: esercizio Prodotto hermitiano ¦ Hermitian product [base]
+::: esercizio Calcolo di prodotti hermitiani ¦ Computation of Hermitian products [base]
 Calcola $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ e le lunghezze per $\vect{u}=(1+i,\;2)$ e $\vect{v}=(i,\;1-i)$.
 @ Calculate $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ and the lengths for $\vect{u}=(1+i,\;2)$ and $\vect{v}=(i,\;1-i)$.
 >>> soluzione
@@ -163,7 +163,7 @@ Calcola $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ e l
 **Le lunghezze.** $\sqrt{2+4}=\sqrt6$ e $\sqrt{1+2}=\sqrt3$. Controllo con Cauchy e Schwarz: $\sqrt{10}\le\sqrt{18}$.
 @ **The lengths.** $\sqrt{2+4}=\sqrt6$ and $\sqrt{1+2}=\sqrt3$. Check with Cauchy-Schwarz: $\sqrt{10}\le\sqrt{18}$.
 :::
-::: esercizio Unitaria o no ¦ Unitary or not [base]
+::: esercizio Verifica di unitarietà ¦ Unitarity check [base]
 Quali sono unitarie: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$?
 @ Which are unitary: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$?
 >>> soluzione
@@ -176,7 +176,7 @@ Quali sono unitarie: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\be
 **La terza.** Sì, ed è anche hermitiana. È la matrice $Y$ di Pauli, con autovalori $1$ e $-1$.
 @ **The third.** Yes, and it is Hermitian too. It is the Pauli matrix $Y$, with eigenvalues $1$ and $-1$.
 :::
-::: esercizio Un prodotto di Kronecker ¦ A Kronecker product [medio]
+::: esercizio Prodotto di Kronecker di due matrici ¦ Kronecker product of two matrices [medio]
 Calcola $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\end{pmatrix}$ e verifica la regola su $(1,1)\otimes(1,0)$.
 @ Calculate $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\end{pmatrix}$ and verify the rule on $(1,1)\otimes(1,0)$.
 >>> soluzione
@@ -189,7 +189,7 @@ Calcola $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\end{
 **Con la regola.** $A(1,1)=(3,1)$ e $B(1,0)=(0,1)$: $(3,1)\otimes(0,1)=(0,3,0,1)$.
 @ **With the rule.** $A(1,1)=(3,1)$ and $B(1,0)=(0,1)$: $(3,1)\otimes(0,1)=(0,3,0,1)$.
 :::
-::: esercizio Autovalori di un prodotto ¦ Eigenvalues of a product [medio]
+::: esercizio Autovalori di un prodotto di Kronecker ¦ Eigenvalues of a Kronecker product [medio]
 $A$ ha autovalori $1$ e $-1$, $B$ ha autovalori $2$ e $3$. Trova quelli di $A\otimes B$ e quelli di $A\otimes I+I\otimes B$.
 @ $A$ has eigenvalues $1$ and $-1$, $B$ has eigenvalues $2$ and $3$. Find those of $A\otimes B$ and those of $A\otimes I+I\otimes B$.
 >>> soluzione
@@ -202,7 +202,7 @@ $A$ ha autovalori $1$ e $-1$, $B$ ha autovalori $2$ e $3$. Trova quelli di $A\ot
 **Il senso.** L'energia di due sistemi che si ignorano è la somma delle energie, e la matrice che la descrive è del secondo tipo.
 @ **The meaning.** The energy of two systems that ignore each other is the sum of the energies, and the matrix that describes it is of the second type.
 :::
-::: esercizio Hermitiane e unitarie ¦ Hermitian and unitary [avanzato]
+::: esercizio Autovalori delle matrici unitarie ¦ Eigenvalues of unitary matrices [avanzato]
 Dimostra che gli autovalori di una matrice unitaria hanno modulo $1$, e trova tutte le matrici che sono insieme hermitiane e unitarie.
 @ Prove that the eigenvalues of a unitary matrix have modulus $1$, and find all the matrices that are both Hermitian and unitary.
 >>> soluzione
@@ -220,7 +220,7 @@ Dimostra che gli autovalori di una matrice unitaria hanno modulo $1$, e trova tu
 :::
 
 # domande
-::: domanda Ruotare la fase di un vettore ¦ Rotating the phase of a vector
+::: domanda Invarianza rispetto a una fase globale ¦ Invariance under a global phase
 Si sostituisce $\vect{v}$ con $e^{i\theta}\vect{v}$. Che cosa succede a $\lVert\vect{v}\rVert$ e a $\langle\vect{u},\vect{v}\rangle$?
 @ We replace $\vect{v}$ with $e^{i\theta}\vect{v}$. What happens to $\lVert\vect{v}\rVert$ and to $\langle\vect{u},\vect{v}\rangle$?
 ( ) Cambiano entrambi. | La lunghezza usa $|e^{i\theta}|^2=1$, e resta uguale.
@@ -230,7 +230,7 @@ Si sostituisce $\vect{v}$ con $e^{i\theta}\vect{v}$. Che cosa succede a $\lVert\
 ( ) Restano uguali entrambi. | Il prodotto è un numero complesso, e la sua fase cambia.
 @ Both stay the same. | The product is a complex number, and its phase changes.
 :::
-::: domanda Agire su una parte ¦ Acting on one part
+::: domanda Operazione sul secondo sistema ¦ Operation on the second system
 Quale matrice applica $B$ al secondo di due sistemi e lascia fermo il primo?
 @ Which matrix applies $B$ to the second of two systems and leaves the first still?
 ( ) $B\otimes I$ | Agisce sul primo: il fattore di sinistra appartiene al primo sistema.
@@ -240,7 +240,7 @@ Quale matrice applica $B$ al secondo di due sistemi e lascia fermo il primo?
 ( ) $I+B$ | È una matrice dello spazio di un sistema solo, di dimensione troppo piccola.
 @ $I+B$ | It is a matrix of the space of a single system, of too small a size.
 :::
-::: domanda La diagonale di un'hermitiana ¦ The diagonal of a Hermitian matrix
+::: domanda Elementi diagonali di una matrice hermitiana ¦ Diagonal entries of a Hermitian matrix
 Sulla diagonale di una matrice compare $2+i$. Può essere hermitiana?
 @ On the diagonal of a matrix we find $2+i$. Can it be Hermitian?
 (x) No. | Un elemento sulla diagonale resta al suo posto nella trasposizione, quindi deve essere uguale al proprio coniugato.

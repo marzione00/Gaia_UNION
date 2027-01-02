@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Provare tutto è impossibile
+::: problema Collaudo combinatorio a coppie
 Un programma ha dieci opzioni, ciascuna attiva o spenta. I guasti nascono quasi sempre dall'incontro di **due** opzioni. Per provare tutte le configurazioni servono $1024$ collaudi. Quanti ne bastano per vedere almeno una volta ogni combinazione di ogni coppia di opzioni?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il colore e la scala
+::: previsione Confronto fra colore e scala
 A poker, con cinque carte da un mazzo di $52$, un **colore** (cinque carte dello stesso seme) batte una **scala** (cinque valori consecutivi). Per quale motivo?
 ( ) È una convenzione.
 (x) Il colore è circa due volte più raro.
@@ -85,7 +85,7 @@ Due colonne diverse hanno terne diverse, della stessa grandezza: ciascuna ha una
 
 **Reti.** Fra $n$ computer i collegamenti diretti possibili sono $\binom n2$, e ogni sottoinsieme di collegamenti è una rete diversa: $2^{\binom n2}$. Con $5$ nodi sono $1024$, con $10$ più di $35$ mila miliardi. Un indirizzo Internet della versione $4$ ha $32$ bit; se i primi $24$ sono fissati, i nodi si distinguono con gli ultimi $8$: $2^8=256$ indirizzi, due dei quali riservati.
 
-::: approfondimento Un mazzo mai visto prima
+::: approfondimento Numero di ordinamenti di un mazzo
 Gli ordinamenti di un mazzo di $52$ carte sono $52!$, circa $8\cdot10^{67}$. Se dall'origine dell'universo dieci miliardi di persone avessero mescolato un mazzo al secondo, avrebbero visto circa $4\cdot10^{27}$ ordinamenti, una parte del tutto trascurabile. Un mazzo ben mescolato è quindi, quasi certamente, in un ordine mai esistito. «Ben mescolato» è la parola delicata. Persi Diaconis, matematico e illusionista, studiò con David Bayer il mescolamento usuale, quello che divide il mazzo in due e lo intreccia. Dopo una mescolata gli ordini raggiungibili sono soltanto $2^{52}-52$, una goccia nel mare. Il loro calcolo mostrò che servono circa sette mescolate perché il mazzo diventi quasi uniforme, e che il passaggio dall'ordine al disordine avviene in modo brusco. Anche qui il ragionamento comincia contando: quanti ordini si possono raggiungere, e in quanti modi ciascuno.
 :::
 
@@ -97,7 +97,7 @@ Gli ordinamenti di un mazzo di $52$ carte sono $52!$, circa $8\cdot10^{67}$. Se 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto costa una regola
+::: esempio Effetto di una regola sulle password
 Password di $8$ caratteri fra $26$ minuscole, $26$ maiuscole e $10$ cifre, con almeno un carattere per tipo.
 
 **Tutte.** $62^8\approx2{,}18\cdot10^{14}$.
@@ -107,7 +107,7 @@ Password di $8$ caratteri fra $26$ minuscole, $26$ maiuscole e $10$ cifre, con a
 **Il bilancio.** Per password scelte a caso la regola toglie circa mezzo bit di sicurezza, $\log_2 0{,}73\approx-0{,}45$. Ne aggiunge quando le persone, lasciate libere, userebbero soltanto minuscole. Un carattere in più vale quasi sei bit.
 :::
 
-::: esempio Un controllo a campione
+::: esempio Controllo di qualità a campione
 In una partita di $100$ pezzi $5$ sono difettosi. Se ne controllano $10$ a caso. Con quale probabilità passano tutti?
 
 **Il rapporto.** $\binom{95}{10}/\binom{100}{10}$.
@@ -117,7 +117,7 @@ In una partita di $100$ pezzi $5$ sono difettosi. Se ne controllano $10$ a caso.
 **La lettura.** Più di metà delle volte il campione è pulito e la partita no. Per scendere sotto il $10\%$ servono $37$ controlli.
 :::
 
-::: esempio Sei numeri su novanta
+::: esempio Combinazioni di sei numeri su novanta
 Una combinazione di sei numeri fra $1$ e $90$.
 
 **Quante.** $\binom{90}6=622\,614\,630$.
@@ -161,21 +161,21 @@ L'ultima riga raccoglie le mani con cinque valori diversi: niente, scale, colori
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare criteri diversi sopra e sotto
+::: errore Criteri diversi per casi favorevoli e possibili
 Due assi in due carte: $\tfrac{4\cdot3}{\binom{52}2}$ mette file sopra e gruppi sotto, e raddoppia la probabilità. I rapporti corretti sono $\tfrac{4\cdot3}{52\cdot51}$ e $\tfrac{\binom42}{\binom{52}2}$, entrambi $\tfrac1{221}$.
 :::
 
-::: errore Credere che un numero «in ritardo» sia più probabile
+::: errore Memoria attribuita alle estrazioni
 Ogni estrazione riparte da capo. Le combinazioni possibili sono le stesse di ieri, e l'urna è senza memoria.
 :::
 
-::: errore Prendere «tutte le coppie» per «tutti i casi»
+::: errore Copertura delle coppie scambiata per copertura totale
 Sei collaudi scoprono i guasti dovuti a una o due opzioni. Un guasto che ne richiede tre insieme può sfuggire, e per cercarlo servono tabelle più lunghe.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Mani con gli assi [base]
+::: esercizio Probabilità di assi in una mano [base]
 Su cinque carte da un mazzo di $52$, con quale probabilità si ha almeno un asso? E con quale esattamente due?
 >>> soluzione
 **Almeno uno.** $1-\binom{48}5/\binom{52}5=1-\tfrac{1\,712\,304}{2\,598\,960}\approx0{,}341$.
@@ -183,7 +183,7 @@ Su cinque carte da un mazzo di $52$, con quale probabilità si ha almeno un asso
 **Esattamente due.** $\binom42\binom{48}3/\binom{52}5=\tfrac{6\cdot17\,296}{2\,598\,960}\approx0{,}040$.
 :::
 
-::: esercizio Indirizzi [base]
+::: esercizio Indirizzi in una sottorete [base]
 In una rete con i primi $20$ bit fissati su $32$, quanti indirizzi restano? In quante sottoreti da $256$ indirizzi si può dividere?
 >>> soluzione
 **Gli indirizzi.** $2^{12}=4096$.
@@ -191,7 +191,7 @@ In una rete con i primi $20$ bit fissati su $32$, quanti indirizzi restano? In q
 **Le sottoreti.** Una sottorete usa $8$ bit; ne restano $4$ per distinguerle: $2^4=16$, e infatti $16\cdot256=4096$.
 :::
 
-::: esercizio Un tris servito [medio]
+::: esercizio Conteggio di un tris [medio]
 Giustifica il conteggio del tris, $13\binom43\binom{12}2\cdot4^2$. Perché scrivere $13\binom43\cdot48\cdot44$ è sbagliato, e di quanto?
 >>> soluzione
 **La costruzione.** Il valore del tris, $13$; i suoi semi, $\binom43$; due altri valori diversi, $\binom{12}2$; un seme per ciascuno, $4^2$.
@@ -201,7 +201,7 @@ Giustifica il conteggio del tris, $13\binom43\binom{12}2\cdot4^2$. Perché scriv
 **Perché $44$ e non $47$.** La seconda carta sciolta deve evitare anche il valore della prima, altrimenti si ha un full.
 :::
 
-::: esercizio Quante reti collegate a un centro [medio]
+::: esercizio Numero di reti collegate a un centro [medio]
 Fra $6$ computer, quanti insiemi di collegamenti ci sono in tutto? In quanti un computer fissato è collegato a tutti gli altri? In quanti è isolato?
 >>> soluzione
 **In tutto.** $\binom62=15$ collegamenti possibili, $2^{15}=32\,768$ reti.
@@ -211,7 +211,7 @@ Fra $6$ computer, quanti insiemi di collegamenti ci sono in tutto? In quanti un 
 **Isolato.** Anche qui cinque sono fissati, tutti assenti: $1024$. Ogni rete del primo tipo ha la sua gemella nel secondo.
 :::
 
-::: esercizio Quattro collaudi [avanzato]
+::: esercizio Costruzione di un collaudo a coppie [avanzato]
 Costruisci $4$ collaudi che coprano tutti gli incontri di coppie fra $3$ opzioni. Poi dimostra che meno di $4$ è impossibile, e che con $4$ le opzioni sono al più $3$.
 >>> soluzione
 **La costruzione.** Righe $000$, $011$, $101$, $110$: la terza cifra è lo $\oplus$ delle prime due. In ogni coppia di colonne i quattro incontri compaiono una volta.
@@ -225,21 +225,21 @@ Costruisci $4$ collaudi che coprano tutti gli incontri di coppie fra $3$ opzioni
 
 ## Hai capito? {#domande}
 
-::: domanda Esiti ugualmente possibili
+::: domanda Equiprobabilità degli esiti
 Con due dadi le somme possibili sono undici, da $2$ a $12$. Perché la probabilità di $7$ è diversa da $\tfrac1{11}$?
 (x) Le somme hanno un numero diverso di coppie che le producono. | Il $7$ ne ha sei su $36$.
 ( ) I dadi sono imperfetti. | Il ragionamento vale per dadi perfetti.
 ( ) Il $7$ sta in mezzo, e i valori centrali escono sempre di più. | È vero qui, e la ragione sta nel conteggio delle coppie.
 :::
 
-::: domanda Una regola in più
+::: domanda Vincolo sulle password e sicurezza
 Un sito vieta le password che contengono lettere ripetute. Per password scelte a caso, le possibilità:
 ( ) Aumentano, perché la regola le rende più varie. | La varietà di una singola password è un'altra cosa dal loro numero.
 ( ) Restano uguali. | Alcune erano ammesse e ora sono escluse.
 (x) Diminuiscono. | Ogni divieto toglie elementi all'insieme.
 :::
 
-::: domanda Quanti collaudi
+::: domanda Coppie coperte da otto collaudi
 Con otto collaudi la costruzione della lezione copre le coppie fra al più:
 ( ) $28$ opzioni | È $\binom82$, il numero di coppie fra otto righe.
 (x) $35$ opzioni | $\binom74$: quattro $1$ scelti fra le sette righe dopo la prima.

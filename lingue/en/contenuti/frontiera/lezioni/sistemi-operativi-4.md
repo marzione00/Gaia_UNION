@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One enter key and a thousand steps
+::: problema Execution of a command
 You write `count report.txt` in a terminal and press enter. After a moment a number appears. In between a program asked for another to be started, somebody found a file by name among a million, checked that you could read it, and the result reached the screen. Who did what? And if halfway through saving that file the power had failed, what would you have found on switching on again?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A function that returns twice
+::: previsione Return value of `fork`
 The call `fork` creates a copy of the process that executes it. The copy has its own memory and resumes from the same point. A program has `x` equal to $1$, calls `fork`, and the copy adds $41$ to `x`. What is `x` worth in the original process?
 (x) $1$
 ( ) $42$
@@ -78,7 +78,7 @@ The card contains few block addresses, enough for small files. For large ones it
 To save a new version of a file: write the content into a temporary file in the same directory; ask the system to take it really to disk, with `fsync`; **rename** the temporary one with the final name. The system guarantees that the renaming happens completely or not at all. An operation of this kind is called **atomic**.
 :::
 
-::: approfondimento Containers
+::: approfondimento Containers and isolation
 A process sees the world through system calls: the list of files, of processes, of network cards. If the kernel answers that process with **different** lists, the process believes it is on another machine. On Linux these separate lists are called namespaces, and together with limits on memory and processor they form a container. Inside, the first process has number $1$, the main directory is an ordinary directory of the real disk, and the network has an address of its own. A container starts in a fraction of a second, because it is a process like the others. A **virtual machine** goes deeper: it pretends to be a whole computer, on which its own kernel starts. It isolates more and weighs more. Most network services today run in containers, often inside virtual machines.
 :::
 
@@ -90,7 +90,7 @@ A process sees the world through system calls: the list of files, of processes, 
 
 ## Worked examples {#esempi}
 
-::: esempio Two names for one file
+::: esempio Links and the name counter
 In the directory there are the rows "`a`, card $77$" and "`b`, card $77$". `a` is deleted. What happens to the content?
 
 **The deletion.** The row of the directory is removed, and the counter of names in the card goes from $2$ to $1$.
@@ -98,7 +98,7 @@ In the directory there are the rows "`a`, card $77$" and "`b`, card $77$". `a` i
 **The content.** It stays, reachable as `b`. The blocks are freed when the counter reaches zero and no process keeps the file open. This is why a deleted log can go on occupying the disk until the program that writes it is restarted.
 :::
 
-::: esempio How large a file can be at most
+::: esempio Maximum size of a file
 A card has twelve direct addresses, one to a block of addresses, one with two levels, one with three levels. Blocks are of $4$ KiB and an address takes $4$ bytes.
 
 **How many per block.** $4096/4=1024$ addresses.
@@ -151,21 +151,21 @@ The child has changed its own `x` and left the parent's intact. In the second pa
 
 ## Common mistakes {#errori}
 
-::: errore Believing written what has only been entrusted
+::: errore Write left in kernel memory
 When `write` returns, the bytes are in the memory of the kernel, which will take them to disk at leisure, even after half a minute. If the power fails before, they are lost. For important data `fsync` is asked for and its answer awaited.
 :::
 
-::: errore Rewriting a file in place
+::: errore Direct rewriting of a file
 Opening a file for writing **empties** it at once. Between that moment and the end of the save, an error leaves an empty or half-finished file, and the old version is already gone. Going through the temporary file costs one more line.
 :::
 
-::: errore Ignoring the exit code
+::: errore Ignored exit code
 A program that fails says so with a number different from zero, and often in silence. A sequence of commands that goes on regardless can delete the originals after a copy that never succeeded.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the processes [base]
+::: esercizio Number of processes created by `fork` [base]
 A program executes `fork` three times in a row, without checking the result. How many processes are there at the end? And if each then writes one line, how many lines appear, and in what order?
 >>> soluzione
 **The processes.** Every call is executed by all those present and doubles them: $2^3=8$.
@@ -173,7 +173,7 @@ A program executes `fork` three times in a row, without checking the result. How
 **The lines.** Eight. The order is decided by whoever hands out the processor, and can change at every run.
 :::
 
-::: esercizio Looking up by name [base]
+::: esercizio Path resolution [base]
 How many cards and how many directories are read, starting from the card of the main directory, to arrive at the card of `/home/ada/report.txt`? Why is the second time almost instantaneous?
 >>> soluzione
 **The path.** Card and content of `/`, of `home`, of `ada`, then the card of the file: four cards and three directories.
@@ -181,7 +181,7 @@ How many cards and how many directories are read, starting from the card of the 
 **The second time.** Cards and directories read recently have stayed in memory. It is a cache again.
 :::
 
-::: esercizio Gathering the requests [medio]
+::: esercizio Batching of writes [medio]
 A system call costs about $200$ ns, and copying a byte $0.1$ ns. How long does it take to write a file of a million bytes with one call per byte? And in pieces of $4096$? At which size does the call cost as much as the copy?
 >>> soluzione
 **One byte at a time.** $10^6\cdot200.1$ ns $\approx0.2$ seconds.
@@ -191,7 +191,7 @@ A system call costs about $200$ ns, and copying a byte $0.1$ ns. How long does i
 **Breaking even.** $0.1\,n=200$: two thousand bytes. Libraries gather a few thousand bytes by themselves before calling.
 :::
 
-::: esercizio A pipe between two programs [medio]
+::: esercizio Communication through a pipe [medio]
 In the command `generate | filter` the system creates a channel with a memory of $64$ KiB. What happens if `generate` is much faster? And if `filter` ends at once? What is the advantage over writing a temporary file and reading it afterwards?
 >>> soluzione
 **The writer is fast.** When the channel is full `write` stops it, and wakes it as soon as room is freed: the two go at the pace of the slower.
@@ -201,7 +201,7 @@ In the command `generate | filter` the system creates a channel with a memory of
 **The advantage.** They work together, the first result comes out at once, and $64$ KiB are enough even for infinite data.
 :::
 
-::: esercizio A journal that holds [avanzato]
+::: esercizio Idempotence of a journal [avanzato]
 The journal contains the row "add $10$ to the length of the file". The machine switches off halfway and on switching on again everything is carried out again. Why is this row dangerous? How should it be written? Prove that with the right form the recovery works even if the power fails **during** the recovery, as many times as we like.
 >>> soluzione
 **The danger.** If the change had already been carried out, doing it again adds $10$ twice.
@@ -213,21 +213,21 @@ The journal contains the row "add $10$ to the length of the file". The machine s
 
 ## Did you get it? {#domande}
 
-::: domanda After `exec`
+::: domanda Effect of `exec` on the process
 A process calls `exec` successfully. What is left of the program that made the call?
 (x) Nothing: the process executes the new program from the beginning. | The process number and the open files remain.
 ( ) It resumes from the next line when the new one ends. | For this `fork` is used first, and the parent waits.
 ( ) It continues in parallel with the new one. | Two programs together require two processes.
 :::
 
-::: domanda Who opens the files
+::: domanda Permission check in the kernel
 A badly written program tries to read a confidential file. Where is it stopped?
 ( ) In the library of the language. | A library can be bypassed: it runs with the same powers as the program.
 ( ) In the disk, which recognises the user. | The disk obeys the kernel and ignores users.
 (x) In the kernel, which compares the request with the permissions on the card. | It is the only road to the disk.
 :::
 
-::: domanda The worst moment
+::: domanda Interruption during an atomic save
 With saving by renaming the power fails while the temporary file is being written. What does the user find?
 (x) The previous version, whole. | The final name still leads to the old card.
 ( ) No file with that name. | The name moves only at the end, in one stroke.

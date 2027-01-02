@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The second that leads back to 1901
+::: problema Year 2038 problem
 Many systems keep time by counting the seconds elapsed since the first of January 1970. Some older ones keep the count in thirty-two bits with a sign. At $03{:}14{:}07$ on 19 January 2038, Greenwich time, the count will be $2\,147\,483\,647$. One second later those clocks will show 13 December 1901. Why that very date, and why a jump backwards?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One hundred plus fifty
+::: previsione Sum exceeding the range
 A machine adds $100$ and $50$ in eight bits and reads the result with the sign. What does it find?
 ( ) $150$
 (x) $-106$
@@ -78,7 +78,7 @@ Here is the reason for the success of this way of writing. A single circuit adds
 
 To go to a longer row copy the first bit into the new boxes. $1011$ with the sign is worth $-5$, and so is $11111011$. Filling with zeros would give $11$: fine for those who read without a sign, and for the others a mistake. The same holds for the right shift, which halves: with the sign, a copy of the first bit enters on the left.
 
-::: approfondimento The rocket and the sixteen bits
+::: approfondimento Ariane 5 accident
 On 4 June 1996 the first Ariane 5 veered off and was destroyed about forty seconds after ignition. The report of the inquiry board tells the chain. The program of the navigation system came from Ariane 4. A quantity related to horizontal velocity, calculated in sixty-four-bit floating point, was converted into a sixteen-bit signed integer. On Ariane 4 that value had always stayed below $32\,767$. The new rocket gained speed more quickly, the value overflowed, and the computer stopped, together with its backup which was running the same program. The conversion had been left unprotected on purpose, because it was thought impossible that protection would be needed.
 :::
 
@@ -92,7 +92,7 @@ On 4 June 1996 the first Ariane 5 veered off and was destroyed about forty secon
 
 ## Worked examples {#esempi}
 
-::: esempio Minus thirty-seven in eight bits
+::: esempio Negative number in two's complement
 Write $-37$ in eight bits, then calculate $-37+50$.
 
 **The positive.** $37=32+4+1$: $00100101$.
@@ -102,7 +102,7 @@ Write $-37$ in eight bits, then calculate $-37+50$.
 **The sum.** $11011011+00110010=1\,00001101$. The carry is discarded and $00001101=13$ remains. The signs were different, hence overflow was excluded from the start.
 :::
 
-::: esempio The midpoint of a very long list
+::: esempio Overflow in binary search
 A search on a sorted list calculates at every step the central position between $a$ and $b$ with $(a+b)/2$. With thirty-two-bit integers what happens if $a=1\,500\,000\,000$ and $b=1\,600\,000\,000$?
 
 **The sum overflows.** $3\,100\,000\,000$ exceeds $2^{31}-1$ and becomes $3\,100\,000\,000-2^{32}=-1\,194\,967\,296$. Half of it is $-597\,483\,648$, a position that does not exist.
@@ -145,21 +145,21 @@ The second and fourth lines have the carry and a right result. The first is wron
 
 ## Common mistakes {#errori}
 
-::: errore Reading the first bit as a simple "minus"
+::: errore Sign bit read as a minus symbol
 $10000101$ looks like "minus five", and is worth $-128+5=-123$. A way of writing with separate sign and value is possible, and floating-point numbers use it. For integers it would have two zeros and would require a different circuit for every combination of signs.
 :::
 
-::: errore Lengthening a row with zeros
+::: errore Extension with zeros
 The byte $11111110$ with the sign is worth $-2$. Taken to sixteen bits with eight zeros in front it becomes $254$. When going from a short type to a long one we must say whether the number has a sign. Languages do it by looking at the type of the variable, and assembly has two different instructions.
 :::
 
-::: errore Relying on a warning
+::: errore Expected notification of overflow
 In many languages overflow goes by in silence. In C and C++ the signed one is even outside the rules of the language: the compiler may suppose it never happens and remove the check written by the programmer. The check must be made **before** the addition, for example by asking whether $a>2^{31}-1-b$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading a row in two ways [base]
+::: esercizio Signed and unsigned reading [base]
 What is $11110000$ worth without the sign and with it? How is $-1$ written in eight, sixteen and thirty-two bits, in hexadecimal?
 >>> soluzione
 **The two readings.** $128+64+32+16=240$, and with the sign $240-256=-16$.
@@ -167,7 +167,7 @@ What is $11110000$ worth without the sign and with it? How is $-1$ written in ei
 **Minus one.** All the boxes on: `0xFF`, `0xFFFF`, `0xFFFFFFFF`.
 :::
 
-::: esercizio Writing a negative [base]
+::: esercizio Range and writing of a negative number [base]
 Write $-100$ in eight bits. What range do twelve signed bits cover, like those of many converters that measure a voltage?
 >>> soluzione
 **Minus one hundred.** $100=01100100$, flipped $10011011$, plus one $10011100$. Check: $-128+16+8+4=-100$.
@@ -175,7 +175,7 @@ Write $-100$ in eight bits. What range do twelve signed bits cover, like those o
 **Twelve bits.** From $-2^{11}=-2048$ to $2^{11}-1=2047$.
 :::
 
-::: esercizio Two flags [medio]
+::: esercizio Carry and overflow [medio]
 In eight bits calculate $01111111+00000001$, $\;11111111+00000001$, $\;10000000+10000000$. For each say whether a carry leaves and whether there is overflow.
 >>> soluzione
 **The first.** $10000000$: no carry, overflow, because $127+1$ is read as $-128$.
@@ -185,7 +185,7 @@ In eight bits calculate $01111111+00000001$, $\;11111111+00000001$, $\;10000000+
 **The third.** $00000000$ with carry and overflow: $-128-128=-256$ is read as $0$.
 :::
 
-::: esercizio The absolute value that stays negative [medio]
+::: esercizio Absolute value of the smallest integer [medio]
 A function returns $x$ if $x\ge0$ and $-x$ otherwise, in thirty-two bits with the sign. For which input is the result negative? Why is there only one?
 >>> soluzione
 **The input.** $x=-2^{31}$. Flipping $1000\dots0$ gives $0111\dots1$, and adding one brings us back to $1000\dots0$.
@@ -193,7 +193,7 @@ A function returns $x$ if $x\ge0$ and $-x$ otherwise, in thirty-two bits with th
 **Why it is alone.** The result is negative if the opposite is outside the range. For $-2^{31}<x<0$ the opposite is at most $2^{31}-1$, which fits. Room is lacking only for $2^{31}$. $\square$
 :::
 
-::: esercizio Comparing with a subtraction [avanzato]
+::: esercizio Signed comparison by subtraction [avanzato]
 To know whether $a<b$ with the sign, a processor calculates $a-b$ and looks at two flags: $S$, the first bit of the result, and $O$, the overflow. Prove that $a<b$ exactly when $S\neq O$.
 >>> soluzione
 **Without overflow.** $O=0$ and the result read is the true difference. It is negative exactly when $S=1$, and then $S\neq O$ is equivalent to $a<b$.
@@ -205,21 +205,21 @@ To know whether $a<b$ with the sign, a processor calculates $a-b$ and looks at t
 
 ## Did you get it? {#domande}
 
-::: domanda One circuit for two readings
+::: domanda Uniqueness of the addition circuit
 Why does the processor have a single addition instruction for signed and unsigned integers?
 ( ) Because it first checks whether the numbers are negative. | The circuit sees only bits, and treats them all in the same way.
 (x) Because the two readings differ by a multiple of $2^n$, which the addition discards. | The bits of the result are the same in both cases.
 ( ) Because unsigned numbers are first converted into signed numbers. | A conversion would leave the bits as they are anyway.
 :::
 
-::: domanda Recognising the error
+::: domanda Sum of addends of opposite sign
 Adding two signed integers, one positive and one negative, a carry is seen leaving on the left. Is the result right?
 ( ) It depends on which of the two is larger. | The comparison decides the sign of the result, and correctness is assured in any case.
 (x) Yes, always. | With different signs the true sum lies between the two addends, hence in the range.
 ( ) No, the carry signals that room was lacking. | It signals so for the unsigned reading.
 :::
 
-::: domanda From eight to sixteen bits
+::: domanda Sign extension
 A signed byte is worth $-3$. With which eight boxes must it be lengthened, on the left, so that in sixteen bits it is still worth $-3$?
 ( ) Eight boxes off. | It would become $253$.
 (x) Eight boxes on. | The first bit is copied, and here it is $1$.

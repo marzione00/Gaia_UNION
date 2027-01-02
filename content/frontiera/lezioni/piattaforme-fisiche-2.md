@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Troppi gradini uguali
+::: problema Livelli equidistanti e selettività
 Una bobina e un condensatore formano un circuito che oscilla, come una molla. Raffreddato a venti millikelvin ha livelli di energia ben separati, da $5$ gigahertz ciascuno. Il più basso potrebbe essere $\ket0$, il successivo $\ket1$. Mandi l'impulso che porta da $\ket0$ a $\ket1$. Che cosa succede a chi era già in $\ket1$?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio a sinistra c'è la conca con i suoi livelli, a destra l'errore di un impulso che dovrebbe portare $\ket0$ in $\ket1$, al variare della durata. In giallo la parte che fugge in $\ket2$.
 
-::: previsione Un impulso troppo breve
+::: previsione Larghezza spettrale di un impulso breve
 I due gradini differiscono di $287$ megahertz. Un impulso di $5$ nanosecondi quanta parte dello stato manda in $\ket2$?
 ( ) Nessuna: la frequenza è quella del primo gradino.
 (x) Circa il sei per cento.
@@ -101,7 +101,7 @@ Con $|\alpha|=287$ megahertz, $\tfrac1{|\alpha|}\approx3{,}5$ nanosecondi, e le 
 
 **Accordare, unire, leggere.** Due giunzioni in parallelo formano un anello, e un piccolo campo magnetico cambia $E_J$: la frequenza diventa una manopola. Due transmon vicini, portati per un istante alla stessa frequenza, si scambiano l'eccitazione, e da lì nasce una [porta controllata](unit:porte-a-piu-qubit-1). Per leggere si usa un risonatore accanto al qubit: la sua nota si sposta un poco a seconda che il qubit sia in $\ket0$ o in $\ket1$, e una microonda che lo attraversa riporta la risposta in mezzo microsecondo.
 
-::: approfondimento Un circuito che vale un Nobel
+::: approfondimento Effetto tunnel quantistico macroscopico
 Fra il $1984$ e il $1985$, a Berkeley, John Clarke, Michel Devoret e John Martinis raffreddarono una giunzione e la studiarono come se fosse un atomo. Trovarono che usciva dalla sua conca passando **attraverso** la parete, e che assorbiva microonde soltanto a certe frequenze: un circuito visibile a occhio nudo, con effetto tunnel e livelli di energia. Nel $2025$ hanno ricevuto il premio Nobel per la fisica. Da quel lavoro discendono il primo qubit superconduttore, costruito in Giappone nel $1999$, e il transmon.
 :::
 
@@ -115,7 +115,7 @@ Fra il $1984$ e il $1985$, a Berkeley, John Clarke, Michel Devoret e John Martin
 
 ## Esempi svolti {#esempi}
 
-::: esempio Progettare un qubit da cinque gigahertz
+::: esempio Parametri per un transmon da $5$ gigahertz
 Con $E_C=0{,}25$ gigahertz, quale $E_J$ serve per $f_{01}=5$ gigahertz? È un transmon?
 
 **L'equazione.** $\sqrt{8\cdot0{,}25\,E_J}=5{,}25$, quindi $2E_J=27{,}56$ ed $E_J\approx13{,}8$ gigahertz.
@@ -125,7 +125,7 @@ Con $E_C=0{,}25$ gigahertz, quale $E_J$ serve per $f_{01}=5$ gigahertz? È un tr
 **In laboratorio.** $E_C=0{,}25$ gigahertz corrisponde a un condensatore di circa $77$ femtofarad, due placche di mezzo millimetro. La giunzione regge circa $28$ nanoampere.
 :::
 
-::: esempio Quanto accorciare
+::: esempio Durata minima di un impulso
 Con $\alpha=-287$ megahertz, un impulso a campana dà una fuga in $\ket2$ di $6{,}2\%$ in $5$ nanosecondi, $0{,}015\%$ in $8$ e $1{,}6\cdot10^{-5}$ in $20$. Una coerenza di $89$ microsecondi costa $\tfrac\tau{3T_2}$. Quale durata conviene?
 
 **La coerenza.** $\tfrac{0{,}005}{267}\approx1{,}9\cdot10^{-5}$ a $5$ nanosecondi, $3\cdot10^{-5}$ a $8$, $7{,}5\cdot10^{-5}$ a $20$.
@@ -135,7 +135,7 @@ Con $\alpha=-287$ megahertz, un impulso a campana dà una fuga in $\ket2$ di $6{
 **La lettura.** Si sta poco sopra il punto di incontro, e il resto lo fa la forma dell'impulso.
 :::
 
-::: esempio Le cariche di passaggio
+::: esempio Sensibilità alla carica
 Nel caso peggiore il salto si sposta di tutto il valore scritto in tabella. Dopo quanto tempo la fase è sbagliata di un radiante, con rapporto $5$, $50$ e $100$?
 
 **La formula.** Uno spostamento $\Delta f$ accumula $2\pi\,\Delta f\,t$ radianti: $t=\tfrac1{2\pi\Delta f}$.
@@ -190,21 +190,21 @@ La formula approssimata è già buona per un rapporto di $20$, e a $50$ sbaglia 
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che un qubit superconduttore abbia due livelli
+::: errore Transmon ridotto a due livelli
 Ne ha molti, e se ne usano due. Il livello $\ket2$ è sempre lì, e ciò che vi finisce esce dal calcolo: nessuna delle porte pensate per $\ket0$ e $\ket1$ lo riporta indietro.
 :::
 
-::: errore Volere più anarmonia a ogni costo
+::: errore Anarmonia massima come obiettivo
 Gradini molto diversi permettono porte più veloci. Nel transmon si pagano con la sensibilità alle cariche, e un qubit veloce che dura mezzo nanosecondo non serve. Altri circuiti, come il *fluxonium*, cercano un equilibrio diverso.
 :::
 
-::: errore Pensare che siano tutti uguali
+::: errore Uniformità attribuita ai dispositivi
 Due atomi di rubidio sono identici. Due transmon disegnati allo stesso modo differiscono di qualche percento, perché lo strato isolante non viene mai uguale. Ogni qubit va misurato, e ogni impulso regolato per lui.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dai parametri alle frequenze [base]
+::: esercizio Frequenze dai parametri del circuito [base]
 $E_J=20$ ed $E_C=0{,}2$ gigahertz. Stima $f_{01}$, $f_{12}$ e l'anarmonia.
 >>> soluzione
 **La radice.** $\sqrt{8\cdot20\cdot0{,}2}=\sqrt{32}\approx5{,}66$.
@@ -212,7 +212,7 @@ $E_J=20$ ed $E_C=0{,}2$ gigahertz. Stima $f_{01}$, $f_{12}$ e l'anarmonia.
 **Le frequenze.** $5{,}46$ e $5{,}26$ gigahertz. L'anarmonia è circa $-200$ megahertz.
 :::
 
-::: esercizio Una molla per qubit [base]
+::: esercizio Oscillatore armonico pilotato [base]
 Un oscillatore perfetto da $5$ gigahertz parte da $\ket0$. Riceve un impulso alla sua frequenza. Può finire esattamente in $\ket1$?
 >>> soluzione
 **I passaggi.** Appena $\ket1$ comincia a riempirsi, la stessa frequenza lo spinge verso $\ket2$, e così via.
@@ -220,7 +220,7 @@ Un oscillatore perfetto da $5$ gigahertz parte da $\ket0$. Riceve un impulso all
 **La risposta.** No: lo stato si allarga su molti livelli insieme. Con soli impulsi una molla resta una molla, e $\ket1$ da solo non si raggiunge.
 :::
 
-::: esercizio La manopola magnetica [medio]
+::: esercizio Transmon accordabile con il flusso [medio]
 In un anello con due giunzioni uguali $E_J$ diventa $E_J\,|\cos\pi\Phi|$, con $\Phi$ flusso in unità naturali. Un transmon ha $f_{01}=5$ ed $E_C=0{,}25$ gigahertz per $\Phi=0$. Quanto vale $f_{01}$ per $\Phi=\tfrac13$?
 >>> soluzione
 **La giunzione.** $\cos60°=\tfrac12$: $E_J$ si dimezza.
@@ -230,7 +230,7 @@ In un anello con due giunzioni uguali $E_J$ diventa $E_J\,|\cos\pi\Phi|$, con $\
 **Il prezzo.** Una manopola sensibile sente anche i campi magnetici vaganti. Nel punto $\Phi=0$, dove la curva è piatta, l'effetto dei piccoli disturbi è nullo al primo ordine.
 :::
 
-::: esercizio Stessa forma, altra scala [medio]
+::: esercizio Riscalamento di durata e anarmonia [medio]
 Con $\alpha=-287$ megahertz e un impulso di $10$ nanosecondi la fuga in $\ket2$ è $2{,}7\cdot10^{-4}$. Un altro transmon ha $\alpha=-205$. Quale durata dà la stessa fuga?
 >>> soluzione
 **Il prodotto.** Per impulsi della stessa forma tutto dipende da $\alpha\tau$, che è un numero puro.
@@ -238,7 +238,7 @@ Con $\alpha=-287$ megahertz e un impulso di $10$ nanosecondi la fuga in $\ket2$ 
 **La durata.** $10\cdot\tfrac{287}{205}=14$ nanosecondi.
 :::
 
-::: esercizio Tutti i gradini [avanzato]
+::: esercizio Spettro del transmon [avanzato]
 Usa $E_m\approx\sqrt{8E_JE_C}\,\bigl(m+\tfrac12\bigr)-\tfrac{E_C}4(2m^2+2m+1)$ per trovare il gradino da $m$ a $m+1$. Fino a quale livello i gradini restano positivi con $\tfrac{E_J}{E_C}=50$? Perché la formula smette di valere prima?
 >>> soluzione
 **Il gradino.** $2(m+1)^2+2(m+1)-2m^2-2m=4(m+1)$, quindi $E_{m+1}-E_m=\sqrt{8E_JE_C}-(m+1)E_C$: ogni gradino è più corto di $E_C$ del precedente.
@@ -250,21 +250,21 @@ Usa $E_m\approx\sqrt{8E_JE_C}\,\bigl(m+\tfrac12\bigr)-\tfrac{E_C}4(2m^2+2m+1)$ p
 
 ## Hai capito? {#domande}
 
-::: domanda A che serve la giunzione
+::: domanda Funzione della giunzione Josephson
 Perché in un qubit superconduttore si mette una giunzione al posto della bobina?
 ( ) Per alzare la temperatura di lavoro. | Il freddo serve comunque: il salto resta di qualche gigahertz.
 (x) Per rendere diversi i gradini di energia. | Così un impulso può scegliere fra $\ket0$ e $\ket1$ senza salire oltre.
 ( ) Per far passare più corrente. | Una giunzione ne fa passare pochissima, decine di nanoampere.
 :::
 
-::: domanda Un condensatore più grande
+::: domanda Effetto di una capacità doppia
 Raddoppi il condensatore lasciando la stessa giunzione. Che cosa ottieni?
 ( ) Gradini più diversi e porte più veloci. | L'anarmonia vale circa $-E_C$, che si è dimezzata.
 (x) Meno disturbo dalle cariche e porte più lente. | Il rapporto raddoppia, l'anarmonia si dimezza.
 ( ) Una frequenza più alta. | $\sqrt{8E_JE_C}$ scende.
 :::
 
-::: domanda Il limite di velocità
+::: domanda Limite alla velocità delle porte
 Hai un generatore perfetto, capace di impulsi brevissimi. Perché non usi una porta da un nanosecondo?
 ( ) Consumerebbe troppa energia. | L'energia è minuscola: conta lo spettro.
 ( ) Il qubit ha bisogno di tempo per raffreddarsi. | In un nanosecondo la temperatura non fa in tempo a cambiare nulla.

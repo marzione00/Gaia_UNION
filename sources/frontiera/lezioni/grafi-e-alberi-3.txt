@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Fuori dal labirinto ¦ Out of the maze
+::: problema Esplorazione di un labirinto ¦ Exploration of a maze
 Sei in un labirinto al buio, con un gessetto. Vedi soltanto il corridoio in cui ti trovi e i suoi incroci. Come ti muovi per essere sicuro di trovare l'uscita, se esiste? E se hai con te molti amici, disposti a esplorare insieme, come vi organizzate per trovare l'uscita **più vicina**?
 @ You are in a maze in the dark, with a piece of chalk. You see only the corridor you are in and its junctions. How do you move to be sure of finding the exit, if there is one? And if you have many friends with you, willing to explore together, how do you organise yourselves to find the **nearest** exit?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The wave covers space. Here the distance is the number of edges, long or short as they may be. When lengths count another method is needed, that of the next lesson.
 
 # esperimento
-::: previsione Fasce orarie ¦ Time slots
+::: previsione Colorazione e orario di esami ¦ Colouring and exam timetables
 Una scuola ha $200$ esami da fissare. Due esami con uno studente in comune devono stare in fasce diverse, e ogni esame è in conflitto con al più quattro altri. Quante fasce bastano **di sicuro**?
 @ A school has $200$ exams to schedule. Two exams with a student in common must be in different slots, and every exam is in conflict with at most four others. How many slots are **certainly** enough?
 ( ) $2$
@@ -105,7 +105,7 @@ I procedimenti di questo tipo si chiamano **golosi**: a ogni passo prendono ciò
 @ Procedures of this kind are called **greedy**: at every step they take what looks best and do not think again. For the minimum tree greed always gives the best result. For colours it gives only an acceptable result. Telling the two cases apart requires a proof.
 Una visita risolve anche altre domande. Se durante l'ampiezza un arco unisce due nodi dello stesso strato, il grafo ha un ciclo dispari, quindi manca di una divisione in due squadre. In un grafo orientato senza giri, la visita in profondità dà un **ordine dei lavori** in cui ogni compito viene dopo quelli da cui dipende: è ciò che fa un programma che installa pacchetti.
 @ A visit also settles other questions. If during the breadth-first visit an edge joins two nodes of the same layer, the graph has an odd cycle, hence it cannot be divided into two teams. In a directed graph without loops, the depth-first visit gives an **order of the jobs** in which every task comes after those it depends on: it is what a program that installs packages does.
-::: approfondimento Quattro colori ¦ Four colours
+::: approfondimento Teorema dei quattro colori ¦ Four colour theorem
 Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che quattro colori bastavano sempre perché due contee confinanti fossero diverse. Una carta è un grafo planare: ogni regione un nodo, ogni confine un arco. Dimostrare che quattro colori bastano per **ogni** carta richiese più di un secolo e molte prove sbagliate. Nel 1976 Kenneth Appel e Wolfgang Haken ridussero il problema a quasi duemila configurazioni e le fecero controllare da un computer, per oltre mille ore. Fu il primo grande teorema con una parte che nessuno aveva letto, e aprì una discussione su che cosa sia una dimostrazione. Nel 2005 Georges Gonthier ne scrisse una versione verificata riga per riga da un programma, l'assistente Coq. Che ne bastino cinque si dimostra invece in una pagina.
 @ In 1852 Francis Guthrie, colouring a map of the English counties, noticed that four colours were always enough for two bordering counties to be different. A map is a planar graph: every region a node, every border an edge. Proving that four colours are enough for **every** map took more than a century and many wrong proofs. In 1976 Kenneth Appel and Wolfgang Haken reduced the problem to almost two thousand configurations and had them checked by a computer, for over a thousand hours. It was the first great theorem with a part that nobody had read, and it opened a discussion on what a proof is. In 2005 Georges Gonthier wrote a version verified line by line by a program, the assistant Coq. That five are enough is instead proved in one page.
 :::
@@ -119,7 +119,7 @@ Nel 1852 Francis Guthrie, colorando una carta delle contee inglesi, notò che qu
 @ **The colours.** When a node's turn comes, its neighbours already coloured are at most $\Delta$. Among $\Delta+1$ colours at least one is free. $\square$
 
 # esempi
-::: esempio Una visita con la fila scritta ¦ A visit with the queue written out
+::: esempio Visita in ampiezza con la coda ¦ Breadth-first search with the queue
 La città del laboratorio ha gli archi $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Visita in ampiezza da $A$, a parità di scelta in ordine alfabetico.
 @ The town of the laboratory has the edges $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,FG,FH,GH$. Breadth-first visit from $A$, with ties in alphabetical order.
 | Esce | Entrano | Fila | Distanza dei nuovi |
@@ -141,7 +141,7 @@ La città del laboratorio ha gli archi $AB,AC,BC,BD,BE$, $CD,CF,DE,DF,DG$, $EG,F
 **Il cammino.** $H$ è arrivato da $F$, $F$ da $C$, $C$ da $A$: tre archi, $A\,C\,F\,H$.
 @ **The path.** $H$ came from $F$, $F$ from $C$, $C$ from $A$: three edges, $A\,C\,F\,H$.
 :::
-::: esempio Collegare sei paesi ¦ Connecting six towns
+::: esempio Albero di copertura di costo minimo ¦ Minimum-cost spanning tree
 Costi: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $EF\,3$.
 @ Costs: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $EF\,3$.
 **In ordine di costo.** $BD\,1$ si prende. $AD\,2$ e $CE\,2$ si prendono. $EF\,3$ si prende. I gruppi ora sono $\{A,B,D\}$ e $\{C,E,F\}$.
@@ -151,7 +151,7 @@ Costi: $AB\,4$, $AD\,2$, $BD\,1$, $BC\,5$, $DE\,8$, $BE\,6$, $CE\,2$, $CF\,6$, $
 **L'ultimo.** $BC\,5$ unisce i due gruppi. Cinque archi per sei nodi, costo $1+2+2+3+5=13$.
 @ **The last.** $BC\,5$ joins the two groups. Five edges for six nodes, cost $1+2+2+3+5=13$.
 :::
-::: esempio Sette esami in tre fasce ¦ Seven exams in three slots
+::: esempio Numero cromatico di un grafo di conflitti ¦ Chromatic number of a conflict graph
 Conflitti: $AB,AC,AD,BC,BE,CF,DE,DG,EG,FG$. Quante fasce servono?
 @ Conflicts: $AB,AC,AD,BC,BE,CF,DE,DG,EG,FG$. How many slots are needed?
 **Dal basso.** $A,B,C$ sono in conflitto a due a due: ne servono almeno $3$.
@@ -216,21 +216,21 @@ Su $720$ ordini, $480$ arrivano ai due colori indispensabili e $240$ ne sprecano
 @ Out of $720$ orders, $480$ reach the two indispensable colours and $240$ waste one. The right order always exists; finding it is the hard part.
 
 # errori
-::: errore Segnare i nodi quando escono dalla fila ¦ Marking the nodes when they leave the queue
+::: errore Nodi segnati all'uscita dalla coda ¦ Nodes marked when leaving the queue
 Un nodo va segnato **quando entra**. Se si aspetta l'uscita, nel frattempo altri vicini lo rimettono in fila, e in un grafo fitto la fila si riempie di copie.
 @ A node must be marked **when it enters**. If we wait for it to leave, meanwhile other neighbours put it back in the queue, and in a dense graph the queue fills with copies.
 :::
-::: errore Cercare la strada più veloce con l'ampiezza ¦ Looking for the fastest road with breadth-first
+::: errore Visita in ampiezza su archi pesati ¦ Breadth-first search on weighted edges
 L'ampiezza minimizza il numero di archi. Se ogni arco ha un tempo diverso, tre autostrade possono battere un solo sentiero.
 @ Breadth-first minimises the number of edges. If every edge has a different time, three motorways can beat a single track.
 :::
-::: errore Fidarsi della golosità senza una dimostrazione ¦ Trusting greed without a proof
+::: errore Ottimalità attribuita alla scelta golosa ¦ Optimality attributed to the greedy choice
 Per l'albero minimo l'argomento dello scambio funziona. Per i colori, per il resto in monete, per lo zaino da riempire, il passo migliore adesso può costare caro dopo.
 @ For the minimum tree the swap argument works. For colours, for change in coins, for a knapsack to be filled, the best step now can cost dearly later.
 :::
 
 # esercizi
-::: esercizio Distanze da un altro nodo ¦ Distances from another node [base]
+::: esercizio Distanze da un nodo assegnato ¦ Distances from a given node [base]
 Nel grafo dei sei paesi, ignorando i costi, fai la visita in ampiezza partendo da $F$. Scrivi l'ordine e le distanze.
 @ In the graph of the six towns, ignoring the costs, do the breadth-first visit starting from $F$. Write the order and the distances.
 >>> soluzione
@@ -243,7 +243,7 @@ Nel grafo dei sei paesi, ignorando i costi, fai la visita in ampiezza partendo d
 **Terzo strato.** Da $B$ si scopre $A$: distanza $3$. L'ordine è $F,C,E,B,D,A$.
 @ **Third layer.** From $B$ we discover $A$: distance $3$. The order is $F,C,E,B,D,A$.
 :::
-::: esercizio Un albero di costo minimo ¦ A minimum-cost tree [base]
+::: esercizio Algoritmo di Kruskal ¦ Kruskal's algorithm [base]
 Collega cinque nodi con i costi $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE\,7$, $DE\,4$. Quale arco viene scartato, e quanto si spende?
 @ Connect five nodes with the costs $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE\,7$, $DE\,4$. Which edge is discarded, and how much is spent?
 >>> soluzione
@@ -253,7 +253,7 @@ Collega cinque nodi con i costi $AB\,3$, $AC\,1$, $BC\,2$, $BD\,5$, $CD\,6$, $CE
 **Il costo.** $1+2+4+5=12$. Gli ultimi due archi restano senza esame, perché quattro archi bastano a cinque nodi.
 @ **The cost.** $1+2+4+5=12$. The last two edges are left unexamined, because four edges are enough for five nodes.
 :::
-::: esercizio Due squadre ¦ Two teams [medio]
+::: esercizio Bipartizione di un grafo di conflitti ¦ Bipartition of a conflict graph [medio]
 Sei persone, e le coppie che litigano: $12,23,34,14,45,56,36$. Si possono fare due squadre senza litigi interni? Usa una visita in ampiezza da $1$. Che cosa cambia se litigano anche $1$ e $3$?
 @ Six people, and the pairs that quarrel: $12,23,34,14,45,56,36$. Can two teams be formed without internal quarrels? Use a breadth-first visit from $1$. What changes if $1$ and $3$ quarrel too?
 >>> soluzione
@@ -266,7 +266,7 @@ Sei persone, e le coppie che litigano: $12,23,34,14,45,56,36$. Si possono fare d
 **Con un litigio in più.** $1,2,3$ litigano a due a due, un ciclo di tre: due squadre sono impossibili, ne servono tre.
 @ **With one more quarrel.** $1,2,3$ quarrel two by two, a cycle of three: two teams are impossible, three are needed.
 :::
-::: esercizio Crescere da un nodo ¦ Growing from a node [medio]
+::: esercizio Algoritmo di Prim ¦ Prim's algorithm [medio]
 L'algoritmo di Robert Prim costruisce l'albero minimo a macchia d'olio: parte da un nodo e aggiunge ogni volta l'arco meno costoso che esce dalla macchia. Applicalo ai sei paesi partendo da $A$ e confronta con l'esempio. Perché il risultato ha lo stesso costo?
 @ Robert Prim's algorithm builds the minimum tree like a spreading stain: it starts from a node and adds each time the cheapest edge leaving the stain. Apply it to the six towns starting from $A$ and compare with the example. Why does the result have the same cost?
 >>> soluzione
@@ -279,7 +279,7 @@ L'algoritmo di Robert Prim costruisce l'albero minimo a macchia d'olio: parte da
 **Il motivo.** Anche qui ogni arco è il meno costoso fra quelli che separano la macchia dal resto, e l'argomento dello scambio si ripete identico. Due alberi minimi hanno per definizione lo stesso costo. $\square$
 @ **The reason.** Here too every edge is the cheapest among those that separate the stain from the rest, and the swap argument is repeated identically. Two minimum trees have by definition the same cost. $\square$
 :::
-::: esercizio Quanto può sbagliare la golosità ¦ How wrong greed can be [avanzato]
+::: esercizio Caso peggiore della colorazione golosa ¦ Worst case of greedy colouring [avanzato]
 Un grafo ha $k$ nodi $a_1,\dots,a_k$ e $k$ nodi $b_1,\dots,b_k$; $a_i$ e $b_j$ sono vicini quando $i\neq j$, gli altri mai. Quanti colori servono? Quanti ne usa la golosità nell'ordine $a_1,b_1,a_2,b_2,\dots$? Dimostra infine che in ogni grafo esiste un ordine per cui la golosità usa esattamente $\chi(G)$ colori.
 @ A graph has $k$ nodes $a_1,\dots,a_k$ and $k$ nodes $b_1,\dots,b_k$; $a_i$ and $b_j$ are adjacent when $i\neq j$, the others never. How many colours are needed? How many does greed use in the order $a_1,b_1,a_2,b_2,\dots$? Finally prove that in every graph there is an order for which greed uses exactly $\chi(G)$ colours.
 >>> soluzione
@@ -297,7 +297,7 @@ Un grafo ha $k$ nodi $a_1,\dots,a_k$ e $k$ nodi $b_1,\dots,b_k$; $a_i$ e $b_j$ s
 :::
 
 # domande
-::: domanda Fila o pila ¦ Queue or stack
+::: domanda Scelta fra coda e pila ¦ Choice between queue and stack
 In un gioco si cerca la soluzione con meno mosse. Quale visita conviene?
 @ In a game we look for the solution with fewest moves. Which visit is best?
 (x) In ampiezza: la prima volta che si raggiunge la soluzione è con il minor numero di mosse. | I nodi escono dalla fila in ordine di distanza.
@@ -307,7 +307,7 @@ In un gioco si cerca la soluzione con meno mosse. Quale visita conviene?
 ( ) Una qualsiasi: visitano gli stessi nodi. | Li visitano in ordini diversi, e l'ordine decide la lunghezza del cammino trovato.
 @ Either: they visit the same nodes. | They visit them in different orders, and the order decides the length of the path found.
 :::
-::: domanda Un arco costoso ¦ An expensive edge
+::: domanda Arco costoso e tagli del grafo ¦ Expensive edge and graph cuts
 L'arco più costoso di una rete può stare nell'albero di costo minimo?
 @ Can the most expensive edge of a network be in the minimum-cost tree?
 ( ) Mai: Kruskal prende i meno costosi. | Prende i meno costosi fra quelli utili, e l'ultimo utile può essere il più caro.
@@ -317,7 +317,7 @@ L'arco più costoso di una rete può stare nell'albero di costo minimo?
 ( ) Sì, se i costi sono tutti diversi. | Con costi diversi l'albero minimo è unico, e può lasciarlo fuori.
 @ Yes, if the costs are all different. | With different costs the minimum tree is unique, and may leave it out.
 :::
-::: domanda Che cosa prova una colorazione ¦ What a colouring proves
+::: domanda Limite superiore al numero cromatico ¦ Upper bound on the chromatic number
 Il procedimento goloso colora un grafo con $6$ colori. Che cosa si sa del numero cromatico?
 @ The greedy procedure colours a graph with $6$ colours. What do we know about the chromatic number?
 ( ) È $6$. | Un altro ordine potrebbe usarne meno.

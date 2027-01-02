@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One square further
+::: problema Shift of a digit
 A network has learned to read handwritten digits, all well centred. It recognises $191$ out of two hundred never seen. Then the same two hundred digits are shifted by **one** square to the right. It recognises $70$. What had it really learned?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two networks, same shifted digit
+::: previsione Dense and convolutional networks compared
 Two networks have seen only centred digits, on a sheet of twelve squares by twelve. The first has a dense layer. The second uses filters and at the end keeps, for every map, only the highest value. The new digits are shifted two squares to the right and two down. How many does the second recognise?
 ( ) About $10\%$, as if guessing.
 ( ) About half.
@@ -83,7 +83,7 @@ A linear transformation that commutes with all shifts is a filter. Choosing filt
 
 **The gradient of a shared weight** is the sum of the contributions of all the places where the weight has been used. A single example instructs the filter hundreds of times.
 
-::: approfondimento From Hubel and Wiesel's cat to the envelopes in the post
+::: approfondimento Hubel, Wiesel and the neocognitron
 Around $1960$ David Hubel and Torsten Wiesel discovered that in the cat's visual cortex some cells respond to an edge with a certain tilt at a precise point, and others to the same edge over a wider area. In $1980$ Kunihiko Fukushima built the *neocognitron*, a network with the same two kinds of units. In $1989$ Yann LeCun and colleagues trained with backpropagation a network with shared weights on handwritten postcodes. In the following years its descendants read a significant share of American bank cheques.
 :::
 
@@ -101,7 +101,7 @@ the same weights $g$ at every place. All the behaviour of $A$ lies in its respon
 
 ## Worked examples {#esempi}
 
-::: esempio A filter against a dense layer
+::: esempio Parameters of a convolutional and a dense layer
 From a $32\times32$ image with three channels we want $16$ maps $32\times32$. How many weights are needed with a dense layer and with $3\times3$ filters?
 
 **Dense.** Inputs $3072$, outputs $16\,384$: $3073\cdot16\,384=50\,348\,032$.
@@ -111,7 +111,7 @@ From a $32\times32$ image with three channels we want $16$ maps $32\times32$. Ho
 **The reading.** The ratio exceeds a hundred thousand. And the $448$ weights stay the same if the image doubles its side.
 :::
 
-::: esempio Still inside the sheet
+::: esempio Shifts allowed in an image
 A digit of eight squares by eight sits in a sheet of twelve. How many positions are possible? To teach them all to a dense network, how many examples are needed in place of three hundred?
 
 **The positions.** $12-8+1=5$ per side, $25$ in all.
@@ -121,7 +121,7 @@ A digit of eight squares by eight sits in a sheet of twelve. How many positions 
 **The reading.** Filters give for free what the dense network buys with twenty-five times the work. With images of a thousand squares per side the count becomes impossible.
 :::
 
-::: esempio One weight, two places
+::: esempio Derivative of a shared weight
 The filter $(w_1,w_2)$ slides over $(1,3,2)$ and gives two outputs, which are then added: $L=u_1+u_2$. What is $\tfrac{\partial L}{\partial w_1}$?
 
 **The outputs.** $u_1=w_1+3w_2$ and $u_2=3w_1+2w_2$.
@@ -176,21 +176,21 @@ The first column says where the mark is, the others how often the dense neuron a
 
 ## Common mistakes {#errori}
 
-::: errore Believing that filters tolerate everything
+::: errore Invariances not guaranteed
 Sharing protects from shifts. A digit rotated by thirty degrees, enlarged or in negative is a new image: it is learned by showing it.
 :::
 
-::: errore Testing only with centred images
+::: errore Test on centred images only
 At the centre the laboratory's two networks are equivalent, $191$ against $189$. The difference shows only by changing the conditions of the test. A test too similar to the training hides what the network has understood.
 :::
 
-::: errore Sharing when the place matters
+::: errore Sharing with an informative position
 On a map with north at the top, or in a form where every field has its own box, position is information. A maximum over the whole map erases it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting shared weights [base]
+::: esercizio Parameters of a shared layer [base]
 A layer receives $32$ maps $20\times20$ and produces $64$ with $3\times3$ filters and frame $1$. How many weights does it have? How many times is each weight of a filter used, for one image?
 >>> soluzione
 **The weights.** $64\cdot(9\cdot32+1)=64\cdot289=18\,496$.
@@ -198,7 +198,7 @@ A layer receives $32$ maps $20\times20$ and produces $64$ with $3\times3$ filter
 **The uses.** One for every place of the map: $20\cdot20=400$.
 :::
 
-::: esercizio Equivariant or invariant [base]
+::: esercizio Distinction between equivariance and invariance [base]
 For each of these answers say whether it must shift with the image, stay still, or something else: “there is a cat”; “the cat is here”, with a box; “how many cats there are”; “the cat is in the left half”.
 >>> soluzione
 **Still**: the first and the third. **It shifts**: the box in the second.
@@ -206,7 +206,7 @@ For each of these answers say whether it must shift with the image, stay still, 
 **The last** changes when the cat crosses the middle: it depends on the absolute position, which filters with a final maximum have forgotten.
 :::
 
-::: esercizio Maximum, mean, sum [medio]
+::: esercizio Pooling by maximum, mean and sum [medio]
 A $4\times4$ map has a single value $8$ and fifteen zeros. Another has all values equal to $1$. Which summary tells them apart better, the maximum or the mean? And if the question were “how much of the field is diseased”?
 >>> soluzione
 **The maximum.** $8$ against $1$. **The mean.** $0.5$ against $1$: the order is reversed.
@@ -214,7 +214,7 @@ A $4\times4$ map has a single value $8$ and fifteen zeros. Another has all value
 **The choice.** The maximum answers “is it there, somewhere?”. The mean, or the sum, answers “how much is there?”: for the diseased field we need the mean.
 :::
 
-::: esercizio The first layer of two networks [medio]
+::: esercizio Dense first layer and convolutional first layer [medio]
 Photos have side $224$ and three channels. How many weights does a single dense neuron have? How many do $64$ filters $7\times7$ have? With a million photos, how many examples per weight are there in the two cases, if the dense layer has a thousand neurons?
 >>> soluzione
 **One dense neuron.** $224\cdot224\cdot3+1=150\,529$.
@@ -224,7 +224,7 @@ Photos have side $224$ and three channels. How many weights does a single dense 
 **The examples.** With a thousand neurons there are $150$ million weights: less than a hundredth of a photo per weight. With the filters, more than a hundred photos per weight, each used at thousands of places.
 :::
 
-::: esercizio The stride breaks the rule [avanzato]
+::: esercizio Stride greater than one and equivariance [avanzato]
 A row of tones is filtered with stride $2$. Show with an example that, shifting the input by one, the output is **not** the previous one shifted. For which shifts does the rule stay true?
 >>> soluzione
 **The example.** Filter $(1)$, that is a copy, with stride $2$: of $(0,5,0,0,0,0)$ the places $0,2,4$ remain, all zero. Shifting by one, $(0,0,5,0,0,0)$ gives $(0,5,0)$.
@@ -236,21 +236,21 @@ A row of tones is filtered with stride $2$. Show with an example that, shifting 
 
 ## Did you get it? {#domande}
 
-::: domanda What is shared
+::: domanda Element common to two outputs
 In a filter layer what do two outputs of the same map have in common?
 ( ) The tones they look at. | They look at different windows, which at most overlap.
 ( ) The value. | The values depend on what lies under the window, which changes.
 (x) The weights. | It is the same filter, laid at two places.
 :::
 
-::: domanda Where the credit lies
+::: domanda Origin of the tolerance to shifts
 The laboratory's network recognises shifted digits, which it has never seen. Where does this ability come from?
 ( ) From its larger number of weights. | It has fewer, $3346$ against $3730$.
 (x) From its structure. | The same weights at every place and a final maximum: position leaves the calculation.
 ( ) From the many examples. | It has seen three hundred, the same as the dense network, all at the centre.
 :::
 
-::: domanda Augmenting data with judgement
+::: domanda Admissible data transformations
 To recognise digits you add to the training images their mirror reflections, with the same label. Is it a good idea?
 ( ) Yes: more data always help. | They help if the label stays true after the transformation.
 ( ) Yes, because filters tolerate reflections. | They tolerate shifts, reflections they do not.

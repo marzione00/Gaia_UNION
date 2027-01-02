@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An exponent of three hundred digits
+::: problema Powers with very large exponents
 Every time a browser opens a secure page, a computer raises a number of three hundred digits to an exponent of three hundred digits, modulo another equally long number. Multiplying as many times as the exponent says would take longer than the age of the universe, on any machine. And yet the page appears in an instant. How?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many multiplications
+::: previsione Cost of fast exponentiation
 To calculate $3^{1000}$ modulo $7$, reducing at every step, how many multiplications are needed at most with the method of squares?
 ( ) $999$
 ( ) About $500$
@@ -85,7 +85,7 @@ If $m$ and $n$ are coprime, for every pair of remainders $r,s$ there is exactly 
 
 To find $x$ start from the first condition, $x=r+mk$, and put it in the second: $mk\equiv s-r\pmod n$, a congruence solved with the inverse of $m$. A number thus becomes a list of small remainders, and sums and products are done on each remainder separately, even on different machines.
 
-::: approfondimento Recognising a prime without factoring it
+::: approfondimento Fermat primality test
 Fermat's theorem, read backwards, is a detector. If $2^{n-1}$ is different from $1$ modulo $n$, then $n$ is composite, and we know it without knowing any of its divisors. If the result is $1$, $n$ is suspected of being prime, without certainty: $341=11\cdot31$ passes the test with base $2$ and fails it with base $3$. There are numbers that deceive all the bases coprime to them, the Carmichael numbers, the smallest of which is $561=3\cdot11\cdot17$. A strengthened version of the test, due to Gary Miller and Michael Rabin, removes the defect: for every composite $n$ at least three quarters of the bases unmask it. After forty bases chosen at random the probability of being deceived is less than $4^{-40}$, much smaller than that of a computer fault. The prime numbers of cryptography are found this way, by trying numbers at random. In 2002 three Indian researchers, Agrawal, Kayal and Saxena, also found a method that is fast and free of any uncertainty.
 :::
 
@@ -99,7 +99,7 @@ Fermat's theorem, read backwards, is a detector. If $2^{n-1}$ is different from 
 
 ## Worked examples {#esempi}
 
-::: esempio The last two digits
+::: esempio Last two digits of a power
 Find the last two digits of $7^{222}$.
 
 **The modulus.** $100$, with $\varphi(100)=100\cdot\tfrac12\cdot\tfrac45=40$. Hence $7^{40}\equiv1$ and $7^{222}\equiv7^{22}$.
@@ -119,7 +119,7 @@ A Chinese text of about sixteen centuries ago asks for a number that divided by 
 **The solution.** $x=23$, and all the others at distance $105$: $128,233,\dots$
 :::
 
-::: esempio A composite unmasked
+::: esempio Composite revealed by the Fermat test
 Is $91$ prime?
 
 **The test.** Calculate $2^{90}$ modulo $91$. In binary $90=1011010$.
@@ -170,21 +170,21 @@ Among the numbers below ten thousand base $2$ is deceived twenty-two times, and 
 
 ## Common mistakes {#errori}
 
-::: errore Reducing the exponent modulo $n$
+::: errore Exponent reduced modulo $n$
 Modulo $7$ the exponent is reduced modulo $6$. With $3^{1000}$, using $1000\equiv6\pmod7$ would give $3^6\equiv1$ instead of $4$.
 :::
 
-::: errore Applying Euler without checking
+::: errore Euler's theorem without coprimality
 $6^{\varphi(20)}=6^8\equiv16\pmod{20}$, and the theorem would promise $1$. The hypothesis is that base and modulus are coprime.
 :::
 
-::: errore Taking Fermat's test for a certainty
+::: errore Certainty attributed to the Fermat test
 A result different from $1$ proves that the number is composite. A result equal to $1$ is a clue, which is strengthened by changing base.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Fast powers [base]
+::: esercizio Application of exponentiation by squaring [base]
 Calculate $5^{11}$ modulo $13$ with squares, and $2^{100}$ modulo $11$ with Fermat's theorem.
 >>> soluzione
 **The squares.** $5^2=25\equiv12$, $5^4\equiv144\equiv1$, $5^8\equiv1$.
@@ -194,7 +194,7 @@ Calculate $5^{11}$ modulo $13$ with squares, and $2^{100}$ modulo $11$ with Ferm
 **The second.** $2^{10}\equiv1$, hence $2^{100}\equiv1$.
 :::
 
-::: esercizio Euler's function [base]
+::: esercizio Values of Euler's function [base]
 Calculate $\varphi(12)$, $\varphi(35)$ and $\varphi(1000)$. For $12$ list the numbers counted.
 >>> soluzione
 **Twelve.** $1,5,7,11$: $4$. With the formula $12\cdot\tfrac12\cdot\tfrac23=4$.
@@ -202,7 +202,7 @@ Calculate $\varphi(12)$, $\varphi(35)$ and $\varphi(1000)$. For $12$ list the nu
 **The others.** $\varphi(35)=4\cdot6=24$; $\varphi(1000)=1000\cdot\tfrac12\cdot\tfrac45=400$.
 :::
 
-::: esercizio The basket of eggs [medio]
+::: esercizio System of three congruences [medio]
 Taking the eggs $3$ at a time $1$ is left over, $4$ at a time $2$ are left over, $5$ at a time $3$ are left over. How many are there, if they are fewer than $100$?
 >>> soluzione
 **An observation.** In all cases $2$ are missing: $x+2$ is a multiple of $3$, of $4$ and of $5$.
@@ -212,7 +212,7 @@ Taking the eggs $3$ at a time $1$ is left over, $4$ at a time $2$ are left over,
 **The check.** $58=19\cdot3+1=14\cdot4+2=11\cdot5+3$.
 :::
 
-::: esercizio The inverse with a power [medio]
+::: esercizio Inverse by Fermat's theorem [medio]
 Prove that for $p$ prime and $a\not\equiv0$ the inverse of $a$ is $a^{p-2}$. Use it to find the inverse of $3$ modulo $17$, and compare with Euclid.
 >>> soluzione
 **The reason.** $a\cdot a^{p-2}=a^{p-1}\equiv1$. $\square$
@@ -236,21 +236,21 @@ Prove that for $p$ prime $(p-1)!\equiv-1\pmod p$. What happens if $n>4$ is compo
 
 ## Did you get it? {#domande}
 
-::: domanda A large exponent
+::: domanda Reduction of a large exponent
 $10^{602}$ modulo $7$ equals:
 ( ) $10^0$, because $602=86\cdot7$. | Exponents are reduced modulo $6$.
 (x) $10^2\equiv2$, because $602\equiv2\pmod6$. | By Fermat's theorem $10^6\equiv1$.
 ( ) $3$, because $10\equiv3$. | The base is reduced like this, and the exponent remains to be dealt with.
 :::
 
-::: domanda The result of the test
+::: domanda Interpretation of a Fermat test
 For a certain $n$ we find $2^{n-1}\equiv5\pmod n$. Then:
 ( ) $n$ is prime. | For an odd prime the result would be $1$.
 ( ) $n$ is divisible by $5$. | The test is silent about the divisors.
 (x) $n$ is composite. | It is the contrapositive of Fermat's theorem.
 :::
 
-::: domanda Rebuilding from the remainders
+::: domanda Non-coprime moduli
 We know the remainders of a number modulo $4$ and modulo $6$. Does the Chinese theorem guarantee that it is determined modulo $24$?
 ( ) Yes, $4\cdot6=24$. | The theorem requires coprime moduli.
 (x) No, $4$ and $6$ have a common divisor. | Remainders $1$ and $1$ fit both $1$ and $13$; other remainders, like $0$ and $1$, are impossible.

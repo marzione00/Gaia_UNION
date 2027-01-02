@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Which direction is stretched the most?
+::: problema Direction of maximum stretching
 A shear slants figures without changing their area. Some arrows get longer, others shorter. The matrix of a shear is not symmetric, and the spectral theorem is silent. Are there special directions all the same, and in what way are they special?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The shear and the circle
+::: previsione Image of the circle under a shear
 The shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ preserves areas. What does the circle of radius one become?
 ( ) A circle, because the area is the same.
 (x) An ellipse, whose semi-axes have product $1$.
@@ -85,7 +85,7 @@ The greatest stretch $\sigma_1$ is called the **norm** of the matrix and is writ
 | useful for | applying the matrix many times | understanding what it does once |
 | if $A$ is symmetric | $\lambda_i$ | $|\lambda_i|$ |
 
-::: approfondimento An arrow long after one step, short after a hundred
+::: approfondimento Transient growth and eigenvalues
 Eigenvalues and singular values can tell opposite stories. The matrix $\begin{pmatrix}0.5&10\\0&0.5\end{pmatrix}$ has a single eigenvalue, $0.5$: applying it a hundred times every vector vanishes. And yet its first singular value exceeds $10$, so at the first step an arrow can become ten times longer. A system can thus be stable in the long run and dangerous at once, like an influenza that passes by itself after a very high fever. Whoever designs bridges, aircraft or power networks looks at both lists.
 :::
 
@@ -101,7 +101,7 @@ Eigenvalues and singular values can tell opposite stories. The matrix $\begin{pm
 
 ## Worked examples {#esempi}
 
-::: esempio The shear in numbers
+::: esempio Singular values of a shear
 Calculate the singular values of $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 
 **The symmetric matrix.** $A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, with trace $3$ and determinant $1$.
@@ -111,7 +111,7 @@ Calculate the singular values of $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 **The singular values.** $\sigma_1=\tfrac{\sqrt5+1}2\approx 1.618$ and $\sigma_2=\tfrac{\sqrt5-1}2\approx 0.618$: their squares are precisely $\tfrac{3\pm\sqrt5}2$. The product is $\tfrac{5-1}4=1$, that is $\det A$.
 :::
 
-::: esempio A matrix with round numbers
+::: esempio Computation for a matrix of order two
 Find the singular values and vectors of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 
 **The symmetric matrix.** $A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}$: eigenvalues $45$ along $(1,1)$ and $5$ along $(1,-1)$.
@@ -123,7 +123,7 @@ Find the singular values and vectors of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$
 **The comparison.** The eigenvalues are $3$ and $5$. The arrow that is stretched the most, $(1,1)$, exceeds both: it becomes $6.71$ times longer.
 :::
 
-::: esempio From space to the plane
+::: esempio Map from space to plane
 For $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ find the singular values and the direction that disappears.
 
 **The short road.** The smaller matrix is more convenient: $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, with eigenvalues $3$ and $1$. The non-zero ones are the same as those of $A^{\mathsf T}A$.
@@ -135,21 +135,21 @@ For $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ find the singular values and th
 
 ## Common mistakes {#errori}
 
-::: errore Taking the eigenvalues of $A$ instead of the singular values
+::: errore Eigenvalues mistaken for singular values
 They coincide only for symmetric matrices with eigenvalues greater than or equal to zero. For the shear the eigenvalues are $1$ and $1$, the singular values $1.618$ and $0.618$.
 :::
 
-::: errore Forgetting the square root
+::: errore Omitted square root
 The eigenvalues of $A^{\mathsf T}A$ are the squares of the singular values. A quick check: the product of the $\sigma_i$ must be $|\det A|$, and the sum of the squares must be the sum of the squares of all the elements of $A$.
 :::
 
-::: errore Thinking that the columns are the axes of the ellipse
+::: errore Columns mistaken for the axes of the ellipse
 The columns are the images of $\vect{e}_1$ and $\vect{e}_2$, two arbitrary points of the ellipse. They become the axes only when they are perpendicular to each other.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Diagonal matrices [base]
+::: esercizio Singular values of diagonal matrices [base]
 Find the singular values of $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ and of a rotation.
 >>> soluzione
 **The diagonal one.** $A^{\mathsf T}A$ has $9$ and $4$: $\sigma_1=3$, $\sigma_2=2$. The minus sign ends up in the left vector, $\vect{u}_2=(0,-1)$.
@@ -157,7 +157,7 @@ Find the singular values of $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ and of a rot
 **The rotation.** $R^{\mathsf T}R=I$: both equal $1$. The circle stays a circle.
 :::
 
-::: esercizio The whole calculation [base]
+::: esercizio Complete singular values and vectors [base]
 Find the singular values of $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and check with the determinant.
 >>> soluzione
 **The symmetric matrix.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$, eigenvalues $8$ and $2$.
@@ -165,7 +165,7 @@ Find the singular values of $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and check wi
 **The values.** $2\sqrt2$ and $\sqrt2$, with product $4$. Indeed $\det A=2+2=4$.
 :::
 
-::: esercizio The sum of the squares [medio]
+::: esercizio Frobenius norm [medio]
 Prove that the sum of the squares of the elements of $A$ equals $\sigma_1^2+\sigma_2^2+\dots$.
 >>> soluzione
 **The diagonal.** The element $(j,j)$ of $A^{\mathsf T}A$ is $\sum_ia_{ij}^2$, the sum of the squares of column $j$.
@@ -175,7 +175,7 @@ Prove that the sum of the squares of the elements of $A$ equals $\sigma_1^2+\sig
 **The eigenvalues.** The trace is also the sum of the eigenvalues, that is $\sum\sigma_i^2$.
 :::
 
-::: esercizio How much an error grows [medio]
+::: esercizio Amplification of a relative error [medio]
 A calculation applies $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ to a vector known with an error of length at most $0.01$. How large can the error on the result be? And how small, at least, if the initial error is exactly $0.01$?
 >>> soluzione
 **The maximum.** $\sigma_1\cdot0.01=3\sqrt5\cdot0.01\approx 0.067$, when the error is along $(1,1)$.
@@ -183,7 +183,7 @@ A calculation applies $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ to a vector known
 **The minimum.** $\sigma_2\cdot0.01\approx 0.022$, when it is along $(1,-1)$.
 :::
 
-::: esercizio The two lists compared [avanzato]
+::: esercizio Comparison of eigenvalues and singular values [avanzato]
 Prove that for every real eigenvalue $\lambda$ of a square matrix we have $\sigma_n\le|\lambda|\le\sigma_1$.
 >>> soluzione
 **The eigenvector.** Let $\vect{x}$ have length one with $A\vect{x}=\lambda\vect{x}$. Then $\lVert A\vect{x}\rVert=|\lambda|$.
@@ -195,21 +195,21 @@ Prove that for every real eigenvalue $\lambda$ of a square matrix we have $\sigm
 
 ## Did you get it? {#domande}
 
-::: domanda A zero singular value
+::: domanda Meaning of a zero singular value
 A $2\times 2$ matrix has $\sigma_1=4$ and $\sigma_2=0$. What does the circle become?
 ( ) A circle of radius $4$. | Two values equal to $4$ would be needed.
 (x) A segment of length $8$. | The short axis is reduced to zero, and the long one goes from $-4$ to $4$.
 ( ) A point. | That would happen with both values zero, that is for the zero matrix.
 :::
 
-::: domanda The right arrows
+::: domanda Properties of the right singular vectors
 What distinguishes the right singular vectors from the other pairs of perpendicular arrows?
 ( ) They keep their own direction. | This is the property of eigenvectors.
 (x) Their images are still perpendicular. | For a generic matrix with two different non-zero singular values, this happens only to that pair.
 ( ) They keep their own length. | The length changes, and becomes $\sigma_1$ and $\sigma_2$.
 :::
 
-::: domanda Transposing
+::: domanda Singular values of the transpose
 How do the singular values of $A^{\mathsf T}$ compare with those of $A$?
 (x) The same, apart from possible extra or missing zeros. | In the definition $A$ and $A^{\mathsf T}$ have symmetric roles: $\vect{u}$ and $\vect{v}$ are swapped.
 ( ) The inverses. | That would be the case of $A^{-1}$, when it exists.

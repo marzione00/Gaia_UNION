@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro numeri sono troppi
+::: problema Parametri reali di uno stato
 Lo stato di un qubit è $\alpha\ket{0}+\beta\ket{1}$, con $\alpha$ e $\beta$ complessi. Un numero complesso ha una parte reale e una immaginaria, quindi in tutto servono quattro numeri reali. Quanti di questi si possono davvero ricavare da esperimenti? E come si disegna l'insieme di tutti gli stati?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il cursore $\theta$ muove lo stato dal polo nord al polo sud, il cursore $\varphi$ lo fa girare attorno all'asse verticale. Le barre mostrano le probabilità di tre misure diverse.
 
-::: previsione Metà e metà
+::: previsione Stati con esiti equiprobabili
 Quanti stati diversi danno $0$ e $1$ con la stessa probabilità, quando si misura lungo $z$?
 ( ) Nessuno: il qubit è sempre più vicino a uno dei due.
 ( ) Uno.
@@ -119,7 +119,7 @@ Il ragionamento conferma il conto iniziale: di quattro numeri reali uno è fissa
 
 L'intervallo di $\tfrac{\theta}{2}$ spiega il dimezzamento: per percorrere tutti gli stati basta un quarto di giro nel piano delle ampiezze, che sulla sfera diventa mezzo giro, dal polo nord al polo sud.
 
-::: approfondimento Che cosa succede con due qubit
+::: approfondimento Gradi di libertà di due qubit
 La sfera descrive **un** qubit. Uno stato di due qubit ha quattro ampiezze complesse, cioè otto numeri reali; tolti la normalizzazione e la fase globale ne restano sei. Due sfere con due angoli ciascuna ne fornirebbero quattro soltanto. I due numeri mancanti descrivono il legame fra i qubit, chiamato **intreccio**, che nessuna coppia di punti può rappresentare.
 
 Con $n$ qubit i numeri reali indipendenti sono $2\cdot 2^n-2$. Per dieci qubit sono $2046$, per cinquanta oltre due milioni di miliardi. L'immagine della sfera va quindi usata per ciò che è: una rappresentazione completa di un qubit isolato, e un punto di partenza per capire le porte che agiscono su un qubit alla volta.
@@ -127,7 +127,7 @@ Con $n$ qubit i numeri reali indipendenti sono $2\cdot 2^n-2$. Per dieci qubit s
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dalle ampiezze al punto
+::: esempio Coordinate sulla sfera dalle ampiezze
 Trovare il punto della sfera per lo stato $\ket{\psi}=\tfrac{1}{\sqrt2}\ket{0}+\tfrac{1+i}{2}\ket{1}$.
 
 **Il controllo.** $|\alpha|^2=\tfrac12$ e $|\beta|^2=\tfrac{1+1}{4}=\tfrac12$. La somma è $1$.
@@ -139,7 +139,7 @@ Trovare il punto della sfera per lo stato $\ket{\psi}=\tfrac{1}{\sqrt2}\ket{0}+\
 **Il punto.** $\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2},0\right)$, a metà strada fra $\ket{+}$ e $\ket{i}$. È lo stato che si ottiene da $\ket{+}$ con la porta $T$.
 :::
 
-::: esempio Togliere la fase globale
+::: esempio Eliminazione della fase globale
 Che stato è $\tfrac{1}{\sqrt2}\left(i\ket{0}+\ket{1}\right)$?
 
 **Il raccoglimento.** La prima ampiezza deve diventare reale e positiva. Raccogliamo $i$, ricordando che $\tfrac{1}{i}=-i$:
@@ -151,7 +151,7 @@ $$\tfrac{1}{\sqrt2}\left(i\ket{0}+\ket{1}\right)=i\cdot\tfrac{1}{\sqrt2}\left(\k
 **Il rischio.** Leggendo di fretta il coefficiente $i$ si sarebbe risposto $\ket{i}$, il punto opposto. La fase che conta è quella di $\beta$ **rispetto** ad $\alpha$.
 :::
 
-::: esempio Un programma per il punto
+::: esempio Calcolo numerico delle coordinate
 Le coordinate si ricavano dalle ampiezze senza passare per gli angoli: $x=2\,\mathrm{Re}(\bar\alpha\beta)$, $y=2\,\mathrm{Im}(\bar\alpha\beta)$, $z=|\alpha|^2-|\beta|^2$.
 
 ```python Dalle ampiezze al punto della sfera
@@ -186,21 +186,21 @@ Il programma suggerisce anche un modo di procedere in senso inverso. Chi conosce
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare che l'angolo si dimezza
+::: errore Omissione dell'angolo dimezzato
 Lo stato con $\theta=90°$ ha ampiezze $\cos 45°$ e $\sin 45°$. Chi scrive $\cos 90°\ket{0}+\sin 90°\ket{1}$ ottiene $\ket{1}$, che sta al polo sud. L'angolo intero appartiene alla sfera, la metà appartiene alle ampiezze.
 :::
 
-::: errore Confondere le due fasi
+::: errore Confusione fra fase globale e fase relativa
 $-\ket{1}$ e $\ket{1}$ sono lo stesso stato: il segno è una fase globale. $\ket{0}-\ket{1}$ e $\ket{0}+\ket{1}$, normalizzati, sono stati diversi, addirittura ortogonali: il segno è una fase relativa. Prima di concludere conviene chiedersi se il fattore moltiplica tutto lo stato o una sua parte.
 :::
 
-::: errore Dimenticare il coniugato
+::: errore Omissione del coniugato
 Nel prodotto interno le ampiezze del primo vettore vanno coniugate. Senza coniugato $\ket{i}$ avrebbe lunghezza $\tfrac12+\tfrac{i^2}{2}=0$. Con il coniugato si ha $\tfrac12+\tfrac{(-i)(i)}{2}=1$, come deve essere.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un punto sul meridiano [base]
+::: esercizio Angoli e coordinate di uno stato reale [base]
 Trova $\theta$, $\varphi$ e le coordinate dello stato $\tfrac{\sqrt3}{2}\ket{0}+\tfrac12\ket{1}$. Qual è la probabilità di misurare $0$?
 >>> soluzione
 **L'angolo $\theta$.** $\cos\tfrac{\theta}{2}=\tfrac{\sqrt3}{2}$, quindi $\tfrac{\theta}{2}=30°$ e $\theta=60°$.
@@ -212,7 +212,7 @@ Trova $\theta$, $\varphi$ e le coordinate dello stato $\tfrac{\sqrt3}{2}\ket{0}+
 **La probabilità.** $\left(\tfrac{\sqrt3}{2}\right)^2=\tfrac34$. Si ritrova anche dall'altezza: $\tfrac{1+z}{2}=\tfrac{1+1/2}{2}=\tfrac34$.
 :::
 
-::: esercizio Lo stesso stato? [base]
+::: esercizio Equivalenza a meno di una fase [base]
 Stabilisci se $\tfrac{1}{\sqrt2}(\ket{0}+i\ket{1})$ e $\tfrac{1}{\sqrt2}(i\ket{0}-\ket{1})$ descrivono lo stesso stato fisico.
 >>> soluzione
 **Il raccoglimento.** Nel secondo raccogliamo $i$. Poiché $-1=i\cdot i$, si ha $i\ket{0}-\ket{1}=i(\ket{0}+i\ket{1})$.
@@ -220,7 +220,7 @@ Stabilisci se $\tfrac{1}{\sqrt2}(\ket{0}+i\ket{1})$ e $\tfrac{1}{\sqrt2}(i\ket{0
 **La risposta.** Il secondo vettore è $i$ volte il primo. Il fattore $i=e^{i\pi/2}$ è una fase globale: lo stato è lo stesso, $\ket{i}$.
 :::
 
-::: esercizio Dal punto alle ampiezze [medio]
+::: esercizio Ampiezze dalle coordinate [medio]
 Uno stato ha coordinate $\left(0,-\tfrac{\sqrt3}{2},-\tfrac12\right)$. Trova gli angoli, le ampiezze e la probabilità di misurare $0$.
 >>> soluzione
 **L'angolo $\theta$.** $\cos\theta=-\tfrac12$, quindi $\theta=120°$ e $\tfrac{\theta}{2}=60°$.
@@ -244,7 +244,7 @@ Applica $S$ a $\ket{+}$, poi ancora $S$. Quante porte $T$ servono per andare da 
 **Le probabilità.** Restano uguali, perché l'altezza del punto è conservata. Una porta di fase cambia ciò che si vedrà in altre misure.
 :::
 
-::: esercizio Punti opposti [avanzato]
+::: esercizio Ortogonalità dei punti antipodali [avanzato]
 Dimostra che due stati rappresentati da punti opposti della sfera sono ortogonali.
 >>> soluzione
 **Il punto opposto.** Se il primo ha angoli $\theta$ e $\varphi$, l'opposto ha $\theta'=\pi-\theta$ e $\varphi'=\varphi+\pi$.
@@ -259,21 +259,21 @@ $$\cos\tfrac{\theta}{2}\sin\tfrac{\theta}{2}-e^{-i\varphi}e^{i\varphi}\sin\tfrac
 
 ## Hai capito? {#domande}
 
-::: domanda Un segno davanti a tutto
+::: domanda Inosservabilità del segno globale
 Qualcuno consegna un qubit nello stato $\ket{+}$ oppure nello stato $-\ket{+}$. Quale misura permette di sapere quale dei due?
 ( ) La misura lungo $x$. | Dà lo stesso risultato sicuro in entrambi i casi.
 ( ) Una porta $H$ seguita dalla misura lungo $z$. | Si ottiene $\ket{0}$ oppure $-\ket{0}$, e la misura dà $0$ in entrambi i casi.
 (x) Nessuna. | Il segno moltiplica tutto lo stato: è una fase globale, e ogni probabilità resta uguale.
 :::
 
-::: domanda Il ruolo dell'altezza
+::: domanda Significato della coordinata verticale
 Un punto della sfera si sposta lungo un parallelo, cioè a $\theta$ costante. Che cosa cambia?
 ( ) Le probabilità di $0$ e $1$ nella misura lungo $z$. | Dipendono da $\theta$ soltanto, che resta costante.
 (x) La fase relativa, e con essa i risultati delle misure lungo $x$ e lungo $y$. | Spostarsi lungo un parallelo significa cambiare $\varphi$.
 ( ) Nulla di osservabile. | Lo sarebbe se cambiasse la fase globale. La fase relativa si vede nelle altre misure.
 :::
 
-::: domanda Distanza sulla sfera
+::: domanda Coppie di stati distinguibili con certezza
 Quale coppia di stati si può distinguere con certezza con una sola misura?
 ( ) $\ket{0}$ e $\ket{+}$ | Sulla sfera distano $90°$. La loro sovrapposizione $|\braket{0}{+}|^2$ vale $\tfrac12$: qualche volta si confondono.
 (x) $\ket{i}$ e $\ket{-i}$ | Sono punti opposti, quindi ortogonali: la misura lungo $y$ li separa sempre.

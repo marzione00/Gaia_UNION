@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The good ones are in the middle
+::: problema Central class not linearly separable
 A low dose does not cure, a high dose harms, a middle dose heals. On a line, the healed patients are in the middle and the others on the two sides. No threshold separates them. Yet a method that draws only thresholds can solve the problem, if we first add a column.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many columns would be needed
+::: previsione Number of monomials
 A handwritten digit has $64$ squares. You want all the columns made of products of at most four squares. How many are there?
 ( ) $256$.
 ( ) About $4000$.
@@ -90,7 +90,7 @@ It is a curve obtained by adding one bell for every datum, each with its own hei
 
 **Which to choose.** The linear one if there are already very many measurements, like the words of a text. The polynomial if products of a few measurements count. The bell in the other cases, with the measurements brought to the same scale and $\gamma$ chosen by validation.
 
-::: approfondimento Comparing proteins like words
+::: approfondimento Mercer's theorem and sequence kernels
 The theorem on lawful likenesses comes from a work by James Mercer of $1909$ on integral equations. Those who used it to recognise shapes were Mark Aizerman, Emmanuel Braverman and Lev Rozonoer in Moscow in $1964$. In $1992$ Bernhard Boser, Isabelle Guyon and Vladimir Vapnik joined it to the widest road. Ten years later, a kernel that counts how many short sequences of amino acids two proteins have in common made it possible to assign them to their families without aligning them one by one. To calculate it the proteins stay words: nobody writes their coordinates.
 :::
 
@@ -114,7 +114,7 @@ so $\varphi_k(x)=e^{-\gamma x^2}\sqrt{\tfrac{(2\gamma)^k}{k!}}\,x^k$ for $k=0,1,
 
 ## Worked examples {#esempi}
 
-::: esempio A hidden parabola
+::: esempio Boundary of a quadratic kernel
 In the laboratory, with the kernel $(xx'+1)^2$, the widest road touches three points: $-1.9$ and $1.7$ outside, $0.8$ inside, with $\alpha=0.0635$, $0.2820$, $0.3455$ and $b=1.658$. Where does the answer change?
 
 **The function.** Expanding the squares and adding with the signs, $f(x)\approx1.658-0.165x-0.823x^2$.
@@ -124,7 +124,7 @@ In the laboratory, with the kernel $(xx'+1)^2$, the widest road touches three po
 **The reading.** The method could draw only straight borders. Down here it has produced two thresholds.
 :::
 
-::: esempio Distances in a space never visited
+::: esempio Distance in the feature space
 How far apart are $\varphi(x)$ and $\varphi(x')$ with the Gaussian kernel? Calculate for $\gamma=1$ and two points at distance $0.5$ and $3$.
 
 **The formula.** $\lVert\varphi(x)-\varphi(x')\rVert^2=K(x,x)-2K(x,x')+K(x',x')=2-2K(x,x')$.
@@ -134,7 +134,7 @@ How far apart are $\varphi(x)$ and $\varphi(x')$ with the Gaussian kernel? Calcu
 **The reading.** All the points lie on a sphere of radius one, and the distant ones end up almost perpendicular.
 :::
 
-::: esempio When it pays
+::: esempio Cost of the kernel and of explicit coordinates
 You have $n$ data with $p$ measurements and want the pairwise products. Writing the columns costs about $n\,p^2/2$ numbers, the kernel table $n^2$. With $p=64$, which is smaller for $n=500$? And for $n=50\,000$?
 
 **Few data.** Columns $500\cdot2048\approx 10^6$; table $250\,000$: the kernel wins.
@@ -191,21 +191,21 @@ It is the same perceptron as in the previous lesson. Instead of the coefficients
 
 ## Common mistakes {#errori}
 
-::: errore Inventing any likeness at all
+::: errore Function not positive semidefinite
 $K(x,x')=-\lVert x-x'\rVert$ seems reasonable, and its table violates the condition. The problem of the road loses its convexity, and the program may return meaningless results.
 :::
 
-::: errore Believing that more dimensions mean more safety
+::: errore Separability in high dimension
 In a large enough space any set of distinct points can be separated, even with the classes assigned at random. Zero errors on the data seen, with a rich kernel, is the norm.
 :::
 
-::: errore Looking for the coefficients of the measurements
+::: errore Weights of the variables with a non-linear kernel
 With a curved kernel the weight of a single measurement no longer exists. To understand what the model looks at we test its answers, shuffling one column at a time.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three likenesses [base]
+::: esercizio Computation of three kernels [base]
 For $x=(1,2)$ and $x'=(3,1)$ calculate the linear kernel, the square one $(x\cdot x'+1)^2$, the bell with $\gamma=0.1$.
 >>> soluzione
 **The first two.** $x\cdot x'=5$; $(5+1)^2=36$.
@@ -213,7 +213,7 @@ For $x=(1,2)$ and $x'=(3,1)$ calculate the linear kernel, the square one $(x\cdo
 **The bell.** The squared distance is $4+1=5$: $e^{-0.5}\approx 0.607$.
 :::
 
-::: esercizio Finding the coordinates [base]
+::: esercizio Coordinates of a quadratic kernel [base]
 For $K(x,x')=(x\cdot x')^2$ with two measurements find $\varphi$, and check it with $x=(1,2)$, $x'=(3,1)$.
 >>> soluzione
 **The coordinates.** $\varphi(x)=(x_1^2,\sqrt2x_1x_2,x_2^2)$.
@@ -221,7 +221,7 @@ For $K(x,x')=(x\cdot x')^2$ with two measurements find $\varphi$, and check it w
 **The check.** $(1,2\sqrt2,4)\cdot(9,3\sqrt2,1)=9+12+4=25=5^2$.
 :::
 
-::: esercizio Lawful or unlawful [medio]
+::: esercizio Validity of a kernel function [medio]
 On two points a likeness gives the table $\begin{pmatrix}1&2\\2&1\end{pmatrix}$. Can it come from a kernel? And $K(x,x')=xx'-1$ for real numbers? And $K(x,x')=\min(x,x')$ for positive numbers, on the points $1$ and $3$?
 >>> soluzione
 **The table.** With $c=(1,-1)$: $1-4+1=-2<0$. No: two points cannot resemble each other more than they resemble themselves.
@@ -231,7 +231,7 @@ On two points a likeness gives the table $\begin{pmatrix}1&2\\2&1\end{pmatrix}$.
 **The minimum.** $\begin{pmatrix}1&1\\1&3\end{pmatrix}$: $c_1^2+2c_1c_2+3c_2^2=(c_1+c_2)^2+2c_2^2\ge0$. Yes, and it is true for every choice of points: it measures the common part of the segments $[0,x]$ and $[0,x']$.
 :::
 
-::: esercizio The centre of a group [medio]
+::: esercizio Distance from the centre of a group [medio]
 You have $m$ points of a group and a kernel. Find the squared distance between $\varphi(x)$ and the mean of the $\varphi(x_i)$, using only $K$. How do we get a classifier from it?
 >>> soluzione
 **The distance.** $K(x,x)-\tfrac2m\sum_iK(x,x_i)+\tfrac1{m^2}\sum_{i,j}K(x_i,x_j)$.
@@ -239,7 +239,7 @@ You have $m$ points of a group and a kernel. Find the squared distance between $
 **The classifier.** We calculate it for every class and choose the nearest centre. The last term is a constant of each group.
 :::
 
-::: esercizio Building new kernels [avanzato]
+::: esercizio Sum and product of kernels [avanzato]
 Show that if $K_1$ and $K_2$ are kernels so are $K_1+K_2$ and $K_1K_2$. Deduce that for finite sets $K(A,B)=2^{|A\cap B|}$ is a kernel.
 >>> soluzione
 **The sum.** We put the coordinates side by side: $\varphi=(\varphi_1,\varphi_2)$.
@@ -251,21 +251,21 @@ Show that if $K_1$ and $K_2$ are kernels so are $K_1+K_2$ and $K_1K_2$. Deduce t
 
 ## Did you get it? {#domande}
 
-::: domanda Where the trick lives
+::: domanda Condition for applying a kernel
 What allows us to use a kernel in a method?
 ( ) That the data have few measurements. | On the contrary, kernels are useful above all when there are many measurements.
 ( ) That there are two classes. | It holds for regression, clusters, principal components too.
 (x) That the data appear only through dot products. | Then every product is replaced with $K$, and the rest stays the same.
 :::
 
-::: domanda A very narrow bell
+::: domanda Very narrow Gaussian kernel
 With an enormous $\gamma$, what does the table of likenesses look like?
 ( ) Random numbers. | Every number is fixed by the distance between the two points.
 (x) One on the diagonal, almost zero elsewhere. | Every point resembles only itself: the model learns by heart.
 ( ) All ones. | It is the opposite case, $\gamma$ near zero.
 :::
 
-::: domanda How much to remember
+::: domanda Data kept after training
 After training, what must be kept to classify new cases with a Gaussian kernel?
 ( ) All the data. | Those with $\alpha_i=0$ do not enter the sum.
 (x) The support vectors, their $\alpha_iy_i$ and $b$. | Every prediction is a sum of likenesses with them.

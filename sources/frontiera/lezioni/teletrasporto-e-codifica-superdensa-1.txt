@@ -1,0 +1,325 @@
+unit: teletrasporto-e-codifica-superdensa-1
+titolo: Codifica superdensa ¦ Superdense coding
+sottotitolo: Due bit trasportati da un qubit solo, grazie a una coppia intrecciata condivisa in anticipo ¦ Two bits carried by a single qubit, thanks to an entangled pair shared in advance
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Capacità di un qubit ¦ Capacity of a qubit
+Ada deve comunicare a Bruno uno fra quattro messaggi, cioè due bit, e può spedirgli un qubit solo. Uno stato di un qubit contiene due angoli, numeri con infinite cifre. Una [misura](unit:misura-e-regola-di-born-1), però, restituisce una cifra sola. Quanti bit arrivano davvero?
+@ Ada must tell Bruno one of four messages, that is two bits, and can send him a single qubit. A state of one qubit contains two angles, numbers with infinitely many digits. A [measurement](unit:misura-e-regola-di-born-1), though, returns a single digit. How many bits really arrive?
+:::
+Se Ada e Bruno partono da zero, la risposta è: uno. Se invece possiedono già le due metà di una [coppia intrecciata](unit:sistemi-composti-ed-entanglement-1), la risposta diventa due. La coppia da sola è muta, il qubit da solo porta un bit, e insieme ne portano il doppio. Charles Bennett e Stephen Wiesner lo scoprirono nel $1992$.
+@ If Ada and Bruno start from nothing, the answer is: one. If instead they already hold the two halves of an [entangled pair](unit:sistemi-composti-ed-entanglement-1), the answer becomes two. The pair alone is mute, the qubit alone carries one bit, and together they carry twice as much. Charles Bennett and Stephen Wiesner discovered it in $1992$.
+
+# idea
+::: idea Un foglio macchiato e strappato ¦ A stained and torn sheet
+Un foglio coperto di macchie casuali viene strappato in due. Ada tiene una metà, Bruno l'altra. Più tardi Ada consegna la sua metà in uno fra quattro modi: dritta, capovolta, rovesciata come una pagina, oppure capovolta e rovesciata insieme. Chi intercetta quel pezzo vede macchie senza senso, e le vedrebbe identiche in ogni caso. Bruno lo accosta al proprio, prova quale verso fa combaciare lo strappo, e conosce il messaggio.
+@ A sheet covered with random stains is torn in two. Ada keeps one half, Bruno the other. Later Ada hands over her half in one of four ways: upright, upside down, turned over like a page, or both upside down and turned over. Whoever intercepts that piece sees meaningless stains, and would see the same in every case. Bruno sets it against his own, tries which way makes the tear match, and knows the message.
+:::
+Il messaggio abita nella **relazione** fra i due pezzi. I quattro gesti formano perfino lo stesso [gruppo](unit:gruppi-anelli-e-campi-finiti-1) delle quattro porte che Ada userà: ognuno, ripetuto, si annulla, e due di essi composti danno il terzo.
+@ The message lives in the **relation** between the two pieces. The four gestures even form the same [group](unit:gruppi-anelli-e-campi-finiti-1) as the four gates Ada will use: each of them, repeated, cancels out, and two of them composed give the third.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Sul foglio Ada potrebbe scrivere un romanzo. Un qubit letto da solo dà una cifra, e nessun accorgimento ne ricava di più.
+@ On the sheet Ada could write a novel. A qubit read alone gives one digit, and no device extracts more.
+- Le macchie esistono prima che qualcuno le guardi. Le due metà di una coppia di Bell, prese una per una, [sono prive di uno stato proprio](unit:sistemi-composti-ed-entanglement-1).
+@ The stains exist before anyone looks at them. The two halves of a Bell pair, taken one by one, [have no state of their own](unit:sistemi-composti-ed-entanglement-1).
+
+# esperimento
+Nel laboratorio il qubit $1$ è di Ada, lo $0$ di Bruno. Le prime due porte creano la coppia. Seguono quelle di Ada, che dipendono dal messaggio, e infine le due di Bruno, sempre le stesse. Le barre dicono che cosa si leggerebbe fermandosi a quel punto.
+@ In the laboratory qubit $1$ belongs to Ada, qubit $0$ to Bruno. The first two gates create the pair. Then come Ada's, which depend on the message, and finally Bruno's two, always the same. The bars tell what would be read by stopping at that point.
+::: previsione Intercettazione del qubit in viaggio ¦ Interception of the travelling qubit
+Ada ha codificato il messaggio $10$ e spedisce il suo qubit. Un ladro lo cattura a metà strada e lo misura, senza possedere la metà di Bruno. Che cosa legge?
+@ Ada has encoded the message $10$ and sends her qubit. A thief captures it halfway and measures it, without holding Bruno's half. What does he read?
+( ) La prima cifra del messaggio, cioè $1$.
+@ The first digit of the message, that is $1$.
+(x) $0$ o $1$ con la stessa probabilità, qualunque fosse il messaggio.
+@ $0$ or $1$ with the same probability, whatever the message was.
+( ) $1$ tre volte su quattro.
+@ $1$ three times out of four.
+( ) Le due cifre, se sceglie la base giusta.
+@ Both digits, if he chooses the right basis.
+>>> esito
+Una moneta. Il qubit che viaggia è descritto dalla [matrice densità](unit:matrici-densita-e-canali-2) $\tfrac12I$ per tutti e quattro i messaggi: nessuna misura su di esso può distinguerli. Il ladro rovina la comunicazione e non impara nulla.
+@ A coin. The travelling qubit is described by the [density matrix](unit:matrici-densita-e-canali-2) $\tfrac12I$ for all four messages: no measurement on it can tell them apart. The thief ruins the communication and learns nothing.
+:::
+::: laboratorio trasporto
+{"vista":"superdensa","fedelta":1,"scelte":[{"nome":"10","messaggio":"10"},{"nome":"00","messaggio":"00"},{"nome":"01","messaggio":"01"},{"nome":"11","messaggio":"11"}]}
+---
+Scorri i tempi per il messaggio $10$, poi per $01$: in quale momento compare la differenza fra le barre? Alla fine abbassa la fedeltà della coppia. A quale valore un qubit spedito porta di nuovo un bit solo?
+@ Go through the times for the message $10$, then for $01$: at which moment does the difference between the bars appear? At the end lower the fidelity of the pair. At which value does a sent qubit carry a single bit again?
+:::
+Dopo la porta $Z$ di Ada le barre restano identiche a prima: il messaggio è un segno, invisibile finché Bruno non unisce i due qubit. Il pareggio cade vicino a $F=0{,}81$.
+@ After Ada's $Z$ gate the bars stay identical to before: the message is a sign, invisible until Bruno joins the two qubits. The break-even falls near $F=0.81$.
+
+# formalismo
+La coppia di partenza è $\ket{\Phi^+}=\tfrac{\ket{00}+\ket{11}}{\sqrt2}$, con la cifra di Ada a sinistra. Ada agisce soltanto sul qubit $1$.
+@ The starting pair is $\ket{\Phi^+}=\tfrac{\ket{00}+\ket{11}}{\sqrt2}$, with Ada's digit on the left. Ada acts only on qubit $1$.
+::: definizione Codifica superdensa ¦ Superdense coding
+Per inviare le cifre $a$ e $b$ Ada applica al suo qubit prima $X^b$ e poi $Z^a$, dove l'esponente $0$ significa «lascia stare». Lo stato della coppia diventa uno dei quattro [stati di Bell](unit:sistemi-composti-ed-entanglement-1):
+@ To send the digits $a$ and $b$ Ada applies to her qubit first $X^b$ and then $Z^a$, where the exponent $0$ means "leave it alone". The state of the pair becomes one of the four [Bell states](unit:sistemi-composti-ed-entanglement-1):
+= | $ab$ | ⟦Porte di Ada¦Ada's gates⟧ | ⟦Stato della coppia¦State of the pair⟧ |
+= |---|---|---|
+= | $00$ | ⟦nessuna¦none⟧ | $\tfrac1{\sqrt2}(\ket{00}+\ket{11})=\ket{\Phi^+}$ |
+= | $01$ | $X$ | $\tfrac1{\sqrt2}(\ket{10}+\ket{01})=\ket{\Psi^+}$ |
+= | $10$ | $Z$ | $\tfrac1{\sqrt2}(\ket{00}-\ket{11})=\ket{\Phi^-}$ |
+= | $11$ | $X$, $Z$ | $\tfrac1{\sqrt2}(\ket{01}-\ket{10})=\ket{\Psi^-}$ |
+:::
+Questi quattro stati sono ortogonali a due a due, quindi una misura li distingue con certezza. Basta avere entrambi i qubit.
+@ These four states are pairwise orthogonal, so a measurement distinguishes them with certainty. It is enough to have both qubits.
+::: lettura Schema della comunicazione ¦ Scheme of the communication
+{{fig:unqubitinviaggio}}
+---
+$$H_1\,C_{10}\;\parte{p}{Z_1^{a}X_1^{b}}\;\parte{c}{\tfrac{\ket{00}+\ket{11}}{\sqrt2}}=\parte{m}{\ket{ab}}$$
+[c] ⟦la coppia¦the pair⟧ : distribuita in anticipo, quando il messaggio ancora non esisteva
+@ distributed in advance, when the message did not yet exist
+[p] $Z_1^aX_1^b$ : la scelta di Ada, che viaggia su un qubit
+@ Ada's choice, which travels on one qubit
+[m] $\ket{ab}$ : ciò che Bruno legge dopo una CNOT e una $H$
+@ what Bruno reads after a CNOT and an $H$
+:::
+::: metodo Protocollo di codifica superdensa ¦ Superdense coding protocol
+1. Una sorgente prepara $\ket{\Phi^+}$ e spedisce il qubit $1$ ad Ada, lo $0$ a Bruno. I due li conservano.
+@ 1. A source prepares $\ket{\Phi^+}$ and sends qubit $1$ to Ada, qubit $0$ to Bruno. They store them.
+2. Ada sceglie le cifre $ab$, applica $X$ se $b=1$, poi $Z$ se $a=1$, e spedisce il suo qubit a Bruno.
+@ 2. Ada chooses the digits $ab$, applies $X$ if $b=1$, then $Z$ if $a=1$, and sends her qubit to Bruno.
+3. Bruno applica $C_{10}$, poi $H_1$, e misura: il qubit $1$ dà $a$, il qubit $0$ dà $b$.
+@ 3. Bruno applies $C_{10}$, then $H_1$, and measures: qubit $1$ gives $a$, qubit $0$ gives $b$.
+:::
+Le porte di Bruno sono quelle che creano la coppia, eseguite al contrario. Insieme alla lettura formano la **misura di Bell**, lo strumento che chiede a due qubit quale legame li unisce, senza domandare quanto valga ciascuno.
+@ Bruno's gates are those that create the pair, run in reverse. Together with the reading they form the **Bell measurement**, the instrument that asks two qubits which bond unites them, without asking what each one is worth.
+::: legge Capacità di un qubit, con e senza coppia ¦ Capacity of a qubit, with and without a pair
+Un qubit spedito senza risorse condivise trasporta al più **un** bit. Con una coppia di Bell condivisa in anticipo ne trasporta **due**, e di più è impossibile.
+@ A qubit sent without shared resources carries at most **one** bit. With a Bell pair shared in advance it carries **two**, and more is impossible.
+:::
+La prima frase è un caso del **limite di Holevo**, dimostrato nel $1973$: $n$ qubit, comunque preparati e comunque misurati, consegnano al più $n$ bit. Le infinite cifre degli angoli servono a preparare lo stato, e restano chiuse dentro.
+@ The first sentence is a case of the **Holevo bound**, proved in $1973$: $n$ qubits, however prepared and however measured, deliver at most $n$ bits. The infinite digits of the angles serve to prepare the state, and stay locked inside.
+**Coppie imperfette.** Una coppia reale ha attraversato fibre e memorie. Dopo di esse è una miscela dei quattro stati di Bell, con pesi $F,p_1,p_2,p_3$. Il primo è la **fedeltà**, la probabilità di trovarla ancora in $\ket{\Phi^+}$. Ogni stato sbagliato fa leggere a Bruno un messaggio diverso da quello spedito.
+@ **Imperfect pairs.** A real pair has crossed fibres and memories. After them it is a mixture of the four Bell states, with weights $F,p_1,p_2,p_3$. The first is the **fidelity**, the probability of still finding it in $\ket{\Phi^+}$. Every wrong state makes Bruno read a message different from the one sent.
+::: legge Bit trasmessi con una coppia imperfetta ¦ Bits transmitted with an imperfect pair
+Se la coppia è una miscela dei quattro stati di Bell con pesi $p_i$, ogni qubit spedito consegna
+@ If the pair is a mixture of the four Bell states with weights $p_i$, every sent qubit delivers
+= $$I=2-\sum_ip_i\log_2\tfrac1{p_i}\ \text{bit}.$$
+:::
+Il termine tolto è l'[entropia](unit:entropia-e-informazione-2) dei pesi: quanto si ignora della coppia, tanto manca al messaggio. Con il difetto ripartito in parti uguali fra i tre stati sbagliati, $I$ scende sotto un bit quando $F$ scende sotto $0{,}811$. Da quel punto in giù conviene spedire un qubit qualunque e dimenticare la coppia.
+@ The subtracted term is the [entropy](unit:entropia-e-informazione-2) of the weights: what is unknown about the pair is missing from the message. With the defect shared equally among the three wrong states, $I$ falls below one bit when $F$ falls below $0.811$. From that point down it is better to send any qubit and forget the pair.
+::: approfondimento Wiesner e la codifica coniugata ¦ Wiesner and conjugate coding
+Wiesner aveva pensato alle prime comunicazioni quantistiche già verso il $1970$, in un manoscritto intitolato «Conjugate coding» che una rivista respinse. Uscì soltanto nel $1983$. Conteneva banconote impossibili da falsificare, perché portano qubit che nessuno sa copiare, e un modo di spedire due messaggi di cui il destinatario può leggerne uno solo. Da quelle pagine Bennett e Gilles Brassard trassero nel $1984$ la [distribuzione di chiavi](unit:distribuzione-di-chiavi-bb84-1). La prima codifica superdensa in laboratorio, con fotoni, è del $1996$, a Innsbruck.
+@ Wiesner had thought of the first quantum communications as early as about $1970$, in a manuscript titled "Conjugate coding" that a journal rejected. It came out only in $1983$. It contained banknotes impossible to forge, because they carry qubits that nobody can copy, and a way of sending two messages of which the recipient can read only one. From those pages Bennett and Gilles Brassard drew in $1984$ the [key distribution](unit:distribuzione-di-chiavi-bb84-1). The first superdense coding in a laboratory, with photons, dates from $1996$, in Innsbruck.
+:::
+
+# dimostrazione
+**I quattro stati sono ortogonali.** $\ket{\Phi^\pm}$ contiene soltanto $\ket{00}$ e $\ket{11}$, $\ket{\Psi^\pm}$ soltanto $\ket{01}$ e $\ket{10}$: fra le due famiglie il prodotto scalare è zero. Dentro ogni famiglia i due termini valgono $\tfrac12$ e $-\tfrac12$, e si annullano. $\square$
+@ **The four states are orthogonal.** $\ket{\Phi^\pm}$ contains only $\ket{00}$ and $\ket{11}$, $\ket{\Psi^\pm}$ only $\ket{01}$ and $\ket{10}$: between the two families the inner product is zero. Inside each family the two terms are $\tfrac12$ and $-\tfrac12$, and cancel. $\square$
+**La lettura di Bruno.** Prendiamo $ab$ qualunque. Dopo Ada la coppia è $\tfrac1{\sqrt2}\bigl(\ket{0}\ket{b}+(-1)^a\ket1\ket{\bar b}\bigr)$, a meno di un segno comune, con $\bar b=1-b$. La CNOT rovescia il qubit $0$ dove il qubit $1$ vale $1$: resta $\tfrac1{\sqrt2}\bigl(\ket0+(-1)^a\ket1\bigr)\ket b$, un prodotto. La porta $H$ manda la parentesi in $\ket a$. $\square$
+@ **Bruno's reading.** Take any $ab$. After Ada the pair is $\tfrac1{\sqrt2}\bigl(\ket{0}\ket{b}+(-1)^a\ket1\ket{\bar b}\bigr)$, up to a common sign, with $\bar b=1-b$. The CNOT flips qubit $0$ where qubit $1$ is $1$: what remains is $\tfrac1{\sqrt2}\bigl(\ket0+(-1)^a\ket1\bigr)\ket b$, a product. The gate $H$ sends the bracket to $\ket a$. $\square$
+**Perché un qubit solo porta un bit.** Supponiamo che Ada scelga uno fra $N$ messaggi, tutti ugualmente probabili, e prepari per ciascuno uno stato $\ket{\psi_m}$ in uno spazio di dimensione $d$. Bruno misura, e a ogni messaggio corrisponde un gruppo di risposte con operatore $E_m$; gli $E_m$ hanno autovalori fra $0$ e $1$ e la loro somma è $I$. La probabilità media di indovinare è
+@ **Why a single qubit carries one bit.** Suppose Ada chooses one of $N$ messages, all equally probable, and prepares for each a state $\ket{\psi_m}$ in a space of dimension $d$. Bruno measures, and to every message corresponds a group of answers with operator $E_m$; the $E_m$ have eigenvalues between $0$ and $1$ and their sum is $I$. The average probability of guessing right is
+= $$\frac1N\sum_m\bra{\psi_m}E_m\ket{\psi_m}\le\frac1N\sum_m\text{tr}\,E_m=\frac{\text{tr}\,I}N=\frac dN.$$
+Con un qubit $d=2$: su quattro messaggi si indovina al più metà delle volte, quanto chi riceve un bit e tira a sorte l'altro. Con la coppia Bruno misura due qubit, $d=4$, e su quattro messaggi la probabilità può arrivare a $1$. $\square$
+@ With one qubit $d=2$: out of four messages one guesses right at most half of the time, as much as someone who receives one bit and draws the other by lot. With the pair Bruno measures two qubits, $d=4$, and out of four messages the probability can reach $1$. $\square$
+
+# esempi
+::: esempio Codifica del messaggio 11 ¦ Encoding of the message 11
+Segui lo stato dalla coppia alla lettura per il messaggio $11$.
+@ Follow the state from the pair to the reading for the message $11$.
+**Ada.** $X_1$ rovescia la cifra di sinistra: $\tfrac1{\sqrt2}(\ket{10}+\ket{01})$. Poi $Z_1$ cambia segno dove quella cifra è $1$: $\tfrac1{\sqrt2}(-\ket{10}+\ket{01})$.
+@ **Ada.** $X_1$ flips the left digit: $\tfrac1{\sqrt2}(\ket{10}+\ket{01})$. Then $Z_1$ changes the sign where that digit is $1$: $\tfrac1{\sqrt2}(-\ket{10}+\ket{01})$.
+**Bruno.** La CNOT porta $\ket{10}$ in $\ket{11}$: $\tfrac1{\sqrt2}(\ket{01}-\ket{11})=\tfrac{\ket0-\ket1}{\sqrt2}\ket1$. La porta $H$ sul qubit $1$ dà $\ket1\ket1$.
+@ **Bruno.** The CNOT takes $\ket{10}$ to $\ket{11}$: $\tfrac1{\sqrt2}(\ket{01}-\ket{11})=\tfrac{\ket0-\ket1}{\sqrt2}\ket1$. The gate $H$ on qubit $1$ gives $\ket1\ket1$.
+**La lettura.** $11$, con certezza.
+@ **The reading.** $11$, with certainty.
+:::
+::: esempio Matrice densità del qubit in viaggio ¦ Density matrix of the travelling qubit
+Mostra che il qubit spedito è uguale per i messaggi $00$ e $10$.
+@ Show that the sent qubit is the same for the messages $00$ and $10$.
+**Lo stato ridotto.** La [traccia parziale](unit:matrici-densita-e-canali-2) sul qubit di Bruno di $\tfrac1{\sqrt2}(\ket{00}\pm\ket{11})$ somma i casi in cui Bruno troverebbe $0$ e $1$: $\tfrac12\ket0\!\bra0+\tfrac12\ket1\!\bra1=\tfrac12I$.
+@ **The reduced state.** The [partial trace](unit:matrici-densita-e-canali-2) over Bruno's qubit of $\tfrac1{\sqrt2}(\ket{00}\pm\ket{11})$ adds the cases in which Bruno would find $0$ and $1$: $\tfrac12\ket0\!\bra0+\tfrac12\ket1\!\bra1=\tfrac12I$.
+**La lettura.** Il segno è scomparso. Lo stesso calcolo vale per $\ket{\Psi^\pm}$: la segretezza verso chi possiede un solo pezzo è una proprietà della coppia, senza nessuna chiave.
+@ **The reading.** The sign has disappeared. The same computation holds for $\ket{\Psi^\pm}$: secrecy towards whoever holds only one piece is a property of the pair, without any key.
+:::
+::: esempio Coppia con fedeltà 0,9 ¦ Pair with fidelity 0.9
+Il difetto è ripartito in parti uguali: pesi $0{,}9$ e tre volte $0{,}0333$. Quanti bit passano?
+@ The defect is shared equally: weights $0.9$ and three times $0.0333$. How many bits get through?
+**L'entropia.** $0{,}9\log_2\tfrac1{0{,}9}=0{,}1368$, e $3\cdot0{,}0333\cdot\log_230=0{,}4907$. In tutto $0{,}6275$.
+@ **The entropy.** $0.9\log_2\tfrac1{0.9}=0.1368$, and $3\cdot0.0333\cdot\log_230=0.4907$. In all $0.6275$.
+**I bit.** $2-0{,}6275=1{,}3725$. Un errore del $10\%$ costa quasi un terzo della capacità, e la codifica conviene ancora.
+@ **The bits.** $2-0.6275=1.3725$. An error of $10\%$ costs almost a third of the capacity, and the coding is still worthwhile.
+:::
+```qiskit Quattro messaggi e tre coppie ¦ Four messages and three pairs
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import DensityMatrix
+
+⟦crea¦create⟧ = QuantumCircuit(2)
+⟦crea¦create⟧.h(1)
+⟦crea¦create⟧.cx(1, 0)
+bell = DensityMatrix(⟦crea¦create⟧).data
+
+def ⟦letture¦readings⟧(⟦coppia¦pair⟧, a, b):
+    qc = QuantumCircuit(2)
+    if b:
+        qc.x(1)
+    if a:
+        qc.z(1)
+    qc.cx(1, 0)                                     # ⟦la misura di Bell di Bruno¦Bruno's Bell measurement⟧
+    qc.h(1)
+    return DensityMatrix(⟦coppia¦pair⟧).evolve(qc).probabilities()
+
+for F in (1.0, 0.9, 0.8):
+    ⟦coppia¦pair⟧ = ((4 * F - 1) * bell + (1 - F) * np.eye(4)) / 3
+    print(f"F = {F}   00    01    10    11")
+    for m in range(4):
+        p = ⟦letture¦readings⟧(⟦coppia¦pair⟧, m >> 1, m & 1)
+        print(f"  {m:02b}   " + "  ".join(f"{x:.2f}" for x in p))
+    print("  ⟦bit per qubit spedito¦bits per sent qubit⟧:", round(2 + sum(x * np.log2(x) for x in p if x > 1e-9), 3))
+>>> uscita
+F = 1.0   00    01    10    11
+  00   1.00  0.00  0.00  0.00
+  01   0.00  1.00  0.00  0.00
+  10   0.00  0.00  1.00  0.00
+  11   0.00  0.00  0.00  1.00
+⟦  bit per qubit spedito: 2.0¦  bits per sent qubit: 2.0⟧
+F = 0.9   00    01    10    11
+  00   0.90  0.03  0.03  0.03
+  01   0.03  0.90  0.03  0.03
+  10   0.03  0.03  0.90  0.03
+  11   0.03  0.03  0.03  0.90
+⟦  bit per qubit spedito: 1.373¦  bits per sent qubit: 1.373⟧
+F = 0.8   00    01    10    11
+  00   0.80  0.07  0.07  0.07
+  01   0.07  0.80  0.07  0.07
+  10   0.07  0.07  0.80  0.07
+  11   0.07  0.07  0.07  0.80
+⟦  bit per qubit spedito: 0.961¦  bits per sent qubit: 0.961⟧
+```
+La tabella con $F=1$ ha un uno in ogni riga: quattro messaggi, quattro letture diverse. Con $F=0{,}8$ si è già sotto un bit.
+@ The table with $F=1$ has a one in every row: four messages, four different readings. With $F=0.8$ we are already below one bit.
+
+# errori
+::: errore Costo nascosto della coppia ¦ Hidden cost of the pair
+Anche la metà di Bruno ha viaggiato: in tutto si sono mossi due qubit per due bit, e il limite di Holevo è rispettato. Il guadagno è nel **momento**: il primo viaggio è avvenuto quando il messaggio ancora non esisteva, magari di notte, su una linea scarica.
+@ Bruno's half has travelled too: in all two qubits have moved for two bits, and the Holevo bound is respected. The gain is in the **moment**: the first journey took place when the message did not yet exist, perhaps at night, on an idle line.
+:::
+::: errore Trasmissione istantanea ¦ Instantaneous transmission
+Dopo che Ada ha applicato la sua porta, lo stato della coppia è cambiato, e Bruno ne ha metà. Prima dell'arrivo dell'altro qubit la sua metà è $\tfrac12I$ per ogni messaggio. L'informazione viaggia alla velocità del qubit spedito.
+@ After Ada has applied her gate, the state of the pair has changed, and Bruno holds half of it. Before the other qubit arrives his half is $\tfrac12I$ for every message. The information travels at the speed of the sent qubit.
+:::
+::: errore Misure separate sui due qubit ¦ Separate measurements on the two qubits
+Se Bruno misura i due qubit uno alla volta nella base $0,1$, legge cifre uguali per $00$ e per $10$: distingue $\Phi$ da $\Psi$ e perde il segno. Serve la CNOT, cioè una porta che li tocchi insieme.
+@ If Bruno measures the two qubits one at a time in the $0,1$ basis, he reads equal digits for $00$ and for $10$: he tells $\Phi$ from $\Psi$ and loses the sign. The CNOT is needed, that is a gate that touches them together.
+:::
+
+# esercizi
+::: esercizio Porte per un messaggio ¦ Gates for a message [base]
+La coppia è $\ket{\Phi^+}$. Quali porte applica Ada per inviare $01$, e in quale stato si trova allora la coppia? Che cosa legge Bruno dopo la sola CNOT, prima della $H$?
+@ The pair is $\ket{\Phi^+}$. Which gates does Ada apply to send $01$, and in which state is the pair then? What does Bruno read after the CNOT alone, before the $H$?
+>>> soluzione
+**Ada.** Soltanto $X$: la coppia è $\tfrac1{\sqrt2}(\ket{10}+\ket{01})$.
+@ **Ada.** Only $X$: the pair is $\tfrac1{\sqrt2}(\ket{10}+\ket{01})$.
+---
+**Dopo la CNOT.** $\tfrac1{\sqrt2}(\ket{11}+\ket{01})$: il qubit $0$ vale già $1$, la seconda cifra. Il qubit $1$ è in $\ket+$, e leggerlo subito darebbe una moneta.
+@ **After the CNOT.** $\tfrac1{\sqrt2}(\ket{11}+\ket{01})$: qubit $0$ is already $1$, the second digit. Qubit $1$ is in $\ket+$, and reading it at once would give a coin.
+:::
+::: esercizio Coppia di partenza diversa ¦ Different starting pair [base]
+La sorgente distribuisce per errore $\ket{\Psi^-}$. Ada e Bruno seguono il protocollo senza saperlo, e Ada invia $10$. Che cosa legge Bruno? Come si rimedia senza rifare la coppia?
+@ The source distributes $\ket{\Psi^-}$ by mistake. Ada and Bruno follow the protocol unaware, and Ada sends $10$. What does Bruno read? How can it be fixed without remaking the pair?
+>>> soluzione
+**La lettura.** $\ket{\Psi^-}$ è la coppia giusta con una $X$ e una $Z$ già applicate. Le cifre si sommano modulo $2$: $10\oplus11=01$.
+@ **The reading.** $\ket{\Psi^-}$ is the right pair with an $X$ and a $Z$ already applied. The digits add modulo $2$: $10\oplus11=01$.
+---
+**Il rimedio.** Bruno somma $11$ a ogni lettura, sulla carta. Una coppia di Bell nota vale quanto un'altra: il danno viene dall'ignorare quale sia.
+@ **The fix.** Bruno adds $11$ to every reading, on paper. One known Bell pair is worth as much as another: the harm comes from not knowing which it is.
+:::
+::: esercizio Linea che sbaglia soltanto i segni ¦ Line that errs only on signs [medio]
+La coppia è $\ket{\Phi^+}$ con probabilità $0{,}8$ e $\ket{\Phi^-}$ con probabilità $0{,}2$. Quanti bit passano? Confronta con il difetto ripartito fra tre stati, a parità di fedeltà.
+@ The pair is $\ket{\Phi^+}$ with probability $0.8$ and $\ket{\Phi^-}$ with probability $0.2$. How many bits get through? Compare with the defect shared among three states, at equal fidelity.
+>>> soluzione
+**Un solo difetto.** L'entropia è $0{,}8\log_21{,}25+0{,}2\log_25=0{,}2575+0{,}4644=0{,}7219$, e passano $1{,}278$ bit. La seconda cifra arriva sempre giusta, la prima sbaglia una volta su cinque.
+@ **A single defect.** The entropy is $0.8\log_21.25+0.2\log_25=0.2575+0.4644=0.7219$, and $1.278$ bits get through. The second digit always arrives right, the first errs once in five.
+---
+**Tre difetti.** I pesi $0{,}0667$ danno $0{,}2575+0{,}2\log_215=1{,}0389$: passano $0{,}961$ bit.
+@ **Three defects.** The weights $0.0667$ give $0.2575+0.2\log_215=1.0389$: $0.961$ bits get through.
+---
+**La lettura.** La stessa fedeltà descrive due linee molto diverse. Conta anche la forma dell'errore.
+@ **The reading.** The same fidelity describes two very different lines. The shape of the error matters too.
+:::
+::: esercizio Tre livelli al posto di due ¦ Three levels instead of two [medio]
+Ada e Bruno usano sistemi a tre stati, e una coppia $\tfrac1{\sqrt3}(\ket{00}+\ket{11}+\ket{22})$. Quanti messaggi distinguibili può creare Ada agendo soltanto sul suo? Quanti bit sono?
+@ Ada and Bruno use three-state systems, and a pair $\tfrac1{\sqrt3}(\ket{00}+\ket{11}+\ket{22})$. How many distinguishable messages can Ada create by acting only on hers? How many bits is that?
+>>> soluzione
+**Il massimo.** Lo spazio della coppia ha $3\cdot3=9$ dimensioni: al più nove stati ortogonali.
+@ **The maximum.** The space of the pair has $3\cdot3=9$ dimensions: at most nine orthogonal states.
+---
+**Come si ottengono.** Ada sposta la sua cifra di $0$, $1$ o $2$ posti e la moltiplica per una fase $1$, $\omega$ o $\omega^2$, con $\omega=e^{2\pi i/3}$: nove combinazioni, tutte ortogonali.
+@ **How they are obtained.** Ada shifts her digit by $0$, $1$ or $2$ places and multiplies it by a phase $1$, $\omega$ or $\omega^2$, with $\omega=e^{2\pi i/3}$: nine combinations, all orthogonal.
+---
+**I bit.** $\log_29\approx3{,}17$, il doppio dei $\log_23\approx1{,}58$ di un sistema solo.
+@ **The bits.** $\log_29\approx3.17$, twice the $\log_23\approx1.58$ of a single system.
+:::
+::: esercizio Probabilità senza coppia ¦ Probability without a pair [avanzato]
+Ada spedisce uno fra quattro messaggi con un qubit solo, senza coppia, usando i quattro stati $\ket0$, $\ket1$, $\ket+$, $\ket-$. Bruno misura nella base a metà strada, ruotata di $22{,}5°$. Calcola la probabilità di indovinare il messaggio e confrontala con il limite $\tfrac dN$.
+@ Ada sends one of four messages with a single qubit, without a pair, using the four states $\ket0$, $\ket1$, $\ket+$, $\ket-$. Bruno measures in the halfway basis, rotated by $22.5°$. Compute the probability of guessing the message and compare it with the bound $\tfrac dN$.
+>>> soluzione
+**La misura.** La base a $22{,}5°$ sta alla stessa distanza da $\ket0$ e da $\ket+$: ciascuno dà la prima risposta con probabilità $\cos^222{,}5°=0{,}8536$. Lo stesso vale per $\ket1$ e $\ket-$ con la seconda.
+@ **The measurement.** The basis at $22.5°$ is at the same distance from $\ket0$ and from $\ket+$: each gives the first answer with probability $\cos^222.5°=0.8536$. The same holds for $\ket1$ and $\ket-$ with the second.
+---
+**La scelta.** La risposta indica una coppia di messaggi, e dentro la coppia si tira a sorte: $0{,}8536\cdot\tfrac12=0{,}4268$.
+@ **The choice.** The answer points to a pair of messages, and within the pair one draws by lot: $0.8536\cdot\tfrac12=0.4268$.
+---
+**Il limite.** $\tfrac24=0{,}5$: si raggiunge più semplicemente, spedendo $\ket0$ per i primi due messaggi e $\ket1$ per gli altri. Gli stati obliqui, qui, fanno soltanto danno. $\square$
+@ **The bound.** $\tfrac24=0.5$: it is reached more simply, by sending $\ket0$ for the first two messages and $\ket1$ for the others. The oblique states, here, only do harm. $\square$
+:::
+
+# domande
+::: domanda Ruolo del qubit intercettato ¦ Role of the intercepted qubit
+Un ladro possiede il qubit di Ada, appena spedito, e una macchina quantistica perfetta. Perché non può leggere il messaggio?
+@ A thief holds Ada's qubit, just sent, and a perfect quantum machine. Why can he not read the message?
+( ) Il qubit contiene entrambe le cifre, e la misura ne distrugge una. | Da solo il qubit non ne contiene nessuna.
+@ The qubit contains both digits, and the measurement destroys one. | Alone the qubit contains neither.
+(x) Lo stato ridotto di quel qubit è lo stesso per tutti e quattro i messaggi. | È $\tfrac12I$: nessuna misura distingue stati uguali.
+@ The reduced state of that qubit is the same for all four messages. | It is $\tfrac12I$: no measurement distinguishes equal states.
+( ) Le porte di Ada hanno cifrato il qubit con una chiave segreta. | Le porte sono pubbliche, e nessuna chiave è in gioco.
+@ Ada's gates have encrypted the qubit with a secret key. | The gates are public, and no key is involved.
+:::
+::: domanda Porte di Bruno ¦ Bruno's gates
+Perché Bruno applica una CNOT e una $H$ prima di misurare?
+@ Why does Bruno apply a CNOT and an $H$ before measuring?
+( ) Per creare una seconda coppia. | Le due porte disfano la prima.
+@ To create a second pair. | The two gates undo the first one.
+(x) Per trasformare i quattro stati di Bell nei quattro stati $\ket{00},\ket{01},\ket{10},\ket{11}$. | Una misura qubit per qubit distingue questi e confonde quelli.
+@ To turn the four Bell states into the four states $\ket{00},\ket{01},\ket{10},\ket{11}$. | A qubit-by-qubit measurement distinguishes the latter and confuses the former.
+( ) Per correggere gli errori della linea. | Il circuito è lo stesso anche con una linea perfetta.
+@ To correct the errors of the line. | The circuit is the same even with a perfect line.
+:::
+::: domanda Limite di Holevo ¦ Holevo bound
+Ada spedisce a Bruno tre qubit, senza coppie condivise. Quanti bit può consegnargli al più?
+@ Ada sends Bruno three qubits, without shared pairs. How many bits can she deliver at most?
+(x) Tre. | È il limite di Holevo: un bit per qubit.
+@ Three. | It is the Holevo bound: one bit per qubit.
+( ) Sei. | Servirebbero tre coppie di Bell condivise in anticipo.
+@ Six. | Three Bell pairs shared in advance would be needed.
+( ) Otto, quante sono le ampiezze. | Le ampiezze restano nascoste, e si leggono tre cifre.
+@ Eight, as many as the amplitudes. | The amplitudes stay hidden, and three digits are read.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con una coppia di Bell già condivisa, un qubit spedito consegna due bit.
+@ With a Bell pair already shared, a sent qubit delivers two bits.
+- Ada sceglie fra quattro porte sul suo qubit e porta la coppia in uno dei quattro stati di Bell.
+@ Ada chooses among four gates on her qubit and takes the pair to one of the four Bell states.
+- Bruno li distingue con la misura di Bell: CNOT, $H$, lettura.
+@ Bruno distinguishes them with the Bell measurement: CNOT, $H$, reading.
+- Chi possiede un pezzo solo vede $\tfrac12I$, qualunque sia il messaggio.
+@ Whoever holds only one piece sees $\tfrac12I$, whatever the message.
+- Senza coppia il limite è un bit per qubit; con una coppia imperfetta si perde l'entropia dei suoi pesi.
+@ Without a pair the limit is one bit per qubit; with an imperfect pair the entropy of its weights is lost.
+:::
+**Prima di questa lezione**: [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); [Traccia parziale e stati ridotti](unit:matrici-densita-e-canali-2); [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
+@ **Before this lesson**: [States of two qubits](unit:sistemi-composti-ed-entanglement-1); [Partial trace and reduced states](unit:matrici-densita-e-canali-2); [Entropy, divergence, information](unit:entropia-e-informazione-2).
+**Dopo questa lezione**: [Teletrasporto di uno stato](unit:teletrasporto-e-codifica-superdensa-2).
+@ **After this lesson**: [Teleportation of a state](unit:teletrasporto-e-codifica-superdensa-2).
+**Per approfondire**: C. H. Bennett, S. J. Wiesner, «Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states», *Physical Review Letters*, 1992; S. Wiesner, «Conjugate coding», *SIGACT News*, 1983; N. D. Mermin, *Quantum Computer Science*, Cambridge, 2007, capitolo 6.
+@ **Further reading**: C. H. Bennett, S. J. Wiesner, “Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states”, *Physical Review Letters*, 1992; S. Wiesner, “Conjugate coding”, *SIGACT News*, 1983; N. D. Mermin, *Quantum Computer Science*, Cambridge, 2007, chapter 6.

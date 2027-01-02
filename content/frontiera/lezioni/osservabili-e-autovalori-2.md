@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un due che nessuno legge
+::: problema Valori misurabili di una matrice assegnata
 Il manuale di uno strumento contiene solo questa tabella: $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$. Prepari il qubit in $\ket0$, e lo strumento non scrive mai $2$. Scrive $2{,}41$ oppure $-0{,}41$, il primo sei volte su sette. Dopo un migliaio di prove fai la media, e trovi $2$. Che cosa c'è scritto davvero nella tabella?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Il laboratorio contiene la grandezza del problema. Il suo asse sta a $45°$ sulla sfera, e i valori sono $1\pm\sqrt2$.
 
-::: previsione La media su $\ket1$
+::: previsione Media sul secondo stato di base
 Su $\ket0$ la media è $2$. Quanto vale su $\ket1$, cioè con lo stato a $180°$?
 ( ) $-2$
 ( ) $1$
@@ -109,7 +109,7 @@ Per la matrice del problema $m=1$ e $\vers r=(1,0,1)$, lungo $\sqrt2$: valori $1
 
 **Più qubit.** Una grandezza su un registro è una matrice hermitiana più grande. $Z\otimes Z$ moltiplica i segni dei due qubit: vale $+1$ su $\ket{00}$ e $\ket{11}$, $-1$ sulle altre due. È la domanda sulla parità della stazione precedente, scritta con un numero.
 
-::: approfondimento Le matrici prima dei vettori
+::: approfondimento Meccanica delle matrici
 Nell'estate del $1925$ Werner Heisenberg, su un'isola del mare del Nord per sfuggire al polline, cercò una fisica fatta soltanto di quantità osservabili: le frequenze e le intensità della luce emessa dagli atomi. Ne ricavò tabelle di numeri con una regola di moltiplicazione insolita, in cui l'ordine contava. Max Born riconobbe che erano matrici, un argomento che pochi fisici avevano studiato. La descrizione con gli stati arrivò l'anno dopo, con Schrödinger, e si dimostrò equivalente.
 :::
 
@@ -125,7 +125,7 @@ Nell'estate del $1925$ Werner Heisenberg, su un'isola del mare del Nord per sfug
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il manuale, letto per intero
+::: esempio Valori, assi e probabilità di una matrice
 Per $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ e lo stato $\ket0$, ricava valori, probabilità, media e deviazione.
 
 **I valori.** $1\pm\sqrt2$: $2{,}414$ e $-0{,}414$.
@@ -135,7 +135,7 @@ Per $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ e lo stato $\ket0$, ricava valori, 
 **La media.** $0{,}854\cdot2{,}414-0{,}146\cdot0{,}414\approx 2{,}00$, uguale all'elemento in alto a sinistra. **La deviazione.** $\sqrt{2-1}=1$.
 :::
 
-::: esempio Una media che si annulla e una che resta
+::: esempio Correlazioni in uno stato di Bell
 Due qubit sono in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Calcola le medie di $Z\otimes I$, di $I\otimes Z$ e di $Z\otimes Z$.
 
 **Il primo qubit.** $+1$ su $\ket{00}$ e $-1$ su $\ket{11}$, alla pari: media $0$. Lo stesso per il secondo.
@@ -145,7 +145,7 @@ Due qubit sono in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Calcola le medie di $Z\ot
 **La lettura.** Lo stato è un autostato della domanda sulla coppia, mentre le domande sui singoli hanno la massima incertezza. Il prodotto delle medie, $0\cdot0$, è diverso dalla media del prodotto: è la firma di un legame.
 :::
 
-::: esempio Misurare $X$ con uno strumento per $Z$
+::: esempio Cambio di base prima della misura
 Un laboratorio ha solo la porta di misura. Come ottiene la media di $X$ su uno stato $\ket\psi$?
 
 **L'identità.** $HZH=X$, come si verifica moltiplicando. Quindi $\bra\psi X\ket\psi=\bra\psi HZH\ket\psi$, cioè la media di $Z$ sullo stato $H\ket\psi$.
@@ -189,21 +189,21 @@ Le due colonne centrali sono la media calcolata con la matrice e con la sfera. L
 
 ## Gli errori tipici {#errori}
 
-::: errore Applicare la matrice per «fare» la misura
+::: errore Applicazione della matrice scambiata per misura
 $A\ket\psi$ non è lo stato dopo la misura, e spesso ha lunghezza diversa da $1$. La misura proietta su un autovettore a caso, con le sue probabilità. La matrice serve a calcolare medie, valori e assi.
 :::
 
-::: errore Leggere i valori sulla diagonale
+::: errore Elementi diagonali letti come valori
 Sulla diagonale ci sono le **medie** sugli stati di base. Coincidono con i valori possibili solo quando la matrice è diagonale, come $Z$. Per $X$ la diagonale è zero e i valori sono $\pm1$.
 :::
 
-::: errore Sommare gli autovalori
+::: errore Somma degli autovalori di matrici diverse
 I valori di $X+Z$ sono $\pm\sqrt2$, mentre le somme dei valori sarebbero $-2$, $0$ e $2$. Le **medie** si sommano sempre, i valori delle singole letture no: $X$, $Z$ e $X+Z$ sono tre domande diverse.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una matrice diagonale [base]
+::: esercizio Grandezza diagonale [base]
 Per $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ trova valori, asse e media sullo stato $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$.
 >>> soluzione
 **Valori e asse.** $3$ e $-1$, sull'asse $z$. Infatti $m=1$ e $\vers r=(0,0,2)$.
@@ -211,7 +211,7 @@ Per $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ trova valori, asse e media sullo s
 **La media.** $\tfrac34\cdot3-\tfrac14\cdot1=2$.
 :::
 
-::: esercizio Costruire una domanda sì o no [base]
+::: esercizio Proiettore come grandezza a due valori [base]
 Scrivi la matrice della grandezza che vale $1$ su $\ket+$ e $0$ su $\ket-$. Quanto vale la sua media su $\ket0$, e che cosa significa?
 >>> soluzione
 **La matrice.** $1\cdot\ket+\bra++0\cdot\ket-\bra-=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
@@ -219,7 +219,7 @@ Scrivi la matrice della grandezza che vale $1$ su $\ket+$ e $0$ su $\ket-$. Quan
 **La media** su $\ket0$ è l'elemento in alto a sinistra, $\tfrac12$. Per una grandezza che vale $0$ o $1$ la media è la probabilità dell'uno: ogni proiettore è una grandezza.
 :::
 
-::: esercizio Con i numeri complessi [medio]
+::: esercizio Matrice hermitiana con elementi complessi [medio]
 Per $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ trova $m$, $\vers r$, i valori possibili e le medie su $\ket0$, $\ket1$ e $\ket+$.
 >>> soluzione
 **La scomposizione.** $m=2$ e $\vers r=(2,1,-1)$, lungo $\sqrt6\approx2{,}449$.
@@ -229,7 +229,7 @@ Per $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ trova $m$, $\vers r$, i valori 
 **Le medie.** $1$, $3$ e, su $\ket+$, $m+r_x=4$, cioè metà della somma degli elementi.
 :::
 
-::: esercizio L'energia di un legame [medio]
+::: esercizio Energia di una coppia di spin [medio]
 Due spin hanno energia $E=J\,Z\otimes Z$, con $J>0$. Quali valori può dare la misura? Quali stati di base hanno l'energia più bassa? Se si aggiunge un campo, $E=J\,Z\otimes Z+B\,(Z\otimes I+I\otimes Z)$, quanto vale l'energia dei quattro stati di base? Per quale $B>0$ cambia lo stato più basso?
 >>> soluzione
 **Senza campo.** $+J$ e $-J$; i più bassi sono $\ket{01}$ e $\ket{10}$, con spin opposti.
@@ -239,7 +239,7 @@ Due spin hanno energia $E=J\,Z\otimes Z$, con $J>0$. Quali valori può dare la m
 **Il cambio.** $J-2B<-J$ quando $B>J$: il campo vince sul legame e allinea gli spin.
 :::
 
-::: esercizio Medie sempre reali [avanzato]
+::: esercizio Realtà delle medie [avanzato]
 Dimostra che $\bra\psi A\ket\psi$ è reale per ogni $\ket\psi$ se $A$ è hermitiana. Poi calcola $\bra\psi N\ket\psi$ per $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ e $\ket\psi=\tfrac{\ket0+i\ket1}{\sqrt2}$. Perché $N$ non può essere una grandezza?
 >>> soluzione
 **La media è reale.** Il coniugato di $\bra\psi A\ket\psi$ è $\bra\psi A^\dagger\ket\psi$, che per $A^\dagger=A$ è lo stesso numero.
@@ -251,21 +251,21 @@ Dimostra che $\bra\psi A\ket\psi$ è reale per ogni $\ket\psi$ se $A$ è hermiti
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice la diagonale
+::: domanda Significato di un elemento diagonale
 Una matrice hermitiana ha in alto a sinistra il numero $5$. Che cosa significa?
 ( ) Che $5$ è uno dei valori possibili. | I valori possibili sono gli autovalori.
 (x) Che su molte copie di $\ket0$ la media delle letture è $5$. | È $\bra0A\ket0$.
 ( ) Che su $\ket0$ lo strumento legge sempre $5$. | Vale solo se $\ket0$ è un autovettore.
 :::
 
-::: domanda Due matrici, una domanda
+::: domanda Grandezze con gli stessi autovettori
 $Z$ e $3Z+7I$ interrogano il qubit in modo diverso?
 ( ) Sì, la seconda disturba di più. | Lo stato finale è lo stesso.
 (x) No: cambiano solo i numeri scritti, $10$ e $4$ invece di $1$ e $-1$. | Sono le stesse risposte in un'altra unità.
 ( ) Sì, gli assi sono diversi. | Entrambe hanno autovettori $\ket0$ e $\ket1$.
 :::
 
-::: domanda Media senza autovalori
+::: domanda Calcolo diretto della media
 Vuoi soltanto la media di una grandezza su uno stato noto, con una matrice $1000\times1000$. Che cosa conviene calcolare?
 ( ) L'autovalore più grande. | È il valore massimo possibile, la media è un'altra cosa.
 (x) $\bra\psi A\ket\psi$: un prodotto matrice per vettore e un prodotto interno. | Un milione di moltiplicazioni, poco più.

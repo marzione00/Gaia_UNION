@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un sensore che quasi sempre tace
+::: problema Codifica di una sorgente sbilanciata
 Un sensore trasmette ogni secondo una cifra: $0$ se va tutto bene, $1$ se c'è un'anomalia, che capita una volta su dieci. La batteria si consuma a ogni bit trasmesso. Si può raccontare la stessa storia, senza perdere un solo valore, con metà dei bit?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Senza separatori
+::: previsione Riconoscimento di un codice prefisso
 Quattro simboli, quattro codici possibili. Quale si legge senza ambiguità e senza separatori, appena arriva l'ultima cifra di ogni parola?
 ( ) $0,\ 1,\ 00,\ 11$
 ( ) $0,\ 01,\ 011,\ 0111$
@@ -87,7 +87,7 @@ Il codice migliore si costruisce con l'**algoritmo di Huffman**.
 | $4$ simboli | $16$ | $0{,}493$ |
 | limite | infinite | $0{,}469$ |
 
-::: approfondimento Quasi tutto accade in pochi casi
+::: approfondimento Insieme tipico
 Mille letture del sensore hanno $2^{1000}$ sequenze possibili. Quelle che si vedono davvero contengono circa cento anomalie, e ciascuna ha probabilità vicina a $2^{-469}$: la legge dei grandi numeri, applicata alla sorpresa media, garantisce che $\tfrac1n\log_2\tfrac1{P(x_1,\dots,x_n)}$ si avvicina a $H$. Le sequenze «tipiche» sono quindi circa $2^{469}$, una parte minuscola del totale, e insieme raccolgono quasi tutta la probabilità. Numerarle richiede circa $469$ cifre. Questa è la ragione profonda del teorema: comprimere significa numerare soltanto ciò che accade. L'osservazione vale per ogni sorgente e prepara il terreno alla teoria dei canali disturbati.
 :::
 
@@ -101,7 +101,7 @@ Mille letture del sensore hanno $2^{1000}$ sequenze possibili. Quelle che si ved
 
 ## Esempi svolti {#esempi}
 
-::: esempio Huffman a mano
+::: esempio Costruzione di un codice di Huffman
 Cinque simboli A, B, C, D, E con probabilità $0{,}4$, $0{,}2$, $0{,}2$, $0{,}1$, $0{,}1$.
 
 **Prima unione.** D ed E formano un nodo da $0{,}2$. Restano $0{,}4$, $0{,}2$, $0{,}2$, $0{,}2$.
@@ -113,7 +113,7 @@ Cinque simboli A, B, C, D, E con probabilità $0{,}4$, $0{,}2$, $0{,}2$, $0{,}1$
 **Le parità.** Con altre scelte fra nodi uguali l'albero cambia forma, per esempio A con una cifra sola, e la media resta $2{,}2$.
 :::
 
-::: esempio Il sensore a coppie
+::: esempio Codifica a blocchi di due letture
 Codificare le letture due alla volta.
 
 **Le probabilità.** $00$: $0{,}81$; $01$ e $10$: $0{,}09$ ciascuna; $11$: $0{,}01$.
@@ -123,7 +123,7 @@ Codificare le letture due alla volta.
 **La spesa.** $0{,}81+0{,}18+0{,}27+0{,}03=1{,}29$ bit per coppia, $0{,}645$ per lettura. La batteria dura una volta e mezza tanto.
 :::
 
-::: esempio Comprimere tutto è impossibile
+::: esempio Impossibilità della compressione universale
 Un programma promette di accorciare qualunque file, senza perdite. Perché mente?
 
 **Il conto.** I file di $n$ bit sono $2^n$. Quelli più corti sono $1+2+\dots+2^{n-1}=2^n-1$: ne manca uno.
@@ -171,21 +171,21 @@ La funzione usa un piccolo trucco: ogni unione aggiunge una cifra a tutte le par
 
 ## Gli errori tipici {#errori}
 
-::: errore Dare parole corte senza controllare lo spazio
+::: errore Disuguaglianza di Kraft trascurata
 Lunghezze $1$, $2$, $2$, $3$ sembrano convenienti, e $\tfrac12+\tfrac14+\tfrac14+\tfrac18>1$: un codice prefisso così è impossibile. Conviene verificare Kraft prima di cercare le parole.
 :::
 
-::: errore Dimenticare che il lettore deve conoscere il codice
+::: errore Costo della trasmissione del codice
 Chi riceve ha bisogno dell'albero, o di un modo per ricostruirlo. Per un messaggio di venti caratteri la descrizione dell'albero può costare più del risparmio.
 :::
 
-::: errore Confrontare con l'entropia sbagliata
+::: errore Riferimento errato per l'entropia
 L'entropia delle singole lettere dell'inglese è poco più di $4$ bit. I programmi migliori scendono sotto i $2$ bit per lettera, perché sfruttano parole e contesto. Il limite riguarda l'entropia della sorgente intera, legami compresi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere un messaggio [base]
+::: esercizio Decodifica di un messaggio [base]
 Con A $=0$, B $=10$, C $=110$, D $=111$, leggi $0101100111$. Quante cifre servirebbero con un codice a lunghezza fissa?
 >>> soluzione
 **La lettura.** $0\,|\,10\,|\,110\,|\,0\,|\,111$: A, B, C, A, D.
@@ -193,7 +193,7 @@ Con A $=0$, B $=10$, C $=110$, D $=111$, leggi $0101100111$. Quante cifre servir
 **Il confronto.** Dieci cifre in entrambi i casi. Il risparmio compare quando le A sono frequenti; qui sono due su cinque.
 :::
 
-::: esercizio Lunghezze possibili [base]
+::: esercizio Lunghezze compatibili con un codice prefisso [base]
 Per quali di questi elenchi di lunghezze esiste un codice prefisso? $(1,2,3,3)$; $(2,2,2,3,3)$; $(1,2,2,3)$; $(2,2,3,3)$. Quale spreca spazio?
 >>> soluzione
 **Le somme di Kraft.** $1$; $1$; $1{,}125$; $0{,}75$.
@@ -201,7 +201,7 @@ Per quali di questi elenchi di lunghezze esiste un codice prefisso? $(1,2,3,3)$;
 **La lettura.** Il terzo è impossibile. Il quarto esiste e lascia libero un quarto dell'albero: si può accorciare qualche parola, per esempio fino a $(2,2,2,2)$.
 :::
 
-::: esercizio Un altro albero [medio]
+::: esercizio Codice di Huffman per quattro simboli [medio]
 Costruisci il codice di Huffman per $0{,}3$, $0{,}3$, $0{,}2$, $0{,}1$, $0{,}1$ e confronta la lunghezza media con l'entropia, $2{,}171$ bit.
 >>> soluzione
 **Le unioni.** $0{,}1+0{,}1=0{,}2$; $0{,}2+0{,}2=0{,}4$; $0{,}3+0{,}3=0{,}6$; $0{,}4+0{,}6=1$.
@@ -211,7 +211,7 @@ Costruisci il codice di Huffman per $0{,}3$, $0{,}3$, $0{,}2$, $0{,}1$, $0{,}1$ 
 **Le lunghezze.** $2$, $2$, $2$, $3$, $3$.
 :::
 
-::: esercizio Il codice sbagliato [medio]
+::: esercizio Costo di un codice non adatto [medio]
 Il codice $0$, $10$, $110$, $111$ è perfetto per probabilità $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. Lo si usa per quattro simboli equiprobabili. Quanto costa? Collega lo spreco alla divergenza.
 >>> soluzione
 **La spesa.** $\tfrac{1+2+3+3}4=2{,}25$ bit, contro i $2$ necessari.
@@ -219,7 +219,7 @@ Il codice $0$, $10$, $110$, $111$ è perfetto per probabilità $\tfrac12$, $\tfr
 **La divergenza.** Con $p$ uniforme e $q$ la legge del codice, $H(p,q)=2{,}25$ e $D(p\,\|\,q)=0{,}25$: ogni bit di divergenza è un bit scritto in più per simbolo.
 :::
 
-::: esercizio Quanto devono essere lunghi i blocchi [avanzato]
+::: esercizio Lunghezza dei blocchi per una spesa assegnata [avanzato]
 Per il sensore, quale $n$ garantisce una spesa entro $0{,}01$ bit dall'entropia? Quante parole avrebbe la tabella di Huffman? Come si evita di scriverla?
 >>> soluzione
 **La garanzia.** $\tfrac1n\le 0{,}01$: $n=100$.
@@ -233,21 +233,21 @@ Per il sensore, quale $n$ garantisce una spesa entro $0{,}01$ bit dall'entropia?
 
 ## Hai capito? {#domande}
 
-::: domanda Sotto il limite
+::: domanda Limite inferiore della compressione
 Una sorgente ha entropia $2{,}1$ bit per simbolo. Qualcuno dice di comprimerla senza perdite a $1{,}8$ bit per simbolo, in media, su messaggi lunghissimi. Che cosa rispondi?
 (x) È impossibile, oppure l'entropia è stata calcolata ignorando i legami fra i simboli. | Il limite vale per l'entropia vera della sorgente, che può essere più bassa di quella dei simboli presi uno a uno.
 ( ) È possibile con un codice di Huffman a blocchi. | I blocchi avvicinano al limite dall'alto, senza passarlo.
 ( ) È possibile con messaggi più lunghi. | La garanzia vale per ogni lunghezza.
 :::
 
-::: domanda La parola più corta
+::: domanda Spazio occupato da una parola breve
 In un codice prefisso con dieci simboli si usa la parola $1$. Che cosa ne segue?
 ( ) Il codice è impossibile. | È possibile, purché le altre parole trovino posto.
 (x) Tutte le altre parole cominciano per $0$. | La parola $1$ occupa metà dell'albero.
 ( ) Il codice è il migliore possibile. | Conviene soltanto se quel simbolo ha probabilità alta, circa un mezzo.
 :::
 
-::: domanda Comprimere due volte
+::: domanda Compressione ripetuta
 Perché comprimere di nuovo un archivio già compresso serve a poco?
 ( ) Perché il programma riconosce il formato e si ferma. | Il motivo riguarda il contenuto, qualunque sia il programma.
 ( ) Perché l'informazione è stata eliminata. | La compressione senza perdite conserva tutta l'informazione.
@@ -265,6 +265,6 @@ Perché comprimere di nuovo un archivio già compresso serve a poco?
 
 **Prima di questa lezione**: [Entropia, divergenza, informazione](unit:entropia-e-informazione-2).
 
-**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4); [Riconciliazione e amplificazione della riservatezza](unit:distribuzione-di-chiavi-bb84-3), dove l'entropia conta le cifre da cancellare.
 
 **Per approfondire**: T. M. Cover e J. A. Thomas, *Elements of Information Theory*, i capitoli 3 e 5; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, i capitoli da 4 a 6.

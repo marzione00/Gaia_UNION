@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Otto caselle per la candela e per il sole
+::: problema Intervallo ampio in otto bit
 Un sensore di luce deve spedire ogni misura in un byte solo. Le misure vanno da $0{,}01$, quasi buio, a $200$, pieno sole. Con passi da $1$ i valori piccoli diventano tutti zero. Con passi da $0{,}01$ un byte arriva a $2{,}55$, e il sole è fuori scala. Si può scrivere tutto in otto caselle con un errore ragionevole **per ogni** misura?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due fasce a confronto
+::: previsione Densità dei numeri in due fasce
 In un formato a otto bit, con tre caselle per dire il punto della fascia, quanti numeri ci sono fra $1$ e $2$ e quanti fra $64$ e $128$, estremo destro escluso?
 ( ) $8$ e $512$, perché la seconda fascia è più larga.
 (x) $8$ e $8$
@@ -87,7 +87,7 @@ I formati di uso comune seguono lo standard IEEE 754, del 1985.
 
 L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
 
-::: approfondimento Sedici bit per imparare
+::: approfondimento Formati ridotti per le reti neurali
 Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Con la mezza precisione la memoria si dimezza rispetto a trentadue bit, e i valori sopra $65\,504$ diventano infiniti: durante l'apprendimento capita. Un formato alternativo, chiamato bfloat16, taglia semplicemente a metà la singola precisione: tiene il segno, tutti gli otto bit di esponente e sette di frazione. Ha lo stesso intervallo della singola precisione, fino a $10^{38}$, e meno di tre cifre decimali. La scelta è fra ampiezza e finezza, e chi progetta un formato sposta il confine fra i due gruppi di caselle. Oggi si usano anche formati a otto bit, molto simili a quello di questa lezione.
 :::
 
@@ -99,7 +99,7 @@ Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Co
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un decimo in otto bit
+::: esempio Scrittura di un decimo in otto bit
 Scrivi $0{,}1$ nel formato a otto bit, con $k=4$, $m=3$, $c=7$.
 
 **La fascia.** Raddoppiando: $0{,}2$, $0{,}4$, $0{,}8$, $1{,}6$. Quattro passi, quindi $E=-4$ ed $e=-4+7=3$, cioè $0011$.
@@ -109,7 +109,7 @@ Scrivi $0{,}1$ nel formato a otto bit, con $k=4$, $m=3$, $c=7$.
 **La fila.** $0\;0011\;101$, che vale $1{,}625\cdot2^{-4}=0{,}1015625$. L'errore è dell'$1{,}6\%$, e con otto caselle sole è un buon risultato.
 :::
 
-::: esempio Decifrare trentadue bit
+::: esempio Decodifica di un numero a $32$ bit
 Una scheda manda la misura `0xC2C80000` in singola precisione. Quale numero è?
 
 **I gruppi.** $1100\;0010\;1100\;1000\dots$: segno $1$, esponente $10000101$, frazione $1001000\dots$
@@ -157,21 +157,21 @@ Nessuno dei due formati contiene un decimo: la seconda e la terza riga scrivono 
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiedere l'uguaglianza esatta
+::: errore Uguaglianza esatta fra risultati
 Due calcoli che sulla carta danno lo stesso numero possono finire su due file vicine. In doppia precisione $0{,}1+0{,}2$ e $0{,}3$ sono diversi. Si confronta la distanza con una tolleranza adatta alla grandezza dei numeri.
 :::
 
-::: errore Fidarsi degli interi in singola precisione
+::: errore Interi in singola precisione
 Con $23$ caselle di frazione si scrivono tutti gli interi fino a $2^{24}=16\,777\,216$. Il successivo, $16\,777\,217$, cade in una fascia dove il passo è $2$, e viene spostato. Un contatore tenuto in singola precisione si ferma lì: aggiungere $1$ lo lascia com'è.
 :::
 
-::: errore Allargare l'esponente per avere più precisione
+::: errore Esponente ampliato per la precisione
 Le caselle dell'esponente aggiungono fasce, cioè numeri più grandi e più piccoli. Le cifre buone vengono soltanto dalla frazione. A parità di bit, più intervallo significa meno finezza.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere due file [base]
+::: esercizio Lettura di due numeri a otto bit [base]
 Nel formato a otto bit quanto valgono $0\;1000\;010$ e $1\;0111\;000$?
 >>> soluzione
 **La prima.** $e=8$, $E=1$, frazione $\tfrac28$: $1{,}25\cdot2=2{,}5$.
@@ -179,7 +179,7 @@ Nel formato a otto bit quanto valgono $0\;1000\;010$ e $1\;0111\;000$?
 **La seconda.** Segno meno, $e=7$, $E=0$, frazione nulla: $-1$.
 :::
 
-::: esercizio Scrivere una frazione [base]
+::: esercizio Scrittura di una frazione esatta [base]
 Scrivi $-0{,}375$ nel formato a otto bit. L'errore è nullo?
 >>> soluzione
 **La fascia.** $0{,}375\cdot4=1{,}5$: $E=-2$, $e=5$, cioè $0101$.
@@ -187,7 +187,7 @@ Scrivi $-0{,}375$ nel formato a otto bit. L'errore è nullo?
 **La fila.** $0{,}5\cdot8=4$, cioè $100$: $1\;0101\;100$. L'errore è nullo, perché $0{,}375=\tfrac38$ e otto è una potenza di due.
 :::
 
-::: esercizio I vicini [medio]
+::: esercizio Numeri adiacenti [medio]
 Nel formato a otto bit, quali numeri precedono e seguono $13$? E dove finiscono $14{,}4$ e $16{,}9$?
 >>> soluzione
 **La fascia da $8$ a $16$.** Il passo è $8/8=1$: i vicini sono $12$ e $14$, e $14{,}4$ va a $14$.
@@ -195,7 +195,7 @@ Nel formato a otto bit, quali numeri precedono e seguono $13$? E dove finiscono 
 **La fascia da $16$ a $32$.** Il passo è $2$: $16{,}9$ dista $0{,}9$ da $16$ e $1{,}1$ da $18$, quindi va a $16$.
 :::
 
-::: esercizio Quanti numeri in un byte [medio]
+::: esercizio Valori estremi di un formato [medio]
 Nel formato a otto bit trova il più grande numero finito, il più piccolo positivo, e quanti numeri diversi si scrivono in tutto, lasciando da parte infiniti e NaN.
 >>> soluzione
 **Il più grande.** $e=14$, $f=7$: $\tfrac{15}8\cdot2^7=240$.
@@ -205,7 +205,7 @@ Nel formato a otto bit trova il più grande numero finito, il più piccolo posit
 **Quanti.** Gli esponenti finiti sono $15$, le frazioni $8$, i segni $2$: $240$ file. Lo zero ne occupa due, $+0$ e $-0$, quindi i numeri diversi sono $239$.
 :::
 
-::: esercizio Il primo intero che manca [avanzato]
+::: esercizio Primo intero non rappresentabile [avanzato]
 Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti gli interi da $0$ a $2^{m+1}$ si scrivono esattamente, e che $2^{m+1}+1$ è il primo escluso. Quale numero è in doppia precisione?
 >>> soluzione
 **Quelli che ci stanno.** Un intero $x$ con $2^E\le x<2^{E+1}$ sta in una fascia di passo $2^{E-m}$. Se $E\le m$ il passo divide $1$, e $x$ è un multiplo del passo. Così si arriva a $2^{m+1}-1$; e $2^{m+1}$ è una potenza di due, che si scrive con frazione nulla.
@@ -217,21 +217,21 @@ Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti
 
 ## Hai capito? {#domande}
 
-::: domanda Una casella in più
+::: domanda Ripartizione dei bit fra esponente e frazione
 A un formato si può aggiungere una casella. Se si vuole dimezzare l'errore in proporzione, dove va messa?
 ( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
 ( ) Nell'esponente. | Aggiungerebbe fasce più grandi e più piccole, con la stessa finezza.
 (x) Nella frazione. | Raddoppia i punti di ogni fascia, e il passo si dimezza.
 :::
 
-::: domanda Numeri senza errore
+::: domanda Numeri rappresentabili esattamente
 Quale di questi numeri si scrive esattamente in virgola mobile, con abbastanza caselle?
 (x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
 ( ) $\tfrac15$ | Il denominatore $5$ non è una potenza di due.
 ( ) $0{,}3$ | È $\tfrac3{10}$, e dieci contiene il fattore $5$.
 :::
 
-::: domanda Il passo fra i vicini
+::: domanda Distanza fra numeri consecutivi
 In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$. Quanto distano vicino a $40$ milioni?
 (x) $4$ | Due fasce più su il passo è raddoppiato due volte.
 ( ) $0{,}25$ | Il passo cresce insieme ai numeri.

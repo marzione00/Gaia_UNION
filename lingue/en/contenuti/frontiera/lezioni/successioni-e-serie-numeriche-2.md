@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A promise to keep
+::: problema Operational meaning of a limit
 “The temperature of the oven tends to $200$ degrees.” A technician asks: “How long before it is within one degree, and stays there?”. And then: “Within a tenth? Within a thousandth?”. What must we be able to answer for the first sentence to be true?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ten times more precise
+::: previsione Dependence of $N$ on the tolerance
 For $a_n=\tfrac1{\sqrt n}$ the tolerance $0.1$ requires $N=101$. Which index is needed for the tolerance $0.01$?
 ( ) About $200$
 ( ) About $1000$
@@ -89,7 +89,7 @@ For indeterminate forms with powers the first move to try is to take out the ter
 | Bolzano-Weierstrass | only a fence | a convergent subsequence |
 | Cauchy's criterion | terms close to one another | existence, without knowing the limit |
 
-::: approfondimento Close to one another, close to something
+::: approfondimento Cauchy sequences
 A sequence is a **Cauchy sequence** if for every $\varepsilon$ there is an $N$ beyond which any two terms are less than $\varepsilon$ apart. The limit is absent from the sentence: we look only at the terms among themselves. In the real numbers every Cauchy sequence converges, and this property is equivalent to completeness. Among fractions alone it fails: the values $1$; $1.4$; $1.41$; $1.414$ tighten among themselves and aim at a hole. The criterion has a very concrete use. A program that looks for a solution by trial stops when two successive trials almost coincide, because the solution is unknown to it. The rule asks for more, that **all** the following terms be close, and the harmonic series shows the danger: its steps become tiny and the sum keeps moving away.
 :::
 
@@ -105,7 +105,7 @@ A sequence is a **Cauchy sequence** if for every $\varepsilon$ there is an $N$ b
 
 ## Worked examples {#esempi}
 
-::: esempio Finding N with the definition
+::: esempio Verification of a limit from the definition
 Prove that $\tfrac{2n+1}{n+3}\to2$ and find $N$ for $\varepsilon=0.01$.
 
 **The distance.** $\left|\tfrac{2n+1}{n+3}-2\right|=\tfrac5{n+3}$.
@@ -115,7 +115,7 @@ Prove that $\tfrac{2n+1}{n+3}\to2$ and find $N$ for $\varepsilon=0.01$.
 **The number.** With $0.01$: $n>497$, hence $N=498$.
 :::
 
-::: esempio The number e
+::: esempio Convergence of the sequence defining $e$
 Show that $a_n=\left(1+\tfrac1n\right)^n$ converges.
 
 **It increases.** Expanding the binomial, the term in position $k$ is $\tfrac1{k!}\left(1-\tfrac1n\right)\cdots\left(1-\tfrac{k-1}n\right)$: every bracket increases with $n$, and the terms grow in number.
@@ -125,7 +125,7 @@ Show that $a_n=\left(1+\tfrac1n\right)^n$ converges.
 **The conclusion.** The limit exists and lies between $2$ and $3$: it is called $e$. It is the growth factor of a capital at $100\%$ a year with interest compounded at every instant.
 :::
 
-::: esempio A sequence defined by itself
+::: esempio Sequence defined by recurrence
 $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Does it converge? To what?
 
 **The ceiling.** If $a_n<2$, then $a_{n+1}<\sqrt4=2$: we always stay below $2$.
@@ -163,21 +163,21 @@ These three sequences draw nearer and nearer, so the first good index holds for 
 
 ## Common mistakes {#errori}
 
-::: errore Swapping the two quantifiers
+::: errore Swapping the quantifiers
 “There is an $N$ that works for every $\varepsilon$” describes a sequence that from some point on is equal to $L$. In the definition $\varepsilon$ comes first, and $N$ may depend on it.
 :::
 
-::: errore Treating infinity as a number
+::: errore Infinity treated as a number
 $\infty-\infty$ is indeterminate: $(n+3)-n\to3$, $n^2-n\to+\infty$, $n-n^2\to-\infty$. Before concluding we factor or rationalise.
 :::
 
-::: errore Calculating the limit of a sequence without a limit
+::: errore Limit computed without proving its existence
 With $a_{n+1}=2a_n+1$ and $a_1=1$, the equation $L=2L+1$ gives $L=-1$, while the sequence flies off to $+\infty$. First we prove that the limit exists.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Limits of fractions [base]
+::: esercizio Limits of rational functions of $n$ [base]
 Calculate the limits of $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ and $\tfrac{n^3}{100n^2+1}$.
 >>> soluzione
 **The method.** We divide by the highest power of the denominator.
@@ -185,7 +185,7 @@ Calculate the limits of $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ and $\tfrac
 **The values.** $\tfrac{3-1/n}{2+5/n^2}\to\tfrac32$; $\tfrac1n+\tfrac7{n^2}\to0$; $\tfrac n{100+1/n^2}\to+\infty$.
 :::
 
-::: esercizio A squeeze [base]
+::: esercizio Squeeze theorem [base]
 Find the limit of $\tfrac{\sin n}{n}$ and that of $\tfrac{n+\cos n}{2n}$.
 >>> soluzione
 **The first.** $-\tfrac1n\le\tfrac{\sin n}n\le\tfrac1n$: the limit is $0$.
@@ -201,7 +201,7 @@ Calculate $\lim\left(\sqrt{n^2+3n}-n\right)$.
 **Divide by $n$.** $\dfrac3{\sqrt{1+3/n}+1}\to\tfrac32$.
 :::
 
-::: esercizio The ancient method converges [medio]
+::: esercizio Convergence of the Babylonian method [medio]
 Let $x_1=2$ and $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Prove that it converges to $\sqrt2$.
 >>> soluzione
 **It stays above.** $x_{n+1}^2-2=\tfrac14\left(x_n-\tfrac2{x_n}\right)^2\ge0$, hence $x_n\ge\sqrt2$ for every $n$.
@@ -211,7 +211,7 @@ Let $x_1=2$ and $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Prove that it c
 **The limit.** Decreasing and bounded below: it converges, and $L=\tfrac12\left(L+\tfrac2L\right)$ gives $L^2=2$.
 :::
 
-::: esercizio Mean of the means [avanzato]
+::: esercizio Cesàro means [avanzato]
 If $a_n\to L$, prove that $m_n=\tfrac{a_1+\dots+a_n}n\to L$ too. Is the converse true?
 >>> soluzione
 **Split in two.** Given $\varepsilon$, let $N$ be the index from which $|a_k-L|<\tfrac\varepsilon2$. Then $|m_n-L|\le\tfrac1n\sum_{k<N}|a_k-L|+\tfrac1n\sum_{k=N}^n\tfrac\varepsilon2$.
@@ -223,21 +223,21 @@ If $a_n\to L$, prove that $m_n=\tfrac{a_1+\dots+a_n}n\to L$ too. Is the converse
 
 ## Did you get it? {#domande}
 
-::: domanda Changing the first terms
+::: domanda Irrelevance of the first terms
 The first thousand terms of a sequence that tends to $5$ are changed. The limit:
 (x) Remains $5$. | The definition looks only at what happens from some index onwards.
 ( ) Changes, if the new terms are far from $5$. | For every tolerance it is enough to choose $N$ greater than a thousand.
 ( ) May disappear. | A finite number of terms has no effect.
 :::
 
-::: domanda Inside the band infinitely often
+::: domanda Infinitely many terms and almost all terms
 For every $\varepsilon$ infinitely many terms are closer than $\varepsilon$ to $L$. Then:
 ( ) $a_n\to L$. | $(-1)^n$ is equal to $1$ infinitely often, without having a limit.
 (x) A subsequence tends to $L$. | For the limit all the terms, from some index on, would have to lie in the band.
 ( ) The sequence is constant. | The other terms are free.
 :::
 
-::: domanda A ceiling and a direction
+::: domanda Increasing bounded sequence
 A sequence increases and stays below $10$. What can be stated?
 ( ) It tends to $10$. | $10$ is a ceiling, and there might be a lower one.
 ( ) Nothing, without the formula. | Increasing and bounded is enough for existence.

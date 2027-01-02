@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Introducing two strangers
+::: problema Interaction between isolated atoms
 A rubidium atom in a vacuum is an almost perfect qubit: it has two extremely stable levels, it is equal to every other rubidium atom in the universe, it lasts for seconds. You place a second one five millionths of a metre away. The two ignore each other completely, and this is precisely the reason they last. How do you make a gate between them?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory two rubidium atoms receive the same laser. The circle is the region in which an excited atom prevents the other from being excited. Below, how often only one is found excited, and how often both.
 
-::: previsione The rhythm of two atoms
+::: previsione Collective Rabi frequency
 A single atom goes from the rest level to the high one in $250$ nanoseconds. How long do two very close atoms, lit together, take to go to the state with **one** excited atom?
 ( ) $500$ nanoseconds: they must share the laser.
 ( ) $250$ nanoseconds, as when alone.
@@ -90,7 +90,7 @@ The signs are $+$ for $\ket{00}$ and $-$ for the other three. With a $Z$ on each
 
 **Who talks to whom.** On a chip every qubit has its neighbours, and a [CNOT between distant ones](unit:universalita-e-compilazione-3) costs swaps. Ions and atoms can be **moved**: ions along the lanes of a chip, atoms gripped by tweezers of light. Any pair can meet, and the price is the travel time.
 
-::: approfondimento Thirty years of gates
+::: approfondimento Development of two-qubit gates
 Ignacio Cirac and Peter Zoller proposed the gate between ions in $1995$, and in the same year David Wineland's group, with Christopher Monroe, realized it on a single ion, using its motion as the second qubit. The blockade between atoms was proposed in $2000$ and shown on two atoms in $2009$. In mid-$2026$ an ion machine with $98$ barium qubits reports an average fidelity of $99.921\%$ for the gates between two qubits, and in laboratory tests on a few ions $99.99\%$ has been exceeded; for neutral atoms the best value published by then is $99.854\%$. Arrays of more than six thousand atoms have already been held together, so far without computing with them.
 :::
 
@@ -104,7 +104,7 @@ Ignacio Cirac and Peter Zoller proposed the gate between ions in $1995$, and in 
 
 ## Worked examples {#esempi}
 
-::: esempio Atoms at five micrometres
+::: esempio Rydberg blockade at five micrometres
 With $\Omega=2$ megahertz and $r=5$ micrometres, what is $V$? How solid is the blockade? How long does a CZ in three pulses last?
 
 **The energy.** $\tfrac{862\,690}{5^6}\approx55$ megahertz, twenty-eight times $\Omega$.
@@ -114,7 +114,7 @@ With $\Omega=2$ megahertz and $r=5$ micrometres, what is $V$? How solid is the b
 **The duration.** Half a turn lasts $\tfrac1{2\Omega}=250$ nanoseconds. A half, a whole one, a half: one microsecond in all.
 :::
 
-::: esempio Two barium ions
+::: esempio Vibrational modes of two ions
 Two barium ions ($137$ mass units) sit in a trap of $1$ megahertz. At what distance do they rest?
 
 **The equilibrium.** The trap pushes each with $m\omega^2\tfrac d2$, the repulsion with $\tfrac{k}{d^2}$, where $k=2.31\cdot10^{-28}$ newton square metres.
@@ -124,7 +124,7 @@ Two barium ions ($137$ mass units) sit in a trap of $1$ megahertz. At what dista
 **The reading.** It is more than the wavelength of light: a well-focused laser hits one and leaves the other alone.
 :::
 
-::: esempio How much space is needed
+::: esempio Distance for a given error
 With $\Omega=4$ megahertz we want a probability of double excitation below one in a thousand. At what maximum distance can the atoms be?
 
 **The energy.** $\tfrac{\Omega^2}{2V^2}=10^{-3}$ gives $V=\tfrac\Omega{\sqrt{0.002}}\approx22.4\,\Omega\approx89$ megahertz.
@@ -189,21 +189,21 @@ At five micrometres the peak arrives after $177$ nanoseconds, that is $\tfrac{25
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that one of the two atoms is excited at random
+::: errore Collective excitation mistaken for a random choice
 “The blockade lets only one be excited, by chance.” If it were chance there would be a mixture, and no common oscillation. $\ket W$ is a superposition, a true entangled state, and the rhythm $\sqrt2\,\Omega$ proves it.
 :::
 
-::: errore Leaving the computation in the giant level
+::: errore Dwelling in the Rydberg level
 A Rydberg atom lasts a hundred microseconds or so and feels every stray electric field. One passes through it for the time of a gate and comes back at once: the information lives in the quiet levels.
 :::
 
-::: errore Overlooking the slowness
+::: errore Neglected gate duration
 A gate between ions lasts tens or hundreds of microseconds, and moving them costs more. A superconducting circuit makes a gate in a few tens of nanoseconds. Atoms win in quality and in freedom of meeting, circuits in speed: for a long problem this too counts.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two lasers [base]
+::: esercizio Blockade radius and Rabi frequency [base]
 Compute the blockade radius for $\Omega=1$ and for $\Omega=8$ megahertz, with $C_6=862\,690$.
 >>> soluzione
 **The first.** $862\,690^{1/6}\approx9.8$ micrometres.
@@ -211,7 +211,7 @@ Compute the blockade radius for $\Omega=1$ and for $\Omega=8$ megahertz, with $C
 **The second.** $8^{1/6}=\sqrt2$, so $\tfrac{9.8}{\sqrt2}\approx6.9$ micrometres.
 :::
 
-::: esercizio How much distance weighs [base]
+::: esercizio Dependence of the interaction on distance [base]
 Two atoms go from $4$ to $8$ micrometres. By how many times is $V$ reduced? What is it in the two cases?
 >>> soluzione
 **The factor.** $2^6=64$.
@@ -219,7 +219,7 @@ Two atoms go from $4$ to $8$ micrometres. By how many times is $V$ reduced? What
 **The values.** $\tfrac{862\,690}{4096}\approx211$ megahertz, and $3.3$ megahertz.
 :::
 
-::: esercizio A grid of atoms [medio]
+::: esercizio Neighbours within the blockade radius [medio]
 Atoms arranged on a square grid of spacing $4$ micrometres receive a laser with $\Omega=4$ megahertz. How many neighbours does an excited atom block? What happens if the laser lights the whole grid?
 >>> soluzione
 **The radius.** $\bigl(\tfrac{862\,690}4\bigr)^{1/6}\approx7.7$ micrometres.
@@ -229,7 +229,7 @@ Atoms arranged on a square grid of spacing $4$ micrometres receive a laser with 
 **The whole grid.** No excited atom can have another within two steps. The system seeks by itself the sets of atoms far enough apart, and it is a way of tackling graph problems.
 :::
 
-::: esercizio From the signs to the CZ [medio]
+::: esercizio CZ gate from three pulses [medio]
 Three pulses give the signs $+,-,-,-$ to $\ket{00},\ket{01},\ket{10},\ket{11}$. Check that with a $Z$ on each atom a CZ is obtained. What would the signs be without the blockade?
 >>> soluzione
 **The two Zs.** $Z\otimes Z$ gives $+,-,-,+$. Multiplying: $+,+,+,-$. It is the CZ.
@@ -237,7 +237,7 @@ Three pulses give the signs $+,-,-,-$ to $\ket{00},\ket{01},\ket{10},\ket{11}$. 
 **Without the blockade.** For $\ket{11}$ both would turn, with two minus signs: $+,-,-,+$, that is two separate $Z$s, which bind nothing. All the entanglement comes from the sign of $\ket{11}$.
 :::
 
-::: esercizio The breathing of two ions [avanzato]
+::: esercizio Frequency of the breathing mode [avanzato]
 Two ions rest at distance $d$, with $d^3=\tfrac{2k}{m\omega^2}$. Move both a small $u$ away from the centre. Prove that they oscillate with frequency $\sqrt3\,\omega$, and that if they move to the same side the frequency is $\omega$.
 >>> soluzione
 **To the same side.** The distance stays $d$, the repulsion does not change, and only the spring of the trap counts: $\omega$.
@@ -249,21 +249,21 @@ Two ions rest at distance $d$, with $d^3=\tfrac{2k}{m\omega^2}$. Move both a sma
 
 ## Did you get it? {#domande}
 
-::: domanda What makes them talk
+::: domanda Origin of the interaction between neutral atoms
 Two neutral atoms five micrometres apart ignore each other. What allows a gate between them?
 (x) A short passage through a very high level, in which the atom is huge. | There the energy grows so much that it prevents both from being excited.
 ( ) A wire connecting them. | They stay suspended in light: what binds them is the laser, for an instant.
 ( ) The vacuum, which lets their natural attraction through. | In the low levels the attraction at that distance is negligible.
 :::
 
-::: domanda Equal by nature
+::: domanda Identity of atoms
 What advantage do atoms have over transmons, even before coherence?
 ( ) They make faster gates. | They are tens or hundreds of times slower.
 ( ) They can be produced in a factory on a chip. | That is the advantage of circuits and of silicon.
 (x) They all have exactly the same frequency. | No manufacturing differences to measure and compensate.
 :::
 
-::: domanda The stronger laser
+::: domanda Trade-off between speed and blockade radius
 You increase $\Omega$ by $64$ times to get faster gates. What happens to the blockade radius?
 ( ) It stays the same, because it depends only on the atom. | $R_b$ compares $C_6$ with $\Omega$.
 ( ) It doubles. | A stronger laser overcomes higher obstacles, and the radius decreases.

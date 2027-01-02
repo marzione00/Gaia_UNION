@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il tutor in autostrada ¦ Average speed cameras
+::: problema Velocità media fra due rilevamenti ¦ Average speed between two checkpoints
 Due portali fotografano la stessa auto a $10$ km di distanza, a quattro minuti l'una dall'altra. Il limite è $130$ km/h. Nessuno ha misurato la velocità in un istante. Si può affermare con certezza che il limite è stato superato?
 @ Two gantries photograph the same car $10$ km apart, four minutes from each other. The limit is $130$ km/h. Nobody has measured the speed at an instant. Can we state with certainty that the limit was exceeded?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The rectangle can also shrink. The strips have a sign, and if one side grows while the other falls the two contributions oppose each other.
 
 # esperimento
-::: previsione Derivare un prodotto ¦ Differentiating a product
+::: previsione Derivata di un prodotto ¦ Derivative of a product
 $x\cdot x=x^2$ ha derivata $2x$. Se si moltiplicassero le derivate dei due fattori, che cosa si otterrebbe?
 @ $x\cdot x=x^2$ has derivative $2x$. If we multiplied the derivatives of the two factors, what would we get?
 ( ) $2x$, come deve essere.
@@ -92,7 +92,7 @@ Tre conseguenze su un intervallo: se $f'>0$ la funzione cresce; se $f'=0$ ovunqu
 @ Three consequences on an interval: if $f'>0$ the function increases; if $f'=0$ everywhere it is constant; if $|f'|\le K$ then $|f(x)-f(y)|\le K|x-y|$, and the Lipschitz constant can be read from the derivative.
 L'ultima conseguenza è quella che più spesso si usa nei programmi. Se si sa che la derivata resta fra $-K$ e $K$, si conosce in anticipo quanto un errore sull'ingresso può crescere passando attraverso la funzione, senza provarla su nessun dato. È anche il modo rapido di verificare che una funzione sia una contrazione: basta che la derivata resti, in valore assoluto, sotto un numero minore di $1$. Per il coseno vicino al suo punto fisso il numero è $0{,}84$, e il calcolo ripetuto converge.
 @ The last consequence is the one most often used in programs. If we know that the derivative stays between $-K$ and $K$, we know in advance how much an error on the input can grow in passing through the function, without trying it on any data. It is also the quick way of checking that a function is a contraction: it is enough that the derivative stay, in absolute value, below a number less than $1$. For the cosine near its fixed point the number is $0.84$, and the repeated calculation converges.
-::: approfondimento Una macchina che deriva da sola ¦ A machine that differentiates by itself
+::: approfondimento Derivazione automatica ¦ Automatic differentiation
 Un programma può calcolare derivate esatte senza formule e senza $h$ piccoli. Basta sostituire ogni numero con una coppia: il valore e la derivata. Sommare due coppie somma entrambe le parti; moltiplicarle applica la regola del prodotto; passare dentro un seno applica la catena. Facendo scorrere le coppie nel programma, alla fine escono insieme il risultato e la sua derivata, con la stessa precisione. Si chiama **differenziazione automatica**, e il laboratorio qui sopra funziona così. Le reti neurali usano la versione che percorre la catena all'indietro, dal risultato verso gli ingressi: con un solo passaggio ottiene le derivate rispetto a milioni di parametri, a un costo pari a pochi calcoli della funzione. È la **retropropagazione**, cioè la regola della catena applicata con ordine.
 @ A program can calculate exact derivatives without formulas and without small $h$. It is enough to replace every number with a pair: the value and the derivative. Adding two pairs adds both parts; multiplying them applies the product rule; going inside a sine applies the chain. Letting the pairs flow through the program, at the end the result and its derivative come out together, with the same precision. This is called **automatic differentiation**, and the laboratory above works in this way. Neural networks use the version that goes through the chain backwards, from the result to the inputs: with a single pass it obtains the derivatives with respect to millions of parameters, at the cost of a few evaluations of the function. This is **backpropagation**, that is the chain rule applied in an orderly way.
 :::
@@ -108,7 +108,7 @@ Un programma può calcolare derivate esatte senza formule e senza $h$ piccoli. B
 @ **The mean value.** Let $g(x)=f(x)-\dfrac{f(b)-f(a)}{b-a}(x-a)$, the function with the mean slope removed. We have $g(a)=g(b)$. By Weierstrass $g$ has a maximum and a minimum. If one of the two is interior, there $g'=0$. If both are at the ends $g$ is constant, and $g'=0$ everywhere. In any case $f'(c)$ is the mean slope. $\square$
 
 # esempi
-::: esempio Quattro derivate ¦ Four derivatives
+::: esempio Applicazione delle regole di derivazione ¦ Application of the differentiation rules
 Derivare $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ e $\ln(\cos x)$.
 @ Differentiate $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ and $\ln(\cos x)$.
 **Prodotto.** $2x\,e^x+x^2e^x=x(x+2)e^x$.
@@ -118,7 +118,7 @@ Derivare $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ e $\ln(\cos x)$.
 **Catena, due volte.** $\dfrac{2x}{2\sqrt{1+x^2}}=\dfrac x{\sqrt{1+x^2}}$. $\dfrac{-\sin x}{\cos x}=-\tan x$.
 @ **Chain, twice.** $\dfrac{2x}{2\sqrt{1+x^2}}=\dfrac x{\sqrt{1+x^2}}$. $\dfrac{-\sin x}{\cos x}=-\tan x$.
 :::
-::: esempio Una scala che scivola ¦ A sliding ladder
+::: esempio Grandezze legate ¦ Related rates
 Una scala lunga $5$ m è appoggiata al muro. Il piede si allontana a $0{,}5$ m/s. A che velocità scende la cima quando il piede è a $3$ m dal muro?
 @ A ladder $5$ m long leans against a wall. Its foot moves away at $0.5$ m/s. At what speed does the top descend when the foot is $3$ m from the wall?
 **Il legame.** $x^2+y^2=25$, con $x$ e $y$ che dipendono dal tempo. In quell'istante $y=4$.
@@ -128,7 +128,7 @@ Una scala lunga $5$ m è appoggiata al muro. Il piede si allontana a $0{,}5$ m/s
 **Il valore.** $-\tfrac34\cdot0{,}5=-0{,}375$ m/s. Avvicinandosi a terra il rapporto $\tfrac xy$ cresce, e la cima accelera.
 @ **The value.** $-\tfrac34\cdot0.5=-0.375$ m/s. Approaching the ground the ratio $\tfrac xy$ grows, and the top speeds up.
 :::
-::: esempio Derivare con il logaritmo ¦ Differentiating with the logarithm
+::: esempio Derivazione logaritmica ¦ Logarithmic differentiation
 Derivare $f(x)=x^x$ per $x>0$, e trovare dove è minima.
 @ Differentiate $f(x)=x^x$ for $x>0$, and find where it is smallest.
 **Il logaritmo.** $\ln f=x\ln x$, quindi $\tfrac{f'}f=\ln x+1$.
@@ -138,7 +138,7 @@ Derivare $f(x)=x^x$ per $x>0$, e trovare dove è minima.
 **Il minimo.** $\ln x=-1$, cioè $x=\tfrac1e\approx0{,}368$, dove $f\approx0{,}692$. Prima decresce, dopo cresce.
 @ **The minimum.** $\ln x=-1$, that is $x=\tfrac1e\approx0.368$, where $f\approx0.692$. Before it decreases, after it increases.
 :::
-::: esempio Una disuguaglianza gratuita ¦ A free inequality
+::: esempio Disuguaglianza dimostrata con la derivata ¦ Inequality proved by the derivative
 Dimostrare che $\ln(1+x)\le x$ per ogni $x>-1$.
 @ Prove that $\ln(1+x)\le x$ for every $x>-1$.
 **La funzione differenza.** $g(x)=x-\ln(1+x)$, con $g(0)=0$ e $g'(x)=1-\tfrac1{1+x}=\tfrac x{1+x}$.
@@ -180,21 +180,21 @@ formula = 9.3197018077
 ```
 
 # errori
-::: errore Dimenticare la derivata interna ¦ Forgetting the inner derivative
+::: errore Omissione della derivata interna ¦ Omission of the inner derivative
 La derivata di $e^{-x^2}$ è $-2x\,e^{-x^2}$. Senza il fattore $-2x$ la curva a campana crescerebbe per sempre.
 @ The derivative of $e^{-x^2}$ is $-2x\,e^{-x^2}$. Without the factor $-2x$ the bell curve would increase forever.
 :::
-::: errore Dedurre la crescita su un dominio spezzato ¦ Deducing growth on a broken domain
+::: errore Monotonia su un dominio non connesso ¦ Monotonicity on a disconnected domain
 $-\tfrac1x$ ha derivata $\tfrac1{x^2}>0$ ovunque sia definita, e $f(-1)=1>f(1)=-1$. Il teorema vale su un intervallo, e qui ce ne sono due.
 @ $-\tfrac1x$ has derivative $\tfrac1{x^2}>0$ wherever it is defined, and $f(-1)=1>f(1)=-1$. The theorem holds on an interval, and here there are two.
 :::
-::: errore Invertire i termini del quoziente ¦ Swapping the terms of the quotient
+::: errore Ordine dei termini nel quoziente ¦ Order of the terms in the quotient
 $f'g-fg'$, in quest'ordine. Un controllo rapido: per $\tfrac1x$ deve uscire una quantità negativa.
 @ $f'g-fg'$, in this order. A quick check: for $\tfrac1x$ a negative quantity must come out.
 :::
 
 # esercizi
-::: esercizio Allenamento ¦ Practice [base]
+::: esercizio Derivate di funzioni composte ¦ Derivatives of composite functions [base]
 Deriva $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ e $\arctan(2x)$.
 @ Differentiate $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ and $\arctan(2x)$.
 >>> soluzione
@@ -204,7 +204,7 @@ Deriva $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ e $\arctan(2x)$.
 **Le altre.** $-e^{-x}(\cos x+\sin x)$; $\dfrac2{1+4x^2}$.
 @ **The others.** $-e^{-x}(\cos x+\sin x)$; $\dfrac2{1+4x^2}$.
 :::
-::: esercizio Dove cresce ¦ Where it increases [base]
+::: esercizio Intervalli di crescita ¦ Intervals of increase [base]
 Trova gli intervalli in cui $f(x)=x^3-6x^2+9x$ cresce.
 @ Find the intervals in which $f(x)=x^3-6x^2+9x$ increases.
 >>> soluzione
@@ -214,7 +214,7 @@ Trova gli intervalli in cui $f(x)=x^3-6x^2+9x$ cresce.
 **Il segno.** Positiva per $x<1$ e per $x>3$: lì cresce. Fra $1$ e $3$ decresce.
 @ **The sign.** Positive for $x<1$ and for $x>3$: there it increases. Between $1$ and $3$ it decreases.
 :::
-::: esercizio Un palloncino ¦ A balloon [medio]
+::: esercizio Velocità di crescita di un raggio ¦ Rate of growth of a radius [medio]
 Un palloncino sferico si gonfia a $100$ cm³ al secondo. A che velocità cresce il raggio quando è di $5$ cm? E di $10$ cm?
 @ A spherical balloon is inflated at $100$ cm³ per second. At what rate does the radius grow when it is $5$ cm? And $10$ cm?
 >>> soluzione
@@ -224,7 +224,7 @@ Un palloncino sferico si gonfia a $100$ cm³ al secondo. A che velocità cresce 
 **I valori.** $r'=\dfrac{100}{4\pi\cdot25}\approx0{,}318$ cm/s; con il raggio doppio un quarto, $0{,}080$ cm/s.
 @ **The values.** $r'=\dfrac{100}{4\pi\cdot25}\approx0.318$ cm/s; with twice the radius a quarter, $0.080$ cm/s.
 :::
-::: esercizio Derivare un'inversa ¦ Differentiating an inverse [medio]
+::: esercizio Derivata della funzione inversa ¦ Derivative of the inverse function [medio]
 $f(x)=x^3+x$ è invertibile. Quanto vale la derivata dell'inversa in $y=2$?
 @ $f(x)=x^3+x$ is invertible. What is the derivative of the inverse at $y=2$?
 >>> soluzione
@@ -234,7 +234,7 @@ $f(x)=x^3+x$ è invertibile. Quanto vale la derivata dell'inversa in $y=2$?
 **Il punto.** $f(1)=2$ e $f'(1)=4$, quindi $g'(2)=\tfrac14$. Il conto è finito senza scrivere la formula dell'inversa.
 @ **The point.** $f(1)=2$ and $f'(1)=4$, hence $g'(2)=\tfrac14$. The calculation is done without writing the formula of the inverse.
 :::
-::: esercizio La regola di de L'Hôpital ¦ L'Hôpital's rule [avanzato]
+::: esercizio Regola di de l'Hôpital ¦ L'Hôpital's rule [avanzato]
 Siano $f(c)=g(c)=0$, con $f$ e $g$ derivabili vicino a $c$ e $g'\neq0$ per $x\neq c$. Dimostra che se $\tfrac{f'}{g'}\to L$ allora $\tfrac fg\to L$. Applicala a $\lim_{x\to0}\tfrac{x-\sin x}{x^3}$.
 @ Let $f(c)=g(c)=0$, with $f$ and $g$ differentiable near $c$ and $g'\neq0$ for $x\neq c$. Prove that if $\tfrac{f'}{g'}\to L$ then $\tfrac fg\to L$. Apply it to $\lim_{x\to0}\tfrac{x-\sin x}{x^3}$.
 >>> soluzione
@@ -252,7 +252,7 @@ Siano $f(c)=g(c)=0$, con $f$ e $g$ derivabili vicino a $c$ e $g'\neq0$ per $x\ne
 :::
 
 # domande
-::: domanda La catena giusta ¦ The right chain
+::: domanda Derivata di $\sin^2x$ ¦ Derivative of $\sin^2x$
 La derivata di $\sin^2x$ è:
 @ The derivative of $\sin^2x$ is:
 (x) $2\sin x\cos x$ | La funzione esterna è il quadrato, quella interna il seno.
@@ -262,7 +262,7 @@ La derivata di $\sin^2x$ è:
 ( ) $2x\cos(x^2)$ | È la derivata di $\sin(x^2)$, con i ruoli scambiati.
 @ $2x\cos(x^2)$ | That is the derivative of $\sin(x^2)$, with the roles swapped.
 :::
-::: domanda Che cosa dice il valor medio ¦ What the mean value theorem says
+::: domanda Conseguenze del teorema del valor medio ¦ Consequences of the mean value theorem
 Un'escursionista sale di $600$ m in due ore. Che cosa si può affermare?
 @ A hiker climbs $600$ m in two hours. What can we state?
 ( ) In ogni istante saliva a $300$ m/h. | Potrebbe avere corso e poi riposato.
@@ -272,7 +272,7 @@ Un'escursionista sale di $600$ m in due ore. Che cosa si può affermare?
 (x) In almeno un istante saliva esattamente a $300$ m/h. | La derivata raggiunge la pendenza media.
 @ At least at one instant she was climbing at exactly $300$ m/h. | The derivative reaches the mean slope.
 :::
-::: domanda Due funzioni con la stessa derivata ¦ Two functions with the same derivative
+::: domanda Funzioni con la stessa derivata ¦ Functions with the same derivative
 $f'=g'$ su un intervallo. Allora:
 @ $f'=g'$ on an interval. Then:
 ( ) $f=g$ | $x^2$ e $x^2+7$ hanno la stessa derivata.

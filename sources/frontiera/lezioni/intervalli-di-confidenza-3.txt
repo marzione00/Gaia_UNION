@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Zero difetti su venti ¦ Zero defects out of twenty
+::: problema Limite superiore con zero difetti ¦ Upper limit with zero defects
 Hai provato venti pezzi di un nuovo fornitore e funzionano tutti. La quota di difetti osservata è $0$. La ricetta «stima più o meno $1{,}96$ errori standard» risponde $0\pm 0$: certezza assoluta di zero difetti, dopo venti prove. Nessuno ci crederebbe. Che cosa si può dire davvero?
 @ You have tested twenty parts from a new supplier and they all work. The observed share of defects is $0$. The recipe “estimate plus or minus $1.96$ standard errors” answers $0\pm 0$: absolute certainty of zero defects, after twenty trials. Nobody would believe it. What can really be said?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 @ The deck contains all the cards that exist. The sample lacks the rare values, and no shuffling can invent them.
 
 # esperimento
-::: previsione Quanto vale la ricetta semplice ¦ What the simple recipe is worth
+::: previsione Copertura dell'intervallo di Wald ¦ Coverage of the Wald interval
 Si usa $\hat p\pm 1{,}96\sqrt{\tfrac{\hat p(1-\hat p)}n}$ con $n=20$, e la quota vera è $0{,}1$. Quante volte su cento l'intervallo la contiene?
 @ We use $\hat p\pm 1.96\sqrt{\tfrac{\hat p(1-\hat p)}n}$ with $n=20$, and the true share is $0.1$. How many times out of a hundred does the interval contain it?
 ( ) $95$, come dichiarato.
@@ -93,7 +93,7 @@ $$\parte{m}{\hat\theta^*}-\parte{c}{\hat\theta}\quad\text{⟦imita¦mimics⟧}\q
 [m] $\hat\theta^*$ : la statistica di ogni campione ripescato; la loro varietà misura l'incertezza
 @ the statistic of each resampled sample; their variety measures the uncertainty
 :::
-::: approfondimento Tirarsi su da soli ¦ Pulling oneself up
+::: approfondimento Origine del bootstrap ¦ Origin of the bootstrap
 Bradley Efron propose il metodo nel $1979$ e lo chiamò «bootstrap», dal linguetto degli stivali: in inglese tirarsi su con i propri stivali significa riuscire in un'impresa impossibile contando soltanto su di sé, come il barone di Münchhausen che esce dalla palude tirandosi per i capelli. Il nome confessa il sospetto che tutti provano la prima volta: da dove viene l'informazione nuova? Non ce n'è. Il metodo mostra quanta incertezza era già nei dati, e al posto di una formula usa migliaia di calcoli. Per questo è nato quando i calcolatori sono diventati abbastanza veloci.
 @ Bradley Efron proposed the method in $1979$ and called it “bootstrap”, from the loop on the back of a boot: in English pulling yourself up by your own bootstraps means managing an impossible feat relying only on yourself, like Baron Münchhausen who gets out of the swamp by pulling his own hair. The name confesses the suspicion everyone feels the first time: where does the new information come from? There is none. The method shows how much uncertainty was already in the data, and in place of a formula it uses thousands of calculations. This is why it was born when computers became fast enough.
 :::
@@ -107,7 +107,7 @@ Bradley Efron propose il metodo nel $1979$ e lo chiamò «bootstrap», dal lingu
 @ **Why resampling works.** The law of $\hat\theta-\theta$ depends on the distribution $F$ of the population. The sample has its own, $F_n$, which puts weight $\tfrac1n$ on each datum, and for large $n$ $F_n$ approaches $F$ at every point. If the law of the error depends continuously on $F$, replacing $F$ with $F_n$ changes little. Resampling is the way to calculate that replaced law without formulas. When continuity is missing the method fails: the maximum of a resampled sample coincides with the old one two times out of three, and its variety says little about that of the true maximum. $\square$
 
 # esempi
-::: esempio Due percorsi ¦ Two routes
+::: esempio Differenza fra due medie ¦ Difference of two means
 Otto mattine sul primo percorso danno media $24{,}5$ minuti e $s=2{,}45$; dieci sul secondo media $29{,}5$ e $s=3{,}37$. Quanto si risparmia col primo?
 @ Eight mornings on the first route give mean $24.5$ minutes and $s=2.45$; ten on the second mean $29.5$ and $s=3.37$. How much is saved with the first?
 **L'errore standard.** $\sqrt{\tfrac{2{,}45^2}8+\tfrac{3{,}37^2}{10}}=\sqrt{0{,}75+1{,}14}\approx 1{,}37$.
@@ -117,7 +117,7 @@ Otto mattine sul primo percorso danno media $24{,}5$ minuti e $s=2{,}45$; dieci 
 **L'intervallo.** $5\pm 2{,}9$: da $2{,}1$ a $7{,}9$ minuti. Il risparmio c'è, e la sua misura resta incerta.
 @ **The interval.** $5\pm 2.9$: from $2.1$ to $7.9$ minutes. There is a saving, and its size remains uncertain.
 :::
-::: esempio Coppie, oppure due gruppi ¦ Pairs, or two groups
+::: esempio Dati accoppiati e gruppi indipendenti ¦ Paired data and independent groups
 Nei dati del sonno ogni paziente aveva provato entrambe le sostanze. Che cosa accade trattando le venti misure come due gruppi di pazienti diversi? Le medie sono $0{,}75$ e $2{,}33$ ore, le deviazioni $1{,}79$ e $2{,}00$.
 @ In the sleep data each patient had tried both substances. What happens if the twenty measurements are treated as two groups of different patients? The means are $0.75$ and $2.33$ hours, the standard deviations $1.79$ and $2.00$.
 **Come gruppi.** L'errore standard è $\sqrt{\tfrac{1{,}79^2+2{,}00^2}{10}}\approx 0{,}85$, e l'intervallo va da $-0{,}2$ a $3{,}4$: lo zero è dentro.
@@ -151,21 +151,21 @@ Le colonne sono la stima, l'errore standard e i due estremi. La mediana, $10$, h
 @ The columns are the estimate, the standard error and the two ends. The median, $10$, has an interval that is asymmetric upwards, like the data. Changing statistic costs one word in the program: it is the reason for the method's success.
 
 # errori
-::: errore Quote fuori da zero e uno ¦ Shares outside zero and one
+::: errore Estremi impossibili per una proporzione ¦ Impossible endpoints for a proportion
 Un intervallo per una quota che arriva a $1{,}03$ o scende sotto zero segnala che la ricetta semplice è fuori dal suo campo. Tagliarlo a $1$ nasconde il sintomo; conviene usare Wilson.
 @ An interval for a share that reaches $1.03$ or goes below zero signals that the simple recipe is outside its field. Cutting it at $1$ hides the symptom; it is better to use Wilson.
 :::
-::: errore Ripescare per avere più dati ¦ Resampling to get more data
+::: errore Repliche confuse con dati nuovi ¦ Replicates confused with new data
 Diecimila campioni ripescati descrivono l'incertezza di dieci dati, e l'informazione resta quella di dieci. Aumentare $B$ rende liscio l'istogramma e lascia l'errore com'è.
 @ Ten thousand resampled samples describe the uncertainty of ten data, and the information stays that of ten. Increasing $B$ makes the histogram smooth and leaves the error as it is.
 :::
-::: errore Ripescare un dato alla volta quando sono legati ¦ Resampling one datum at a time when they are linked
+::: errore Ricampionamento di dati dipendenti ¦ Resampling of dependent data
 Con dati accoppiati si ripesca la coppia intera; con dati in fila nel tempo si ripescano blocchi. Rompere i legami cancella proprio la varietà da misurare.
 @ With paired data we resample the whole pair; with data in a time sequence we resample blocks. Breaking the links deletes precisely the variety to be measured.
 :::
 
 # esercizi
-::: esercizio Un sondaggio di classe ¦ A class poll [base]
+::: esercizio Intervallo di Wilson per una proporzione ¦ Wilson interval for a proportion [base]
 Su $150$ studenti $45$ vanno a scuola a piedi. Trova l'intervallo al $95\%$ con la ricetta semplice. È lecito usarla qui?
 @ Out of $150$ students $45$ walk to school. Find the interval at $95\%$ with the simple recipe. Is it legitimate to use it here?
 >>> soluzione
@@ -178,7 +178,7 @@ Su $150$ studenti $45$ vanno a scuola a piedi. Trova l'intervallo al $95\%$ con 
 **Il controllo.** $45$ successi e $105$ insuccessi: entrambi ben oltre una decina, e la ricetta va bene.
 @ **The check.** $45$ successes and $105$ failures: both well over ten or so, and the recipe is fine.
 :::
-::: esercizio Due classi ¦ Two classes [base]
+::: esercizio Intervallo per la differenza fra due classi ¦ Interval for the difference of two classes [base]
 Una classe di $40$ ha media $72$ e $s=8$, una di $50$ media $68$ e $s=9$. Trova l'intervallo al $95\%$ per la differenza, con moltiplicatore $1{,}99$.
 @ A class of $40$ has mean $72$ and $s=8$, one of $50$ mean $68$ and $s=9$. Find the interval at $95\%$ for the difference, with multiplier $1.99$.
 >>> soluzione
@@ -188,7 +188,7 @@ Una classe di $40$ ha media $72$ e $s=8$, una di $50$ media $68$ e $s=9$. Trova 
 **L'intervallo.** $4\pm 3{,}57$: da $0{,}4$ a $7{,}6$ punti.
 @ **The interval.** $4\pm 3.57$: from $0.4$ to $7.6$ points.
 :::
-::: esercizio Wilson senza successi ¦ Wilson without successes [medio]
+::: esercizio Intervallo di Wilson con zero successi ¦ Wilson interval with zero successes [medio]
 Mostra che con zero successi l'estremo superiore di Wilson è $\tfrac{z^2}{n+z^2}$. Calcolalo per $n=20$ e confrontalo con la regola del tre, $\tfrac3n$.
 @ Show that with zero successes Wilson's upper end is $\tfrac{z^2}{n+z^2}$. Calculate it for $n=20$ and compare it with the rule of three, $\tfrac3n$.
 >>> soluzione
@@ -201,7 +201,7 @@ Mostra che con zero successi l'estremo superiore di Wilson è $\tfrac{z^2}{n+z^2
 **Il confronto.** $\tfrac3{20}=0{,}15$. La regola del tre dà un limite da un lato solo, e quindi un po' più basso. Per $n$ grande i due diventano $\tfrac{3{,}84}n$ e $\tfrac3n$.
 @ **The comparison.** $\tfrac3{20}=0.15$. The rule of three gives a one-sided limit, and therefore a slightly lower one. For large $n$ the two become $\tfrac{3.84}n$ and $\tfrac3n$.
 :::
-::: esercizio Chi resta fuori ¦ Who is left out [medio]
+::: esercizio Valori esclusi da un campione bootstrap ¦ Values left out of a bootstrap sample [medio]
 In un campione ripescato di $n$ valori, con quale probabilità un certo dato manca? Calcolala per $n=10$ e per $n$ grande. Quanti dati diversi compaiono in media?
 @ In a resampled sample of $n$ values, with what probability is a given datum missing? Calculate it for $n=10$ and for large $n$. How many different data appear on average?
 >>> soluzione
@@ -214,7 +214,7 @@ In un campione ripescato di $n$ valori, con quale probabilità un certo dato man
 **I diversi.** In media il $63\%$ dei dati, sei o sette su dieci. Gli assenti sono utili: nell'apprendimento automatico servono a mettere alla prova un modello su dati che non ha visto.
 @ **The different ones.** On average $63\%$ of the data, six or seven out of ten. The absent ones are useful: in machine learning they serve to test a model on data it has not seen.
 :::
-::: esercizio Ripescare la media ¦ Resampling the mean [avanzato]
+::: esercizio Varianza bootstrap della media ¦ Bootstrap variance of the mean [avanzato]
 Mostra che la varianza della media ripescata è $\tfrac1{n^2}\sum_i(x_i-\bar x)^2$ e confrontala con $\tfrac{s^2}n$. Per le dieci spese, con $s=16{,}75$, quale errore standard ci si aspetta dal programma con $B$ enorme?
 @ Show that the variance of the resampled mean is $\tfrac1{n^2}\sum_i(x_i-\bar x)^2$ and compare it with $\tfrac{s^2}n$. For the ten expenses, with $s=16.75$, what standard error should we expect from the program with an enormous $B$?
 >>> soluzione
@@ -232,7 +232,7 @@ Mostra che la varianza della media ripescata è $\tfrac1{n^2}\sum_i(x_i-\bar x)^
 :::
 
 # domande
-::: domanda Il difetto della ricetta ¦ The flaw in the recipe
+::: domanda Limite dell'intervallo di Wald ¦ Limit of the Wald interval
 Perché con zero successi la ricetta semplice dà un intervallo di larghezza zero?
 @ Why does the simple recipe give an interval of zero width with zero successes?
 ( ) Perché la quota vera è davvero zero. | Zero su venti accade facilmente anche con una quota del $5\%$.
@@ -242,7 +242,7 @@ Perché con zero successi la ricetta semplice dà un intervallo di larghezza zer
 (x) Perché calcola l'errore standard in $\hat p=0$, dove $p(1-p)$ si annulla. | Wilson lo calcola in ogni $p$ che esamina.
 @ Because it calculates the standard error at $\hat p=0$, where $p(1-p)$ vanishes. | Wilson calculates it at every $p$ it examines.
 :::
-::: domanda Pneumatici ¦ Tyres
+::: domanda Vantaggio del confronto accoppiato ¦ Advantage of the paired comparison
 Due marche di pneumatici vengono montate ognuna su una ruota di dieci automobili. Come si confronta l'usura?
 @ Two brands of tyres are each fitted on one wheel of ten cars. How is the wear compared?
 ( ) Con la formula di Welch su due gruppi di dieci. | Lascia nell'errore la differenza fra automobilisti, che è enorme.
@@ -252,7 +252,7 @@ Due marche di pneumatici vengono montate ognuna su una ruota di dieci automobili
 (x) Con l'intervallo di Student sulle dieci differenze. | Ogni automobile confronta le due marche nelle stesse condizioni.
 @ With Student's interval on the ten differences. | Each car compares the two brands under the same conditions.
 :::
-::: domanda Aumentare le repliche ¦ Increasing the replications
+::: domanda Numero di repliche e incertezza ¦ Number of replicates and uncertainty
 Con otto dati e $B=1000$ l'errore standard ripescato è $3{,}1$. Con $B=1\,000\,000$ che cosa accade?
 @ With eight data and $B=1000$ the resampled standard error is $3.1$. With $B=1\,000\,000$ what happens?
 ( ) Diventa il valore vero. | Resta un'approssimazione basata su otto dati.

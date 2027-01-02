@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Matrimoni in chiesa e mortalità
+::: problema Correlazione di Yule fra matrimoni e mortalità
 Fra il $1866$ e il $1911$, in Inghilterra e Galles, la quota di matrimoni celebrati nella Chiesa anglicana e il tasso di mortalità ebbero una correlazione di $0{,}95$. Quarantasei anni di dati, un legame quasi perfetto. Per vivere più a lungo conviene sposarsi altrove?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Coppie senza legame
+::: previsione Correlazione fra passeggiate indipendenti
 Si generano migliaia di coppie di passeggiate a caso indipendenti, di cento passi. In quante la correlazione risulta «significativa» al $5\%$, con la formula solita?
 ( ) Circa il $5\%$.
 ( ) Circa il $20\%$.
@@ -78,7 +78,7 @@ $$\parte{v}{r(x_t,\,y_t)=0{,}85}\qquad\parte{d}{r(\Delta x_t,\,\Delta y_t)=-0{,}
 
 Superati questi controlli, resta la domanda di sempre: una correlazione vera può venire da una [causa comune](unit:variabili-congiunte-4).
 
-::: approfondimento La regressione che convinceva tutti
+::: approfondimento Granger e Newbold
 L'avviso di Yule fu dimenticato. Per decenni gli economisti pubblicarono regressioni fra serie in crescita, con $R^2$ vicini a uno. Nel $1974$ Clive Granger e Paul Newbold rifecero l'esperimento con il calcolatore: presero passeggiate a caso indipendenti, le misero in regressione l'una sull'altra, e trovarono un legame «significativo» in tre casi su quattro. Suggerirono un campanello d'allarme: un $R^2$ altissimo accompagnato da residui con forte memoria. Granger capì anche il rovescio della medaglia, cioè come riconoscere due serie che vagano legate da una corda, e per questo ebbe il premio Nobel per l'economia nel $2003$.
 :::
 
@@ -96,7 +96,7 @@ La correlazione tende a uno per qualunque coppia di serie in crescita, perché $
 
 ## Esempi svolti {#esempi}
 
-::: esempio Salgono insieme, si muovono al contrario
+::: esempio Correlazione dei livelli e delle variazioni
 $x$ vale $10,12,15,19$ e $z$ vale $50,55,59,62$. Calcolare la correlazione dei valori e quella delle variazioni.
 
 **I valori.** Scarti $-4,-2,1,5$ e $-6{,}5;\,-1{,}5;\ 2{,}5;\ 5{,}5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0{,}97$.
@@ -106,7 +106,7 @@ $x$ vale $10,12,15,19$ e $z$ vale $50,55,59,62$. Calcolare la correlazione dei v
 **La lettura.** Quando $x$ accelera $z$ rallenta. Le due correlazioni rispondono a domande diverse, ed entrambe sono giuste.
 :::
 
-::: esempio Quanto deve essere alta
+::: esempio Soglia di significatività con memoria
 Due serie giornaliere di cento valori hanno entrambe $\varphi=0{,}9$ e correlazione $0{,}45$. È un indizio?
 
 **Ingenuo.** La soglia al $5\%$ sarebbe $\tfrac{1{,}96}{10}\approx 0{,}20$: legame evidente.
@@ -151,21 +151,21 @@ La colonna dei valori sale con la lunghezza, quella delle variazioni resta attor
 
 ## Gli errori tipici {#errori}
 
-::: errore Sovrapporre due grafici con due assi
+::: errore Sovrapposizione di grafici a doppio asse
 Scegliendo le scale si fa combaciare quasi ogni coppia di curve in crescita. L'occhio vede un legame costruito da chi ha disegnato gli assi.
 :::
 
-::: errore Cercare il ritardo che funziona
+::: errore Ricerca del ritardo più favorevole
 Provando venti ritardi fra due serie con memoria si trova quasi sempre un picco. Il ritardo si sceglie prima, con una ragione, oppure si conferma su un altro periodo.
 :::
 
-::: errore Prendere le variazioni sempre
+::: errore Differenziazione applicata sempre
 Un legame lento, per esempio fra redditi e consumi, può sparire nelle variazioni mensili, dominate dal rumore. Si decide guardando come sono fatte le serie e quale domanda si pone.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quale rimedio [base]
+::: esercizio Scelta del rimedio [base]
 Per ogni coppia indica il sospetto e il primo rimedio: (a) gelati venduti e annegamenti, per mese; (b) prezzo di due case editrici in borsa, per giorno; (c) popolazione mondiale e numero di siti web, per anno.
 >>> soluzione
 **(a)** La stagione comune: destagionalizzare, o confrontare con lo stesso mese dell'anno prima.
@@ -175,7 +175,7 @@ Per ogni coppia indica il sospetto e il primo rimedio: (a) gelati venduti e anne
 **(c)** Due tendenze: correlare le crescite, sapendo che i dati annuali sono pochi.
 :::
 
-::: esercizio Due rette con rumore [base]
+::: esercizio Correlazione prodotta da due tendenze [base]
 $x_t=2t$ più rumore con deviazione $10$, $y_t=0{,}5t$ più rumore con deviazione $3$, indipendenti, con $n=50$. Stima la correlazione con la formula della dimostrazione, usando $V\approx 208$.
 >>> soluzione
 **I fattori.** $1+\tfrac{100}{4\cdot 208}\approx 1{,}12$ e $1+\tfrac9{0{,}25\cdot 208}\approx 1{,}17$.
@@ -183,7 +183,7 @@ $x_t=2t$ più rumore con deviazione $10$, $y_t=0{,}5t$ più rumore con deviazion
 **La correlazione.** $\tfrac1{\sqrt{1{,}12\cdot 1{,}17}}\approx 0{,}87$, senza alcun legame.
 :::
 
-::: esercizio Togliere il tempo [medio]
+::: esercizio Correlazione parziale rispetto al tempo [medio]
 Due serie hanno correlazione $0{,}81$ fra loro e $0{,}9$ ciascuna con il tempo. La correlazione al netto del tempo è $\dfrac{r_{xy}-r_{xt}r_{yt}}{\sqrt{(1-r_{xt}^2)(1-r_{yt}^2)}}$. Calcolala e interpreta. Con quale tecnica della regressione si ottiene lo stesso risultato?
 >>> soluzione
 **Il valore.** $\tfrac{0{,}81-0{,}81}{0{,}19}=0$.
@@ -193,7 +193,7 @@ Due serie hanno correlazione $0{,}81$ fra loro e $0{,}9$ ciascuna con il tempo. 
 **La tecnica.** Aggiungere il tempo come colonna, oppure correlare i residui delle due rette sul tempo: è la [proprietà](unit:regressione-3) dei coefficienti fra gli altri.
 :::
 
-::: esercizio Una memoria sola [medio]
+::: esercizio Memoria in una sola delle due serie [medio]
 Una serie ha $\varphi=0{,}95$, l'altra è rumore puro. Quanto vale $n_{\text{eff}}$ per la loro correlazione, con $n=100$? E se la seconda ha $\varphi'=0{,}5$? Perché basta «sbiancare» una delle due, cioè sostituirla con le sue scosse?
 >>> soluzione
 **Con il rumore.** Prodotto zero: $n_{\text{eff}}=100$.
@@ -203,7 +203,7 @@ Una serie ha $\varphi=0{,}95$, l'altra è rumore puro. Quanto vale $n_{\text{eff
 **Sbiancare.** Le scosse hanno memoria zero, e il prodotto delle memorie si annulla. La formula solita torna valida.
 :::
 
-::: esercizio La corda [avanzato]
+::: esercizio Cointegrazione [avanzato]
 $w_t$ è una passeggiata a caso, $x_t=w_t+u_t$ e $y_t=2w_t+v_t$, con $u$ e $v$ rumori indipendenti. Mostra che $x$ e $y$ vagano e che esiste una combinazione stazionaria. Perché correlare le variazioni sottovaluta il loro legame?
 >>> soluzione
 **Vagano.** Contengono $w_t$, la cui varianza cresce con $t$.
@@ -215,21 +215,21 @@ $w_t$ è una passeggiata a caso, $x_t=w_t+u_t$ e $y_t=2w_t+v_t$, con $u$ e $v$ r
 
 ## Hai capito? {#domande}
 
-::: domanda Una serie più lunga
+::: domanda Correlazione spuria e lunghezza della serie
 La correlazione fra due indici su dieci anni di dati mensili è $0{,}8$. Il collega propone di allungare a trent'anni per esserne sicuri. Basta?
 ( ) Sì: con più dati il caso si riduce. | Vale per dati indipendenti.
 (x) No: se vagano, serie più lunghe danno falsi allarmi più frequenti. | Va cambiata la domanda, passando alle variazioni o a un controllo della loro distanza.
 ( ) Sì, purché la correlazione resti sopra $0{,}5$. | Capita in quattro coppie su dieci senza alcun legame.
 :::
 
-::: domanda Il campanello d'allarme
+::: domanda Indizi di una regressione spuria
 Una regressione fra due serie ha $R^2=0{,}97$ e residui che restano per anni sopra zero e poi per anni sotto. Che cosa sospetti?
 ( ) Un errore di arrotondamento. | Lascerebbe residui minuscoli e disordinati.
 (x) Una regressione fra serie che vagano, con errori standard privi di valore. | È il segnale indicato da Granger e Newbold.
 ( ) Un modello eccellente con un piccolo difetto. | Il difetto riguarda proprio l'indipendenza su cui si basano gli errori.
 :::
 
-::: domanda I matrimoni di Yule
+::: domanda Spiegazione della correlazione di Yule
 Come si spiega la correlazione $0{,}95$ fra matrimoni in chiesa e mortalità?
 ( ) Il matrimonio religioso accorcia la vita. | Nessuno dei due passi, anno per anno, lo suggerisce.
 (x) Entrambe le serie calarono lentamente, per motivi diversi, in un Paese che cambiava. | Quarantasei anni contengono una sola coincidenza: due discese.

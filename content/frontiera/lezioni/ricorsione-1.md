@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanti file ci sono in questa cartella
+::: problema Conteggio dei file in cartelle annidate
 Una cartella contiene file e altre cartelle, che a loro volta contengono file e cartelle, e così via. Quanti file ci sono in tutto?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 Il primo laboratorio esegue il fattoriale, il prodotto dei numeri da $1$ a $n$: $4!=4\cdot 3\cdot 2\cdot 1=24$. La funzione moltiplica $n$ per il fattoriale di $n-1$.
 
-::: previsione La prima moltiplicazione
+::: previsione Ordine delle moltiplicazioni nel fattoriale
 Si chiama la funzione con $n=4$. Quando viene eseguita la prima moltiplicazione?
 ( ) Subito: $4\cdot 3$.
 ( ) Alla seconda chiamata.
@@ -53,7 +53,7 @@ Avanza un passo alla volta. A sinistra la riga in esecuzione, a destra la **pila
 
 La discesa apre le chiamate, la risalita le chiude. Il punto di svolta è il caso con $n=0$. Ogni chiamata conserva il proprio valore di $n$: le cinque variabili hanno lo stesso nome e vivono separate, una per ogni chiamata aperta.
 
-::: previsione Quando le domande sono due
+::: previsione Ricorsione doppia di Fibonacci
 I numeri di Fibonacci si ottengono sommando i due precedenti: $0,1,1,2,3,5,\dots$ La funzione per il numero di posto $n$ chiama sé stessa due volte, con $n-1$ e con $n-2$, e risponde subito per $n=0$ e $n=1$. Quante chiamate in tutto servono per $n=4$?
 ( ) Cinque, una per ogni numero da $0$ a $4$.
 ( ) Otto.
@@ -123,7 +123,7 @@ La dimostrazione ricalca la funzione: il caso base del programma è la base dell
 
 ## Esempi svolti {#esempi}
 
-::: esempio I file della cartella
+::: esempio Funzione di conteggio su un albero di cartelle
 Scrivere una funzione che conti i file di una cartella con sottocartelle.
 
 **La rappresentazione.** Descriviamo una cartella con un dizionario: a ogni nome corrisponde la dimensione, se è un file, oppure un altro dizionario, se è una cartella.
@@ -157,7 +157,7 @@ print(conta_file(corso))
 I quattro file sono `appunti.txt`, `a.py`, `b.py` e `c.py`. La funzione ha attraversato tre livelli, e nel codice compare un ciclo solo.
 :::
 
-::: esempio La somma delle cifre
+::: esempio Somma ricorsiva delle cifre
 Scrivere una funzione che sommi le cifre di un numero intero positivo, per esempio $4725\to 18$.
 
 **Il problema più piccolo.** Togliendo l'ultima cifra resta un numero più corto: $472$. La somma cercata è quella di $472$ più l'ultima cifra, $5$.
@@ -182,7 +182,7 @@ print(somma_cifre(4725))
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare il caso base
+::: errore Caso base omesso
 Se nessun caso risponde direttamente, la catena di chiamate continua finché la memoria riservata alla pila si esaurisce. Python interrompe il programma con l'errore `RecursionError`.
 
 ```python Senza caso base
@@ -198,17 +198,17 @@ pila esaurita
 ```
 :::
 
-::: errore Avvicinarsi al caso base senza raggiungerlo
+::: errore Caso base irraggiungibile
 Il caso base può esistere e restare irraggiungibile. La funzione `fattoriale` chiamata con $-1$ passa a $-2$, $-3$ e così via, allontanandosi da $0$. Con $2{,}5$ passa a $1{,}5$, $0{,}5$, $-0{,}5$ e salta lo zero. Conviene controllare l'argomento prima di cominciare, oppure scrivere la condizione in modo che nessun valore possa sfuggire.
 :::
 
-::: errore Perdere la risposta
+::: errore Valore restituito non utilizzato
 Una chiamata ricorsiva restituisce un valore, e quel valore va usato. Scrivere `somma_cifre(n // 10)` su una riga isolata, senza `return` e senza assegnamento, esegue il calcolo e ne butta via il risultato. L'errore è insidioso perché il programma termina regolarmente e restituisce `None`.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire una funzione [base]
+::: esercizio Traccia di una funzione ricorsiva [base]
 Che cosa restituisce `f(3)`, e quante chiamate vengono aperte?
 
 ```python Una funzione da seguire
@@ -229,7 +229,7 @@ print(f(10))
 **Le chiamate.** Sono quattro: gli argomenti $3$, $2$, $1$, $0$. La funzione somma i numeri da $1$ a $n$: per $n=10$ dà infatti $55$.
 :::
 
-::: esercizio Per quali numeri termina [base]
+::: esercizio Dominio di terminazione [base]
 Una funzione `g` restituisce $1$ se $n=1$, altrimenti $n\cdot g(n-2)$. Per quali interi $n$ termina? Che cosa calcola quando termina?
 >>> soluzione
 **I dispari positivi.** Partendo da $7$ si passa per $5$, $3$ e $1$: il caso base viene raggiunto. Accade per ogni $n$ dispari positivo.
@@ -239,7 +239,7 @@ Una funzione `g` restituisce $1$ se $n=1$, altrimenti $n\cdot g(n-2)$. Per quali
 **Che cosa calcola.** Il prodotto dei dispari fino a $n$: $g(7)=7\cdot 5\cdot 3\cdot 1=105$. Per comprendere i pari basta aggiungere un secondo caso base, per esempio $g(0)=1$.
 :::
 
-::: esercizio Prima o dopo la chiamata [medio]
+::: esercizio Ordine fra stampa e chiamata [medio]
 Due funzioni differiscono soltanto per la posizione di `print`. Che cosa stampano con $n=3$?
 
 ```python Due posizioni per la stessa riga
@@ -268,7 +268,7 @@ dopo(5)
 **La regola.** Ciò che precede la chiamata ricorsiva avviene in ordine di apertura, ciò che la segue in ordine di chiusura. È la stessa ragione per cui le moltiplicazioni del fattoriale cominciano dal numero più piccolo.
 :::
 
-::: esercizio Una parola al contrario [medio]
+::: esercizio Inversione ricorsiva di una stringa [medio]
 Scrivi una funzione ricorsiva che rovesci una stringa, e segui l'esecuzione con `"roma"`.
 >>> soluzione
 **Il problema più piccolo.** Se si sa rovesciare la stringa senza il primo carattere, basta aggiungere quel carattere in fondo.
@@ -291,7 +291,7 @@ amor
 **La traccia.** Le chiamate ricevono `roma`, `oma`, `ma`, `a` e la stringa vuota. Al ritorno si formano `a`, `am`, `amo`, `amor`.
 :::
 
-::: esercizio I modi di salire una scala [avanzato]
+::: esercizio Salite di una scala a passi di uno o due [avanzato]
 Una scala ha $n$ gradini e a ogni passo se ne possono salire uno o due. In quanti modi si arriva in cima? Trova una definizione ricorsiva e calcola il risultato per $n=5$.
 >>> soluzione
 **L'ultimo passo.** Per arrivare al gradino $n$ si parte dal gradino $n-1$, con un passo da uno, oppure dal gradino $n-2$, con un passo da due. I due casi si escludono e coprono tutte le possibilità.
@@ -305,21 +305,21 @@ Una scala ha $n$ gradini e a ogni passo se ne possono salire uno o due. In quant
 
 ## Hai capito? {#domande}
 
-::: domanda A che cosa serve il caso base
+::: domanda Conseguenze dell'eliminazione del caso base
 Che cosa accade se da una funzione ricorsiva corretta si elimina il caso base?
 ( ) Il risultato diventa sbagliato di uno. | Il risultato manca del tutto: senza una chiamata che risponde da sola nessuna risposta può tornare indietro.
 (x) Le chiamate si aprono finché la pila si esaurisce. | Il caso base è l'unico punto in cui la discesa si ferma. Senza di esso ogni chiamata ne apre un'altra.
 ( ) La funzione diventa più lenta e dà lo stesso risultato. | Il tempo è l'aspetto secondario: la funzione smette di terminare.
 :::
 
-::: domanda La pila al punto più profondo
+::: domanda Profondità massima della pila
 Durante il calcolo del fattoriale di $5$, quante chiamate sono aperte nel momento in cui viene raggiunto il caso base?
 ( ) Una, perché le precedenti sono già concluse. | Le precedenti aspettano la risposta di quella successiva: restano tutte aperte.
 ( ) Cinque. | Mancherebbe la chiamata del caso base. Gli argomenti vanno da $5$ a $0$, e sono sei.
 (x) Sei. | Sono aperte le chiamate con argomento $5$, $4$, $3$, $2$, $1$ e $0$. La profondità è $n+1$.
 :::
 
-::: domanda Il nome delle variabili
+::: domanda Ambiente locale di ogni chiamata
 Durante l'esecuzione di `fattoriale(4)` esistono più chiamate con una variabile di nome `n`. Come fanno a restare distinte?
 (x) Ogni chiamata ha il proprio record di attivazione, con la sua `n`. | Il nome è lo stesso, lo spazio di memoria è diverso. Quando una chiamata si chiude, quella sotto ritrova il proprio valore intatto.
 ( ) Il valore di `n` viene sovrascritto e poi ricalcolato al ritorno. | Se fosse così, dopo il ritorno di `fattoriale(0)` tutte le chiamate avrebbero $n=0$ e il prodotto sarebbe zero.

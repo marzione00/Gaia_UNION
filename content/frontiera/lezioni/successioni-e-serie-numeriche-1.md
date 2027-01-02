@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La pallina che rimbalza per sempre
+::: problema Distanza totale di una pallina che rimbalza
 Una pallina cade da un metro e a ogni rimbalzo risale a tre quarti dell'altezza precedente. I rimbalzi sono infiniti. Quanta strada percorre in tutto? E quanto tempo ci mette a fermarsi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Addendi sempre più piccoli
+::: previsione Serie armonica
 Si somma $1+\tfrac12+\tfrac13+\tfrac14+\dots$ senza fermarsi mai. Che cosa accade?
 ( ) La somma si ferma vicino a $2$.
 ( ) La somma si ferma vicino a $15$.
@@ -82,7 +82,7 @@ La quarta riga contiene un avvertimento utile. Se gli addendi si avvicinano a un
 
 Due serie convergenti si possono sommare termine a termine e moltiplicare per un numero, e i risultati si comportano come ci si aspetta. Togliere o cambiare un numero finito di addendi modifica la somma e lascia intatta la convergenza: decide sempre la coda, cioè ciò che accade da un certo punto in poi.
 
-::: approfondimento Che cosa dice davvero Zenone
+::: approfondimento Paradosso di Zenone
 Achille insegue la tartaruga. Quando raggiunge il punto dove lei si trovava, lei è già un poco avanti, e così all'infinito. Il racconto elenca infinite tappe, e tutte insieme durano un tempo finito, perché i tempi formano una serie geometrica. La matematica risolve quindi una parte del paradosso: la somma esiste e si calcola. Resta la domanda fisica: spazio e tempo si possono dividere davvero senza fine? Nessuna misura lo ha mai verificato sotto i $10^{-19}$ metri. L'analisi descrive il movimento con una retta senza buchi perché funziona in modo eccellente; che la natura sia fatta così è un'altra affermazione.
 :::
 
@@ -94,7 +94,7 @@ Achille insegue la tartaruga. Quando raggiunge il punto dove lei si trovava, lei
 
 ## Esempi svolti {#esempi}
 
-::: esempio I conti della pallina
+::: esempio Somma di una serie geometrica
 La pallina cade da $1$ m e risale ogni volta a tre quarti.
 
 **La strada.** Un metro in discesa, poi ogni rimbalzo conta due volte: $1+2\left(\tfrac34+\tfrac9{16}+\dots\right)=1+2\cdot\dfrac{3/4}{1-3/4}=7$ m.
@@ -104,7 +104,7 @@ La pallina cade da $1$ m e risale ogni volta a tre quarti.
 **La somma.** $0{,}4515\cdot\dfrac{1+0{,}866}{1-0{,}866}\approx 6{,}3$ s. Infiniti rimbalzi in poco più di sei secondi.
 :::
 
-::: esempio Un farmaco a dosi ripetute
+::: esempio Accumulo di un farmaco
 Un farmaco ha emivita di $6$ ore: in quel tempo la quantità nel sangue si dimezza. Se ne prendono $200$ mg ogni $8$ ore. A quanto si stabilizza?
 
 **Il rapporto.** Dopo $8$ ore resta la frazione $q=2^{-8/6}\approx 0{,}397$.
@@ -114,7 +114,7 @@ Un farmaco ha emivita di $6$ ore: in quel tempo la quantità nel sangue si dimez
 **L'oscillazione.** Subito prima della dose successiva ne restano $132$. Il livello oscilla fra i due valori: è il calcolo da cui nasce l'intervallo fra una compressa e l'altra. Il dosaggio lo decide il medico, che conosce anche il resto.
 :::
 
-::: esempio Libri oltre il bordo del tavolo
+::: esempio Sporgenza di una pila di libri
 Impilando libri uguali, quanto può sporgere il più alto rispetto al bordo?
 
 **La regola.** Il libro più alto sporge di $\tfrac12$ della propria lunghezza sul secondo, il secondo di $\tfrac14$ sul terzo, il terzo di $\tfrac16$, e così via.
@@ -147,21 +147,21 @@ Ogni quattro unità in più servono circa cinquantacinque volte più termini, ci
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che addendi piccoli diano una somma finita
+::: errore Addendi infinitesimi e convergenza
 La serie armonica è il controesempio da ricordare. Gli addendi devono tendere a zero **abbastanza in fretta**, e la terza lezione misura quanto.
 :::
 
-::: errore Fidarsi di una somma che sembra ferma
+::: errore Convergenza dedotta da un calcolo numerico
 Dopo un milione di termini la somma armonica cambia alla sesta cifra decimale. Un calcolatore in virgola mobile finirebbe per fermarla davvero, e il motivo sarebbe l'arrotondamento.
 :::
 
-::: errore Usare la formula geometrica fuori dal suo campo
+::: errore Formula geometrica fuori dal suo dominio
 Con $q=2$ la formula darebbe $1+2+4+\dots=-1$. Prima di applicarla si controlla che $|q|<1$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dove vanno [base]
+::: esercizio Limiti di successioni elementari [base]
 Per ogni successione trova il limite, se esiste: $\tfrac{3n+5}{n}$; $\tfrac{(-1)^n}n$; $2^n$; $\cos(\pi n)$.
 >>> soluzione
 **Le prime due.** $3+\tfrac5n\to3$. La seconda cambia segno e si schiaccia su $0$.
@@ -169,7 +169,7 @@ Per ogni successione trova il limite, se esiste: $\tfrac{3n+5}{n}$; $\tfrac{(-1)
 **Le altre.** $2^n\to+\infty$. $\cos(\pi n)=(-1)^n$ oscilla fra $1$ e $-1$: nessun limite.
 :::
 
-::: esercizio Tre serie geometriche [base]
+::: esercizio Somme di tre serie geometriche [base]
 Calcola $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0{,}3+0{,}03+0{,}003+\dots$
 >>> soluzione
 **La prima.** $q=\tfrac13$: $\tfrac1{1-1/3}=\tfrac32$.
@@ -179,7 +179,7 @@ Calcola $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0{,}3+
 **La terza.** $\tfrac{0{,}3}{0{,}9}=\tfrac13$: è la scrittura decimale di un terzo.
 :::
 
-::: esercizio Quanta torta mangia ciascuno [medio]
+::: esercizio Divisione ripetuta in parti uguali [medio]
 Tre amici dividono una torta in quattro parti e ne prendono una ciascuno. Con la parte avanzata ripetono il gioco, e così via. Quanta torta tocca a ciascuno? Verifica con una serie.
 >>> soluzione
 **Il ragionamento rapido.** Le parti sono sempre uguali fra loro, e l'avanzo tende a zero: $\tfrac13$.
@@ -187,7 +187,7 @@ Tre amici dividono una torta in quattro parti e ne prendono una ciascuno. Con la
 **La serie.** $\tfrac14+\tfrac1{16}+\tfrac1{64}+\dots=\dfrac{1/4}{1-1/4}=\tfrac13$.
 :::
 
-::: esercizio Una somma che si accorcia [medio]
+::: esercizio Serie telescopica [medio]
 Calcola $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ osservando che $\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}$.
 >>> soluzione
 **Le somme parziali.** $\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\dots+\left(\tfrac1n-\tfrac1{n+1}\right)=1-\tfrac1{n+1}$.
@@ -195,7 +195,7 @@ Calcola $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ osservando che $\dfrac1{n(n+1)}=\dfra
 **Il limite.** $1$. Poiché $\tfrac1{(n+1)^2}<\tfrac1{n(n+1)}$, ne segue che $\sum\tfrac1{n^2}$ resta sotto $2$.
 :::
 
-::: esercizio Togliere una cifra [avanzato]
+::: esercizio Serie armonica priva di una cifra [avanzato]
 Dalla serie armonica si cancellano tutti i termini il cui denominatore contiene la cifra $9$. Dimostra che la serie rimasta converge.
 >>> soluzione
 **Contare per lunghezza.** I numeri di $k$ cifre senza il $9$ sono $8\cdot 9^{k-1}$: otto scelte per la prima cifra, nove per le altre.
@@ -209,21 +209,21 @@ Dalla serie armonica si cancellano tutti i termini il cui denominatore contiene 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa prova un esperimento
+::: domanda Limiti di una verifica numerica
 Un programma somma un miliardo di termini di una serie e il risultato cambia ormai soltanto alla nona cifra. Che cosa se ne può concludere?
 ( ) La serie converge. | Anche la serie armonica si comporta così.
 (x) Niente di certo sulla convergenza. | Serve un ragionamento sulla velocità con cui calano gli addendi.
 ( ) La somma è giusta alla nona cifra. | I termini che restano sono infiniti, e insieme possono pesare molto.
 :::
 
-::: domanda Termini che si fermano a un decimo
+::: domanda Condizione necessaria di convergenza
 Gli addendi di una serie tendono a $0{,}1$. La serie:
 ( ) Converge a $0{,}1$. | $0{,}1$ è il limite degli addendi; le somme fanno un'altra strada.
 ( ) Converge se gli addendi decrescono. | Anche decrescendo, a ogni passo se ne aggiunge almeno un decimo.
 (x) Diverge. | Da un certo punto in poi ogni dieci termini la somma cresce di quasi uno.
 :::
 
-::: domanda Il rapporto giusto
+::: domanda Ragione di una serie dalla sua somma
 Quale serie geometrica ha per somma $4$, con primo termine $1$?
 (x) Quella con $q=\tfrac34$. | $\tfrac1{1-q}=4$ dà $1-q=\tfrac14$.
 ( ) Quella con $q=\tfrac14$. | La somma sarebbe $\tfrac43$.

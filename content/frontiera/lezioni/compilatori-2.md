@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una calcolatrice senza parentesi
+::: problema Notazione polacca inversa
 Nel $1972$ arrivò una calcolatrice tascabile da scienziati a cui mancavano due tasti: le parentesi e l'uguale. Per calcolare $(3+4)\cdot5$ si premeva `3`, invio, `4`, `+`, `5`, `×`. Chi ci si abituava la trovava più veloce di tutte le altre, e nessuna formula la metteva in difficoltà. Come può una fila di tasti, senza parentesi, dire tutto quello che dice una formula?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanto è alta la pila?
+::: previsione Altezza della pila di valutazione
 Si calcola $(a+b)\cdot(c+d)$ con una pila, da sinistra a destra. Quanti valori ci sono sulla pila nel momento in cui è più alta?
 ( ) Due, perché ogni operazione ne usa due.
 (x) Tre.
@@ -79,7 +79,7 @@ L'indirizzo di «fine» è ignoto quando si scrive il primo salto: si lascia il 
 Eseguire $C(e)$ partendo da una pila $s$ termina con la pila $s$ e in cima il valore di $e$; i nomi restano com'erano.
 :::
 
-::: approfondimento Una macchina che non esiste
+::: approfondimento Macchine virtuali a pila
 La notazione senza parentesi viene dal logico Jan Łukasiewicz, che negli anni Venti scriveva il segno davanti agli argomenti; metterlo dopo fu un'idea dei primi anni dell'informatica, e nel $1961$ la Burroughs presentò un calcolatore vero, il B5000, con la pila al posto dei registri. Oggi la pila vive soprattutto in macchine immaginarie. Java, nel $1995$, compilava per una macchina a pila uguale ovunque, e ogni calcolatore vero la imitava: lo stesso file girava su tutti. Python fa lo stesso, e le sue istruzioni si leggono con il modulo `dis`. Dal $2017$ i programmi che i browser scaricano in WebAssembly sono istruzioni per una macchina a pila. Il motivo è sempre quello: tradurre verso una pila è facile e dimostrabile, e il lavoro sporco con i registri si rimanda alla [quarta lezione](unit:compilatori-4).
 :::
 
@@ -95,7 +95,7 @@ Una somma di $n$ termini raccolta a sinistra ha $h=2$, raccolta a destra $h=n$. 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un valore assoluto
+::: esempio Traduzione di una scelta
 `if x > 0: y = x` altrimenti `y = 0 - x`, con $x=-5$. Le istruzioni sono undici.
 
 **La scelta.** $1$ leggi x, $2$ metti 0, $3$ fai >, $4$ se falso salta a $8$. La pila passa da $[-5]$ a $[-5,0]$ a $[\text{falso}]$, e il salto la svuota.
@@ -160,21 +160,21 @@ La prima riga è la formula senza parentesi. Le due somme danno lo stesso valore
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere i due valori nell'ordine sbagliato
+::: errore Ordine degli operandi
 Il primo che si toglie è quello di **destra**: è salito per ultimo. Con la somma l'errore è invisibile, con la sottrazione $8-3$ diventa $-5$.
 :::
 
-::: errore Dimenticare il salto in fondo al primo ramo
+::: errore Salto omesso dopo il primo ramo
 Un `if` con un `else` vuole due salti: uno all'inizio per evitare il primo ramo, uno alla fine del primo per evitare il secondo. Senza, si eseguono tutti e due.
 :::
 
-::: errore Lasciare valori sulla pila
+::: errore Valori residui sulla pila
 Dopo una riga intera la pila deve tornare com'era. Una traduzione che dimentica un valore a ogni giro di un ciclo funziona nelle prove brevi e riempie la memoria in quelle lunghe.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Togliere le parentesi [base]
+::: esercizio Conversione in notazione postfissa [base]
 Scrivi in notazione polacca inversa: (a) $(3+4)\cdot5$; (b) $3+4\cdot5$; (c) $(8-2)-(5-1)$. Poi calcola $7\;2\;3\;\times\;-$.
 >>> soluzione
 **(a)** $3\;4\;+\;5\;\times$. **(b)** $3\;4\;5\;\times\;+$. **(c)** $8\;2\;-\;5\;1\;-\;-$.
@@ -182,7 +182,7 @@ Scrivi in notazione polacca inversa: (a) $(3+4)\cdot5$; (b) $3+4\cdot5$; (c) $(8
 **Il calcolo.** $2\cdot3=6$ prende il posto dei due in cima; poi $7-6=1$.
 :::
 
-::: esercizio L'altezza della pila [base]
+::: esercizio Calcolo dell'altezza della pila [base]
 Con $h(a\circ b)=\max(h(a),1+h(b))$ e $h=1$ per le foglie, calcola l'altezza di: (a) $a-b$; (b) $a\cdot b+c\cdot d$; (c) $a\cdot(b+c\cdot(d+e))$.
 >>> soluzione
 **(a)** $\max(1,2)=2$. **(b)** I due prodotti hanno $2$: $\max(2,1+2)=3$.
@@ -190,7 +190,7 @@ Con $h(a\circ b)=\max(h(a),1+h(b))$ e $h=1$ per le foglie, calcola l'altezza di:
 **(c)** Da dentro: $d+e$ dà $2$; $c\cdot(\dots)$ dà $3$; $b+\dots$ dà $4$; $a\cdot\dots$ dà $5$. Ogni lettera aspetta quella che segue.
 :::
 
-::: esercizio Contare le istruzioni di un ciclo [medio]
+::: esercizio Numero di istruzioni eseguite da un ciclo [medio]
 Il ciclo del laboratorio somma i quadrati da $1$ a $n$. Le istruzioni sono: $4$ per le prime due righe, $4$ per la condizione con il suo salto, $6$ per `s = s + i * i`, $4$ per `i = i + 1`, $1$ per tornare. Quante se ne eseguono in funzione di $n$? Controlla con $n=4$.
 >>> soluzione
 **Il conto.** La condizione si controlla $n+1$ volte, il corpo e il ritorno $n$ volte: $4+4(n+1)+(6+4+1)\,n=8+15n$.
@@ -198,7 +198,7 @@ Il ciclo del laboratorio somma i quadrati da $1$ a $n$. Le istruzioni sono: $4$ 
 **Con $n=4$.** $8+60=68$, come nel laboratorio. Le istruzioni **scritte** sono $19$ qualunque sia $n$.
 :::
 
-::: esercizio Scambiare i figli [medio]
+::: esercizio Ordine di valutazione ottimale [medio]
 Per $a\circ b$ con $\circ$ somma o prodotto si può calcolare prima $b$ e poi $a$. (a) Con quale regola si sceglie l'ordine per tenere bassa la pila? (b) Quanto scende l'altezza di $a+(b+(c+d))$? (c) Quando lo scambio cambierebbe il significato, anche con la somma?
 >>> soluzione
 **(a)** Prima il figlio che vuole più spazio. Se $h(a)\ne h(b)$, l'altezza diventa $\max(h(a),h(b))$; se sono uguali è $h(a)+1$.
@@ -208,7 +208,7 @@ Per $a\circ b$ con $\circ$ somma o prodotto si può calcolare prima $b$ e poi $a
 **(c)** Se i figli sono chiamate di funzione con effetti: `leggi() + leggi()` prende due righe da un file, e chi va prima conta. Serve sapere che sono [pure](unit:oggetti-e-funzioni-3).
 :::
 
-::: esercizio Fermarsi a metà [avanzato]
+::: esercizio Valutazione abbreviata [avanzato]
 `a and b` deve calcolare `b` soltanto se `a` è vero. (a) Traducilo con i sei tipi di istruzione, usando i salti. (b) Dimostra che lascia sulla pila un valore solo, in ogni caso. (c) Perché la legge di sopra, che calcola sempre tutti e due i figli, sarebbe sbagliata per `n != 0 and s / n > 2`?
 >>> soluzione
 **(a)** $C(a)$; `se falso salta a` F; $C(b)$; `salta a` E; F: `metti falso`; E: ciò che segue.
@@ -220,21 +220,21 @@ Per $a\circ b$ con $\circ$ somma o prodotto si può calcolare prima $b$ e poi $a
 
 ## Hai capito? {#domande}
 
-::: domanda Perché bastano le posizioni
+::: domanda Informazione contenuta nell'ordine
 In $3\;4\;+\;5\;\times$ mancano le parentesi. Che cosa le sostituisce?
 ( ) Un accordo fra chi scrive e chi legge, caso per caso. | La regola è una sola per tutte le formule.
 (x) Il punto in cui compare ogni segno: agisce sui due valori appena prima di lui. | Ogni segno trova i suoi argomenti in cima alla pila.
 ( ) La precedenza del $\times$ sul $+$. | Qui le precedenze sono sparite: il $+$ agisce per primo.
 :::
 
-::: domanda L'ipotesi giusta per l'induzione
+::: domanda Ipotesi induttiva rafforzata
 Nella prova, perché si parla di una pila di partenza qualunque?
 (x) Perché il figlio di destra comincia con il valore del sinistro già appoggiato. | Se l'ipotesi valesse soltanto per la pila vuota, lì mancherebbe.
 ( ) Perché la pila può essere piena. | La prova suppone che lo spazio basti.
 ( ) Per rendere la frase più generale, senza un vero motivo. | Con la frase meno generale l'induzione si ferma.
 :::
 
-::: domanda Il salto da riempire
+::: domanda Indirizzo di salto da completare
 Mentre si traduce un ciclo, perché il primo salto resta per un po' senza destinazione?
 (x) Perché la lunghezza del corpo è ancora ignota. | Si saprà dove finisce dopo averlo tradotto.
 ( ) Perché i salti si scrivono sempre alla fine. | Quello che torna all'inizio conosce già il suo indirizzo.

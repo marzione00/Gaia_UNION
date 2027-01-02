@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La data al contrario ¦ The date the other way round
+::: problema Propagazione di una modifica ¦ Propagation of a change
 Un'azienda decide di scrivere le date con l'anno davanti. Si cambia una riga, nel modulo che le scrive sullo schermo. Il giorno dopo le fatture escono senza scadenza, le etichette dei pacchi sono in disordine e un rapporto mensile somma i giorni agli anni. I tre pezzi rotti non sapevano di dipendere da quella riga, e nessuno sapeva di loro. Si poteva **prevedere** dove sarebbe arrivato il cambiamento?
 @ A company decides to write dates with the year first. One line is changed, in the module that writes them on the screen. The next day the invoices come out without a due date, the parcel labels are out of order and a monthly report adds days to years. The three broken pieces did not know they depended on that line, and nobody knew about them. Could one have **foreseen** where the change would reach?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ A wall can be seen. A dependency can be hidden: a file format, a column name, an order that someone takes for granted. The dates were a dependency of this kind.
 
 # esperimento
-::: previsione Una freccia sola ¦ A single arrow
+::: previsione Dipendenza che crea un ciclo ¦ Dependency that creates a cycle
 Un negozio ha cinque moduli. `schermo` usa `ordini` e `clienti`; `ordini` usa `prezzi` e `clienti`; `clienti` e `prezzi` usano `archivio`; e `archivio`, per un dettaglio, usa `ordini`. Si cambia `prezzi`. Quanti moduli, lui compreso, possono risentirne?
 @ A shop has five modules. `screen` uses `orders` and `clients`; `orders` uses `prices` and `clients`; `clients` and `prices` use `store`; and `store`, for a detail, uses `orders`. We change `prices`. How many modules, itself included, can feel it?
 ( ) Due: `prezzi` e `ordini`, che lo usa.
@@ -71,7 +71,7 @@ Se $A$ usa $B$ e la freccia chiude un giro, si può scrivere un'interfaccia $I$ 
 @ **Numbers that promise.** A library publishes its versions with three numbers, for example $2.4.1$. The third grows for a correction, the second for a novelty that leaves the earlier promises valid, the first when a promise changes. Whoever depends on $2.4.1$ accepts $2.4.7$ and $2.9.0$, and in front of $3.0.0$ stops to read.
 **Unire spesso.** Più a lungo due strade restano separate, più conflitti si preparano. Nell'**integrazione continua** ognuno unisce il proprio lavoro ogni giorno, una macchina costruisce tutto e ripete le [prove](unit:test-versioni-e-progettazione-1), e una versione che le rompe si ferma sulla porta.
 @ **Merging often.** The longer two roads stay apart, the more conflicts are being prepared. In **continuous integration** everyone merges their work every day, a machine builds everything and repeats the [tests](unit:test-versioni-e-progettazione-1), and a version that breaks them is stopped at the door.
-::: approfondimento Undici righe ¦ Eleven lines
+::: approfondimento Caso left-pad ¦ left-pad incident
 Nel marzo del $2016$ un programmatore, in lite con l'archivio pubblico delle librerie JavaScript, ritirò tutto ciò che vi aveva pubblicato. Fra le altre c'era una libreria di undici righe che aggiungeva spazi a sinistra di un testo. La usavano altre librerie, usate da altre ancora, e in poche ore migliaia di progetti nel mondo, alcuni famosissimi, smisero di potersi costruire. Quasi nessuno sapeva di dipendere da quelle undici righe. L'archivio le rimise al loro posto e cambiò le regole sul ritiro. Molto prima, nel $1968$, Melvin Conway aveva osservato un'altra forza che disegna le dipendenze: un'organizzazione produce sistemi che ricalcano il modo in cui le persone si parlano. Quattro gruppi al lavoro su un compilatore faranno un compilatore a quattro fasi.
 @ In March $2016$ a programmer, in a dispute with the public archive of JavaScript libraries, withdrew everything he had published there. Among the rest was a library of eleven lines that added spaces to the left of a text. Other libraries used it, used in turn by others still, and within a few hours thousands of projects around the world, some very famous, could no longer be built. Almost nobody knew they depended on those eleven lines. The archive put them back in place and changed its rules on withdrawal. Well before that, in $1968$, Melvin Conway had observed another force that draws dependencies: an organisation produces systems that trace the way its people talk to one another. Four groups working on a compiler will make a compiler in four phases.
 :::
@@ -83,7 +83,7 @@ Nel marzo del $2016$ un programmatore, in lite con l'archivio pubblico delle lib
 @ **A large loop costs as much as a single piece.** If $k$ modules form a loop, each reaches all the others: they contribute $k^2$ pairs, the greatest possible. From the point of view of changes they are **one** large module, divided into $k$ files. Dividing it into layers, with a chain of $k$ modules, brings the pairs to $1+2+\dots+k=k(k+1)/2$, about half. $\square$
 
 # esempi
-::: esempio Sciogliere il giro del negozio ¦ Breaking the shop's loop
+::: esempio Eliminazione di un ciclo di dipendenze ¦ Removal of a dependency cycle
 Nel laboratorio `archivio` usa `ordini` perché, quando scrive un ordine, chiama una sua funzione per trasformarlo in testo.
 @ In the laboratory `store` uses `orders` because, when it writes an order, it calls a function of the latter to turn it into text.
 **Prima.** Quattro moduli in un giro. Le coppie in cui un cambiamento si sente sono $21$ su $25$: l'$84$ per cento. Per provare `prezzi` bisogna costruire quasi tutto.
@@ -144,21 +144,21 @@ Lo stesso ordine dice alla macchina che integra come lavorare: prima `archivio`,
 @ The same order tells the integrating machine how to work: first `store`, then two modules together, on two processors, and so on. It is the [critical path](unit:concorrenza-4) of a project, read from its graph.
 
 # errori
-::: errore Il modulo «utilità» ¦ The "utilities" module
+::: errore Modulo privo di coesione ¦ Module without cohesion
 Raccoglie tutto ciò che era rimasto senza un posto, come date, rete, colori. Lo usano tutti, e lui a sua volta usa mezzo progetto. Ogni cambiamento passa da lì. Le sue parti vanno restituite a chi ha motivo di cambiarle.
 @ It collects everything nobody knew where to put: dates, network, colours. Everyone uses it, and it in turn uses half the project. Every change goes through it. Its parts must be given back to those who have a reason to change them.
 :::
-::: errore Dividere in tanti pezzi senza guardare le frecce ¦ Dividing into many pieces without looking at the arrows
+::: errore Suddivisione senza analisi delle dipendenze ¦ Division without dependency analysis
 Cento file che si usano a vicenda sono peggio di uno solo: la stessa quantità di cose da sapere, più il viaggio fra un file e l'altro. Una divisione è buona se si può lavorare a una parte dimenticando l'interno delle altre.
 @ A hundred files that use one another are worse than a single one: the same amount of things to know, plus the trip between one file and the next. A division is good if one can work on a part forgetting the inside of the others.
 :::
-::: errore Cambiare una promessa e aumentare l'ultimo numero ¦ Changing a promise and increasing the last number
+::: errore Modifica incompatibile e numero di versione ¦ Incompatible change and version number
 Chi dipende da te aggiorna da solo da $2.4.1$ a $2.4.2$, di notte, fidandosi. Se in quella versione una funzione restituisce un risultato diverso, il guasto compare da un'altra parte e nessuno pensa a te. Una promessa cambiata vuole il primo numero.
 @ Those who depend on you update by themselves from $2.4.1$ to $2.4.2$, at night, in trust. If in that version a function returns a different result, the fault appears somewhere else and nobody thinks of you. A changed promise wants the first number.
 :::
 
 # esercizi
-::: esercizio Quale numero cambia ¦ Which number changes [base]
+::: esercizio Scelta del numero di versione ¦ Choice of the version number [base]
 Una libreria è alla versione $1.6.3$. Quale sarà la prossima se: (a) si corregge un errore di arrotondamento; (b) si aggiunge una funzione; (c) si rinomina una funzione; (d) si riscrive tutto l'interno e le promesse restano?
 @ A library is at version $1.6.3$. Which will be the next if: (a) a rounding error is corrected; (b) a function is added; (c) a function is renamed; (d) the whole inside is rewritten and the promises stay?
 >>> soluzione
@@ -168,7 +168,7 @@ Una libreria è alla versione $1.6.3$. Quale sarà la prossima se: (a) si correg
 **(c)** $2.0.0$: chi la chiama con il nome vecchio si rompe. **(d)** $1.6.4$, per quanto sia stato il lavoro: contano le promesse.
 @ **(c)** $2.0.0$: whoever calls it by the old name breaks. **(d)** $1.6.4$, however much work it was: the promises are what counts.
 :::
-::: esercizio Piani e propagazione ¦ Layers and spread [base]
+::: esercizio Livelli e propagazione ¦ Levels and propagation [base]
 A usa B e C; B usa D; C usa D; D non usa nessuno. (a) Trova i piani. (b) Quante coppie si propagano, su $16$? (c) Che cosa cambia se D comincia a usare A?
 @ A uses B and C; B uses D; C uses D; D uses nobody. (a) Find the layers. (b) How many pairs spread, out of $16$? (c) What changes if D starts using A?
 >>> soluzione
@@ -181,7 +181,7 @@ A usa B e C; B usa D; C usa D; D non usa nessuno. (a) Trova i piani. (b) Quante 
 **(c)** Tutti e quattro sono in un giro: i piani spariscono e le coppie diventano $16$ su $16$.
 @ **(c)** All four are in a loop: the layers vanish and the pairs become $16$ out of $16$.
 :::
-::: esercizio Rovesciare una dipendenza ¦ Reversing a dependency [medio]
+::: esercizio Applicazione dell'inversione delle dipendenze ¦ Application of dependency inversion [medio]
 Il modulo `ordini` chiama `posta.manda(...)` quando un ordine è pronto, e `posta` legge da `ordini` l'elenco delle righe da scrivere nel messaggio. (a) Perché c'è un giro? (b) Scioglilo in due modi. (c) Quale dei due permette di provare `ordini` senza spedire messaggi?
 @ The module `orders` calls `mail.send(...)` when an order is ready, and `mail` reads from `orders` the list of lines to write in the message. (a) Why is there a loop? (b) Break it in two ways. (c) Which of the two allows `orders` to be tested without sending messages?
 >>> soluzione
@@ -194,7 +194,7 @@ Il modulo `ordini` chiama `posta.manda(...)` quando un ordine è pronto, e `post
 **(c)** Il secondo: nella prova si consegna una funzione che aggiunge il testo a una lista, e si guarda la lista. È la [strategia](unit:oggetti-e-funzioni-4) ricevuta come funzione.
 @ **(c)** The second: in the test we hand over a function that appends the text to a list, and look at the list. It is the [strategy](unit:oggetti-e-funzioni-4) received as a function.
 :::
-::: esercizio Il ramo principale verde ¦ The green main branch [medio]
+::: esercizio Probabilità di un ramo principale corretto ¦ Probability of a correct main branch [medio]
 Ogni unione, da sola, ha il $2$ per cento di probabilità di rompere qualcosa. (a) Se si uniscono $50$ lavori senza provare, con quale probabilità alla fine tutto funziona? (b) Se le prove fermano il $90$ per cento delle unioni guaste, quanto diventa? (c) Perché, trovato il guasto dopo $50$ unioni, conviene averle fatte piccole?
 @ Every merge, on its own, has a $2$ per cent probability of breaking something. (a) If $50$ pieces of work are merged without testing, with what probability does everything work at the end? (b) If the tests stop $90$ per cent of the faulty merges, what does it become? (c) Why, having found the fault after $50$ merges, does it pay to have made them small?
 >>> soluzione
@@ -207,7 +207,7 @@ Ogni unione, da sola, ha il $2$ per cento di probabilità di rompere qualcosa. (
 **(c)** Per dimezzamenti bastano sei prove per sapere quale unione è colpevole. Se è di venti righe si legge in un minuto; se è di duemila, il lavoro comincia adesso.
 @ **(c)** By halving, six tests are enough to know which merge is guilty. If it is twenty lines long it is read in a minute; if it is two thousand, the work begins now.
 :::
-::: esercizio Scegliere le versioni è difficile ¦ Choosing versions is hard [avanzato]
+::: esercizio Complessità della scelta delle versioni ¦ Complexity of version selection [avanzato]
 Ogni versione di una libreria richiede certe versioni di altre, e di ogni libreria se ne può installare **una sola**. Dimostra che decidere se esiste una scelta che accontenti tutti è almeno difficile quanto soddisfare una formula fatta di [clausole con tre letterali](unit:p-np-e-np-completezza-3).
 @ Every version of a library requires certain versions of others, and of each library **only one** can be installed. Prove that deciding whether there is a choice that satisfies everyone is at least as hard as satisfying a formula made of [clauses with three literals](unit:p-np-e-np-completezza-3).
 >>> soluzione
@@ -222,7 +222,7 @@ Ogni versione di una libreria richiede certe versioni di altre, e di ogni librer
 :::
 
 # domande
-::: domanda Che cosa si può cambiare tranquilli ¦ What can be changed with peace of mind
+::: domanda Modifica interna a interfaccia invariata ¦ Internal change with an unchanged interface
 Un modulo cambia il modo in cui conserva i dati, e la sua interfaccia resta identica. Chi deve preoccuparsi?
 @ A module changes the way it stores its data, and its interface stays identical. Who must worry?
 (x) Soltanto lui, se gli altri si affidano all'interfaccia. | È il motivo per cui l'interfaccia esiste.
@@ -232,7 +232,7 @@ Un modulo cambia il modo in cui conserva i dati, e la sua interfaccia resta iden
 ( ) Tutti quelli che lo usano. | Conoscono la promessa, e quella è rimasta.
 @ Everyone who uses it. | They know the promise, and that has stayed.
 :::
-::: domanda Due moduli in un giro ¦ Two modules in a loop
+::: domanda Inconvenienti di un ciclo di dipendenze ¦ Drawbacks of a dependency cycle
 Perché un giro di dipendenze è un problema, se il programma funziona?
 @ Why is a loop of dependencies a problem, if the program works?
 (x) Perché nessuna delle parti si può capire, provare o cambiare da sola. | Sono un pezzo unico, diviso in più file.
@@ -242,7 +242,7 @@ Perché un giro di dipendenze è un problema, se il programma funziona?
 ( ) Perché i linguaggi lo vietano. | Alcuni sì, molti lo permettono.
 @ Because languages forbid it. | Some do, many allow it.
 :::
-::: domanda Da due a tre ¦ From two to three
+::: domanda Informazione di un cambio di versione maggiore ¦ Information in a major version change
 La libreria che usi passa da $2.9.4$ a $3.0.0$. Che cosa ti dice?
 @ The library you use goes from $2.9.4$ to $3.0.0$. What does it tell you?
 ( ) Che è diventata più veloce. | Se le promesse restano, basterebbe il terzo numero.

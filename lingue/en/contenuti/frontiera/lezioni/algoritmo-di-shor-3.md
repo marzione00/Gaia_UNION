@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A number and nothing else
+::: problema Period from a single reading
 The quantum machine has worked on $n=21$ with nine control qubits, and has given one reading: $427$. The period you are looking for is written in there. Where?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the reading $y$ is chosen. The table shows the fractions obtained by stopping the divisions at each row, and the one chosen is the last with denominator smaller than $21$.
 
-::: previsione The reading one hundred and seventy-one
+::: previsione Partial denominator from a reading
 $y=171$ comes out. $\tfrac{171}{512}\approx0.334$. What does the method propose?
 ( ) The period $6$.
 (x) The denominator $3$, which is a divisor of the period.
@@ -88,7 +88,7 @@ A reading close to a peak is at most half a place away from $k\tfrac Qr$, so $\t
 To factor $n$, odd and with at least two different prime factors: choose $a$ at random and check $\gcd(a,n)=1$; make one or more quantum readings; the continued fractions give $r$; if $r$ is even and $a^{r/2}\not\equiv-1$, the factors are $\gcd(a^{r/2}\pm1,n)$. Otherwise start again. On average a few rounds are enough, and the result is verified with a multiplication.
 :::
 
-::: approfondimento A very rare worst case
+::: approfondimento Frequency of favourable numerators
 The probability that $k$ has no factors in common with $r$ is $\tfrac{\varphi(r)}r$, where $\varphi$ is Euler's function. It falls very slowly as $r$ grows, like the inverse of a logarithm of a logarithm: even in the worst case, for numbers of six hundred digits it stays above one in fifteen. With two readings the least common multiple is $r$ with probability always greater than $\tfrac6{\pi^2}\approx61\%$, whatever $r$ is. More recent versions of the algorithm, due to Martin Ekerå, obtain the factors from a single run almost always, with slightly longer ordinary work at the end.
 :::
 
@@ -104,7 +104,7 @@ It follows that $\tfrac1{q_m}<\tfrac1q$, that is $q<q_m$, against the hypothesis
 
 ## Worked examples {#esempi}
 
-::: esempio The divisions of 427 over 512
+::: esempio Convergents of $\tfrac{427}{512}$
 Find the convergents and the period for $n=21$, $a=2$.
 
 **The divisions.** $427=0\cdot512+427$; $512=1\cdot427+85$; $427=5\cdot85+2$; $85=42\cdot2+1$; $2=2\cdot1$.
@@ -114,7 +114,7 @@ Find the convergents and the period for $n=21$, $a=2$.
 **The check.** $2^6=64\equiv1$: $r=6$. Then $2^3=8$, and the factors are $\gcd(7,21)=7$ and $\gcd(9,21)=3$.
 :::
 
-::: esempio Two unlucky readings
+::: esempio Combination of two partial denominators
 Again with $r=6$ unknown, $171$ and $256$ come out. What is obtained?
 
 **The first.** $\tfrac{171}{512}$ has convergents $0,\tfrac12,\tfrac13,\dots$: denominator $3$.
@@ -124,7 +124,7 @@ Again with $r=6$ unknown, $171$ and $256$ come out. What is obtained?
 **Together.** The period is a multiple of $3$ and of $2$: the smallest candidate is $6$, and the check confirms it. Two partial clues make a complete one.
 :::
 
-::: esempio A reading for three hundred and ninety-one
+::: esempio Period for $n=391$
 $n=391$, $a=2$, eighteen controls, $Q=262\,144$. $y=110\,220$ comes out. Which period?
 
 **The quotients.** $0,2,2,1,1,1,4,92,\dots$: the $92$ says to stop before it.
@@ -194,21 +194,21 @@ The average number of readings stays at a few units even as $n$ grows. What grow
 
 ## Common mistakes {#errori}
 
-::: errore Trusting the denominator without checking it
+::: errore Denominator accepted without verification
 A reading far from the peaks, or an unlucky numerator, give a wrong number that looks like the right one. The check $a^q\equiv1\pmod n$ costs an instant.
 :::
 
-::: errore Taking the last convergent
+::: errore Use of the last convergent
 The last is $\tfrac yQ$ itself, with a power of $2$ as denominator. The useful one is the last with denominator smaller than $n$.
 :::
 
-::: errore Saving on the control qubits
+::: errore Control register too short
 With $Q$ smaller than $n^2$ there can be two fractions compatible with the same reading, and the method chooses at random. Variants with shorter registers exist, and they combine several readings with heavier ordinary computation.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Eighty-five [base]
+::: esercizio Convergents of $\tfrac{85}{512}$ [base]
 Find the convergents of $\tfrac{85}{512}$ and the proposed period, with $n=21$.
 >>> soluzione
 **The divisions.** $512=6\cdot85+2$, $85=42\cdot2+1$, $2=2\cdot1$: quotients $0,6,42,2$.
@@ -216,7 +216,7 @@ Find the convergents of $\tfrac{85}{512}$ and the proposed period, with $n=21$.
 **The convergents.** $0$, $\tfrac16$, $\tfrac{42}{253}$, $\tfrac{85}{512}$. The last with denominator smaller than $21$ is $\tfrac16$: period $6$.
 :::
 
-::: esercizio Three hundred and forty-one [base]
+::: esercizio Period from the multiple of a denominator [base]
 $341$ out of $512$ comes out. Which denominator is found? How do we get to the period?
 >>> soluzione
 **The convergents.** Quotients $0,1,1,1,170,\dots$: $0,1,\tfrac12,\tfrac23$. Denominator $3$.
@@ -224,7 +224,7 @@ $341$ out of $512$ comes out. Which denominator is found? How do we get to the p
 **The check.** $2^3=8\not\equiv1$. With the double, $2^6\equiv1$. The reading was close to $\tfrac46$.
 :::
 
-::: esercizio One or two readings [medio]
+::: esercizio Success probability with one or two readings [medio]
 For $r=6$ and readings all on the peaks, with $k$ uniform between $0$ and $5$: with what probability does one reading give $6$? And the least common multiple of two denominators?
 >>> soluzione
 **One.** The denominators for $k=0,\dots,5$ are $1,6,3,2,3,6$: two out of six, $\tfrac13$.
@@ -234,7 +234,7 @@ For $r=6$ and readings all on the peaks, with $k$ uniform between $0$ and $5$: w
 **The reading.** One more reading doubles the probability. In general the product $\prod\bigl(1-\tfrac1{p^2}\bigr)$ over the primes dividing $r$ always stays above $\tfrac6{\pi^2}$.
 :::
 
-::: esercizio One more qubit [medio]
+::: esercizio Tolerance gained with one more qubit [medio]
 With $Q\ge2n^2$ prove that even a reading one whole place away from $k\tfrac Qr$ leads to the right fraction. How does the guaranteed probability change?
 >>> soluzione
 **The distance.** $\bigl|\tfrac yQ-\tfrac kr\bigr|\le\tfrac1Q\le\tfrac1{2n^2}<\tfrac1{2r^2}$: the law applies.
@@ -242,7 +242,7 @@ With $Q\ge2n^2$ prove that even a reading one whole place away from $k\tfrac Qr$
 **The probability.** Both places around each peak become good. By [phase estimation](unit:stima-di-fase-3) together they come out at least $81\%$ of the time, twice the $40\%$ of before. One more qubit is worth one run saved in two.
 :::
 
-::: esercizio Successive convergents [avanzato]
+::: esercizio Identity between consecutive convergents [avanzato]
 Prove by induction that $p_{m+1}q_m-p_mq_{m+1}=\pm1$, using the formulas $p_{m+1}=c\,p_m+p_{m-1}$ and $q_{m+1}=c\,q_m+q_{m-1}$. What follows for the convergents?
 >>> soluzione
 **The step.** $p_{m+1}q_m-p_mq_{m+1}=(cp_m+p_{m-1})q_m-p_m(cq_m+q_{m-1})=-(p_mq_{m-1}-p_{m-1}q_m)$: the sign changes and the value stays.
@@ -254,21 +254,21 @@ Prove by induction that $p_{m+1}q_m-p_mq_{m+1}=\pm1$, using the formulas $p_{m+1
 
 ## Did you get it? {#domande}
 
-::: domanda The large number in the table
+::: domanda Large quotient and useful convergent
 In the divisions of a reading the quotients $0,3,1,2,97,\dots$ appear. Where do we stop?
 ( ) After the $97$, which is the most important. | The denominator would become huge.
 (x) Before the $97$. | A large quotient signals that the previous convergent was already very close.
 ( ) At the first nonzero quotient. | We would have too coarse a fraction.
 :::
 
-::: domanda A reading of zero
+::: domanda Meaning of a zero reading
 The machine gives $y=0$. What is learned about the period?
 ( ) That the period divides $Q$. | Zero comes out even when it does not divide it.
 (x) Nothing: zero is a peak for any period. | It corresponds to $k=0$, and the fraction loses its denominator.
 ( ) That the period is $1$. | It would be only for $a=1$.
 :::
 
-::: domanda Which machine does what
+::: domanda Division between quantum and classical computation
 In the complete algorithm, which part requires the quantum machine?
 ( ) The continued fractions. | They are divisions between integers.
 (x) Only the reading close to a multiple of $\tfrac Qr$. | All the rest is done on an ordinary computer in an instant.

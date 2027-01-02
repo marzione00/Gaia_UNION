@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il foglio di brutta ¦ The rough paper
+::: problema Residui di calcolo e interferenza ¦ Computational residue and interference
 Un circuito calcola il prodotto di due bit, lo appoggia su un qubit di servizio, lo usa e prosegue. Il risultato è giusto su tutte le configurazioni: l'hai provato su ognuna. Dentro un algoritmo quantistico, però, lo stesso circuito dà risposte a caso metà delle volte. Il qubit di servizio, che nessuno guarda più, è ancora lì con il suo valore. Può essere colpa sua?
 @ A circuit computes the product of two bits, puts it on a service qubit, uses it and goes on. The result is right on every configuration: you tested each one. Inside a quantum algorithm, however, the same circuit gives random answers half of the time. The service qubit, which nobody looks at any more, is still there with its value. Can it be to blame?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio due qubit di ingresso, il $3$ e il $2$, partono in $\ket+$. Il qubit $1$ è lo scarto, e riceve un valore calcolato dagli ingressi. Quel valore passa come segno, con il [rinculo](unit:porte-a-piu-qubit-2), attraverso il qubit $0$. Alla fine i due ingressi si leggono dopo una $H$ ciascuno.
 @ In the laboratory two input qubits, $3$ and $2$, start in $\ket+$. Qubit $1$ is the leftover, and receives a value computed from the inputs. That value passes as a sign, with the [recoil](unit:porte-a-piu-qubit-2), through qubit $0$. At the end the two inputs are read after an $H$ each.
-::: previsione Lo scarto pulito ¦ The clean leftover
+::: previsione Interferenza dopo la pulizia del residuo ¦ Interference after clearing the residue
 Il valore calcolato è «i due bit sono diversi», cioè $x\oplus y$. Se lo scarto viene disfatto, che cosa si legge sugli ingressi?
 @ The computed value is “the two bits are different”, that is $x\oplus y$. If the leftover is undone, what is read on the inputs?
 ( ) Le quattro coppie con la stessa probabilità.
@@ -83,7 +83,7 @@ La copia è lecita, perché si copia un valore, $0$ oppure $1$, che è scritto i
 @ The copy is allowed, because what is copied is a value, $0$ or $1$, written in each term of the superposition. The ban concerns unknown states; here the CNOT entangles the output with the input, and this is exactly what is wanted.
 Il prezzo è il doppio delle porte, più le copie. In cambio ogni funzione calcolabile in $T$ passi diventa una porta quantistica con circa $2T$ passi, e l'algoritmo che la usa può dimenticarsi dei qubit di servizio.
 @ The price is twice the gates, plus the copies. In exchange every function computable in $T$ steps becomes a quantum gate with about $2T$ steps, and the algorithm that uses it can forget about the service qubits.
-::: approfondimento Cancellare scalda ¦ Erasing heats
+::: approfondimento Principio di Landauer ¦ Landauer's principle
 L'idea è nata prima dei calcolatori quantistici. Nel $1961$ Rolf Landauer mostrò che cancellare un bit costa un'energia minima, $k_BT\ln2$: circa $3\cdot10^{-21}$ joule a temperatura ambiente. Nel $1973$ Charles Bennett dimostrò che ogni calcolo si può fare senza cancellare nulla, con lo schema calcola, copia, disfa. Il limite di Landauer è molto più basso di ciò che consuma un transistor di oggi, e la reversibilità restò una curiosità finché i calcolatori quantistici la resero obbligatoria.
 @ The idea was born before quantum computers. In $1961$ Rolf Landauer showed that erasing a bit costs a minimum energy, $k_BT\ln2$: about $3\cdot10^{-21}$ joules at room temperature. In $1973$ Charles Bennett proved that every calculation can be done without erasing anything, with the scheme compute, copy, undo. Landauer's limit is far below what a transistor consumes today, and reversibility remained a curiosity until quantum computers made it compulsory.
 :::
@@ -98,7 +98,7 @@ Se lo scarto è pulito, $\ket{g_0}=\ket{g_1}$ e $P(0)=1$: $H$ ha riportato $\ket
 @ **The scheme works.** On a configuration $\ket x$ the three stages give $\ket x\ket0\ket{y\oplus f(x)}$, because the copy leaves the service qubits intact and $V^\dagger$ finds them as $V$ had left them. By linearity, on a superposition $\sum_xc_x\ket x$ the result is $\sum_xc_x\ket x\ket{y\oplus f(x)}$, with the factor $\ket0$ collected outside the sum. The service qubits are entangled with nothing. $\square$
 
 # esempi
-::: esempio Il prodotto di tre bit ¦ The product of three bits
+::: esempio Prodotto reversibile di tre bit ¦ Reversible product of three bits
 Aggiungi $abc$ a un qubit $y$, usando Toffoli e un qubit di servizio $s$ a $\ket0$.
 @ Add $abc$ to a qubit $y$, using Toffolis and one service qubit $s$ at $\ket0$.
 **Calcola.** Toffoli da $a,b$ a $s$: $s=ab$.
@@ -110,7 +110,7 @@ Aggiungi $abc$ a un qubit $y$, usando Toffoli e un qubit di servizio $s$ a $\ket
 **La lettura.** Tre Toffoli invece di due. Con $n$ fattori servono $2n-3$ Toffoli e $n-2$ qubit di servizio, tutti restituiti puliti.
 @ **The reading.** Three Toffolis instead of two. With $n$ factors one needs $2n-3$ Toffolis and $n-2$ service qubits, all returned clean.
 :::
-::: esempio Sommare due bit ¦ Adding two bits
+::: esempio Semisommatore reversibile ¦ Reversible half adder
 Calcola somma e riporto di $a$ e $b$, in modo reversibile, con un qubit $r$ a $\ket0$ per il riporto.
 @ Compute the sum and carry of $a$ and $b$, reversibly, with a qubit $r$ at $\ket0$ for the carry.
 **Il riporto.** Vale $1$ solo se entrambi sono $1$: Toffoli da $a,b$ a $r$.
@@ -122,7 +122,7 @@ Calcola somma e riporto di $a$ e $b$, in modo reversibile, con un qubit $r$ a $\
 **La lettura.** Gli ingressi si ritrovano: $b$ è la somma più $a$. Una somma che sovrascrive uno degli addendi è reversibile, purché l'altro resti.
 @ **The reading.** The inputs can be recovered: $b$ is the sum plus $a$. An addition that overwrites one of the addends is reversible, provided the other stays.
 :::
-::: esempio Quanto rovina lo scarto ¦ How much the leftover spoils
+::: esempio Perdita di contrasto dovuta al residuo ¦ Loss of contrast due to the residue
 Nel laboratorio, con la funzione «entrambi 1» e lo scarto dimenticato, la coppia $00$ esce nel $62{,}5\%$ dei casi. Ritrova il numero.
 @ In the laboratory, with the function “both 1” and the forgotten leftover, the pair $00$ comes out in $62.5\%$ of cases. Recover the number.
 **I due gruppi.** Lo scarto divide gli ingressi: a $0$ stanno $00,01,10$, con segno più; a $1$ sta $11$, con segno meno. I due gruppi non interferiscono.
@@ -167,21 +167,21 @@ Quattro Toffoli e cinque CNOT. Le ultime tre porte servono soltanto a pulire: to
 @ Four Toffolis and five CNOTs. The last three gates serve only to clean: removing them would leave the sixteen additions right, and a circuit unusable inside a quantum algorithm.
 
 # errori
-::: errore Provare il circuito sulle sole configurazioni ¦ Testing the circuit on configurations only
+::: errore Collaudo limitato agli stati di base ¦ Testing limited to basis states
 Uno scarto sporco passa inosservato in ogni prova con ingressi $0$ e $1$. Una prova completa controlla anche che tutti i qubit di servizio siano tornati a $0$, per ogni ingresso.
 @ A dirty leftover goes unnoticed in every test with inputs $0$ and $1$. A complete test also checks that all the service qubits are back at $0$, for every input.
 :::
-::: errore Rimettere a zero lo scarto misurandolo ¦ Resetting the leftover by measuring it
+::: errore Azzeramento del residuo con una misura ¦ Resetting the residue by a measurement
 La misura lascia lo scarto in uno stato noto, e nello stesso istante sceglie un gruppo di ingressi e cancella l'altro. Il danno è lo stesso di uno scarto dimenticato. L'unico modo di far dimenticare allo scarto ciò che sa è disfare il calcolo.
 @ The measurement leaves the leftover in a known state, and at the same instant chooses one group of inputs and cancels the other. The damage is the same as with a forgotten leftover. The only way to make the leftover forget what it knows is to undo the calculation.
 :::
-::: errore Disfare prima di aver copiato ¦ Undoing before having copied
+::: errore Inversione eseguita prima della copia ¦ Inversion performed before the copy
 $V^\dagger$ riporta a zero anche il risultato. Se manca la copia in mezzo, il circuito completo non fa nulla, con grande impiego di porte.
 @ $V^\dagger$ takes the result back to zero as well. If the copy in the middle is missing, the whole circuit does nothing, at a great expense of gates.
 :::
 
 # esercizi
-::: esercizio Altre porte con la Toffoli ¦ Other gates with the Toffoli [base]
+::: esercizio Porte logiche dalla porta di Toffoli ¦ Logic gates from the Toffoli gate [base]
 Hai Toffoli, $X$ e qubit a $\ket0$ o a $\ket1$. Come si ottengono NAND, OR e un CNOT?
 @ You have Toffoli, $X$ and qubits at $\ket0$ or at $\ket1$. How do you get NAND, OR and a CNOT?
 >>> soluzione
@@ -194,7 +194,7 @@ Hai Toffoli, $X$ e qubit a $\ket0$ o a $\ket1$. Come si ottengono NAND, OR e un 
 **CNOT.** Un controllo fisso a $1$: resta $y\oplus a$.
 @ **CNOT.** One control fixed at $1$: what remains is $y\oplus a$.
 :::
-::: esercizio Quante Toffoli? ¦ How many Toffolis? [base]
+::: esercizio Risorse per un prodotto di $n$ bit ¦ Resources for a product of $n$ bits [base]
 Quante Toffoli e quanti qubit di servizio servono per aggiungere a un qubit il prodotto di $6$ bit, restituendo tutto pulito? E senza pulire?
 @ How many Toffolis and how many service qubits are needed to add to a qubit the product of $6$ bits, returning everything clean? And without cleaning?
 >>> soluzione
@@ -204,7 +204,7 @@ Quante Toffoli e quanti qubit di servizio servono per aggiungere a un qubit il p
 **Senza pulire.** Quattro prodotti parziali e quello finale: $5$. La pulizia rifà i quattro parziali.
 @ **Without cleaning.** Four partial products and the final one: $5$. The cleaning redoes the four partial ones.
 :::
-::: esercizio Uno scarto quasi innocuo ¦ An almost harmless leftover [medio]
+::: esercizio Residuo con sovrapposizione parziale ¦ Residue with partial overlap [medio]
 Un calcolo lascia lo scarto in $\ket0$ se l'ingresso è $0$, e in $\cos20°\ket0+\sin20°\ket1$ se è $1$. L'ingresso parte in $\ket+$ e alla fine passa per una $H$. Con quale probabilità si legge $0$?
 @ A calculation leaves the leftover in $\ket0$ if the input is $0$, and in $\cos20°\ket0+\sin20°\ket1$ if it is $1$. The input starts in $\ket+$ and at the end passes through an $H$. With what probability is $0$ read?
 >>> soluzione
@@ -214,7 +214,7 @@ Un calcolo lascia lo scarto in $\ket0$ se l'ingresso è $0$, e in $\cos20°\ket0
 **La probabilità.** $\tfrac12(1+0{,}940)=97{,}0\%$. Lo scarto sa poco dell'ingresso, e il danno è piccolo.
 @ **The probability.** $\tfrac12(1+0.940)=97.0\%$. The leftover knows little about the input, and the damage is small.
 :::
-::: esercizio Due di tre ¦ Two out of three [medio]
+::: esercizio Funzione maggioranza di tre bit ¦ Majority function of three bits [medio]
 Aggiungi a $y$ il valore che almeno due dei tre bit $a$, $b$, $c$ condividono, cioè la maggioranza. Usa la formula $ab\oplus bc\oplus ca$, e poi trova un modo con una sola Toffoli.
 @ Add to $y$ the value shared by at least two of the three bits $a$, $b$, $c$, that is the majority. Use the formula $ab\oplus bc\oplus ca$, and then find a way with a single Toffoli.
 >>> soluzione
@@ -227,7 +227,7 @@ Aggiungi a $y$ il valore che almeno due dei tre bit $a$, $b$, $c$ condividono, c
 **Il circuito.** CNOT da $a$ a $b$ e da $a$ a $c$; Toffoli da $b,c$ a $y$; CNOT da $a$ a $y$; poi i primi due CNOT di nuovo, per pulire. Una Toffoli e cinque CNOT.
 @ **The circuit.** CNOT from $a$ to $b$ and from $a$ to $c$; Toffoli from $b,c$ to $y$; CNOT from $a$ to $y$; then the first two CNOTs again, to clean. One Toffoli and five CNOTs.
 :::
-::: esercizio Riscrivere al posto dell'ingresso ¦ Rewriting in place of the input [avanzato]
+::: esercizio Calcolo sul posto di una funzione biunivoca ¦ In-place computation of a bijective function [avanzato]
 Se $f$ è biunivoca si vorrebbe un circuito che porti $\ket x$ in $\ket{f(x)}$, senza tenere $x$. Hai i circuiti $U_f$ e $U_{f^{-1}}$, per $f$ e per la sua inversa, e un registro di servizio a $\ket0$. Come fai?
 @ If $f$ is one-to-one one would like a circuit that takes $\ket x$ to $\ket{f(x)}$, without keeping $x$. You have the circuits $U_f$ and $U_{f^{-1}}$, for $f$ and for its inverse, and a service register at $\ket0$. How do you do it?
 >>> soluzione
@@ -245,7 +245,7 @@ Se $f$ è biunivoca si vorrebbe un circuito che porti $\ket x$ in $\ket{f(x)}$, 
 :::
 
 # domande
-::: domanda Perché proprio la somma ¦ Why addition in particular
+::: domanda Reversibilità della somma modulo due ¦ Reversibility of addition modulo two
 Perché $U_f$ aggiunge $f(x)$ a $y$, invece di sostituire $y$ con $f(x)$?
 @ Why does $U_f$ add $f(x)$ to $y$, instead of replacing $y$ with $f(x)$?
 (x) Perché sostituire cancella $y$, e una porta si deve poter disfare. | La somma si disfa ripetendola.
@@ -255,7 +255,7 @@ Perché $U_f$ aggiunge $f(x)$ a $y$, invece di sostituire $y$ con $f(x)$?
 ( ) Perché la somma è più veloce. | La velocità è indifferente, perché la sostituzione è vietata.
 @ Because addition is faster. | Speed is irrelevant, because replacement is forbidden.
 :::
-::: domanda Uno scarto che vale sempre uno ¦ A leftover that is always one
+::: domanda Residuo indipendente dall'ingresso ¦ Residue independent of the input
 Un calcolo lascia un qubit di servizio a $\ket1$, lo stesso per ogni ingresso. Che danno fa all'interferenza?
 @ A calculation leaves a service qubit at $\ket1$, the same for every input. What damage does it do to the interference?
 (x) Nessuno: basta una $X$ per rimetterlo a zero. | Lo scarto si raccoglie fuori dalla somma, come un fattore comune.
@@ -265,7 +265,7 @@ Un calcolo lascia un qubit di servizio a $\ket1$, lo stesso per ogni ingresso. C
 ( ) La dimezza. | Il ricoprimento fra $\ket1$ e $\ket1$ è $1$: nessuna perdita.
 @ It halves it. | The overlap between $\ket1$ and $\ket1$ is $1$: no loss.
 :::
-::: domanda L'ordine dei tre tempi ¦ The order of the three stages
+::: domanda Omissione del calcolo inverso ¦ Omission of the inverse computation
 Che cosa si perde saltando l'ultimo tempo, $V^\dagger$, in un programma che misura subito tutti i qubit?
 @ What is lost by skipping the last stage, $V^\dagger$, in a program that measures all the qubits at once?
 (x) Nulla. | Senza altre porte dopo il calcolo l'interferenza non serve più.

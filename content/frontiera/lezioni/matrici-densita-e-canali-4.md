@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dimenticare in due modi
+::: problema Perdita di energia e perdita di fase
 Un qubit superconduttore preparato in $\ket1$ resta lì, in media, circa settanta milionesimi di secondo. Preparato in $\ket+$ perde la memoria anche prima, senza che $\ket0$ e $\ket1$ abbiano cambiato quota. Quanti passi di calcolo si possono fare? E perché i tempi sono due?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio quindici lancette girano ciascuna alla sua velocità. La freccia gialla è la loro media, cioè il contrasto che si misura. In basso a destra, la probabilità che il qubit sia ancora in $\ket1$.
 
-::: previsione Un limite fra i due tempi
+::: previsione Valore massimo di $T_2$
 L'energia si perde con $T_1=60$ microsecondi. Senza nessun altro disturbo, quanto può valere al massimo il tempo $T_2$ del segno?
 ( ) $30$ microsecondi.
 ( ) $60$ microsecondi.
@@ -98,7 +98,7 @@ Nessuna porta può sbagliare meno di così, perché anche la porta migliore dura
 4. Calcola l'errore minimo per porta e confrontalo con quello dichiarato.
 :::
 
-::: approfondimento Da un microsecondo a un'ora
+::: approfondimento Progressi nei tempi di coerenza
 Nel $1999$ il primo qubit superconduttore perse la coerenza in pochi miliardesimi di secondo. Nel $2025$ un gruppo di Princeton ha pubblicato un transmon di tantalio su silicio con $T_1$ fino a $1{,}68$ millisecondi. Gli atomi neutri tenuti da pinzette di luce hanno raggiunto nello stesso anno $12{,}6$ secondi di coerenza, con più di seimila atomi insieme. Un singolo ione di itterbio, protetto da una lunga serie di echi, ha superato l'ora nel $2021$. La classifica però inganna: le porte degli atomi e degli ioni durano molto più di quelle dei circuiti, e a decidere è il rapporto fra i due tempi.
 :::
 
@@ -114,7 +114,7 @@ Nel $1999$ il primo qubit superconduttore perse la coerenza in pochi miliardesim
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un processore del 2024
+::: esempio Tempi caratteristici di un processore
 Un processore superconduttore ha $T_1=68$ e $T_2=89$ microsecondi. Quanto vale $T_\varphi$? Quanto sbaglia, al minimo, una porta di $25$ nanosecondi? E un'attesa di $500$ nanosecondi, mentre si leggono altri qubit?
 
 **Il segno.** $\tfrac1{89}-\tfrac1{136}\approx0{,}00388$: $T_\varphi\approx258$ microsecondi.
@@ -126,7 +126,7 @@ Un processore superconduttore ha $T_1=68$ e $T_2=89$ microsecondi. Quanto vale $
 **La lettura.** In un circuito affollato i qubit fermi sbagliano più di quelli al lavoro. Per questo si danno impulsi di eco anche a chi aspetta.
 :::
 
-::: esempio Che cosa dice l'eco
+::: esempio Confronto fra misure con e senza eco
 Senza eco il contrasto scende a $\tfrac1e$ in $5$ microsecondi, con l'eco in $60$. Quanto ballano le frequenze?
 
 **La dispersione.** Trascurando $T_2$, $\tfrac{(\sigma t)^2}2=1$ con $t=5$: $\sigma=\tfrac{\sqrt2}5\approx0{,}28$ radianti per microsecondo.
@@ -136,7 +136,7 @@ Senza eco il contrasto scende a $\tfrac1e$ in $5$ microsecondi, con l'eco in $60
 **La lettura.** Il guadagno di dodici volte dice che il disturbo è lento: resta fermo per tutta la durata di una prova.
 :::
 
-::: esempio Un circuito lungo
+::: esempio Errore accumulato in un circuito lungo
 Un programma ha mille strati di $50$ nanosecondi, su un qubit con $T_1=68$ microsecondi. Con quale probabilità un $\ket1$ arriva in fondo?
 
 **La durata.** $50$ microsecondi.
@@ -190,21 +190,21 @@ Con frequenze ferme l'eco lascia soltanto la perdita $e^{-t/T_2}$. Se la frequen
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che dopo T₁ il qubit sia morto
+::: errore Tempo $T_1$ inteso come scadenza
 $T_1$ è una scala di tempo, senza una scadenza precisa. Dopo $T_1$ un qubit su tre è ancora in $\ket1$, e il calcolo era diventato inaffidabile molto prima.
 :::
 
-::: errore Confrontare macchine diverse con i secondi
+::: errore Tempi assoluti confrontati fra macchine diverse
 Dieci secondi con porte da un microsecondo e cento microsecondi con porte da venti nanosecondi si confrontano dividendo: dieci milioni di porte contro cinquemila. Poi si guarda l'errore delle porte, che spesso è il vero limite.
 :::
 
-::: errore Aspettarsi che l'eco ripari tutto
+::: errore Eco applicata alla perdita di energia
 L'eco cancella ciò che resta fermo durante la prova. L'energia persa e i disturbi veloci restano. È una correzione fatta senza sapere quale fosse l'errore, e per questo può riparare un solo tipo di errore.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ancora acceso? [base]
+::: esercizio Probabilità di sopravvivenza [base]
 $T_1=100$ microsecondi. Con quale probabilità $\ket1$ resiste $30$ microsecondi? Dopo quanto tempo resta il $90\%$?
 >>> soluzione
 **La probabilità.** $e^{-0{,}3}\approx0{,}74$.
@@ -212,7 +212,7 @@ $T_1=100$ microsecondi. Con quale probabilità $\ket1$ resiste $30$ microsecondi
 **Il tempo.** $-100\ln0{,}9\approx10{,}5$ microsecondi.
 :::
 
-::: esercizio Il disturbo del segno [base]
+::: esercizio Tempo di puro sfasamento [base]
 $T_1=80$ e $T_2=100$ microsecondi. Quanto vale $T_\varphi$? Se si raddoppia $T_1$, quanto diventa $T_2$?
 >>> soluzione
 **Il segno.** $\tfrac1{100}-\tfrac1{160}=0{,}00375$: $T_\varphi\approx267$ microsecondi.
@@ -220,7 +220,7 @@ $T_1=80$ e $T_2=100$ microsecondi. Quanto vale $T_\varphi$? Se si raddoppia $T_1
 **Raddoppiando.** $\tfrac1{320}+0{,}00375=0{,}006875$: $T_2\approx145$ microsecondi, meno del doppio.
 :::
 
-::: esercizio Un annuncio sospetto [medio]
+::: esercizio Valori incompatibili con il limite [medio]
 Un comunicato dichiara $T_1=70$ e $T_2=150$ microsecondi. Che cosa non torna? Quale spiegazione può averlo prodotto?
 >>> soluzione
 **Il limite.** $T_2$ può arrivare a $140$ microsecondi, il doppio di $T_1$.
@@ -228,7 +228,7 @@ Un comunicato dichiara $T_1=70$ e $T_2=150$ microsecondi. Che cosa non torna? Qu
 **Le spiegazioni.** Le due misure sono state fatte su qubit diversi, o in momenti diversi: $T_1$ oscilla di ora in ora. Oppure sono i valori migliori di ciascuno, invece delle medie.
 :::
 
-::: esercizio Dieci chilohertz [medio]
+::: esercizio Sfasamento da distribuzione di frequenze [medio]
 Le frequenze di un qubit si spargono a campana con deviazione di $10$ chilohertz. Dopo quanto tempo il contrasto è metà, senza eco e trascurando $T_2$?
 >>> soluzione
 **La larghezza.** $\sigma=2\pi\cdot0{,}01\approx0{,}0628$ radianti per microsecondo.
@@ -236,7 +236,7 @@ Le frequenze di un qubit si spargono a campana con deviazione di $10$ chilohertz
 **Il tempo.** $\tfrac{(\sigma t)^2}2=\ln2$: $t=\tfrac{\sqrt{2\ln2}}\sigma\approx\tfrac{1{,}177}{0{,}0628}\approx18{,}7$ microsecondi.
 :::
 
-::: esercizio Due impulsi invece di uno [avanzato]
+::: esercizio Doppia eco con deriva lineare [avanzato]
 Durante la prova la frequenza si sposta a velocità costante: $\delta(t)=\delta_0+vt$. Quanta fase resta dopo un'eco a metà? E con due impulsi, a un quarto e a tre quarti della durata $T$?
 >>> soluzione
 **Un impulso.** Prima metà: $\delta_0\tfrac T2+\tfrac{vT^2}8$, con il segno rovesciato. Seconda metà: $\delta_0\tfrac T2+\tfrac{3vT^2}8$. Resta $\tfrac{vT^2}4$.
@@ -248,21 +248,21 @@ Durante la prova la frequenza si sposta a velocità costante: $\delta(t)=\delta_
 
 ## Hai capito? {#domande}
 
-::: domanda Due tempi
+::: domanda Interventi utili contro lo sfasamento
 Un qubit ha $T_1=100$ e $T_2=10$ microsecondi. Che cosa conviene migliorare?
 ( ) Il contatto con l'ambiente che ruba energia. | Contribuisce per $\tfrac1{200}$ al ritmo $\tfrac1{10}$: quasi nulla.
 ( ) La temperatura, perché $\ket1$ si svuota troppo in fretta. | $\ket1$ dura dieci volte più dell'accordo.
 (x) I disturbi che fanno ballare la frequenza. | $\tfrac1{T_\varphi}=0{,}1-0{,}005$: quasi tutto il ritmo viene da lì.
 :::
 
-::: domanda L'impulso a metà
+::: domanda Posizione temporale dell'impulso di eco
 Perché l'impulso dell'eco si dà esattamente a metà della prova?
 ( ) Per dare all'energia il tempo di ritornare. | L'energia persa resta nell'ambiente.
 ( ) Perché a metà il ventaglio è più aperto. | Il ventaglio si apre sempre di più, finché qualcosa lo ferma.
 (x) Perché la fase accumulata dopo sia uguale a quella di prima, con il segno opposto. | Con tempi diversi resterebbe $\delta$ per la differenza.
 :::
 
-::: domanda Aspettare costa
+::: domanda Durata delle porte e qualità del calcolo
 Due macchine hanno gli stessi $T_1$ e $T_2$. Nella prima le porte durano $20$ nanosecondi, nella seconda $200$. Quale errore minimo per porta hanno?
 ( ) La prima più grande, perché le porte veloci sono imprecise. | Può accadere, per altri motivi: il limite dovuto alla coerenza va nel verso opposto.
 ( ) Lo stesso, perché i tempi di coerenza sono uguali. | Conta il rapporto fra durata e coerenza.

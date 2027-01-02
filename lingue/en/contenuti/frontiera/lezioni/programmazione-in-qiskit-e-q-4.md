@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Convincing someone who does not trust you
+::: problema Certification of an entangled pair
 A company offers you the use of a machine and assures you that its qubits really get entangled. You can only send it circuits and receive counts. Which circuits do you send, how many times do you have them run, and which result would convince you?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the machine has two defects: some pairs break down and answer at random, and every reading errs with a certain probability. At the bottom the measured sum, with its error bar.
 
-::: previsione Quality or quantity first?
+::: previsione Quality of the pairs and number of runs
 With half of the pairs broken and ten thousand runs per circuit, will the sum exceed $2$?
 ( ) Yes, because the runs are very many.
 ( ) Yes, but the error bar will be wide.
@@ -87,7 +87,7 @@ $$\sigma_S=\sqrt{\textstyle\sum_k\frac{1-E_k^2}N}\ \approx\ \frac{1.57}{\sqrt N}
 
 **Correcting the readings.** By preparing $00$ and counting how many times something else is read one finds $r$. Dividing every mean by $(1-2r)^2$ gives the value that would be read with perfect instruments, and **widens** the bar by the same factor. It is useful to estimate an energy. To convince a sceptic one presents the data without correction, because the correction presupposes knowing how the machine errs.
 
-::: approfondimento What remains possible
+::: approfondimento Loopholes on a processor
 On a processor the two qubits are less than a millimetre apart, and a signal could pass from one to the other during the measurement. Exceeding $2$ therefore rules out agreements, and leaves hidden communication open. To close that road too the qubits must be moved far enough apart to beat light. A group at ETH Zurich did it in $2023$ with two superconducting circuits joined by a cold pipe $30$ metres long: over a million trials, $S=2.0747\pm0.0033$.
 :::
 
@@ -101,7 +101,7 @@ On a processor the two qubits are less than a millimetre apart, and a signal cou
 
 ## Worked examples {#esempi}
 
-::: esempio How many runs to order
+::: esempio Number of runs for five standard deviations
 One expects $S\approx2.48$. One wants to be $5$ deviations above the threshold.
 
 **The distance.** $2.476-2=0.476$, so $\sigma_S\le0.095$.
@@ -111,7 +111,7 @@ One expects $S\approx2.48$. One wants to be $5$ deviations above the threshold.
 **The caution.** If the machine were a little worse than expected, with $S=2.2$, about $1700$ would be needed. One orders $2000$ per circuit: in all they cost two seconds.
 :::
 
-::: esempio A test before the game
+::: esempio Calibration of the readout errors
 Preparing $00$ for $5000$ times one reads $01$ $98$ times, $10$ $104$ times and $11$ twice. How much is $r$? What maximum $S$ do the readings allow?
 
 **The errors.** Qubit $0$ errs $98+2=100$ times, qubit $1$ $104+2=106$: on average $\tfrac{103}{5000}\approx2.1\%$.
@@ -121,7 +121,7 @@ Preparing $00$ for $5000$ times one reads $01$ $98$ times, $10$ $104$ times and 
 **The reading.** The two readings err together $2$ times in $5000$, as expected if the errors are independent: $5000\cdot0.0206^2\approx2.1$.
 :::
 
-::: esempio Writing the conclusion
+::: esempio Formulation of a conclusion
 With $2000$ runs per circuit one finds $S=2.44\pm0.04$. What can be written?
 
 **One can write.** “The sum exceeds the limit of agreements by eleven deviations. The counts of this machine cannot be explained by answers decided in advance by isolated qubits.”
@@ -183,21 +183,21 @@ The counts are in the order $00$, $01$, $10$, $11$. The function that pretends t
 
 ## Common mistakes {#errori}
 
-::: errore Choosing the threshold afterwards
+::: errore Threshold chosen after the data
 Whoever looks at the data and then decides which combination to add always finds something remarkable. Angles, signs and number of runs are written down beforehand.
 :::
 
-::: errore Discarding the odd runs
+::: errore Selection of unwelcome runs
 Removing the results one does not like can make even an agreement exceed $2$. If part of the data must be discarded, the rule must not look at the answers.
 :::
 
-::: errore Believing that the correction creates information
+::: errore Information attributed to the correction
 Dividing by $(1-2r)^2$ moves the centre and widens the bar: the distance from zero, in deviations, stays the same. With many qubits the factor becomes tiny, and the corrected bar so wide that it no longer says anything.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the counts to the mean [base]
+::: esercizio Correlation from the counts [base]
 For one choice of angles the counts of $00,01,10,11$ are $410,95,85,410$. How much is $E$, with its uncertainty?
 >>> soluzione
 **The mean.** $\tfrac{410+410-95-85}{1000}=0.64$.
@@ -205,7 +205,7 @@ For one choice of angles the counts of $00,01,10,11$ are $410,95,85,410$. How mu
 **The uncertainty.** $\sqrt{\tfrac{1-0.64^2}{1000}}\approx0.024$.
 :::
 
-::: esercizio Above the threshold? [base]
+::: esercizio Comparison with the classical threshold [base]
 Three machines give $2.30\pm0.20$, $2.12\pm0.03$ and $1.95\pm0.01$. What do you conclude for each, asking for three deviations?
 >>> soluzione
 **The first.** $\tfrac{0.30}{0.20}=1.5$ deviations: more data are needed.
@@ -215,7 +215,7 @@ Three machines give $2.30\pm0.20$, $2.12\pm0.03$ and $1.95\pm0.01$. What do you 
 **The third.** It is below $2$, and the game is silent. Even an entangled pair, with enough faults, gives that value.
 :::
 
-::: esercizio How much the reading can err [medio]
+::: esercizio Tolerable readout error [medio]
 With $95\%$ of the pairs intact, which reading error $r$ brings $S$ exactly to $2$?
 >>> soluzione
 **The condition.** $0.95\,(1-2r)^2=\tfrac1{\sqrt2}$, so $(1-2r)^2\approx0.744$.
@@ -225,7 +225,7 @@ With $95\%$ of the pairs intact, which reading error $r$ brings $S$ exactly to $
 **The check.** In the laboratory, at $7\%$ the sum tends to a little less than $2$.
 :::
 
-::: esercizio Where the time goes [medio]
+::: esercizio Measurement time and value of $S$ [medio]
 Two machines have $S=2.5$ and $S=2.1$. To be $5$ deviations above $2$, how many times more runs does the second ask for? Use $\sigma_S=\sqrt{\tfrac{4-S^2/4}N}$.
 >>> soluzione
 **The formula.** $N=\tfrac{25\,(4-S^2/4)}{(S-2)^2}$.
@@ -235,7 +235,7 @@ Two machines have $S=2.5$ and $S=2.1$. To be $5$ deviations above $2$, how many 
 **The ratio.** About thirty times. A better machine saves more time than a faster machine.
 :::
 
-::: esercizio A project of your own [avanzato]
+::: esercizio Verification of a GHZ state [avanzato]
 You want to verify that a machine prepares $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$ and not a half-and-half mixture of $000$ and $111$. Which circuits do you send? Which number separates the two cases? How many runs are needed to be $5$ deviations away from the mixture, if the machine has quality $0.8$?
 >>> soluzione
 **Reading Z.** Both give $000$ and $111$ in equal parts: it is necessary, and insufficient.
@@ -249,21 +249,21 @@ You want to verify that a machine prepares $\tfrac1{\sqrt2}(\ket{000}+\ket{111})
 
 ## Did you get it? {#domande}
 
-::: domanda A thin bar in the wrong place
+::: domanda Systematic error with small uncertainty
 After a million runs a machine gives $S=1.80\pm0.002$. The company proposes another ten million. What do you answer?
 (x) I refuse: the faults must be reduced. | The value approached depends only on pairs and readings.
 ( ) I accept: with more data the sum will rise. | The data narrow the bar and leave the centre where it is.
 ( ) I refuse: it is proved that the qubits are separable. | Below $2$ the game is silent, and other tests could reveal a bond.
 :::
 
-::: domanda The corrected datum
+::: domanda Correct use of a mitigated result
 A student finds $S=1.95\pm0.03$, corrects the reading errors and gets $2.25\pm0.035$. Can he announce that he has ruled out agreements?
 ( ) No, because correcting data is always improper. | To estimate a quantity the correction is legitimate and useful, if declared.
 (x) He can say that the datum is compatible with good pairs badly read. | Ruling out holds only with the counts that the machine actually returned.
 ( ) Yes: it is seven deviations above $2$. | The number is right if the model of the errors is right, and a sceptic can dispute it.
 :::
 
-::: domanda What has been proved
+::: domanda Conclusions allowed by a violation
 A machine with two qubits very close together gives $S=2.6\pm0.01$. Which statement is supported by the data?
 ( ) The two qubits exchange messages. | The readings of each, by themselves, remain coins: no message passes.
 (x) Without an exchange of signals between the qubits, no agreement explains the counts. | It is exactly what the threshold $2$ rules out.

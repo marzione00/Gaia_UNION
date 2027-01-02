@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una mossa che pare inutile
+::: problema Attribuzione del merito nel tempo
 Una partita a scacchi dura quaranta mosse, e il premio arriva alla fine: uno se vinci, zero se perdi. Alla dodicesima mossa sposti un pedone. Quanto ha contribuito al risultato? Nessuno te lo dirà. Eppure un buon giocatore, guardando la scacchiera, sente se la posizione è buona. Da dove gli viene quel giudizio?
 :::
 
@@ -35,7 +35,7 @@ Un robot attraversa dodici caselle. L'uscita dà $+1$, la trappola $-1$, ogni pa
 Fai avanzare un giro alla volta. Da dove partono i valori? Quando cambia per la prima volta quello della partenza? A valori fermi, leggi la strada che consigliano le frecce.
 :::
 
-::: previsione Se ogni passo è faticosissimo
+::: previsione Costo del passo e strategia ottima
 Adesso ogni passo costa $2$, e l'uscita continua a dare $+1$. Che cosa consiglia il conto nella casella accanto alla trappola?
 ( ) Fermarsi lì.
 ( ) Correre verso l'uscita.
@@ -82,7 +82,7 @@ Il valore migliore possibile $V^*$ è l'unica soluzione dell'equazione con $\gam
 
 **Il peso del futuro.** Con $\gamma=0{,}9$ un premio fra dieci passi vale il $39\%$ di uno immediato, con $\gamma=0{,}99$ il $90\%$. Il numero $\tfrac1{1-\gamma}$ è l'orizzonte: dieci passi nel primo caso, cento nel secondo.
 
-::: approfondimento Parente del cammino più breve
+::: approfondimento Bellman e la programmazione dinamica
 Richard Bellman formulò l'equazione negli anni cinquanta, studiando decisioni a più stadi. È la stessa idea dei sottoproblemi ricordati: il valore di uno stato si calcola una volta e si riusa in tutte le strade che passano di lì. Senza scivolate e con $\gamma=1$ l'equazione diventa quella del cammino più breve in un grafo. Il caso aggiunge una media, e la scelta un massimo.
 :::
 
@@ -102,7 +102,7 @@ Con $\gamma<1$ due tabelle qualunque si avvicinano a ogni giro. Ne segue che la 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una casella, tre esiti
+::: esempio Valore di uno stato con transizioni casuali
 La casella accanto alla trappola: sopra vale $0{,}92$, a destra c'è la trappola, a sinistra un muro che fa restare sul posto. Il passo costa $0{,}04$ e $\gamma=1$. Quanto vale, se la mossa migliore è «su»?
 
 **L'equazione.** $V=-0{,}04+0{,}8\cdot0{,}92+0{,}1\cdot(-1)+0{,}1\,V$.
@@ -112,7 +112,7 @@ La casella accanto alla trappola: sopra vale $0{,}92$, a destra c'è la trappola
 **La lettura.** Due caselle dall'uscita, e vale meno della casella in alto a sinistra, che ne dista tre: il rischio di scivolare pesa più di un passo.
 :::
 
-::: esempio Subito poco o dopo tanto
+::: esempio Fattore di sconto e scelta fra due premi
 A sinistra, a un passo, c'è un premio di $4$. A destra, a otto passi, uno di $10$. Il premio raccolto al passo $k$ pesa $\gamma^{k-1}$. Dove si va con $\gamma=0{,}9$? E con $\gamma=0{,}8$?
 
 **Con $0{,}9$.** $10\cdot0{,}9^7\approx 4{,}78>4$: a destra.
@@ -122,7 +122,7 @@ A sinistra, a un passo, c'è un premio di $4$. A destra, a otto passi, uno di $1
 **La lettura.** $\gamma$ è una scelta di chi progetta: descrive quanta pazienza ha l'agente, e cambia ciò che è «ottimo».
 :::
 
-::: esempio Quanti giri servono
+::: esempio Velocità di convergenza dell'iterazione
 Con $\gamma=0{,}9$ i valori iniziali sono sbagliati al massimo di $1$. Dopo quanti giri l'errore è sicuramente sotto $0{,}01$? E con $\gamma=0{,}99$?
 
 **Il conto.** $0{,}9^k<0{,}01$ dà $k>\tfrac{\ln0{,}01}{\ln0{,}9}\approx 43{,}7$, quindi $44$.
@@ -172,21 +172,21 @@ Una riga per ogni costo: giri, valore della partenza, frecce della mappa. Quattr
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere premio e valore
+::: errore Premio confuso con valore
 Il premio è ciò che si riceve adesso, il valore ciò che ci si aspetta da qui in poi. Una mossa con premio nullo può portare in uno stato di grande valore: sacrificare un pezzo agli scacchi, studiare.
 :::
 
-::: errore Dimenticare qualcosa nello stato
+::: errore Stato incompleto
 Un agente che vede solo la posizione di una palla, e ignora la velocità, sta usando uno stato incompleto. L'ipotesi di Markov è falsa, e lo stesso «stato» richiede mosse diverse. Si rimedia aggiungendo la velocità, o le ultime immagini.
 :::
 
-::: errore Prendere il massimo prima della media
+::: errore Massimo anteposto alla media
 La mossa si sceglie prima di sapere se si scivolerà. Chi calcola $\sum P\max$ invece di $\max\sum P$ suppone di conoscere il caso in anticipo, e ottiene valori troppo alti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una strada diritta [base]
+::: esercizio Valori su un percorso rettilineo [base]
 Cinque caselle in fila, senza scivolate. Entrando nella quinta si riceve $10$ e si finisce; ogni altro passo dà $0$. Con $\gamma=0{,}9$ quanto valgono le prime quattro? Quanti giri servono, partendo da zero?
 >>> soluzione
 **I valori.** Dalla quarta $10$; dalla terza $9$; dalla seconda $8{,}1$; dalla prima $7{,}29$.
@@ -194,7 +194,7 @@ Cinque caselle in fila, senza scivolate. Entrando nella quinta si riceve $10$ e 
 **I giri.** Quattro: ogni giro porta la notizia indietro di una casella.
 :::
 
-::: esercizio Un giro a mano [base]
+::: esercizio Passo di iterazione del valore [base]
 Uno stato ha due mosse. La prima dà premio $2$ e porta in $A$ con certezza. La seconda dà $0$ e porta in $A$ con probabilità $0{,}25$, in $B$ con $0{,}75$. Se $V(A)=4$, $V(B)=8$ e $\gamma=0{,}5$, quanto vale lo stato e quale mossa conviene? E con $\gamma=0{,}9$?
 >>> soluzione
 **Con $0{,}5$.** Prima: $2+0{,}5\cdot4=4$. Seconda: $0{,}5\,(1+6)=3{,}5$. Vale $4$, si sceglie la prima.
@@ -202,7 +202,7 @@ Uno stato ha due mosse. La prima dà premio $2$ e porta in $A$ con certezza. La 
 **Con $0{,}9$.** $2+3{,}6=5{,}6$ contro $0{,}9\cdot7=6{,}3$: la seconda.
 :::
 
-::: esercizio Una rete di sicurezza [medio]
+::: esercizio Sconto come probabilità di sopravvivenza [medio]
 Un lavoro frutta $1$ al mese, e ogni mese c'è una probabilità $p=0{,}02$ di perderlo per sempre. Con $\gamma=0{,}99$, quanto vale lo stato «ho il lavoro»? Quanto varrebbe senza rischio? A quale sconto equivale il rischio?
 >>> soluzione
 **L'equazione.** $V=1+\gamma(1-p)V$, quindi $V=\tfrac1{1-0{,}99\cdot0{,}98}=\tfrac1{0{,}0298}\approx 33{,}6$.
@@ -212,7 +212,7 @@ Un lavoro frutta $1$ al mese, e ogni mese c'è una probabilità $p=0{,}02$ di pe
 **Lo sconto equivalente** è $0{,}99\cdot0{,}98=0{,}9702$: lo sconto si può leggere come probabilità di essere ancora in gioco.
 :::
 
-::: esercizio Sommare un premio a tutto [medio]
+::: esercizio Costante aggiunta ai premi [medio]
 Ogni premio viene aumentato di una costante $c$. In un mondo che non finisce mai, con $\gamma<1$, come cambiano i valori? Cambia la strategia ottima? E nel labirinto, dove si può finire?
 >>> soluzione
 **Senza fine.** Ogni valore cresce di $c(1+\gamma+\gamma^2+\cdots)=\tfrac c{1-\gamma}$. La quantità è uguale per tutti gli stati e le mosse, quindi la strategia resta la stessa.
@@ -220,7 +220,7 @@ Ogni premio viene aumentato di una costante $c$. In un mondo che non finisce mai
 **Nel labirinto** le strade hanno lunghezze diverse, e una più lunga riceve $c$ più volte. Con $c$ grande e positivo conviene girare in tondo, con $c$ molto negativo conviene uscire in fretta, anche dalla trappola.
 :::
 
-::: esercizio Guidare senza cambiare la meta [avanzato]
+::: esercizio Premio ausiliario da una funzione potenziale [avanzato]
 Per aiutare l'agente aggiungi a ogni passo da $s$ a $s'$ il premio $\gamma\Phi(s')-\Phi(s)$, dove $\Phi$ è una funzione a tua scelta, nulla negli stati finali. Mostra che la strategia ottima resta la stessa. Che cosa succede invece se dai un premio fisso ogni volta che si passa da una certa casella?
 >>> soluzione
 **La somma si accorcia.** Lungo una strada $s_0,s_1,\dots,s_n$ i premi aggiunti valgono $\sum_k\gamma^k\big(\gamma\Phi(s_{k+1})-\Phi(s_k)\big)$: i termini si cancellano a due a due e resta $\gamma^n\Phi(s_n)-\Phi(s_0)=-\Phi(s_0)$.
@@ -232,21 +232,21 @@ Per aiutare l'agente aggiungi a ogni passo da $s$ a $s'$ il premio $\gamma\Phi(s
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa contiene un valore
+::: domanda Indipendenza del valore dal passato
 Due robot arrivano nella stessa casella, uno dopo $3$ passi e uno dopo $30$. Il valore della casella…
 ( ) dipende da quale strategia hanno usato per arrivarci. | Dipende dalla strategia che useranno dopo.
 ( ) è più basso per il secondo, che ha speso di più. | La spesa passata è uguale per ogni scelta futura, e nel valore non compare.
 (x) è lo stesso per entrambi. | Conta ciò che si può raccogliere da lì in poi.
 :::
 
-::: domanda Il primo giro
+::: domanda Propagazione dei valori al primo passo
 Partendo da valori nulli, senza scivolate, dopo un giro quali caselle «sanno» dell'uscita?
 ( ) Tutte. | La notizia viaggia di un passo per giro.
 ( ) Soltanto la partenza. | La partenza è di solito l'ultima a saperlo.
 (x) Quelle da cui l'uscita si raggiunge con una mossa. | Le altre guardano vicine che valgono ancora zero.
 :::
 
-::: domanda Un comportamento assurdo
+::: domanda Strategia indesiderata e disegno dei premi
 Un agente addestrato bene si butta nella trappola appena può. Da dove conviene cominciare a cercare l'errore?
 (x) Dai premi: forse, sommando i costi, quella è davvero la scelta migliore. | L'agente fa ciò che i numeri chiedono.
 ( ) Dal numero dei giri di calcolo. | Con pochi giri i valori sono incompleti, e un comportamento così netto fa pensare ad altro.

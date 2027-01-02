@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two imitating cooks
+::: problema Imitation of a bimodal distribution
 A restaurant serves only very sweet dishes and very salty dishes. The first imitator tastes everything and cooks an average dish, neither sweet nor salty. The second remakes a single sweet dish to perfection, always the same one. Who has imitated the restaurant better?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The best bell
+::: previsione Direction of the divergence and optimal normal
 The shape to imitate has two equal humps, at $-2$ and at $2$, both narrow. The model can only be **one** bell, with centre and width of our choice. Which is the best?
 ( ) The one in the middle, wide: it covers both.
 ( ) The narrow one on top of one of the two humps.
@@ -82,7 +82,7 @@ Their typical defect is **collapse**: the generator finds a few examples that fo
 A generator is judged with two separate questions. How many of its examples look true? How many of the true examples could it produce? A single number that mixes them hides which of the two is failing.
 :::
 
-::: approfondimento An idea at the pub
+::: approfondimento Origin of generative adversarial networks
 Ian Goodfellow told how he had the idea of the contest one evening in $2014$, arguing with colleagues in a Montréal bar: he went home, programmed it, and it worked at the first attempt. In a few years we went from grainy digits to faces indistinguishable from photographs. Around $2021$ the methods that start from noise overtook it for variety and stability. The contest is still useful where a single quick step is needed, for example to enlarge an image while we look at it.
 :::
 
@@ -98,7 +98,7 @@ Ian Goodfellow told how he had the idea of the contest one evening in $2014$, ar
 
 ## Worked examples {#esempi}
 
-::: esempio The bell that covers
+::: esempio Maximum-likelihood normal for two modes
 Two equal humps at $\pm2$, of width $0.6$. Which bell makes the likelihood largest? With what probability does it produce a value between $-0.8$ and $0.8$, where the true shape is almost absent?
 
 **The parameters.** Mean $0$, width $\sqrt{4+0.36}\approx 2.088$.
@@ -108,7 +108,7 @@ Two equal humps at $\pm2$, of width $0.6$. Which bell makes the likelihood large
 **The reading.** Almost one example in three falls where true ones are very rare. It is the price of covering with too simple a tool: with two bells the problem would vanish.
 :::
 
-::: esempio The perfect judge
+::: esempio Optimal discriminator
 In a certain area fall $6\%$ of the true examples and $2\%$ of the generated ones. What does the best judge answer there? In which direction does it push the generator?
 
 **The answer.** $\tfrac{6}{6+2}=0.75$: more likely true.
@@ -116,7 +116,7 @@ In a certain area fall $6\%$ of the true examples and $2\%$ of the generated one
 **The push.** The generator looks for areas where the judge is trusting: it will produce more there, until the share rises to $6\%$ and the answer falls to $0.5$.
 :::
 
-::: esempio Two report cards
+::: esempio Fidelity and coverage
 Generator $A$ produces believable faces in $95\%$ of cases, and among its faces we find $20\%$ of the types present in the collection. Generator $B$ has $70\%$ and $85\%$. Which do you choose to illustrate an article? Which to train a recognition system?
 
 **The article.** We need one believable image at a time: $A$.
@@ -153,21 +153,21 @@ Columns: centre, width, price for covering, price when free to choose. The first
 
 ## Common mistakes {#errori}
 
-::: errore Looking only at the most beautiful examples
+::: errore Assessment on selected examples
 A showcase of ten perfect images says that the generator **can** produce them. It is silent on how many were discarded by whoever chose them, and on how much the other thousand resemble each other.
 :::
 
-::: errore Thinking that the divergence is a distance
+::: errore Asymmetry of the divergence
 $D(p\Vert q)$ and $D(q\Vert p)$ are different numbers, here $0.56$ and $1.27$ for the same pair of curves. Before minimising we decide which of the two errors costs more.
 :::
 
-::: errore Training too good a judge
+::: errore Overly strong discriminator
 If the judge recognises all the fakes with certainty, its answer is almost zero everywhere, and its gradient too: the generator does not know which way to improve. The two are kept even.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Mean and width [base]
+::: esercizio Mean and variance of a bimodal distribution [base]
 A shape has two narrow humps: $75\%$ at $0$ and $25\%$ at $8$. Which bell covers it best? Does its centre fall in a populated area?
 >>> soluzione
 **The mean.** $0.25\cdot8=2$. **The variance.** $0.75\cdot4+0.25\cdot36=12$, width $3.46$.
@@ -175,7 +175,7 @@ A shape has two narrow humps: $75\%$ at $0$ and $25\%$ at $8$. Which bell covers
 **The centre** is at $2$, where no example falls.
 :::
 
-::: esercizio Answers of the judge [base]
+::: esercizio Optimal discriminator in three regions [base]
 In three areas the shares of true examples are $0.5$, $0.3$, $0.2$, those of the generated ones $0.5$, $0.5$, $0$. What does the best judge answer in each? Which defect of the generator does the third reveal?
 >>> soluzione
 **The answers.** $0.5$; $\tfrac{0.3}{0.8}=0.375$; $1$.
@@ -183,7 +183,7 @@ In three areas the shares of true examples are $0.5$, $0.3$, $0.2$, those of the
 **The defect.** The third kind is missing altogether: a fifth of the world.
 :::
 
-::: esercizio The price of zero [medio]
+::: esercizio Zero probability and infinite divergence [medio]
 Three outcomes have true probabilities $(0.5;0.4;0.1)$. Model $q_1$ says $(0.6;0.4;0)$, model $q_2$ says $(0.4;0.3;0.3)$. Calculate the divergences in both directions. Which model does whoever covers prefer? And whoever chooses?
 >>> soluzione
 **Whoever covers.** $D(p\Vert q_1)$ is infinite, because $q_1$ declares impossible an outcome that happens. $D(p\Vert q_2)=0.5\ln1.25+0.4\ln1.333+0.1\ln0.333\approx 0.117$. $q_2$ wins.
@@ -191,7 +191,7 @@ Three outcomes have true probabilities $(0.5;0.4;0.1)$. Model $q_1$ says $(0.6;0
 **Whoever chooses.** $D(q_1\Vert p)=0.6\ln1.2+0\approx 0.109$. $D(q_2\Vert p)=0.4\ln0.8+0.3\ln0.75+0.3\ln3\approx 0.154$. $q_1$ wins.
 :::
 
-::: esercizio A generator that remembers [medio]
+::: esercizio Memorisation of the examples [medio]
 A generator repeats at random one of the training images. How does it do on fidelity? And on variety? How does it do with new images kept aside? Which measure would you add to unmask it?
 >>> soluzione
 **Fidelity** perfect: they are true images. **Variety** excellent with respect to the collection.
@@ -201,7 +201,7 @@ A generator repeats at random one of the training images. How does it do on fide
 **The measure.** For every generated image, the distance from the nearest one in the training set, compared with the same distance calculated for new true images. If it is much smaller, it is copying.
 :::
 
-::: esercizio Oscillating for ever [avanzato]
+::: esercizio Oscillation of a zero-sum game [avanzato]
 Two players choose $x$ and $y$. The first wants to minimise $xy$, the second to maximise it. They start from $(1,0)$ and take together a gradient step of length $\eta$. Show that the distance from the equilibrium $(0,0)$ grows at every step. What does it teach about training the contest?
 >>> soluzione
 **The step.** $x'=x-\eta y$, $y'=y+\eta x$.
@@ -213,21 +213,21 @@ Two players choose $x$ and $y$. The first wants to minimise $xy$, the second to 
 
 ## Did you get it? {#domande}
 
-::: domanda Always the same face
+::: domanda Mode collapse
 A generator trained with the contest produces perfect faces, and they are almost all the same person. What has happened?
 (x) It has collapsed onto what fools the judge best. | In the contest variety is not directly rewarded.
 ( ) It has seen few images. | It can happen even with millions of faces.
 ( ) The judge is too weak to recognise faces. | The faces are perfect: for each one, on its own, the judge is right to hesitate.
 :::
 
-::: domanda Maximum likelihood
+::: domanda Behaviour of maximum likelihood
 A model trained by likelihood must describe data with many groups, and is too simple to do it. How does it go wrong?
 ( ) It chooses one and imitates it well. | That is the behaviour of the other divergence.
 ( ) It rejects the data. | It always gives the best solution among those it can describe.
 (x) It widens over all the groups, and gives probability to the gap between them too. | Leaving a group uncovered would cost it dearly.
 :::
 
-::: domanda The judge at the end
+::: domanda Discriminator at equilibrium
 If the contest reaches its equilibrium, what does the judge answer?
 ( ) It always says “true”. | Half the examples are false: it would be wrong half the time with certainty, and would pay dearly.
 ( ) It recognises all the fakes. | Then the generator would still have something to improve.

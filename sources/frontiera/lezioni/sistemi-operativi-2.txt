@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Lo stesso indirizzo, due valori ¦ The same address, two values
+::: problema Indirizzi virtuali e indirizzi fisici ¦ Virtual and physical addresses
 Si avvia due volte lo stesso programma. Ognuna delle due copie scrive un numero all'indirizzo $4\,210\,688$, il proprio, e poi lo rilegge. La prima trova $1$, la seconda trova $2$, per tutto il tempo che si vuole. In un computer c'è una memoria sola. Come possono due valori diversi stare allo stesso indirizzo?
 @ The same program is started twice. Each of the two copies writes a number at address $4\,210\,688$, its own, and then rereads it. The first finds $1$, the second finds $2$, for as long as we like. In a computer there is a single memory. How can two different values be at the same address?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ In a hotel every room belongs to one guest. Here the same real page can appear in the registers of many, for example the one with the code of a shared library, provided nobody modifies it.
 
 # esperimento
-::: previsione Dove finisce l'indirizzo ¦ Where the address ends up
+::: previsione Traduzione di un indirizzo ¦ Translation of an address
 Le pagine sono da $16$ byte. La tabella di un programma dice: pagina $0$ nel quadro $5$, pagina $1$ nel quadro $2$. Dove si trova nella memoria vera l'indirizzo $27$ del programma?
 @ The pages are of $16$ bytes. The table of a program says: page $0$ in frame $5$, page $1$ in frame $2$. Where in the real memory is address $27$ of the program?
 ( ) A $27$
@@ -81,7 +81,7 @@ Con quattro livelli ogni accesso ne richiederebbe altri quattro per la traduzion
 :::
 Con $h=0{,}99$ la traduzione costa in media il $4\%$ in più. Funziona per la solita ragione: un programma resta a lungo sulle stesse pagine.
 @ With $h=0.99$ the translation costs on average $4\%$ more. It works for the usual reason: a program stays for a long time on the same pages.
-::: approfondimento Copiare senza copiare ¦ Copying without copying
+::: approfondimento Copia alla scrittura ¦ Copy-on-write
 Per avviare un programma i sistemi Unix creano una copia del processo che lo chiede. Copiare un gigabyte di memoria per ogni avvio sarebbe assurdo, e infatti si copia soltanto la **tabella**. Padre e figlio puntano agli stessi quadri, tutti segnati «sola lettura». Finché leggono, la copia unica basta a entrambi. Quando uno dei due scrive, il processore nega il permesso e chiama il sistema. Il sistema riconosce il caso, copia quella pagina soltanto, aggiorna la tabella di chi scriveva e lo fa ripartire. Il programma non si accorge di nulla. Lo stesso meccanismo permette di aprire un file enorme come se fosse già in memoria: le sue pagine arrivano dal disco una per una, quando qualcuno le tocca.
 @ To start a program Unix systems create a copy of the process that asks for it. Copying a gigabyte of memory at every start would be absurd, and indeed only the **table** is copied. Parent and child point to the same frames, all marked "read only". As long as they read, the single copy is enough for both. When one of the two writes, the processor denies the permission and calls the system. The system recognises the case, copies that page only, updates the table of the writer and lets it resume. The program notices nothing. The same mechanism allows an enormous file to be opened as if it were already in memory: its pages arrive from the disk one by one, when somebody touches them.
 :::
@@ -93,7 +93,7 @@ Per avviare un programma i sistemi Unix creano una copia del processo che lo chi
 @ **How much the tables of tables take.** A program uses $P$ consecutive pages. At the lowest level at most $\lceil P/512\rceil+1$ tables are needed, and at every higher level at most one five-hundred-and-twelfth of the previous one, plus two. With $P=2^{18}$, one gigabyte, they are about $512+2+2+1$ tables of $4$ KiB, two megabytes: a five-hundredth of the memory described. $\square$
 
 # esempi
-::: esempio Tradurre a mano ¦ Translating by hand
+::: esempio Traduzione manuale con pagine da $4096$ byte ¦ Manual translation with $4096$-byte pages
 Con pagine da $4096$ byte, la pagina `0x403` è nel quadro `0x1F2`. Traduci l'indirizzo `0x403A2C`.
 @ With pages of $4096$ bytes, page `0x403` is in frame `0x1F2`. Translate address `0x403A2C`.
 **Il taglio.** $4096=2^{12}$: dodici bit, cioè le ultime tre cifre esadecimali, sono il posto nella pagina. La pagina è `0x403`, il posto `0xA2C`.
@@ -101,7 +101,7 @@ Con pagine da $4096$ byte, la pagina `0x403` è nel quadro `0x1F2`. Traduci l'in
 **La traduzione.** Si cambia la parte sinistra: `0x1F2A2C`. In esadecimale è una sostituzione di cifre, e per questo gli indirizzi si scrivono così.
 @ **The translation.** Change the left part: `0x1F2A2C`. In hexadecimal it is a replacement of digits, and this is why addresses are written this way.
 :::
-::: esempio Quanta memoria copre il TLB ¦ How much memory the TLB covers
+::: esempio Memoria coperta dal TLB ¦ Memory covered by the TLB
 Un TLB ha $1536$ traduzioni. Quanta memoria copre con pagine da $4$ KiB? E con pagine da $2$ MiB?
 @ A TLB has $1536$ translations. How much memory does it cover with pages of $4$ KiB? And with pages of $2$ MiB?
 **Pagine piccole.** $1536\cdot4$ KiB $=6$ MiB. Un programma che salta a caso in dieci gigabyte manca quasi sempre anche qui, oltre che nella cache.
@@ -151,21 +151,21 @@ All'inizio i due processi condividono il quadro $2$. Alla prima scrittura ciascu
 @ At the beginning the two processes share frame $2$. At the first write each receives its own copy: same address $27$, two different places, two values. The page that nobody has modified stays a single one.
 
 # errori
-::: errore Pensare che la memoria virtuale sia il disco ¦ Thinking that virtual memory is the disk
+::: errore Memoria virtuale identificata con il disco ¦ Virtual memory identified with the disk
 Spesso si chiama così lo spazio su disco usato quando la memoria è piena. La memoria virtuale è la traduzione degli indirizzi, e c'è sempre, anche su una macchina con memoria abbondante. Tenere alcune pagine su disco è uno dei suoi usi.
 @ The disk space used when memory is full is often called this. Virtual memory is the translation of addresses, and it is always there, even on a machine with abundant memory. Keeping some pages on disk is one of its uses.
 :::
-::: errore Mandare un indirizzo a un altro programma ¦ Sending an address to another program
+::: errore Puntatore trasferito a un altro processo ¦ Pointer passed to another process
 Un puntatore ha senso soltanto dentro il processo che lo ha creato. In un altro lo stesso numero indica un'altra pagina, o nessuna. Fra processi si passano i dati, oppure si chiede al sistema una zona condivisa.
 @ A pointer makes sense only within the process that created it. In another the same number indicates another page, or none. Between processes data are passed, or the system is asked for a shared area.
 :::
-::: errore Tradurre anche il posto nella pagina ¦ Translating the place in the page too
+::: errore Scostamento modificato dalla traduzione ¦ Offset changed by the translation
 La tabella cambia soltanto il numero di pagina. Se una traduzione fatta a mano dà un indirizzo le cui ultime cifre sono diverse da quelle di partenza, c'è uno sbaglio.
 @ The table changes only the page number. If a translation made by hand gives an address whose last digits differ from the initial ones, there is a mistake.
 :::
 
 # esercizi
-::: esercizio Tradurre con pagine da mille ¦ Translating with pages of a thousand [base]
+::: esercizio Traduzione con pagine da mille byte ¦ Translation with thousand-byte pages [base]
 Pagine da $1000$ byte, per fare i conti a mente. La tabella dice $0\to3$, $1\to7$, $2$ assente, $3\to0$. Traduci $1234$, $3999$ e $2500$.
 @ Pages of $1000$ bytes, to calculate mentally. The table says $0\to3$, $1\to7$, $2$ absent, $3\to0$. Translate $1234$, $3999$ and $2500$.
 >>> soluzione
@@ -178,7 +178,7 @@ Pagine da $1000$ byte, per fare i conti a mente. La tabella dice $0\to3$, $1\to7
 **Il terzo.** Pagina $2$, assente: eccezione di pagina, interviene il sistema.
 @ **The third.** Page $2$, absent: page fault, the system steps in.
 :::
-::: esercizio Contare pagine e bit ¦ Counting pages and bits [base]
+::: esercizio Numero di pagine e bit di scostamento ¦ Number of pages and offset bits [base]
 Un indirizzo virtuale ha $32$ bit e le pagine sono da $4$ KiB. Quante pagine ci sono? Quanto occupa una tabella a un livello solo, con $4$ byte per riga? E per cento processi?
 @ A virtual address has $32$ bits and the pages are of $4$ KiB. How many pages are there? How much does a single-level table take, with $4$ bytes per row? And for a hundred processes?
 >>> soluzione
@@ -191,7 +191,7 @@ Un indirizzo virtuale ha $32$ bit e le pagine sono da $4$ KiB. Quante pagine ci 
 **Cento processi.** $400$ MiB, quasi tutti di righe vuote. Anche qui conviene una tabella di tabelle.
 @ **A hundred processes.** $400$ MiB, almost all of empty rows. Here too a table of tables pays.
 :::
-::: esercizio Il tempo con il TLB ¦ The time with the TLB [medio]
+::: esercizio Tempo medio di accesso con il TLB ¦ Mean access time with the TLB [medio]
 La memoria risponde in $100$ ns e la tabella ha quattro livelli. Quanto dura in media un accesso con il TLB che copre il $99{,}5\%$ delle richieste? E con il $90\%$? Quale copertura tiene il rallentamento sotto il $10\%$?
 @ Memory answers in $100$ ns and the table has four levels. How long does an access last on average with the TLB covering $99.5\%$ of the requests? And with $90\%$? Which coverage keeps the slowdown below $10\%$?
 >>> soluzione
@@ -201,7 +201,7 @@ La memoria risponde in $100$ ns e la tabella ha quattro livelli. Quanto dura in 
 **La soglia.** $4(1-h)\le0{,}1$ dà $h\ge0{,}975$.
 @ **The threshold.** $4(1-h)\le0.1$ gives $h\ge0.975$.
 :::
-::: esercizio Che cosa si copia davvero ¦ What is really copied [medio]
+::: esercizio Costo effettivo di una copia di processo ¦ Actual cost of copying a process [medio]
 Un processo usa $1$ GiB in pagine da $4$ KiB e crea una copia di sé con la copia rimandata. La copia modifica $100$ pagine e termina. Quanta memoria si è copiata, tabelle a parte? E se tutti e due modificassero le stesse $100$ pagine? E se il processo avesse pagine da $2$ MiB?
 @ A process uses $1$ GiB in pages of $4$ KiB and creates a copy of itself with postponed copying. The copy modifies $100$ pages and ends. How much memory has been copied, tables aside? And if both modified the same $100$ pages? And if the process had pages of $2$ MiB?
 >>> soluzione
@@ -214,7 +214,7 @@ Un processo usa $1$ GiB in pagine da $4$ KiB e crea una copia di sé con la copi
 **Pagine grandi.** Con $100$ scritture sparse si copiano fino a $200$ MiB. La copia rimandata preferisce pagine piccole.
 @ **Large pages.** With $100$ scattered writes up to $200$ MiB are copied. Postponed copying prefers small pages.
 :::
-::: esercizio Quanti livelli ¦ How many levels [avanzato]
+::: esercizio Numero di livelli della tabella ¦ Number of table levels [avanzato]
 Pagine da $2^p$ byte, righe da $8$ byte, indirizzi da $n$ bit. Ogni tabella deve stare in una pagina sola. Quanti livelli servono? Calcola per $n=48$ e $n=57$ con $p=12$, e per $n=48$ con $p=14$. Che cosa si guadagna e che cosa si perde con pagine più grandi?
 @ Pages of $2^p$ bytes, rows of $8$ bytes, addresses of $n$ bits. Every table must fit in a single page. How many levels are needed? Calculate for $n=48$ and $n=57$ with $p=12$, and for $n=48$ with $p=14$. What is gained and what is lost with larger pages?
 >>> soluzione
@@ -229,7 +229,7 @@ Pagine da $2^p$ byte, righe da $8$ byte, indirizzi da $n$ bit. Ogni tabella deve
 :::
 
 # domande
-::: domanda Chi può leggere la memoria altrui ¦ Who can read other people's memory
+::: domanda Protezione fra processi ¦ Protection between processes
 Un programma difettoso scrive a un indirizzo a caso. Perché gli altri programmi restano intatti?
 @ A faulty program writes at a random address. Why do the other programs stay intact?
 ( ) Perché il compilatore controlla ogni indirizzo. | Molti indirizzi si conoscono soltanto mentre il programma gira.
@@ -239,7 +239,7 @@ Un programma difettoso scrive a un indirizzo a caso. Perché gli altri programmi
 ( ) Perché ogni programma ha una scheda di memoria separata. | La memoria fisica è una sola.
 @ Because every program has a separate memory card. | Physical memory is a single one.
 :::
-::: domanda Le ultime cifre ¦ The last digits
+::: domanda Invarianza delle ultime cifre ¦ Invariance of the last digits
 Con pagine da $4096$ byte, quale coppia può essere un indirizzo virtuale e la sua traduzione?
 @ With pages of $4096$ bytes, which pair can be a virtual address and its translation?
 (x) `0x12345` e `0x98345` | Cambia la pagina, le ultime tre cifre restano.
@@ -249,7 +249,7 @@ Con pagine da $4096$ byte, quale coppia può essere un indirizzo virtuale e la s
 ( ) `0x12345` e `0x98346` | Il posto nella pagina è cambiato, da `345` a `346`.
 @ `0x12345` and `0x98346` | The place in the page has changed, from `345` to `346`.
 :::
-::: domanda A che cosa servono i livelli ¦ What the levels are for
+::: domanda Vantaggio di una tabella a più livelli ¦ Advantage of a multi-level table
 Perché la tabella delle pagine è divisa in livelli?
 @ Why is the page table divided into levels?
 (x) Per evitare di costruire le parti che descrivono memoria mai usata. | Una riga vuota in alto risparmia intere tabelle in basso.

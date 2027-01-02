@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A hundred and twenty days of temperature
+::: problema Uncertainty of a mean with dependent data
 For four months the deviation of the temperature from the mean of the period is recorded every day. With a hundred and twenty data the standard error of the mean should be small, $\tfrac s{\sqrt{120}}$. But after a warm day there almost always comes another warm one. Do those hundred and twenty numbers really contain a hundred and twenty pieces of information?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione What a hundred and twenty data are worth
+::: previsione Effective number of observations
 Every day keeps $80\%$ of the deviation of the day before, plus a new shock. To estimate the mean, the hundred and twenty days are worth as much as
 ( ) $120$ independent data
 ( ) $96$, that is $80\%$
@@ -81,7 +81,7 @@ $$n_{\text{eff}}=n\,\frac{1-\varphi}{1+\varphi}.$$
 | falls very slowly, almost in a straight line | wanders, or has a trend | switch to differences |
 | peaks every $12$ | season left over | remove it |
 
-::: approfondimento A pendulum and boys with pea-shooters
+::: approfondimento Yule and sunspots
 Sunspots increase and decrease every eleven years or so, without ever repeating exactly. Until $1927$ people looked for perfect waves hidden in the noise. George Udny Yule proposed another image. Think of a pendulum in a room, he said, and of boys pelting it with peas from every side: it goes on swinging with its own rhythm, and every hit changes for ever its amplitude and its timing. The disturbance is part of the motion, instead of being superimposed. To describe it he wrote every value as a function of the two previous ones plus a shock. Autoregressions were born.
 :::
 
@@ -99,7 +99,7 @@ For large $n$ and $\rho_h=\varphi^h$ the bracket tends to $1+\tfrac{2\varphi}{1-
 
 ## Worked examples {#esempi}
 
-::: esempio An autocorrelation by hand
+::: esempio Computation of a correlogram
 For the series $1,3,5,3,1,3,5,3$ calculate $r_1$, $r_2$ and $r_4$.
 
 **The deviations.** The mean is $3$: $-2,0,2,0,-2,0,2,0$. Sum of the squares $16$.
@@ -111,7 +111,7 @@ For the series $1,3,5,3,1,3,5,3$ calculate $r_1$, $r_2$ and $r_4$.
 **Lag four.** $4+0+4+0=8$: $r_4=0.5$. With a perfect cycle we would expect $1$; four products out of eight are missing, because the sum loses the terms beyond the edge.
 :::
 
-::: esempio The mean with its true uncertainty
+::: esempio Standard error corrected for memory
 The hundred and twenty deviations have mean $0.4$ degrees, standard deviation $1.7$ and $\varphi=0.8$. Was the period warmer than usual?
 
 **Naive.** Error $\tfrac{1.7}{\sqrt{120}}\approx 0.155$: $0.4$ is $2.6$ errors away, and the result looks clear.
@@ -121,7 +121,7 @@ The hundred and twenty deviations have mean $0.4$ degrees, standard deviation $1
 **The reading.** A couple of warm weeks are enough to move the mean by so little.
 :::
 
-::: esempio How uncertain a memory is
+::: esempio Uncertainty of the autoregressive coefficient
 In a hundred deviations $\sum x_tx_{t-1}=36$ and $\sum x_{t-1}^2=48$. Estimate $\varphi$ with its error, about $\sqrt{\tfrac{1-\varphi^2}n}$, and the time in which an echo halves.
 
 **The estimate.** $\hat\varphi=\tfrac{36}{48}=0.75$, with error $\sqrt{\tfrac{0.4375}{100}}\approx 0.066$: between $0.62$ and $0.88$.
@@ -161,21 +161,21 @@ The correction brings the success rate back close to the promised one. It stays 
 
 ## Common mistakes {#errori}
 
-::: errore Counting the rows of the sheet
+::: errore Apparent sample size of dense measurements
 Measuring the temperature every second we have $86\,400$ data a day and very little more information than measuring it every hour. What counts is how much time has passed, compared with the length of the memory.
 :::
 
-::: errore Trusting the residuals of a regression in time
+::: errore Regression with autocorrelated residuals
 If the residuals have positive memory, the standard errors of the regression are too small. The check is quick: we calculate $r_1$ of the residuals.
 :::
 
-::: errore Interpreting every bar outside the band
+::: errore Lags significant by chance
 With twenty lags and pure noise, one bar exceeds the band on average. It is the problem of [many tests](unit:test-di-ipotesi-4): we look at the overall shape.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Equivalent data [base]
+::: esercizio Equivalent independent observations [base]
 A series of $400$ values has $\varphi=0.6$. How many independent data is it worth for estimating the mean? And with $\varphi=-0.6$? How is the second result explained?
 >>> soluzione
 **Positive memory.** $400\cdot\tfrac{0.4}{1.6}=100$.
@@ -185,7 +185,7 @@ A series of $400$ values has $\varphi=0.6$. How many independent data is it wort
 **The reason.** Every high value is followed by a low one that compensates for it, and the mean settles faster.
 :::
 
-::: esercizio Tomorrow and the day after [base]
+::: esercizio One- and two-step forecasts [base]
 The deviation of the temperature has $\varphi=0.7$. Today it is $+6$ degrees. What deviation do we expect tomorrow, in three days and in ten?
 >>> soluzione
 **The values.** $4.2$; $6\cdot 0.343\approx 2.1$; $6\cdot 0.028\approx 0.17$.
@@ -193,7 +193,7 @@ The deviation of the temperature has $\varphi=0.7$. Today it is $+6$ degrees. Wh
 **The reading.** In ten days today's temperature has stopped being information.
 :::
 
-::: esercizio The half-life [medio]
+::: esercizio Half-life of a shock [medio]
 After how many steps does the echo of a shock halve? Find the formula and calculate it for $\varphi=0.5;\ 0.8;\ 0.95;\ 0.99$.
 >>> soluzione
 **The formula.** $\varphi^h=\tfrac12$ gives $h=\tfrac{\ln\frac12}{\ln\varphi}$.
@@ -203,7 +203,7 @@ After how many steps does the echo of a shock halve? Find the formula and calcul
 **The reading.** Between $0.95$ and $0.99$ the numbers seem close, and the memory is five times longer.
 :::
 
-::: esercizio Recognising a walk [medio]
+::: esercizio Diagnosis of a random walk [medio]
 Of a series $x_t$ the correlogram falls very slowly. That of the differences $x_t-x_{t-1}$ is all within the band. What model do they suggest? What prediction does it give for tomorrow? And if the differences had mean $0.2$?
 >>> soluzione
 **The model.** A random walk: the changes are noise.
@@ -213,7 +213,7 @@ Of a series $x_t$ the correlogram falls very slowly. That of the differences $x_
 **With mean $0.2$.** A walk with drift: today plus $0.2$, and plus $0.2h$ in $h$ days.
 :::
 
-::: esercizio A memory of a single step [avanzato]
+::: esercizio Moving-average model of order one [avanzato]
 Let $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calculate the variance and the autocorrelations. What is the maximum of $r_1$? How is it distinguished in the correlogram from an autoregression?
 >>> soluzione
 **The variance.** $(1+\theta^2)\sigma^2$.
@@ -227,21 +227,21 @@ Let $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calculate the variance and th
 
 ## Did you get it? {#domande}
 
-::: domanda Ever denser data
+::: domanda Sampling frequency and information
 We go from one measurement a day to one an hour, for the same month. What happens to the uncertainty about the mean of the month?
 ( ) It increases. | More information, even a little, can only help.
 ( ) It is divided by $\sqrt{24}$. | It would hold for independent data.
 (x) It decreases little: neighbouring measurements repeat almost the same information. | The memory between one hour and the next is very strong.
 :::
 
-::: domanda What is stationary
+::: domanda Recognition of stationarity
 Which of these series is stationary?
 (x) The daily error of a clock that is reset every evening. | It always fluctuates in the same way around the same value.
 ( ) The position of a drunkard along a street. | It is a walk: the variance grows with time.
 ( ) The population of a country. | It has a trend.
 :::
 
-::: domanda A resemblance at twelve steps
+::: domanda Seasonal autocorrelation
 The correlogram of a monthly series has a peak of $0.7$ at lag $12$ and values close to zero at lag $6$. What does it indicate?
 ( ) A memory that lasts twelve months. | It would also last at six, and the value at six is almost zero.
 ( ) A calculation error: autocorrelations must decrease. | They decrease in the autoregression; with a season they rise again.

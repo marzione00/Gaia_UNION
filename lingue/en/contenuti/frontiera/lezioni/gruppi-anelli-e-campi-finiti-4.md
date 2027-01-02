@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Six disks, two failures
+::: problema Redundancy against two disk failures
 An archive contains data that fill four disks. We want to use six, so that **any two** may break together without losing anything. Copying every disk three times would take twelve. Is it possible with six?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many wrong values
+::: previsione Errors correctable with extra values
 A message of two numbers becomes a line, and it is sent with six points. How many values can arrive **wrong**, without knowing which, for the receiver to find the line with certainty?
 ( ) None
 ( ) One
@@ -90,8 +90,8 @@ A cyclic group and a generator $g$ are public. Ada secretly chooses $a$ and send
 
 The scheme only requires a group in which powers are easy and logarithms hard. The groups used today are often formed by the points of a curve over a finite field, where numbers of $256$ bits give the security that with remainders would require three thousand.
 
-::: approfondimento A secret without a face
-The exchange has a weak point that mathematics alone leaves open: Ada is certain to have a common secret with **someone**, without knowing with whom. An intruder in the middle of the line can make two exchanges, one with Ada pretending to be Bruno and one with Bruno pretending to be Ada, and read everything as it passes. This is why the messages $A$ and $B$ must be signed, and signatures need an initial trust: in browsers it is given by certificates, guaranteed by authorities known in advance. Then there is the future. Peter Shor's algorithm, on a large and reliable quantum computer, would find logarithms and factors in a short time. Such a machine is still missing, and the standards institutes have already chosen different methods, founded on problems of geometry in lattices of many dimensions. Cryptography is a science in which the lock is changed before someone builds the key.
+::: approfondimento Authentication in key exchange
+The exchange has a weak point that mathematics alone leaves open: Ada is certain to have a common secret with **someone**, without knowing with whom. An intruder in the middle of the line can make two exchanges, one with Ada pretending to be Bruno and one with Bruno pretending to be Ada, and read everything as it passes. This is why the messages $A$ and $B$ must be signed, and signatures need an initial trust: in browsers it is given by certificates, guaranteed by authorities known in advance. Then there is the future. Peter Shor's algorithm, on a large and reliable quantum computer, would find logarithms and factors in a short time. Such a machine is still missing, and the standards institutes have already chosen different methods, founded on problems of geometry in [lattices of many dimensions](unit:crittografia-su-reticoli-1). Cryptography is a science in which the lock is changed before someone builds the key.
 :::
 
 ## The proofs {#dimostrazione}
@@ -104,7 +104,7 @@ The exchange has a weak point that mathematics alone leaves open: Ada is certain
 
 ## Worked examples {#esempi}
 
-::: esempio Three values left out of seven
+::: esempio Reconstruction from erased symbols
 Over $\mathbb Z_7$ three data form $f(x)=a+bx+cx^2$, sent at the points $0,\dots,6$. Only $f(0)=1$, $f(2)=3$, $f(6)=6$ arrive.
 
 **The equations.** $a=1$. Then $2b+4c=2$, and $6b+36c=5$, that is $-b+c=5$.
@@ -114,7 +114,7 @@ Over $\mathbb Z_7$ three data form $f(x)=a+bx+cx^2$, sent at the points $0,\dots
 **The data.** $(1,4,2)$, and the missing values are recalculated: $1,0,3,3,0,1,6$. Four losses out of seven, no consequence.
 :::
 
-::: esempio A line with two wrong points
+::: esempio Correction of two errors on a line
 Over $\mathbb Z_7$ the message $(3,2)$ becomes the line $f(x)=3+2x$, sent at the points $0,\dots,5$: $3,5,0,2,4,6$. What arrives is $3,1,0,2,0,6$.
 
 **The distance.** $n-k+1=6-2+1=5$: two errors are corrected.
@@ -124,7 +124,7 @@ Over $\mathbb Z_7$ the message $(3,2)$ becomes the line $f(x)=3+2x$, sent at the
 **The certainty.** Another line agrees with this one at one point at most, hence it can pass through at most $1+2=3$ of the received points. The message is $(3,2)$.
 :::
 
-::: esempio A secret spoken aloud
+::: esempio Diffie-Hellman exchange
 Public $p=23$ and $g=5$. Ada chooses $a=9$, Bruno $b=14$.
 
 **The messages.** $A=5^9\equiv11$, $B=5^{14}\equiv13$.
@@ -174,21 +174,21 @@ Up to two errors the answer is always right. With three, almost always there is 
 
 ## Common mistakes {#errori}
 
-::: errore Believing that repairing is always good
+::: errore Correction beyond the capability of the code
 Beyond the limit the closest word may be that of another message, and the receiver delivers it without suspicion. This is why a margin is kept: fewer errors than possible are corrected, and the rest is declared unreadable.
 :::
 
-::: errore Confusing codes and ciphers
+::: errore Codes confused with ciphers
 An error-correcting code is public and helps anyone to read. A cipher prevents reading by those without the key. Many transmissions use both: first encrypt, then protect against errors.
 :::
 
-::: errore Choosing a generator that goes round little
+::: errore Generator of low order
 With $p=23$ and $g=22$ the powers are only $1$ and $22$, and the secret can be guessed. The subgroup generated by $g$ must be large, and its order must be checked.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Encoding a line [base]
+::: esercizio Encoding with a line over $\mathbb Z_5$ [base]
 Over $\mathbb Z_5$ encode the message $(4,3)$ with $f(x)=4+3x$ at the points $0,1,2,3,4$. How many erasures and how many errors does it withstand?
 >>> soluzione
 **The word.** $4,\;7\equiv2,\;10\equiv0,\;13\equiv3,\;16\equiv1$.
@@ -196,7 +196,7 @@ Over $\mathbb Z_5$ encode the message $(4,3)$ with $f(x)=4+3x$ at the points $0,
 **The capacity.** $n-k=3$ erasures, or $\lfloor3/2\rfloor=1$ error.
 :::
 
-::: esercizio A point out of place [base]
+::: esercizio Location of an error [base]
 With the same code $1,3,0,1,4$ arrives. Only one value is wrong: which one, and what was the message?
 >>> soluzione
 **An attempt.** The line through $(0,1)$ and $(1,3)$ has slope $2$: it would give $1,3,0,2,4$.
@@ -206,7 +206,7 @@ With the same code $1,3,0,1,4$ arrives. Only one value is wrong: which one, and 
 **The message.** $(1,2)$.
 :::
 
-::: esercizio The exchange, step by step [medio]
+::: esercizio Key exchange with small numbers [medio]
 With $p=17$, $g=3$, $a=4$, $b=7$ calculate the two messages and the common secret. Then put yourself in the eavesdropper's shoes and find $a$ from $A$.
 >>> soluzione
 **The messages.** $3^4=81\equiv13$. $3^7=3^4\cdot3^3\equiv13\cdot10=130\equiv11$.
@@ -216,7 +216,7 @@ With $p=17$, $g=3$, $a=4$, $b=7$ calculate the two messages and the common secre
 **The eavesdropper.** Powers of $3$: $3,9,10,13$. At the fourth attempt finds $13$: $a=4$.
 :::
 
-::: esercizio Archives compared [medio]
+::: esercizio Comparison of codes and multiple copies [medio]
 An archive splits every file into $10$ parts and adds $4$ calculated with a Reed–Solomon code. Another keeps three whole copies. How much space do they use, and how many broken disks do they withstand? What costs more in the first case?
 >>> soluzione
 **The space.** $\tfrac{14}{10}=1.4$ times the data, against $3$.
@@ -226,7 +226,7 @@ An archive splits every file into $10$ parts and adds $4$ calculated with a Reed
 **The price.** To rebuild one part ten must be read and the calculations done in the field; with copies one is read. The code is used for data that are rarely read.
 :::
 
-::: esercizio A shared secret [avanzato]
+::: esercizio Shamir's secret sharing [avanzato]
 A secret number $s$ must be divided among five people, so that any two can rebuild it and one alone knows nothing about it. Use a line over $\mathbb Z_{11}$ with $f(0)=s$. With $f(1)=2$ and $f(4)=6$ find $s$. Why is one person alone in the dark?
 >>> soluzione
 **The distribution.** Choose the slope $m$ at random, and give person $i$ the value $f(i)=s+mi$.
@@ -240,21 +240,21 @@ A secret number $s$ must be divided among five people, so that any two can rebui
 
 ## Did you get it? {#domande}
 
-::: domanda Lost or wrong
+::: domanda Erasures and errors
 The same code repairs $6$ erased symbols or $3$ wrong ones. Why the difference?
 (x) For a wrong symbol the place must be discovered too. | Knowing where to look is worth half of the redundancy.
 ( ) Erased symbols contain less information. | They contained the same; what changes is how much we know about the damage.
 ( ) It is a defect of the algorithm. | The bound holds for any method of correction.
 :::
 
-::: domanda The public message
+::: domanda Security of the public message
 In the Diffie–Hellman exchange, why can Ada send $g^a$ in the clear?
 ( ) Because nobody is listening. | The scheme assumes that everyone is listening.
 ( ) Because $a$ will be changed. | The reason lies in the difficulty of the way back.
 (x) Because going back from $g^a$ to $a$ takes too long, in a well-chosen group. | It is the problem of the discrete logarithm.
 :::
 
-::: domanda Polynomials and redundancy
+::: domanda Required redundancy
 A message of $3$ symbols is sent as values of a polynomial of degree at most $2$ at $7$ points. How many errors are corrected?
 (x) $2$ | $d=7-3+1=5$, and $\lfloor4/2\rfloor=2$.
 ( ) $4$ | $4$ is the number of erasures that can be repaired.
@@ -272,6 +272,6 @@ A message of $3$ symbols is sent as values of a polynomial of degree at most $2$
 
 **Before this lesson**: [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3), [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
 
-**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4), [Graphs and Eulerian paths](unit:grafi-e-alberi-1).
+**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4), [Graphs and Eulerian paths](unit:grafi-e-alberi-1); [Module lattices and ML-KEM](unit:crittografia-su-reticoli-4), where rings of polynomials protect a key.
 
 **Further reading**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *The Code Book*.

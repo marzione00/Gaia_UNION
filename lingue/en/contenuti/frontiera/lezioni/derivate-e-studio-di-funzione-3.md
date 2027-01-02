@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Drawing without a calculator
+::: problema Information obtainable from the derivatives
 A program draws a graph by calculating a thousand points. A person can do better with five. Which five pieces of information are enough to draw $f(x)=\tfrac x{x^2+1}$ by hand, and to be certain that nothing important has been left off the screen?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Zero derivative
+::: previsione Meaning of a zero derivative
 At an interior point the derivative is zero. What can we conclude?
 ( ) There is a maximum.
 ( ) There is a maximum or a minimum.
@@ -82,7 +82,7 @@ For the absolute maximum on a closed interval we compare a few values: those at 
 
 The second derivative also serves to estimate how much an error around a minimum matters: near $c$ we have $f(x)\approx f(c)+\tfrac12f''(c)(x-c)^2$. A minimum with large $f''$ is a narrow valley, where mistakes are costly; with small $f''$ it is a wide bottom, where many choices are almost equivalent.
 
-::: approfondimento Reading a curve in the newspaper
+::: approfondimento Second derivative in everyday language
 “The rise in prices is slowing” is a sentence about the second derivative, and is often read as if prices were falling. If $P(t)$ is the level of prices, inflation is linked to $P'$. Inflation dropping from $5\%$ to $3\%$ means $P''<0$ with $P'>0$: prices still rise, less quickly. The same misunderstanding accompanies news about debts, epidemics and energy consumption. During an epidemic the inflection point of the curve of total cases is the moment when new daily cases reach their maximum: whoever looks at the total still sees a steep climb, whoever looks at the slope knows that the worst, in terms of speed, is there. Distinguishing a quantity from its variation, and the variation from its variation, is one of the most everyday uses of this lesson.
 :::
 
@@ -96,7 +96,7 @@ The second derivative also serves to estimate how much an error around a minimum
 
 ## Worked examples {#esempi}
 
-::: esempio A complete study
+::: esempio Study of a rational function
 Study $f(x)=\dfrac x{x^2+1}$.
 
 **Domain, symmetry, limits.** It exists everywhere, is odd, $f\to0$ for $x\to\pm\infty$: the horizontal axis is an asymptote.
@@ -108,7 +108,7 @@ Study $f(x)=\dfrac x{x^2+1}$.
 **The drawing.** It arrives from below the axis, goes down to $-\tfrac12$, crosses the origin with slope $1$, climbs to $\tfrac12$ and approaches the axis again. Five points, no surprise off the screen.
 :::
 
-::: esempio Counting the solutions
+::: esempio Number of solutions as a parameter varies
 How many solutions does $x\,e^{-x}=k$ have, as $k$ varies?
 
 **The study.** $f'=(1-x)e^{-x}$: it climbs up to $f(1)=\tfrac1e\approx0.368$ and then goes down. $f\to-\infty$ on the left and $f\to0^+$ on the right.
@@ -118,7 +118,7 @@ How many solutions does $x\,e^{-x}=k$ have, as $k$ varies?
 **The reading.** The number of solutions is read on the graph, even when solving the equation with a formula is impossible.
 :::
 
-::: esempio Absolute maximum
+::: esempio Absolute extrema on an interval
 Find the maximum and minimum of $f(x)=x^4-2x^2$ on $[-1,2]$.
 
 **The stationary points.** $4x^3-4x=4x(x-1)(x+1)$: $-1$, $0$, $1$.
@@ -156,21 +156,21 @@ x^4 - 2 x^2
 
 ## Common mistakes {#errori}
 
-::: errore Calling every stationary point an extremum
+::: errore Stationary point mistaken for an extremum
 In $x^3$ the derivative vanishes and the function keeps going up. What decides is the change of sign of $f'$.
 :::
 
-::: errore Overlooking corners and ends
+::: errore Corners and endpoints neglected
 The minimum of $|x|$ is at $0$, where there is no derivative. The maximum of $x$ on $[0,1]$ is at $1$, where the derivative is $1$. Both escape those who only solve $f'=0$.
 :::
 
-::: errore Trusting the window
+::: errore Reliance on the scale of the graph
 The graph of $x+\tfrac{\sin(50x)}{100}$ on $[-10,10]$ looks like a line. Magnified it shows oscillations with slope going from $0.5$ to $1.5$. The derivative sees them at once.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading the derivatives [base]
+::: esercizio Increase and concavity of a polynomial [base]
 Study growth and curvature of $f(x)=x^3-3x^2+2$: local extrema, inflection point, drawing.
 >>> soluzione
 **First.** $3x(x-2)$: local maximum at $0$, $f=2$; local minimum at $2$, $f=-2$.
@@ -178,7 +178,7 @@ Study growth and curvature of $f(x)=x^3-3x^2+2$: local extrema, inflection point
 **Second.** $6x-6$: concave before $1$, convex after. Inflection point at $(1,0)$, which is also a zero.
 :::
 
-::: esercizio Maximum and minimum on an interval [base]
+::: esercizio Extrema of $x+\tfrac4x$ on an interval [base]
 Find the maximum and minimum of $f(x)=x+\tfrac4x$ on $[1,5]$.
 >>> soluzione
 **The stationary point.** $1-\tfrac4{x^2}=0$ gives $x=2$, $f=4$.
@@ -186,7 +186,7 @@ Find the maximum and minimum of $f(x)=x+\tfrac4x$ on $[1,5]$.
 **The ends.** $f(1)=5$, $f(5)=5.8$. Minimum $4$, maximum $5.8$.
 :::
 
-::: esercizio A growth with a ceiling [medio]
+::: esercizio Inflection of the logistic curve [medio]
 The spread of a product follows $f(t)=\dfrac{1000}{1+9e^{-t}}$, with $t$ in months. How many users at the start and at the end? When is growth fastest?
 >>> soluzione
 **The ends.** $f(0)=100$; $f\to1000$.
@@ -196,7 +196,7 @@ The spread of a product follows $f(t)=\dfrac{1000}{1+9e^{-t}}$, with $t$ in mont
 **The instant.** $9e^{-t}=1$, $t=\ln9\approx2.2$ months, with $250$ more users a month. It is the inflection point.
 :::
 
-::: esercizio Functions and parameters [medio]
+::: esercizio Invertibility as a parameter varies [medio]
 For which $a$ is the function $f(x)=x^3+ax$ invertible on the whole line? What happens to the two extrema when $a$ rises towards $0$?
 >>> soluzione
 **The derivative.** $3x^2+a$: positive or zero everywhere if $a\ge0$, and the function increases.
@@ -206,7 +206,7 @@ For which $a$ is the function $f(x)=x^3+ax$ invertible on the whole line? What h
 **The transition.** For $a\to0^-$ maximum and minimum approach and annihilate each other at the origin. This meeting is called a bifurcation, and describes how a system loses two states of equilibrium at a stroke.
 :::
 
-::: esercizio Means and convexity [avanzato]
+::: esercizio Midpoint inequality for convex functions [avanzato]
 Prove that if $f$ is convex then $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}2$. Use it with $f=-\ln x$ to compare the arithmetic and geometric means.
 >>> soluzione
 **The midpoint.** Let $m=\tfrac{a+b}2$. The curve lies above the tangent at $m$: $f(a)\ge f(m)+f'(m)(a-m)$, and the same for $b$.
@@ -220,21 +220,21 @@ Prove that if $f$ is convex then $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}
 
 ## Did you get it? {#domande}
 
-::: domanda A piece of news to translate
+::: domanda Signs of the first two derivatives
 “The debt is still growing, more and more slowly.” In symbols:
 ( ) $D'<0$ | The debt falls: the sentence says the opposite.
 (x) $D'>0$ and $D''<0$ | It grows, with decreasing slope.
 ( ) $D'>0$ and $D''>0$ | It would grow ever faster.
 :::
 
-::: domanda The silent test
+::: domanda Inconclusive second-derivative test
 At $c$ we have $f'(c)=0$ and $f''(c)=0$. Then $c$:
 ( ) Is an inflection point. | $x^4$ at zero has both zero, and a minimum.
 ( ) Is a minimum. | $x^3$ at zero has both zero, and an inflection point.
 (x) Must be studied by looking at the sign of $f'$ around it. | The two derivatives at that point leave all possibilities open.
 :::
 
-::: domanda The advantage of convexity
+::: domanda Convexity and global minima
 Why are convex functions sought in optimisation?
 (x) A stationary point found nearby is also the minimum of the whole function. | The curve lies above the horizontal tangent everywhere.
 ( ) They always have a minimum. | $e^x$ is convex and approaches zero without reaching it.

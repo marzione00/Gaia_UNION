@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The grass is wet
+::: problema Alternative causes of an effect
 You go out and find the grass wet. Did it rain, or did the sprinkler come on? Then you notice that the road is wet too, and rain becomes almost certain. And what do you now think about the sprinkler? Nobody has mentioned it, yet your opinion about it has changed.
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Finding the culprit
+::: previsione Explaining away
 The grass is wet: the probability that it rained has risen from $34\%$ to $58\%$. Now somebody tells you that the sprinkler was on. The probability of rain…
 ( ) stays at $58\%$: sprinkler and rain do not touch.
 ( ) rises further.
@@ -88,7 +88,7 @@ It is the **absent** arrows that contain the information. Between clouds and roa
 
 **Where the arrows and the numbers come from.** The arrows are usually asked of those who know the field, starting from the causes and going down to the effects. The numbers are estimated from data by counting: among the days with clouds, on how many it rained. If a combination has never been seen we add one imaginary case for every answer, so that no box stays at zero. There are also methods that look for the arrows in the data, and find at most a family of equivalent maps.
 
-::: approfondimento Guinea pigs and diagnoses
+::: approfondimento Sewall Wright and Judea Pearl
 In $1920$ the geneticist Sewall Wright drew arrows between the causes of the spots in the coat of guinea pigs, and calculated how much passed along each. Statisticians distrusted arrows for half a century. In the eighties Judea Pearl was looking for a way of making computers reason with uncertain facts: the programs of the time used rules with “certainty factors” added by hand, which counted the same clue twice. His networks, called Bayesian in $1985$, solved the problem with probability alone. One of the first uses was the diagnosis of diseases of the lymph nodes, at the level of specialists.
 :::
 
@@ -100,7 +100,7 @@ In $1920$ the geneticist Sewall Wright drew arrows between the causes of the spo
 
 ## Worked examples {#esempi}
 
-::: esempio A precise day
+::: esempio Joint probability of a configuration
 How probable is: clouds, sprinkler off, rain, wet grass, wet road?
 
 **The product.** $0.40\cdot0.90\cdot0.70\cdot0.90\cdot0.92\approx 0.209$.
@@ -108,7 +108,7 @@ How probable is: clouds, sprinkler off, rain, wet grass, wet road?
 **The reading.** One row out of $32$ takes a fifth of the probability. Every factor comes from a different table, and can be discussed on its own.
 :::
 
-::: esempio A burglar or a storm
+::: esempio Alarm with two causes
 An alarm rings with probability $0.95$ if there is an intruder, $0.20$ if there is a storm, $0.97$ with both, $0.002$ without. Intruders: $2\%$ of nights. Storms: $10\%$. The alarm rings. How probable is the intruder? And if you hear thunder?
 
 **The four nights with the alarm.** Both: $0.02\cdot0.1\cdot0.97=0.00194$. Intruder only: $0.01710$. Storm only: $0.01960$. Neither: $0.00176$. Total $0.0404$.
@@ -118,7 +118,7 @@ An alarm rings with probability $0.95$ if there is an intruder, $0.20$ if there 
 **With thunder.** $\tfrac{0.00194}{0.00194+0.0196}\approx 9\%$. The storm has explained the alarm.
 :::
 
-::: esempio Turned arrows
+::: esempio Arrow orientation and number of parameters
 The same story of the alarm, with the two phone calls from the neighbours, can be drawn starting from the effects: first the calls, then the alarm, then intruder and storm. How many numbers are needed?
 
 **From the causes.** Intruder $1$, storm $1$, alarm $4$, two calls $2+2$: ten.
@@ -170,21 +170,21 @@ Every question is answered by summing the rows of the full table. It works with 
 
 ## Common mistakes {#errori}
 
-::: errore Multiplying probabilities as if they were independent
+::: errore Dependent evidence multiplied
 Wet grass and wet road are two clues of the same rain. Treating them as strangers would give $0.54\cdot0.35\approx 0.19$ instead of $0.30$: together they happen much more often.
 :::
 
-::: errore Reading the arrows as certain causes
+::: errore Arrows read as causes
 A network derived from data describes dependencies. Turning an arrow the answers may stay identical. To say what would happen by **intervening** we must know that the arrows are causes.
 :::
 
-::: errore Writing zero in a table
+::: errore Zero probability in a table
 A $0$ says “impossible”, and no clue will ever raise it. If the event is only very rare we write a small number.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the numbers [base]
+::: esercizio Number of parameters of a network [base]
 A network has eight two-valued variables: two without parents, four with one parent, two with three parents. How many numbers are needed? And for a single table?
 >>> soluzione
 **The network.** $2\cdot1+4\cdot2+2\cdot8=26$.
@@ -192,7 +192,7 @@ A network has eight two-valued variables: two without parents, four with one par
 **The single table.** $2^8-1=255$.
 :::
 
-::: esercizio The sky and the sprinkler [base]
+::: esercizio Inference from the tables [base]
 From the garden tables calculate $P(I)$, $P(P)$ and $P(N\mid P)$.
 >>> soluzione
 **The first two.** $0.6\cdot0.45+0.4\cdot0.1=0.31$; $0.6\cdot0.1+0.4\cdot0.7=0.34$.
@@ -200,7 +200,7 @@ From the garden tables calculate $P(I)$, $P(P)$ and $P(N\mid P)$.
 **The third.** $\tfrac{0.28}{0.34}\approx 0.82$.
 :::
 
-::: esercizio From the road to the sky [medio]
+::: esercizio Inference from effect to cause [medio]
 The road is wet. Calculate $P(P\mid S)$ and then $P(N\mid S)$, using the fact that the road depends only on the rain.
 >>> soluzione
 **The rain.** $P(S)=0.34\cdot0.92+0.66\cdot0.05=0.3458$, so $\tfrac{0.3128}{0.3458}\approx 0.905$.
@@ -208,7 +208,7 @@ The road is wet. Calculate $P(P\mid S)$ and then $P(N\mid S)$, using the fact th
 **The sky.** Given whether it rained, the road becomes superfluous: $0.905\cdot0.824+0.095\cdot P(N\mid\bar P)$, with $P(N\mid\bar P)=\tfrac{0.12}{0.66}\approx 0.182$. In all $0.762$.
 :::
 
-::: esercizio Two coins and a bell [medio]
+::: esercizio Dependence induced by a common effect [medio]
 You toss two fair coins. A bell rings if they are equal. Draw the network, with its tables. What do you know about the first coin if you hear the bell? And if you then see the second?
 >>> soluzione
 **The network.** Two nodes without parents, with $\tfrac12$, and the bell with both as parents: it rings with probability $1$ if equal, $0$ otherwise.
@@ -218,7 +218,7 @@ You toss two fair coins. A bell rings if they are equal. Draw the network, with 
 **With the second** the first is determined. Two independent causes become tied when their effect is known.
 :::
 
-::: esercizio Explaining away, always? [avanzato]
+::: esercizio Conditions for explaining away [avanzato]
 Two independent causes $A$ and $B$, with probabilities $a$ and $b$, and an effect certain if at least one is present, impossible otherwise. Show that, once the effect is observed, knowing $B$ brings $A$ back to its initial probability. What happens instead if the effect requires both?
 >>> soluzione
 **With the effect observed.** $P(A\mid E)=\tfrac{a}{a+b-ab}>a$.
@@ -230,21 +230,21 @@ Two independent causes $A$ and $B$, with probabilities $a$ and $b$, and an effec
 
 ## Did you get it? {#domande}
 
-::: domanda A missing arrow
+::: domanda Meaning of a missing arrow
 In the garden map there is no arrow from “sprinkler” to “wet road”. What does whoever drew it claim?
 ( ) That sprinkler and road are independent. | They are tied through the clouds: people water when it is clear.
 ( ) That nobody has measured the tie yet. | An absence in the map is a claim, and can be contradicted with data.
 (x) That, knowing whether it rained, the sprinkler says nothing new about the road. | It is the promise: given the parents, the rest that does not descend becomes superfluous.
 :::
 
-::: domanda Two symptoms, one disease
+::: domanda Conditional independence of two symptoms
 Fever and cough are both effects of flu, and nothing else ties them. You already know the patient has flu. You discover they have a fever. Does the cough become more probable?
 ( ) Yes, symptoms go together. | They go together as long as the disease is unknown.
 ( ) Yes, but slightly. | In this map by nothing.
 (x) No: the fever spoke of the cough only through the flu. | Knowing the common cause, the tie is broken.
 :::
 
-::: domanda The reason for the saving
+::: domanda Origin of the parameter saving
 Why can a network describe forty variables with a few hundred numbers?
 ( ) Because the improbable combinations are thrown away. | All the combinations have their probability, calculated from the product.
 (x) Because each depends directly on a few others. | If each depended on all, the table of the last would have $2^{39}$ rows.

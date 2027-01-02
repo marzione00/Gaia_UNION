@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cinquanta cifre a mano
+::: problema Serie del logaritmo e calcolo di Newton
 Nel 1665 Cambridge chiuse per la peste e Isaac Newton, ventiduenne, tornò in campagna. Fra le carte di quei mesi c'è un calcolo di $\ln1{,}1$ con più di cinquanta cifre decimali, fatto sommando $0{,}1-\tfrac{0{,}1^2}2+\tfrac{0{,}1^3}3-\dots$ Ogni termine aggiunge circa una cifra. Con lo stesso metodo $\ln2$ richiederebbe un migliaio di termini per averne tre, e $\ln3$ sfuggirebbe del tutto. Che cosa distingue questi tre casi?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Più termini, meglio?
+::: previsione Serie usata fuori dal raggio di convergenza
 Si approssima $\ln3=1{,}0986$ mettendo $x=2$ in $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ Che cosa succede aggiungendo termini?
 ( ) la stima migliora sempre, anche se lentamente
 ( ) si ferma vicino a un valore sbagliato
@@ -90,7 +90,7 @@ Derivando $\tfrac1{1-x}$ si ha $\tfrac1{(1-x)^2}=1+2x+3x^2+\dots$ Nessuna deriva
 
 La serie si può leggere anche come una definizione. Per una funzione senza nome, come l'area sotto $e^{-x^2}$, la serie $x-\tfrac{x^3}3+\tfrac{x^5}{10}-\tfrac{x^7}{42}+\dots$ è la sua scheda completa: con quella si calcola il valore in ogni punto, si derivano le proprietà, si scrive il programma. Molte funzioni della fisica matematica sono nate così, come soluzioni di un'equazione scritte in potenze.
 
-::: approfondimento Una fila di conigli dentro una frazione
+::: approfondimento Funzioni generatrici
 Una serie di potenze può anche servire da armadio: i coefficienti sono i cassetti e $x$ è soltanto un'etichetta che li tiene in ordine. Si mettano i numeri di Fibonacci, $0,1,1,2,3,5,8,\dots$, come coefficienti di $F(x)=x+x^2+2x^3+3x^4+5x^5+\dots$ La regola «ognuno è la somma dei due precedenti» diventa $F(x)=x+xF(x)+x^2F(x)$, e quindi $F(x)=\tfrac x{1-x-x^2}$. L'infinità dei conigli sta in una frazione. Mettendo $x=\tfrac1{10}$ si legge $\tfrac{10}{89}=0{,}1123595\dots$: le prime cifre sono $1,1,2,3,5$, poi i riporti confondono la fila. Il raggio di questa serie è $0{,}618$, l'inverso del rapporto aureo, perché il rapporto fra un numero e il precedente tende a $1{,}618$. Queste serie, dette funzioni generatrici, contano alberi, parole e strade nelle lezioni di matematica discreta.
 :::
 
@@ -108,7 +108,7 @@ Il resto tende a zero per ogni $x$ fra $0$ e $1$, estremi inclusi. In particolar
 
 ## Esempi svolti {#esempi}
 
-::: esempio Pi greco con cinque termini
+::: esempio Formula di Machin per $\pi$
 La serie dell'arcotangente in $x=1$ dà $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, lentissima. John Machin nel 1706 usò $\tfrac\pi4=4\arctan\tfrac15-\arctan\tfrac1{239}$. Quanto rende?
 
 **I due pezzi.** Cinque termini per $\tfrac15$, due per $\tfrac1{239}$: gli argomenti sono piccoli e le potenze crollano.
@@ -118,7 +118,7 @@ La serie dell'arcotangente in $x=1$ dà $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, 
 **La lezione.** La stessa funzione, calcolata più vicino al centro, costa milioni di volte meno. Machin ottenne cento decimali con la penna.
 :::
 
-::: esempio Un'area senza primitiva
+::: esempio Integrale di $\tfrac{\sin x}{x}$
 Calcolare $\int_0^1\tfrac{\sin x}x\,dx$.
 
 **La serie.** $\tfrac{\sin x}x=1-\tfrac{x^2}{3!}+\tfrac{x^4}{5!}-\tfrac{x^6}{7!}+\dots$, valida ovunque.
@@ -128,7 +128,7 @@ Calcolare $\int_0^1\tfrac{\sin x}x\,dx$.
 **L'errore.** La serie ha segni alterni e termini che calano: l'errore è più piccolo del primo termine omesso, $\tfrac1{9\cdot9!}=3\cdot10^{-7}$.
 :::
 
-::: esempio L'energia di un corpo veloce
+::: esempio Serie dell'energia relativistica
 In relatività l'energia di una massa $m$ con velocità $v$ è $E=\tfrac{mc^2}{\sqrt{1-v^2/c^2}}$. Che cosa resta a velocità ordinarie?
 
 **La serie.** Il binomio con $\alpha=-\tfrac12$ dà $(1-u)^{-1/2}=1+\tfrac u2+\tfrac38u^2+\dots$, per $|u|<1$. Qui $u=\tfrac{v^2}{c^2}$, e il raggio $1$ dice che la formula vale per ogni velocità sotto quella della luce.
@@ -170,21 +170,21 @@ Una cinquantina di termini vicino al centro, più di mille vicino al bordo, per 
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare la serie fuori dal raggio
+::: errore Somma assegnata a una serie divergente
 Con $x=2$ in $1+x+x^2+\dots=\tfrac1{1-x}$ si leggerebbe $1+2+4+8+\dots=-1$. La frazione ha senso in $2$, la serie no: l'uguaglianza vale dove vale la serie.
 :::
 
-::: errore Dimenticare di cambiare il raggio
+::: errore Raggio non aggiornato dopo una sostituzione
 In $\tfrac1{1-3x}=\sum3^nx^n$ la condizione è $|3x|<1$, quindi il raggio è $\tfrac13$. Sostituendo si trasforma anche la disuguaglianza.
 :::
 
-::: errore Credere che un raggio finito renda la serie inutile
+::: errore Serie ritenuta inutile fuori dal raggio
 Si può quasi sempre riportare il punto dentro. Per $\ln3$ si scrive $\ln3=-\ln\tfrac13=-2\ln\tfrac1{\sqrt3}$, oppure si usa $\ln\tfrac{1+y}{1-y}$ con $y=\tfrac12$, che converge bene.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre serie per sostituzione [base]
+::: esercizio Serie ottenute per sostituzione [base]
 Scrivi i primi quattro termini e il raggio di $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac x{1-x^2}$.
 >>> soluzione
 **La prima.** $1-3x+9x^2-27x^3$, con $R=\tfrac13$.
@@ -194,7 +194,7 @@ Scrivi i primi quattro termini e il raggio di $\tfrac1{1+3x}$, $e^{-2x}$, $\tfra
 **La terza.** $x+x^3+x^5+x^7$, con $R=1$.
 :::
 
-::: esercizio Quanti termini [base]
+::: esercizio Numero di termini per una precisione assegnata [base]
 Quanti termini di $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ bastano per $\ln1{,}2$ con errore sotto $10^{-5}$?
 >>> soluzione
 **Il tetto.** $\tfrac{0{,}2^{n+1}}{n+1}$: per $n=5$ vale $1{,}1\cdot10^{-5}$, per $n=6$ vale $1{,}8\cdot10^{-6}$.
@@ -202,7 +202,7 @@ Quanti termini di $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ bastano per $\ln1{,}2$ con
 **Il risultato.** Sei termini garantiscono la precisione: $0{,}182320$, contro $0{,}182322$.
 :::
 
-::: esercizio Una somma con il fattore n [medio]
+::: esercizio Derivazione della serie geometrica [medio]
 Deriva la serie geometrica per trovare $\sum_{n\ge1}n\,x^n$, poi calcola $\tfrac12+\tfrac24+\tfrac38+\tfrac4{16}+\dots$
 >>> soluzione
 **La derivata.** $\sum n\,x^{n-1}=\tfrac1{(1-x)^2}$.
@@ -212,7 +212,7 @@ Deriva la serie geometrica per trovare $\sum_{n\ge1}n\,x^n$, poi calcola $\tfrac
 **Il valore.** In $\tfrac12$: $\tfrac{1/2}{1/4}=2$. È il numero medio di lanci per vedere la prima testa.
 :::
 
-::: esercizio Una serie più veloce per i logaritmi [medio]
+::: esercizio Serie accelerata per i logaritmi [medio]
 Sottrai le serie di $\ln(1+y)$ e $\ln(1-y)$ e usa il risultato per stimare $\ln2$ con tre termini.
 >>> soluzione
 **La sottrazione.** $\ln\tfrac{1+y}{1-y}=2\left(y+\tfrac{y^3}3+\tfrac{y^5}5+\dots\right)$: le potenze pari spariscono.
@@ -222,7 +222,7 @@ Sottrai le serie di $\ln(1+y)$ e $\ln(1-y)$ e usa il risultato per stimare $\ln2
 **La stima.** $2\left(\tfrac13+\tfrac1{81}+\tfrac1{1215}\right)=0{,}69300$, contro $0{,}69315$. La serie originale con tre termini dava $0{,}833$.
 :::
 
-::: esercizio La formula di Binet [avanzato]
+::: esercizio Formula di Binet [avanzato]
 Parti da $F(x)=\tfrac x{1-x-x^2}$ e, con i fratti semplici, trova una formula diretta per il numero di Fibonacci $F_n$.
 >>> soluzione
 **I fattori.** $1-x-x^2=(1-\varphi x)(1-\psi x)$ con $\varphi=\tfrac{1+\sqrt5}2$ e $\psi=\tfrac{1-\sqrt5}2$.
@@ -234,21 +234,21 @@ Parti da $F(x)=\tfrac x{1-x-x^2}$ e, con i fratti semplici, trova una formula di
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere un raggio
+::: domanda Convergenza da un punto noto
 Una serie di potenze di centro $2$ converge in $x=5$. Che cosa si sa di $x=0$?
 (x) Converge anche lì. | $5$ dista $3$ dal centro, quindi $R\ge3$, e $0$ dista $2$.
 ( ) Diverge, perché $0$ sta dall'altra parte. | Conta la distanza dal centro, uguale nei due versi.
 ( ) Niente di sicuro. | Sarebbe vero per $x=-1$, che sta esattamente a distanza $3$.
 :::
 
-::: domanda Da dove viene il limite
+::: domanda Raggio di $\tfrac1{5-x}$
 Con centro in $0$, la serie di $\tfrac1{5-x}$ ha raggio:
 ( ) $1$ | È il raggio della geometrica in $x$; qui la quantità piccola è $\tfrac x5$.
 (x) $5$ | $\tfrac1{5-x}=\tfrac15\cdot\tfrac1{1-x/5}$, e il guasto sta in $5$.
 ( ) infinito | La funzione esplode in $5$, e una serie convergente lì sarebbe finita.
 :::
 
-::: domanda Operazioni lecite
+::: domanda Operazioni termine a termine
 Dentro il raggio di convergenza una serie di potenze si può derivare termine per termine. Il raggio della serie derivata:
 ( ) Si riduce, perché compaiono i fattori $n$. | $n$ cresce troppo piano per contrastare una potenza.
 (x) Resta lo stesso. | La serie si può derivare quante volte si vuole.

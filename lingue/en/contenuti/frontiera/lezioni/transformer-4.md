@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The sentence that bites its tail
+::: problema Text generation by successive sampling
 A model can say, for every beginning of a sentence, how probable each next word is. To make it write a text it seems obvious to take the most probable each time. Try it: with a model born from twenty-four statistics lessons we get “the reading. the reading. the reading.”, for ever. What went wrong?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Looking further back
+::: previsione Context length in a count-based model
 The laboratory's model counts which words follow the last ones it has written. If it goes from looking one word back to looking three back, what happens on a **new** text?
 ( ) It predicts much better: it has more information.
 (x) It predicts slightly worse: almost all the triples are new.
@@ -89,7 +89,7 @@ A model trained to predict the next token learns what **sounds** plausible. Wher
 
 Partial remedies: give the model sources to consult and ask it to cite them, let it use a calculator for sums, reward it when it declares that it does not know. Whoever reads still checks what matters.
 
-::: approfondimento How large, how well read
+::: approfondimento Scaling laws of language models
 In $1948$ Claude Shannon showed English texts composed by chance: first letters with the right frequencies, then words chosen by looking at the previous one. He had done the work by hand, opening books at random. In $2020$ a group led by Jared Kaplan observed that the mean surprise falls regularly when weights, texts and calculations grow together. In $2022$ Jordan Hoffmann and colleagues found that many models were too large for what they had read: with the same computation, seventy billion weights and $1400$ billion tokens did better than models four times larger. About twenty tokens read for every weight.
 :::
 
@@ -105,7 +105,7 @@ In $1948$ Claude Shannon showed English texts composed by chance: first letters 
 
 ## Worked examples {#esempi}
 
-::: esempio The probability of a sentence
+::: esempio Probability and perplexity of a sentence
 A model gives $P(\text{the})=0.1$, $P(\text{sea}\mid\text{the})=0.02$, $P(\text{shines}\mid\text{the sea})=0.05$. What is the probability of the sentence, and what is the perplexity?
 
 **The probability.** $0.1\cdot0.02\cdot0.05=0.0001$.
@@ -115,7 +115,7 @@ A model gives $P(\text{the})=0.1$, $P(\text{sea}\mid\text{the})=0.02$, $P(\text{
 **The reading.** Every precise text is extremely improbable. We compare perplexities, which remove the effect of length.
 :::
 
-::: esempio Cooling and cutting
+::: esempio Temperature and truncation of the distribution
 The shares are $0.4$, $0.25$, $0.18$, $0.12$, $0.05$. Calculate those with $T=\tfrac12$, with the cut at the first three, and with the mass cut at $80\%$.
 
 **With $T=\tfrac12$** we take squares: $0.16$; $0.0625$; $0.0324$; $0.0144$; $0.0025$, sum $0.2718$. Shares $59\%$, $23\%$, $12\%$, $5\%$, $1\%$.
@@ -125,7 +125,7 @@ The shares are $0.4$, $0.25$, $0.18$, $0.12$, $0.05$. Calculate those with $T=\t
 **Mass $80\%$.** $0.4+0.25=0.65$ is too little, with the third we reach $0.83$: three words again. If the first had had $0.85$ one would have been enough.
 :::
 
-::: esempio What a training run costs
+::: esempio Cost of a training run
 A model has $70$ billion weights and reads $1400$ billion tokens. For every token about $6$ operations per weight are needed, forwards and backwards. How many operations in all? How long with a thousand cards of $10^{15}$ operations per second, used at half?
 
 **The operations.** $6\cdot7\cdot10^{10}\cdot1.4\cdot10^{12}=5.88\cdot10^{23}$.
@@ -169,21 +169,21 @@ The first actor always takes the most frequent word and goes round in circles. T
 
 ## Common mistakes {#errori}
 
-::: errore Mistaking confidence for truth
+::: errore High probability mistaken for truth
 A share of $95\%$ on the next word says that in the texts, after that beginning, that word almost always follows. If the texts repeat a mistake, the model repeats it with confidence.
 :::
 
-::: errore Comparing different perplexities
+::: errore Perplexity with different vocabularies
 Perplexity counts tokens. Two models with different vocabularies cut the same text into a different number of tokens, and their values cannot be compared directly. We switch to bits per character.
 :::
 
-::: errore Believing that it remembers the conversation
+::: errore Memory attributed to the model
 At every step the model rereads all the text it is given, and nothing else. If a conversation exceeds the maximum length, the beginning falls out of the window and for it is as if it were missing, unless a program around it brings it back.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Temperature by hand [base]
+::: esercizio Effect of temperature on three words [base]
 Three words have shares $0.5$, $0.3$, $0.2$. Find the shares with $T=0.5$ and with only the first pair.
 >>> soluzione
 **With $T=0.5$.** Squares $0.25$; $0.09$; $0.04$, sum $0.38$: $65.8\%$, $23.7\%$, $10.5\%$.
@@ -191,7 +191,7 @@ Three words have shares $0.5$, $0.3$, $0.2$. Find the shares with $T=0.5$ and wi
 **First two.** $\tfrac{0.5}{0.8}=62.5\%$ and $37.5\%$.
 :::
 
-::: esercizio How many triples [base]
+::: esercizio Number of pairs and triples [base]
 A vocabulary has $20\,000$ words. How many different pairs and triples are possible? If a library contains a billion words, what share of the triples can it contain at most?
 >>> soluzione
 **Pairs.** $4\cdot10^8$. **Triples.** $8\cdot10^{12}$.
@@ -199,7 +199,7 @@ A vocabulary has $20\,000$ words. How many different pairs and triples are possi
 **The share.** $\tfrac{10^9}{8\cdot10^{12}}\approx 0.01\%$. Many of the missing triples are sensible phrases all the same.
 :::
 
-::: esercizio The best sentence [medio]
+::: esercizio Beam search and greedy choice [medio]
 After the beginning, a model gives: “red” $0.5$, “green” $0.3$, “blue” $0.2$. After “red”: two continuations of $0.5$. After “green”: one of $0.9$ and one of $0.1$. After “blue”: one of $1$. Which pair is the most probable? Which do we get by always choosing the most probable? And by keeping the **two** best paths open at every step?
 >>> soluzione
 **All of them.** Red: $0.25$ and $0.25$. Green: $0.27$ and $0.03$. Blue: $0.2$. The best begins with “green”.
@@ -209,7 +209,7 @@ After the beginning, a model gives: “red” $0.5$, “green” $0.3$, “blue�
 **Two paths open.** We keep “red” and “green”, and at the next step we find $0.27$. It is a beam search: useful for translating, less for storytelling, because the most probable sentences are also the most predictable.
 :::
 
-::: esercizio Recognising the copy [medio]
+::: esercizio Recognition of a copied text [medio]
 In the laboratory, with three words of context, 93% of the beginnings seen have a single continuation (95% in Italian). What follows for the texts the model writes? How would you check whether a much larger model is copying?
 >>> soluzione
 **The consequence.** At almost every step the choice is forced: the model reproduces whole sentences until it meets a beginning with two continuations, where it can change track.
@@ -217,7 +217,7 @@ In the laboratory, with three words of context, 93% of the beginnings seen have 
 **The check.** We search the training text for long sequences written by the model, for example twelve identical words in a row. Or we give it the beginning of a known text and see whether it continues it to the letter.
 :::
 
-::: esercizio The limit of whoever predicts [avanzato]
+::: esercizio Entropy as the limit of the loss [avanzato]
 An author writes drawing every word from a distribution $p$. A model believes it is $q$. Show that the model's mean surprise exceeds the author's by a quantity that is never negative, and say which. What does it mean for a model with perplexity $12$ on a text whose true perplexity is $10$?
 >>> soluzione
 **The difference.** $-\sum p\ln q+\sum p\ln p=\sum p\ln\tfrac pq=D(p\Vert q)$.
@@ -229,21 +229,21 @@ An author writes drawing every word from a distribution $p$. A model believes it
 
 ## Did you get it? {#domande}
 
-::: domanda A perfect quotation
+::: domanda Check of a generated citation
 A model gives you a quotation with author, title, year and page. What do you know about it?
 ( ) That it exists: nobody would invent a page number. | A page number is very easy to compose, it has the right form.
 ( ) That it is false. | It may be true, especially if the work is often cited.
 (x) That it has the form of a quotation; whether it exists must be checked. | The model produces plausible sequences, and the form of quotations is regular.
 :::
 
-::: domanda Temperature zero
+::: domanda Reliability at zero temperature
 With almost zero temperature does a model become more reliable?
 ( ) No, because it chooses at random. | At almost zero temperature chance vanishes.
 ( ) Yes, because it stops inventing. | If the most probable continuation is false, it repeats it every time.
 (x) It becomes repeatable: it always gives the answer it considers most probable, right or wrong. | The temperature changes the choice, the shares stay the same.
 :::
 
-::: domanda New contexts
+::: domanda Generalisation to unseen contexts
 Why does a transformer predict well after a beginning of a hundred words never seen, while a counting model already fails with three?
 ( ) Because it looks only at the last word. | It looks at all of them, with weights that depend on the content.
 (x) Because it compares meanings: similar beginnings receive similar predictions. | The learned rows and attention carry over what it has seen elsewhere.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Francobolli da quattro e da cinque ¦ Stamps of four and five
+::: problema Affrancature con due valori ¦ Postage with two denominations
 Un ufficio postale ha soltanto francobolli da $4$ e da $5$ centesimi. Con essi si paga $13=4+4+5$, mentre $11$ è impossibile. Quali affrancature si riescono a comporre?
 @ A post office has only $4$-cent and $5$-cent stamps. With them we can pay $13=4+4+5$, while $11$ is impossible. Which postages can be composed?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Climbing has a single direction. The same argument can be made going down: suppose that a case fails, take the smallest, and find one that is smaller still.
 
 # esperimento
-::: previsione Spezzare la cioccolata ¦ Breaking the chocolate
+::: previsione Invariante della divisione di una tavoletta ¦ Invariant of breaking a chocolate bar
 Una tavoletta ha $4\times 6$ quadretti. A ogni mossa si prende un pezzo e lo si spezza in due lungo una linea. Quante mosse servono per ottenere $24$ quadretti singoli?
 @ A bar has $4\times 6$ squares. At every move one piece is taken and broken in two along a line. How many moves are needed to obtain $24$ single squares?
 ( ) Dipende da come si spezza.
@@ -94,7 +94,7 @@ Le quattro forme dimostrano le stesse cose. Scegliere quella giusta rende la dim
 @ The four forms prove the same things. Choosing the right one makes the proof readable, and the hypotheses evident.
 Accanto alle quattro forme c'è un'idea che le accompagna sempre, l'**invariante**: una quantità che ogni mossa lascia uguale, o fa cambiare in un modo noto. Nella cioccolata è la differenza fra pezzi e mosse, che vale $1$ all'inizio e resta $1$. Trovato l'invariante, l'induzione sul numero delle mosse è una riga, e la conclusione vale per qualunque strategia.
 @ Beside the four forms there is an idea that always goes with them, the **invariant**: a quantity that every move leaves equal, or changes in a known way. In the chocolate it is the difference between pieces and moves, which is $1$ at the start and stays $1$. Once the invariant is found, induction on the number of moves is one line, and the conclusion holds for any strategy.
-::: approfondimento Discesa infinita ¦ Infinite descent
+::: approfondimento Discesa infinita di Fermat ¦ Fermat's infinite descent
 Pierre de Fermat usava il principio del minimo in un modo che gli dava orgoglio, e lo chiamava discesa infinita. Si suppone che un problema abbia una soluzione in numeri naturali, e da essa se ne costruisce una più piccola. Ripetendo si ottiene una successione di naturali che scende per sempre, ed è impossibile. Un esempio breve: $\sqrt2$ è irrazionale. Se $\sqrt2=\tfrac pq$, un quadrato di lato $p$ ha area doppia di quello di lato $q$, e un conto mostra che anche $\tfrac{2q-p}{p-q}$ vale $\sqrt2$, con denominatore $p-q$ positivo e minore di $q$. Da ogni frazione se ne ricava una con denominatore più piccolo, senza fine: assurdo. Con la discesa Fermat dimostrò che l'area di un triangolo rettangolo con lati interi è sempre diversa da un quadrato perfetto. Un secolo e mezzo dopo la sua morte altri matematici usavano ancora lo stesso metodo per casi particolari del suo ultimo teorema.
 @ Pierre de Fermat used the least number principle in a way he was proud of, and called it infinite descent. Suppose that a problem has a solution in natural numbers, and from it build a smaller one. By repeating we obtain a sequence of naturals that goes down forever, which is impossible. A short example: $\sqrt2$ is irrational. If $\sqrt2=\tfrac pq$, a square of side $p$ has twice the area of the one of side $q$, and a calculation shows that $\tfrac{2q-p}{p-q}$ too equals $\sqrt2$, with denominator $p-q$ positive and less than $q$. From every fraction we obtain one with a smaller denominator, without end: absurd. By descent Fermat proved that the area of a right triangle with integer sides is never a perfect square. A century and a half after his death other mathematicians were still using the same method for particular cases of his last theorem.
 :::
@@ -108,7 +108,7 @@ Pierre de Fermat usava il principio del minimo in un modo che gli dava orgoglio,
 @ **From least number to simple.** This is the proof of the previous lesson: the circle closes, and the three principles are equivalent. $\square$
 
 # esempi
-::: esempio Ogni numero è prodotto di primi ¦ Every number is a product of primes
+::: esempio Esistenza della fattorizzazione in primi ¦ Existence of prime factorisation
 Dimostrare che ogni $n\ge2$ è primo oppure prodotto di numeri primi.
 @ Prove that every $n\ge2$ is prime or a product of prime numbers.
 **Si suppone** vero per tutti i numeri da $2$ a $n-1$.
@@ -120,7 +120,7 @@ Dimostrare che ogni $n\ge2$ è primo oppure prodotto di numeri primi.
 **Perché forte.** I fattori di $n$ possono essere ovunque sotto $n$; di $n-1$ si sa tutto ed è inutile.
 @ **Why strong.** The factors of $n$ may be anywhere below $n$; about $n-1$ we know everything and it is useless.
 :::
-::: esempio Una formula con due basi ¦ A formula with two base cases
+::: esempio Formula chiusa con due casi base ¦ Closed formula with two base cases
 Sia $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Dimostrare che $a_n=2^n+3^n$.
 @ Let $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Prove that $a_n=2^n+3^n$.
 **Le basi.** $2^0+3^0=2$ e $2^1+3^1=5$.
@@ -130,7 +130,7 @@ Sia $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Dimostrare che $a_n=2^n+3^n$.
 **La chiusura.** Cioè $2^n+3^n$. $\square$ Come si trovi una formula simile lo dirà la prossima lezione.
 @ **The close.** That is $2^n+3^n$. $\square$ How such a formula is found will be told by the next lesson.
 :::
-::: esempio Un gioco con due mucchi ¦ A game with two piles
+::: esempio Strategia di simmetria in un gioco ¦ Symmetry strategy in a game
 Due mucchi con lo stesso numero di sassi. A turno si tolgono quanti sassi si vuole, da un mucchio solo. Vince chi toglie l'ultimo. Chi ha un piano sicuro?
 @ Two piles with the same number of stones. In turn, players remove as many stones as they like, from one pile only. Whoever removes the last one wins. Who has a sure plan?
 **La strategia.** Il secondo giocatore copia: tolti $k$ sassi da un mucchio, ne toglie $k$ dall'altro.
@@ -167,21 +167,21 @@ La funzione contiene la dimostrazione: i casi di base, e l'appoggio a $n-4$. La 
 @ The function contains the proof: the base cases, and leaning on $n-4$. The second part searches exhaustively and finds six impossible postages, the largest being $11$. For stamps of $a$ and $b$ coprime the largest impossible one is always $ab-a-b$, a result of Sylvester.
 
 # errori
-::: errore Tutti i cavalli sono dello stesso colore ¦ All horses are the same colour
+::: errore Passo induttivo non valido per $n=1$ ¦ Inductive step invalid for $n=1$
 «Un cavallo ha un solo colore. Dati $n+1$ cavalli, i primi $n$ hanno lo stesso colore e gli ultimi $n$ pure; i due gruppi si sovrappongono, quindi tutti e $n+1$ sono uguali.» Il passo cede per $n=1$: con due cavalli i gruppi sono $\{1\}$ e $\{2\}$, senza niente in comune. Un passo va controllato anche per l'$n$ più piccolo.
 @ "One horse has a single colour. Given $n+1$ horses, the first $n$ have the same colour and so do the last $n$; the two groups overlap, hence all $n+1$ are the same." The step fails for $n=1$: with two horses the groups are $\{1\}$ and $\{2\}$, with nothing in common. A step must be checked for the smallest $n$ too.
 :::
-::: errore Contare male le basi ¦ Miscounting the base cases
+::: errore Numero insufficiente di casi base ¦ Insufficient number of base cases
 Con i francobolli, una sola base, $12$, dimostrerebbe soltanto $12,16,20,\dots$ Ogni posto da cui il passo pesca prima dell'inizio chiede una base.
 @ With the stamps, a single base case, $12$, would prove only $12,16,20,\dots$ Every place from which the step draws before the beginning requires a base case.
 :::
-::: errore Prendere il minimo di un insieme che può mancarne ¦ Taking the minimum of a set that may lack one
+::: errore Minimo di un insieme che ne è privo ¦ Minimum of a set that has none
 Il principio vale per i numeri naturali. I razionali positivi sono senza un minimo, e un «più piccolo controesempio» fra i numeri reali può mancare.
 @ The principle holds for the natural numbers. The positive rationals have no minimum, and a "smallest counterexample" among the real numbers may not exist.
 :::
 
 # esercizi
-::: esercizio Altri francobolli ¦ Other stamps [base]
+::: esercizio Affrancature da tre e da cinque ¦ Postage of three and five [base]
 Con francobolli da $3$ e da $5$ dimostra che si compone ogni affrancatura da $8$ in su. Quante basi servono?
 @ With stamps of $3$ and $5$ prove that every postage from $8$ up can be composed. How many base cases are needed?
 >>> soluzione
@@ -194,7 +194,7 @@ Con francobolli da $3$ e da $5$ dimostra che si compone ogni affrancatura da $8$
 **Il confronto con la formula.** $3\cdot5-3-5=7$ è la più grande impossibile.
 @ **Comparison with the formula.** $3\cdot5-3-5=7$ is the largest impossible one.
 :::
-::: esercizio Somme di potenze di due ¦ Sums of powers of two [base]
+::: esercizio Rappresentazione binaria ¦ Binary representation [base]
 Dimostra per induzione forte che ogni $n\ge1$ è somma di potenze di $2$ tutte diverse.
 @ Prove by strong induction that every $n\ge1$ is a sum of distinct powers of $2$.
 >>> soluzione
@@ -204,7 +204,7 @@ Dimostra per induzione forte che ogni $n\ge1$ è somma di potenze di $2$ tutte d
 **Il resto.** Altrimenti $n-2^k<2^k$, perché $n<2^{k+1}$. Per ipotesi $n-2^k$ è somma di potenze diverse, tutte minori di $2^k$. $\square$
 @ **The remainder.** Otherwise $n-2^k<2^k$, because $n<2^{k+1}$. By hypothesis $n-2^k$ is a sum of distinct powers, all less than $2^k$. $\square$
 :::
-::: esercizio Un'altra ricorrenza ¦ Another recurrence [medio]
+::: esercizio Ricorrenza con radice doppia ¦ Recurrence with a double root [medio]
 $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calcola i primi sei termini, congettura che $a_n=(n+1)2^n$, e dimostralo.
 @ $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calculate the first six terms, conjecture that $a_n=(n+1)2^n$, and prove it.
 >>> soluzione
@@ -217,7 +217,7 @@ $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calcola i primi sei termini, congettu
 **Il passo.** $4\cdot n\,2^{n-1}-4(n-1)2^{n-2}=2^n\big(2n-(n-1)\big)=(n+1)2^n$. $\square$
 @ **The step.** $4\cdot n\,2^{n-1}-4(n-1)2^{n-2}=2^n\big(2n-(n-1)\big)=(n+1)2^n$. $\square$
 :::
-::: esercizio Il torneo ¦ The tournament [medio]
+::: esercizio Numero di partite di un torneo ¦ Number of matches in a tournament [medio]
 In un torneo a eliminazione diretta ogni partita elimina un giocatore. Dimostra che con $n$ iscritti si giocano $n-1$ partite, comunque sia fatto il tabellone, in due modi: con l'induzione forte e con un invariante.
 @ In a knockout tournament every match eliminates one player. Prove that with $n$ entrants $n-1$ matches are played, however the draw is made, in two ways: by strong induction and with an invariant.
 >>> soluzione
@@ -227,7 +227,7 @@ In un torneo a eliminazione diretta ogni partita elimina un giocatore. Dimostra 
 **Invariante.** Giocatori ancora in gara più partite giocate è costante. All'inizio vale $n$, alla fine $1$ più le partite. $\square$
 @ **Invariant.** Players still in the running plus matches played is constant. At the start it equals $n$, at the end $1$ plus the matches. $\square$
 :::
-::: esercizio Una discesa ¦ A descent [avanzato]
+::: esercizio Equazione $a^2+b^2=3c^2$ ¦ Equation $a^2+b^2=3c^2$ [avanzato]
 Dimostra con il principio del minimo che l'equazione $a^2+b^2=3c^2$ ha tra i numeri naturali soltanto la soluzione $a=b=c=0$.
 @ Prove with the least number principle that among the natural numbers the equation $a^2+b^2=3c^2$ has only the solution $a=b=c=0$.
 >>> soluzione
@@ -245,7 +245,7 @@ Dimostra con il principio del minimo che l'equazione $a^2+b^2=3c^2$ ha tra i num
 :::
 
 # domande
-::: domanda Quante basi ¦ How many base cases
+::: domanda Numero di basi richiesto dal passo ¦ Number of bases required by the step
 Il passo di una dimostrazione ricava $P(n)$ da $P(n-3)$. Per concludere da $n=10$ in poi si controllano a mano:
 @ The step of a proof derives $P(n)$ from $P(n-3)$. To conclude from $n=10$ onwards we check by hand:
 ( ) $P(10)$ | Si otterrebbero $10,13,16,\dots$ soltanto.
@@ -255,7 +255,7 @@ Il passo di una dimostrazione ricava $P(n)$ da $P(n-3)$. Per concludere da $n=10
 (x) $P(10)$, $P(11)$, $P(12)$ | Ogni numero più grande arriva a uno di questi, togliendo $3$.
 @ $P(10)$, $P(11)$, $P(12)$ | Every larger number reaches one of these, by removing $3$.
 :::
-::: domanda Riconoscere la forma ¦ Recognising the form
+::: domanda Scelta della forma di induzione ¦ Choice of the form of induction
 Si vuole dimostrare che un programma, che ordina un elenco dividendolo in due pezzi di lunghezza qualsiasi e richiamandosi su ciascuno, è corretto. Quale forma conviene?
 @ We want to prove that a program, which sorts a list by dividing it into two pieces of any length and calling itself on each, is correct. Which form is convenient?
 ( ) Induzione semplice sulla lunghezza. | I pezzi possono essere molto più corti di $n-1$.
@@ -265,7 +265,7 @@ Si vuole dimostrare che un programma, che ordina un elenco dividendolo in due pe
 ( ) Nessuna: basta provarlo su molti elenchi. | Le prove scoprono errori; la correttezza chiede un ragionamento.
 @ None: it is enough to try it on many lists. | Trials discover errors; correctness requires an argument.
 :::
-::: domanda Il controesempio minimo ¦ The smallest counterexample
+::: domanda Proprietà del controesempio minimo ¦ Properties of the minimal counterexample
 Sia $m$ il più piccolo numero per cui una frase fallisce. Che cosa si sa di $m-1$, se appartiene ai casi considerati?
 @ Let $m$ be the smallest number for which a sentence fails. What do we know about $m-1$, if it is among the cases considered?
 (x) La frase vale per $m-1$. | Altrimenti $m$ avrebbe un controesempio più piccolo.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una promessa da mantenere ¦ A promise to keep
+::: problema Significato operativo di un limite ¦ Operational meaning of a limit
 «La temperatura del forno tende a $200$ gradi.» Un tecnico chiede: «Fra quanto tempo starà entro un grado, e ci resterà?». E poi: «Entro un decimo? Entro un millesimo?». Che cosa bisogna saper rispondere perché la prima frase sia vera?
 @ “The temperature of the oven tends to $200$ degrees.” A technician asks: “How long before it is within one degree, and stays there?”. And then: “Within a tenth? Within a thousandth?”. What must we be able to answer for the first sentence to be true?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The supplier wants to deliver early. For the definition any $N$ that works is enough, even an enormous one. Finding the smallest is a separate problem, useful when computing.
 
 # esperimento
-::: previsione Dieci volte più precisi ¦ Ten times more precise
+::: previsione Dipendenza di $N$ dalla tolleranza ¦ Dependence of $N$ on the tolerance
 Per $a_n=\tfrac1{\sqrt n}$ la tolleranza $0{,}1$ richiede $N=101$. Quale indice serve per la tolleranza $0{,}01$?
 @ For $a_n=\tfrac1{\sqrt n}$ the tolerance $0.1$ requires $N=101$. Which index is needed for the tolerance $0.01$?
 ( ) Circa $200$
@@ -98,7 +98,7 @@ Per le forme indeterminate con potenze la mossa da provare per prima è raccogli
 @ | Bolzano-Weierstrass | only a fence | a convergent subsequence |
 | criterio di Cauchy | termini vicini fra loro | l'esistenza, senza conoscere il limite |
 @ | Cauchy's criterion | terms close to one another | existence, without knowing the limit |
-::: approfondimento Vicini fra loro, vicini a qualcosa ¦ Close to one another, close to something
+::: approfondimento Successioni di Cauchy ¦ Cauchy sequences
 Una successione è **di Cauchy** se per ogni $\varepsilon$ esiste un $N$ oltre il quale due termini qualsiasi distano meno di $\varepsilon$. Il limite è assente dalla frase: si guardano soltanto i termini fra loro. Nei numeri reali ogni successione di Cauchy converge, e questa proprietà equivale alla completezza. Fra le sole frazioni fallisce: i valori $1$; $1{,}4$; $1{,}41$; $1{,}414$ si stringono fra loro e puntano a un buco. Il criterio ha un uso molto concreto. Un programma che cerca una soluzione per tentativi si ferma quando due tentativi successivi quasi coincidono, perché la soluzione gli è ignota. La regola chiede di più, che **tutti** i termini seguenti siano vicini, e la serie armonica mostra il pericolo: i suoi passi diventano minuscoli e la somma continua ad allontanarsi.
 @ A sequence is a **Cauchy sequence** if for every $\varepsilon$ there is an $N$ beyond which any two terms are less than $\varepsilon$ apart. The limit is absent from the sentence: we look only at the terms among themselves. In the real numbers every Cauchy sequence converges, and this property is equivalent to completeness. Among fractions alone it fails: the values $1$; $1.4$; $1.41$; $1.414$ tighten among themselves and aim at a hole. The criterion has a very concrete use. A program that looks for a solution by trial stops when two successive trials almost coincide, because the solution is unknown to it. The rule asks for more, that **all** the following terms be close, and the harmonic series shows the danger: its steps become tiny and the sum keeps moving away.
 :::
@@ -114,7 +114,7 @@ Una successione è **di Cauchy** se per ogni $\varepsilon$ esiste un $N$ oltre i
 @ **Bolzano-Weierstrass.** The sequence lies in an interval. We divide it in half: infinitely many terms fall in one of the two halves. We repeat. The nested intervals tighten on a point $c$, and choosing a term in each, with increasing indices, we obtain a subsequence that tends to $c$. $\square$
 
 # esempi
-::: esempio Trovare N con la definizione ¦ Finding N with the definition
+::: esempio Verifica di un limite con la definizione ¦ Verification of a limit from the definition
 Dimostrare che $\tfrac{2n+1}{n+3}\to2$ e trovare $N$ per $\varepsilon=0{,}01$.
 @ Prove that $\tfrac{2n+1}{n+3}\to2$ and find $N$ for $\varepsilon=0.01$.
 **La distanza.** $\left|\tfrac{2n+1}{n+3}-2\right|=\tfrac5{n+3}$.
@@ -124,7 +124,7 @@ Dimostrare che $\tfrac{2n+1}{n+3}\to2$ e trovare $N$ per $\varepsilon=0{,}01$.
 **Il numero.** Con $0{,}01$: $n>497$, quindi $N=498$.
 @ **The number.** With $0.01$: $n>497$, hence $N=498$.
 :::
-::: esempio Il numero e ¦ The number e
+::: esempio Convergenza della successione di Nepero ¦ Convergence of the sequence defining $e$
 Mostrare che $a_n=\left(1+\tfrac1n\right)^n$ converge.
 @ Show that $a_n=\left(1+\tfrac1n\right)^n$ converges.
 **Cresce.** Sviluppando il binomio, il termine di posto $k$ è $\tfrac1{k!}\left(1-\tfrac1n\right)\cdots\left(1-\tfrac{k-1}n\right)$: ogni parentesi cresce con $n$, e i termini aumentano di numero.
@@ -134,7 +134,7 @@ Mostrare che $a_n=\left(1+\tfrac1n\right)^n$ converge.
 **La conclusione.** Il limite esiste ed è compreso fra $2$ e $3$: si chiama $e$. È il fattore di crescita di un capitale al $100\%$ annuo con interessi capitalizzati a ogni istante.
 @ **The conclusion.** The limit exists and lies between $2$ and $3$: it is called $e$. It is the growth factor of a capital at $100\%$ a year with interest compounded at every instant.
 :::
-::: esempio Una successione definita da se stessa ¦ A sequence defined by itself
+::: esempio Successione definita per ricorrenza ¦ Sequence defined by recurrence
 $a_1=1$ e $a_{n+1}=\sqrt{2+a_n}$. Converge? A che cosa?
 @ $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Does it converge? To what?
 **Il tetto.** Se $a_n<2$, allora $a_{n+1}<\sqrt4=2$: si resta sempre sotto $2$.
@@ -171,21 +171,21 @@ Queste tre successioni si avvicinano sempre di più, quindi il primo indice buon
 @ These three sequences draw nearer and nearer, so the first good index holds for all the following ones. With a sequence that oscillates the search would have to start from the end.
 
 # errori
-::: errore Scambiare i due quantificatori ¦ Swapping the two quantifiers
+::: errore Scambio dei quantificatori ¦ Swapping the quantifiers
 «Esiste $N$ che va bene per ogni $\varepsilon$» descrive una successione che da un certo punto in poi è uguale a $L$. Nella definizione $\varepsilon$ viene prima, e $N$ può dipendere da lui.
 @ “There is an $N$ that works for every $\varepsilon$” describes a sequence that from some point on is equal to $L$. In the definition $\varepsilon$ comes first, and $N$ may depend on it.
 :::
-::: errore Trattare infinito come un numero ¦ Treating infinity as a number
+::: errore Infinito trattato come numero ¦ Infinity treated as a number
 $\infty-\infty$ è indeterminata: $(n+3)-n\to3$, $n^2-n\to+\infty$, $n-n^2\to-\infty$. Prima di concludere si raccoglie o si razionalizza.
 @ $\infty-\infty$ is indeterminate: $(n+3)-n\to3$, $n^2-n\to+\infty$, $n-n^2\to-\infty$. Before concluding we factor or rationalise.
 :::
-::: errore Calcolare il limite di una successione che manca di limite ¦ Calculating the limit of a sequence without a limit
+::: errore Limite calcolato senza averne provato l'esistenza ¦ Limit computed without proving its existence
 Con $a_{n+1}=2a_n+1$ e $a_1=1$, l'equazione $L=2L+1$ dà $L=-1$, mentre la successione vola a $+\infty$. Prima si dimostra che il limite esiste.
 @ With $a_{n+1}=2a_n+1$ and $a_1=1$, the equation $L=2L+1$ gives $L=-1$, while the sequence flies off to $+\infty$. First we prove that the limit exists.
 :::
 
 # esercizi
-::: esercizio Limiti di frazioni ¦ Limits of fractions [base]
+::: esercizio Limiti di funzioni razionali di $n$ ¦ Limits of rational functions of $n$ [base]
 Calcola i limiti di $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ e $\tfrac{n^3}{100n^2+1}$.
 @ Calculate the limits of $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ and $\tfrac{n^3}{100n^2+1}$.
 >>> soluzione
@@ -195,7 +195,7 @@ Calcola i limiti di $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ e $\tfrac{n^3}{
 **I valori.** $\tfrac{3-1/n}{2+5/n^2}\to\tfrac32$; $\tfrac1n+\tfrac7{n^2}\to0$; $\tfrac n{100+1/n^2}\to+\infty$.
 @ **The values.** $\tfrac{3-1/n}{2+5/n^2}\to\tfrac32$; $\tfrac1n+\tfrac7{n^2}\to0$; $\tfrac n{100+1/n^2}\to+\infty$.
 :::
-::: esercizio Un confronto ¦ A squeeze [base]
+::: esercizio Teorema del confronto ¦ Squeeze theorem [base]
 Trova il limite di $\tfrac{\sin n}{n}$ e quello di $\tfrac{n+\cos n}{2n}$.
 @ Find the limit of $\tfrac{\sin n}{n}$ and that of $\tfrac{n+\cos n}{2n}$.
 >>> soluzione
@@ -215,7 +215,7 @@ Calcola $\lim\left(\sqrt{n^2+3n}-n\right)$.
 **Dividere per $n$.** $\dfrac3{\sqrt{1+3/n}+1}\to\tfrac32$.
 @ **Divide by $n$.** $\dfrac3{\sqrt{1+3/n}+1}\to\tfrac32$.
 :::
-::: esercizio Il metodo antico converge ¦ The ancient method converges [medio]
+::: esercizio Convergenza del metodo babilonese ¦ Convergence of the Babylonian method [medio]
 Sia $x_1=2$ e $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Dimostra che converge a $\sqrt2$.
 @ Let $x_1=2$ and $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Prove that it converges to $\sqrt2$.
 >>> soluzione
@@ -228,7 +228,7 @@ Sia $x_1=2$ e $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Dimostra che conv
 **Il limite.** Decrescente e limitata inferiormente: converge, e $L=\tfrac12\left(L+\tfrac2L\right)$ dà $L^2=2$.
 @ **The limit.** Decreasing and bounded below: it converges, and $L=\tfrac12\left(L+\tfrac2L\right)$ gives $L^2=2$.
 :::
-::: esercizio Media delle medie ¦ Mean of the means [avanzato]
+::: esercizio Medie di Cesàro ¦ Cesàro means [avanzato]
 Se $a_n\to L$, dimostra che anche $m_n=\tfrac{a_1+\dots+a_n}n\to L$. Il contrario è vero?
 @ If $a_n\to L$, prove that $m_n=\tfrac{a_1+\dots+a_n}n\to L$ too. Is the converse true?
 >>> soluzione
@@ -243,7 +243,7 @@ Se $a_n\to L$, dimostra che anche $m_n=\tfrac{a_1+\dots+a_n}n\to L$. Il contrari
 :::
 
 # domande
-::: domanda Cambiare i primi termini ¦ Changing the first terms
+::: domanda Irrilevanza dei primi termini ¦ Irrelevance of the first terms
 Si cambiano i primi mille termini di una successione che tende a $5$. Il limite:
 @ The first thousand terms of a sequence that tends to $5$ are changed. The limit:
 (x) Resta $5$. | La definizione guarda soltanto ciò che accade da un certo indice in poi.
@@ -253,7 +253,7 @@ Si cambiano i primi mille termini di una successione che tende a $5$. Il limite:
 ( ) Può sparire. | Un numero finito di termini è senza effetto.
 @ May disappear. | A finite number of terms has no effect.
 :::
-::: domanda Dentro la fascia infinite volte ¦ Inside the band infinitely often
+::: domanda Infiniti termini e quasi tutti i termini ¦ Infinitely many terms and almost all terms
 Per ogni $\varepsilon$ infiniti termini distano da $L$ meno di $\varepsilon$. Allora:
 @ For every $\varepsilon$ infinitely many terms are closer than $\varepsilon$ to $L$. Then:
 ( ) $a_n\to L$. | $(-1)^n$ è infinite volte uguale a $1$, senza avere limite.
@@ -263,7 +263,7 @@ Per ogni $\varepsilon$ infiniti termini distano da $L$ meno di $\varepsilon$. Al
 ( ) La successione è costante. | Gli altri termini sono liberi.
 @ The sequence is constant. | The other terms are free.
 :::
-::: domanda Un tetto e una direzione ¦ A ceiling and a direction
+::: domanda Successione crescente e limitata ¦ Increasing bounded sequence
 Una successione cresce e resta sotto $10$. Che cosa si può affermare?
 @ A sequence increases and stays below $10$. What can be stated?
 ( ) Tende a $10$. | $10$ è un tetto, e potrebbe essercene uno più basso.

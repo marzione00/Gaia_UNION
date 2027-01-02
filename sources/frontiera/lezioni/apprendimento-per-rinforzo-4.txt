@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Che cosa vuol dire «bene» ¦ What “well” means
+::: problema Definizione di un obiettivo ¦ Definition of an objective
 Un gioco ha un punteggio, e basta sommarlo. Ma quanto vale una risposta gentile? E una camminata naturale, un'auto che guida con prudenza, un riassunto fedele? Se il premio lo deve scrivere una persona, che cosa succede quando lo scrive un po' sbagliato e l'agente è molto bravo?
 @ A game has a score, and we just add it up. But how much is a kind answer worth? And a natural walk, a car that drives with care, a faithful summary? If a person has to write the reward, what happens when they write it slightly wrong and the agent is very good?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Un'asta sta in equilibrio su un carretto. A ogni passo l'agente spinge a destra o a sinistra, guardando posizione, velocità, angolo e velocità dell'angolo. Riceve un punto per ogni passo in cui l'asta sta su.
 @ A pole is balanced on a cart. At every step the agent pushes right or left, looking at position, velocity, angle and angular velocity. It receives one point for every step in which the pole stays up.
-::: previsione Che cosa scopre da solo ¦ What it discovers on its own
+::: previsione Strategia appresa su quattro misure ¦ Policy learned on four measurements
 Quattro pesi, uno per ogni misura, partono da zero. Nessuno spiega la fisica. Dopo $400$ partite, a quali misure avrà dato più peso?
 @ Four weights, one for each measurement, start from zero. Nobody explains the physics. After $400$ games, to which measurements will it have given more weight?
 ( ) Alla posizione, perché il carretto può uscire.
@@ -84,7 +84,7 @@ $$\parte{c}{P(A\succ B)}=\frac1{1+e^{-(\parte{r}{R(A)}-\parte{r}{R(B)})}}$$
 :::
 È la regressione logistica applicata ai confronti. Con questo passaggio un modello che continua testi diventa un assistente che risponde.
 @ It is logistic regression applied to comparisons. With this step a model that continues texts becomes an assistant that answers.
-::: approfondimento Un salto mortale da novecento confronti ¦ A somersault from nine hundred comparisons
+::: approfondimento Premi appresi da preferenze umane ¦ Rewards learned from human preferences
 Nel $2017$ un gruppo di ricercatori volle insegnare a un robot simulato un salto mortale all'indietro. Scrivere la formula di un salto riuscito è quasi impossibile. Mostrarono allora a una persona coppie di brevi filmati, chiedendo quale somigliasse di più a un salto mortale. Bastarono circa novecento risposte, meno di un'ora di lavoro. Il modello del premio imparava dai confronti, l'agente dal modello del premio.
 @ In $2017$ a group of researchers wanted to teach a simulated robot a backward somersault. Writing the formula of a successful somersault is almost impossible. So they showed a person pairs of short clips, asking which looked more like a somersault. About nine hundred answers were enough, less than an hour's work. The reward model learned from the comparisons, the agent from the reward model.
 :::
@@ -102,7 +102,7 @@ Nel $2017$ un gruppo di ricercatori volle insegnare a un robot simulato un salto
 @ **A reward that is only a hint.** If the score is $R=q+e$, with quality $q$ and disturbance $e$ normal, independent and of the same variance, then $\mathbb E[q\mid R]=\tfrac R2$: of every point gained on the score, half is real. If the disturbance has a longer tail than the quality, the very high scores almost all come from the disturbance: pushing the score further stops improving the quality. $\square$
 
 # esempi
-::: esempio Una correzione dell'asta ¦ One correction of the pole
+::: esempio Passo di gradiente della strategia ¦ Policy gradient step
 L'agente spinge a destra con probabilità $p=\sigma(wx)$. In uno stato con $x=0{,}8$ e $w=0$ ha spinto a destra, e il raccolto è stato sopra la media di $1{,}5$. Con passo $0{,}1$, quanto diventa $w$? E la probabilità di destra in quello stato?
 @ The agent pushes right with probability $p=\sigma(wx)$. In a state with $x=0.8$ and $w=0$ it pushed right, and the takings were above the mean by $1.5$. With step $0.1$, what does $w$ become? And the probability of right in that state?
 **La derivata.** Per la mossa «destra» $\nabla\ln p=(1-p)x=0{,}5\cdot0{,}8=0{,}4$.
@@ -112,7 +112,7 @@ L'agente spinge a destra con probabilità $p=\sigma(wx)$. In uno stato con $x=0{
 **La lettura.** Un passo minuscolo, come deve essere: quel buon risultato potrebbe dipendere da altre venti mosse.
 @ **The reading.** A tiny step, as it should be: that good result might depend on another twenty moves.
 :::
-::: esempio Chi ha ragione fra due risposte ¦ Which of two answers is right
+::: esempio Modello di Bradley e Terry ¦ Bradley-Terry model
 Il modello del premio dà $1{,}2$ alla risposta A e $0{,}2$ alla B. Con quale probabilità prevede che una persona preferisca A? Se la persona sceglie B, quanto vale la perdita?
 @ The reward model gives $1.2$ to answer A and $0.2$ to B. With what probability does it predict that a person prefers A? If the person chooses B, how large is the loss?
 **La previsione.** $\tfrac1{1+e^{-1}}\approx 0{,}731$.
@@ -122,7 +122,7 @@ Il modello del premio dà $1{,}2$ alla risposta A e $0{,}2$ alla B. Con quale pr
 **La lettura.** Contano solo le differenze: sommando $10$ a tutti i voti la previsione resta uguale.
 @ **The reading.** Only the differences count: adding $10$ to all the scores leaves the prediction unchanged.
 :::
-::: esempio Girare in tondo ¦ Going round in circles
+::: esempio Sfruttamento di un premio mal definito ¦ Exploitation of an ill-defined reward
 Una gara dura al massimo $120$ secondi. Chi arriva al traguardo raccoglie $300$ punti fra bersagli e arrivo. In una laguna tre bersagli da $10$ ricompaiono ogni $6$ secondi. Che cosa impara un agente premiato con i punti?
 @ A race lasts at most $120$ seconds. Whoever reaches the finish collects $300$ points from targets and arrival. In a lagoon three targets worth $10$ reappear every $6$ seconds. What does an agent rewarded with the points learn?
 **Correre.** $300$ punti. **Girare.** $\tfrac{120}6\cdot30=600$ punti.
@@ -157,21 +157,21 @@ Il lancio migliore è a $3$. Per ogni prova: il lancio medio nella seconda metà
 @ The best throw is at $3$. For every trial: the mean throw in the second half of the training, and how much it wobbles. Removing the mean leaves the same goal and quenches almost all the trembling.
 
 # errori
-::: errore Guardare soltanto il punteggio ¦ Looking only at the score
+::: errore Punteggio assunto come unico indicatore ¦ Score taken as the only indicator
 Un punteggio che sale dice che l'agente ottimizza ciò che si misura. Bisogna guardare le partite, provare situazioni insolite, e chiedere a chi userà il sistema se il comportamento è quello desiderato.
 @ A rising score says that the agent optimises what is measured. We must watch the games, try unusual situations, and ask those who will use the system whether the behaviour is the desired one.
 :::
-::: errore Credere che chi confronta sia tutti ¦ Believing that those who compare are everyone
+::: errore Rappresentatività delle preferenze ¦ Representativeness of the preferences
 Le preferenze vengono da alcune persone, con una lingua, un'età, un compenso, e istruzioni scritte da un'azienda. Il modello del premio impara i loro gusti e i loro punti ciechi, e li applica a milioni di utenti.
 @ The preferences come from some people, with a language, an age, a pay, and instructions written by a company. The reward model learns their tastes and their blind spots, and applies them to millions of users.
 :::
-::: errore Passare dal simulatore alla strada ¦ Going from the simulator to the street
+::: errore Passaggio dal simulatore alla realtà ¦ Transfer from simulation to reality
 Un robot perfetto nel simulatore cade su un pavimento vero, più ruvido e meno piatto. Si allena cambiando a caso attriti, pesi e ritardi, così la realtà diventa una variante fra le tante.
 @ A robot perfect in the simulator falls on a real floor, rougher and less flat. We train it by changing frictions, weights and delays at random, so that reality becomes one variant among many.
 :::
 
 # esercizi
-::: esercizio Quanto si è raccolto da qui in poi ¦ How much was collected from here on [base]
+::: esercizio Ritorni scontati di un episodio ¦ Discounted returns of an episode [base]
 In una partita di quattro passi i premi sono $1,0,2,1$. Con $\gamma=0{,}5$ trova $G_1,G_2,G_3,G_4$. Quale mossa verrà incoraggiata di più se $b=1$?
 @ In a game of four steps the rewards are $1,0,2,1$. With $\gamma=0.5$ find $G_1,G_2,G_3,G_4$. Which move will be encouraged most if $b=1$?
 >>> soluzione
@@ -181,7 +181,7 @@ In una partita di quattro passi i premi sono $1,0,2,1$. Con $\gamma=0{,}5$ trova
 **La più incoraggiata** è la terza, con $1{,}5$ sopra il solito. La quarta resta com'era.
 @ **The most encouraged** is the third, with $1.5$ above the usual. The fourth stays as it was.
 :::
-::: esercizio Dai confronti ai voti ¦ From comparisons to scores [base]
+::: esercizio Punteggi dalle frequenze di preferenza ¦ Scores from preference frequencies [base]
 Su $100$ confronti la risposta A è stata preferita a B $80$ volte. Quale differenza di voto spiega meglio questi dati? E se B batte C con la stessa quota, che cosa prevede il modello per A contro C?
 @ Out of $100$ comparisons answer A was preferred to B $80$ times. Which difference in score best explains these data? And if B beats C with the same share, what does the model predict for A against C?
 >>> soluzione
@@ -191,7 +191,7 @@ Su $100$ confronti la risposta A è stata preferita a B $80$ volte. Quale differ
 **A contro C.** La differenza raddoppia, $\ln16$, e la probabilità è $\tfrac{16}{17}\approx 94\%$.
 @ **A against C.** The difference doubles, $\ln16$, and the probability is $\tfrac{16}{17}\approx 94\%$.
 :::
-::: esercizio La media che toglie rumore ¦ The mean that removes noise [medio]
+::: esercizio Riduzione della varianza con un riferimento ¦ Variance reduction with a baseline [medio]
 Due mosse, ognuna con probabilità $\tfrac12$, danno sempre $101$ e $99$. La strategia è $p=\sigma(\theta)$ per la prima, con $\theta=0$. Scrivi i due valori possibili della spinta $\nabla\ln\pi\cdot(G-b)$ con $b=0$ e con $b=100$. Confronta media e deviazione.
 @ Two moves, each with probability $\tfrac12$, always give $101$ and $99$. The policy is $p=\sigma(\theta)$ for the first, with $\theta=0$. Write the two possible values of the push $\nabla\ln\pi\cdot(G-b)$ with $b=0$ and with $b=100$. Compare mean and deviation.
 >>> soluzione
@@ -204,7 +204,7 @@ Due mosse, ognuna con probabilità $\tfrac12$, danno sempre $101$ e $99$. La str
 **Con $b=100$.** $0{,}5$ e $0{,}5$: media $0{,}5$, deviazione $0$. Qui una sola prova basta, dove prima ne servivano migliaia.
 @ **With $b=100$.** $0.5$ and $0.5$: mean $0.5$, deviation $0$. Here a single trial is enough, where before it took thousands.
 :::
-::: esercizio Scegliere la migliore di molte ¦ Choosing the best of many [medio]
+::: esercizio Scelta della migliore fra $16$ risposte ¦ Choice of the best of $16$ answers [medio]
 Un modello scrive $16$ risposte e si tiene quella con il voto più alto. Il voto è $R=q+e$, con $q$ ed $e$ normali standard indipendenti. Il massimo di $16$ normali standard vale in media $1{,}77$. Quanto vale in media il voto scelto? E la qualità vera? E se il disturbo avesse deviazione $3$?
 @ A model writes $16$ answers and keeps the one with the highest score. The score is $R=q+e$, with $q$ and $e$ independent standard normals. The maximum of $16$ standard normals is $1.77$ on average. What is the average chosen score? And the true quality? And if the disturbance had deviation $3$?
 >>> soluzione
@@ -217,7 +217,7 @@ Un modello scrive $16$ risposte e si tiene quella con il voto più alto. Il voto
 **Con deviazione $3$.** $R$ ha varianza $10$, il voto scelto vale $1{,}77\cdot3{,}162\approx 5{,}60$, e la qualità $\tfrac1{10}$, cioè $0{,}56$.
 @ **With deviation $3$.** $R$ has variance $10$, the chosen score is $1.77\cdot3.162\approx 5.60$, and the quality $\tfrac1{10}$ of it, that is $0.56$.
 :::
-::: esercizio Un freno alla spinta ¦ A brake on the push [avanzato]
+::: esercizio Strategia ottima con penalità di divergenza ¦ Optimal policy with a divergence penalty [avanzato]
 Per evitare che il modello si allontani troppo da com'era, si cerca la $\pi$ che rende massimo $\sum_a\pi(a)R(a)-\beta\sum_a\pi(a)\ln\tfrac{\pi(a)}{\pi_0(a)}$. Trova la soluzione. Con due risposte, $\pi_0=(0{,}9;0{,}1)$ e $R=(0;2)$, quanto vale per $\beta=1$? Che cosa succede per $\beta$ grande e per $\beta$ piccolo?
 @ To prevent the model from moving too far from how it was, we look for the $\pi$ that maximises $\sum_a\pi(a)R(a)-\beta\sum_a\pi(a)\ln\tfrac{\pi(a)}{\pi_0(a)}$. Find the solution. With two answers, $\pi_0=(0.9;0.1)$ and $R=(0;2)$, what is it for $\beta=1$? What happens for large $\beta$ and for small $\beta$?
 >>> soluzione
@@ -232,7 +232,7 @@ Per evitare che il modello si allontani troppo da com'era, si cerca la $\pi$ che
 :::
 
 # domande
-::: domanda Perché una probabilità ¦ Why a probability
+::: domanda Funzione di una strategia probabilistica ¦ Function of a probabilistic policy
 Perché la strategia dà probabilità invece di una mossa sola?
 @ Why does the policy give probabilities instead of a single move?
 (x) Per provare varianti, e per poter correggere i pesi di poco alla volta. | Con mosse secche un piccolo cambio dei pesi spesso lascia tutto uguale.
@@ -242,7 +242,7 @@ Perché la strategia dà probabilità invece di una mossa sola?
 ( ) Per risparmiare memoria. | La memoria è quasi la stessa.
 @ To save memory. | The memory is almost the same.
 :::
-::: domanda L'aspirapolvere furbo ¦ The crafty vacuum cleaner
+::: domanda Premio aggirabile di un robot ¦ Exploitable reward of a robot
 Un robot aspirapolvere è premiato per ogni grammo di polvere raccolto. Che cosa può imparare, se nulla glielo impedisce?
 @ A robot vacuum cleaner is rewarded for every gram of dust collected. What may it learn, if nothing prevents it?
 ( ) A fermarsi quando la casa è pulita. | Fermarsi rende zero: serve un premio per il pavimento pulito.
@@ -252,7 +252,7 @@ Un robot aspirapolvere è premiato per ogni grammo di polvere raccolto. Che cosa
 ( ) A pulire meglio gli angoli, e basta. | Con quel premio c'è di meglio.
 @ To clean the corners better, and no more. | With that reward there is something better.
 :::
-::: domanda Voti che salgono ¦ Rising scores
+::: domanda Divergenza fra punteggio e qualità ¦ Divergence between score and quality
 Il modello del premio dà voti sempre più alti a un assistente, e i lettori lo trovano peggiore di prima. Che cosa è successo?
 @ The reward model gives higher and higher scores to an assistant, and readers find it worse than before. What happened?
 ( ) I lettori hanno cambiato gusti. | Possibile, e c'è una spiegazione più semplice.

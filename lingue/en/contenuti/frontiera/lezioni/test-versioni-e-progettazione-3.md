@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema final_report_v3_LAST_really
+::: problema Parallel changes to a document
 Two people are writing the same report. On Monday they start from the same file. On Thursday one has corrected the second paragraph, the other the fifth, and each has **their own** final version. Comparing them line by line two differences appear, and for each the same question: which of the two changed it, and which stayed behind? With the two final files alone it is impossible to answer. What is missing?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three files, one line
+::: previsione Outcome of a three-way merge
 In the common version the line says `oven 220`. In Ada's it says `oven 220`, in Alan's `oven 240`. A program must merge the two. What does it write?
 ( ) `oven 220`, which appears two times out of three.
 (x) `oven 240`, because Alan changed it and Ada left it as it was.
@@ -72,7 +72,7 @@ To know which stretches correspond we look for the longest row of common lines, 
 
 **A name made of content.** The name of a version is a [fingerprint](unit:strutture-dati-2) of everything it contains: files, author, sentence, **and the names of the parents**. That of the parents depends on the grandparents, and so on. A name of forty characters sums up the whole history up to that point.
 
-::: approfondimento Two weeks in April
+::: approfondimento Birth of Git
 In April $2005$ the developers of the Linux kernel lost the permission to use for free the program with which they kept the history. Linus Torvalds wrote one in a few days, and within a couple of months that program, Git, was governing a new version of Linux. The idea of names made of fingerprints came from further back: Ralph Merkle had described it in $1979$ for signing many messages with a single signature. In $2017$ a group from Amsterdam and Google built two different documents with the same SHA-$1$ fingerprint, the one used by Git, at the cost of an enormous computation. By mistake, a coincidence remains incredibly unlikely; by malice it had become possible, and the move to a longer fingerprint is under way.
 :::
 
@@ -86,7 +86,7 @@ In April $2005$ the developers of the Linux kernel lost the permission to use fo
 
 ## Worked examples {#esempi}
 
-::: esempio Finding the ancestor
+::: esempio Search for the common ancestor
 The history is: $B$ comes from $A$; $C$ from $B$; $D$ from $C$; $E$ from $B$; $F$ from $E$. We want to merge $D$ and $F$.
 
 **The ancestors.** Of $D$: $D,C,B,A$. Of $F$: $F,E,B,A$. In common: $B$ and $A$.
@@ -148,21 +148,21 @@ Touching up the first version leaves its old name on a content that no longer ma
 
 ## Common mistakes {#errori}
 
-::: errore Enormous versions, with the sentence "various changes"
+::: errore Overly large versions
 A version is a unit that is read, [tested](unit:test-versioni-e-progettazione-2) and undone on its own. If it contains three different jobs, undoing one takes the others away. The sentence says **why**: what has changed can already be seen.
 :::
 
-::: errore Deleting a password in the next version
+::: errore Secret left in the history
 The past stays, and that is its job: the password can be read in all the earlier versions, and in every copy. It must be considered public and changed at once.
 :::
 
-::: errore Resolving a conflict by always choosing one's own version
+::: errore Conflict resolved without examination
 A conflict says that two people have thought about the same line. Often the right answer is a third line, which takes both reasons into account, and is found by talking.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Applying the rule [base]
+::: esercizio Merge rule on five lines [base]
 For five lines the ancestor, first and second version are given. Say the result: (a) $x,x,y$; (b) $x,y,x$; (c) $x,y,y$; (d) $x,y,z$; (e) $x$, removed, $x$.
 >>> soluzione
 **(a)** $y$. **(b)** $y$. **(c)** $y$: they made the same change.
@@ -170,7 +170,7 @@ For five lines the ancestor, first and second version are given. Say the result:
 **(d)** Conflict. **(e)** Removed: removing is a change too, and the second version left the line as it was.
 :::
 
-::: esercizio Ancestors in a graph [base]
+::: esercizio Common ancestors in a graph [base]
 $B$ and $C$ come from $A$; $D$ from $B$ and $C$ together; $E$ from $C$; $F$ from $D$. Find the most recent common ancestor of (a) $B$ and $E$; (b) $F$ and $E$; (c) $D$ and $B$. What does the last case mean?
 >>> soluzione
 **(a)** $A$. **(b)** Ancestors of $F$: $F,D,B,C,A$; of $E$: $E,C,A$. In common $C$ and $A$, the most recent is $C$.
@@ -178,7 +178,7 @@ $B$ and $C$ come from $A$; $D$ from $B$ and $C$ together; $E$ from $C$; $F$ from
 **(c)** $B$ itself: $D$ already contains everything in $B$. Merging means moving the name of the branch from $B$ to $D$, without creating anything.
 :::
 
-::: esercizio Aligning two texts [medio]
+::: esercizio Merge of three texts [medio]
 The ancestor is `a b c d e`; the first version `a c d x e`, the second `a b c y e`. (a) Which lines stay in all three? (b) What did each change? (c) What is the merge?
 >>> soluzione
 **(a)** `a`, `c`, `e`. Between these holds are the stretches to compare.
@@ -188,7 +188,7 @@ The ancestor is `a b c d e`; the first version `a c d x e`, the second `a b c y 
 **(c)** Between `a` and `c`: ancestor `b`, first nothing, second `b`: it is removed. Between `c` and `e`: ancestor `d`, first `d x`, second `y`: both changed it in different ways, conflict. The result is `a c`, conflict, `e`.
 :::
 
-::: esercizio How much room the past takes [medio]
+::: esercizio Space taken by the versions [medio]
 A project has $1000$ files of $10$ kilobytes, and every version changes one of them. $1000$ versions are made. How much room is needed (a) copying everything each time; (b) storing every content only once and, for every version, a list of $1000$ fingerprints of $20$ bytes? (c) How is the list reduced too, if the files sit in $32$ folders?
 >>> soluzione
 **(a)** $1000\cdot1000\cdot10$ kB $=10$ gigabytes.
@@ -198,7 +198,7 @@ A project has $1000$ files of $10$ kilobytes, and every version changes one of t
 **(c)** Every folder is a list with its own fingerprint. A version remakes only the folder touched, about $31$ fingerprints, and the list of the $32$ folders: some sixty instead of a thousand. It is the immutable tree, with wide branches.
 :::
 
-::: esercizio Two equal fingerprints by chance [avanzato]
+::: esercizio Probability of fingerprint collisions [avanzato]
 A fingerprint has $160$ bits. (a) With $n$ different contents, prove that the probability that two coincide by chance is at most $n^2/2^{161}$. (b) How much is it for a million contents? And for $10^{18}$? (c) Many programs show only the first $7$ hexadecimal characters. With how many contents does a coincidence between abbreviated names become likely?
 >>> soluzione
 **(a)** Two given contents coincide with probability $2^{-160}$. The pairs are $\binom n2\le n^2/2$, and the probability that at least one occurs is at most the sum: $\dfrac{n^2}2\cdot2^{-160}=\dfrac{n^2}{2^{161}}$. $\square$
@@ -210,21 +210,21 @@ A fingerprint has $160$ bits. (a) With $n$ different contents, prove that the pr
 
 ## Did you get it? {#domande}
 
-::: domanda Why the ancestor is needed
+::: domanda Function of the common ancestor
 Two versions differ in one line. Why look at the common ancestor too?
 ( ) Because the ancestor is always right. | On the contrary: whoever resembles it left the line as it was.
 (x) To know which of the two changed the line. | It is the information the two final files have lost.
 ( ) To average the three versions. | The merge chooses, without mixing.
 :::
 
-::: domanda A merge without conflicts
+::: domanda Meaning of a conflict-free merge
 The program merges two versions without asking questions. What is guaranteed?
 ( ) That the merged program works. | Two distant changes may contradict each other in meaning.
 (x) That no stretch was changed in two different ways. | It is a guarantee about places: the meaning must be tested.
 ( ) That the two people worked on different files. | Different stretches of the same file are enough.
 :::
 
-::: domanda Touching up the past
+::: domanda Effect of a change to the past
 Someone changes a comma in the first of a hundred versions. How many names change?
 ( ) One. | It would be so if the name depended only on its own content.
 (x) A hundred. | Every name contains that of the parent, therefore everything that comes before.

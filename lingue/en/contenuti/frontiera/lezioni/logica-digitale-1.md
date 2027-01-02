@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The light on the stairs
+::: problema Control of a light from two points
 A staircase has a switch at the bottom and one at the top. Each of the two must turn the same lamp on and off, whatever the state of the other. Connecting them one after the other the lamp is lit only if both are closed. Connecting them side by side it goes off only if both are open. How is it done?
 :::
 
@@ -29,7 +29,7 @@ The analogy with statements has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione What the lamp sees
+::: previsione Exclusive disjunction
 Call $a$ and $b$ the positions of the two staircase switches, $0$ down and $1$ up. Moving either one the lamp must change. With both down it is off. When is it on?
 ( ) When at least one is up.
 (x) When they are in different positions.
@@ -87,7 +87,7 @@ Three small networks come back everywhere.
 - The **decoder**: $n$ inputs, $2^n$ outputs, and only one lights up, the one with the number spelled by the inputs.
 - The equality **comparator**: a negated $\oplus$ for every pair of bits, and an "and" that gathers them.
 
-::: approfondimento A master's thesis
+::: approfondimento Claude Shannon and relay circuits
 In 1937 telephone exchanges were rooms full of relays, switches moved by a magnet, and were designed by intuition. Claude Shannon was twenty-one and worked at the Massachusetts Institute of Technology. In his thesis he showed that every relay circuit corresponds to a formula of the algebra that George Boole had published in the previous century to study reasoning. Simplifying the formula means saving relays, and two circuits do the same thing if their formulas are equivalent. Towards the end of the thesis is the drawing of a circuit that adds two numbers in base two. Eleven years later the same Shannon was to found information theory.
 :::
 
@@ -101,7 +101,7 @@ In 1937 telephone exchanges were rooms full of relays, switches moved by a magne
 
 ## Worked examples {#esempi}
 
-::: esempio A sensible alarm
+::: esempio Formula of an alarm
 A siren must sound if the emergency button $p$ is pressed, or if the system is armed, $i$, and the door $d$ or the window $f$ opens. Write the formula and count the two-input gates.
 
 **The formula.** $y=p\lor\big(i\land(d\lor f)\big)$.
@@ -111,7 +111,7 @@ A siren must sound if the emergency button $p$ is pressed, or if the system is a
 **A test.** $p=0$, $i=1$, $d=0$, $f=1$: it sounds. With $i=0$ it is silent, unless $p$ is pressed.
 :::
 
-::: esempio "Or" with NANDs only
+::: esempio Realisation of OR and XOR with NAND
 How many NANDs are needed for $a\lor b$? And for $a\oplus b$ applying the replacements mechanically?
 
 **The "or".** $\bar a$ and $\bar b$ need one each, and a third joins them: three.
@@ -156,21 +156,21 @@ Every function is a column of four digits, one per row of the table. The possibl
 
 ## Common mistakes {#errori}
 
-::: errore Taking "or" as exclusive
+::: errore Inclusive and exclusive disjunction
 In everyday language "coffee or tea" usually excludes both. The OR gate is on also with both inputs on. When the text wants the exclusion $\oplus$ is needed, and it pays to ask whoever writes the request.
 :::
 
-::: errore Breaking the bar
+::: errore Negation distributed over a conjunction
 $\overline{a\land b}$ and $\bar a\land\bar b$ are different: with $a=1$, $b=0$ the first is $1$ and the second $0$. When the bar is divided, the sign beneath it changes: $\overline{a\land b}=\bar a\lor\bar b$.
 :::
 
-::: errore Leaving a wire without an owner
+::: errore Unconnected input
 A disconnected input is undecided: it takes any voltage whatever, and the circuit works one day and fails the next. Two outputs connected to the same wire are the opposite trouble, because when they say different things they create a short circuit. Every wire has exactly one gate that drives it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading a network [base]
+::: esercizio Analysis of a gate network [base]
 Calculate $y=\overline{(a\lor b)}\lor(a\land b)$ for the four cases. How is it described in words?
 >>> soluzione
 **The cases.** $00$: $1\lor0=1$. $\;01$: $0\lor0=0$. $\;10$: $0$. $\;11$: $0\lor1=1$.
@@ -178,7 +178,7 @@ Calculate $y=\overline{(a\lor b)}\lor(a\land b)$ for the four cases. How is it d
 **In words.** It is on when $a$ and $b$ are equal: the negation of $a\oplus b$.
 :::
 
-::: esercizio The oven and the door [base]
+::: esercizio Operating interlock of an oven [base]
 A microwave oven heats if the timer is running, $t$, and the door is closed, $c$. The inner lamp is on when it heats or when the door is open. Write the two formulas and simplify the second.
 >>> soluzione
 **The formulas.** $r=t\land c$ and $\ell=(t\land c)\lor\bar c$.
@@ -186,7 +186,7 @@ A microwave oven heats if the timer is running, $t$, and the door is closed, $c$
 **The simplification.** If $c=0$ it is $1$, if $c=1$ it is $t$: hence $\ell=t\lor\bar c$. One gate less, same table.
 :::
 
-::: esercizio Choosing among four [medio]
+::: esercizio Four-input multiplexer [medio]
 With two-input selectors, $y=(\bar s\land a)\lor(s\land b)$, build a selector among four inputs $x_0,x_1,x_2,x_3$ controlled by two bits $s_1s_0$. How many are needed? And among $2^n$ inputs?
 >>> soluzione
 **The tournament.** Two selectors controlled by $s_0$: one between $x_0$ and $x_1$, one between $x_2$ and $x_3$. A third, controlled by $s_1$, chooses between the two outputs.
@@ -194,7 +194,7 @@ With two-input selectors, $y=(\bar s\land a)\lor(s\land b)$, build a selector am
 **How many.** Every selector eliminates one competitor: $3$ are needed, and in general $2^n-1$, arranged on $n$ levels.
 :::
 
-::: esercizio The stairs with three switches [medio]
+::: esercizio Control of a light from three points [medio]
 A house has three floors and one switch per floor; each must change the state of the lamp. Find the formula. When is the lamp on with $n$ switches?
 >>> soluzione
 **The formula.** $y=a\oplus b\oplus c$. Changing one input of an $\oplus$ always changes its output, and the change is passed on to the end.
@@ -202,7 +202,7 @@ A house has three floors and one switch per floor; each must change the state of
 **With $n$.** Starting from all down and lamp off, every switch raised makes it change: it is on when those up are **odd** in number. The same circuit checks whether a byte arrived with an error: it is the parity bit.
 :::
 
-::: esercizio NOR is enough too [avanzato]
+::: esercizio Universality of the NOR gate [avanzato]
 Prove that the NOR gate, $\overline{a\lor b}$, is enough on its own to build every network. Then prove that $\oplus$ alone, even with the constants $0$ and $1$ available, is insufficient.
 >>> soluzione
 **NOR.** $\bar a=\overline{a\lor a}$, $\;a\lor b=\overline{\overline{a\lor b}}$, $\;a\land b=\overline{\bar a\lor\bar b}$. With negation, "and", "or" every table can be written.
@@ -214,21 +214,21 @@ Prove that the NOR gate, $\overline{a\lor b}$, is enough on its own to build eve
 
 ## Did you get it? {#domande}
 
-::: domanda A safety control
+::: domanda Two-hand control
 A press moves only if the worker presses two buttons far apart, one per hand. Which gate joins them?
 (x) AND | Both the first and the second must be pressed.
 ( ) OR | With one button only the press would start, and the other hand would be in danger.
 ( ) XOR | It would start precisely when only one is pressed.
 :::
 
-::: domanda A fixed input
+::: domanda XOR with a constant input
 In an XOR gate one input is always connected to $1$. What does the gate do to the other?
 ( ) The output stays on. | It would be the behaviour of an OR.
 ( ) It leaves it as it is. | It happens with the fixed input at $0$.
 (x) It negates it. | $a\oplus1$ is $1$ when $a=0$ and $0$ when $a=1$.
 :::
 
-::: domanda A universal piece
+::: domanda Meaning of universal gate
 What does it mean that NAND is universal?
 (x) That with enough copies every truth table is obtained. | Negation, "and" and "or" are born from it.
 ( ) That a single NAND realises every function. | A single one realises one; the others need more copies.

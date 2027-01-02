@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The forger of digits
+::: problema Discrimination and generation
 A network can say that this drawing is a $7$. Now ask it the opposite: draw a $7$ that nobody has ever written. The grids of eight squares by eight with seventeen shades outnumber the atoms of a galaxy, and almost all of them look like fog. How do we find, among them all, those that look like a digit?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Halfway
+::: previsione Interpolation between two codes
 In the plane of the codes the centre of the $1$s and the centre of the $7$s are two distinct points. If we ask the decoder for the point halfway along the segment joining them, what does it draw?
 ( ) A $1$ and a $7$ superimposed, with halved tones.
 ( ) A $4$, which is halfway between $1$ and $7$.
@@ -77,7 +77,7 @@ A model that **discriminates** learns $P(y\mid x)$: given the image, the class. 
 
 Generating is much harder. To tell two species of flowers apart a boundary is enough; to draw one we must know everything a flower can be.
 
-::: approfondimento Compressing to understand
+::: approfondimento From autoencoders to variational models
 Networks that copy their own input through a bottleneck were studied already in the eighties. In $2006$ Geoffrey Hinton and Ruslan Salakhutdinov showed that, with many layers, they summarise images and documents better than principal components. The version with the bells is from $2013$, by Diederik Kingma and Max Welling: it connected networks to Bayesian statistics, and gave for the first time a simple way of training generators with backpropagation. An hourglass of this kind still sits inside many programs that create images.
 :::
 
@@ -95,7 +95,7 @@ because $\mathbb E_q[(z-\mu)^2]=\sigma^2$ and $\mathbb E_q[z^2]=\mu^2+\sigma^2$.
 
 ## Worked examples {#esempi}
 
-::: esempio How many grids
+::: esempio Size of the image space
 How many different grids of eight squares by eight can be written with seventeen shades? And with images of $256\times256$ dots in three colours and $256$ shades, how many decimal digits does the number of possibilities have?
 
 **The small ones.** $17^{64}=10^{64\cdot\log_{10}17}=10^{64\cdot1.230}\approx 10^{78.7}$.
@@ -105,7 +105,7 @@ How many different grids of eight squares by eight can be written with seventeen
 **The reading.** Drawing a face at random from these is impossible. A generator narrows the search to a few hundred well-arranged numbers.
 :::
 
-::: esempio The price of a code
+::: esempio Kullback-Leibler divergence of a code
 An example is encoded with $\mu=(1.2;-0.5)$ and $\sigma=(0.4;1)$. What is the fine, with $\beta=1$?
 
 **First coordinate.** $\tfrac12(1.44+0.16-1-\ln0.16)=\tfrac12(0.6+1.833)\approx 1.216$.
@@ -115,7 +115,7 @@ An example is encoded with $\mu=(1.2;-0.5)$ and $\sigma=(0.4;1)$. What is the fi
 **The reading.** The first coordinate carries precise information far from the centre, and pays for it. The second says little and costs little.
 :::
 
-::: esempio Recognising with a generator
+::: esempio Classification with generative models
 A generator for each class gives an image $P(x\mid\text{cat})=2\cdot10^{-6}$ and $P(x\mid\text{lynx})=5\cdot10^{-6}$. In the park cats are twenty times more than lynxes. What do we conclude?
 
 **Bayes.** The weights are $2\cdot20=40$ and $5\cdot1=5$: cat with probability $\tfrac{40}{45}\approx 89\%$.
@@ -167,21 +167,21 @@ Three numbers per example, only one in the code. The network finds the direction
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the hourglass generates on its own
+::: errore Code space without structure
 A plain hourglass can open up again the codes it has seen. In between there may be areas never tried, where the drawing makes no sense. To generate we need a rule about which codes to draw, and a training that fills the holes.
 :::
 
-::: errore Naming the axes
+::: errore Meaning attributed to the axes
 In the plane of the digits it is tempting to say “the first number is the slant”. Retraining with other starting weights the plane may rotate, be reflected, be deformed. What counts is who is near whom.
 :::
 
-::: errore Confusing blurred and wrong
+::: errore Mean of the possibilities and squared error
 Whoever minimises the squared error draws the **mean** of the possibilities compatible with the code, and a mean of many digits is blurred. The defect comes from the measure of the error, more than from the network.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the hourglass [base]
+::: esercizio Parameters of an autoencoder [base]
 The laboratory's network has layers $64$, $40$, $2$, $40$, $64$. How many weights does it have, thresholds included? How many does somebody use who only wants to invent?
 >>> soluzione
 **The encoder.** $40\cdot65+2\cdot41=2682$. **The decoder.** $40\cdot3+64\cdot41=2744$.
@@ -189,7 +189,7 @@ The laboratory's network has layers $64$, $40$, $2$, $40$, $64$. How many weight
 **In all** $5426$. To invent, the decoder is enough.
 :::
 
-::: esercizio Zero fine [base]
+::: esercizio Code with zero penalty [base]
 Which code pays zero fine? How much do we pay for $\mu=0$ and $\sigma=0.1$? And for $\mu=3$, $\sigma=1$?
 >>> soluzione
 **Zero** for $\mu=0$, $\sigma=1$: a code equal for everyone, which tells nothing.
@@ -197,7 +197,7 @@ Which code pays zero fine? How much do we pay for $\mu=0$ and $\sigma=0.1$? And 
 **Narrow.** $\tfrac12(0.01-1+4.605)\approx 1.81$. **Far.** $\tfrac12\cdot9=4.5$.
 :::
 
-::: esercizio Adjusting the fine [medio]
+::: esercizio Weight of the penalty [medio]
 What happens to the drawings and to the plane if $\beta$ is almost zero? And if it is enormous? How would you choose $\beta$?
 >>> soluzione
 **Almost zero.** The bells shrink to points and move apart: faithful drawings, holes in the plane, bad inventions.
@@ -207,7 +207,7 @@ What happens to the drawings and to the plane if $\beta$ is almost zero? And if 
 **The choice.** We look at both things on data kept aside: how well we rebuild, and how believable are the drawings born from drawn codes.
 :::
 
-::: esercizio Finding the intruders [medio]
+::: esercizio Anomaly detection with an autoencoder [medio]
 An hourglass is trained on sounds of a healthy engine. How would you use it to notice a fault, without ever having recorded one? What risk do you run if the bottleneck is too wide?
 >>> soluzione
 **The use.** We pass the new sound through and measure the reconstruction error. A healthy engine is rebuilt well; a fault contains shapes never seen, and the error grows. The threshold is chosen on healthy sounds kept aside.
@@ -215,7 +215,7 @@ An hourglass is trained on sounds of a healthy engine. How would you use it to n
 **The risk.** With a wide bottleneck the network learns to copy anything, faults included, and the error stays low.
 :::
 
-::: esercizio Mean of two possibilities [avanzato]
+::: esercizio Optimal reconstruction with two possibilities [avanzato]
 Given a code $z$, half of the compatible images have a certain square at $1$ and half at $0$. What value does a network that minimises the squared error draw? And one that minimises the absolute error? And one that must give a **probability** for every value? What does it teach about blurred images?
 >>> soluzione
 **Squared.** $\tfrac12(v-1)^2+\tfrac12v^2$ is smallest at $v=\tfrac12$: grey, which no true image has.
@@ -229,21 +229,21 @@ Given a code $z$, half of the compatible images have a certain square at $1$ and
 
 ## Did you get it? {#domande}
 
-::: domanda The narrowest code
+::: domanda Function of the bottleneck
 What forces the hourglass to learn something useful, instead of copying the input?
 (x) The bottleneck. | With few numbers available only what serves to tell the examples apart survives.
 ( ) The labels of the examples. | Here there are no labels: the answer is the input.
 ( ) The number of layers. | A deep network without a bottleneck can still copy.
 :::
 
-::: domanda A far point
+::: domanda Code far from the data
 You ask the decoder for the code $(9,-9)$, while all the examples lie between $-3$ and $3$. What do you get?
 ( ) The digit nearest to that point. | The decoder ignores the examples: it simply calculates.
 (x) Some drawing or other, on which nobody has ever checked the network. | The network always gives an output; far from the examples there is no guarantee at all.
 ( ) An error: the point is off the map. | The function $g$ is defined everywhere.
 :::
 
-::: domanda Discriminating and generating
+::: domanda Discriminative model and generation
 A model perfectly tells photographs of cats and dogs apart. Can we get a cat generator out of it?
 ( ) Yes, by inverting the network. | A great many images, almost all fog, receive “cat” with high confidence.
 ( ) Yes, by choosing the image with the highest probability. | We often get strange textures, which convince only the network.

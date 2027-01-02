@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A sensor that is almost always silent
+::: problema Coding of an unbalanced source
 A sensor transmits one digit every second: $0$ if all is well, $1$ if there is an anomaly, which happens one time in ten. The battery drains with every bit transmitted. Can the same story be told, without losing a single value, with half the bits?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Without separators
+::: previsione Recognition of a prefix code
 Four symbols, four possible codes. Which one can be read without ambiguity and without separators, as soon as the last digit of each word arrives?
 ( ) $0,\ 1,\ 00,\ 11$
 ( ) $0,\ 01,\ 011,\ 0111$
@@ -87,7 +87,7 @@ The best code is built with **Huffman's algorithm**.
 | $4$ symbols | $16$ | $0.493$ |
 | limit | infinite | $0.469$ |
 
-::: approfondimento Almost everything happens in few cases
+::: approfondimento Typical set
 A thousand readings of the sensor have $2^{1000}$ possible sequences. Those really seen contain about a hundred anomalies, and each has probability close to $2^{-469}$: the law of large numbers, applied to the mean surprise, guarantees that $\tfrac1n\log_2\tfrac1{P(x_1,\dots,x_n)}$ approaches $H$. The “typical” sequences are therefore about $2^{469}$, a tiny part of the total, and together they collect almost all the probability. Numbering them requires about $469$ digits. This is the deep reason for the theorem: compressing means numbering only what happens. The observation holds for every source and prepares the ground for the theory of noisy channels.
 :::
 
@@ -101,7 +101,7 @@ A thousand readings of the sensor have $2^{1000}$ possible sequences. Those real
 
 ## Worked examples {#esempi}
 
-::: esempio Huffman by hand
+::: esempio Construction of a Huffman code
 Five symbols A, B, C, D, E with probabilities $0.4$, $0.2$, $0.2$, $0.1$, $0.1$.
 
 **First join.** D and E form a node of $0.2$. There remain $0.4$, $0.2$, $0.2$, $0.2$.
@@ -113,7 +113,7 @@ Five symbols A, B, C, D, E with probabilities $0.4$, $0.2$, $0.2$, $0.1$, $0.1$.
 **The ties.** With other choices between equal nodes the tree changes shape, for example A with a single digit, and the mean stays $2.2$.
 :::
 
-::: esempio The sensor in pairs
+::: esempio Block coding of two readings
 Code the readings two at a time.
 
 **The probabilities.** $00$: $0.81$; $01$ and $10$: $0.09$ each; $11$: $0.01$.
@@ -123,7 +123,7 @@ Code the readings two at a time.
 **The cost.** $0.81+0.18+0.27+0.03=1.29$ bits per pair, $0.645$ per reading. The battery lasts one and a half times as long.
 :::
 
-::: esempio Compressing everything is impossible
+::: esempio Impossibility of universal compression
 A program promises to shorten any file, without losses. Why is it lying?
 
 **The count.** The files of $n$ bits are $2^n$. The shorter ones are $1+2+\dots+2^{n-1}=2^n-1$: one is missing.
@@ -171,21 +171,21 @@ The function uses a small trick: every join adds one digit to all the words belo
 
 ## Common mistakes {#errori}
 
-::: errore Giving short words without checking the space
+::: errore Neglected Kraft inequality
 Lengths $1$, $2$, $2$, $3$ look convenient, and $\tfrac12+\tfrac14+\tfrac14+\tfrac18>1$: such a prefix code is impossible. It is best to check Kraft before looking for the words.
 :::
 
-::: errore Forgetting that the reader must know the code
+::: errore Cost of transmitting the code
 The receiver needs the tree, or a way to rebuild it. For a message of twenty characters the description of the tree can cost more than the saving.
 :::
 
-::: errore Comparing with the wrong entropy
+::: errore Wrong reference entropy
 The entropy of the single letters of English is a little over $4$ bits. The best programs go below $2$ bits per letter, because they exploit words and context. The limit concerns the entropy of the whole source, links included.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading a message [base]
+::: esercizio Decoding of a message [base]
 With A $=0$, B $=10$, C $=110$, D $=111$, read $0101100111$. How many digits would a fixed-length code need?
 >>> soluzione
 **The reading.** $0\,|\,10\,|\,110\,|\,0\,|\,111$: A, B, C, A, D.
@@ -193,7 +193,7 @@ With A $=0$, B $=10$, C $=110$, D $=111$, read $0101100111$. How many digits wou
 **The comparison.** Ten digits in both cases. The saving appears when the As are frequent; here they are two out of five.
 :::
 
-::: esercizio Possible lengths [base]
+::: esercizio Lengths compatible with a prefix code [base]
 For which of these lists of lengths is there a prefix code? $(1,2,3,3)$; $(2,2,2,3,3)$; $(1,2,2,3)$; $(2,2,3,3)$. Which one wastes space?
 >>> soluzione
 **Kraft's sums.** $1$; $1$; $1.125$; $0.75$.
@@ -201,7 +201,7 @@ For which of these lists of lengths is there a prefix code? $(1,2,3,3)$; $(2,2,2
 **The reading.** The third is impossible. The fourth exists and leaves a quarter of the tree free: some words can be shortened, for example down to $(2,2,2,2)$.
 :::
 
-::: esercizio Another tree [medio]
+::: esercizio Huffman code for four symbols [medio]
 Build Huffman's code for $0.3$, $0.3$, $0.2$, $0.1$, $0.1$ and compare the mean length with the entropy, $2.171$ bits.
 >>> soluzione
 **The joins.** $0.1+0.1=0.2$; $0.2+0.2=0.4$; $0.3+0.3=0.6$; $0.4+0.6=1$.
@@ -211,7 +211,7 @@ Build Huffman's code for $0.3$, $0.3$, $0.2$, $0.1$, $0.1$ and compare the mean 
 **The lengths.** $2$, $2$, $2$, $3$, $3$.
 :::
 
-::: esercizio The wrong code [medio]
+::: esercizio Cost of a mismatched code [medio]
 The code $0$, $10$, $110$, $111$ is perfect for probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. It is used for four equally likely symbols. What does it cost? Link the waste to the divergence.
 >>> soluzione
 **The cost.** $\tfrac{1+2+3+3}4=2.25$ bits, against the $2$ necessary.
@@ -219,7 +219,7 @@ The code $0$, $10$, $110$, $111$ is perfect for probabilities $\tfrac12$, $\tfra
 **The divergence.** With $p$ uniform and $q$ the distribution of the code, $H(p,q)=2.25$ and $D(p\,\|\,q)=0.25$: every bit of divergence is one more bit written per symbol.
 :::
 
-::: esercizio How long the blocks must be [avanzato]
+::: esercizio Block length for a given cost [avanzato]
 For the sensor, which $n$ guarantees a cost within $0.01$ bits of the entropy? How many words would Huffman's table have? How do we avoid writing it?
 >>> soluzione
 **The guarantee.** $\tfrac1n\le 0.01$: $n=100$.
@@ -233,21 +233,21 @@ For the sensor, which $n$ guarantees a cost within $0.01$ bits of the entropy? H
 
 ## Did you get it? {#domande}
 
-::: domanda Below the limit
+::: domanda Lower limit of compression
 A source has entropy $2.1$ bits per symbol. Someone claims to compress it without losses to $1.8$ bits per symbol, on average, over extremely long messages. What do you answer?
 (x) It is impossible, or the entropy was calculated ignoring the links between symbols. | The limit holds for the true entropy of the source, which may be lower than that of the symbols taken one by one.
 ( ) It is possible with a Huffman code in blocks. | Blocks approach the limit from above, without passing it.
 ( ) It is possible with longer messages. | The guarantee holds for every length.
 :::
 
-::: domanda The shortest word
+::: domanda Space taken by a short codeword
 In a prefix code with ten symbols the word $1$ is used. What follows?
 ( ) The code is impossible. | It is possible, provided the other words find room.
 (x) All the other words begin with $0$. | The word $1$ takes up half of the tree.
 ( ) The code is the best possible. | It pays only if that symbol has a high probability, about one half.
 :::
 
-::: domanda Compressing twice
+::: domanda Repeated compression
 Why is it of little use to compress an already compressed archive again?
 ( ) Because the program recognises the format and stops. | The reason concerns the content, whatever the program.
 ( ) Because the information has been removed. | Lossless compression keeps all the information.
@@ -265,6 +265,6 @@ Why is it of little use to compress an already compressed archive again?
 
 **Before this lesson**: [Entropy, divergence, information](unit:entropia-e-informazione-2).
 
-**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4).
+**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4); [Reconciliation and privacy amplification](unit:distribuzione-di-chiavi-bb84-3), where entropy counts the digits to erase.
 
 **Further reading**: T. M. Cover and J. A. Thomas, *Elements of Information Theory*, chapters 3 and 5; D. J. C. MacKay, *Information Theory, Inference, and Learning Algorithms*, chapters 4 to 6.

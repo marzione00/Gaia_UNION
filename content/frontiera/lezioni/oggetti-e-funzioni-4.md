@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Lo stesso programma, due destini
+::: problema Estensione per tipi e per operazioni
 Due squadre partono dallo stesso programma di disegno, tre figure e tre operazioni. La prima scrive una classe per figura; la seconda un file per operazione. Dopo un anno la prima aggiunge figure in un pomeriggio, e per aggiungere «esporta in PDF» ha dovuto riaprire diciotto classi. Alla seconda succede l'esatto contrario. Nessuna delle due ha programmato male. Che cosa hanno scelto, il primo giorno, senza saperlo?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un'operazione in più
+::: previsione Costo di un'operazione aggiuntiva
 Un programma ha $4$ tipi e $3$ operazioni, con una classe per tipo. Si aggiunge un'operazione. Quanti file già esistenti vanno riaperti?
 ( ) Nessuno, si scrive un file nuovo.
 ( ) Uno.
@@ -71,7 +71,7 @@ La domanda utile è una previsione: **che cosa arriverà più spesso?** In un gi
 
 **Gli effetti ai bordi.** Un programma deve pur leggere, scrivere, chiedere l'ora. Conviene che lo faccia in uno strato sottile all'esterno, e che il cuore sia di funzioni pure: ricevono dati, restituiscono decisioni. Il cuore si prova con una riga, senza schermo e senza rete.
 
-::: approfondimento Un problema con un nome
+::: approfondimento Problema dell'espressione
 John Reynolds descrisse i due tagli nel $1975$, e William Cook li confrontò di nuovo nel $1990$. Il nome usato oggi, «problema dell'espressione», viene da un messaggio che Philip Wadler spedì nel $1998$ a una lista di discussione: trovare un linguaggio in cui si aggiungano sia tipi sia operazioni, senza riaprire i file esistenti e senza rinunciare al controllo dei tipi. Le soluzioni esistono. I multimetodi scelgono la casella guardando la riga e la colonna insieme; le classi di tipi di Haskell e i tratti di Rust permettono di scrivere una casella in un file a parte. Costano un po' di complicazione, e il conto della tabella resta utile per decidere quando pagarla. Le ricette con un nome furono raccolte in un libro del $1994$ da quattro autori, Gamma, Helm, Johnson e Vlissides.
 :::
 
@@ -87,7 +87,7 @@ Il minimo si ha quando tutte le operazioni arrivano prima dei tipi, il massimo q
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un anno di novità
+::: esempio Confronto fra due organizzazioni del codice
 Si parte da $T=3$ tipi e $O=4$ operazioni. In un anno arrivano, nell'ordine: un tipo, un tipo, un'operazione, un tipo.
 
 **Una classe per tipo.** I due tipi: niente da riaprire. L'operazione trova $5$ classi: $5$ file riaperti. L'ultimo tipo: niente. Totale $5$.
@@ -138,21 +138,21 @@ La versione di oggi ha mille e un nodo, e quasi tutti sono gli stessi oggetti di
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare lo stile migliore in assoluto
+::: errore Ricerca di uno stile sempre migliore
 I due tagli sono simmetrici: ciò che uno rende facile, l'altro lo rende faticoso. La domanda giusta riguarda il progetto, e si può sbagliare la previsione: in quel caso conviene trasporre la tabella presto, quando è ancora piccola.
 :::
 
-::: errore Mettere una ricetta dove basta una funzione
+::: errore Schema di progettazione superfluo
 Una strategia scritta con un'interfaccia, tre classi e una fabbrica per passare un criterio di ordinamento è una riga: `sorted(nomi, key=len)`. Molte ricette nacquero in linguaggi in cui era scomodo consegnare una funzione.
 :::
 
-::: errore Prepararsi a tutto
+::: errore Generalità prematura
 Un programma pronto a crescere in ogni direzione paga la complicazione subito, e spesso la novità che arriva è un'altra. Ci si prepara a ciò che è già arrivato due volte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare file [base]
+::: esercizio File modificati da un'estensione [base]
 Un programma ha $6$ tipi e $2$ operazioni. Quanti file si riaprono aggiungendo tre operazioni, (a) con una classe per tipo, (b) con una funzione per operazione? E quante caselle si scrivono?
 >>> soluzione
 **(a)** Ogni operazione riapre $6$ classi: $18$. **(b)** Nessuno: tre file nuovi.
@@ -160,7 +160,7 @@ Un programma ha $6$ tipi e $2$ operazioni. Quanti file si riaprono aggiungendo t
 **Le caselle.** $3\cdot6=18$ in tutti e due i casi.
 :::
 
-::: esercizio Scegliere il taglio [base]
+::: esercizio Scelta dell'organizzazione del codice [base]
 Tipi o operazioni? Di' che cosa crescerà e come taglieresti: (a) un lettore musicale che apre sempre più formati di file, e ne fa sempre le stesse tre cose; (b) un programma che analizza partite di scacchi, con sei pezzi fissi e statistiche sempre nuove; (c) una calcolatrice con quattro operazioni aritmetiche, che si vuole anche derivare, semplificare, disegnare.
 >>> soluzione
 **(a)** Crescono i formati, che sono i tipi: una classe per formato.
@@ -170,7 +170,7 @@ Tipi o operazioni? Di' che cosa crescerà e come taglieresti: (a) un lettore mus
 **(c)** I tipi di nodo dell'espressione sono pochi e stabili, le cose da farne aumentano: una funzione per ciascuna. È l'esempio da cui il problema prende il nome.
 :::
 
-::: esercizio Portare gli effetti al bordo [medio]
+::: esercizio Separazione fra calcolo ed effetti [medio]
 Una funzione legge l'ora dall'orologio, decide fra «Buongiorno» (prima delle $13$), «Buon pomeriggio» (prima delle $18$) e «Buonasera», aggiunge il nome dell'utente letto da un file e stampa. Dividila in un cuore puro e un bordo. Quante prove bastano per il cuore, e quali valori conviene scegliere?
 >>> soluzione
 **Il cuore.** `saluto(ora, nome)` restituisce il testo: niente orologio, niente file, niente schermo.
@@ -180,7 +180,7 @@ Una funzione legge l'ora dall'orologio, decide fra «Buongiorno» (prima delle $
 **Le prove.** I confini: $12$, $13$, $17$, $18$. Quattro prove distinguono anche chi avesse scritto `<=` al posto di `<`. Con la funzione di partenza, per provare le $18$ bisognava aspettare le $18$.
 :::
 
-::: esercizio L'ordine migliore [medio]
+::: esercizio Ordine ottimale delle modifiche [medio]
 Si parte da $3$ tipi e $2$ operazioni, e devono arrivare $2$ tipi e $2$ operazioni. Con una classe per tipo, quanti file si riaprono nel caso migliore e nel peggiore? E con una funzione per operazione? C'è un ordine che sia il migliore per tutti e due gli stili?
 >>> soluzione
 **Classi.** Migliore: prima le operazioni, $2\cdot3=6$. Peggiore: dopo i tipi, $2\cdot5=10$.
@@ -190,7 +190,7 @@ Si parte da $3$ tipi e $2$ operazioni, e devono arrivare $2$ tipi e $2$ operazio
 **No.** Le classi vogliono prima le operazioni, le funzioni prima i tipi: ogni stile preferisce sbrigare presto ciò che gli costa, quando la tabella è piccola.
 :::
 
-::: esercizio Mille versioni [avanzato]
+::: esercizio Strutture persistenti e condivisione [avanzato]
 Un albero bilanciato immutabile contiene $n=2^{20}-1$ chiavi, quindi ha $20$ livelli. Si fanno $1000$ modifiche, una alla volta, e si vogliono tenere tutte le versioni. (a) Quanti nodi si creano al più? (b) Quanti ne servirebbero copiando tutto ogni volta? (c) Con una lista concatenata immutabile di $n$ elementi, quanto costa cambiare il primo elemento, e quanto l'ultimo?
 >>> soluzione
 **(a)** Una modifica rifà al più un nodo per livello, $20$. In tutto $1000\cdot20=20\,000$, circa il due per cento dell'albero.
@@ -202,21 +202,21 @@ Un albero bilanciato immutabile contiene $n=2^{20}-1$ chiavi, quindi ha $20$ liv
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa cambia fra i due tagli
+::: domanda Numero di moduli nei due stili
 Un programma con $5$ tipi e $4$ operazioni viene riscritto passando da classi a funzioni. Che cosa resta uguale?
 ( ) La fatica per aggiungere un tipo. | È proprio ciò che si scambia.
 (x) Il numero dei pezzi di codice da scrivere. | Sono le venti caselle della tabella.
 ( ) Il numero dei file. | Erano $5$, diventano $4$.
 :::
 
-::: domanda Un cuore puro
+::: domanda Nucleo puro e bordo con effetti
 Perché conviene spingere letture e scritture verso il bordo di un programma?
 ( ) Perché leggere un file è lento. | Il tempo resta lo stesso, ovunque si legga.
 (x) Perché le decisioni si possano provare dando valori e guardando il risultato. | Senza orologio, senza file, senza rete.
 ( ) Perché le funzioni pure sono vietate altrove. | Si possono usare ovunque.
 :::
 
-::: domanda Un nodo in comune
+::: domanda Sicurezza della condivisione di nodi
 Due versioni di un albero immutabile hanno quasi tutti i nodi in comune. Perché la cosa è senza pericolo?
 (x) Perché nessuno può cambiare un nodo già costruito. | Il rischio dei nomi doppi nasce soltanto dalle modifiche.
 ( ) Perché la seconda versione è una copia completa. | Se lo fosse, i nodi in comune sarebbero zero.

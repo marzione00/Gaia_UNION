@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema In quale ordine si installa
+::: problema Ordine di installazione di componenti
 Un programma ha bisogno di sei componenti. La grafica richiede la libreria matematica e il sistema a finestre; il sistema a finestre richiede il nucleo; anche la matematica richiede il nucleo; l'applicazione richiede la grafica e la rete; la rete richiede il nucleo. In quale ordine installarli?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante file possibili
+::: previsione Numero di ordinamenti compatibili
 I sei componenti del problema si possono installare in molti ordini corretti. Quanti?
 ( ) $1$
 ( ) $2$
@@ -85,7 +85,7 @@ Un elemento è **minimale** se nessun altro lo precede. Di minimali ce ne posson
 Ogni ordine parziale su un insieme finito si può estendere a un ordine totale: si sceglie un elemento minimale, lo si mette in fila, lo si toglie, e si ripete.
 :::
 
-::: approfondimento L'insieme che non può esistere
+::: approfondimento Paradosso di Russell
 Per Cantor un insieme era una raccolta qualsiasi di oggetti descritti da una proprietà. Nel 1901 Bertrand Russell provò la proprietà «non appartenere a se stesso». Sia $R=\{x : x\notin x\}$. $R$ appartiene a $R$? Se sì, deve soddisfare la proprietà, e quindi $R\notin R$. Se no, la soddisfa, e quindi $R\in R$. In breve $R\in R\leftrightarrow R\notin R$, una contraddizione. È il ragionamento della diagonale rivolto contro l'insieme di tutti gli insiemi. Il rimedio, costruito da Zermelo e da altri nei primi decenni del Novecento, è limitare le regole di formazione: una proprietà può **ritagliare** un insieme da uno già dato, $\{x\in A : P(x)\}$, e da sola è insufficiente a crearne uno. Con questa cautela il ragionamento di Russell cambia natura: dimostra che $\{x\in A : x\notin x\}$ sta fuori da $A$, quindi che nessun insieme contiene tutto. Una contraddizione è diventata un teorema.
 :::
 
@@ -97,7 +97,7 @@ Per Cantor un insieme era una raccolta qualsiasi di oggetti descritti da una pro
 
 ## Esempi svolti {#esempi}
 
-::: esempio Interrogare due tabelle
+::: esempio Interrogazione di due tabelle
 Studenti $=\{(1,\text{Ada}),(2,\text{Bo}),(3,\text{Cy})\}$, Esami $=\{(1,\text{F},28),(1,\text{M},30),(2,\text{M},24)\}$. Chi ha dato matematica e mai fisica?
 
 **Due selezioni.** Codici con M: $\{1,2\}$. Codici con F: $\{1\}$.
@@ -107,7 +107,7 @@ Studenti $=\{(1,\text{Ada}),(2,\text{Bo}),(3,\text{Cy})\}$, Esami $=\{(1,\text{F
 **La scorciatoia sbagliata.** Selezionare le righe con corso diverso da F terrebbe $(1,\text{M},30)$, quindi anche Ada. «Mai» riguarda tutte le righe di uno studente, e una riga alla volta è impossibile vederlo.
 :::
 
-::: esempio Quanto è lunga una giunzione
+::: esempio Dimensione di una giunzione
 Una tabella di $1000$ clienti e una di $50\,000$ ordini, ciascuno con il codice del suo cliente.
 
 **Prodotto e giunzione.** $1000\times50\,000$ coppie, cinquanta milioni. Quelle che coincidono nel codice sono $50\,000$: ogni ordine trova un solo cliente, perché da ordine a cliente c'è una **funzione**.
@@ -117,7 +117,7 @@ Una tabella di $1000$ clienti e una di $50\,000$ ordini, ciascuno con il codice 
 **Se la chiave manca.** Due clienti con lo stesso codice raddoppierebbero le righe dei loro ordini, e i totali sarebbero sbagliati in silenzio.
 :::
 
-::: esempio Le mattine corrette
+::: esempio Ordinamenti totali di un ordine parziale
 Calze prima di scarpe, camicia prima di giacca: in quanti ordini ci si può vestire?
 
 **Tutti gli ordini.** $4!=24$.
@@ -161,21 +161,21 @@ Nel secondo caso la matematica chiede la grafica, che chiede la matematica. Il p
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare il massimo dove ci sono soltanto massimali
+::: errore Massimo confuso con massimale
 «Il miglior telefono» è un massimo che di solito manca. Se si confrontano prezzo e batteria, un telefono è superato quando un altro è migliore in entrambi; quelli mai superati sono molti, e la scelta fra loro richiede un criterio in più.
 :::
 
-::: errore Trattare inconfrontabili come uguali
+::: errore Elementi inconfrontabili trattati come uguali
 $4$ e $6$ sono inconfrontabili per divisibilità, e così $4$ e $3$; ma $3$ divide $6$. L'inconfrontabilità manca di transitività, quindi raggruppare gli elementi inconfrontabili in classi è impossibile.
 :::
 
-::: errore Dimenticare che una tabella SQL può avere doppioni
+::: errore Righe duplicate in una tabella
 Nella teoria una relazione è un insieme. I sistemi reali conservano le righe ripetute finché non si scrive `DISTINCT`, e contare righe o contare persone dà numeri diversi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riconoscere gli ordini [base]
+::: esercizio Riconoscimento di ordini parziali e totali [base]
 Quali sono ordini parziali, e quali totali? Fra parole, l'ordine alfabetico; fra persone, «è antenato di, o è la stessa persona»; fra persone, «è alto almeno quanto»; fra insiemi, $\subseteq$.
 >>> soluzione
 **Alfabetico.** Totale: due parole diverse si confrontano sempre.
@@ -187,7 +187,7 @@ Quali sono ordini parziali, e quali totali? Fra parole, l'ordine alfabetico; fra
 **Inclusione.** Parziale, appena l'insieme di partenza ha due elementi.
 :::
 
-::: esercizio Tre domande a una tabella [base]
+::: esercizio Espressioni di algebra relazionale [base]
 Dalle due tabelle dell'esempio ricava con selezioni, proiezioni e giunzioni: i nomi di chi ha un voto da $28$ in su; i corsi sostenuti da Ada; gli studenti senza esami.
 >>> soluzione
 **La prima.** Righe con voto $\ge28$: entrambe di codice $1$. Giunzione e proiezione sul nome: Ada, una volta sola.
@@ -197,7 +197,7 @@ Dalle due tabelle dell'esempio ricava con selezioni, proiezioni e giunzioni: i n
 **La terza.** Tutti i codici meno quelli presenti negli esami: $\{1,2,3\}\setminus\{1,2\}=\{3\}$, Cy.
 :::
 
-::: esercizio Il diagramma dei divisori [medio]
+::: esercizio Diagramma di Hasse dei divisori di $30$ [medio]
 Disegna l'ordine di divisibilità sui divisori di $30$ e confrontalo con l'inclusione fra i sottoinsiemi di $\{2,3,5\}$.
 >>> soluzione
 **I divisori.** $1$; $2,3,5$; $6,10,15$; $30$. Otto in quattro piani, e ogni tratto moltiplica per un primo.
@@ -207,7 +207,7 @@ Disegna l'ordine di divisibilità sui divisori di $30$ e confrontalo con l'inclu
 **L'ordine si conserva.** $a\mid b$ se e solo se i fattori di $a$ sono fra quelli di $b$. I due diagrammi sono lo stesso cubo. Con $12=2^2\cdot 3$ il trucco fallisce, perché il $2$ compare due volte.
 :::
 
-::: esercizio Contare le file [medio]
+::: esercizio Ordinamenti topologici dei divisori di $12$ [medio]
 In quanti modi si possono mettere in fila i divisori di $12$ in modo che ciascuno venga dopo tutti i suoi divisori?
 >>> soluzione
 **Gli estremi.** $1$ per primo, $12$ per ultimo. Restano $2,3,4,6$ con $2$ prima di $4$ e di $6$, $3$ prima di $6$.
@@ -217,7 +217,7 @@ In quanti modi si possono mettere in fila i divisori di $12$ in modo che ciascun
 **Il totale.** $5$ file.
 :::
 
-::: esercizio Il barbiere e il catalogo [avanzato]
+::: esercizio Paradosso del barbiere [avanzato]
 Un barbiere rade tutti e soli gli abitanti del villaggio che rinunciano a radersi da soli. Mostra che un tale barbiere, abitante del villaggio, è impossibile. Un bibliotecario vuole poi compilare il catalogo di tutti i cataloghi che non citano se stessi. Ci riesce?
 >>> soluzione
 **In formula.** Con $S(x,y)$ «$x$ rade $y$»: $\exists b\,\forall x\,\big(S(b,x)\leftrightarrow\lnot S(x,x)\big)$.
@@ -229,21 +229,21 @@ Un barbiere rade tutti e soli gli abitanti del villaggio che rinunciano a raders
 
 ## Hai capito? {#domande}
 
-::: domanda Un ordine e un ciclo
+::: domanda Vincoli ciclici
 Un piano di lavoro contiene: $A$ prima di $B$, $B$ prima di $C$, $C$ prima di $A$. Che cosa si può fare?
 ( ) Partire da $A$, che è scritto per primo. | $A$ aspetta $C$.
 (x) Togliere almeno una richiesta. | Nel ciclo manca un elemento minimale da cui cominciare.
 ( ) Cercare con pazienza un ordine corretto. | L'antisimmetria è violata: ordini corretti sono assenti.
 :::
 
-::: domanda Che cosa restituisce la giunzione
+::: domanda Risultato di una giunzione naturale
 Tabella $R$ con le righe $(1,a)$, $(2,b)$ e tabella $S$ con $(1,x)$, $(1,y)$, $(3,z)$. La giunzione sulla prima colonna ha:
 (x) $2$ righe. | $(1,a,x)$ e $(1,a,y)$; $2$ e $3$ sono senza compagno.
 ( ) $6$ righe. | È il prodotto cartesiano, prima di confrontare i codici.
 ( ) $3$ righe. | La riga $(3,z)$ resta fuori: in $R$ manca il $3$.
 :::
 
-::: domanda La lezione di Russell
+::: domanda Restrizioni alla formazione degli insiemi
 Che cosa insegna il paradosso di Russell sulla parola «insieme»?
 ( ) Che gli insiemi infiniti sono contraddittori. | L'infinito è estraneo al ragionamento.
 ( ) Che la logica ha un errore. | Il ragionamento è valido: cade l'ipotesi da cui parte.

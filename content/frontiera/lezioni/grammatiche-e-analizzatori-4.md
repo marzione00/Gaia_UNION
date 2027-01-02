@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La vecchia legge la regola
+::: problema Frase a doppia lettura
 Leggi la frase del titolo. Chi fa che cosa? Una donna anziana sta leggendo una regola. Oppure: una legge antica disciplina qualcosa, già nominato prima. Le parole sono le stesse, e nessuna grammatica dell'italiano può scegliere al posto nostro. Un programma che traduce o risponde a domande deve trovare **tutte** le letture, e in fretta, anche quando la grammatica è ambigua e l'analizzatore della [lezione scorsa](unit:grammatiche-e-analizzatori-3) si arrende. Esiste un metodo che funziona per qualunque grammatica? E ci sono strutture che nessuna grammatica di questo tipo descrive?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre quantità uguali
+::: previsione Linguaggio $a^nb^nc^n$
 Per $a^nb^n$ basta la regola $S\to aSb\mid\varepsilon$. Per $a^nb^nc^n$, tante $a$ quante $b$ quante $c$, che cosa ti aspetti?
 ( ) Una regola simile, un po' più lunga.
 ( ) Due regole, una per le $a$ e le $b$ e una per le $b$ e le $c$.
@@ -84,7 +84,7 @@ I tratti sono circa $\tfrac{n^2}2$ e ognuno si taglia in al più $n-1$ modi: tem
 | dipendenti dal contesto | $\alpha\to\beta$, $\lvert\beta\rvert\ge\lvert\alpha\rvert$ | nastro lungo quanto la parola | $a^nb^nc^n$ |
 | senza limiti | $\alpha\to\beta$ | [macchina di Turing](unit:macchine-di-turing-1) | qualunque calcolo |
 
-::: approfondimento Quando due programmi leggono lo stesso testo
+::: approfondimento Interpretazioni divergenti di una richiesta
 Una richiesta a un sito passa spesso da due programmi: un guardiano che la controlla e un servitore che la esegue. Se i due hanno grammatiche anche di poco diverse, uno stesso testo può voler dire «innocuo» per il primo e «cancella tutto» per il secondo. Molti attacchi degli ultimi vent'anni nascono da questo scarto: messaggi che un programma taglia in un punto e il vicino in un altro, dati scritti in modo che vengano letti come comandi. La difesa è la stessa di queste lezioni: una grammatica **sola**, scritta e senza ambiguità, e un analizzatore che rifiuta tutto ciò che ne esce, prima che qualcuno lo interpreti.
 :::
 
@@ -100,7 +100,7 @@ Se $L$ è libero dal contesto esiste un numero $p$ tale che ogni $w\in L$ lunga 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una macchina per a alla n b alla n
+::: esempio Automa a pila per $a^nb^n$
 **Gli stati.** $q$, mentre si leggono le $a$; $r$, mentre si leggono le $b$; $f$, finale. In fondo alla pila un segno $\$$.
 
 **Le mosse.** In $q$ con $a$: posa $A$. In $q$ con $b$ e $A$ in cima: toglila, vai in $r$. In $r$ con $b$ e $A$ in cima: toglila. In $q$ o in $r$ con $\$$ in cima, senza leggere: vai in $f$.
@@ -155,21 +155,21 @@ La frase ha due letture, trovate con lo stesso lavoro che serve per una sola. Un
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare il lemma per dimostrare che una grammatica esiste
+::: errore Lemma usato come condizione sufficiente
 Il lemma dice che cosa succede **se** il linguaggio è libero dal contesto. Alcuni linguaggi lo rispettano e sono ugualmente fuori: per dimostrare che un linguaggio è dentro si scrive una grammatica.
 :::
 
-::: errore Scegliere noi la divisione
+::: errore Suddivisione scelta da chi dimostra
 Per arrivare alla contraddizione bisogna escludere **ogni** divisione $uvxyz$ permessa. Trattarne una comoda lascia aperte le altre.
 :::
 
-::: errore Credere che due pile siano una comodità
+::: errore Potenza di due pile sottovalutata
 Con una pila in più la macchina riconosce $a^nb^nc^n$, e molto altro: due pile, usate come le due metà di un nastro, fanno tutto ciò che fa una macchina di Turing.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire la pila [base]
+::: esercizio Evoluzione della pila [base]
 Con la macchina dell'esempio scrivi la pila dopo ogni simbolo di $aabb$, con la cima a sinistra.
 >>> soluzione
 **In salita.** $\$$, poi $A\$$, poi $AA\$$.
@@ -177,7 +177,7 @@ Con la macchina dell'esempio scrivi la pila dopo ogni simbolo di $aabb$, con la 
 **In discesa.** Dopo la prima $b$: $A\$$, stato $r$. Dopo la seconda: $\$$. Senza leggere si va in $f$: accettata.
 :::
 
-::: esercizio Riempire un triangolo [base]
+::: esercizio Algoritmo CYK [base]
 Con $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, riempi il triangolo di $aabb$.
 >>> soluzione
 **Tratti lunghi uno.** $A$, $A$, $B$, $B$.
@@ -187,7 +187,7 @@ Con $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, riempi il triangolo di $aab
 **Lunghi tre e quattro.** $aab$: servirebbe $A$ con $T$ su $ab$, che manca: niente. $abb$: $S$ su $ab$ e $B$: $T$. In cima $a$ e $abb$: $A$ e $T$ danno $S$. Accettata.
 :::
 
-::: esercizio In forma di Chomsky [medio]
+::: esercizio Forma normale di Chomsky [medio]
 Riscrivi $S\to aSa\mid bSb\mid c$ usando soltanto regole $A\to BC$ e $A\to a$.
 >>> soluzione
 **I terminali da soli.** $A\to a$, $B\to b$, e $S\to c$ va già bene.
@@ -197,7 +197,7 @@ Riscrivi $S\to aSa\mid bSb\mid c$ usando soltanto regole $A\to BC$ e $A\to a$.
 **Il controllo.** $aca$: $S\Rightarrow AX\Rightarrow aX\Rightarrow aSA\Rightarrow acA\Rightarrow aca$.
 :::
 
-::: esercizio Quante operazioni nel triangolo [medio]
+::: esercizio Costo dell'algoritmo CYK [medio]
 Quante coppie (tratto, taglio) guarda l'algoritmo su una parola di $n$ simboli? Calcolale per $n=5$ e confrontale con i passi del programma.
 >>> soluzione
 **La somma.** I tratti lunghi $l$ sono $n-l+1$, con $l-1$ tagli: $\sum_{l=2}^{n}(n-l+1)(l-1)$.
@@ -207,7 +207,7 @@ Quante coppie (tratto, taglio) guarda l'algoritmo su una parola di $n$ simboli? 
 **Per $n=5$.** $\binom63=20$, e con sei regole $120$ passi: il numero stampato dal programma.
 :::
 
-::: esercizio Una parola copiata [avanzato]
+::: esercizio Linguaggio delle parole ripetute [avanzato]
 Dimostra che $L=\{ww: w\in\{a,b\}^*\}$ è fuori dai linguaggi liberi dal contesto. Suggerimento: guarda $a^pb^pa^pb^p$.
 >>> soluzione
 **La parola.** Se $L$ fosse libero dal contesto, $a^pb^pa^pb^p=uvxyz$ con $\lvert vxy\rvert\le p$. Prendiamo $k=0$: resta $uxz$, più corta di almeno $1$ e al più $p$ lettere.
@@ -221,21 +221,21 @@ Dimostra che $L=\{ww: w\in\{a,b\}^*\}$ è fuori dai linguaggi liberi dal contest
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa aggiunge la pila
+::: domanda Capacità aggiunta dalla pila
 Un automa finito con una pila può riconoscere $a^nb^n$. Che cosa gli permette la pila?
 ( ) Usare infiniti stati. | Gli stati restano in numero finito: cresce soltanto la pila.
 ( ) Tornare a leggere la parola dall'inizio. | La parola si legge una volta sola.
 (x) Ricordare un numero grande a piacere e consumarlo una volta. | Una $A$ per ogni $a$, tolta da ogni $b$.
 :::
 
-::: domanda Il prezzo della generalità
+::: domanda Generalità e velocità dell'analisi
 L'algoritmo del triangolo funziona con ogni grammatica. Perché un compilatore usa di solito un analizzatore LL(1) o simili?
 ( ) Perché il triangolo sbaglia con le grammatiche ambigue. | Le tratta benissimo, e conta gli alberi.
 ( ) Perché il triangolo usa la forma di Chomsky, impossibile per i linguaggi di programmazione. | Ogni grammatica si può riscrivere così.
 (x) Perché $n^3$ è troppo per file di centomila simboli, e con LL(1) basta un tempo proporzionale a $n$. | $10^{15}$ passi contro $10^5$.
 :::
 
-::: domanda Leggere il lemma
+::: domanda Interpretazione del lemma di iterazione
 Nel lemma di iterazione i due pezzi $v$ e $y$ si ripetono insieme. Da dove viene la coppia?
 (x) Da una variabile che, lungo un ramo dell'albero, ricompare sotto sé stessa. | $A\Rightarrow^*vAy$ si può ripetere quante volte si vuole.
 ( ) Da due stati uguali dell'automa. | È l'argomento per i linguaggi regolari, dove si ripete un pezzo solo.

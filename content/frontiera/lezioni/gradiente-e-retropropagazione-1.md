@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La luce delle scale
+::: problema Funzione XOR e separabilità lineare
 Una lampada ha due interruttori, uno in basso e uno in alto. È accesa quando gli interruttori sono in posizioni diverse, spenta quando sono uguali. Disegna i quattro casi come i quattro angoli di un quadrato. Riesci a dividere con una retta gli angoli accesi da quelli spenti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante rette per un cerchio
+::: previsione Neuroni nascosti per una frontiera chiusa
 Un gruppo di punti sta al centro, l'altro lo circonda come un anello. Quanti neuroni nascosti servono, come minimo, per chiudere il gruppo di mezzo in una figura limitata?
 ( ) Uno.
 ( ) Due.
@@ -93,7 +93,7 @@ Sia $f$ una funzione continua su un insieme chiuso e limitato. Se l'attivazione 
 
 Il teorema dice che la rete **esiste**. Tace su quanti neuroni servono, che possono essere moltissimi, e su come trovare i pesi. Con più strati la stessa funzione può costare molto meno: ogni strato piega ciò che il precedente ha già piegato.
 
-::: approfondimento Un entusiasmo, una delusione, un ritorno
+::: approfondimento Storia del percettrone
 Nel $1943$ Warren McCulloch e Walter Pitts descrissero un neurone come un piccolo calcolo logico. Nel $1958$ Frank Rosenblatt presentò il *perceptron*, un solo strato che imparava dagli errori, e i giornali parlarono di macchine pensanti. Nel $1969$ Marvin Minsky e Seymour Papert mostrarono con precisione che cosa uno strato solo non può calcolare, e la lampada con due interruttori divenne l'esempio più citato. Che più strati bastassero era noto. Mancava un modo pratico di trovarne i pesi: è l'argomento della prossima lezione.
 :::
 
@@ -124,7 +124,7 @@ Bastano $2k$ rampe disposte in $k$ strati. Un solo strato, per lo stesso disegno
 
 ## Esempi svolti {#esempi}
 
-::: esempio La lampada con due rampe
+::: esempio Rete a rampe per la funzione XOR
 Trova una rete con due neuroni nascosti che dia $1$ quando gli interruttori sono diversi e $0$ quando sono uguali.
 
 **Le due rampe.** $h_1=\max(0,x_1+x_2)$ conta quanti sono alzati. $h_2=\max(0,x_1+x_2-1)$ si accende soltanto se lo sono entrambi.
@@ -134,7 +134,7 @@ Trova una rete con due neuroni nascosti che dia $1$ quando gli interruttori sono
 **La lettura.** Le due rampe hanno la stessa direzione e soglie diverse: fra le due rette resta una striscia, e la striscia contiene gli angoli accesi.
 :::
 
-::: esempio Una collinetta con tre rampe
+::: esempio Funzione a tenda con tre rampe
 Costruisci con le rampe una funzione che sia zero fuori dall'intervallo da $0$ a $2$ e valga $1$ in $x=1$.
 
 **Le pendenze.** Serve pendenza $1$ fra $0$ e $1$, poi $-1$ fra $1$ e $2$, poi $0$. Le variazioni sono $+1$, $-2$, $+1$.
@@ -144,7 +144,7 @@ Costruisci con le rampe una funzione che sia zero fuori dall'intervallo da $0$ a
 **La lettura.** Affiancando molte collinette di altezze diverse si segue qualunque curva continua: è l'idea dietro il teorema di approssimazione, in una dimensione.
 :::
 
-::: esempio I pesi di una rete per le cifre
+::: esempio Numero di parametri di una rete per le cifre
 Una rete legge $64$ quadretti, ha $32$ neuroni nascosti e dieci uscite. Quanti pesi ha? Quanti ne avrebbe con $1000$ neuroni nascosti?
 
 **Il conto.** $32\cdot65+10\cdot33=2080+330=2410$.
@@ -195,21 +195,21 @@ La seconda riga di numeri conta i tratti della tenda applicata da una a sei volt
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che più strati bastino a rendere curvo un confine
+::: errore Strati lineari senza attivazione
 Cento strati senza attivazione equivalgono a uno. È la curva fra uno strato e l'altro a dare qualcosa di nuovo, e basta una piega sola come quella della rampa.
 :::
 
-::: errore Leggere il teorema come una promessa
+::: errore Teorema di esistenza inteso come garanzia
 Che una rete adatta esista è vero anche per una tabella con un miliardo di righe. Il teorema tace su quanti dati servono, su quanto tempo occorre e su come la rete si comporta lontano dagli esempi.
 :::
 
-::: errore Dimenticare la soglia
+::: errore Termine costante omesso
 Senza $b$ ogni retta passa per l'origine, e un neurone a rampa con tutti gli ingressi nulli risponde sempre zero. La soglia costa un peso per neurone e libera la retta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un neurone a mano [base]
+::: esercizio Uscita di un neurone [base]
 Un neurone ha pesi $2$ e $-1$, soglia $-1$ e attivazione a rampa. Quanto vale l'uscita in $(1,0)$, in $(1,3)$ e in $(2,1)$? Qual è l'equazione della sua retta?
 >>> soluzione
 **Le somme.** $2-0-1=1$; $2-3-1=-2$; $4-1-1=2$.
@@ -217,7 +217,7 @@ Un neurone ha pesi $2$ e $-1$, soglia $-1$ e attivazione a rampa. Quanto vale l'
 **Le uscite.** $1$, $0$ e $2$. **La retta** è $2x_1-x_2=1$: da un lato il neurone tace.
 :::
 
-::: esercizio Contare i pesi [base]
+::: esercizio Conteggio dei parametri [base]
 Una rete ha strati di $10$, $20$, $20$ e $3$ neuroni. Quanti pesi ha, soglie comprese? Quale strato ne ha di più?
 >>> soluzione
 **Strato per strato.** $20\cdot11=220$; $20\cdot21=420$; $3\cdot21=63$.
@@ -225,7 +225,7 @@ Una rete ha strati di $10$, $20$, $20$ e $3$ neuroni. Quanti pesi ha, soglie com
 **In tutto** $703$, e più della metà sta fra i due strati nascosti.
 :::
 
-::: esercizio Uguali e diversi [medio]
+::: esercizio Funzione di uguaglianza con due rampe [medio]
 Con due rampe e una somma costruisci la funzione che vale $1$ quando i due interruttori sono **uguali** e $0$ quando sono diversi. Puoi usare una soglia anche nell'uscita. Poi spiega perché con un neurone solo resta impossibile.
 >>> soluzione
 **La funzione.** $y=1-h_1+2h_2$, con le rampe della lampada: $1$, $0$, $0$, $1-2+2=1$.
@@ -233,7 +233,7 @@ Con due rampe e una somma costruisci la funzione che vale $1$ quando i due inter
 **Un neurone solo** divide il piano con una retta. Se separasse gli uguali dai diversi, cambiando segno ai suoi pesi separerebbe i diversi dagli uguali, e abbiamo dimostrato che è impossibile.
 :::
 
-::: esercizio Il valore assoluto [medio]
+::: esercizio Valore assoluto e massimo come somme di rampe [medio]
 Scrivi $|x|$ e $\max(x,y)$ come somme pesate di rampe. Che cosa insegna sulle reti che cercano il più grande fra molti numeri?
 >>> soluzione
 **Il valore assoluto.** $|x|=\max(0,x)+\max(0,-x)$.
@@ -243,7 +243,7 @@ Scrivi $|x|$ e $\max(x,y)$ come somme pesate di rampe. Che cosa insegna sulle re
 **Molti numeri.** Con un torneo a coppie il massimo di $2^k$ numeri si trova in $k$ strati: la profondità cresce come il logaritmo.
 :::
 
-::: esercizio Neuroni scambiabili [avanzato]
+::: esercizio Simmetrie dei pesi [avanzato]
 Uno strato nascosto ha $n$ neuroni con attivazione $\tanh$. Mostra che esistono almeno $n!\cdot2^n$ scelte diverse dei pesi che calcolano la stessa funzione. Con le rampe, quali altre trasformazioni la lasciano uguale? Che cosa ne segue per chi confronta i pesi di due reti addestrate?
 >>> soluzione
 **Gli scambi.** Cambiare l'ordine dei neuroni, spostando insieme i pesi in entrata e in uscita, lascia la somma uguale: $n!$ modi.
@@ -257,21 +257,21 @@ Uno strato nascosto ha $n$ neuroni con attivazione $\tanh$. Mostra che esistono 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa rende curvo il confine
+::: domanda Causa di una frontiera rettilinea
 Una rete con tre strati nascosti separa due classi con una retta, qualunque sia l'addestramento. Qual è la spiegazione più probabile?
 (x) Manca l'attivazione fra gli strati. | Senza una curva in mezzo gli strati si fondono in una matrice sola.
 ( ) Ha troppo pochi strati per una curva. | Uno strato nascosto con una buona attivazione basta già.
 ( ) I dati sono pochi. | Con pochi dati il confine può essere sbagliato, e di solito è comunque curvo.
 :::
 
-::: domanda Un solo strato, quanti neuroni
+::: domanda Portata del teorema di approssimazione
 Il teorema di approssimazione garantisce che uno strato nascosto basta. Perché allora si usano reti con molti strati?
 ( ) Perché con molti strati il teorema dà anche i pesi. | Il teorema parla di esistenza in ogni caso; i pesi si cercano con l'addestramento.
 ( ) Perché il teorema vale soltanto per funzioni di una variabile. | Vale con qualunque numero di ingressi.
 (x) Perché in uno strato solo i neuroni necessari possono essere troppi. | La tenda ripetuta $k$ volte ne chiede almeno $2^k-1$ in uno strato e $2k$ in $k$ strati.
 :::
 
-::: domanda Una rampa che tace
+::: domanda Neurone inattivo
 Un neurone a rampa ha pesi negativi e soglia negativa, e tutti i suoi ingressi sono positivi. Che cosa trasmette?
 ( ) Dipende da quanto sono grandi gli ingressi. | Ingressi più grandi rendono la somma ancora più negativa.
 ( ) Un numero negativo. | La rampa non scende mai sotto lo zero.

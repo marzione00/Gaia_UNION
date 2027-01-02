@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due mezzelune incastrate ¦ Two interlocking crescents
+::: problema Gruppi di forma non convessa ¦ Clusters of non-convex shape
 Guardi due mezzelune di punti, una abbracciata all'altra. Per l'occhio i gruppi sono due, evidenti. Le medie li tagliano con una retta e mandano dalla parte sbagliata $26$ punti su $110$. Che cosa vede l'occhio che le medie ignorano?
 @ You look at two crescents of points, one embraced by the other. For the eye the groups are two, and obvious. The means cut them with a line and send $26$ points out of $110$ to the wrong side. What does the eye see that the means ignore?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ “How far apart are two islands” has several answers: between the nearest shores, between the farthest, on average.
 
 # esperimento
-::: previsione Due punti nel mezzo ¦ Two points in the middle
+::: previsione Effetto di due punti isolati ¦ Effect of two isolated points
 Tre gruppi compatti di sei punti, più due punti isolati che stanno fra due di loro, come pietre in un guado. Si fondono i gruppi misurando la distanza fra i punti **più vicini**. Che cosa succede?
 @ Three compact groups of six points, plus two isolated points standing between two of them, like stones in a ford. We merge the groups measuring the distance between the **nearest** points. What happens?
 ( ) I tre gruppi restano separati fino alla fine.
@@ -92,7 +92,7 @@ Chiedere $m$ vicini serve a rompere i ponti: due pietre in un guado hanno pochi 
 @ | isolated points | forced into a group | assigned, late | left out |
 | lavoro | $nk$ a giro | $n^2$ distanze | $n^2$, meno con un indice |
 @ | work | $nk$ per round | $n^2$ distances | $n^2$, less with an index |
-::: approfondimento L'albero della vita, e un premio dopo diciotto anni ¦ The tree of life, and a prize after eighteen years
+::: approfondimento Tassonomia numerica e DBSCAN ¦ Numerical taxonomy and DBSCAN
 Alla fine degli anni cinquanta Robert Sokal, prima con Charles Michener e poi con Peter Sneath, propose di classificare gli esseri viventi contando le somiglianze e fondendo i più simili: il legame medio nacque lì, per la biologia. Gli alberi evolutivi di oggi usano metodi più raffinati, perché specie che cambiano a velocità diverse ingannano le distanze. Il metodo della densità, DBSCAN, è del $1996$, opera di Martin Ester, Hans-Peter Kriegel, Jörg Sander e Xiaowei Xu. Nel $2014$ ricevette un premio per avere retto alla prova del tempo: con dati geografici, dove i gruppi hanno le forme dei fiumi e delle strade, resta fra i primi da provare.
 @ At the end of the fifties Robert Sokal, first with Charles Michener and then with Peter Sneath, proposed classifying living beings by counting the similarities and merging the most similar: average linkage was born there, for biology. Today's evolutionary trees use more refined methods, because species that change at different speeds fool the distances. The density method, DBSCAN, is of $1996$, the work of Martin Ester, Hans-Peter Kriegel, Jörg Sander and Xiaowei Xu. In $2014$ it received a prize for having stood the test of time: with geographical data, where groups have the shapes of rivers and roads, it is still among the first to try.
 :::
@@ -106,7 +106,7 @@ Se stanno insieme, ogni fusione ha aggiunto un ponte fra due punti a distanza $\
 @ **The heights grow.** With the three linkages the distance between a group $C$ and the union $A\cup B$ is at least $\min\big(d(A,C),d(B,C)\big)$: it is the minimum, the maximum or a mean of the two values. Both were $\ge d(A,B)$, otherwise we would have merged earlier. So every merger happens higher than the previous one, or at the same height, and the tree is drawn without crossings. $\square$
 
 # esempi
-::: esempio Cinque numeri, tre alberi ¦ Five numbers, three trees
+::: esempio Confronto fra tre criteri di legame ¦ Comparison of three linkage criteria
 Fondi $0,1,3,7,8$ con i tre legami. A quali altezze avvengono le fusioni?
 @ Merge $0,1,3,7,8$ with the three linkages. At which heights do the mergers happen?
 **I primi due passi** sono uguali: $\{0,1\}$ e $\{7,8\}$, ad altezza $1$.
@@ -118,7 +118,7 @@ Fondi $0,1,3,7,8$ con i tre legami. A quali altezze avvengono le fusioni?
 **La lettura.** I gruppi sono gli stessi, le altezze cambiano. Il salto più grande è sempre l'ultimo: due gruppi.
 @ **The reading.** The groups are the same, the heights differ. The largest jump is always the last: two groups.
 :::
-::: esempio Le mezzelune, con tre metodi ¦ The crescents, with three methods
+::: esempio Confronto di tre metodi sulle mezzelune ¦ Comparison of three methods on the crescents
 Sulle mezzelune del laboratorio il legame singolo separa le due forme senza un errore, il medio e il completo le mescolano. La densità con $m=4$ dà due gruppi interi per un raggio fra $0{,}8$ e $1{,}0$. Che cosa succede fuori da quell'intervallo?
 @ On the laboratory's crescents single linkage separates the two shapes without an error, average and complete mix them. Density with $m=4$ gives two whole groups for a radius between $0.8$ and $1.0$. What happens outside that interval?
 **Raggio $0{,}3$.** Undici gruppetti e $44$ punti lasciati fuori.
@@ -128,7 +128,7 @@ Sulle mezzelune del laboratorio il legame singolo separa le due forme senza un e
 **La lettura.** L'intervallo buono è stretto. Si trova disegnando, per ogni punto, la distanza dal quarto vicino in ordine crescente, e cercando il gomito.
 @ **The reading.** The good interval is narrow. It is found by drawing, for every point, the distance from the fourth neighbour in increasing order, and looking for the elbow.
 :::
-::: esempio Interni, bordo, rumore ¦ Internal, edge, noise
+::: esempio Classificazione dei punti in DBSCAN ¦ Classification of the points in DBSCAN
 Punti $0;\,0{,}5;\,1;\,1{,}8;\,5$ con $\varepsilon=1$ e $m=3$. Classificali.
 @ Points $0,\,0.5,\,1,\,1.8,\,5$ with $\varepsilon=1$ and $m=3$. Classify them.
 **I vicinati.** $0$: $\{0;0{,}5;1\}$. $0{,}5$: $\{0;0{,}5;1\}$. $1$: $\{0;0{,}5;1;1{,}8\}$. $1{,}8$: $\{1;1{,}8\}$. $5$: solo se stesso.
@@ -181,21 +181,21 @@ Al crescere del raggio i frammenti si uniscono, le due mezzelune emergono, e all
 @ As the radius grows the fragments join, the two crescents emerge, and in the end they merge into one.
 
 # errori
-::: errore Leggere le distanze in orizzontale ¦ Reading the distances horizontally
+::: errore Distanze lette in orizzontale ¦ Distances read horizontally
 In un dendrogramma due foglie vicine sulla carta possono essere lontane nei dati: ogni nodo si può girare senza cambiare nulla. Conta l'altezza a cui i loro rami si incontrano.
 @ In a dendrogram two leaves close on paper may be far apart in the data: every node can be turned without changing anything. What counts is the height at which their branches meet.
 :::
-::: errore Un raggio solo per densità diverse ¦ One radius for different densities
+::: errore Raggio unico per densità diverse ¦ Single radius for different densities
 Un gruppo fitto e uno rado chiedono raggi diversi. Con quello piccolo il rado diventa rumore, con quello grande il fitto inghiotte i vicini.
 @ A dense group and a sparse one ask for different radii. With the small one the sparse group becomes noise, with the large one the dense group swallows its neighbours.
 :::
-::: errore Buttare via il rumore ¦ Throwing the noise away
+::: errore Eliminazione dei punti di rumore ¦ Removal of the noise points
 I punti lasciati fuori sono spesso i più interessanti: una transazione strana, uno strumento guasto, una specie nuova. Vanno guardati, prima di toglierli.
 @ The points left out are often the most interesting: a strange transaction, a broken instrument, a new species. They should be looked at, before removing them.
 :::
 
 # esercizi
-::: esercizio Un albero a mano ¦ A tree by hand [base]
+::: esercizio Costruzione di un dendrogramma ¦ Construction of a dendrogram [base]
 Fondi $1,2,6,9$ con il legame singolo e con il completo. Scrivi le altezze. Con quale taglio si hanno due gruppi, nei due casi?
 @ Merge $1,2,6,9$ with single and complete linkage. Write the heights. With which cut do we have two groups, in the two cases?
 >>> soluzione
@@ -205,7 +205,7 @@ Fondi $1,2,6,9$ con il legame singolo e con il completo. Scrivi le altezze. Con 
 **Completo.** $1$; $3$; $8$. Taglio fra $3$ e $8$.
 @ **Complete.** $1$; $3$; $8$. Cut between $3$ and $8$.
 :::
-::: esercizio Tre specie di punti ¦ Three kinds of points [base]
+::: esercizio Tipi di punto al variare di $m$ ¦ Types of point as $m$ varies [base]
 Punti $0,1,2,3,7,8$ con $\varepsilon=1$. Classificali per $m=3$ e per $m=2$.
 @ Points $0,1,2,3,7,8$ with $\varepsilon=1$. Classify them for $m=3$ and for $m=2$.
 >>> soluzione
@@ -215,7 +215,7 @@ Punti $0,1,2,3,7,8$ con $\varepsilon=1$. Classificali per $m=3$ e per $m=2$.
 **Con $m=2$.** Tutti interni: gruppi $\{0,1,2,3\}$ e $\{7,8\}$.
 @ **With $m=2$.** All internal: groups $\{0,1,2,3\}$ and $\{7,8\}$.
 :::
-::: esercizio La catena ¦ The chain [medio]
+::: esercizio Effetto catena ¦ Chaining effect [medio]
 Cento punti su una retta, a distanza $1$ l'uno dall'altro. Quanto distano, con legame singolo e con legame completo, i due estremi dell'albero? Che cosa vede ciascuno, se la catena unisce due nuvole compatte?
 @ A hundred points on a line, at distance $1$ from each other. At what height, with single and with complete linkage, is the whole chain joined? What does each see, if the chain joins two compact clouds?
 >>> soluzione
@@ -225,7 +225,7 @@ Cento punti su una retta, a distanza $1$ l'uno dall'altro. Quanto distano, con l
 **Le nuvole.** Il singolo vede una cosa sola, nuvole e catena insieme. Il completo spezza la catena in pezzi e tiene distinte le nuvole.
 @ **The clouds.** Single linkage sees a single thing, clouds and chain together. Complete linkage breaks the chain into pieces and keeps the clouds distinct.
 :::
-::: esercizio Aggiornare le distanze ¦ Updating the distances [medio]
+::: esercizio Formula di aggiornamento di Lance e Williams ¦ Lance-Williams update formula [medio]
 Dopo avere fuso $A$ e $B$, mostra che la distanza media fra $A\cup B$ e $C$ è $\tfrac{|A|\,\bar d(A,C)+|B|\,\bar d(B,C)}{|A|+|B|}$. Perché questa formula fa risparmiare molto lavoro?
 @ After merging $A$ and $B$, show that the average distance between $A\cup B$ and $C$ is $\tfrac{|A|\,\bar d(A,C)+|B|\,\bar d(B,C)}{|A|+|B|}$. Why does this formula save a lot of work?
 >>> soluzione
@@ -235,7 +235,7 @@ Dopo avere fuso $A$ e $B$, mostra che la distanza media fra $A\cup B$ e $C$ è $
 **Il risparmio.** Le distanze fra i punti si calcolano una volta. Poi ogni fusione aggiorna una riga della tabella.
 @ **The saving.** The distances between the points are calculated once. Then every merger updates one row of the table.
 :::
-::: esercizio L'ordine dei punti ¦ The order of the points [avanzato]
+::: esercizio Indipendenza dall'ordine dei dati ¦ Independence of the order of the data [avanzato]
 Nel metodo della densità mostra che i gruppi di punti interni dipendono soltanto da $\varepsilon$ e $m$, mentre un punto di bordo può cambiare gruppo secondo l'ordine in cui si leggono i dati. Costruisci un esempio su una retta.
 @ In the density method show that the groups of internal points depend only on $\varepsilon$ and $m$, while an edge point may change group according to the order in which the data are read. Build an example on a line.
 >>> soluzione
@@ -250,7 +250,7 @@ Nel metodo della densità mostra che i gruppi di punti interni dipendono soltant
 :::
 
 # domande
-::: domanda Senza dire quanti ¦ Without saying how many
+::: domanda Riconoscimento dell'assenza di gruppi ¦ Recognition of the absence of clusters
 Quale metodo può rispondere «qui non ci sono gruppi, soltanto punti sparsi»?
 @ Which method can answer “there are no groups here, only scattered points”?
 ( ) Le $k$ medie. | Restituiscono sempre $k$ gruppi, anche in una nuvola uniforme.
@@ -260,7 +260,7 @@ Quale metodo può rispondere «qui non ci sono gruppi, soltanto punti sparsi»?
 (x) La densità. | Se nessun punto ha abbastanza vicini, tutti sono rumore.
 @ Density. | If no point has enough neighbours, all are noise.
 :::
-::: domanda Un salto lungo ¦ A long jump
+::: domanda Livello di taglio di un dendrogramma ¦ Cutting level of a dendrogram
 In un dendrogramma le fusioni avvengono a $0{,}4$; $0{,}5$; $0{,}6$; $0{,}7$; $3{,}1$. Quanti gruppi suggerisce?
 @ In a dendrogram the mergers happen at $0.4$, $0.5$, $0.6$, $0.7$, $3.1$. How many groups does it suggest?
 ( ) Cinque, quante le fusioni. | Le fusioni sono sempre una in meno dei punti.
@@ -270,7 +270,7 @@ In un dendrogramma le fusioni avvengono a $0{,}4$; $0{,}5$; $0{,}6$; $0{,}7$; $3
 (x) Due: fra $0{,}7$ e $3{,}1$ non accade nulla. | Tagliando in quel vuoto manca una sola fusione.
 @ Two: between $0.7$ and $3.1$ nothing happens. | Cutting in that gap a single merger is missing.
 :::
-::: domanda Le case lungo il fiume ¦ The houses along the river
+::: domanda Scelta del metodo per dati geografici ¦ Choice of the method for geographical data
 Vuoi trovare i paesi a partire dalla posizione delle case. I paesi seguono valli e coste, e ci sono cascine isolate. Da dove cominci?
 @ You want to find the villages from the position of the houses. The villages follow valleys and coasts, and there are isolated farmhouses. Where do you begin?
 ( ) Dal legame singolo, senza altro. | Bastano poche cascine in fila per unire due paesi.

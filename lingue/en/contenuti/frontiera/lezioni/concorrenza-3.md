@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The memory that rises
+::: problema Accumulation of work in a queue
 A program receives photographs and prepares their thumbnails. One thread reads them from the network, another shrinks them, and between the two there is a list in which the first puts and the second takes. At night thousands of photos arrive, faster than they can be processed. The list grows, the memory rises, and at four the operating system closes the program. And yet the list is protected, without races and without deadlocks. What is missing?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Lengthening the queue
+::: previsione Queue capacity and total time
 The producer takes $1$ second per item, the consumer $2$. There are eight items. With one place in the queue we finish at second $17$. And with eight places?
 ( ) At second $9$, about half.
 ( ) At second $13$.
@@ -68,7 +68,7 @@ $$\parte{w}{\max(\text{waits})}\;\;\le\;\;\text{duration}\;\;\le\;\;\parte{w}{\m
 
 In languages with `async` and `await`, a function declares the points at which it can be suspended. Between one `await` and the next nobody can step in: the possible interleavings are few and can be seen in the text.
 
-::: approfondimento Processes that talk
+::: approfondimento Communicating sequential processes
 In $1978$ Tony Hoare proposed a mathematics in which programs have nothing in common but the exchange of messages, and a meeting between sender and receiver is the only way of agreeing. The language Go took its **channels** from it. A few years earlier, in $1973$, Carl Hewitt and his colleagues had described **actors**, each with its own mailbox. At Ericsson, in the nineteen-eighties, Joe Armstrong and his group built on a similar idea the language Erlang for telephone exchanges: millions of light processes that share nothing, and when one fails another restarts it. Exchanges that stay in service for years come from programs written knowing that every part, sooner or later, breaks down.
 :::
 
@@ -80,7 +80,7 @@ In $1978$ Tony Hoare proposed a mathematics in which programs have nothing in co
 
 ## Worked examples {#esempi}
 
-::: esempio Four items, one place
+::: esempio Producer and consumer with a single slot
 The production times are $1,1,1,6$, the consumption times $3,3,1,1$. The queue has one place.
 
 | item | ready | in | out | done |
@@ -138,21 +138,21 @@ Three pages requested at the same instant, with waits of $20$, $50$ and $30$, ar
 
 ## Common mistakes {#errori}
 
-::: errore A queue without a limit
+::: errore Unbounded queue
 It works perfectly in every trial and collapses on the night when work arrives faster. The limit must be chosen, and it must be decided what to do when it is reached: make them wait, refuse with a message, throw away the oldest.
 :::
 
-::: errore A long computation in the event loop
+::: errore Long computation in the event loop
 The thread is one. If a function computes for three seconds, for three seconds no button responds and no message leaves. Long computations are entrusted to other processors, and the result comes back to the loop.
 :::
 
-::: errore Sending and continuing to modify
+::: errore Modification of data already sent
 `queue.put(v)` followed by `v.append(x)` hands over a list and then changes it under the eyes of the reader. Send a copy, or an immutable value.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three downloads [base]
+::: esercizio Overlapping network waits [base]
 Three files require waiting for the network for $2$, $5$ and $3$ seconds. How long does it take (a) downloading them one after the other; (b) asking for them together? (c) And if after each a second of computation is needed, on a single thread?
 >>> soluzione
 **(a)** $2+5+3=10$ seconds. **(b)** The longest: $5$.
@@ -160,7 +160,7 @@ Three files require waiting for the network for $2$, $5$ and $3$ seconds. How lo
 **(c)** The first is ready at $2$ and is computed until $3$; at that moment the other arrives, from $3$ to $4$; the last arrives at $5$ and ends at $6$. One after the other they would be $13$.
 :::
 
-::: esercizio Who stops [base]
+::: esercizio Blocking of the producer and the consumer [base]
 A queue has $3$ places. For each situation say who waits: (a) the queue is empty and the consumer has finished; (b) it is full and the producer has an item ready; (c) it contains $2$ items, and both have just finished their job.
 >>> soluzione
 **(a)** The consumer waits. **(b)** The producer waits: it is backpressure.
@@ -168,7 +168,7 @@ A queue has $3$ places. For each situation say who waits: (a) the queue is empty
 **(c)** Nobody. There is a free place and there is something to take.
 :::
 
-::: esercizio Filling in the table [medio]
+::: esercizio Timetable of a queue [medio]
 Production $1,1,4$, consumption $2,2,2$, one place. Fill in `ready`, `in`, `out`, `done` for the three items. Would adding places make it finish earlier? And removing the queue, handing over directly?
 >>> soluzione
 **The first.** $1,1,1,3$. **The second.** Ready at $2$, in at $2$ because the first left at $1$, out at $3$, done at $5$.
@@ -188,7 +188,7 @@ In a stable system the average number of requests present is $L=\lambda W$: arri
 **(c)** The arrivals exceed the departures: the number grows without stopping, and a long-term average does not exist.
 :::
 
-::: esercizio A deadlock made of messages [avanzato]
+::: esercizio Deadlock with message passing [avanzato]
 A sends to B through a queue of one place, and B sends to A through another of one place. Each first puts two messages, then takes two. (a) What happens? (b) How many places are needed at least for it always to work? (c) Several threads are in a row, and each sends only to those after it. Whoever wants to take accepts from any queue that has something, and waits only for messages that someone will send. Prove that deadlock is impossible.
 >>> soluzione
 **(a)** Each puts the first message, then finds the queue full and waits for the other to take. The other is doing the same. Deadlock, without a single lock in sight.
@@ -200,21 +200,21 @@ A sends to B through a queue of one place, and B sends to A through another of o
 
 ## Did you get it? {#domande}
 
-::: domanda What the queue is for
+::: domanda Function of a bounded queue
 The producer is on average twice as fast as the consumer. Does doubling the places in the queue solve it?
 ( ) Yes, provided there is a lock. | The lock protects the queue, and the pace stays the same.
 (x) No, it postpones the moment when it fills up. | Faster consumption is needed, or slower production.
 ( ) Yes, because there is more room. | The room fills up, and we are back where we were.
 :::
 
-::: domanda Why one thread is enough
+::: domanda Concurrent waiting with a single thread
 A server with a single thread keeps ten thousand connections open. How is it possible?
 ( ) Every connection has its own hidden thread. | They would be ten thousand threads, and the hypothesis says one.
 (x) Almost all of them are waiting, and waiting does not occupy the thread. | The thread works for those that are ready.
 ( ) The processor executes ten thousand instructions at a time. | It executes a handful.
 :::
 
-::: domanda After handing over
+::: domanda Ownership of data after delivery
 A thread puts a list in the queue. What may it do with it afterwards?
 (x) Nothing: it belongs to whoever will take it. | It is the rule that keeps races away.
 ( ) Modify it, provided it takes a lock. | If a lock were needed, one might as well have shared the data from the start.

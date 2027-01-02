@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Meno un libro ¦ Minus one book
+::: problema Stato incoerente di un oggetto ¦ Inconsistent state of an object
 Una mattina il programma di una biblioteca annuncia che di un romanzo sono disponibili $-1$ copie. Il numero sta in una variabile, e nel programma ci sono quarantatré punti che la modificano, scritti in sei anni da cinque persone. Uno di loro ha sbagliato, e per trovarlo bisogna leggerli tutti. Si poteva fare in modo che i sospettati fossero **tre**?
 @ One morning a library's program announces that $-1$ copies of a novel are available. The number sits in a variable, and in the program there are forty-three places that modify it, written over six years by five people. One of them is wrong, and to find it all of them must be read. Could it have been arranged that the suspects were **three**?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ A vending machine serves one customer at a time. An object called by two parts of a program at the same moment can be caught with the job half done: this is discussed in [Race conditions](unit:concorrenza-1).
 
 # esperimento
-::: previsione Quante mosse per rompere un intervallo? ¦ How many moves to break an interval?
+::: previsione Sequenza minima che viola un invariante ¦ Minimal sequence violating an invariant
 Un oggetto Intervallo ha due campi, `basso` e `alto`, e promette `basso <= alto`. Ha tre metodi: `sali` sposta tutti e due di uno, `allarga` alza `alto`, `stringi` lo abbassa se `basso < alto`. Si parte da $2$ e $5$, e i campi sono chiusi. Quante chiamate servono per avere `basso` più grande di `alto`?
 @ An Interval object has two fields, `low` and `high`, and promises `low <= high`. It has three methods: `up` moves both by one, `widen` raises `high`, `shrink` lowers it if `low < high`. We start from $2$ and $5$, and the fields are closed. How many calls are needed to have `low` greater than `high`?
 ( ) Quattro, una più della larghezza di partenza.
@@ -73,7 +73,7 @@ Durante un metodo la promessa può essere falsa per un istante: `sali` alza `bas
 @ During a method the promise may be false for an instant: `up` raises `low`, then `high`, and with an interval of width zero, between the two lines `low` exceeds `high`. Only the moment when the method hands back control matters.
 **Lo stesso oggetto, oppure uno uguale.** Un nome porta a un oggetto, e due nomi possono portare allo **stesso**: ciò che si cambia attraverso l'uno si vede attraverso l'altro. In Python `a is b` chiede se l'oggetto è lo stesso, `a == b` se i due valgono uguale. Due banconote da dieci euro sono uguali e sono due; il tuo conto e «il conto numero $17$» possono essere uno solo.
 @ **The same object, or an equal one.** A name leads to an object, and two names can lead to the **same** one: what is changed through one is seen through the other. In Python `a is b` asks whether the object is the same, `a == b` whether the two have equal value. Two ten-euro notes are equal and they are two; your account and "account number $17$" may be a single one.
-::: approfondimento Da un'isola di navi alle finestre ¦ From an island of ships to windows
+::: approfondimento Simula e la nascita degli oggetti ¦ Simula and the birth of objects
 Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano programmi che simulavano porti e fabbriche. Ogni nave aveva i suoi dati e il suo comportamento, e conveniva tenerli nello stesso posto. Il linguaggio che ne nacque, Simula $67$, aveva già classi, oggetti e discendenza. Nel $1972$ David Parnas, su una rivista per ingegneri del software, diede la ragione più profonda: un programma si divide in parti **secondo le decisioni che potrebbero cambiare**, e ogni parte nasconde la sua. Nello stesso decennio, in California, il gruppo di Alan Kay costruì con Smalltalk un ambiente fatto di soli oggetti, finestre comprese. C++, Java, Python e JavaScript discendono in modi diversi da questi antenati.
 @ In the nineteen-sixties, in Oslo, Ole-Johan Dahl and Kristen Nygaard were writing programs that simulated harbours and factories. Every ship had its own data and its own behaviour, and it paid to keep them in the same place. The language that came out of it, Simula $67$, already had classes, objects and inheritance. In $1972$ David Parnas, in a journal for software engineers, gave the deeper reason: a program is divided into parts **according to the decisions that might change**, and each part hides its own. In the same decade, in California, Alan Kay's group built with Smalltalk an environment made only of objects, windows included. C++, Java, Python and JavaScript descend in different ways from these ancestors.
 :::
@@ -87,7 +87,7 @@ Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano program
 @ **A leaking glass.** A method returns the internal list, the very same one, without copying it. Whoever receives it has a second name for the inside of the object, and one `append` of theirs changes the state between one call and the next. No method is wrong, and yet the short sentence has become false. $\square$
 
 # esempi
-::: esempio Una fila in cinque posti ¦ A queue in five places
+::: esempio Coda circolare come oggetto ¦ Circular queue as an object
 Una fila d'attesa è tenuta in un vettore di $N=5$ posti, disposti ad anello. I campi sono `inizio`, il posto del primo, e `quanti`. La promessa è $0\le\text{quanti}\le N$ e $0\le\text{inizio}<N$.
 @ A waiting queue is kept in an array of $N=5$ places, arranged in a ring. The fields are `start`, the place of the first, and `count`. The promise is $0\le\text{count}\le N$ and $0\le\text{start}<N$.
 **Entrare.** Se `quanti` è minore di $5$, il nuovo va al posto $(\text{inizio}+\text{quanti})\bmod 5$ e `quanti` cresce di uno. Con `inizio` $=3$ e `quanti` $=4$ i posti occupati sono $3,4,0,1$, e il nuovo va in $(3+4)\bmod 5=2$.
@@ -151,21 +151,21 @@ Le prime quattro righe mostrano due prestiti riusciti e due rifiutati, con la pr
 @ The first four lines show two successful loans and two refused, with the promise always true. Then `listing` hands over a tuple, that is a copy that stays as it is, and the shelf is safe. `inside` hands over the list itself: one line written elsewhere is enough, and the available copies become $-1$. It is the library's fault, and now we know where it can get in.
 
 # errori
-::: errore Un metodo per leggere e uno per scrivere, per ogni campo ¦ One method to read and one to write, for every field
+::: errore Metodi di lettura e scrittura per ogni campo ¦ Getters and setters for every field
 Se `scrivi_basso` e `scrivi_alto` accettano qualunque numero, il vetro è aperto e in più c'è un cartello. I metodi utili hanno il nome di un'azione completa, `sali`, `presta`, `trasferisci`, e portano da uno stato buono a un altro stato buono.
 @ If `set_low` and `set_high` accept any number, the glass is open and there is a sign on it as well. Useful methods bear the name of a complete action, `up`, `lend`, `transfer`, and lead from a good state to another good state.
 :::
-::: errore Confondere lo stesso con uguale ¦ Confusing the same with equal
+::: errore Identità confusa con uguaglianza ¦ Identity confused with equality
 `b = a` aggiunge un nome, e l'oggetto resta uno. Chi scrive `b = a` per avere una copia di sicurezza scopre che la copia cambia insieme all'originale. Una copia si chiede esplicitamente, per esempio con `list(a)`.
 @ `b = a` adds a name, and the object remains one. Whoever writes `b = a` to have a backup copy discovers that the copy changes together with the original. A copy is asked for explicitly, for example with `list(a)`.
 :::
-::: errore Controllare la promessa soltanto in alcuni metodi ¦ Checking the promise only in some methods
+::: errore Invariante controllato in parte dei metodi ¦ Invariant checked in some methods only
 Un metodo aggiunto per ultimo, come `scarta` nel laboratorio, è spesso quello che la rompe: chi lo scrive pensa alle copie e dimentica i prestiti. L'invariante va scritto in cima alla classe, dove chiunque aggiunga un metodo lo legge.
 @ A method added last, like `discard` in the laboratory, is often the one that breaks it: whoever writes it thinks of the copies and forgets the loans. The invariant should be written at the top of the class, where anyone adding a method will read it.
 :::
 
 # esercizi
-::: esercizio Un orologio ¦ A clock [base]
+::: esercizio Invariante di un orologio ¦ Invariant of a clock [base]
 Un Orologio promette `0 <= ore <= 23` e `0 <= minuti <= 59`. Il metodo `avanti` è: `minuti = minuti + 1`, poi `if minuti == 60:` con `minuti = 0` e `ore = ore + 1`. Mantiene la promessa? Se no, correggilo.
 @ A Clock promises `0 <= hours <= 23` and `0 <= minutes <= 59`. The method `tick` is: `minutes = minutes + 1`, then `if minutes == 60:` with `minutes = 0` and `hours = hours + 1`. Does it keep the promise? If not, correct it.
 >>> soluzione
@@ -175,7 +175,7 @@ Un Orologio promette `0 <= ore <= 23` e `0 <= minuti <= 59`. Il metodo `avanti` 
 **La correzione.** `ore = (ore + 1) % 24`: il resto della divisione per $24$ sta sempre fra $0$ e $23$.
 @ **The correction.** `hours = (hours + 1) % 24`: the remainder of the division by $24$ always lies between $0$ and $23$.
 :::
-::: esercizio Quanti oggetti? ¦ How many objects? [base]
+::: esercizio Numero di oggetti creati ¦ Number of objects created [base]
 Si esegue `a = [1, 2]`, poi `b = a`, poi `c = [1, 2]`, poi `b.append(3)`. Quanti oggetti lista esistono? Quanto valgono `a`, `c`, `a is b`, `a == b`, `a == c`?
 @ We run `a = [1, 2]`, then `b = a`, then `c = [1, 2]`, then `b.append(3)`. How many list objects exist? What are the values of `a`, `c`, `a is b`, `a == b`, `a == c`?
 >>> soluzione
@@ -185,7 +185,7 @@ Si esegue `a = [1, 2]`, poi `b = a`, poi `c = [1, 2]`, poi `b.append(3)`. Quanti
 **I valori.** `a` è `[1, 2, 3]` e `c` è `[1, 2]`. `a is b` e `a == b` sono vere, `a == c` è falsa: prima di `append` era vera.
 @ **The values.** `a` is `[1, 2, 3]` and `c` is `[1, 2]`. `a is b` and `a == b` are true, `a == c` is false: before `append` it was true.
 :::
-::: esercizio Un triangolo ¦ A triangle [medio]
+::: esercizio Invariante di un triangolo ¦ Invariant of a triangle [medio]
 Un Triangolo ha i lati $a\ge b\ge c>0$ e promette $a<b+c$. Il metodo `allunga(d)` aggiunge $d>0$ al lato $a$. Per quali $d$ mantiene la promessa? Il metodo `scala(k)`, che moltiplica i tre lati per $k>0$, ha bisogno di un controllo?
 @ A Triangle has sides $a\ge b\ge c>0$ and promises $a<b+c$. The method `lengthen(d)` adds $d>0$ to side $a$. For which $d$ does it keep the promise? Does the method `scale(k)`, which multiplies the three sides by $k>0$, need a check?
 >>> soluzione
@@ -198,7 +198,7 @@ Un Triangolo ha i lati $a\ge b\ge c>0$ e promette $a<b+c$. Il metodo `allunga(d)
 **La lezione.** Il controllo di un metodo si ricava dalla promessa scritta **dopo** il metodo, risalendo.
 @ **The lesson.** The check of a method is obtained from the promise written **after** the method, going backwards.
 :::
-::: esercizio Contare gli stati ¦ Counting the states [medio]
+::: esercizio Stati di una coda circolare ¦ States of a circular queue [medio]
 Nella fila ad anello con $N$ posti, quante coppie (`inizio`, `quanti`) rispettano la promessa? Quante rappresentano la fila vuota? Perché chi confronta due file non può limitarsi a confrontare i campi?
 @ In the ring queue with $N$ places, how many pairs (`start`, `count`) respect the promise? How many represent the empty queue? Why can't someone comparing two queues simply compare the fields?
 >>> soluzione
@@ -211,7 +211,7 @@ Nella fila ad anello con $N$ posti, quante coppie (`inizio`, `quanti`) rispettan
 **Il confronto.** Due file vuote con `inizio` diverso hanno campi diversi e sono la stessa fila per chi le usa. L'uguaglianza va decisa sul **significato**: le persone in attesa, nell'ordine.
 @ **The comparison.** Two empty queues with different `start` have different fields and are the same queue for whoever uses them. Equality must be decided on the **meaning**: the people waiting, in order.
 :::
-::: esercizio Dal dentro al significato ¦ From the inside to the meaning [avanzato]
+::: esercizio Funzione di astrazione ¦ Abstraction function [avanzato]
 Un Insieme di numeri è tenuto in una lista. Nella versione A la lista è crescente e senza ripetizioni; nella versione B non c'è alcuna promessa. (a) Quante liste di lunghezza $3$ rappresentano $\{1,2\}$ in ciascuna versione? (b) Dimostra che nella versione A due insiemi sono uguali se e solo se le liste sono uguali. (c) Quale delle due rende veloce aggiungere e quale cercare?
 @ A Set of numbers is kept in a list. In version A the list is increasing and without repetitions; in version B there is no promise at all. (a) How many lists of length $3$ represent $\{1,2\}$ in each version? (b) Prove that in version A two sets are equal if and only if the lists are equal. (c) Which of the two makes adding fast and which makes searching fast?
 >>> soluzione
@@ -226,7 +226,7 @@ Un Insieme di numeri è tenuto in una lista. Nella versione A la lista è cresce
 :::
 
 # domande
-::: domanda A che cosa serve il vetro ¦ What the glass is for
+::: domanda Scopo dell'incapsulamento ¦ Purpose of encapsulation
 Perché conviene chiudere i campi di un oggetto?
 @ Why is it worth closing the fields of an object?
 ( ) Per rendere il programma più veloce. | Un metodo in più costa semmai qualcosa.
@@ -236,7 +236,7 @@ Perché conviene chiudere i campi di un oggetto?
 (x) Perché la promessa si possa controllare guardando soltanto i metodi. | È l'ipotesi che regge tutta la prova.
 @ So that the promise can be checked by looking only at the methods. | It is the hypothesis that holds up the whole proof.
 :::
-::: domanda A metà di un metodo ¦ Halfway through a method
+::: domanda Violazione temporanea di un invariante ¦ Temporary violation of an invariant
 Dentro `sali`, dopo la prima riga, `basso` è più grande di `alto`. L'oggetto è guasto?
 @ Inside `up`, after the first line, `low` is greater than `high`. Is the object broken?
 ( ) Sì, un invariante deve valere dopo ogni riga. | Così sarebbe impossibile cambiare due campi legati fra loro.
@@ -246,7 +246,7 @@ Dentro `sali`, dopo la prima riga, `basso` è più grande di `alto`. L'oggetto �
 (x) No, la promessa deve valere quando il metodo finisce. | Purché nessuno guardi l'oggetto nel frattempo.
 @ No, the promise must hold when the method ends. | Provided nobody looks at the object in the meantime.
 :::
-::: domanda Una lista consegnata ¦ A list handed over
+::: domanda Esposizione della rappresentazione interna ¦ Exposure of the internal representation
 Un metodo restituisce la lista interna dell'oggetto. Qual è il rischio?
 @ A method returns the internal list of the object. What is the risk?
 (x) Chi la riceve può cambiare lo stato senza passare dai metodi. | Ha in mano un secondo nome per la stessa lista.

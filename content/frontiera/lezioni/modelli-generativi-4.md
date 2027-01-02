@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una volpe che legge il giornale
+::: problema Immagine generata da una frase
 Scrivi «una volpe che legge il giornale, acquerello», e dopo qualche secondo l'acquerello c'è. Nessuno lo aveva dipinto. Come fa una frase a guidare un generatore che sa soltanto togliere rumore? E quando domani vedrai una foto del sindaco che stringe la mano a un ladro, come farai a sapere se è accaduto?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Insistere di più
+::: previsione Forza della guida e varietà
 Si chiedono punti della seconda classe, e con insistenza $1$ il $96{,}9\%$ rispetta la richiesta. Alzando l'insistenza a $6$, che cosa succede ai $160$ punti inventati?
 ( ) Diventano perfetti: tutti giusti e vari come gli esempi veri.
 (x) Tutti rispettano la richiesta, e si ammassano in una zona ristretta.
@@ -84,7 +84,7 @@ Senza un'impronta, dire «questo lo ha scritto una macchina» è una diagnosi, c
 - **Persone.** Mettere un volto vero in una scena mai avvenuta può distruggere una reputazione in un'ora. In molti luoghi è vietato, e ovunque è un danno.
 - **Specchio.** «Un medico», «una persona che pulisce»: senza altre indicazioni il generatore restituisce ciò che era più frequente nei dati, stereotipi compresi, e con l'insistenza li esagera.
 
-::: approfondimento Firmare l'origine
+::: approfondimento Certificazione dell'origine
 Invece di cercare i falsi si può certificare il vero. Una fotocamera può firmare ogni scatto con una chiave crittografica, e ogni programma che lo modifica può aggiungere una riga firmata: ritaglio, luminosità, elemento generato. Chi guarda legge la storia dell'immagine. Uno standard aperto per queste storie è stato pubblicato nel $2022$ da un gruppo di aziende ed emittenti. Una foto senza storia resta possibile: significa soltanto che nessuno la garantisce.
 :::
 
@@ -102,7 +102,7 @@ A ogni passo si sale verso le immagini per cui $p(x)\,p(c\mid x)^w$ è grande. C
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto si risparmia in piccolo
+::: esempio Diffusione in uno spazio latente
 Un'immagine è $512\times512$ con tre colori. La clessidra la riduce a $64\times64$ con quattro canali. Quante volte meno numeri? Se il costo dell'attenzione cresce con il quadrato dei posti, quanto si risparmia lì, contando un posto per ogni quadretto?
 
 **I numeri.** $786\,432$ contro $16\,384$: $48$ volte meno.
@@ -112,7 +112,7 @@ Un'immagine è $512\times512$ con tre colori. La clessidra la riduce a $64\times
 **La lettura.** È il motivo per cui questi programmi funzionano anche su un calcolatore di casa.
 :::
 
-::: esempio Contare le verdi
+::: esempio Rilevazione statistica di una filigrana
 Un testo di $200$ parole ne contiene $130$ verdi. È un caso? E $58$ su $100$?
 
 **Il primo.** $z=\tfrac{130-100}{\sqrt{50}}\approx 4{,}24$: a caso succede circa una volta su centomila.
@@ -122,7 +122,7 @@ Un testo di $200$ parole ne contiene $130$ verdi. È un caso? E $58$ su $100$?
 **La lettura.** La quota di verdi è simile, $65\%$ e $58\%$. La differenza la fa la lunghezza: su un messaggio breve l'impronta è muta.
 :::
 
-::: esempio L'accusa ingiusta
+::: esempio Falsi positivi di un rivelatore
 Un rivelatore senza chiave riconosce il $90\%$ dei temi scritti da una macchina e accusa per errore il $2\%$ di quelli scritti da studenti. In una scuola il $5\%$ dei temi è generato. Un tema viene segnalato: con quale probabilità è davvero generato?
 
 **Le segnalazioni.** $0{,}05\cdot0{,}9=0{,}045$ giuste e $0{,}95\cdot0{,}02=0{,}019$ sbagliate.
@@ -169,21 +169,21 @@ Nell'ordine: un testo senza impronta, uno con, lo stesso con il $30\%$ delle par
 
 ## Gli errori tipici {#errori}
 
-::: errore Alzare l'insistenza per avere più qualità
+::: errore Guida eccessiva
 Fino a un certo punto le immagini migliorano, perché quelle fuori tema spariscono. Oltre, i colori si saturano, i soggetti diventano tutti uguali, e gli stereotipi si accentuano.
 :::
 
-::: errore Fidarsi dell'occhio
+::: errore Riconoscimento visivo dei falsi
 Le mani con sei dita erano un difetto di una certa epoca. I segni di oggi saranno corretti domani. Per una foto importante si cerca la fonte: chi l'ha scattata, dove, chi altro era presente, dove è uscita per la prima volta.
 :::
 
-::: errore Pensare che un'impronta provi tutto
+::: errore Assenza di filigrana intesa come prova
 L'impronta c'è se chi genera la mette. La sua assenza dice poco: il testo può venire da una persona, da un altro modello, o essere stato riscritto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un passo guidato [base]
+::: esercizio Passo di diffusione guidata [base]
 Senza richiesta la rete stima $\epsilon=(0{,}2;-0{,}4)$, con la richiesta $(0{,}5;-0{,}1)$. Calcola $\hat\epsilon$ con $w=0$, $w=1$ e $w=4$.
 >>> soluzione
 **La differenza** è $(0{,}3;0{,}3)$.
@@ -191,7 +191,7 @@ Senza richiesta la rete stima $\epsilon=(0{,}2;-0{,}4)$, con la richiesta $(0{,}
 **I tre casi.** $(0{,}2;-0{,}4)$; $(0{,}5;-0{,}1)$; $(0{,}2+1{,}2;-0{,}4+1{,}2)=(1{,}4;0{,}8)$.
 :::
 
-::: esercizio Cercare l'impronta [base]
+::: esercizio Soglia di rilevazione della filigrana [base]
 Quante parole verdi servono, su $400$, per arrivare a $z=4$? E su $100$? Che percentuali sono?
 >>> soluzione
 **Su $400$.** $200+4\cdot10=240$, il $60\%$.
@@ -199,7 +199,7 @@ Quante parole verdi servono, su $400$, per arrivare a $z=4$? E su $100$? Che per
 **Su $100$.** $50+4\cdot5=70$, il $70\%$.
 :::
 
-::: esercizio Didascalie e immagini [medio]
+::: esercizio Perdita contrastiva fra testi e immagini [medio]
 In un lotto di quattro coppie, le somiglianze fra la prima immagine e le quattro didascalie sono $5$, $2$, $1$, $1$. Con una softmax, quale probabilità riceve la didascalia giusta, la prima? Quale perdita? Perché lotti più grandi rendono il compito più istruttivo?
 >>> soluzione
 **Gli esponenziali.** $148{,}4$; $7{,}39$; $2{,}72$; $2{,}72$, somma $161{,}2$.
@@ -209,7 +209,7 @@ In un lotto di quattro coppie, le somiglianze fra la prima immagine e le quattro
 **I lotti grandi** contengono didascalie quasi giuste: per distinguere «volpe che dorme» da «volpe che legge» la rete deve guardare i dettagli.
 :::
 
-::: esercizio Quando vale la pena segnalare [medio]
+::: esercizio Frequenza necessaria per una segnalazione affidabile [medio]
 Con il rivelatore dell'esempio, quanto deve essere la quota di temi generati perché una segnalazione sia giusta nel $95\%$ dei casi? E, restando al $5\%$ di generati, quanto deve scendere la quota di accuse sbagliate?
 >>> soluzione
 **La quota.** Serve $\tfrac{0{,}9q}{0{,}02(1-q)}=19$, cioè $\tfrac q{1-q}=0{,}422$ e $q\approx 30\%$.
@@ -217,7 +217,7 @@ Con il rivelatore dell'esempio, quanto deve essere la quota di temi generati per
 **Le accuse.** $\tfrac{0{,}045}{0{,}95f}=19$ dà $f\approx 0{,}25\%$: otto volte più severo.
 :::
 
-::: esercizio Mescolare due richieste [avanzato]
+::: esercizio Composizione di due condizioni [avanzato]
 Vuoi immagini descritte **insieme** da $c_1$ e da $c_2$, e hai una rete che stima il rumore con una richiesta alla volta. Supponendo che, data l'immagine, le due etichette siano indipendenti, scrivi la stima da usare. Come cambia se vuoi $c_1$ e **mai** $c_2$? Quale rischio vedi?
 >>> soluzione
 **Insieme.** $p(x)\,p(c_1\mid x)\,p(c_2\mid x)$ dà $\hat\epsilon=\epsilon(x)+w_1\big(\epsilon(x,c_1)-\epsilon(x)\big)+w_2\big(\epsilon(x,c_2)-\epsilon(x)\big)$.
@@ -229,21 +229,21 @@ Vuoi immagini descritte **insieme** da $c_1$ e da $c_2$, e hai una rete che stim
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa fa la richiesta
+::: domanda Ruolo della condizione nella rete
 In un generatore dal rumore la frase dell'utente entra…
 ( ) alla fine, per scartare le immagini fuori tema. | Si può fare anche questo, ed è un controllo in più.
 (x) a ogni passo, e sposta la stima del rumore. | La stessa rete stima con e senza la frase, e la differenza guida il passo.
 ( ) una volta sola, per scegliere un'immagine da un archivio. | Nessun archivio viene consultato: l'immagine si forma dal rumore.
 :::
 
-::: domanda Un volto noto
+::: domanda Verifica di un'immagine sospetta
 Ricevi la foto di un politico in una situazione imbarazzante. Qual è la verifica più solida?
 (x) Risalire a chi l'ha pubblicata per primo e cercare conferme indipendenti. | La provenienza resta un buon criterio anche quando i falsi diventano perfetti.
 ( ) Passarla in un rivelatore automatico. | Dà una probabilità, con falsi allarmi in entrambi i versi.
 ( ) Ingrandirla e cercare dita o ombre sbagliate. | Oggi può aiutare, domani no, e una foto vera può avere difetti.
 :::
 
-::: domanda Un segno che manca
+::: domanda Interpretazione di un punteggio basso
 Cerchi l'impronta di un certo modello in un articolo, e $z=0{,}3$. Che cosa concludi?
 ( ) Lo ha scritto una persona. | Potrebbe venire da un altro modello, o essere stato riscritto.
 ( ) Lo ha scritto quel modello, con poca insistenza. | Un valore così è quello tipico di qualunque testo.

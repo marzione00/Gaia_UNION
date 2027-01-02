@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Infinite rette, tutte giuste ¦ Infinitely many lines, all right
+::: problema Scelta fra infinite rette separatrici ¦ Choice among infinitely many separating lines
 Due gruppi di punti sono ben separati. Fra l'uno e l'altro passano infinite rette, e tutte fanno zero errori. Ne scegli una a caso? Arriverà un punto nuovo, vicino al bordo di un gruppo, e una retta che sfiora quel gruppo lo sbaglierà.
 @ Two groups of points are well separated. Infinitely many lines pass between them, and all make zero errors. Do you choose one at random? A new point will arrive, near the edge of one group, and a line that grazes that group will get it wrong.
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ If the villages mix, the road without houses does not exist. The third lesson deals with this.
 
 # esperimento
-::: previsione Togliere una casa ¦ Removing a house
+::: previsione Rimozione di un vettore di supporto ¦ Removal of a support vector
 Nel laboratorio ci sono dodici punti, e la strada più larga ne tocca tre. Se togli uno degli altri nove e ricalcoli, che cosa cambia?
 @ In the laboratory there are twelve points, and the widest road touches three. If you remove one of the other nine and recalculate, what changes?
 (x) Nulla: la strada è identica.
@@ -89,7 +89,7 @@ Sostituendo, la regola diventa $f(x)=\sum_i\alpha_iy_i\,(x_i\cdot x)+b$. I dati 
 @ | answers with | a probability | a side and a distance |
 | classi separate | coefficienti senza fine | una soluzione sola |
 @ | separated classes | endless coefficients | a single solution |
-::: approfondimento Mosca, 1963 ¦ Moscow, 1963
+::: approfondimento Vapnik e Červonenkis, 1963 ¦ Vapnik and Chervonenkis, 1963
 Vladimir Vapnik e Aleksej Červonenkis lavoravano nel laboratorio di Aleksandr Lerner, all'Istituto di scienze del controllo di Mosca, quando, all'inizio degli anni sessanta, descrissero il confine con il margine più largo. L'idea rimase quasi ignota in Occidente. Negli stessi anni cercavano una risposta a una domanda più generale: quando l'errore sui dati visti dice qualcosa di quello futuro? La loro misura della ricchezza di una famiglia di modelli, la dimensione VC, è un pilastro della teoria. La strada larga divenne famosa trent'anni dopo, quando Vapnik lavorava negli Stati Uniti e il metodo sfidò le reti neurali nella lettura dei codici postali.
 @ Vladimir Vapnik and Alexey Chervonenkis were working in the laboratory of Aleksandr Lerner, at the Institute of Control Sciences in Moscow, when, at the beginning of the sixties, they described the border with the widest margin. The idea remained almost unknown in the West. In the same years they were looking for an answer to a more general question: when does the error on the data seen say something about the future one? Their measure of the richness of a family of models, the VC dimension, is a pillar of the theory. The wide road became famous thirty years later, when Vapnik was working in the United States and the method challenged neural networks in reading postal codes.
 :::
@@ -106,7 +106,7 @@ Annullando le derivate rispetto a $w$ e a $b$ si trovano le due somme della legg
 @ **The problem seen from the points.** Putting $w$ back into the formula it remains to maximise $\sum_i\alpha_i-\tfrac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\,x_i\cdot x_j$, with $\alpha_i\ge0$ and $\sum_i\alpha_iy_i=0$. At the optimum $\sum_i\alpha_i=\lVert w\rVert^2$. $\square$
 
 # esempi
-::: esempio La strada del laboratorio, a mano ¦ The laboratory's road, by hand
+::: esempio Calcolo del margine massimo ¦ Computation of the maximum margin
 I tre punti che toccano il bordo sono $(2{,}6;\,2{,}4)$ e $(3{,}4;\,1{,}4)$ da un lato, $(5;\,3{,}2)$ dall'altro. Trova il confine e la larghezza.
 @ The three points that touch the edge are $(2.6,\,2.4)$ and $(3.4,\,1.4)$ on one side, $(5,\,3.2)$ on the other. Find the border and the width.
 **La direzione.** Il bordo passa per i primi due, lungo $(0{,}8;\,-1)$. La perpendicolare è $(5,4)$.
@@ -116,7 +116,7 @@ I tre punti che toccano il bordo sono $(2{,}6;\,2{,}4)$ e $(3{,}4;\,1{,}4)$ da u
 **Il confine.** A metà: $5x+4y=30{,}2$. Con la scala giusta $f=\tfrac{5x+4y-30{,}2}{7{,}6}$, quindi $w\approx(0{,}658;\,0{,}526)$.
 @ **The border.** Halfway: $5x+4y=30.2$. With the right scale $f=\tfrac{5x+4y-30.2}{7.6}$, so $w\approx(0.658,\,0.526)$.
 :::
-::: esempio In una dimensione ¦ In one dimension
+::: esempio Margine massimo in una dimensione ¦ Maximum margin in one dimension
 Classe $-1$ in $1$ e $2$, classe $+1$ in $5$ e $7$. Trova confine, larghezza, $w$, $b$.
 @ Class $-1$ at $1$ and $2$, class $+1$ at $5$ and $7$. Find border, width, $w$, $b$.
 **Il confine.** A metà fra $2$ e $5$: $3{,}5$. **La larghezza** è $3$.
@@ -126,7 +126,7 @@ Classe $-1$ in $1$ e $2$, classe $+1$ in $5$ e $7$. Trova confine, larghezza, $w
 **La lettura.** I punti in $1$ e in $7$ potrebbero stare ovunque, purché più in là.
 @ **The reading.** The points at $1$ and $7$ could be anywhere, provided farther out.
 :::
-::: esempio Quanto promette ¦ How much it promises
+::: esempio Limite sull'errore dai vettori di supporto ¦ Error bound from the support vectors
 Con $200$ dati separati da una strada, i vettori di supporto sono $8$. Che cosa si può dire dell'errore?
 @ With $200$ data separated by a road, there are $8$ support vectors. What can we say about the error?
 **Il limite.** Lasciando fuori un dato alla volta gli errori sono al massimo $8$ su $200$, il $4\%$, senza rifare un solo calcolo.
@@ -173,21 +173,21 @@ Il programma usa il **percettrone**: a ogni errore sposta la retta verso il punt
 @ The program uses the **perceptron**: at every error it moves the line towards the wrong point, and stops when all are in place. It finds a right line, different according to the order of the data, with a road that is often narrow.
 
 # errori
-::: errore Dimenticare le unità di misura ¦ Forgetting the units of measurement
+::: errore Variabili non standardizzate ¦ Non-standardised variables
 La larghezza è una distanza, quindi mescola le misure. Con una in metri e una in millimetri la seconda comanda da sola. Prima si portano tutte sulla stessa scala.
 @ The width is a distance, so it mixes the measurements. With one in metres and one in millimetres the second rules alone. First all must be brought to the same scale.
 :::
-::: errore Leggere $f(x)$ come una probabilità ¦ Reading $f(x)$ as a probability
+::: errore Punteggio letto come probabilità ¦ Score read as a probability
 $f(x)=0{,}8$ dice che il punto sta dentro la strada, dal lato positivo. Vale come punteggio. Per farne una probabilità serve un passo in più, per esempio una logistica adattata su dati tenuti da parte.
 @ $f(x)=0.8$ says that the point is inside the road, on the positive side. It works as a score. To make it a probability we need one more step, for example a logistic fitted on data kept aside.
 :::
-::: errore Credere che pochi punti bastino ¦ Believing that few points are enough
+::: errore Sufficienza dei soli vettori di supporto ¦ Sufficiency of the support vectors alone
 Decidono pochi punti, e per sapere quali sono bisogna averli visti tutti. Gettare i dati lontani prima di cominciare significa indovinare la risposta.
 @ A few points decide, and to know which they are we must have seen them all. Throwing away the distant data before starting means guessing the answer.
 :::
 
 # esercizi
-::: esercizio Distanze ¦ Distances [base]
+::: esercizio Distanza di tre punti da una retta ¦ Distance of three points from a line [base]
 Il confine è $3x+4y-10=0$. Quanto distano da esso $(3,4)$, $(2,1)$, $(0,0)$? Da quale lato stanno?
 @ The border is $3x+4y-10=0$. How far from it are $(3,4)$, $(2,1)$, $(0,0)$? On which side do they lie?
 >>> soluzione
@@ -197,7 +197,7 @@ Il confine è $3x+4y-10=0$. Quanto distano da esso $(3,4)$, $(2,1)$, $(0,0)$? Da
 **Le distanze.** $3$ dal lato positivo, $0$ sul confine, $2$ dal lato negativo.
 @ **The distances.** $3$ on the positive side, $0$ on the border, $2$ on the negative side.
 :::
-::: esercizio Mettere in scala ¦ Setting the scale [base]
+::: esercizio Normalizzazione canonica ¦ Canonical normalisation [base]
 Un confine ha $w=(3,4)$, $b=-10$, e il punto più vicino a esso ha $|f|=5$. Trova $w$ e $b$ con la scala del margine, e la larghezza della strada.
 @ A border has $w=(3,4)$, $b=-10$, and the point nearest to it has $|f|=5$. Find $w$ and $b$ on the scale of the margin, and the width of the road.
 >>> soluzione
@@ -207,7 +207,7 @@ Un confine ha $w=(3,4)$, $b=-10$, e il punto più vicino a esso ha $|f|=5$. Trov
 **La larghezza.** $\lVert w\rVert=1$: la strada è larga $2$, purché il punto più vicino dell'altra classe stia alla stessa distanza.
 @ **The width.** $\lVert w\rVert=1$: the road is $2$ wide, provided the nearest point of the other class is at the same distance.
 :::
-::: esercizio Tre punti ¦ Three points [medio]
+::: esercizio Margine massimo per tre punti ¦ Maximum margin for three points [medio]
 Classe $-1$ in $(0,0)$ e $(0,2)$, classe $+1$ in $(4,1)$. Trova $w$, $b$ e i tre moltiplicatori.
 @ Class $-1$ at $(0,0)$ and $(0,2)$, class $+1$ at $(4,1)$. Find $w$, $b$ and the three multipliers.
 >>> soluzione
@@ -220,7 +220,7 @@ Classe $-1$ in $(0,0)$ e $(0,2)$, classe $+1$ in $(4,1)$. Trova $w$, $b$ e i tre
 **Il controllo.** $\sum\alpha_i=\tfrac14=\lVert w\rVert^2$.
 @ **The check.** $\sum\alpha_i=\tfrac14=\lVert w\rVert^2$.
 :::
-::: esercizio Due elastici ¦ Two rubber bands [medio]
+::: esercizio Margine e involucri convessi ¦ Margin and convex hulls [medio]
 Tendi un elastico intorno a ogni gruppo di punti. Spiega perché la strada più larga è larga quanto la distanza fra i due elastici, e usa l'idea per ritrovare $2{,}37$ con il segmento fra $(2{,}6;\,2{,}4)$ e $(3{,}4;\,1{,}4)$.
 @ Stretch a rubber band around each group of points. Explain why the widest road is as wide as the distance between the two bands, and use the idea to find $2.37$ again with the segment between $(2.6,\,2.4)$ and $(3.4,\,1.4)$.
 >>> soluzione
@@ -233,7 +233,7 @@ Tendi un elastico intorno a ogni gruppo di punti. Spiega perché la strada più 
 **Il controllo.** Il piede della perpendicolare è $\big(5-\tfrac{76}{41};\,3{,}2-\tfrac{60{,}8}{41}\big)\approx(3{,}15;\,1{,}72)$, dentro il segmento.
 @ **The check.** The foot of the perpendicular is $\big(5-\tfrac{76}{41},\,3.2-\tfrac{60.8}{41}\big)\approx(3.15,\,1.72)$, inside the segment.
 :::
-::: esercizio Quante correzioni fa il percettrone ¦ How many corrections the perceptron makes [avanzato]
+::: esercizio Teorema di convergenza del percettrone ¦ Perceptron convergence theorem [avanzato]
 Un confine per l'origine separa i dati con distanza almeno $\gamma$ da ogni punto, e tutti i punti stanno entro $R$ dall'origine. Il percettrone parte da $w=0$ e a ogni errore fa $w\leftarrow w+y_ix_i$. Mostra che le correzioni sono al massimo $(R/\gamma)^2$.
 @ A border through the origin separates the data at a distance of at least $\gamma$ from every point, and all the points lie within $R$ of the origin. The perceptron starts from $w=0$ and at every error does $w\leftarrow w+y_ix_i$. Show that the corrections are at most $(R/\gamma)^2$.
 >>> soluzione
@@ -248,7 +248,7 @@ Un confine per l'origine separa i dati con distanza almeno $\gamma$ da ogni punt
 :::
 
 # domande
-::: domanda Un milione di punti in più ¦ A million more points
+::: domanda Aggiunta di punti lontani dal margine ¦ Addition of points far from the margin
 Aggiungi un milione di punti, tutti dal lato giusto e lontani dalla strada. Il confine cambia?
 @ You add a million points, all on the right side and far from the road. Does the border change?
 (x) No. | I loro moltiplicatori sono nulli: la strada è fermata dagli stessi punti.
@@ -258,7 +258,7 @@ Aggiungi un milione di punti, tutti dal lato giusto e lontani dalla strada. Il c
 ( ) Sì, si sposta verso il gruppo più numeroso. | Succede con metodi in cui ogni punto pesa.
 @ Yes, it moves towards the larger group. | It happens with methods in which every point weighs.
 :::
-::: domanda Un punto nuovo dentro la strada ¦ A new point inside the road
+::: domanda Punto nuovo all'interno del margine ¦ New point inside the margin
 Un caso nuovo cade a metà fra la mezzeria e il bordo positivo. Che cosa dichiara la regola?
 @ A new case falls halfway between the centre line and the positive edge. What does the rule declare?
 ( ) Nulla: la strada è vietata. | Era vietata ai dati usati per costruirla.
@@ -268,7 +268,7 @@ Un caso nuovo cade a metà fra la mezzeria e il bordo positivo. Che cosa dichiar
 ( ) La classe negativa, per prudenza. | Decide il segno di $f$, che qui è positivo.
 @ The negative class, to be cautious. | The sign of $f$ decides, and here it is positive.
 :::
-::: domanda Un punto isolato ¦ An isolated point
+::: domanda Sensibilità a un punto anomalo ¦ Sensitivity to an outlier
 Un solo punto positivo, forse trascritto male, sta vicinissimo al gruppo negativo. Che cosa succede alla strada?
 @ A single positive point, perhaps badly transcribed, lies very close to the negative group. What happens to the road?
 ( ) Resta uguale: è un punto solo. | Un punto solo, se è il più vicino, decide.

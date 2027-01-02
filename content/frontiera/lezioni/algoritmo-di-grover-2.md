@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quando fermarsi
+::: problema Numero ottimale di iterazioni
 La ricerca di Grover su $64$ casi va fermata dopo $6$ passi: a quel punto la soluzione esce il $99{,}7\%$ delle volte. Dopo $12$ passi esce meno di una volta su mille. Come si calcola il numero giusto, senza simulare lo stato intero, che per $60$ qubit non entrerebbe in nessun calcolatore?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la freccia è lo stato. L'asse orizzontale raccoglie i casi sbagliati, quello verticale le soluzioni. A destra la probabilità di riuscire, passo dopo passo.
 
-::: previsione Quattro volte le soluzioni
+::: previsione Effetto del numero di soluzioni
 Con $64$ casi e una soluzione servono $6$ passi. Se le soluzioni diventano quattro, quanti passi servono per arrivare al massimo?
 ( ) Sei: la soluzione da trovare è sempre una.
 (x) Tre.
@@ -81,7 +81,7 @@ La soluzione letta è una delle $M$, scelta a caso. Per averle tutte bisogna rip
 
 **Quanto deve essere precisa la macchina.** Con un milione di casi e una soluzione ogni passo gira di poco più di un decimo di grado. Se le porte sbagliano ogni volta di un millesimo di grado, dopo $785$ passi la freccia è fuori posto di meno di un grado, e la probabilità ne risente appena. Un qubit che perde la sua fase fa molto peggio: porta lo stato fuori dal piano, e nessun passo successivo ve lo riporta.
 
-::: approfondimento Arrivare a cento per cento
+::: approfondimento Ricerca con probabilità unitaria
 Se si conosce $M$, l'ultimo passo si può accorciare. Al posto dei due segni meno si usano due fasi $e^{i\varphi}$ scelte in modo che la rotazione finale copra esattamente l'angolo che manca. La certezza costa al più una domanda in più. Per una singola soluzione il guadagno è minimo: già con mille casi la probabilità di sbagliare è sotto uno su mille, e i guasti della macchina pesano molto di più.
 :::
 
@@ -95,7 +95,7 @@ Se si conosce $M$, l'ultimo passo si può accorciare. Al posto dei due segni men
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sessantaquattro casi
+::: esempio Ricerca fra sessantaquattro casi
 $N=64$, $M=1$. Trova l'angolo, il numero di passi e la probabilità.
 
 **L'angolo.** $\sin\theta=\tfrac18$: $\theta\approx7{,}18°$.
@@ -105,7 +105,7 @@ $N=64$, $M=1$. Trova l'angolo, il numero di passi e la probabilità.
 **La probabilità.** $13\cdot7{,}18°\approx93{,}4°$, e $\sin^293{,}4°\approx0{,}997$. Con $12$ passi l'angolo è circa $179{,}5°$: la freccia è di nuovo orizzontale.
 :::
 
-::: esempio Sbagliare il numero di soluzioni
+::: esempio Stima errata del numero di soluzioni
 Prepari la ricerca per una soluzione su $1024$ casi, e in realtà sono quattro. Che cosa succede?
 
 **I passi previsti.** $\tfrac\pi4\cdot32\approx25$.
@@ -115,7 +115,7 @@ Prepari la ricerca per una soluzione su $1024$ casi, e in realtà sono quattro. 
 **Il risultato.** $51\cdot3{,}583°\approx182{,}7°$, e $\sin^2182{,}7°\approx0{,}002$. La macchina ha lavorato bene e la freccia è passata oltre, fino a terra. Con dodici passi si aveva quasi la certezza.
 :::
 
-::: esempio Tre soluzioni da trovare tutte
+::: esempio Ritrovamento di tutte le soluzioni
 Fra $4096$ casi ci sono $3$ soluzioni, e le vuoi tutte. Quante domande, escludendo di volta in volta quelle trovate?
 
 **La prima.** $\tfrac\pi4\sqrt{4096/3}\approx29$ passi.
@@ -161,21 +161,21 @@ La formula e lo stato intero coincidono. L'ultima riga è l'esempio del numero d
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare l'angolo fra gli stati al posto del suo doppio
+::: errore Angolo di partenza e angolo di rotazione
 Ogni passo gira di $2\theta$, e si parte da $\theta$. Chi divide $90°$ per $\theta$ trova il doppio dei passi, e la freccia torna a terra.
 :::
 
-::: errore Arrotondare sempre per eccesso
+::: errore Arrotondamento per eccesso
 Conta la distanza da $90°$. Con $N=8$ il valore calcolato è $1{,}67$ e due passi vanno bene; con $N=5$ è $1{,}19$, e un passo dà il $97\%$ contro il $54\%$ di due.
 :::
 
-::: errore Credere che più soluzioni complichino la ricerca
+::: errore Difficoltà attribuita a più soluzioni
 La accorciano, purché si sappia quante sono. Il guaio nasce quando il numero è diverso da quello previsto, come nel secondo esempio.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un passo esatto [base]
+::: esercizio Soluzioni per una sola iterazione esatta [base]
 Con $N=256$ quante soluzioni devono esserci perché un solo passo dia la certezza? E quale quota di soluzioni la dà con due passi?
 >>> soluzione
 **Un passo.** $3\theta=90°$, quindi $\sin^230°=\tfrac14$: $64$ soluzioni.
@@ -183,7 +183,7 @@ Con $N=256$ quante soluzioni devono esserci perché un solo passo dia la certezz
 **Due passi.** $5\theta=90°$: $\sin^218°\approx0{,}0955$, circa il $9{,}5\%$. Su $256$ casi nessun numero intero lo realizza esattamente; con $24$ ci si va molto vicino.
 :::
 
-::: esercizio Il numero di passi [base]
+::: esercizio Iterazioni per un milione di casi [base]
 Calcola i passi giusti per $N=10^6$ con $M=1$, $M=4$, $M=100$.
 >>> soluzione
 **La formula.** $\tfrac\pi4\sqrt{N/M}$, con radici $1000$, $500$, $100$.
@@ -191,7 +191,7 @@ Calcola i passi giusti per $N=10^6$ con $M=1$, $M=4$, $M=100$.
 **I valori.** Circa $785$, $392$ e $78$, sottraendo il mezzo passo di partenza.
 :::
 
-::: esercizio Metà strada due volte [medio]
+::: esercizio Ricerca interrotta a metà e ripetuta [medio]
 Per $N$ grande e una soluzione, confronta due piani: una ricerca completa di $\tfrac\pi4\sqrt N$ passi, oppure ricerche più corte che arrivano a $45°$, ripetute finché una riesce. Quale fa meno domande in media?
 >>> soluzione
 **Le corte.** A $45°$ si arriva con metà dei passi, $\tfrac\pi8\sqrt N$, e la probabilità è $\tfrac12$: in media due ricerche, cioè $\tfrac\pi4\sqrt N$. È lo stesso costo.
@@ -199,7 +199,7 @@ Per $N$ grande e una soluzione, confronta due piani: una ricerca completa di $\t
 **Meglio ancora.** Fermandosi all'angolo $\varphi$ il costo medio è $\tfrac{\varphi/2}{\sin^2\varphi}\sqrt N$, minimo per $\tan\varphi=2\varphi$, cioè $\varphi\approx66{,}8°$. Vale circa $0{,}69\sqrt N$: il $12\%$ in meno di $0{,}785\sqrt N$.
 :::
 
-::: esercizio Quasi tutte soluzioni [medio]
+::: esercizio Prevalenza di soluzioni [medio]
 Il $90\%$ dei casi va bene. Che cosa succede con un passo di Grover? E se si aggiunge un qubit, chiamando buone soltanto le soluzioni con quel qubit a $1$?
 >>> soluzione
 **Un passo.** $\sin^2\theta=0{,}9$ dà $\theta\approx71{,}6°$, e $3\theta\approx214{,}7°$: probabilità $\sin^2214{,}7°\approx0{,}32$. Si peggiora molto rispetto a zero passi.
@@ -207,7 +207,7 @@ Il $90\%$ dei casi va bene. Che cosa succede con un passo di Grover? E se si agg
 **Con un qubit in più.** La quota diventa $0{,}45$, l'angolo $42{,}1°$, e $3\theta\approx126{,}4°$: probabilità $0{,}65$. Il metodo diventa utilizzabile, e tirare a sorte resta migliore.
 :::
 
-::: esercizio Il passo come matrice [avanzato]
+::: esercizio Matrice dell'iterazione di Grover [avanzato]
 Scrivi la matrice di $G$ nella base $\ket B,\ket C$ e verifica che è una rotazione di $2\theta$. Quali sono i suoi autovalori?
 >>> soluzione
 **Le due riflessioni.** La scatola è $\begin{pmatrix}-1&0\\0&1\end{pmatrix}$. Con $s=\sin\theta$ e $c=\cos\theta$ il ribaltamento è $\begin{pmatrix}2s^2-1&2sc\\2sc&2c^2-1\end{pmatrix}=\begin{pmatrix}-\cos2\theta&\sin2\theta\\\sin2\theta&\cos2\theta\end{pmatrix}$.
@@ -219,21 +219,21 @@ Scrivi la matrice di $G$ nella base $\ket B,\ket C$ e verifica che è una rotazi
 
 ## Hai capito? {#domande}
 
-::: domanda Il piano della ricerca
+::: domanda Riduzione a uno spazio bidimensionale
 Perché bastano due numeri per descrivere lo stato di $n$ qubit durante la ricerca?
 (x) Perché i casi della stessa famiglia hanno sempre ampiezze uguali. | Scatola e ribaltamento li trattano allo stesso modo.
 ( ) Perché ci sono soltanto due qubit che cambiano. | Cambiano le ampiezze di tutte le configurazioni.
 ( ) Perché gli altri numeri sono troppo piccoli per contare. | Sono piccoli, e tutti insieme portano quasi tutta la probabilità all'inizio.
 :::
 
-::: domanda Quando la risposta è certa
+::: domanda Condizione per una risposta certa
 In quale caso un solo passo trova una soluzione con certezza?
 ( ) Quando metà dei casi sono soluzioni. | La probabilità resta $\tfrac12$.
 (x) Quando un quarto dei casi sono soluzioni. | Si parte da $30°$ e si arriva a $90°$.
 ( ) Quando c'è una sola soluzione. | Con una soluzione su mille un passo serve a poco.
 :::
 
-::: domanda Un passo di troppo
+::: domanda Sensibilità a un'iterazione in eccesso
 Per $N=10^6$ il numero giusto è $785$. Che cosa accade fermandosi a $786$?
 ( ) La probabilità torna a un milionesimo. | Per quello servono circa altri $785$ passi.
 ( ) La probabilità si dimezza. | Si dimezza dopo circa $390$ passi in più.

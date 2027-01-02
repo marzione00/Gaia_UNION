@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre domande, una sola risposta ¦ Three questions, a single answer
+::: problema Applicazioni comuni della decomposizione ¦ Common applications of the decomposition
 Una fotografia in bianco e nero di mille righe per ottocento colonne contiene ottocentomila numeri: quanti ne servono davvero? Un servizio di film conosce pochi voti per ogni utente: come indovina quelli mancanti? Un programma risolve un sistema lineare e restituisce un numero con sedici cifre: quante sono vere?
 @ A black and white photograph of one thousand rows by eight hundred columns contains eight hundred thousand numbers: how many are really needed? A film service knows few ratings for each user: how does it guess the missing ones? A program solves a linear system and returns a number with sixteen digits: how many are true?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Distance blurs all details in the same way. A matrix blurs only certain directions, and the decomposition says which.
 
 # esperimento
-::: previsione Un centesimo di differenza ¦ One hundredth of a difference
+::: previsione Sensibilità di un sistema mal condizionato ¦ Sensitivity of an ill-conditioned system
 Il sistema $3x+2{,}5y=5{,}5$, $2{,}5x+2y=4{,}5$ ha soluzione $(1,1)$. Il primo termine noto viene misurato di nuovo e risulta $5{,}51$. Di quanto cambia la soluzione?
 @ The system $3x+2.5y=5.5$, $2.5x+2y=4.5$ has solution $(1,1)$. The first constant term is measured again and turns out to be $5.51$. How much does the solution change?
 ( ) Di circa un centesimo.
@@ -94,7 +94,7 @@ Una regola pratica: risolvendo un sistema con $\kappa\approx 10^p$ si perdono ci
 @ | $10^{16}$ | indistinguishable from a matrix without an inverse | change the question |
 Quando l'inversione è pericolosa si rinuncia a una parte del risultato. **Troncare** significa ignorare gli strati con $\sigma_i$ sotto una soglia. **Regolarizzare** significa sostituire $\tfrac1{\sigma_i}$ con $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$: per $\sigma_i$ grande non cambia quasi nulla, per $\sigma_i$ piccolo il fattore si spegne con dolcezza.
 @ When inversion is dangerous we give up part of the result. **Truncating** means ignoring the layers with $\sigma_i$ below a threshold. **Regularising** means replacing $\tfrac1{\sigma_i}$ with $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$: for large $\sigma_i$ almost nothing changes, for small $\sigma_i$ the factor fades out gently.
-::: approfondimento Rimettere a fuoco una fotografia ¦ Bringing a photograph back into focus
+::: approfondimento Ricostruzione di un'immagine mossa ¦ Deblurring of an image
 Una foto mossa è l'immagine nitida moltiplicata per una matrice, che sostituisce ogni punto con una media dei vicini. Conoscendo il movimento la matrice è nota, e sembrerebbe bastare l'inversa. Il risultato di quell'inversa è un mare di puntini senza forma. La sfocatura cancella quasi del tutto i dettagli fini, cioè ha valori singolari piccolissimi in quelle direzioni, e il ritorno li ingrandisce insieme al rumore del sensore. Con la regolarizzazione si ottiene un'immagine più nitida della foto e meno dell'originale. Il telescopio Hubble, lanciato con uno specchio difettoso nel 1990, fu usato per tre anni con tecniche di questa famiglia, in attesa della riparazione.
 @ A blurred photo is the sharp image multiplied by a matrix, which replaces every point with an average of its neighbours. Knowing the movement the matrix is known, and its inverse would seem to be enough. The result of that inverse is a sea of shapeless dots. Blurring erases fine details almost entirely, that is it has tiny singular values in those directions, and the way back enlarges them together with the noise of the sensor. With regularisation we obtain an image sharper than the photo and less sharp than the original. The Hubble telescope, launched with a defective mirror in 1990, was used for three years with techniques of this family, while waiting for the repair.
 :::
@@ -108,7 +108,7 @@ Una foto mossa è l'immagine nitida moltiplicata per una matrice, che sostituisc
 @ **Why avoid the normal equations.** The eigenvalues of $A^{\mathsf T}A$ are the $\sigma_i^2$, so $\kappa(A^{\mathsf T}A)=\kappa(A)^2$. A problem that cost six digits costs twelve. $\square$
 
 # esempi
-::: esempio Una fotografia più leggera ¦ A lighter photograph
+::: esempio Compressione di un'immagine ¦ Compression of an image
 Per una foto di $1000\times 800$ pixel si conservano $50$ strati. Quanto si risparmia?
 @ For a photo of $1000\times 800$ pixels we store $50$ layers. How much do we save?
 **Il conto.** $50\cdot(1000+800+1)=90\,050$ numeri al posto di $800\,000$: circa l'$11\%$.
@@ -118,7 +118,7 @@ Per una foto di $1000\times 800$ pixel si conservano $50$ strati. Quanto si risp
 **Quando funziona.** Grandi zone uniformi e linee orizzontali o verticali richiedono pochi strati. Una diagonale netta ne richiede moltissimi, perché ogni riga è diversa dalle altre. I formati comuni per le immagini usano altre basi, pensate per l'occhio e più economiche.
 @ **When it works.** Large uniform areas and horizontal or vertical lines require few layers. A sharp diagonal requires very many, because every row differs from the others. The common image formats use other bases, designed for the eye and more economical.
 :::
-::: esempio Indovinare un voto ¦ Guessing a rating
+::: esempio Previsione di un voto ¦ Prediction of a rating
 Due tendenze, avventura e romanticismo. Tre film le contengono così: $(1;\,0)$, $(0{,}8;\,0{,}2)$, $(0;\,1)$. Un'utente ha dato $2$ al primo film e $4$ al terzo. Che voto darebbe al secondo?
 @ Two tendencies, adventure and romance. Three films contain them as follows: $(1;\,0)$, $(0.8;\,0.2)$, $(0;\,1)$. A user gave $2$ to the first film and $4$ to the third. What rating would she give to the second?
 **I gusti.** Il primo e il terzo film sono «puri», quindi il suo vettore di gusti è $(2,4)$.
@@ -128,7 +128,7 @@ Due tendenze, avventura e romanticismo. Tre film le contengono così: $(1;\,0)$,
 **La realtà.** Nessuno conosce in anticipo le tendenze, e la tabella ha più caselle vuote che piene. Si cercano $F$ e $G$ che riproducano bene i voti noti, e in quel caso la decomposizione va sostituita con un procedimento che ignori i vuoti. L'idea del rango basso resta il motore di tutto. Resta anche il rischio: un sistema che propone soltanto ciò che somiglia al passato restringe a poco a poco il panorama.
 @ **The reality.** Nobody knows the tendencies in advance, and the table has more empty cells than full ones. We look for $F$ and $G$ that reproduce the known ratings well, and in that case the decomposition must be replaced by a procedure that ignores the gaps. The idea of low rank remains the engine of it all. A risk remains too: a system that proposes only what resembles the past gradually narrows the view.
 :::
-::: esempio Rinunciare a una direzione ¦ Giving up a direction
+::: esempio Troncamento di una direzione instabile ¦ Truncation of an unstable direction
 Per il sistema dell'esperimento, con dato $5{,}51$, confrontare la soluzione esatta e quella con uno strato solo.
 @ For the system of the experiment, with the value $5.51$, compare the exact solution and the one with a single layer.
 **L'esatta.** $(0{,}92;\;1{,}10)$, molto sensibile al dato.
@@ -205,21 +205,21 @@ Il primo strato coglie soltanto le due direzioni prevalenti, il terzo mostra gi�
 @ The first layer catches only the two prevailing directions, the third already shows a face, the fifth is exact: the figure is symmetric and has rank $5$. Storing it costs $5\cdot27=135$ numbers against $160$, a modest saving, because the drawing is small. The gain grows with size.
 
 # errori
-::: errore Giudicare dal determinante ¦ Judging from the determinant
+::: errore Condizionamento giudicato dal determinante ¦ Conditioning judged from the determinant
 $0{,}1\,I$ in dimensione $20$ ha determinante $10^{-20}$ e condizionamento $1$: si inverte senza alcun rischio. La matrice dell'esperimento ha determinante $-0{,}25$ e condizionamento $102$.
 @ $0.1\,I$ in dimension $20$ has determinant $10^{-20}$ and condition number $1$: it can be inverted without any risk. The matrix of the experiment has determinant $-0.25$ and condition number $102$.
 :::
-::: errore Fidarsi del controllo per sostituzione ¦ Trusting the check by substitution
+::: errore Verifica per sostituzione ¦ Check by substitution
 Con una matrice mal condizionata una soluzione molto sbagliata può soddisfare le equazioni quasi perfettamente. Nell'esempio due soluzioni che differiscono di circa due decimi danno termini noti uguali a meno di un centesimo circa.
 @ With an ill-conditioned matrix a very wrong solution can satisfy the equations almost perfectly. In the example two solutions that differ by about two tenths give constant terms equal to within about one hundredth.
 :::
-::: errore Dare la colpa al programma ¦ Blaming the program
+::: errore Condizionamento attribuito all'algoritmo ¦ Conditioning attributed to the algorithm
 Il condizionamento appartiene al problema. Un algoritmo perfetto, con dati imprecisi, darebbe la stessa incertezza. Per migliorare occorrono altre misure, scelte in modo che le righe della matrice puntino in direzioni ben diverse.
 @ The conditioning belongs to the problem. A perfect algorithm, with imprecise data, would give the same uncertainty. To improve we need other measurements, chosen so that the rows of the matrix point in clearly different directions.
 :::
 
 # esercizi
-::: esercizio Il condizionamento di una diagonale ¦ The conditioning of a diagonal matrix [base]
+::: esercizio Numero di condizionamento di matrici semplici ¦ Condition number of simple matrices [base]
 Calcola $\kappa$ per $\begin{pmatrix}100&0\\0&0{,}5\end{pmatrix}$ e per una rotazione.
 @ Calculate $\kappa$ for $\begin{pmatrix}100&0\\0&0.5\end{pmatrix}$ and for a rotation.
 >>> soluzione
@@ -229,7 +229,7 @@ Calcola $\kappa$ per $\begin{pmatrix}100&0\\0&0{,}5\end{pmatrix}$ e per una rota
 **La rotazione.** Tutti i valori singolari sono $1$, quindi $\kappa=1$. Le rotazioni conservano gli errori senza ingrandirli, e per questo gli algoritmi affidabili le usano volentieri.
 @ **The rotation.** All the singular values are $1$, so $\kappa=1$. Rotations preserve errors without enlarging them, which is why reliable algorithms use them gladly.
 :::
-::: esercizio Quanti numeri conservare ¦ How many numbers to store [base]
+::: esercizio Numero di strati conveniente ¦ Advantageous number of layers [base]
 Un'immagine è $600\times 400$. Quanti strati si possono conservare usando al massimo un quinto dei numeri di partenza?
 @ An image is $600\times 400$. How many layers can be stored using at most one fifth of the original numbers?
 >>> soluzione
@@ -239,7 +239,7 @@ Un'immagine è $600\times 400$. Quanti strati si possono conservare usando al ma
 **Gli strati.** Ciascuno ne chiede $1001$: $\tfrac{48\,000}{1001}\approx 47{,}95$, quindi $47$.
 @ **The layers.** Each requires $1001$: $\tfrac{48\,000}{1001}\approx 47.95$, so $47$.
 :::
-::: esercizio Cifre perdute ¦ Lost digits [medio]
+::: esercizio Perdita di cifre significative ¦ Loss of significant digits [medio]
 I dati di un sistema hanno sei cifre affidabili e $\kappa\approx 3\cdot10^4$. Quante cifre della soluzione sono credibili? E se si passa dalle equazioni normali in un calcolo con sei cifre?
 @ The data of a system have six reliable digits and $\kappa\approx 3\cdot10^4$. How many digits of the solution are credible? And if we go through the normal equations in a calculation with six digits?
 >>> soluzione
@@ -249,7 +249,7 @@ I dati di un sistema hanno sei cifre affidabili e $\kappa\approx 3\cdot10^4$. Qu
 **Con le equazioni normali.** $\kappa^2\approx 9\cdot10^8$: si perdono nove cifre su sei, cioè il risultato è privo di valore.
 @ **With the normal equations.** $\kappa^2\approx 9\cdot10^8$: nine digits are lost out of six, that is the result is worthless.
 :::
-::: esercizio Regolarizzare ¦ Regularising [medio]
+::: esercizio Regolarizzazione di Tikhonov ¦ Tikhonov regularisation [medio]
 Con $\sigma_1=10$, $\sigma_2=0{,}01$ e $\alpha=0{,}01$ confronta $\tfrac1{\sigma_i}$ e $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$.
 @ With $\sigma_1=10$, $\sigma_2=0.01$ and $\alpha=0.01$ compare $\tfrac1{\sigma_i}$ and $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$.
 >>> soluzione
@@ -262,7 +262,7 @@ Con $\sigma_1=10$, $\sigma_2=0{,}01$ e $\alpha=0{,}01$ confronta $\tfrac1{\sigma
 **Il passaggio.** La transizione avviene attorno a $\sigma=\sqrt\alpha=0{,}1$, che fa quindi da soglia morbida.
 @ **The transition.** The changeover happens around $\sigma=\sqrt\alpha=0.1$, which thus acts as a soft threshold.
 :::
-::: esercizio Misure ben scelte ¦ Well chosen measurements [avanzato]
+::: esercizio Scelta ottimale di due misure ¦ Optimal choice of two measurements [avanzato]
 Si possono misurare due combinazioni $\cos\theta_i\,x+\sin\theta_i\,y$ con $\theta_1=0$ e $\theta_2=\theta$ a scelta. Per quale $\theta$ il condizionamento è migliore, e quanto vale in generale?
 @ We can measure two combinations $\cos\theta_i\,x+\sin\theta_i\,y$ with $\theta_1=0$ and $\theta_2=\theta$ to be chosen. For which $\theta$ is the conditioning best, and what is it in general?
 >>> soluzione
@@ -280,7 +280,7 @@ Si possono misurare due combinazioni $\cos\theta_i\,x+\sin\theta_i\,y$ con $\the
 :::
 
 # domande
-::: domanda Una lista di valori ¦ A list of values
+::: domanda Decadimento dei valori singolari e compressione ¦ Decay of the singular values and compression
 I valori singolari di una matrice $100\times 100$ sono $1,\,\tfrac12,\,\tfrac14,\,\tfrac18,\dots$, ognuno la metà del precedente. Che cosa si può dire?
 @ The singular values of a $100\times 100$ matrix are $1,\,\tfrac12,\,\tfrac14,\,\tfrac18,\dots$, each half of the previous one. What can we say?
 ( ) È facile da comprimere e da invertire. | L'inversione richiede di dividere per $2^{-99}$: con sedici cifre è senza speranza.
@@ -290,7 +290,7 @@ I valori singolari di una matrice $100\times 100$ sono $1,\,\tfrac12,\,\tfrac14,
 ( ) È difficile da comprimere e facile da invertire. | Sarebbe il caso di valori tutti simili.
 @ It is hard to compress and easy to invert. | That would be the case with all similar values.
 :::
-::: domanda Moltiplicare per mille ¦ Multiplying by a thousand
+::: domanda Invarianza del condizionamento per scala ¦ Scale invariance of the conditioning
 Si moltiplicano tutte le equazioni di un sistema per $1000$. Che cosa succede a $\kappa$?
 @ All the equations of a system are multiplied by $1000$. What happens to $\kappa$?
 (x) Resta uguale. | Tutti i valori singolari crescono dello stesso fattore, e il rapporto si conserva.
@@ -300,7 +300,7 @@ Si moltiplicano tutte le equazioni di un sistema per $1000$. Che cosa succede a 
 ( ) Diminuisce, perché i numeri sono più grandi. | La grandezza dei numeri è indifferente: conta il loro rapporto.
 @ It decreases, because the numbers are larger. | The size of the numbers is irrelevant: what counts is their ratio.
 :::
-::: domanda Chi ha nominato i fattori ¦ Who named the factors
+::: domanda Interpretazione dei fattori latenti ¦ Interpretation of latent factors
 In un sistema di raccomandazione il terzo fattore latente ha valori alti per film molto diversi fra loro. Che cosa si conclude?
 @ In a recommendation system the third latent factor has high values for very different films. What do we conclude?
 ( ) Che il calcolo è sbagliato. | Il fattore riduce l'errore sui voti, e può farlo senza avere un nome.

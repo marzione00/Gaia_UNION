@@ -567,3 +567,20 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | kernel quantistico, somiglianza | quantum kernel, similarity |
 | ricarica dei dati | data re-uploading |
 | concentrazione esponenziale | exponential concentration |
+| codifica superdensa | superdense coding |
+| coppia intrecciata, legame | entangled pair, bond |
+| fedeltà, distillazione | fidelity, distillation |
+| tratto, ripetitore | stretch, repeater |
+| scambio di entanglement | entanglement swapping |
+| posizioni tenute, chiave grezza | kept positions, sifted key |
+| intercettazione, stati esca | eavesdropping, decoy states |
+| riconciliazione, parità | reconciliation, parity |
+| amplificazione della riservatezza | privacy amplification |
+| scatti al buio | dark counts |
+| reticolo, base storta, riduzione | lattice, skewed basis, reduction |
+| apprendimento con errori, tremito | learning with errors, tremor |
+| maschera, scarto | mask, residual |
+| reticolo a moduli | module lattice |
+| incapsulamento di una chiave | key encapsulation |
+| catena di impronte, cifre di controllo | hash chain, check digits |
+| scambio ibrido, stretta di mano | hybrid exchange, handshake |

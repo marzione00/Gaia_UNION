@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A full mailbox
+::: problema Spam filter
 Out of a hundred messages received forty are unwanted. No single word is enough to recognise them: “free” also appears in some honest messages, “meeting” in some scams. How can a program put together dozens of such weak clues and decide in a thousandth of a second?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two opposing words
+::: previsione Combination of two words
 “Free” appears in thirty unwanted messages in a hundred and in two good ones in a hundred; “meeting” in one unwanted in a hundred and in ten good in a hundred. A message contains both, and the unwanted are forty in a hundred. How likely is it to be unwanted?
 ( ) About $90\%$: “free” is a strong signal.
 (x) $50\%$.
@@ -82,7 +82,7 @@ If hiding a good message costs $c$ times as much as letting an unwanted one thro
 | surgery | disease | symptoms, tests | depends on the disease and the treatment |
 | courtroom | guilt | evidence, witnesses | convicting an innocent person |
 
-::: approfondimento One square too many
+::: approfondimento Statistical error in an English trial
 In England, at the end of the 1990s, a mother lost two children in the cot and was accused of having killed them. An expert told the jury that the probability of two natural deaths was one in $73$ million: he had squared the estimate of one in $8543$ valid for a single case. The errors were two. The two deaths could have a common family cause, so the square was illegitimate. Moreover that number was the probability of the fact if the accused was innocent, and it was heard as the probability that she was innocent. A double murder is extremely rare too, and the comparison had to be made between the two rarities. The Royal Statistical Society protested publicly in 2001; the conviction was quashed in 2003.
 :::
 
@@ -96,7 +96,7 @@ In England, at the end of the 1990s, a mother lost two children in the cot and w
 
 ## Worked examples {#esempi}
 
-::: esempio A match in a large city
+::: esempio Match of a genetic trace
 A genetic trace matches that of one person in a million. In a city of two million inhabitants someone who matches is found, searching at random in an archive and with no other clues. How likely are they to be the source of the trace?
 
 **The crowd.** Suppose the source lives in the city. Besides them we expect another $\tfrac{2\,000\,000-1}{1\,000\,000}\approx 2$ people to match.
@@ -106,7 +106,7 @@ A genetic trace matches that of one person in a million. In a city of two millio
 **The comparison.** “One in a million” describes the rarity of the match. A few ordinary clues, such as presence at the scene, are enough to raise the odds a great deal: genetic evidence is very strong together with something else, weak alone.
 :::
 
-::: esempio When to hide a message
+::: esempio Decision threshold with unequal costs
 Losing a good message costs as much as reading fifty unwanted ones. With “free” the confidence is $90.9\%$. Should it be hidden?
 
 **The threshold.** Odds greater than $50$, that is a probability greater than $\tfrac{50}{51}\approx 98\%$.
@@ -116,7 +116,7 @@ Losing a good message costs as much as reading fifty unwanted ones. With “free
 **Another clue.** A second word with a factor of $6$ would take the odds to $60$, above the threshold.
 :::
 
-::: esempio Looking in the right place
+::: esempio Bayesian search for a lost object
 A ship has lost a container: in zone A with probability $0.6$, in zone B with probability $0.4$. Every day one zone can be explored, and if the container is there it is found with probability $0.8$. In what order should we search?
 
 **The first day.** In A success has probability $0.48$, in B $0.32$: we start from A.
@@ -162,21 +162,21 @@ The function $\tfrac1{1+e^{-x}}$, which turns the total weight back into a proba
 
 ## Common mistakes {#errori}
 
-::: errore Counting twin words as separate clues
+::: errore Dependent words counted separately
 “Prize” and “win” often come together. The naive filter adds two full votes and becomes overconfident. The ranking of the messages usually stays good, and the declared probabilities should be taken with caution.
 :::
 
-::: errore Leaving a zero in the estimates
+::: errore Zero estimates from missing data
 A word absent from the archive of good messages would have probability zero, and a single proper name would condemn any letter. The imaginary observation added to every count avoids the problem.
 :::
 
-::: errore Presenting the rarity of a fact as proof of guilt
+::: errore Prosecutor's fallacy
 A fact that is rare if the accused is innocent may be rare even if they are guilty. What counts is the ratio between the two rarities, and then the starting odds.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three words [base]
+::: esercizio Product of three factors [base]
 Starting odds $2:3$. A message contains three words with factors $15$, $4$ and $0.5$. How likely is it to be unwanted?
 >>> soluzione
 **The product.** $\tfrac23\cdot 15\cdot 4\cdot 0.5=20$.
@@ -184,7 +184,7 @@ Starting odds $2:3$. A message contains three words with factors $15$, $4$ and $
 **The probability.** $\tfrac{20}{21}\approx 95.2\%$.
 :::
 
-::: esercizio Never seen [base]
+::: esercizio Laplace's rule of succession [base]
 A component has passed ten tests out of ten. What probability of failure at the next test does the rule $\tfrac{k+1}{n+2}$ give? And after a hundred tests passed?
 >>> soluzione
 **Ten.** Zero failures: $\tfrac{0+1}{10+2}=\tfrac1{12}\approx 8.3\%$.
@@ -192,7 +192,7 @@ A component has passed ten tests out of ten. What probability of failure at the 
 **A hundred.** $\tfrac1{102}\approx 1\%$. The absence of failures reassures in proportion to the number of trials, and never completely.
 :::
 
-::: esercizio The threshold of an alarm [medio]
+::: esercizio Optimal threshold for an alarm [medio]
 Stopping a sound plant costs $2000$ euros; leaving a faulty plant running costs $100\,000$ euros. From what probability of a fault is it worth stopping it?
 >>> soluzione
 **The two mean costs.** Stopping: $2000\,(1-p)$. Continuing: $100\,000\,p$.
@@ -202,7 +202,7 @@ Stopping a sound plant costs $2000$ euros; leaving a faulty plant running costs 
 **The reading.** Here we act even when the fault is unlikely, the opposite of the mail.
 :::
 
-::: esercizio The two rarities [medio]
+::: esercizio Comparison of two rare explanations [medio]
 A fact has probability $10^{-6}$ if the accused is innocent and $10^{-7}$ if guilty. The prosecution says: “the innocent explanation has one chance in a million”. What does the ratio say?
 >>> soluzione
 **The ratio.** $\tfrac{10^{-7}}{10^{-6}}=\tfrac1{10}$ in favour of guilt: the fact is ten times more expected if the accused is innocent.
@@ -210,7 +210,7 @@ A fact has probability $10^{-6}$ if the accused is innocent and $10^{-7}$ if gui
 **The conclusion.** The evidence clears the accused, although the innocent explanation is extremely rare.
 :::
 
-::: esercizio Two twin words [avanzato]
+::: esercizio Correction for correlated words [avanzato]
 Among the unwanted “prize” and “win” always appear together, in thirty messages in a hundred; among the good they always appear together, in two in a hundred. Compare the true odds and those of the naive filter for a message that contains them, starting from $2:3$.
 >>> soluzione
 **The true ones.** The two words are a single clue, with factor $15$: odds $10$, probability $90.9\%$.
@@ -222,21 +222,21 @@ Among the unwanted “prize” and “win” always appear together, in thirty m
 
 ## Did you get it? {#domande}
 
-::: domanda What the filter assumes
+::: domanda Assumption of the naive classifier
 The naive filter assumes that words are:
 ( ) Independent in the whole mailbox. | If they were independent there, the words typical of the unwanted would be scattered at random, and useless.
 (x) Independent within each of the two groups. | It is conditional independence, which allows the weights to be added.
 ( ) Equally frequent in the two groups. | In this case every weight would be zero.
 :::
 
-::: domanda Higher costs
+::: domanda Threshold as the costs vary
 The cost of losing a good message doubles. What changes?
 ( ) The probability that a message is unwanted. | Probabilities describe the facts; costs concern the choice.
 ( ) The weights of the words. | They come from the counts in the archive, which stay the same.
 (x) The threshold, whose odds double. | From $c$ to $2c$: stronger clues are needed to hide.
 :::
 
-::: domanda The neutral word
+::: domanda Word without informative value
 “The” appears in ninety unwanted messages in a hundred and in ninety good ones in a hundred. How much does it weigh?
 (x) Zero: $\ln 1=0$. | What counts is the comparison between the groups, and here they are equal.
 ( ) A lot, because it is very frequent. | High frequency, equal in the two groups, leaves the odds as they were.

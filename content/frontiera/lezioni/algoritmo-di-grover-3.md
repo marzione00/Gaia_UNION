@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre condizioni per una riunione
+::: problema Formula logica come problema di ricerca
 Anna, Bruno e Carla decidono chi viene alla riunione. Deve esserci almeno uno fra Anna e Bruno. Se viene Anna deve venire anche Carla. Bruno e Carla insieme litigano, e quindi al più uno dei due. Chi può venire? E come si spiega tutto questo a una porta quantistica?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la formula ha tre lettere e tre condizioni. In alto c'è il circuito della scatola: i fili alti sono le lettere, quelli bassi i qubit di servizio. In basso le probabilità degli otto casi.
 
-::: previsione Quanti passi per la riunione
+::: previsione Iterazioni per due soluzioni su otto
 Le tre condizioni hanno due soluzioni su otto casi. Quanti passi di ricerca servono, e con quale probabilità si riesce?
 ( ) Due passi, quasi con certezza.
 (x) Un passo, con certezza.
@@ -83,7 +83,7 @@ Con il tetto che cresce di un quinto ogni volta, fino a $\sqrt N$, una soluzione
 
 È un limite prudente: in pratica il costo è circa il doppio di quello che si pagherebbe conoscendo $M$. Quando le soluzioni mancano del tutto il metodo continuerebbe per sempre. Dopo un numero fissato di tentativi falliti ci si ferma, e si conclude che probabilmente non esistono.
 
-::: approfondimento Un servizio alla volta
+::: approfondimento Riuso dei qubit di servizio
 Con molte clausole i qubit di servizio diventano la voce più cara. Si può usarne uno solo che **conta** le clausole vere, invece di uno per ciascuna: un contatore di $\lceil\log_2(m+1)\rceil$ qubit, che ogni clausola fa avanzare di uno. Il segno si mette se il contatore vale $m$, e poi si conta all'indietro. Con $200$ clausole si passa da $200$ qubit a $8$, più uno per la clausola in esame, e in cambio ogni clausola costa di più. Lo scambio fra spazio e tempo è lo stesso dei programmi ordinari.
 :::
 
@@ -99,7 +99,7 @@ Si ottiene scrivendo $\sin^2\beta=\tfrac12(1-\cos2\beta)$ e sommando i coseni di
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le due soluzioni della riunione
+::: esempio Soluzioni e porta di una clausola
 Trova a mano chi può venire, e scrivi la porta della clausola $a\vee b$.
 
 **Se Anna viene.** Viene anche Carla, e quindi Bruno resta a casa: $abc=101$.
@@ -109,7 +109,7 @@ Trova a mano chi può venire, e scrivi la porta della clausola $a\vee b$.
 **La clausola.** $X$ sul servizio, che va a $1$. $X$ su $a$ e su $b$, Toffoli con controlli $a$ e $b$, $X$ su $a$ e su $b$. Il servizio si spegne soltanto se $a$ e $b$ erano entrambi $0$.
 :::
 
-::: esempio Due turni per quattro colleghi
+::: esempio Colorazione di un ciclo con due colori
 Quattro colleghi siedono in cerchio, e i vicini devono stare in turni diversi. Un bit per persona dice il turno. Com'è fatta la scatola? Quanti passi servono?
 
 **Le condizioni.** Quattro, una per coppia di vicini: $x_i\neq x_j$. Due CNOT verso un servizio scrivono $x_i\oplus x_j$, che vale $1$ se sono diversi: nessuna Toffoli.
@@ -119,7 +119,7 @@ Quattro colleghi siedono in cerchio, e i vicini devono stare in turni diversi. U
 **I passi.** Le soluzioni sono $0101$ e $1010$, due su sedici: la stessa quota di una su otto. Due passi, con probabilità $\tfrac{121}{128}\approx94{,}5\%$.
 :::
 
-::: esempio Una formula vera
+::: esempio Costo di una formula con $200$ clausole
 Una formula ha $50$ lettere e $200$ clausole di tre lettere, con una soluzione. Stima le porte Toffoli dell'intera ricerca, contando tre Toffoli per ogni $X$ con tre controlli e $400$ per la $Z$ finale.
 
 **La scatola.** $2\cdot200\cdot3+400=1600$ Toffoli.
@@ -176,21 +176,21 @@ In Q# la coppia `within` e `apply` scrive da sola la parte che disfa. L'ultima r
 
 ## Gli errori tipici {#errori}
 
-::: errore Lasciare alzate le bandierine
+::: errore Qubit di servizio lasciati sporchi
 Senza la terza parte ogni caso porta con sé i propri servizi, e i casi con servizi diversi smettono di interferire. Il ribaltamento lavora su gruppi separati, e la soluzione cresce molto meno.
 :::
 
-::: errore Dimenticare di controllare la lettura
+::: errore Verifica della lettura omessa
 La lettura è sbagliata ogni tanto anche con il numero giusto di passi, e quasi sempre se le soluzioni non esistono. Il controllo ordinario costa una domanda sola e va sempre fatto.
 :::
 
-::: errore Contare le domande e dimenticare le porte
+::: errore Interrogazioni contate senza le porte
 Una domanda contiene l'intera formula, scritta due volte. Con clausole lunghe o con conti aritmetici la scatola può costare milioni di porte, e il guadagno sulla radice deve ripagarle.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quali fili capovolgere [base]
+::: esercizio Circuito di una clausola con negazioni [base]
 Scrivi il circuito della clausola $\neg a\vee b\vee\neg c$. In quale caso il servizio si spegne?
 >>> soluzione
 **Il caso falso.** $a=1$, $b=0$, $c=1$.
@@ -198,7 +198,7 @@ Scrivi il circuito della clausola $\neg a\vee b\vee\neg c$. In quale caso il ser
 **Il circuito.** $X$ sul servizio, $X$ su $b$, una $X$ con controlli $a,b,c$ sul servizio, $X$ su $b$. Si capovolge soltanto la lettera affermata.
 :::
 
-::: esercizio Contare i casi [base]
+::: esercizio Conteggio delle soluzioni di una formula [base]
 Quante soluzioni ha $(a\vee b)\wedge(\neg a\vee c)$? Quale probabilità di riuscire dà un passo?
 >>> soluzione
 **Le soluzioni.** Con $a=1$ serve $c=1$, e $b$ è libero: $101$, $111$. Con $a=0$ serve $b=1$, e $c$ è libero: $010$, $011$. In tutto quattro.
@@ -206,7 +206,7 @@ Quante soluzioni ha $(a\vee b)\wedge(\neg a\vee c)$? Quale probabilità di riusc
 **Un passo.** Metà dei casi: l'angolo è $45°$ e la probabilità resta $\tfrac12$. Tirare a sorte e controllare fa altrettanto.
 :::
 
-::: esercizio La bandierina rimasta su [medio]
+::: esercizio Effetto di un residuo non cancellato [medio]
 Due bit, soluzione $11$. La scatola scrive su un servizio se $x=11$, mette il segno e **non** disfa. Dopo il ribaltamento sui due bit, con quale probabilità si legge $11$? Quanto sarebbe disfacendo?
 >>> soluzione
 **Lo stato.** $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}\bigr)\ket0-\tfrac12\ket{11}\ket1$: due gruppi che non si mescolano.
@@ -218,7 +218,7 @@ Due bit, soluzione $11$. La scatola scrive su un servizio se $x=11$, mette il se
 **Il totale.** $\tfrac9{16}+\tfrac1{16}=\tfrac58$. Disfacendo, un passo su quattro casi dà la certezza.
 :::
 
-::: esercizio Un tentativo su quattro [medio]
+::: esercizio Numero medio di tentativi [medio]
 Il tetto è già abbastanza alto e ogni tentativo riesce con probabilità almeno $\tfrac14$. Dopo quanti fallimenti di fila si può dire «non ci sono soluzioni» con un rischio sotto uno su mille?
 >>> soluzione
 **Il conto.** Se una soluzione esistesse, $k$ fallimenti avrebbero probabilità al più $0{,}75^k$.
@@ -228,7 +228,7 @@ Il tetto è già abbastanza alto e ogni tentativo riesce con probabilità almeno
 **Il significato.** «Sì» si dimostra con la soluzione in mano. «No» resta una conclusione probabile, resa sicura quanto si vuole ripetendo.
 :::
 
-::: esercizio La media dei seni [avanzato]
+::: esercizio Somma di coseni in progressione [avanzato]
 Dimostra che $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)}{2\sin2\theta}$, e ricava la formula della dimostrazione.
 >>> soluzione
 **Un prodotto.** $2\sin2\theta\cos\bigl((4k+2)\theta\bigr)=\sin\bigl((4k+4)\theta\bigr)-\sin(4k\theta)$.
@@ -240,21 +240,21 @@ Dimostra che $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)
 
 ## Hai capito? {#domande}
 
-::: domanda A che servono i qubit in più
+::: domanda Impiego temporaneo dei qubit ausiliari
 Alla fine della scatola i qubit di servizio sono tutti a $0$. Perché averli usati?
 ( ) Per ricordare quali casi sono soluzioni. | Se lo ricordassero, i casi smetterebbero di interferire.
 (x) Per tenere i risultati intermedi finché il segno è messo. | Dopo il segno si cancellano, e resta soltanto quello.
 ( ) Per rendere la misura più precisa. | Nessuno li misura.
 :::
 
-::: domanda Una lettura sbagliata
+::: domanda Ripetizione dopo una lettura errata
 Hai cercato con un numero di passi scelto a caso e la lettura non rispetta le condizioni. Che cosa fai?
 (x) Alzi il tetto e riparti da capo. | Quando il tetto è abbastanza alto, almeno un tentativo su quattro riesce.
 ( ) Aggiungi altri passi allo stesso stato. | La lettura l'ha distrutto.
 ( ) Concludi che non ci sono soluzioni. | Un fallimento capita spesso anche se le soluzioni esistono.
 :::
 
-::: domanda Il costo di una domanda
+::: domanda Costo in funzione del numero di clausole
 Raddoppi il numero di clausole e lasci uguali le lettere e le soluzioni. Che cosa succede al costo della ricerca?
 ( ) Cresce di $\sqrt2$, come tutto nella ricerca quantistica. | La radice riguarda i casi, e la formula si calcola per intero.
 (x) Raddoppiano le porte di ogni passo, e il numero di passi resta lo stesso. | I passi dipendono dalla quota di soluzioni.

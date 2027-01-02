@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema What an arrow and a polynomial have in common
+::: problema Common structure of vectors and polynomials
 Two arrows are added by placing them one after the other. Two polynomials are added by collecting like terms. Two sounds are added when two instruments play together. They are very distant objects, and for each we can ask how many ingredients are needed to build them all. Is it better to solve the problem three times, or only once?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many numbers to describe a parabola
+::: previsione Dimension of the space of parabolas
 The polynomials of degree at most $2$ form a space. How many numbers are needed to identify one, and which group of polynomials is a basis?
 ( ) Two numbers, the highest degree and the leading coefficient; basis $x,\;x^2$.
 (x) Three numbers; for example $1,\;x-1,\;(x-1)^2$ is a basis.
@@ -91,7 +91,7 @@ $$\parte{v}{\vect{v}}=\parte{c}{c_1}\parte{b}{\vect{b}_1}+\parte{c}{c_2}\parte{b
 
 When we know the dimension $n$, half of the work is already done: $n$ independent vectors necessarily generate the whole space, and $n$ vectors that generate the space are necessarily independent. It is therefore enough to check one of the two properties.
 
-::: approfondimento Other numbers in place of the reals
+::: approfondimento Vector spaces over other fields
 In the definition the coefficients are real numbers, and at no step does it really matter that they are: all we need is to be able to add, multiply and divide by non-zero numbers. We can therefore use complex numbers, as quantum mechanics does, or an arithmetic with only two numbers, $0$ and $1$, in which $1+1=0$. In this second case the vectors are words of bits, addition is the difference bit by bit, and a space of dimension $k$ contains exactly $2^k$ elements. Bases, dimension and theorems remain those of this lesson. This is how the codes that correct transmission errors are born.
 :::
 
@@ -109,7 +109,7 @@ It is enough for each bracket to be zero. This is a homogeneous system with $n$ 
 
 ## Worked examples {#esempi}
 
-::: esempio Subspaces and sets that are not
+::: esempio Checking the subspace properties
 Which of these subsets of $\mathbb{R}^2$ are subspaces: the line $y=2x$, the line $y=2x+1$, the first quadrant?
 
 **The line through the origin.** Adding $(a,2a)$ and $(b,2b)$ we get $(a+b,\,2(a+b))$, still on the line; the multiples too. It is a subspace of dimension $1$.
@@ -119,7 +119,7 @@ Which of these subsets of $\mathbb{R}^2$ are subspaces: the line $y=2x$, the lin
 **The quadrant.** It contains $\vect{0}$ and the sums, yet $-1\cdot(1,1)=(-1,-1)$ leaves it. One combination that escapes is enough to say no.
 :::
 
-::: esempio The polynomials that vanish at a point
+::: esempio Polynomials with a given root
 Find a basis of the polynomials $p$ of $\mathcal{P}_2$ with $p(2)=0$.
 
 **It is a subspace.** If $p(2)=0$ and $q(2)=0$, then also $(p+q)(2)=0$ and $(cp)(2)=0$.
@@ -129,7 +129,7 @@ Find a basis of the polynomials $p$ of $\mathcal{P}_2$ with $p(2)=0$.
 **The result.** The dimension is $2$, one less than $\mathcal{P}_2$: every independent linear condition removes one dimension.
 :::
 
-::: esempio The symmetric matrices
+::: esempio Dimension of the symmetric matrices
 A $2\times 2$ matrix is **symmetric** if it coincides with its transpose, that is $\begin{pmatrix}a&b\\b&d\end{pmatrix}$. What is their dimension?
 
 **The decomposition.** $a\begin{pmatrix}1&0\\0&0\end{pmatrix}+b\begin{pmatrix}0&1\\1&0\end{pmatrix}+d\begin{pmatrix}0&0\\0&1\end{pmatrix}$, with free coefficients: dimension $3$.
@@ -137,7 +137,7 @@ A $2\times 2$ matrix is **symmetric** if it coincides with its transpose, that i
 **In general.** For $n\times n$ matrices we choose the diagonal and the part above: $n+\tfrac{n(n-1)}{2}=\tfrac{n(n+1)}{2}$ numbers.
 :::
 
-::: esempio Three sounds and one too many
+::: esempio Linear dependence of three functions
 Are the functions $1$, $\cos 2t$ and $\sin^2 t$ independent?
 
 **The suspicion.** Three different graphs suggest three ingredients. Trigonometry reminds us, however, that $\cos 2t=1-2\sin^2 t$.
@@ -149,21 +149,21 @@ Are the functions $1$, $\cos 2t$ and $\sin^2 t$ independent?
 
 ## Common mistakes {#errori}
 
-::: errore Confusing a subspace with any subset
+::: errore Subspace confused with subset
 A circle, a segment, a parabola are subsets of the plane, and their combinations leave them. A subspace is closed under sums and multiples, which is why it is straight and passes through the origin.
 :::
 
-::: errore Confusing the dimension with the number of components
+::: errore Dimension confused with number of components
 A plane through the origin in $\mathbb{R}^3$ has dimension $2$, although its vectors have three components. The dimension counts the free parameters.
 :::
 
-::: errore Believing that the basis is unique
+::: errore Uniqueness attributed to the basis
 What is unique is the number of elements. There are infinitely many bases, and choosing the right one is often the decisive step: eigenvectors, sine and cosine functions, orthonormal bases are all choices of this kind.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Subspace or not [base]
+::: esercizio Subspaces of $\mathbb{R}^3$ [base]
 Which subsets of $\mathbb{R}^3$ are subspaces: $x+y+z=0$; $x+y+z=1$; $xy=0$?
 >>> soluzione
 **The first.** Yes: it is the set of solutions of a homogeneous equation, a plane through the origin.
@@ -173,7 +173,7 @@ Which subsets of $\mathbb{R}^3$ are subspaces: $x+y+z=0$; $x+y+z=1$; $xy=0$?
 **The third.** No: it contains $(1,0,0)$ and $(0,1,0)$, and the sum $(1,1,0)$ has $xy=1$.
 :::
 
-::: esercizio Counting dimensions [base]
+::: esercizio Dimension of matrix spaces [base]
 Find the dimension of the diagonal $3\times 3$ matrices, of the upper triangular ones and of the symmetric ones.
 >>> soluzione
 **Diagonal.** Three free numbers: $3$.
@@ -183,7 +183,7 @@ Find the dimension of the diagonal $3\times 3$ matrices, of the upper triangular
 **Symmetric.** Once the upper triangular part is chosen, the rest is forced: $6$ again.
 :::
 
-::: esercizio A basis of a plane [medio]
+::: esercizio Basis and coordinates on a plane [medio]
 Find a basis of the plane $2x-y+3z=0$ and the coordinates of $(1,5,1)$ with respect to it.
 >>> soluzione
 **The parameters.** From $y=2x+3z$: $(x,\,2x+3z,\,z)=x(1,2,0)+z(0,3,1)$.
@@ -193,7 +193,7 @@ Find a basis of the plane $2x-y+3z=0$ and the coordinates of $(1,5,1)$ with resp
 **The coordinates.** $(1,5,1)$ belongs to the plane, because $2-5+3=0$. With $x=1$ and $z=1$: $(1,2,0)+(0,3,1)=(1,5,1)$, coordinates $(1,1)$.
 :::
 
-::: esercizio Three polynomials [medio]
+::: esercizio Basis of a polynomial space [medio]
 Are the polynomials $1+x$, $x+x^2$, $1+x^2$ a basis of $\mathcal{P}_2$? Write $1$ as a combination of them.
 >>> soluzione
 **The determinant of the coordinates.** $\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$ has determinant $1(1-0)-0+1(1-0)=2$: the columns are independent.
@@ -203,7 +203,7 @@ Are the polynomials $1+x$, $x+x^2$, $1+x^2$ a basis of $\mathcal{P}_2$? Write $1
 **The combination.** $\tfrac12(1+x)-\tfrac12(x+x^2)+\tfrac12(1+x^2)=1$.
 :::
 
-::: esercizio Two planes that meet [avanzato]
+::: esercizio Intersection of two planes [avanzato]
 $U$ and $W$ are subspaces of $\mathbb{R}^3$, both of dimension $2$. Prove that they share at least a line.
 >>> soluzione
 **The vectors.** Let $\vect{u}_1,\vect{u}_2$ be a basis of $U$ and $\vect{w}_1,\vect{w}_2$ a basis of $W$. They are four vectors of $\mathbb{R}^3$, hence dependent.
@@ -217,21 +217,21 @@ $U$ and $W$ are subspaces of $\mathbb{R}^3$, both of dimension $2$. Prove that t
 
 ## Did you get it? {#domande}
 
-::: domanda A shortcut
+::: domanda Basis criterion by dimension
 In a space of dimension $5$ we find five independent vectors. What is left to check for them to be a basis?
 ( ) That they generate the space. | It is already guaranteed: if a vector were left out, adding it we would have six independent vectors.
 ( ) That they are perpendicular. | A basis can have any angles.
 (x) Nothing. | The right number and independence are enough together.
 :::
 
-::: domanda Polynomials of exact degree
+::: domanda Polynomials of fixed degree
 Do the polynomials of degree exactly $2$ form a vector space?
 (x) No, because $x^2+(1-x^2)=1$ has degree $0$. | The sum of two elements leaves the set, which moreover lacks the zero polynomial.
 ( ) Yes, of dimension $3$. | The space of polynomials of degree at most $2$ has dimension $3$.
 ( ) Yes, of dimension $1$, with basis $x^2$. | The multiples of $x^2$ form a space, yet $x^2+x$ has degree $2$ and is left out.
 :::
 
-::: domanda Conditions and dimension
+::: domanda Linear constraints and dimension
 In $\mathcal{P}_3$ consider the polynomials with $p(0)=0$ and $p(1)=0$. What is the dimension of this subspace?
 ( ) $1$ | The starting space has dimension $4$, one more than the degree.
 (x) $2$ | Two independent conditions remove two dimensions from $4$. A basis is $x(x-1)$, $x^2(x-1)$.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il secondo che riporta al 1901 ¦ The second that leads back to 1901
+::: problema Problema dell'anno 2038 ¦ Year 2038 problem
 Molti sistemi segnano l'ora contando i secondi passati dal primo gennaio 1970. Alcuni, più vecchi, tengono il conto in trentadue bit con il segno. Alle $03{:}14{:}07$ del 19 gennaio 2038, ora di Greenwich, il conto varrà $2\,147\,483\,647$. Un secondo dopo quegli orologi segneranno il 13 dicembre 1901. Perché proprio quella data, e perché un salto all'indietro?
 @ Many systems keep time by counting the seconds elapsed since the first of January 1970. Some older ones keep the count in thirty-two bits with a sign. At $03{:}14{:}07$ on 19 January 2038, Greenwich time, the count will be $2\,147\,483\,647$. One second later those clocks will show 13 December 1901. Why that very date, and why a jump backwards?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A car goes past $1000$ kilometres without consequences. A program that goes round in the same way carries on with a wrong number, and usually nobody is warned.
 
 # esperimento
-::: previsione Cento più cinquanta ¦ One hundred plus fifty
+::: previsione Somma che eccede l'intervallo ¦ Sum exceeding the range
 Una macchina somma $100$ e $50$ in otto bit e legge il risultato con il segno. Che cosa trova?
 @ A machine adds $100$ and $50$ in eight bits and reads the result with the sign. What does it find?
 ( ) $150$
@@ -83,7 +83,7 @@ Ecco il motivo del successo di questa scrittura. Un solo circuito addiziona nume
 @ Here is the reason for the success of this way of writing. A single circuit adds numbers with and without a sign, and subtracting $b$ means adding $\bar b+1$. The processor performs the operation once and sets two flags, one for the carry and one for the overflow. It is up to the program to know which to look at.
 Per passare a una fila più lunga si copia il primo bit nelle caselle nuove. $1011$ con il segno vale $-5$, e $11111011$ anche. Riempire con zeri darebbe $11$: va bene per chi legge senza segno, e per gli altri è un errore. Lo stesso vale per lo spostamento a destra, che dimezza: con il segno, a sinistra entra una copia del primo bit.
 @ To go to a longer row copy the first bit into the new boxes. $1011$ with the sign is worth $-5$, and so is $11111011$. Filling with zeros would give $11$: fine for those who read without a sign, and for the others a mistake. The same holds for the right shift, which halves: with the sign, a copy of the first bit enters on the left.
-::: approfondimento Il razzo e i sedici bit ¦ The rocket and the sixteen bits
+::: approfondimento Incidente dell'Ariane 5 ¦ Ariane 5 accident
 Il 4 giugno 1996 il primo Ariane 5 deviò e fu distrutto circa quaranta secondi dopo l'accensione. Il rapporto della commissione d'inchiesta racconta la catena. Il programma del sistema di navigazione veniva dall'Ariane 4. Una grandezza legata alla velocità orizzontale, calcolata in virgola mobile a sessantaquattro bit, veniva convertita in un intero con il segno a sedici bit. Sull'Ariane 4 quel valore era sempre rimasto sotto $32\,767$. Il nuovo razzo prendeva velocità più in fretta, il valore traboccò, e il calcolatore si fermò, insieme alla sua riserva che eseguiva lo stesso programma. La conversione era stata lasciata senza controllo di proposito, perché si riteneva impossibile che servisse.
 @ On 4 June 1996 the first Ariane 5 veered off and was destroyed about forty seconds after ignition. The report of the inquiry board tells the chain. The program of the navigation system came from Ariane 4. A quantity related to horizontal velocity, calculated in sixty-four-bit floating point, was converted into a sixteen-bit signed integer. On Ariane 4 that value had always stayed below $32\,767$. The new rocket gained speed more quickly, the value overflowed, and the computer stopped, together with its backup which was running the same program. The conversion had been left unprotected on purpose, because it was thought impossible that protection would be needed.
 :::
@@ -97,7 +97,7 @@ Il 4 giugno 1996 il primo Ariane 5 deviò e fu distrutto circa quaranta secondi 
 @ **When it overflows.** With different signs the true sum lies between the two addends, or on one of them, and hence in the range. With two positives the true sum is at most $2^n-2$. If it exceeds $2^{n-1}-1$ it is read as itself minus $2^n$, a negative number. With two negatives the argument is mirrored: the sum that is too small gains $2^n$ and becomes positive or zero. In both cases the first bit betrays the error. $\square$
 
 # esempi
-::: esempio Meno trentasette in otto bit ¦ Minus thirty-seven in eight bits
+::: esempio Numero negativo in complemento a due ¦ Negative number in two's complement
 Scrivi $-37$ in otto bit, poi calcola $-37+50$.
 @ Write $-37$ in eight bits, then calculate $-37+50$.
 **Il positivo.** $37=32+4+1$: $00100101$.
@@ -107,7 +107,7 @@ Scrivi $-37$ in otto bit, poi calcola $-37+50$.
 **La somma.** $11011011+00110010=1\,00001101$. Il riporto si butta e resta $00001101=13$. I segni erano diversi, quindi il traboccamento era escluso in partenza.
 @ **The sum.** $11011011+00110010=1\,00001101$. The carry is discarded and $00001101=13$ remains. The signs were different, hence overflow was excluded from the start.
 :::
-::: esempio Il punto di mezzo di un elenco lunghissimo ¦ The midpoint of a very long list
+::: esempio Traboccamento nella ricerca binaria ¦ Overflow in binary search
 Una ricerca su un elenco ordinato calcola a ogni passo la posizione centrale fra $a$ e $b$ con $(a+b)/2$. Con interi a trentadue bit che cosa succede se $a=1\,500\,000\,000$ e $b=1\,600\,000\,000$?
 @ A search on a sorted list calculates at every step the central position between $a$ and $b$ with $(a+b)/2$. With thirty-two-bit integers what happens if $a=1\,500\,000\,000$ and $b=1\,600\,000\,000$?
 **La somma trabocca.** $3\,100\,000\,000$ supera $2^{31}-1$ e diventa $3\,100\,000\,000-2^{32}=-1\,194\,967\,296$. La metà è $-597\,483\,648$, una posizione che non esiste.
@@ -149,21 +149,21 @@ La seconda e la quarta riga hanno il riporto e un risultato giusto. La prima è 
 @ The second and fourth lines have the carry and a right result. The first is wrong without a carry, the third is wrong with it: the two flags are independent. At the bottom is the answer to the problem: $-2^{31}$ seconds from 1970 lead to 1901. The remedy is to count in sixty-four bits, and the most widespread systems already do.
 
 # errori
-::: errore Leggere il primo bit come un semplice «meno» ¦ Reading the first bit as a simple "minus"
+::: errore Bit di segno letto come simbolo meno ¦ Sign bit read as a minus symbol
 $10000101$ sembra «meno cinque», e vale $-128+5=-123$. Una scrittura con segno e valore separati è possibile, e i numeri in virgola mobile la usano. Per gli interi avrebbe due zeri e chiederebbe un circuito diverso per ogni combinazione di segni.
 @ $10000101$ looks like "minus five", and is worth $-128+5=-123$. A way of writing with separate sign and value is possible, and floating-point numbers use it. For integers it would have two zeros and would require a different circuit for every combination of signs.
 :::
-::: errore Allungare una fila con gli zeri ¦ Lengthening a row with zeros
+::: errore Estensione con zeri ¦ Extension with zeros
 Il byte $11111110$ con il segno vale $-2$. Portato a sedici bit con otto zeri davanti diventa $254$. Quando si passa da un tipo corto a uno lungo bisogna dire se il numero ha il segno. I linguaggi lo fanno guardando il tipo della variabile, e l'assembly ha due istruzioni diverse.
 @ The byte $11111110$ with the sign is worth $-2$. Taken to sixteen bits with eight zeros in front it becomes $254$. When going from a short type to a long one we must say whether the number has a sign. Languages do it by looking at the type of the variable, and assembly has two different instructions.
 :::
-::: errore Contare su un avviso ¦ Relying on a warning
+::: errore Segnalazione attesa del traboccamento ¦ Expected notification of overflow
 In molti linguaggi il traboccamento passa in silenzio. In C e in C++ quello con il segno è addirittura fuori dalle regole del linguaggio: il compilatore può supporre che non accada mai e togliere il controllo scritto dal programmatore. Il controllo va fatto **prima** della somma, per esempio chiedendo se $a>2^{31}-1-b$.
 @ In many languages overflow goes by in silence. In C and C++ the signed one is even outside the rules of the language: the compiler may suppose it never happens and remove the check written by the programmer. The check must be made **before** the addition, for example by asking whether $a>2^{31}-1-b$.
 :::
 
 # esercizi
-::: esercizio Leggere una fila in due modi ¦ Reading a row in two ways [base]
+::: esercizio Lettura con segno e senza segno ¦ Signed and unsigned reading [base]
 Quanto vale $11110000$ senza segno e con il segno? Come si scrive $-1$ in otto, sedici e trentadue bit, in esadecimale?
 @ What is $11110000$ worth without the sign and with it? How is $-1$ written in eight, sixteen and thirty-two bits, in hexadecimal?
 >>> soluzione
@@ -173,7 +173,7 @@ Quanto vale $11110000$ senza segno e con il segno? Come si scrive $-1$ in otto, 
 **Meno uno.** Tutte le caselle accese: `0xFF`, `0xFFFF`, `0xFFFFFFFF`.
 @ **Minus one.** All the boxes on: `0xFF`, `0xFFFF`, `0xFFFFFFFF`.
 :::
-::: esercizio Scrivere un negativo ¦ Writing a negative [base]
+::: esercizio Intervallo e scrittura di un negativo ¦ Range and writing of a negative number [base]
 Scrivi $-100$ in otto bit. Quale intervallo coprono dodici bit con il segno, come quelli di molti convertitori che misurano una tensione?
 @ Write $-100$ in eight bits. What range do twelve signed bits cover, like those of many converters that measure a voltage?
 >>> soluzione
@@ -183,7 +183,7 @@ Scrivi $-100$ in otto bit. Quale intervallo coprono dodici bit con il segno, com
 **Dodici bit.** Da $-2^{11}=-2048$ a $2^{11}-1=2047$.
 @ **Twelve bits.** From $-2^{11}=-2048$ to $2^{11}-1=2047$.
 :::
-::: esercizio Due spie ¦ Two flags [medio]
+::: esercizio Riporto e traboccamento ¦ Carry and overflow [medio]
 In otto bit calcola $01111111+00000001$, $\;11111111+00000001$, $\;10000000+10000000$. Per ciascuna di' se esce un riporto e se c'è traboccamento.
 @ In eight bits calculate $01111111+00000001$, $\;11111111+00000001$, $\;10000000+10000000$. For each say whether a carry leaves and whether there is overflow.
 >>> soluzione
@@ -196,7 +196,7 @@ In otto bit calcola $01111111+00000001$, $\;11111111+00000001$, $\;10000000+1000
 **La terza.** $00000000$ con riporto e traboccamento: $-128-128=-256$ si legge $0$.
 @ **The third.** $00000000$ with carry and overflow: $-128-128=-256$ is read as $0$.
 :::
-::: esercizio Il valore assoluto che resta negativo ¦ The absolute value that stays negative [medio]
+::: esercizio Valore assoluto del minimo intero ¦ Absolute value of the smallest integer [medio]
 Una funzione restituisce $x$ se $x\ge0$ e $-x$ altrimenti, in trentadue bit con il segno. Per quale ingresso il risultato è negativo? Perché ce n'è uno solo?
 @ A function returns $x$ if $x\ge0$ and $-x$ otherwise, in thirty-two bits with the sign. For which input is the result negative? Why is there only one?
 >>> soluzione
@@ -206,7 +206,7 @@ Una funzione restituisce $x$ se $x\ge0$ e $-x$ altrimenti, in trentadue bit con 
 **Perché è solo.** Il risultato è negativo se l'opposto è fuori dall'intervallo. Per $-2^{31}<x<0$ l'opposto è al più $2^{31}-1$, che ci sta. Manca posto soltanto per $2^{31}$. $\square$
 @ **Why it is alone.** The result is negative if the opposite is outside the range. For $-2^{31}<x<0$ the opposite is at most $2^{31}-1$, which fits. Room is lacking only for $2^{31}$. $\square$
 :::
-::: esercizio Confrontare con una sottrazione ¦ Comparing with a subtraction [avanzato]
+::: esercizio Confronto con segno tramite sottrazione ¦ Signed comparison by subtraction [avanzato]
 Per sapere se $a<b$ con il segno, un processore calcola $a-b$ e guarda due spie: $S$, il primo bit del risultato, e $O$, il traboccamento. Dimostra che $a<b$ esattamente quando $S\neq O$.
 @ To know whether $a<b$ with the sign, a processor calculates $a-b$ and looks at two flags: $S$, the first bit of the result, and $O$, the overflow. Prove that $a<b$ exactly when $S\neq O$.
 >>> soluzione
@@ -221,7 +221,7 @@ Per sapere se $a<b$ con il segno, un processore calcola $a-b$ e guarda due spie:
 :::
 
 # domande
-::: domanda Un circuito per due letture ¦ One circuit for two readings
+::: domanda Unicità del circuito di somma ¦ Uniqueness of the addition circuit
 Perché il processore ha una sola istruzione di somma per interi con e senza segno?
 @ Why does the processor have a single addition instruction for signed and unsigned integers?
 ( ) Perché prima controlla se i numeri sono negativi. | Il circuito vede soltanto bit, e li tratta tutti allo stesso modo.
@@ -231,7 +231,7 @@ Perché il processore ha una sola istruzione di somma per interi con e senza seg
 ( ) Perché i numeri senza segno si convertono prima in numeri con il segno. | Una conversione lascerebbe comunque i bit come sono.
 @ Because unsigned numbers are first converted into signed numbers. | A conversion would leave the bits as they are anyway.
 :::
-::: domanda Riconoscere l'errore ¦ Recognising the error
+::: domanda Somma di addendi di segno opposto ¦ Sum of addends of opposite sign
 Sommando due interi con il segno, uno positivo e uno negativo, si vede uscire un riporto a sinistra. Il risultato è giusto?
 @ Adding two signed integers, one positive and one negative, a carry is seen leaving on the left. Is the result right?
 ( ) Dipende da quale dei due è più grande. | Il confronto decide il segno del risultato, e la correttezza è assicurata in ogni caso.
@@ -241,7 +241,7 @@ Sommando due interi con il segno, uno positivo e uno negativo, si vede uscire un
 ( ) No, il riporto segnala che mancava spazio. | Lo segnala per la lettura senza segno.
 @ No, the carry signals that room was lacking. | It signals so for the unsigned reading.
 :::
-::: domanda Da otto a sedici bit ¦ From eight to sixteen bits
+::: domanda Estensione del segno ¦ Sign extension
 Un byte con il segno vale $-3$. Con quali otto caselle va allungato, a sinistra, perché in sedici bit valga ancora $-3$?
 @ A signed byte is worth $-3$. With which eight boxes must it be lengthened, on the left, so that in sixteen bits it is still worth $-3$?
 ( ) Otto caselle spente. | Diventerebbe $253$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sette invece di otto
+::: problema Algoritmo di Strassen
 Per moltiplicare due matrici $2\times2$ servono, seguendo la definizione, $8$ prodotti di numeri. Nel $1969$ Volker Strassen mostrò come farlo con $7$, aggiungendo diverse somme. Sembra una curiosità: un prodotto in meno e più lavoro di contorno. Eppure usato **ricorsivamente** batte il metodo della scuola di quanto si vuole, con matrici abbastanza grandi. Da dove viene un guadagno così grande da un risparmio così piccolo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quattro metà
+::: previsione Costo di quattro sottoproblemi dimezzati
 Un algoritmo su $n$ dati fa $n$ passi e poi risolve **quattro** problemi di dimensione $\tfrac n2$. Come cresce il costo?
 ( ) Come $n$.
 ( ) Come $n\log n$.
@@ -85,7 +85,7 @@ Si confrontano due esponenti: $p$, il lavoro della cima, e $c$, il numero delle 
 
 **Che cosa resta fuori.** Pezzi di grandezze diverse, come nell'ordinamento rapido, e lavori che stanno fra una potenza e l'altra, come $n\log n$. In quei casi si torna all'albero e si sommano i piani a mano: il teorema è una scorciatoia di quel conto.
 
-::: approfondimento Voleva dimostrare il contrario
+::: approfondimento Volker Strassen e il limite presunto
 Strassen, che si occupava di probabilità, cercava di dimostrare che otto prodotti sono necessari. Per capire il problema lo ridusse al caso più povero, numeri che valgono soltanto $0$ e $1$, e cercò a mano tutte le combinazioni. Ne trovò una con sette. L'articolo che pubblicò è di tre pagine. Da allora l'esponente è sceso più volte: sotto $2{,}5$ nel $1981$, sotto $2{,}38$ nel $1990$, e poi di qualche millesimo per volta, con metodi che diventano convenienti per matrici più grandi di qualunque matrice esistente. Il limite dal basso conosciuto è $2$, perché almeno si deve leggere tutto. Fra $2$ e $2{,}37$ nessuno sa dove stia la verità. Nel $2022$ un programma che impara giocando ha trovato ricette nuove per matrici piccole, e ha rimesso in moto la ricerca.
 :::
 
@@ -105,7 +105,7 @@ Se $n$ cade fra due potenze di $b$, $T(n)$ sta fra i valori alle due potenze, ch
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto si guadagna con sette
+::: esempio Guadagno per matrici di ordine $1024$
 Due matrici $1024\times1024$. Quanti prodotti di numeri con il metodo della scuola? E con Strassen fino in fondo? E se ci si ferma a blocchi da $64$?
 
 **Scuola.** $1024^3=2^{30}\approx1{,}07\cdot10^9$, cioè $8^{10}$.
@@ -115,7 +115,7 @@ Due matrici $1024\times1024$. Quanti prodotti di numeri con il metodo della scuo
 **A metà strada.** Quattro divisioni portano a $7^4=2401$ blocchi da $64$, ciascuno $64^3=262\,144$ prodotti: $6{,}3\cdot10^8$. In pratica si fa così: sotto una certa misura le diciotto somme di Strassen costano più del prodotto risparmiato.
 :::
 
-::: esempio Scegliere fra tre progetti
+::: esempio Confronto fra tre ricorrenze
 Tre modi di risolvere lo stesso problema. $A$: cinque problemi grandi metà, lavoro $n$. $B$: due problemi grandi $n-1$, lavoro costante. $C$: nove problemi grandi un terzo, lavoro $n^2$. Quale scegli?
 
 **A.** $c=\log_25\approx2{,}32>1$: $\Theta(n^{2{,}32})$.
@@ -182,21 +182,21 @@ Ogni riga si avvicina a un numero fisso: è il fattore che $\Theta$ nasconde, e 
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che dividere basti
+::: errore Divisione creduta sempre vantaggiosa
 Dividere un problema in quattro metà con lavoro lineare dà $n^2$, come il metodo ingenuo. Si guadagna quando i pezzi sono **meno** di quelli che servirebbero, o quando combinare costa poco.
 :::
 
-::: errore Applicare il teorema a pezzi che calano di uno
+::: errore Teorema applicato a una riduzione unitaria
 $T(n)=2T(n-1)+1$ ha $n$ piani, contro i $\log n$ di una divisione. Il teorema chiede $\tfrac nb$ con $b>1$ fisso.
 :::
 
-::: errore Dimenticare il lavoro nascosto
+::: errore Costo della copia trascurato
 Copiare i pezzi a ogni chiamata aggiunge $n$ al lavoro: una ricerca per metà che copia mezzo elenco diventa $T(\tfrac n2)+n=\Theta(n)$, e il logaritmo è perso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre ricorrenze [base]
+::: esercizio Applicazione del teorema principale [base]
 Applica il teorema a $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\tfrac n3)+1$.
 >>> soluzione
 **La prima.** $c=2=p$: $\Theta(n^2\log n)$.
@@ -206,7 +206,7 @@ Applica il teorema a $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\
 **La terza.** $c=1>0$: $\Theta(n)$. Contano le $n$ foglie.
 :::
 
-::: esercizio Sommare i piani [base]
+::: esercizio Somma dei livelli di una ricorrenza [base]
 Per $T(n)=3T(\tfrac n2)+n$ con $T(1)=1$ scrivi il lavoro di ogni piano con $n=8$ e il totale. Quale frazione è delle foglie?
 >>> soluzione
 **I piani.** $8$; $3\cdot4=12$; $9\cdot2=18$; $27\cdot1=27$. Totale $65$.
@@ -214,7 +214,7 @@ Per $T(n)=3T(\tfrac n2)+n$ con $T(1)=1$ scrivi il lavoro di ogni piano con $n=8$
 **La frazione.** $\tfrac{27}{65}\approx42\%$, e tende a $1-\tfrac1r=\tfrac13$ quando $n$ cresce, con $r=\tfrac32$. Il resto sta nei piani appena sopra: per la crescita contano lo stesso.
 :::
 
-::: esercizio Un caso fuori dal teorema [medio]
+::: esercizio Ricorrenza con fattore logaritmico [medio]
 $T(n)=2T(\tfrac n2)+n\log_2n$, con $T(1)=1$. Perché il teorema non si applica? Somma i piani per $n=2^m$ e trova la crescita.
 >>> soluzione
 **Perché.** $n\log_2n$ è diverso da ogni potenza $n^p$: cresce più di $n$ e meno di $n^{1+\varepsilon}$.
@@ -224,7 +224,7 @@ $T(n)=2T(\tfrac n2)+n\log_2n$, con $T(1)=1$. Perché il teorema non si applica? 
 **La somma.** $n\bigl(m+(m-1)+\dots+1\bigr)+n=n\tfrac{m(m+1)}2+n$, quindi $\Theta(n\log^2n)$.
 :::
 
-::: esercizio Un record da battere [medio]
+::: esercizio Prodotto a blocchi di ordine tre [medio]
 Si cerca un metodo per matrici che divida in blocchi $3\times3$ con lavoro extra $n^2$. Con quanti prodotti di blocchi, al più, batterebbe Strassen? Il metodo ingenuo quanti ne usa?
 >>> soluzione
 **La condizione.** $\log_3a<\log_27\approx2{,}807$, cioè $a<3^{2{,}807}\approx21{,}85$.
@@ -234,7 +234,7 @@ Si cerca un metodo per matrici che divida in blocchi $3\times3$ con lavoro extra
 **Una curiosità.** Il migliore conosciuto ne usa $23$, dal $1976$. Nessuno sa se si possa scendere, e $19$ è il limite dimostrato dal basso.
 :::
 
-::: esercizio Una mediana senza fortuna [avanzato]
+::: esercizio Selezione deterministica in tempo lineare [avanzato]
 Per scegliere un perno sicuro si divide la fila in gruppi di $5$, si trova la mediana di ciascuno, e si prende la mediana di quelle mediane, chiamando lo stesso metodo. Mostra che almeno $\tfrac3{10}$ degli elementi, circa, stanno da ogni parte del perno. Deduci $T(n)\le T(\tfrac n5)+T(\tfrac{7n}{10})+dn$ e dimostra che $T(n)=O(n)$. Che cosa succede con gruppi di $3$?
 >>> soluzione
 **Quanti da ogni parte.** Metà dei $\tfrac n5$ gruppi ha la mediana minore o uguale al perno, e in ognuno di quei gruppi tre elementi sono minori o uguali alla mediana: $3\cdot\tfrac n{10}$. Lo stesso dall'altra parte. Il tratto rimasto ha quindi al più $\tfrac{7n}{10}$ elementi, trascurando gli arrotondamenti.
@@ -246,21 +246,21 @@ Per scegliere un perno sicuro si divide la fila in gruppi di $5$, si trova la me
 
 ## Hai capito? {#domande}
 
-::: domanda Chi vince
+::: domanda Termine dominante di una ricorrenza
 In $T(n)=5T(\tfrac n2)+n^2$, quale parte dell'albero decide la crescita?
 ( ) Tutti i piani allo stesso modo. | Succederebbe con $a=4$.
 (x) Le foglie: $\log_25\approx2{,}32>2$. | Ogni piano lavora $\tfrac54$ del precedente.
 ( ) La radice: $n^2$ è il lavoro più grande di un singolo nodo. | I nodi in basso sono piccoli e moltissimi.
 :::
 
-::: domanda Un prodotto in meno
+::: domanda Numero di sottoproblemi ed esponente
 Perché passare da $8$ a $7$ prodotti cambia l'esponente?
 ( ) Perché le somme di Strassen sono gratis. | Costano $n^2$ per piano, e restano sotto le foglie.
 (x) Perché il risparmio si ripete a ogni piano. | $(\tfrac78)^{\log_2n}=n^{\log_27-3}$, una potenza di $n$.
 ( ) Perché il lavoro cala di un ottavo. | Un ottavo in meno una volta sola lascerebbe $n^3$.
 :::
 
-::: domanda Il pareggio
+::: domanda Condizione per il fattore logaritmico
 Quando compare un logaritmo nella soluzione?
 ( ) Ogni volta che si divide in due. | $T(\tfrac n2)+n$ dà $\Theta(n)$, senza logaritmo.
 (x) Quando ogni piano costa uguale. | Allora il totale è il costo di un piano per il loro numero.

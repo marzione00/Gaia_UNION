@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The library gate
+::: problema Formalisation of a regulation
 The rules say: "The gate opens if the badge is valid and it is not night or the porter is there". It is night, the porter is at his post, your badge has expired. Does the gate open?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The opposite of "all"
+::: previsione Negation of a universal statement
 The professor says: "All the students passed the exam". Which sentence is true exactly when his is false?
 ( ) No student passed the exam.
 (x) At least one student did not pass the exam.
@@ -85,7 +85,7 @@ $$\parte{r}{\forall x\,\exists y}\;R(x,y)\qquad\qquad\parte{c}{\exists y\,\foral
 
 Laboratory and tables have a cost worth knowing. With $n$ letters the rows are $2^n$: eight with three letters, more than a million with twenty. The possible columns are $2^{2^n}$, that is sixteen with two letters. All sixteen are built using only $\lnot$ and $\land$, because $p\lor q\equiv\lnot(\lnot p\land\lnot q)$. Even a single connective is enough, $\lnot(p\land q)$, and this is why an entire processor can be built with a single type of gate.
 
-::: approfondimento Vacuously true
+::: approfondimento Vacuous truth
 "All my helicopters are red". Does someone who has no helicopters tell the truth? In logic, yes. The sentence $\forall x\,\big(H(x)\to R(x)\big)$ is refuted by showing a helicopter of another colour, and showing one is impossible. The same holds for its twin "all my helicopters are blue", and the two together are consistent: they only assert that there are zero helicopters. The convention looks like a quibble and instead saves exceptions everywhere. The program that checks whether all the elements of a list are positive answers yes when faced with the empty list, and so a list split into two parts, one of which is empty, gives the same result as the whole list. Python does exactly this: `all([])` is `True`, `any([])` is `False`.
 :::
 
@@ -99,7 +99,7 @@ Laboratory and tables have a cost worth knowing. With $n$ letters the rows are $
 
 ## Worked examples {#esempi}
 
-::: esempio A condition to straighten out
+::: esempio Simplification of a condition
 In a program we read: `if not (age < 18 or not enrolled)`. Rewrite it without the outer negation.
 
 **The pieces.** $p$: age below $18$; $q$: enrolled. The condition is $\lnot(p\lor\lnot q)$.
@@ -109,7 +109,7 @@ In a program we read: `if not (age < 18 or not enrolled)`. Rewrite it without th
 **The result.** `if age >= 18 and enrolled`: of age and enrolled. The same machine, written legibly.
 :::
 
-::: esempio Negating the definition of limit
+::: esempio Negation of the definition of limit
 $a_n\to L$ means $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varepsilon$. What does it mean that $L$ is not the limit?
 
 **The negation passes through.** $\exists\varepsilon>0\;\forall N\;\exists n>N\;\;|a_n-L|\ge\varepsilon$.
@@ -119,7 +119,7 @@ $a_n\to L$ means $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varep
 **A case.** For $(-1)^n$ and $L=1$: with $\varepsilon=1$ every odd $n$ is at distance $2$, and there are odd numbers beyond every $N$.
 :::
 
-::: esempio The largest of numbers
+::: esempio Order of the quantifiers over the naturals
 On the natural numbers, are $\forall x\,\exists y\;(y>x)$ and $\exists y\,\forall x\;(y>x)$ true or false?
 
 **The first.** True: given $x$ take $y=x+1$. The witness changes with $x$.
@@ -159,21 +159,21 @@ The second pair is the most common mistake: when negating an "or" we forget to t
 
 ## Common mistakes {#errori}
 
-::: errore Negating a sentence by changing only its beginning
+::: errore Negation limited to the quantifier
 The negation of "every book has a mistake" is "there is a book without mistakes". "Every book is without mistakes" is another claim, much stronger.
 :::
 
-::: errore Reading $\lor$ as a strict alternative
+::: errore Disjunction read as exclusive
 "Discount for those under $18$ or students" also applies to the sixteen-year-old student. The alternative that excludes has a symbol of its own, $\oplus$, and must be declared.
 :::
 
-::: errore Swapping the quantifiers
+::: errore Exchange of different quantifiers
 "For every illness there is a cure" and "there is a cure for every illness" are hard to tell apart in speech. In the formula they are $\forall m\,\exists c$ and $\exists c\,\forall m$, and the second promises the universal medicine.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The gate, twice [base]
+::: esercizio Two readings of an ambiguous sentence [base]
 With $b$ valid badge, $n$ night, $c$ porter, write the two readings of the rules and find a row in which they differ, different from the one in the problem.
 >>> soluzione
 **The readings.** $(b\land\lnot n)\lor c$ and $b\land(\lnot n\lor c)$.
@@ -183,7 +183,7 @@ With $b$ valid badge, $n$ night, $c$ porter, write the two readings of the rules
 **The row.** By day, porter present, expired badge: $b$ false, $n$ false, $c$ true.
 :::
 
-::: esercizio Negating four sentences [base]
+::: esercizio Negation of compound propositions [base]
 Negate: "it is raining and it is cold"; "if I study I pass the exam"; "there is a flight every day of the week"; "there is an even prime number".
 >>> soluzione
 **The first two.** "It is dry or it is not cold", that is $\lnot p\lor\lnot q$. "I study and I do not pass the exam", that is $p\land\lnot q$.
@@ -191,7 +191,7 @@ Negate: "it is raining and it is cold"; "if I study I pass the exam"; "there is 
 **The others.** "There is a day without flights". "All prime numbers are odd", which is false because of $2$.
 :::
 
-::: esercizio Tautologies [medio]
+::: esercizio Recognition of tautologies [medio]
 Which are tautologies? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to p)$; $\big((p\to q)\land p\big)\to q$.
 >>> soluzione
 **The first and the fourth.** Tautologies: the excluded middle and *modus ponens* written in a single formula.
@@ -201,7 +201,7 @@ Which are tautologies? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to
 **The third.** False with $p$ false and $q$ true: it is the step from a sentence to its converse.
 :::
 
-::: esercizio Translating with quantifiers [medio]
+::: esercizio Translation with two quantifiers [medio]
 Let $A(x,y)$ be "$x$ admires $y$". Write: "someone is admired by everyone"; "everyone admires someone"; "someone admires no one". Then negate the first.
 >>> soluzione
 **The first two.** $\exists y\,\forall x\,A(x,y)$ and $\forall x\,\exists y\,A(x,y)$: a full column, rows never empty.
@@ -211,7 +211,7 @@ Let $A(x,y)$ be "$x$ admires $y$". Write: "someone is admired by everyone"; "eve
 **The negation of the first.** $\forall y\,\exists x\,\lnot A(x,y)$: every person has at least someone who does not admire them.
 :::
 
-::: esercizio One connective for all [avanzato]
+::: esercizio Completeness of the Sheffer stroke [avanzato]
 Set $p\mid q\equiv\lnot(p\land q)$. Write $\lnot p$, $p\land q$ and $p\lor q$ using only $\mid$.
 >>> soluzione
 **Negation.** $p\mid p\equiv\lnot(p\land p)\equiv\lnot p$.
@@ -225,21 +225,21 @@ Set $p\mid q\equiv\lnot(p\land q)$. Write $\lnot p$, $p\land q$ and $p\lor q$ us
 
 ## Did you get it? {#domande}
 
-::: domanda A negation to choose
+::: domanda Negation of a quantified sentence
 "Every user has a password at least twelve characters long." The negation is:
 ( ) Every user has a password shorter than twelve characters. | Too much: to refute "every" one case is enough.
 (x) There is a user with a password shorter than twelve characters. | The quantifier is swapped and the property negated.
 ( ) There is a user with a password of at least twelve characters. | The quantifier has changed, the property has stayed as it was.
 :::
 
-::: domanda When the arrow is true
+::: domanda Truth values of implication
 "If the train is late, the ticket is refunded." The train arrives on time and the ticket is not refunded. The sentence is:
 ( ) False. | It would be with a delay and no refund.
 (x) True. | With the premise false the promise is kept.
 ( ) Neither true nor false. | Every proposition has one of the two values, and the table says which.
 :::
 
-::: domanda The order of quantifiers
+::: domanda Quantifiers over the real numbers
 On the real numbers, which sentence is true?
 ( ) $\exists y\,\forall x\;(x+y=0)$ | It would take a single opposite for all numbers.
 (x) $\forall x\,\exists y\;(x+y=0)$ | Every number has its own opposite, $y=-x$.

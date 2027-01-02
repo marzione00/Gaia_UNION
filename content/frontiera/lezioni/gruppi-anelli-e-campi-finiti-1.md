@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il materasso e le gomme
+::: problema Gruppo di Klein e gruppo ciclico
 Un materasso rettangolare va cambiato di posizione ogni stagione, in modo da usarlo in tutti e quattro i modi possibili. Quattro gomme d'auto vanno fatte ruotare, in modo che ciascuna passi per tutti e quattro i posti. Esiste una regola unica da ripetere sempre uguale, senza segnarsi nulla?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Gira, poi ribalta
+::: previsione Non commutatività delle simmetrie del quadrato
 Un quadrato si gira di un quarto e poi si ribalta attorno all'asse verticale. Si ottiene la stessa posizione ribaltando prima e girando dopo?
 ( ) Sì, le due mosse sono le stesse.
 (x) No, le due posizioni sono diverse.
@@ -81,7 +81,7 @@ Un gruppo finito si può scrivere tutto in una **tabella**: in riga $a$ e colonn
 
 L'ultima riga è la più generale. Una mossa che riordina $n$ oggetti si chiama **permutazione**, e si scrive a cicli: $(1\,2\,3)$ manda $1$ in $2$, $2$ in $3$, $3$ in $1$. Numerando i vertici, ogni simmetria di un poligono diventa una permutazione. Per il triangolo le permutazioni dei tre vertici sono $3!=6$ e le simmetrie sono $6$: $D_3$ e $S_3$ sono lo stesso gruppo con due nomi.
 
-::: approfondimento Un ragazzo di vent'anni e le equazioni
+::: approfondimento Évariste Galois e l'origine dei gruppi
 La parola «gruppo», in questo senso, è di Évariste Galois, morto a vent'anni per un duello nel 1832. La sua domanda riguardava le equazioni. Per il secondo grado c'è una formula con la radice quadrata; nel Cinquecento se ne trovarono per il terzo e per il quarto; per il quinto nessuna, malgrado secoli di tentativi. Niels Abel aveva dimostrato che una formula generale è impossibile. Galois spiegò perché. Associò a ogni equazione il gruppo delle permutazioni delle sue soluzioni che rispettano tutte le relazioni fra esse, e mostrò che la formula con radici esiste quando quel gruppo si può smontare in pezzi commutativi. Quello delle cinque soluzioni di un'equazione generica resiste. Una domanda di algebra ha trovato risposta studiando simmetrie, e da allora il metodo è passato alla geometria, alla fisica delle particelle, alla cristallografia, dove i gruppi classificano i modi in cui gli atomi possono ripetersi nello spazio: $230$ in tutto.
 :::
 
@@ -93,7 +93,7 @@ La parola «gruppo», in questo senso, è di Évariste Galois, morto a vent'anni
 
 ## Esempi svolti {#esempi}
 
-::: esempio Calcolare con le lettere
+::: esempio Calcolo simbolico nel gruppo diedrale
 Nel quadrato, semplificare $r\,s\,r^2\,s\,r$.
 
 **Si spostano le $s$ a sinistra.** $r^2s=sr^{-2}$, quindi $s\,r^2\,s=s\,s\,r^{-2}=r^{-2}$.
@@ -103,7 +103,7 @@ Nel quadrato, semplificare $r\,s\,r^2\,s\,r$.
 **Che cosa vuol dire.** Sei mosse che, fatte di seguito, lasciano il quadrato com'era. Il laboratorio lo conferma: gira, ribalta, gira, gira, ribalta, gira.
 :::
 
-::: esempio Il materasso, in tabella
+::: esempio Tabella del gruppo di Klein
 Le mosse sono $1$, $a$ (mezzo giro sul posto), $b$ (ribaltare per il lungo), $c$ (ribaltare per il corto).
 
 **I quadrati.** $a^2=b^2=c^2=1$: ripetere una mossa qualsiasi porta soltanto avanti e indietro.
@@ -113,7 +113,7 @@ Le mosse sono $1$, $a$ (mezzo giro sul posto), $b$ (ribaltare per il lungo), $c$
 **Il rimedio.** Nessuna mossa sola basta. Alternando $a$ e $b$ si visitano tutte: $1,a,c,b,1$. In autunno e primavera una mossa, in inverno ed estate l'altra.
 :::
 
-::: esempio Tre bicchieri
+::: esempio Gruppo simmetrico su tre oggetti
 Tre bicchieri in fila. La mossa $x$ scambia i primi due, la mossa $y$ gli ultimi due. Quali ordini si raggiungono?
 
 **Si provano le composizioni.** $1,x,y,xy,yx,xyx$: sei, e $xyx=yxy$.
@@ -155,21 +155,21 @@ Una permutazione è l'elenco dei posti d'arrivo: `r` manda il vertice $0$ nel po
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere la composizione da sinistra a destra
+::: errore Composizione letta da sinistra a destra
 In $s\,r$ la prima mossa fatta è $r$. Alcuni libri usano la convenzione opposta: prima di confrontare due tabelle si controlla quale è in uso.
 :::
 
-::: errore Supporre che si possa scambiare l'ordine
+::: errore Commutatività presupposta
 $(ab)^2=a\,b\,a\,b$, e diventa $a^2b^2$ soltanto se $a$ e $b$ commutano. Allo stesso modo $(ab)^{-1}=b^{-1}a^{-1}$: chi si è messo calze e scarpe si toglie prima le scarpe.
 :::
 
-::: errore Contare le posizioni invece delle mosse
+::: errore Posizioni confuse con operazioni
 Gomme e materasso hanno quattro posizioni ciascuno. La struttura sta nella tabella: nella prima c'è una mossa che le visita tutte, nella seconda manca.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il triangolo [base]
+::: esercizio Calcoli nel gruppo diedrale $D_3$ [base]
 Nel gruppo $D_3$ calcola $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, e l'inverso di $sr$.
 >>> soluzione
 **I primi due.** $r^4=r$. $s\cdot s\cdot r=r$.
@@ -179,7 +179,7 @@ Nel gruppo $D_3$ calcola $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, e l'inv
 **L'inverso.** $sr\cdot sr=s\,(rs)\,r=s\,s\,r^{-1}r=1$: $sr$ è inverso di se stesso. È un ribaltamento, attorno a un altro asse.
 :::
 
-::: esercizio È un gruppo? [base]
+::: esercizio Verifica degli assiomi di gruppo [base]
 Di' se sono gruppi: gli interi con la somma; gli interi con il prodotto; i numeri pari con la somma; i numeri dispari con la somma; $\{1,-1\}$ con il prodotto.
 >>> soluzione
 **Sì.** Interi con la somma, neutro $0$, inverso $-a$. Pari con la somma. $\{1,-1\}$.
@@ -187,7 +187,7 @@ Di' se sono gruppi: gli interi con la somma; gli interi con il prodotto; i numer
 **No.** Interi con il prodotto: a $2$ manca l'inverso. Dispari con la somma: $1+1=2$ è fuori, e manca lo zero.
 :::
 
-::: esercizio Le lettere dell'alfabeto [medio]
+::: esercizio Simmetrie delle lettere [medio]
 Trova il gruppo delle simmetrie, giri e ribaltamenti, delle lettere maiuscole A, H, S, F, X, disegnate in modo regolare. Quali hanno la stessa struttura del materasso?
 >>> soluzione
 **F.** Soltanto la mossa nulla.
@@ -199,7 +199,7 @@ Trova il gruppo delle simmetrie, giri e ribaltamenti, delle lettere maiuscole A,
 **X.** Con i bracci perpendicolari e uguali ha tutte e otto le simmetrie del quadrato; con i bracci più stretti, quattro come H.
 :::
 
-::: esercizio Mescolare e tornare [medio]
+::: esercizio Ordine di una permutazione [medio]
 Una macchina riordina $6$ carte sempre allo stesso modo: la carta al posto $1$ va al $2$, quella al $2$ va all'$1$, la $3$ va al $4$, la $4$ al $5$, la $5$ al $3$, la $6$ resta. Dopo quante applicazioni il mazzo torna com'era?
 >>> soluzione
 **I cicli.** $(1\,2)(3\,4\,5)$, più un punto fermo.
@@ -209,7 +209,7 @@ Una macchina riordina $6$ carte sempre allo stesso modo: la carta al posto $1$ v
 **Un'osservazione.** Con $8$ carte il massimo è $15$, dai cicli lunghi $3$ e $5$.
 :::
 
-::: esercizio Tutti inversi di se stessi [avanzato]
+::: esercizio Gruppi con elementi di ordine due [avanzato]
 Dimostra che se in un gruppo $a^2=1$ per ogni elemento, il gruppo è commutativo. Poi mostra che un gruppo finito di questo tipo ha un numero di elementi che è una potenza di $2$.
 >>> soluzione
 **La prima parte.** $1=(ab)^2=abab$. Si moltiplica a sinistra per $a$ e a destra per $b$: $ab=a(abab)b=(a^2)\,ba\,(b^2)=ba$. $\square$
@@ -221,21 +221,21 @@ Dimostra che se in un gruppo $a^2=1$ per ogni elemento, il gruppo è commutativo
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa manca
+::: domanda Proprietà mancante di una struttura
 Le frazioni positive minori o uguali a $1$, con il prodotto, soddisfano quasi tutte le richieste di un gruppo. Quale fallisce?
 ( ) Il risultato resta nell'insieme. | Il prodotto di due numeri fra $0$ e $1$ è ancora fra $0$ e $1$.
 ( ) L'elemento neutro. | È $1$, che appartiene all'insieme.
 (x) L'inverso. | L'inverso di $\tfrac12$ è $2$, fuori dall'insieme.
 :::
 
-::: domanda Due mosse, una tabella
+::: domanda Righe della tabella di un gruppo
 In un gruppo con quattro elementi ogni riga della tabella contiene ciascun elemento una volta. Perché?
 (x) L'equazione $ax=b$ ha una soluzione e una sola. | $x=a^{-1}b$.
 ( ) Perché il gruppo è commutativo. | Vale anche nei gruppi in cui l'ordine conta.
 ( ) È una coincidenza dei gruppi piccoli. | Vale per ogni gruppo.
 :::
 
-::: domanda Disfare una sequenza
+::: domanda Inverso di una composizione
 Si applica prima $a$, poi $b$, poi $c$. Quale sequenza riporta all'inizio?
 ( ) Prima $a^{-1}$, poi $b^{-1}$, poi $c^{-1}$. | Funziona soltanto se le mosse commutano.
 (x) Prima $c^{-1}$, poi $b^{-1}$, poi $a^{-1}$. | Si disfa per prima l'ultima mossa fatta.

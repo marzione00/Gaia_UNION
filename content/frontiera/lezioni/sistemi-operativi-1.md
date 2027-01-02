@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cento programmi, otto cuochi
+::: problema Processi e unità di calcolo
 Sul tuo telefono in questo momento ci sono centinaia di programmi avviati: la musica, i messaggi, l'orologio, le notifiche. Le unità che eseguono istruzioni sono otto. La musica va avanti senza scatti mentre scorri le fotografie. Chi lavora in ogni istante, chi aspetta, e chi lo decide?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanto si aspetta
+::: previsione Ordine dei lavori e attesa media
 Tre lavori arrivano insieme e durano $10$, $2$ e $2$ secondi. Serviti in quest'ordine, le attese prima di cominciare sono $0$, $10$ e $12$: in media $7{,}3$. Qual è la media se si comincia dai più brevi?
 ( ) Ancora $7{,}3$: il lavoro totale è lo stesso.
 ( ) $4$
@@ -86,7 +86,7 @@ Un turno breve rende pronta la macchina e ne spreca una parte, un turno lungo fa
 
 I sistemi veri mescolano le idee. Un processo che si ferma spesso ad aspettare un tasto o un file sta quasi sicuramente parlando con una persona, e viene favorito. Uno che consuma sempre tutto il turno sta calcolando, e riceve turni più rari e più lunghi. È un modo di indovinare il futuro dal passato, come fa la cache.
 
-::: approfondimento Il robot che si riavviava su Marte
+::: approfondimento Inversione di priorità su Mars Pathfinder
 Nel luglio 1997 la sonda Mars Pathfinder cominciò a riavviarsi da sola, pochi giorni dopo l'atterraggio. A bordo un processo importantissimo e uno di poca importanza usavano a turno la stessa area di dati, chiusa da un lucchetto. A volte il secondo prendeva il lucchetto, e prima di restituirlo veniva scavalcato da processi di importanza media, lunghi. Il più importante aspettava il lucchetto, il lucchetto aspettava l'ultimo, l'ultimo aspettava i medi: l'ordine delle priorità si era **capovolto**. Un guardiano vedeva il processo importante fermo da troppo tempo e riavviava tutto. Il rimedio era già previsto dal sistema, e bastò accenderlo da Terra: chi tiene un lucchetto eredita la priorità del più importante fra quelli che lo aspettano.
 :::
 
@@ -98,7 +98,7 @@ Nel luglio 1997 la sonda Mars Pathfinder cominciò a riavviarsi da sola, pochi g
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere una linea del tempo
+::: esempio Linea del tempo di quattro politiche
 Arrivano $A$ a $0$ con $5$ secondi di lavoro, $B$ a $1$ con $3$, $C$ a $2$ con $1$. Trova l'attesa media servendo in ordine di arrivo e servendo chi ha meno da fare.
 
 **In ordine di arrivo.** $A$ da $0$ a $5$, $B$ da $5$ a $8$, $C$ da $8$ a $9$. Attese $0$, $4$, $6$: media $3{,}3$.
@@ -108,7 +108,7 @@ Arrivano $A$ a $0$ con $5$ secondi di lavoro, $B$ a $1$ con $3$, $C$ a $2$ con $
 **Le attese.** $A$: $9-0-5=4$. $B$: $5-1-3=1$. $C$: $3-2-1=0$. Media $1{,}7$, la metà.
 :::
 
-::: esempio Scegliere la durata di un turno
+::: esempio Scelta della durata di un turno
 Cinquanta processi sono pronti e un cambio costa $5$ microsecondi. Si vuole che ciascuno riceva il processore entro un decimo di secondo, e che si perda meno dell'$1\%$. Quali turni vanno bene?
 
 **La prontezza.** $49(q+c)\le0{,}1$ s dà $q+c\le2{,}04$ ms, quindi $q\le2{,}03$ ms.
@@ -171,21 +171,21 @@ Le tre linee del tempo sono quelle della figura, con un secondo per lettera. L'u
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che i programmi girino davvero tutti insieme
+::: errore Simultaneità apparente dei programmi
 Con otto unità al più otto processi avanzano nello stesso istante. Gli altri aspettano. La maggior parte aspetta un evento e lascia libero il processore: è per questo che ne bastano così pochi.
 :::
 
-::: errore Premiare sempre i brevi
+::: errore Attesa indefinita dei lavori lunghi
 Se arrivano di continuo lavori brevi, uno lungo può aspettare per sempre. Il fenomeno si chiama **digiuno**. I sistemi lo evitano facendo crescere la priorità di chi aspetta da molto.
 :::
 
-::: errore Accorciare il turno per andare più veloci
+::: errore Turni brevi e velocità complessiva
 Turni brevi rendono la macchina più pronta, e il lavoro totale aumenta, perché aumentano i cambi. Un calcolo lungo finisce prima se viene interrotto di rado.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due ordini a confronto [base]
+::: esercizio Attesa media con due ordinamenti [base]
 Quattro lavori arrivano insieme e durano $6$, $3$, $8$, $1$. Calcola l'attesa media nell'ordine dato e nell'ordine migliore.
 >>> soluzione
 **Nell'ordine dato.** $0,6,9,17$: media $8$.
@@ -193,7 +193,7 @@ Quattro lavori arrivano insieme e durano $6$, $3$, $8$, $1$. Calcola l'attesa me
 **Nell'ordine migliore.** $1,3,6,8$: attese $0,1,4,10$, media $3{,}75$.
 :::
 
-::: esercizio Quanto si perde [base]
+::: esercizio Costo relativo di un cambio di contesto [base]
 Un cambio di contesto costa $4$ microsecondi. Che parte del tempo si perde con turni da $1$ ms? E con turni da $20$ microsecondi?
 >>> soluzione
 **Un millisecondo.** $\tfrac4{1004}\approx0{,}4\%$.
@@ -201,7 +201,7 @@ Un cambio di contesto costa $4$ microsecondi. Che parte del tempo si perde con t
 **Venti microsecondi.** $\tfrac4{24}\approx17\%$: un sesto della macchina.
 :::
 
-::: esercizio Disegnare i turni [medio]
+::: esercizio Simulazione della politica a turni [medio]
 Con turni da $2$, disegna la linea del tempo di $A$, $B$, $C$ dell'esempio: arrivi $0,1,2$, durate $5,3,1$. Se un processo arriva nello stesso istante in cui un altro finisce il turno, entra in fila per primo il nuovo arrivato. Quali sono attesa e risposta medie?
 >>> soluzione
 **La linea.** $A$ da $0$ a $2$. In fila ci sono $B$ e $C$, poi $A$. $B$ da $2$ a $4$, $C$ da $4$ a $5$, $A$ da $5$ a $7$, $B$ da $7$ a $8$, $A$ da $8$ a $9$.
@@ -211,7 +211,7 @@ Con turni da $2$, disegna la linea del tempo di $A$, $B$, $C$ dell'esempio: arri
 **Le risposte.** $0$, $1$, $2$: media $1$. In ordine di arrivo la risposta media era $3{,}3$.
 :::
 
-::: esercizio Tenere occupato il processore [medio]
+::: esercizio Grado di multiprogrammazione [medio]
 Un processo passa l'$80\%$ del tempo ad aspettare il disco. Quale parte del processore resta inutilizzata se in memoria c'è lui solo? E con quattro processi uguali e indipendenti, se il disco li serve tutti senza fila? Quanti ne servono per tenere occupato il processore almeno per il $90\%$?
 >>> soluzione
 **Uno.** L'$80\%$ resta inutilizzato.
@@ -221,7 +221,7 @@ Un processo passa l'$80\%$ del tempo ad aspettare il disco. Quale parte del proc
 **Quanti.** $0{,}8^n\le0{,}1$ dà $n\ge\ln10/\ln1{,}25\approx10{,}3$: undici. Per questo si tengono in memoria molti programmi insieme.
 :::
 
-::: esercizio Con pesi diversi [avanzato]
+::: esercizio Regola di Smith [avanzato]
 A ogni lavoro si dà un'importanza $w_i>0$, e si vuole rendere minima la somma $\sum w_if_i$, dove $f_i$ è l'istante in cui finisce. I lavori arrivano insieme e hanno durate $d_i$. Trova l'ordine migliore e dimostralo con uno scambio.
 >>> soluzione
 **Lo scambio.** Due vicini $i$, poi $j$, che cominciano a $T$, contribuiscono con $w_i(T+d_i)+w_j(T+d_i+d_j)$. Nell'ordine opposto con $w_j(T+d_j)+w_i(T+d_j+d_i)$.
@@ -233,21 +233,21 @@ A ogni lavoro si dà un'importanza $w_i>0$, e si vuole rendere minima la somma $
 
 ## Hai capito? {#domande}
 
-::: domanda Chi toglie il processore
+::: domanda Interruzione periodica e prelazione
 Un programma entra in un ciclo infinito. Perché il computer continua a rispondere?
 ( ) Perché il compilatore elimina i cicli infiniti. | Riconoscerli tutti è impossibile, e comunque girano.
 (x) Perché un orologio interrompe il programma e ridà il controllo al sistema. | Il programma riavrà il suo turno più tardi.
 ( ) Perché il programma cede il posto quando se ne accorge. | Un programma in quello stato non cede nulla.
 :::
 
-::: domanda La regola per uno schermo
+::: domanda Politica per programmi interattivi
 Si vuole che ogni programma reagisca in fretta ai tocchi, anche mentre un calcolo lungo è in corso. Quale misura va tenuta piccola?
 ( ) Il tempo in tutto del calcolo. | Allungarlo un po' è il prezzo accettabile.
 (x) Il tempo di risposta. | È quanto passa fra il tocco e la prima reazione.
 ( ) Il numero di cambi di contesto. | Ridurli allungherebbe proprio l'attesa davanti allo schermo.
 :::
 
-::: domanda Pronto o in attesa
+::: domanda Stati di un processo
 Un processo ha chiesto un file dal disco, che arriverà fra un millisecondo. In che stato si trova?
 ( ) Pronto: gli manca soltanto il processore. | Gli manca un dato.
 (x) In attesa: anche con il processore libero sarebbe fermo. | Tornerà pronto quando arriva il dato.

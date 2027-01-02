@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto preciso deve essere il taglio ¦ How precise the cut must be
+::: problema Tolleranza di lavorazione ¦ Machining tolerance
 Un pannello quadrato deve avere area $4$ metri quadrati, con un errore massimo di $0{,}1$. Con quale precisione bisogna tagliare il lato? E se l'area fosse $100$, con la stessa tolleranza?
 @ A square panel must have an area of $4$ square metres, with a maximum error of $0.1$. How precisely must the side be cut? And if the area were $100$, with the same tolerance?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The tap moves both ways. At the ends of the domain a function is looked at from one side only.
 
 # esperimento
-::: previsione Lo stesso epsilon in due punti ¦ The same epsilon at two points
+::: previsione Dipendenza di $\delta$ dal punto ¦ Dependence of $\delta$ on the point
 Per $f(x)=x^2$ e $\varepsilon=0{,}1$, attorno a $x=2$ la risposta migliore è $\delta\approx0{,}025$. Attorno a $x=10$ sarà:
 @ For $f(x)=x^2$ and $\varepsilon=0.1$, around $x=2$ the best answer is $\delta\approx0.025$. Around $x=10$ it will be:
 ( ) Uguale.
@@ -94,7 +94,7 @@ Una funzione continua su un intervallo chiuso e limitato è uniformemente contin
 :::
 La funzione $\tfrac1x$ su $(0,1]$ mostra che le ipotesi servono: avvicinandosi allo zero la curva diventa sempre più ripida, e nessun $\delta$ va bene per tutti i punti.
 @ The function $\tfrac1x$ on $(0,1]$ shows that the assumptions are needed: approaching zero the curve becomes ever steeper, and no $\delta$ works for all points.
-::: approfondimento Piccole modifiche che ingannano una rete ¦ Small changes that deceive a network
+::: approfondimento Esempi avversari e continuità ¦ Adversarial examples and continuity
 Una rete neurale che riconosce immagini è una funzione continua: cambiando di pochissimo i pixel, le probabilità in uscita cambiano poco. Eppure nel 2013 si scoprì che si possono aggiungere a una fotografia modifiche invisibili all'occhio e far passare un'immagine da una classe all'altra. La continuità è salva, e il problema sta nella costante. Se $K$ è enorme, una variazione minuscola dell'ingresso basta a spostare molto l'uscita. Con migliaia di pixel, ciascuno ritoccato di un soffio nella direzione giusta, gli effetti si sommano. Una parte della ricerca sulla sicurezza dell'intelligenza artificiale cerca di costruire reti con $K$ piccola e di certificarla: la frase «esiste $\delta$» diventa «ecco il $\delta$».
 @ A neural network that recognises images is a continuous function: changing the pixels very slightly, the output probabilities change little. And yet in 2013 it was discovered that changes invisible to the eye can be added to a photograph so as to move an image from one class to another. Continuity is safe, and the problem lies in the constant. If $K$ is enormous, a tiny variation of the input is enough to move the output a great deal. With thousands of pixels, each retouched by a whisker in the right direction, the effects add up. Part of the research on the safety of artificial intelligence tries to build networks with small $K$ and to certify it: the sentence “there is a $\delta$” becomes “here is the $\delta$”.
 :::
@@ -108,7 +108,7 @@ Una rete neurale che riconosce immagini è una funzione continua: cambiando di p
 @ **Composition.** Let $g$ be continuous at $c$ and $f$ continuous at $g(c)$. Given $\varepsilon$, the continuity of $f$ gives a tolerance $\eta$ on the input of $f$. That $\eta$ is the tolerance on the output of $g$, and the continuity of $g$ gives $\delta$. $\square$
 
 # esempi
-::: esempio Il pannello quadrato ¦ The square panel
+::: esempio Scelta di $\delta$ per $f(x)=x^2$ ¦ Choice of $\delta$ for $f(x)=x^2$
 Trovare $\delta$ per $f(x)=x^2$ in $c=2$, per un $\varepsilon$ qualsiasi.
 @ Find $\delta$ for $f(x)=x^2$ at $c=2$, for any $\varepsilon$.
 **Scomporre.** $|x^2-4|=|x-2|\,|x+2|$.
@@ -118,7 +118,7 @@ Trovare $\delta$ per $f(x)=x^2$ in $c=2$, per un $\varepsilon$ qualsiasi.
 **Scegliere.** Basta $5|x-2|<\varepsilon$, quindi $\delta=\min\left(1,\tfrac\varepsilon5\right)$. Per $\varepsilon=0{,}1$ dà $0{,}02$, un poco meno del migliore possibile, $0{,}0248$: per la definizione va benissimo.
 @ **Choose.** $5|x-2|<\varepsilon$ is enough, hence $\delta=\min\left(1,\tfrac\varepsilon5\right)$. For $\varepsilon=0.1$ it gives $0.02$, slightly less than the best possible, $0.0248$: for the definition it is perfectly fine.
 :::
-::: esempio Smascherare un limite ¦ Unmasking a limit
+::: esempio Dimostrazione della non esistenza di un limite ¦ Proof that a limit does not exist
 Dimostrare che $\sin\tfrac1x$ è priva di limite in $0$.
 @ Prove that $\sin\tfrac1x$ has no limit at $0$.
 **Prima successione.** $x_n=\tfrac1{2\pi n}\to0$, e $\sin(2\pi n)=0$.
@@ -128,7 +128,7 @@ Dimostrare che $\sin\tfrac1x$ è priva di limite in $0$.
 **Il verdetto.** Due strade, due valori: per il ponte il limite manca.
 @ **The verdict.** Two roads, two values: by the bridge the limit is missing.
 :::
-::: esempio Un sensore di distanza ¦ A distance sensor
+::: esempio Precisione di un sensore di distanza ¦ Precision of a distance sensor
 Un sensore misura una tensione $v$ e calcola la distanza come $d=\tfrac{60}v$ centimetri. La tensione ha un errore di $0{,}01$ volt. Quanto sbaglia la distanza a $v=2$ e a $v=0{,}3$?
 @ A sensor measures a voltage $v$ and calculates the distance as $d=\tfrac{60}v$ centimetres. The voltage has an error of $0.01$ volts. How wrong is the distance at $v=2$ and at $v=0.3$?
 **La differenza.** $\left|\tfrac{60}v-\tfrac{60}w\right|=\dfrac{60\,|v-w|}{vw}$.
@@ -165,21 +165,21 @@ Lungo una riga $\delta$ si riduce di dieci volte a ogni passo; lungo una colonna
 @ Along a row $\delta$ shrinks ten times at every step; along a column it shrinks also as we move away. On the whole line $x^2$ is continuous, without being uniformly continuous.
 
 # errori
-::: errore Scegliere delta prima di epsilon ¦ Choosing delta before epsilon
+::: errore Ordine di scelta invertito ¦ Reversed order of choice
 «Prendo $\delta=0{,}01$ e vedo quanto varia $f$» risponde a un'altra domanda. La tolleranza sull'uscita arriva dall'esterno, e $\delta$ è la risposta.
 @ “I take $\delta=0.01$ and see how much $f$ varies” answers another question. The tolerance on the output comes from outside, and $\delta$ is the answer.
 :::
-::: errore Lasciare delta dipendere da x ¦ Letting delta depend on x
+::: errore Tolleranza dipendente dalla variabile ¦ Tolerance depending on the variable
 Una scelta come $\delta=\tfrac\varepsilon{|x+2|}$ usa la quantità che dovrebbe limitare. $\delta$ può dipendere da $\varepsilon$ e da $c$. Il fattore con $x$ si maggiora con un numero, dopo aver chiesto $|x-c|<1$.
 @ A choice such as $\delta=\tfrac\varepsilon{|x+2|}$ uses the quantity it should bound. $\delta$ may depend on $\varepsilon$ and on $c$. The factor with $x$ is bounded by a number, after asking $|x-c|<1$.
 :::
-::: errore Provare una sola successione ¦ Trying a single sequence
+::: errore Verifica lungo una sola successione ¦ Verification along a single sequence
 Trovare una successione lungo cui $f(x_n)\to L$ dimostra poco: il ponte le vuole tutte. Una sola successione basta per smentire.
 @ Finding one sequence along which $f(x_n)\to L$ proves little: the bridge wants them all. A single sequence is enough to refute.
 :::
 
 # esercizi
-::: esercizio Una retta ¦ A line [base]
+::: esercizio Limite di una funzione lineare ¦ Limit of a linear function [base]
 Dimostra con la definizione che $\lim_{x\to3}(4x-5)=7$. Quale $\delta$ serve per $\varepsilon=0{,}02$?
 @ Prove with the definition that $\lim_{x\to3}(4x-5)=7$. Which $\delta$ is needed for $\varepsilon=0.02$?
 >>> soluzione
@@ -189,7 +189,7 @@ Dimostra con la definizione che $\lim_{x\to3}(4x-5)=7$. Quale $\delta$ serve per
 **La scelta.** $\delta=\tfrac\varepsilon4$; per $0{,}02$ serve $0{,}005$. Per una retta di pendenza $m$ vale $\delta=\tfrac\varepsilon{|m|}$ in ogni punto.
 @ **The choice.** $\delta=\tfrac\varepsilon4$; for $0.02$ we need $0.005$. For a line of slope $m$ we have $\delta=\tfrac\varepsilon{|m|}$ at every point.
 :::
-::: esercizio Due successioni ¦ Two sequences [base]
+::: esercizio Criterio delle due successioni ¦ Two-sequence criterion [base]
 Dimostra che $\cos\tfrac1x$ è priva di limite per $x\to0$.
 @ Prove that $\cos\tfrac1x$ has no limit for $x\to0$.
 >>> soluzione
@@ -199,7 +199,7 @@ Dimostra che $\cos\tfrac1x$ è priva di limite per $x\to0$.
 **La conclusione.** Entrambe tendono a $0$ e i valori sono diversi.
 @ **The conclusion.** Both tend to $0$ and the values are different.
 :::
-::: esercizio La radice in zero ¦ The root at zero [medio]
+::: esercizio Continuità della radice in zero ¦ Continuity of the square root at zero [medio]
 Dimostra che $\sqrt x$ è continua in $0$. Per $\varepsilon=0{,}1$ quanto vale $\delta$? Perché è così piccolo?
 @ Prove that $\sqrt x$ is continuous at $0$. For $\varepsilon=0.1$ what is $\delta$? Why is it so small?
 >>> soluzione
@@ -212,7 +212,7 @@ Dimostra che $\sqrt x$ è continua in $0$. Per $\varepsilon=0{,}1$ quanto vale $
 **La ragione.** In zero la curva parte in verticale: per nessun $K$ vale $\sqrt x\le Kx$ vicino a $0$. È continua senza essere lipschitziana.
 @ **The reason.** At zero the curve starts vertically: for no $K$ does $\sqrt x\le Kx$ hold near $0$. It is continuous without being Lipschitz.
 :::
-::: esercizio Errori che attraversano un calcolo ¦ Errors passing through a calculation [medio]
+::: esercizio Costante di Lipschitz di una composizione ¦ Lipschitz constant of a composition [medio]
 $f$ ha costante di Lipschitz $3$ e $g$ ha costante $5$. Quale costante ha $f\circ g$? Se l'ingresso di una catena di dieci funzioni con costante $2$ ha errore $10^{-6}$, quanto può sbagliare l'uscita?
 @ $f$ has Lipschitz constant $3$ and $g$ has constant $5$. What constant does $f\circ g$ have? If the input of a chain of ten functions with constant $2$ has error $10^{-6}$, how wrong can the output be?
 >>> soluzione
@@ -222,7 +222,7 @@ $f$ ha costante di Lipschitz $3$ e $g$ ha costante $5$. Quale costante ha $f\cir
 **La catena.** $2^{10}=1024$: fino a circa un millesimo. Le costanti si moltiplicano, e una rete profonda può amplificare molto.
 @ **The chain.** $2^{10}=1024$: up to about one thousandth. The constants multiply, and a deep network can amplify a great deal.
 :::
-::: esercizio Uniforme sulla retta ¦ Uniform on the line [avanzato]
+::: esercizio Continuità senza uniformità ¦ Continuity without uniformity [avanzato]
 Dimostra che $x^2$ è continua su tutta la retta senza esserlo uniformemente, e che $\sin x$ lo è uniformemente.
 @ Prove that $x^2$ is continuous on the whole line without being uniformly so, and that $\sin x$ is uniformly continuous.
 >>> soluzione
@@ -237,7 +237,7 @@ Dimostra che $x^2$ è continua su tutta la retta senza esserlo uniformemente, e 
 :::
 
 # domande
-::: domanda Chi sceglie che cosa ¦ Who chooses what
+::: domanda Variabili da cui dipende $\delta$ ¦ Variables on which $\delta$ depends
 Nella definizione di limite, $\delta$ può dipendere da:
 @ In the definition of limit, $\delta$ may depend on:
 ( ) $\varepsilon$, $c$ e $x$. | $x$ varia dentro la zona larga $\delta$, che deve essere fissata prima.
@@ -247,7 +247,7 @@ Nella definizione di limite, $\delta$ può dipendere da:
 (x) $\varepsilon$ e $c$. | È la risposta a una richiesta fatta in un punto.
 @ $\varepsilon$ and $c$. | It is the answer to a request made at a point.
 :::
-::: domanda Un delta più piccolo ¦ A smaller delta
+::: domanda Validità di un $\delta$ minore ¦ Validity of a smaller $\delta$
 Per un certo $\varepsilon$ funziona $\delta=0{,}1$. Funziona anche $\delta=0{,}05$?
 @ For a certain $\varepsilon$, $\delta=0.1$ works. Does $\delta=0.05$ work too?
 (x) Sì. | Restringendo la zona restano punti che già rispettavano la tolleranza.
@@ -257,7 +257,7 @@ Per un certo $\varepsilon$ funziona $\delta=0{,}1$. Funziona anche $\delta=0{,}0
 ( ) Dipende dalla funzione. | Vale per ogni funzione: una condizione su più punti vale anche su meno.
 @ It depends on the function. | It holds for every function: a condition on more points also holds on fewer.
 :::
-::: domanda Continua e ripida ¦ Continuous and steep
+::: domanda Pendenza elevata e continuità ¦ Steep slope and continuity
 Una funzione ha pendenza enorme in un punto. È discontinua?
 @ A function has an enormous slope at a point. Is it discontinuous?
 ( ) Sì, per $\varepsilon$ piccoli. | Per ogni $\varepsilon$ una zona c'è, anche se stretta.

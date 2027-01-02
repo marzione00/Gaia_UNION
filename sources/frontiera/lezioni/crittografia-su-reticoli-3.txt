@@ -1,0 +1,307 @@
+unit: crittografia-su-reticoli-3
+titolo: Cifrario di Regev ¦ Regev's cipher
+sottotitolo: Un bit nascosto in mezzo giro di quadrante, sotto una maschera fatta di equazioni con errori ¦ One bit hidden in half a turn of a dial, under a mask made of equations with errors
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Chiave pubblica da un sistema perturbato ¦ Public key from a perturbed system
+Bruno possiede un vettore segreto $\vect s$, e ha pubblicato alcune [equazioni con errori](unit:crittografia-su-reticoli-2) che lo descrivono. Nessuno sa risalire al segreto. Ada vuole mandargli un bit, usando soltanto quelle equazioni e una linea aperta a tutti. Bruno deve poterlo leggere, e chi ascolta deve vedere numeri qualunque. Come può una tabella di relazioni **quasi** vere diventare una serratura?
+@ Bruno owns a secret vector $\vect s$, and has published some [equations with errors](unit:crittografia-su-reticoli-2) that describe it. Nobody can work back to the secret. Ada wants to send him one bit, using only those equations and a line open to everyone. Bruno must be able to read it, and whoever listens must see arbitrary numbers. How can a table of **almost** true relations become a lock?
+:::
+La risposta è di Oded Regev, nello stesso articolo del $2005$, e sta in due osservazioni. Sommare relazioni quasi vere ne dà un'altra quasi vera, che nessuno ha mai visto. E un errore piccolo è innocuo se il messaggio è grande: basta che il bit sposti il risultato di mezzo giro.
+@ The answer is Oded Regev's, in the same article of $2005$, and lies in two observations. Adding almost true relations gives another almost true one, which nobody has ever seen. And a small error is harmless if the message is large: it is enough for the bit to shift the result by half a turn.
+
+# idea
+::: idea Mezzogiorno o le sei ¦ Noon or six o'clock
+Ada può comunicare soltanto con la posizione di una lancetta, e chi riceve la vede tremare. Se i messaggi sono due soli, conviene sceglierli opposti: lancetta in alto per lo zero, in basso per l'uno. Anche con un tremito di un'ora o due nessuno confonde mezzogiorno con le sei. Prima di mostrarla, però, Ada gira il quadrante di un angolo che Bruno sa calcolare e gli altri no. Chi guarda vede una lancetta puntata a caso. Bruno toglie la rotazione e legge.
+@ Ada can communicate only with the position of a clock hand, and whoever receives it sees it tremble. If there are only two messages, it is best to choose them opposite: hand up for zero, down for one. Even with a tremor of an hour or two nobody mistakes noon for six o'clock. Before showing it, though, Ada turns the dial by an angle that Bruno can compute and the others cannot. Whoever looks sees a hand pointing anywhere. Bruno removes the rotation and reads.
+:::
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Ada ignora anche lei l'angolo esatto, perché ignora il segreto. Lo costruisce sommando equazioni di Bruno, e quindi lo applica con un errore che nessuno le ha rivelato.
+@ Ada does not know the exact angle either, because she does not know the secret. She builds it by adding Bruno's equations, and so applies it with an error that nobody has revealed to her.
+- Il tremito cresce con il numero delle equazioni sommate. Se sono troppe, la lancetta attraversa il confine e il messaggio si rovescia.
+@ The tremor grows with the number of equations added. If they are too many, the hand crosses the border and the message flips.
+
+# esperimento
+Il cerchio ha $97$ posti. Dopo avere tolto la maschera, Bruno trova un numero: nella metà azzurra legge $0$, nella verde legge $1$. La lancetta è il messaggio di Ada, i puntini sono altri centocinquanta messaggi con lo stesso bit.
+@ The circle has $97$ places. After removing the mask, Bruno finds a number: in the blue half he reads $0$, in the green one $1$. The hand is Ada's message, the small dots are another hundred and fifty messages with the same bit.
+::: previsione Somma di venti errori ¦ Sum of twenty errors
+La chiave ha $20$ equazioni, con errori fra $-4$ e $4$. Ada ne somma circa metà. Nel caso peggiore gli errori sommati arriverebbero a $80$, e il confine è a $24$. Quante volte Bruno legge il bit sbagliato?
+@ The key has $20$ equations, with errors between $-4$ and $4$. Ada adds about half of them. In the worst case the added errors would reach $80$, and the border is at $24$. How often does Bruno read the wrong bit?
+( ) Quasi sempre.
+@ Almost always.
+( ) Una volta su dieci.
+@ One time in ten.
+( ) Una volta su mille.
+@ One time in a thousand.
+(x) Meno di una volta su un milione.
+@ Less than once in a million.
+>>> esito
+Circa $4$ volte su dieci milioni. Gli errori hanno segni diversi e si compensano: la somma tipica vale $4{,}5$, e il confine sta a più di cinque volte quel valore. Conta la **radice** del numero di errori, e per questo c'è spazio per lavorare.
+@ About $4$ times in ten million. The errors have different signs and cancel out: the typical sum is $4.5$, and the border is more than five times that value. What matters is the **square root** of the number of errors, and that is why there is room to work.
+:::
+::: laboratorio reticoli
+{"vista":"cifra","bit":1,"scelte":[{"nome":"⟦errori piccoli¦small errors⟧","m":20,"eta":1},{"nome":"⟦errori ampi¦wide errors⟧","m":20,"eta":5},{"nome":"⟦molte equazioni¦many equations⟧","m":80,"eta":4}]}
+---
+Cifra più volte lo stesso bit: i numeri $\vect u$ e $v$ si ripetono mai? Poi allarga gli errori e aumenta le equazioni, finché qualche puntino passa il confine. Quale dei due cursori pesa di più?
+@ Encrypt the same bit several times: do the numbers $\vect u$ and $v$ ever repeat? Then widen the errors and increase the equations, until some dot crosses the border. Which of the two sliders weighs more?
+:::
+Ogni volta Ada sceglie un gruppo diverso, e il messaggio cifrato è nuovo. Raddoppiare le equazioni e raddoppiare $\eta$ hanno lo stesso effetto: la larghezza della nuvola cresce come $\sqrt{m\,\eta}$.
+@ Every time Ada chooses a different group, and the encrypted message is new. Doubling the equations and doubling $\eta$ have the same effect: the width of the cloud grows like $\sqrt{m\,\eta}$.
+
+# formalismo
+::: definizione Chiavi del cifrario di Regev ¦ Keys of Regev's cipher
+La **chiave segreta** è un vettore $\vect s$ di $n$ numeri modulo $q$. La **chiave pubblica** è formata da $m$ equazioni con errori
+@ The **secret key** is a vector $\vect s$ of $n$ numbers modulo $q$. The **public key** consists of $m$ equations with errors
+= $$(\vect a_i,\,b_i),\qquad b_i=\vect a_i\cdot\vect s+e_i\pmod q,$$
+con gli $\vect a_i$ scelti a sorte e $|e_i|\le\eta$.
+@ with the $\vect a_i$ chosen by lot and $|e_i|\le\eta$.
+:::
+::: metodo Cifratura e decifratura di un bit ¦ Encryption and decryption of a bit
+1. Ada tira a sorte un sottoinsieme $S$ delle $m$ equazioni, e lo tiene per sé.
+@ 1. Ada draws by lot a subset $S$ of the $m$ equations, and keeps it to herself.
+2. Calcola $\vect u=\sum_{i\in S}\vect a_i$ e $v=\sum_{i\in S}b_i+\beta\,\lfloor q/2\rfloor$, dove $\beta$ è il bit. Spedisce $(\vect u,v)$.
+@ 2. She computes $\vect u=\sum_{i\in S}\vect a_i$ and $v=\sum_{i\in S}b_i+\beta\,\lfloor q/2\rfloor$, where $\beta$ is the bit. She sends $(\vect u,v)$.
+3. Bruno calcola $v-\vect u\cdot\vect s$ modulo $q$. Se il risultato è più vicino a $0$ legge $0$, se è più vicino a $\tfrac q2$ legge $1$.
+@ 3. Bruno computes $v-\vect u\cdot\vect s$ modulo $q$. If the result is nearer to $0$ he reads $0$, if it is nearer to $\tfrac q2$ he reads $1$.
+:::
+::: lettura Decifratura sul quadrante ¦ Decryption on the dial
+{{fig:mezzogiro}}
+---
+$$v-\vect u\cdot\vect s\equiv\parte{z}{\sum_{i\in S}e_i}+\parte{u}{\beta\,\lfloor q/2\rfloor}\pmod q$$
+[z] $\sum_{i\in S}e_i$ : gli errori accumulati, un tremito attorno alla posizione giusta
+@ the accumulated errors, a tremor around the right position
+[u] $\beta\,\lfloor q/2\rfloor$ : il messaggio, nullo o mezzo giro
+@ the message, zero or half a turn
+:::
+::: legge Condizione di correttezza ¦ Correctness condition
+Bruno legge il bit giusto quando $\bigl|\sum_{i\in S}e_i\bigr|<\tfrac q4$. È certo se $m\,\eta<\tfrac q4$. Se ogni errore è la differenza fra i gettoni usciti testa in due gruppi di $\eta$ monete, la somma ha deviazione standard $\tfrac12\sqrt{m\,\eta}$.
+@ Bruno reads the right bit when $\bigl|\sum_{i\in S}e_i\bigr|<\tfrac q4$. It is certain if $m\,\eta<\tfrac q4$. If every error is the difference between the heads in two groups of $\eta$ coins, the sum has standard deviation $\tfrac12\sqrt{m\,\eta}$.
+:::
+**La sicurezza.** Ha due parti, e ciascuna chiude una porta.
+@ **The security.** It has two parts, and each closes a door.
+::: legge Sicurezza del cifrario di Regev ¦ Security of Regev's cipher
+Se distinguere le equazioni con errori da coppie casuali è difficile, e se $m$ supera di un margine $(n+1)\log_2q$, allora distinguere la cifratura di $0$ da quella di $1$ è altrettanto difficile.
+@ If telling equations with errors from random pairs is hard, and if $m$ exceeds $(n+1)\log_2q$ by a margin, then telling the encryption of $0$ from that of $1$ is just as hard.
+:::
+La prima ipotesi nasconde il segreto nella chiave pubblica. La seconda nasconde il gruppo $S$: i gruppi possibili sono $2^m$, molti più delle coppie $(\vect u,v)$, che sono $q^{n+1}$. Ogni coppia si ottiene quindi in un'infinità di modi, e vederla non dice quale gruppo l'abbia prodotta.
+@ The first hypothesis hides the secret in the public key. The second hides the group $S$: the possible groups are $2^m$, many more than the pairs $(\vect u,v)$, which are $q^{n+1}$. So every pair is obtained in a multitude of ways, and seeing it does not tell which group produced it.
+**Il corridoio dei parametri.** Errori piccoli rendono facile la vita a chi attacca, errori grandi la rendono impossibile a Bruno. Un modulo $q$ grande allarga lo spazio per gli errori, e insieme avvicina le equazioni a quelle esatte. La scelta è un compromesso:
+@ **The corridor of the parameters.** Small errors make life easy for whoever attacks, large errors make it impossible for Bruno. A large modulus $q$ widens the room for the errors, and at the same time brings the equations closer to exact ones. The choice is a compromise:
+= | ⟦Equazioni¦Equations⟧ $m$ | $\eta$ | ⟦Tremito tipico¦Typical tremor⟧ | ⟦Confine¦Border⟧ | ⟦Letture sbagliate¦Wrong readings⟧ |
+= |---|---|---|---|---|
+= | $20$ | $1$ | $⟦2{,}2¦2.2⟧$ | $⟦24{,}25¦24.25⟧$ | $0$ |
+= | $20$ | $4$ | $⟦4{,}5¦4.5⟧$ | $⟦24{,}25¦24.25⟧$ | $⟦3{,}9¦3.9⟧\cdot10^{-7}$ |
+= | $40$ | $4$ | $⟦6{,}3¦6.3⟧$ | $⟦24{,}25¦24.25⟧$ | $⟦1{,}6¦1.6⟧\cdot10^{-4}$ |
+= | $80$ | $6$ | $⟦11{,}0¦11.0⟧$ | $⟦24{,}25¦24.25⟧$ | $2{,}6\%$ |
+**Il difetto.** Un bit solo costa $n+1$ numeri, e la chiave ne contiene $m(n+1)$. Con $n=512$ e $q=3329$ sono circa $770$ byte per ogni bit spedito, e più di quattro milioni per la chiave. La [prossima lezione](unit:crittografia-su-reticoli-4) riduce entrambi di oltre mille volte.
+@ **The defect.** A single bit costs $n+1$ numbers, and the key contains $m(n+1)$ of them. With $n=512$ and $q=3329$ they are about $770$ bytes for every bit sent, and more than four million for the key. The [next lesson](unit:crittografia-su-reticoli-4) reduces both more than a thousand times.
+::: approfondimento Crittografia omomorfa ¦ Homomorphic encryption
+Sommando due messaggi cifrati, componente per componente, si ottiene un messaggio cifrato valido: il suo bit è la somma modulo $2$ dei due, e chi ha fatto la somma ignora tutti e tre. Nel $2009$ Craig Gentry mostrò come aggiungere il prodotto, e con somma e prodotto si calcola qualunque cosa. È la **cifratura omomorfa**: un ospedale può far analizzare i suoi dati a un servizio esterno senza mostrarglieli. A ogni operazione l'errore cresce, e il trucco centrale di Gentry è una pulizia periodica, in cui il cifrario decifra sé stesso dall'interno, mentre resta cifrato.
+@ Adding two encrypted messages, component by component, one obtains a valid encrypted message: its bit is the sum modulo $2$ of the two, and whoever made the sum knows none of the three. In $2009$ Craig Gentry showed how to add the product, and with sum and product one computes anything. This is **homomorphic encryption**: a hospital can have its data analysed by an external service without showing them. At every operation the error grows, and Gentry's central trick is a periodic cleaning, in which the cipher decrypts itself from within, while staying encrypted.
+:::
+
+# dimostrazione
+**La correttezza.** Per la definizione di $\vect u$ e $v$,
+@ **The correctness.** By the definition of $\vect u$ and $v$,
+= $$v-\vect u\cdot\vect s=\sum_{i\in S}(b_i-\vect a_i\cdot\vect s)+\beta\lfloor q/2\rfloor=\sum_{i\in S}e_i+\beta\lfloor q/2\rfloor\pmod q.$$
+Se la somma degli errori è in valore assoluto minore di $\tfrac q4$, il risultato è più vicino a $\beta\tfrac q2$ che all'altra posizione. $\square$
+@ If the sum of the errors is smaller than $\tfrac q4$ in absolute value, the result is nearer to $\beta\tfrac q2$ than to the other position. $\square$
+**La larghezza del tremito.** Un errore fatto con $\eta$ monete meno altre $\eta$ ha varianza $2\eta\cdot\tfrac14=\tfrac\eta2$. Ogni equazione entra con probabilità $\tfrac12$, e il suo contributo ha varianza $\tfrac\eta4$. Le $m$ equazioni sono [indipendenti](unit:variabili-discrete-2): la somma ha varianza $\tfrac{m\eta}4$. $\square$
+@ **The width of the tremor.** An error made with $\eta$ coins minus another $\eta$ has variance $2\eta\cdot\tfrac14=\tfrac\eta2$. Every equation enters with probability $\tfrac12$, and its contribution has variance $\tfrac\eta4$. The $m$ equations are [independent](unit:variabili-discrete-2): the sum has variance $\tfrac{m\eta}4$. $\square$
+**La sicurezza, in due sostituzioni.** Supponiamo che Eva distingua i due messaggi cifrati. Primo scambio: al posto della chiave pubblica le si dà una tabella interamente casuale, della stessa forma. Se il suo comportamento cambiasse, Eva distinguerebbe equazioni con errori da coppie casuali, e si è supposto che sia difficile. Secondo scambio: con una tabella casuale e $2^m$ molto maggiore di $q^{n+1}$, la somma di un sottoinsieme a sorte è quasi uniforme, per lo stesso principio dell'[amplificazione della riservatezza](unit:distribuzione-di-chiavi-bb84-3). Aggiungere mezzo giro a un numero uniforme lo lascia uniforme: in questo mondo il bit è sparito, ed Eva può soltanto tirare a indovinare. $\square$
+@ **The security, in two substitutions.** Suppose Eve distinguishes the two encrypted messages. First exchange: instead of the public key she is given an entirely random table, of the same form. If her behaviour changed, Eve would tell equations with errors from random pairs, and this has been supposed hard. Second exchange: with a random table and $2^m$ much larger than $q^{n+1}$, the sum of a random subset is almost uniform, by the same principle as [privacy amplification](unit:distribuzione-di-chiavi-bb84-3). Adding half a turn to a uniform number leaves it uniform: in this world the bit has disappeared, and Eve can only guess. $\square$
+
+# esempi
+::: esempio Chiave di quattro equazioni ¦ Key of four equations
+Con $q=97$ e $\vect s=(23,51)$ Bruno pubblica $(10,37;\,81)$, $(64,5;\,77)$, $(8,90;\,21)$, $(71,42;\,90)$. Quali sono gli errori?
+@ With $q=97$ and $\vect s=(23,51)$ Bruno publishes $(10,37;\,81)$, $(64,5;\,77)$, $(8,90;\,21)$, $(71,42;\,90)$. What are the errors?
+**I prodotti.** $230+1887=2117\equiv80$; $1472+255=1727\equiv78$; $184+4590=4774\equiv21$; $1633+2142=3775\equiv89$.
+@ **The products.** $230+1887=2117\equiv80$; $1472+255=1727\equiv78$; $184+4590=4774\equiv21$; $1633+2142=3775\equiv89$.
+**Gli errori.** $+1$, $-1$, $0$, $+1$.
+@ **The errors.** $+1$, $-1$, $0$, $+1$.
+:::
+::: esempio Cifratura del bit 1 ¦ Encryption of the bit 1
+Ada sceglie la prima, la terza e la quarta equazione. Calcola $(\vect u,v)$ e la decifratura.
+@ Ada chooses the first, third and fourth equations. Compute $(\vect u,v)$ and the decryption.
+**Ada.** $\vect u=(89,\,169)\equiv(89,72)$ e $v=81+21+90+48=240\equiv46$.
+@ **Ada.** $\vect u=(89,\,169)\equiv(89,72)$ and $v=81+21+90+48=240\equiv46$.
+**Bruno.** $\vect u\cdot\vect s=89\cdot23+72\cdot51=5719\equiv93$, e $46-93=-47\equiv50$.
+@ **Bruno.** $\vect u\cdot\vect s=89\cdot23+72\cdot51=5719\equiv93$, and $46-93=-47\equiv50$.
+**La lettura.** $50$ è vicino a $48$: il bit è $1$, e l'errore accumulato $+2$.
+@ **The reading.** $50$ is near $48$: the bit is $1$, and the accumulated error $+2$.
+:::
+::: esempio Somma di due messaggi cifrati ¦ Sum of two encrypted messages
+Ada cifra due volte $1$: $(74,42;\,12)$, con le prime due equazioni, e $(46,40;\,42)$, con le ultime tre. Che cosa contiene la somma?
+@ Ada encrypts $1$ twice: $(74,42;\,12)$, with the first two equations, and $(46,40;\,42)$, with the last three. What does the sum contain?
+**La somma.** $(120,82;\,54)\equiv(23,82;\,54)$.
+@ **The sum.** $(120,82;\,54)\equiv(23,82;\,54)$.
+**La decifratura.** $23\cdot23+82\cdot51=4711\equiv55$, e $54-55=-1$: vicino a $0$. Il bit è $1\oplus1=0$, e chi ha sommato non ne sa nulla.
+@ **The decryption.** $23\cdot23+82\cdot51=4711\equiv55$, and $54-55=-1$: near $0$. The bit is $1\oplus1=0$, and whoever added knows nothing about it.
+:::
+```python Quattro lettere cifrate bit per bit ¦ Four letters encrypted bit by bit
+import numpy as np
+
+rng = np.random.default_rng(8)
+n, q = 64, 3329
+m = int(1.1 * (n + 1) * np.log2(q))
+bit = np.unpackbits(np.frombuffer(b"GAIA", dtype=np.uint8)).astype(int)
+
+def ⟦monete¦coins⟧(⟦quanti¦how_many⟧, eta):
+    return rng.integers(0, 2, (⟦quanti¦how_many⟧, eta)).sum(1) - rng.integers(0, 2, (⟦quanti¦how_many⟧, eta)).sum(1)
+
+def ⟦parola¦word⟧(⟦letti¦read⟧):
+    return bytes(c if 32 <= c < 127 else 63 for c in np.packbits(⟦letti¦read⟧.astype(np.uint8))).decode()
+
+print("⟦equazioni¦equations⟧:", m, " ⟦byte della chiave¦bytes of the key⟧:", m * (n + 1) * 12 // 8, " ⟦byte per bit¦bytes per bit⟧:", (n + 1) * 12 // 8)
+for eta in (2, 200, 800, 3200):
+    s = rng.integers(0, q, n)
+    A = rng.integers(0, q, (m, n))
+    b = (A @ s + ⟦monete¦coins⟧(m, eta)) % q
+    R = rng.integers(0, 2, (len(bit), m))                    # ⟦un gruppo di equazioni per ogni bit¦one group of equations per bit⟧
+    u, v = R @ A % q, (R @ b + bit * (q // 2)) % q
+    ⟦resta¦left⟧ = (v - u @ s) % q
+    ⟦letti¦read⟧ = (abs(⟦resta¦left⟧ - q / 2) < q / 4).astype(int)
+    ⟦spia¦spy⟧ = s.copy()
+    ⟦spia¦spy⟧[0] = (⟦spia¦spy⟧[0] + 1) % q                            # ⟦il segreto sbagliato di uno in un posto¦the secret wrong by one in one place⟧
+    ⟦visti¦seen⟧ = (abs((v - u @ ⟦spia¦spy⟧) % q - q / 2) < q / 4).astype(int)
+    print(f"eta {eta:4}: ⟦tremito tipico¦typical tremor⟧ {np.sqrt(m * eta) / 2:6.0f} ⟦su¦out of⟧ {q // 4}, ⟦bit sbagliati¦wrong bits⟧ {(⟦letti¦read⟧ != bit).sum():2}, "
+          f"⟦parola¦word⟧ {⟦parola¦word⟧(⟦letti¦read⟧)!r}, ⟦con il segreto quasi giusto¦with the almost right secret⟧ {(⟦visti¦seen⟧ != bit).sum()} ⟦sbagliati¦wrong⟧")
+>>> uscita
+⟦equazioni: 836  byte della chiave: 81510  byte per bit: 97¦equations: 836  bytes of the key: 81510  bytes per bit: 97⟧
+⟦eta    2: tremito tipico     20 su 832, bit sbagliati  0, parola 'GAIA', con il segreto quasi giusto 13 sbagliati¦eta    2: typical tremor     20 out of 832, wrong bits  0, word 'GAIA', with the almost right secret 13 wrong⟧
+⟦eta  200: tremito tipico    204 su 832, bit sbagliati  0, parola 'GAIA', con il segreto quasi giusto 16 sbagliati¦eta  200: typical tremor    204 out of 832, wrong bits  0, word 'GAIA', with the almost right secret 16 wrong⟧
+⟦eta  800: tremito tipico    409 su 832, bit sbagliati  0, parola 'GAIA', con il segreto quasi giusto 16 sbagliati¦eta  800: typical tremor    409 out of 832, wrong bits  0, word 'GAIA', with the almost right secret 16 wrong⟧
+⟦eta 3200: tremito tipico    818 su 832, bit sbagliati  6, parola 'VE?E', con il segreto quasi giusto 15 sbagliati¦eta 3200: typical tremor    818 out of 832, wrong bits  6, word 'VE?E', with the almost right secret 15 wrong⟧
+```
+Chi possiede il segreto sbagliato di un'unità in un posto solo legge come chi tira a sorte. Il tremito rovina i bit quando si avvicina al confine.
+@ Whoever owns the secret wrong by one unit in a single place reads like someone drawing by lot. The tremor ruins the bits when it approaches the border.
+
+# errori
+::: errore Errori comunicati per correttezza ¦ Errors communicated for fairness
+Rivelare gli $e_i$ trasforma la chiave pubblica in un sistema lineare esatto, che si risolve in un istante. Gli errori vanno distrutti dopo la creazione della chiave.
+@ Revealing the $e_i$ turns the public key into an exact linear system, which is solved in an instant. The errors must be destroyed after the creation of the key.
+:::
+::: errore Stesso gruppo per due messaggi ¦ Same group for two messages
+Con lo stesso $S$ due cifrature hanno la stessa $\vect u$, e la differenza dei $v$ è $0$ o mezzo giro: chi ascolta sa se i due bit sono uguali. Il gruppo si tira a sorte ogni volta.
+@ With the same $S$ two encryptions have the same $\vect u$, and the difference of the $v$ is $0$ or half a turn: a listener knows whether the two bits are equal. The group is drawn by lot every time.
+:::
+::: errore Risposte a messaggi fabbricati ¦ Replies to fabricated messages
+Se Bruno decifra qualunque cosa riceva e lascia capire il risultato, un intruso gli manda coppie $(\vect u,v)$ costruite ad arte e ne ricava il segreto, un numero alla volta. I sistemi reali aggiungono un controllo: chi riceve ripete la cifratura, e rifiuta ciò che Ada non avrebbe potuto produrre.
+@ If Bruno decrypts anything he receives and lets the result be understood, an intruder sends him carefully built pairs $(\vect u,v)$ and obtains the secret from them, one number at a time. Real systems add a check: the receiver repeats the encryption, and rejects what Ada could not have produced.
+:::
+
+# esercizi
+::: esercizio Decifratura di due messaggi ¦ Decryption of two messages [base]
+Con la chiave degli esempi, $\vect s=(23,51)$ e $q=97$, decifra $(74,42;\,61)$ e $(38,47;\,22)$.
+@ With the key of the examples, $\vect s=(23,51)$ and $q=97$, decrypt $(74,42;\,61)$ and $(38,47;\,22)$.
+>>> soluzione
+**Il primo.** $74\cdot23+42\cdot51=3844\equiv61$: resta $0$, bit $0$.
+@ **The first.** $74\cdot23+42\cdot51=3844\equiv61$: $0$ is left, bit $0$.
+---
+**Il secondo.** $38\cdot23+47\cdot51=3271\equiv70$: $22-70=-48\equiv49$, bit $1$.
+@ **The second.** $38\cdot23+47\cdot51=3271\equiv70$: $22-70=-48\equiv49$, bit $1$.
+:::
+::: esercizio Cifrario senza letture sbagliate ¦ Cipher without wrong readings [base]
+Con $q=97$ ed errori fra $-2$ e $2$, quante equazioni può avere la chiave perché nessun messaggio venga mai letto male? E con $q=3329$, $\eta=3$?
+@ With $q=97$ and errors between $-2$ and $2$, how many equations can the key have so that no message is ever misread? And with $q=3329$, $\eta=3$?
+>>> soluzione
+**Il primo.** $2m<24{,}25$: dodici.
+@ **The first.** $2m<24.25$: twelve.
+---
+**Il secondo.** $3m<832{,}25$: $277$. Per la sicurezza ne servirebbero migliaia, e allora ci si accontenta di una probabilità di errore trascurabile.
+@ **The second.** $3m<832.25$: $277$. For security thousands would be needed, and then one settles for a negligible probability of error.
+:::
+::: esercizio Dimensioni della chiave ¦ Dimensions of the key [medio]
+Con $n=512$ e $q=3329$, dodici bit per numero, quanto deve valere $m$ perché $2^m$ superi $q^{n+1}$? Quanti byte occupa la chiave pubblica? Quanti ne servono per cifrare una chiave di $256$ bit?
+@ With $n=512$ and $q=3329$, twelve bits per number, how large must $m$ be for $2^m$ to exceed $q^{n+1}$? How many bytes does the public key take? How many are needed to encrypt a key of $256$ bits?
+>>> soluzione
+**Le equazioni.** $m>513\cdot\log_23329=513\cdot11{,}70=6003$.
+@ **The equations.** $m>513\cdot\log_23329=513\cdot11.70=6003$.
+---
+**La chiave.** $6003\cdot513\cdot1{,}5\approx4{,}6$ milioni di byte.
+@ **The key.** $6003\cdot513\cdot1.5\approx4.6$ million bytes.
+---
+**Il messaggio.** $256\cdot513\cdot1{,}5\approx197\,000$ byte. Un sistema vero ne impiega $768$ in tutto.
+@ **The message.** $256\cdot513\cdot1.5\approx197\,000$ bytes. A real system uses $768$ in all.
+:::
+::: esercizio Somme ripetute ¦ Repeated sums [medio]
+Si sommano $k$ messaggi cifrati con una chiave di $20$ equazioni, $\eta=1$ e $q=97$. Quanto vale il tremito tipico della somma? Fino a quale $k$ il confine resta a più di quattro volte il tremito?
+@ $k$ messages encrypted with a key of $20$ equations, $\eta=1$ and $q=97$, are added. What is the typical tremor of the sum? Up to which $k$ does the border stay more than four times the tremor?
+>>> soluzione
+**Un messaggio.** $\tfrac12\sqrt{20}=2{,}24$.
+@ **One message.** $\tfrac12\sqrt{20}=2.24$.
+---
+**Molti messaggi.** Le varianze si sommano: $2{,}24\sqrt k$, trascurando che le stesse equazioni compaiono più volte.
+@ **Many messages.** The variances add up: $2.24\sqrt k$, neglecting that the same equations appear several times.
+---
+**Il limite.** $2{,}24\sqrt k<6{,}06$ dà $k\le7$. Per calcoli lunghi servono moduli enormi, oppure una pulizia periodica.
+@ **The limit.** $2.24\sqrt k<6.06$ gives $k\le7$. For long computations one needs enormous moduli, or a periodic cleaning.
+:::
+::: esercizio Segreto ricavato dalle risposte ¦ Secret obtained from the replies [avanzato]
+Bruno dice a chiunque il bit che ottiene decifrando. Un intruso sceglie $\vect u=(1,0,\dots,0)$ e varia $v$ da $0$ a $q-1$. Come trova $s_1$? Quante domande bastano, scegliendole bene?
+@ Bruno tells anyone the bit he obtains by decrypting. An intruder chooses $\vect u=(1,0,\dots,0)$ and varies $v$ from $0$ to $q-1$. How does he find $s_1$? How many questions are enough, if chosen well?
+>>> soluzione
+**La risposta di Bruno.** Calcola $v-s_1$ e dice $0$ quando è a meno di un quarto di giro da zero.
+@ **Bruno's reply.** He computes $v-s_1$ and says $0$ when it is less than a quarter of a turn from zero.
+---
+**La lettura.** Le risposte $0$ formano un arco di mezzo giro centrato in $s_1$: trovati i due estremi, il centro è il segreto.
+@ **The reading.** The replies $0$ form an arc of half a turn centred on $s_1$: once the two ends are found, the centre is the secret.
+---
+**Le domande.** Un estremo si trova dimezzando l'intervallo: circa $\log_2q$ domande. In tutto $n\log_2q$, seimila per $n=512$. Per questo la decifratura va sempre accompagnata da un controllo. $\square$
+@ **The questions.** One end is found by halving the interval: about $\log_2q$ questions. In all $n\log_2q$, six thousand for $n=512$. This is why decryption must always be accompanied by a check. $\square$
+:::
+
+# domande
+::: domanda Posizione del messaggio ¦ Position of the message
+Perché il bit sposta il risultato di $\lfloor q/2\rfloor$, invece che di $1$?
+@ Why does the bit shift the result by $\lfloor q/2\rfloor$, instead of by $1$?
+( ) Per rendere il messaggio più difficile da indovinare. | La segretezza viene dalla maschera.
+@ To make the message harder to guess. | The secrecy comes from the mask.
+( ) Perché $q$ è dispari. | La parità di $q$ è indifferente.
+@ Because $q$ is odd. | The parity of $q$ is irrelevant.
+(x) Mezzo giro è la distanza massima fra due posizioni: nessuno spostamento tollera errori più grandi. | Uno spostamento di $1$ sarebbe sommerso dagli errori.
+@ Half a turn is the maximum distance between two positions: no shift tolerates larger errors. | A shift of $1$ would be drowned by the errors.
+:::
+::: domanda Aumento delle equazioni ¦ Increase of the equations
+Una chiave passa da $m$ a $4m$ equazioni, con gli stessi errori. Che cosa succede?
+@ A key goes from $m$ to $4m$ equations, with the same errors. What happens?
+( ) Il tremito quadruplica. | Crescerebbe così se gli errori avessero tutti lo stesso segno.
+@ The tremor quadruples. | It would grow so if the errors all had the same sign.
+(x) Il gruppo scelto da Ada è nascosto meglio, e il tremito raddoppia. | La radice di quattro è due.
+@ The group chosen by Ada is better hidden, and the tremor doubles. | The square root of four is two.
+( ) Il messaggio cifrato si allunga di quattro volte. | $(\vect u,v)$ ha sempre $n+1$ numeri: cresce la chiave.
+@ The encrypted message becomes four times longer. | $(\vect u,v)$ always has $n+1$ numbers: it is the key that grows.
+:::
+::: domanda Due cifrature dello stesso bit ¦ Two encryptions of the same bit
+Ada cifra due volte il bit $0$ con la stessa chiave pubblica. Che cosa vede Eva?
+@ Ada encrypts the bit $0$ twice with the same public key. What does Eve see?
+( ) Due coppie con la stessa $\vect u$. | Anche $\vect u$ dipende dal gruppo.
+@ Two pairs with the same $\vect u$. | $\vect u$ too depends on the group.
+(x) Due coppie diverse, senza relazione visibile. | Cifrare è un atto casuale: serve proprio a questo.
+@ Two different pairs, without visible relation. | Encrypting is a random act: that is exactly its purpose.
+( ) Due coppie uguali, e capisce che il bit è lo stesso. | I gruppi scelti sono diversi.
+@ Two equal pairs, and she understands that the bit is the same. | The chosen groups are different.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La chiave pubblica è un elenco di equazioni con errori, quella segreta il vettore che le spiega.
+@ The public key is a list of equations with errors, the secret one the vector that explains them.
+- Si cifra sommando un gruppo a sorte di equazioni e aggiungendo mezzo giro se il bit è $1$.
+@ One encrypts by adding a random group of equations and half a turn if the bit is $1$.
+- Chi ha il segreto toglie la maschera e trova gli errori accumulati: legge giusto se restano sotto $\tfrac q4$.
+@ Whoever has the secret removes the mask and finds the accumulated errors: the reading is right if they stay below $\tfrac q4$.
+- Il tremito cresce come la radice di $m\,\eta$, e fissa il corridoio dei parametri.
+@ The tremor grows like the square root of $m\,\eta$, and fixes the corridor of the parameters.
+- Chiavi e messaggi sono enormi: per ridurli serve una struttura.
+@ Keys and messages are enormous: to reduce them a structure is needed.
+:::
+**Prima di questa lezione**: [Apprendimento con errori](unit:crittografia-su-reticoli-2); [Varianza e principali leggi discrete](unit:variabili-discrete-2).
+@ **Before this lesson**: [Learning with errors](unit:crittografia-su-reticoli-2); [Variance and the main discrete distributions](unit:variabili-discrete-2).
+**Dopo questa lezione**: [Reticoli a moduli e ML-KEM](unit:crittografia-su-reticoli-4).
+@ **After this lesson**: [Module lattices and ML-KEM](unit:crittografia-su-reticoli-4).
+**Per approfondire**: O. Regev, «On lattices, learning with errors, random linear codes, and cryptography», *Journal of the ACM*, 2009; C. Gentry, «Fully homomorphic encryption using ideal lattices», *ACM Symposium on Theory of Computing*, 2009; J. Katz, Y. Lindell, *Introduction to Modern Cryptography*, CRC Press, 2020, capitolo 14.
+@ **Further reading**: O. Regev, “On lattices, learning with errors, random linear codes, and cryptography”, *Journal of the ACM*, 2009; C. Gentry, “Fully homomorphic encryption using ideal lattices”, *ACM Symposium on Theory of Computing*, 2009; J. Katz, Y. Lindell, *Introduction to Modern Cryptography*, CRC Press, 2020, chapter 14.

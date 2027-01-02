@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'albergo sempre pieno ¦ The hotel that is always full
+::: problema Albergo di Hilbert ¦ Hilbert's hotel
 Un albergo ha una stanza per ogni numero naturale, $0,1,2,3,\dots$, e sono tutte occupate. Arriva un nuovo ospite. Si può sistemare senza mandare via nessuno? E se arriva una comitiva infinita?
 @ A hotel has one room for every natural number, $0,1,2,3,\dots$, and they are all occupied. A new guest arrives. Can they be accommodated without sending anyone away? And what if an infinite party arrives?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ To say that two sets have different sizes we must exclude **all** possible pairings. An argument is needed, and Cantor found a memorable one.
 
 # esperimento
-::: previsione Le frazioni ¦ The fractions
+::: previsione Numerabilità dei razionali ¦ Countability of the rationals
 Fra due numeri naturali vicini ci sono infinite frazioni. Le frazioni positive sono:
 @ Between two neighbouring natural numbers there are infinitely many fractions. The positive fractions are:
 ( ) Molte di più dei naturali.
@@ -94,7 +94,7 @@ Le successioni di $0$ e $1$ sono dunque **più** dei numeri naturali, e lo stess
 @ The sequences of $0$ and $1$ are therefore **more** than the natural numbers, and the same holds for the real numbers, which are written with infinitely many digits. The cardinality of $\mathbb R$ is called that **of the continuum**, and it equals that of $\mathcal P(\mathbb N)$. Applying the theorem again we find $\mathcal P(\mathbb R)$, larger still, then $\mathcal P(\mathcal P(\mathbb R))$. The infinities are themselves infinitely many, and the ladder has no last rung.
 Il confronto porta un messaggio per l'informatica. Le funzioni da $\mathbb N$ a $\{0,1\}$ sono tante quante le successioni di $0$ e $1$, cioè più che numerabili. I programmi sono numerabili. Quasi tutte le funzioni sono quindi prive di un programma che le calcoli, e il ragionamento lo dimostra senza esibirne nemmeno una.
 @ The comparison carries a message for computer science. The functions from $\mathbb N$ to $\{0,1\}$ are as many as the sequences of $0$ and $1$, that is more than countable. Programs are countable. Almost all functions therefore have no program that computes them, and the argument proves it without exhibiting a single one.
-::: approfondimento Che cosa c'è fra i due infiniti ¦ What lies between the two infinities
+::: approfondimento Ipotesi del continuo ¦ Continuum hypothesis
 Fra $\mathbb N$ e $\mathbb R$ esiste un insieme di grandezza intermedia? Cantor era convinto di no, e cercò invano di dimostrarlo per anni: è l'**ipotesi del continuo**, la prima dell'elenco di problemi che Hilbert presentò nel 1900. La risposta arrivò in due tempi e sorprese tutti. Kurt Gödel mostrò intorno al 1940 che dagli assiomi usuali della teoria degli insiemi è impossibile smentirla. Paul Cohen mostrò nel 1963 che è impossibile anche dimostrarla. Si può aggiungere come assioma l'ipotesi o la sua negazione, e in entrambi i casi la teoria resta coerente, se lo era prima. La situazione ricorda il postulato delle parallele: accettarlo o negarlo dà geometrie diverse, tutte legittime. Se esista una ragione per preferire una delle due strade è una discussione ancora aperta.
 @ Between $\mathbb N$ and $\mathbb R$ is there a set of intermediate size? Cantor was convinced there is not, and tried in vain to prove it for years: it is the **continuum hypothesis**, the first on the list of problems that Hilbert presented in 1900. The answer came in two stages and surprised everyone. Kurt Gödel showed around 1940 that from the usual axioms of set theory it is impossible to refute it. Paul Cohen showed in 1963 that it is also impossible to prove it. The hypothesis or its negation can be added as an axiom, and in both cases the theory remains consistent, if it was so before. The situation recalls the parallel postulate: accepting or denying it gives different geometries, all legitimate. Whether there is a reason to prefer one of the two roads is a discussion still open.
 :::
@@ -106,7 +106,7 @@ Fra $\mathbb N$ e $\mathbb R$ esiste un insieme di grandezza intermedia? Cantor 
 @ **The diagonal is the same argument.** A subset of $\mathbb N$ is a sequence of $0$ and $1$, with $1$ in place $n$ if $n$ belongs to it. $D$ has $1$ in place $n$ when $n\notin f(n)$, that is when row $n$ has $0$ in place $n$: it is the changed diagonal. $\square$
 
 # esempi
-::: esempio Una fila per le coppie ¦ A line for the pairs
+::: esempio Enumerazione delle coppie ¦ Enumeration of the pairs
 Trovare il posto della coppia $(3,2)$ nella fila $(0,0)$; $(0,1),(1,0)$; $(0,2),(1,1),(2,0)$; $\dots$
 @ Find the place of the pair $(3,2)$ in the line $(0,0)$; $(0,1),(1,0)$; $(0,2),(1,1),(2,0)$; $\dots$
 **La diagonale.** Somma $3+2=5$. Prima ci sono le diagonali di somma $0,1,2,3,4$, con $1+2+3+4+5=15$ coppie.
@@ -116,7 +116,7 @@ Trovare il posto della coppia $(3,2)$ nella fila $(0,0)$; $(0,1),(1,0)$; $(0,2),
 **Il posto.** Contando da zero, $15+3=18$. In generale $\dfrac{(a+b)(a+b+1)}2+a$, una formula biunivoca fra $\mathbb N\times\mathbb N$ e $\mathbb N$.
 @ **The place.** Counting from zero, $15+3=18$. In general $\dfrac{(a+b)(a+b+1)}2+a$, a bijective formula between $\mathbb N\times\mathbb N$ and $\mathbb N$.
 :::
-::: esempio Un segmento e una retta ¦ A segment and a line
+::: esempio Equipotenza fra segmento e retta ¦ Equinumerosity of segment and line
 L'intervallo $(0,1)$ ha tanti punti quanti l'intera retta reale?
 @ Does the interval $(0,1)$ have as many points as the whole real line?
 **Una funzione.** $f(x)=\tan\!\big(\pi(x-\tfrac12)\big)$ cresce da $-\infty$ a $+\infty$ mentre $x$ va da $0$ a $1$.
@@ -126,7 +126,7 @@ L'intervallo $(0,1)$ ha tanti punti quanti l'intera retta reale?
 **La conclusione.** $|(0,1)|=|\mathbb R|$. Lunghezza e cardinalità misurano cose diverse.
 @ **The conclusion.** $|(0,1)|=|\mathbb R|$. Length and cardinality measure different things.
 :::
-::: esempio Numeri che nessuno può nominare ¦ Numbers that nobody can name
+::: esempio Numeri definibili ¦ Definable numbers
 Quanti numeri reali si possono descrivere con una frase o con un programma?
 @ How many real numbers can be described by a sentence or by a program?
 **Le descrizioni.** Sono testi, quindi numerabili.
@@ -160,21 +160,21 @@ La formula è di Neil Calkin e Herbert Wilf, del 2000, nella versione di Moshe N
 @ The formula is by Neil Calkin and Herbert Wilf, from 2000, in Moshe Newman's version: it proves again that the fractions are countable, and this time without skips.
 
 # errori
-::: errore Concludere da un accoppiamento che fallisce ¦ Concluding from a pairing that fails
+::: errore Conclusione da una corrispondenza fallita ¦ Conclusion from a failed correspondence
 La funzione $n\mapsto 2n$, vista da $\mathbb N$ a $\mathbb N$, lascia fuori i dispari, e questo dice qualcosa soltanto di quella funzione. $|A|<|B|$ richiede che **ogni** funzione da $A$ a $B$ manchi qualcuno.
 @ The function $n\mapsto 2n$, seen from $\mathbb N$ to $\mathbb N$, leaves out the odd numbers, and this says something only about that function. $|A|<|B|$ requires that **every** function from $A$ to $B$ miss someone.
 :::
-::: errore Aggiungere alla lista il numero mancante ¦ Adding the missing number to the list
+::: errore Aggiunta dell'elemento diagonale all'elenco ¦ Addition of the diagonal element to the list
 «Trovata la successione che manca, la si mette in testa all'elenco.» Il nuovo elenco ha la sua diagonale e la sua successione mancante. L'argomento colpisce qualunque elenco, compreso quello corretto.
 @ "Once the missing sequence is found, put it at the head of the list." The new list has its own diagonal and its own missing sequence. The argument strikes any list, including the corrected one.
 :::
-::: errore Applicare la diagonale alle frazioni ¦ Applying the diagonal to the fractions
+::: errore Argomento diagonale applicato ai razionali ¦ Diagonal argument applied to the rationals
 Dall'elenco delle frazioni in forma decimale la diagonale produce un numero fuori dall'elenco, e niente di strano: quel numero è irrazionale. Il ragionamento prova qualcosa quando la successione nuova appartiene all'insieme che si credeva elencato.
 @ From the list of fractions in decimal form the diagonal produces a number outside the list, and nothing strange: that number is irrational. The argument proves something when the new sequence belongs to the set believed to be listed.
 :::
 
 # esercizi
-::: esercizio Mettere in fila ¦ Lining up [base]
+::: esercizio Corrispondenze biunivoche con i naturali ¦ Bijections with the naturals [base]
 Trova una corrispondenza biunivoca fra $\mathbb N$ e: i numeri dispari; i multipli di $5$; gli interi $\mathbb Z$.
 @ Find a one-to-one correspondence between $\mathbb N$ and: the odd numbers; the multiples of $5$; the integers $\mathbb Z$.
 >>> soluzione
@@ -184,7 +184,7 @@ Trova una corrispondenza biunivoca fra $\mathbb N$ e: i numeri dispari; i multip
 **Gli interi.** $0,1,-1,2,-2,\dots$: $n\mapsto\tfrac{n+1}2$ se $n$ è dispari, $n\mapsto-\tfrac n2$ se è pari.
 @ **The integers.** $0,1,-1,2,-2,\dots$: $n\mapsto\tfrac{n+1}2$ if $n$ is odd, $n\mapsto-\tfrac n2$ if it is even.
 :::
-::: esercizio L'albergo e due comitive ¦ The hotel and two parties [base]
+::: esercizio Unione di due insiemi numerabili ¦ Union of two countable sets [base]
 Nell'albergo pieno arrivano due comitive infinite, $a_0,a_1,\dots$ e $b_0,b_1,\dots$ Assegna le stanze.
 @ Two infinite parties, $a_0,a_1,\dots$ and $b_0,b_1,\dots$, arrive at the full hotel. Assign the rooms.
 >>> soluzione
@@ -194,7 +194,7 @@ Nell'albergo pieno arrivano due comitive infinite, $a_0,a_1,\dots$ e $b_0,b_1,\d
 **I nuovi.** $a_n$ nella $3n+1$, $b_n$ nella $3n+2$. Ogni stanza ha un solo ospite, perché ogni numero ha un solo resto nella divisione per $3$.
 @ **The new ones.** $a_n$ in $3n+1$, $b_n$ in $3n+2$. Every room has a single guest, because every number has a single remainder on division by $3$.
 :::
-::: esercizio Numerabile o no ¦ Countable or not [medio]
+::: esercizio Classificazione di insiemi infiniti ¦ Classification of infinite sets [medio]
 Di' se sono numerabili: le password di lunghezza qualsiasi; gli insiemi **finiti** di numeri naturali; tutti gli insiemi di numeri naturali; i punti del piano con coordinate razionali.
 @ Say whether these are countable: the passwords of any length; the **finite** sets of natural numbers; all the sets of natural numbers; the points of the plane with rational coordinates.
 >>> soluzione
@@ -210,7 +210,7 @@ Di' se sono numerabili: le password di lunghezza qualsiasi; gli insiemi **finiti
 **I punti razionali.** Sì: $\mathbb Q\times\mathbb Q$ è fatto di coppie di elementi numerabili, e si percorre per diagonali.
 @ **The rational points.** Yes: $\mathbb Q\times\mathbb Q$ is made of pairs of elements of a countable set, and it is traversed by diagonals.
 :::
-::: esercizio Cerchi disgiunti ¦ Disjoint circles [medio]
+::: esercizio Famiglie di dischi disgiunti ¦ Families of disjoint discs [medio]
 Nel piano sono disegnati dei dischi, a due a due senza punti in comune. Possono essere più che numerabili?
 @ In the plane some disks are drawn, no two of which share a point. Can they be more than countable?
 >>> soluzione
@@ -223,7 +223,7 @@ Nel piano sono disegnati dei dischi, a due a due senza punti in comune. Possono 
 **Il contrasto.** Con le circonferenze, prive dell'interno, la risposta cambia: quelle con lo stesso centro e raggio qualsiasi sono tante quante i reali.
 @ **The contrast.** With circumferences, without their interior, the answer changes: those with the same centre and any radius are as many as the reals.
 :::
-::: esercizio Funzioni crescenti ¦ Increasing functions [avanzato]
+::: esercizio Non numerabilità delle funzioni crescenti ¦ Uncountability of the increasing functions [avanzato]
 Dimostra che le funzioni $f:\mathbb N\to\mathbb N$ sono più che numerabili, usando la diagonale. Poi mostra che lo sono anche soltanto quelle crescenti.
 @ Prove that the functions $f:\mathbb N\to\mathbb N$ are more than countable, using the diagonal. Then show that so are even just the increasing ones.
 >>> soluzione
@@ -238,7 +238,7 @@ Dimostra che le funzioni $f:\mathbb N\to\mathbb N$ sono più che numerabili, usa
 :::
 
 # domande
-::: domanda Che cosa prova l'elenco ¦ What the list proves
+::: domanda Requisiti di un'enumerazione ¦ Requirements of an enumeration
 Per dimostrare che un insieme è numerabile bisogna:
 @ To prove that a set is countable we must:
 ( ) Mostrare che è infinito. | Anche i reali lo sono.
@@ -248,7 +248,7 @@ Per dimostrare che un insieme è numerabile bisogna:
 ( ) Calcolare quanti elementi ha. | Con insiemi infiniti si confronta, senza contare.
 @ Calculate how many elements it has. | With infinite sets we compare, without counting.
 :::
-::: domanda Una fila sbagliata ¦ A wrong line
+::: domanda Enumerazione incompleta degli interi ¦ Incomplete enumeration of the integers
 Qualcuno elenca gli interi così: prima tutti i positivi, $1,2,3,\dots$, poi lo zero, poi i negativi. Che cosa non va?
 @ Someone lists the integers like this: first all the positives, $1,2,3,\dots$, then zero, then the negatives. What is wrong?
 (x) Lo zero e i negativi restano senza un posto. | I positivi occupano tutti i posti: il numero d'ordine dello zero manca.
@@ -258,7 +258,7 @@ Qualcuno elenca gli interi così: prima tutti i positivi, $1,2,3,\dots$, poi lo 
 ( ) Gli interi sono più che numerabili. | Alternando i segni la fila riesce.
 @ The integers are more than countable. | By alternating the signs the line works.
 :::
-::: domanda Una conseguenza del teorema di Cantor ¦ A consequence of Cantor's theorem
+::: domanda Assenza di una cardinalità massima ¦ Absence of a greatest cardinality
 Esiste un insieme più grande di tutti?
 @ Is there a set larger than all others?
 ( ) Sì, $\mathbb R$. | $\mathcal P(\mathbb R)$ ha cardinalità maggiore.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cinquecentododici su mille
+::: problema Scarto statistico e scarto sistematico
 Un circuito dovrebbe dare $1$ metà delle volte. Lo esegui mille volte e leggi $512$ volte $1$. Un collega sostiene che la macchina è sbilanciata e che la probabilità vera è $0{,}53$. Il tuo dato gli dà ragione, torto, o non basta per decidere? E quante esecuzioni servirebbero?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio venti gruppi di ricerca eseguono lo stesso circuito, ognuno per conto suo. Ogni linea è la frequenza trovata da un gruppo, al crescere delle esecuzioni. La fascia è larga uno scarto tipico per parte.
 
-::: previsione Da trecento a tremila
+::: previsione Riduzione dell'incertezza
 Passando da $300$ a $3000$ esecuzioni, di quanto si stringe la fascia?
 ( ) Di dieci volte.
 (x) Di circa tre volte.
@@ -96,7 +96,7 @@ Attenzione quando i confronti sono molti: guardando cento esiti diversi, cinque 
 
 **Prima di partire.** Il circuito scritto dal programma viene tradotto per la macchina: porte native, posti, scambi, accorciamenti, cioè tutto il lavoro di [Ottimizzazione e instradamento dei circuiti](unit:universalita-e-compilazione-3). In Qiskit lo fa `transpile`, con un livello da $0$ a $3$ che dice quanto impegnarsi. Meno porte doppie vogliono dire meno guasti, e i guasti **spostano** la frequenza, un danno che le ripetizioni non curano.
 
-::: approfondimento Contare in modo quantistico
+::: approfondimento Stima quantistica delle ampiezze
 La legge $\tfrac1{\sqrt N}$ vale quando ogni esecuzione è separata dalle altre. Se invece si ripete il circuito $N$ volte **prima** di misurare, le ampiezze si accumulano, e l'errore può scendere come $\tfrac1N$. È la stima di ampiezza, parente stretta della ricerca di Grover, che si incontrerà fra gli algoritmi. Il prezzo è un circuito $N$ volte più lungo, e quindi più esposto ai guasti.
 :::
 
@@ -112,7 +112,7 @@ Le esecuzioni sono indipendenti, e le varianze di quantità indipendenti si somm
 
 ## Esempi svolti {#esempi}
 
-::: esempio Separare due ipotesi
+::: esempio Esecuzioni per distinguere due ipotesi
 Quante esecuzioni servono per distinguere $0{,}50$ da $0{,}53$?
 
 **Il criterio.** Le due campane devono restare separate: due scarti da una parte e due dall'altra, $4\sigma\le0{,}03$.
@@ -122,7 +122,7 @@ Quante esecuzioni servono per distinguere $0{,}50$ da $0{,}53$?
 **La lettura.** Differenze dieci volte più piccole ne chiedono cento volte tante. Prima di misurare conviene chiedersi quale differenza importa davvero.
 :::
 
-::: esempio Una risposta che si controlla
+::: esempio Ripetizione con risposta verificabile
 Un algoritmo trova la chiave giusta con probabilità $0{,}4$, e una chiave si prova in un attimo. Quante esecuzioni per avere una probabilità del $99{,}9\%$ di trovarla?
 
 **Il conto.** $0{,}6^k\le0{,}001$ dà $k\ge\tfrac{\ln0{,}001}{\ln0{,}6}\approx13{,}5$: bastano $14$ esecuzioni.
@@ -130,7 +130,7 @@ Un algoritmo trova la chiave giusta con probabilità $0{,}4$, e una chiave si pr
 **La lettura.** Per stimare quel $0{,}4$ con due cifre ne servirebbero migliaia. Trovare è diverso da stimare.
 :::
 
-::: esempio Un'energia a pezzi
+::: esempio Incertezza di una somma di medie
 L'energia di una piccola molecola è $0{,}5\,\langle ZZ\rangle+0{,}3\,\langle XI\rangle$. I due termini chiedono due circuiti diversi. Hai $20\,000$ esecuzioni: come le dividi?
 
 **In parti uguali.** Nel caso peggiore ogni media ha scarto $\tfrac1{\sqrt{10\,000}}=0{,}01$. In tutto $\sqrt{0{,}5^2+0{,}3^2}\cdot0{,}01\approx0{,}0058$.
@@ -140,7 +140,7 @@ L'energia di una piccola molecola è $0{,}5\,\langle ZZ\rangle+0{,}3\,\langle XI
 **La lettura.** Qui il guadagno è piccolo. Con centinaia di termini, molti dei quali minuscoli, la divisione giusta fa risparmiare gran parte del tempo.
 :::
 
-::: esempio Quanto vale una traduzione migliore
+::: esempio Effetto della compilazione sull'incertezza
 Il programma qui sotto traduce un circuito su cinque qubit per una macchina in linea. Al livello $0$ escono $41$ porte doppie, al livello $3$ ne escono $24$. Ognuna sbaglia con probabilità $0{,}5\%$. Che cosa cambia nel risultato?
 
 **Le esecuzioni intatte.** $0{,}995^{41}\approx81\%$ contro $0{,}995^{24}\approx89\%$.
@@ -197,21 +197,21 @@ La colonna «uguale» confronta il circuito tradotto con quello di partenza, pos
 
 ## Gli errori tipici {#errori}
 
-::: errore Curare uno spostamento con le ripetizioni
+::: errore Errore sistematico e ripetizioni
 Se la macchina legge $0{,}53$ dove dovrebbe essere $0{,}50$, un milione di esecuzioni darà $0{,}530$ con grande precisione. Le ripetizioni riducono l'incertezza casuale e lasciano intatto l'errore sistematico.
 :::
 
-::: errore Fermarsi quando il risultato piace
+::: errore Interruzione condizionata al risultato
 Guardare la frequenza dopo ogni esecuzione e fermarsi appena supera $0{,}5$ garantisce quasi sempre un «sì». Il numero di esecuzioni si decide prima.
 :::
 
-::: errore Dichiarare impossibile un esito mai visto
+::: errore Esito mai osservato ritenuto impossibile
 Zero volte su mille significa «probabilmente meno di tre su mille». Per l'incertezza con $f=0$ la formula darebbe $\sigma=0$, e lì non si può usare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Uno scarto da calcolare [base]
+::: esercizio Scarto tipico di una frequenza [base]
 Un esito ha probabilità $0{,}2$. Qual è lo scarto tipico con $1600$ esecuzioni?
 >>> soluzione
 **Il conto.** $\sqrt{\tfrac{0{,}2\cdot0{,}8}{1600}}=\tfrac{0{,}4}{40}=0{,}01$.
@@ -219,7 +219,7 @@ Un esito ha probabilità $0{,}2$. Qual è lo scarto tipico con $1600$ esecuzioni
 **La lettura.** Due volte su tre la frequenza cade fra $0{,}19$ e $0{,}21$, e quasi sempre fra $0{,}18$ e $0{,}22$.
 :::
 
-::: esercizio Il prezzo di una cifra [base]
+::: esercizio Costo di una precisione maggiore [base]
 Con $500$ esecuzioni l'incertezza è del $2\%$. Quante ne servono per arrivare allo $0{,}5\%$?
 >>> soluzione
 **Il rapporto.** L'incertezza deve scendere di $4$ volte, e le esecuzioni salire di $4^2=16$.
@@ -227,7 +227,7 @@ Con $500$ esecuzioni l'incertezza è del $2\%$. Quante ne servono per arrivare a
 **Il risultato.** $8000$.
 :::
 
-::: esercizio Compatibile o no? [medio]
+::: esercizio Compatibilità con un valore teorico [medio]
 Su $4000$ esecuzioni un esito compare $1480$ volte. La teoria prevede $0{,}40$. Il dato è compatibile?
 >>> soluzione
 **La stima.** $f=0{,}37$, con $\sigma=\sqrt{\tfrac{0{,}37\cdot0{,}63}{4000}}\approx0{,}0076$.
@@ -237,7 +237,7 @@ Su $4000$ esecuzioni un esito compare $1480$ volte. La teoria prevede $0{,}40$. 
 **La conclusione.** La macchina, il circuito o la teoria vanno rivisti. Aumentare le esecuzioni confermerebbe soltanto il disaccordo.
 :::
 
-::: esercizio Mai visto [medio]
+::: esercizio Limite superiore per un esito assente [medio]
 In $3000$ esecuzioni l'esito `111` non compare mai. Quanto può valere al massimo la sua probabilità, se si accetta un rischio del $5\%$?
 >>> soluzione
 **La condizione.** La probabilità di non vederlo mai è $(1-p)^{3000}$, e deve essere almeno $0{,}05$.
@@ -245,7 +245,7 @@ In $3000$ esecuzioni l'esito `111` non compare mai. Quanto può valere al massim
 **Il conto.** $p\le1-0{,}05^{1/3000}\approx0{,}001$: uno su mille, cioè circa $\tfrac3N$.
 :::
 
-::: esercizio Quando conviene fermarsi [avanzato]
+::: esercizio Numero utile di esecuzioni [avanzato]
 Una macchina sposta una probabilità di $0{,}01$, sempre dalla stessa parte. L'errore complessivo si stima con $\sqrt{0{,}01^2+\sigma^2}$, con $\sigma=\tfrac1{2\sqrt N}$. Calcolalo per $N=2500$, $10\,000$ e un milione. Che cosa consigli?
 >>> soluzione
 **I tre valori.** $\sigma=0{,}01$, $0{,}005$, $0{,}0005$. L'errore è $0{,}0141$, $0{,}0112$, $0{,}0100$.
@@ -257,21 +257,21 @@ Una macchina sposta una probabilità di $0{,}01$, sempre dalla stessa parte. L'e
 
 ## Hai capito? {#domande}
 
-::: domanda Dieci volte più precisi
+::: domanda Tempo di misura e precisione
 Per avere una cifra decimale in più, quanto cresce il tempo di macchina?
 ( ) Raddoppia. | Raddoppiando si guadagna solo il $30\%$ circa.
 (x) Cento volte. | L'incertezza scende come $\tfrac1{\sqrt N}$.
 ( ) Dieci volte. | Dieci volte le esecuzioni riducono l'incertezza di $3{,}2$ volte.
 :::
 
-::: domanda Due laboratori
+::: domanda Combinazione di due misure indipendenti
 Un laboratorio trova $0{,}48\pm0{,}02$, un altro $0{,}51\pm0{,}02$, per lo stesso circuito. Che cosa concludi?
 ( ) La probabilità vera è $0{,}495$. | È la stima migliore, e ha ancora la sua incertezza.
 (x) I due risultati sono compatibili. | L'incertezza della differenza è $0{,}02\sqrt2\approx0{,}028$.
 ( ) Uno dei due ha sbagliato. | La differenza, $0{,}03$, è circa quanto ci si aspetta dal caso.
 :::
 
-::: domanda Trovare o stimare
+::: domanda Differenza fra ricerca e stima
 Un algoritmo restituisce un fattore di un numero con probabilità $\tfrac13$ a ogni esecuzione. Quante esecuzioni consigli?
 ( ) Diecimila, per stimare bene la probabilità. | La probabilità qui non interessa a nessuno.
 ( ) Cento, e si prende la risposta più frequente. | Funziona, e spreca quasi tutte le esecuzioni.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Nella nebbia, in montagna
+::: problema Pendenza massima da misure locali
 Siete su un pendio e la nebbia nasconde tutto oltre un metro. Volete salire in vetta. Con un passo di prova verso est sentite che il terreno sale di $30$ centimetri per metro, con uno verso nord che sale di $40$. In quale direzione conviene andare, e quanto è ripida? Due sole prove bastano per rispondere?
 :::
 
@@ -31,7 +31,7 @@ L'analogia della montagna ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La direzione senza pendenza
+::: previsione Direzione di derivata nulla
 In un punto il gradiente è $(3,4)$. In quale di queste direzioni la quota, sul momento, resta ferma?
 ( ) $(3,4)$
 ( ) $(1,0)$
@@ -87,7 +87,7 @@ Con $n$ variabili nulla cambia: il gradiente ha $n$ componenti, le curve di live
 
 Le unità di misura restano una guida sicura. Se $f$ è una temperatura in gradi e $x$, $y$ sono metri, $\nabla f$ è in gradi al metro. Se le due variabili hanno unità diverse, per esempio ore e chilogrammi, le componenti sono confrontabili solo dopo avere scelto una scala.
 
-::: approfondimento Disegnare le montagne
+::: approfondimento Origine delle curve di livello
 Per secoli le montagne sulle carte furono mucchietti in prospettiva. Nel 1774 l'astronomo Nevil Maskelyne andò in Scozia, sul monte Schiehallion, per misurare quanto la massa di una montagna devia un filo a piombo e ricavarne la densità della Terra. Servivano il volume e la forma del monte, e il matematico Charles Hutton si trovò davanti migliaia di misure di quota sparse sulla carta. Ebbe l'idea di unire con una linea i punti alla stessa altezza, e la forma apparve. Curve simili erano state usate per i fondali dei fiumi e per la declinazione della bussola, e da allora diventarono il linguaggio delle carte. La densità media risultò circa quattro volte e mezzo quella dell'acqua; il valore corretto è cinque e mezzo.
 :::
 
@@ -103,7 +103,7 @@ Il prodotto scalare fra un vettore fisso e uno di lunghezza $1$ è massimo quand
 
 ## Esempi svolti {#esempi}
 
-::: esempio La collina
+::: esempio Gradiente di una quota
 La quota in metri è $q(x,y)=1000-0{,}01x^2-0{,}02y^2$, con $x$ verso est e $y$ verso nord. Siete in $(60,40)$. Dove scende l'acqua, e quanto è ripido?
 
 **Le derivate.** $q_x=-0{,}02x=-1{,}2$, $q_y=-0{,}04y=-1{,}6$.
@@ -113,7 +113,7 @@ La quota in metri è $q(x,y)=1000-0{,}01x^2-0{,}02y^2$, con $x$ verso est e $y$ 
 **La pendenza.** $|\nabla q|=2$: due metri di dislivello per ogni metro in pianta, un angolo di $63°$. Camminando verso nord-est la pendenza è $-\tfrac{1{,}2+1{,}6}{\sqrt2}=-1{,}98$, quasi la stessa.
 :::
 
-::: esempio Che cosa conta di più
+::: esempio Produttività marginali
 La produzione di un laboratorio è $P=10\,L^{0{,}6}K^{0{,}4}$, con $L$ ore di lavoro e $K$ ore di macchina. Oggi $L=100$ e $K=50$. Conviene aggiungere un'ora di lavoro o una di macchina?
 
 **Il valore.** $P=10\cdot15{,}85\cdot4{,}78=758$.
@@ -154,21 +154,21 @@ Due punti di partenza vicini finiscono su cime diverse, e soltanto una è la pi�
 
 ## Gli errori tipici {#errori}
 
-::: errore Disegnare il gradiente sulla superficie
+::: errore Gradiente disegnato sulla superficie
 $\nabla f$ ha due componenti e sta sulla carta, nel piano $(x,y)$. La freccia che sale lungo il pendio, nello spazio, ha tre componenti: $(f_x,f_y,|\nabla f|^2)$.
 :::
 
-::: errore Usare una direzione senza normalizzarla
+::: errore Direzione non normalizzata
 Per la pendenza lungo $(3,4)$ si divide per $5$. Con il vettore intero si ottiene un numero cinque volte più grande: è la variazione per un passo lungo $5$.
 :::
 
-::: errore Credere che gradiente nullo significhi cima
+::: errore Gradiente nullo scambiato per massimo
 Il gradiente è zero anche in fondo a una valle e nel mezzo di una sella. Per distinguere si guarda la curvatura, e lo faremo nella stazione sull'ottimizzazione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Derivare tenendo ferma una variabile [base]
+::: esercizio Calcolo di derivate parziali [base]
 Calcola $f_x$ e $f_y$ per $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 >>> soluzione
 **La prima.** $f_x=3x^2y^2-2$, $f_y=2x^3y$.
@@ -178,7 +178,7 @@ Calcola $f_x$ e $f_y$ per $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 **La terza.** $h_x=\tfrac{2x}{x^2+y^2}$, $h_y=\tfrac{2y}{x^2+y^2}$. Il gradiente punta lontano dall'origine.
 :::
 
-::: esercizio Una pendenza obliqua [base]
+::: esercizio Calcolo di una derivata direzionale [base]
 Per $f=x^2y$ nel punto $(2,1)$ trova la pendenza nella direzione $(3,4)$ e la pendenza massima.
 >>> soluzione
 **Il gradiente.** $(2xy,x^2)=(4,4)$.
@@ -188,7 +188,7 @@ Per $f=x^2y$ nel punto $(2,1)$ trova la pendenza nella direzione $(3,4)$ e la pe
 **La massima.** $|\nabla f|=4\sqrt2=5{,}66$, a $45°$. La direzione $(3,4)$ è a $8°$ da quella.
 :::
 
-::: esercizio Leggere una carta [medio]
+::: esercizio Pendenza da una carta a curve di livello [medio]
 Su una carta le curve di livello ogni $20$ metri distano fra loro $50$ metri in un punto e $200$ in un altro. Quanto vale $|\nabla q|$ nei due punti? Un sentiero attraversa le curve del primo punto a $30°$: con quale pendenza sale?
 >>> soluzione
 **I gradienti.** $\tfrac{20}{50}=0{,}4$ e $\tfrac{20}{200}=0{,}1$.
@@ -198,7 +198,7 @@ Su una carta le curve di livello ogni $20$ metri distano fra loro $50$ metri in 
 **L'uso.** È il motivo dei tornanti: tagliando di sbieco la pendenza si sceglie.
 :::
 
-::: esercizio Le due prove nella nebbia [medio]
+::: esercizio Gradiente da due derivate direzionali [medio]
 In un punto la pendenza è $0{,}2$ nella direzione $(1,0)$ e $0{,}5$ nella direzione $\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2\right)$. Trova il gradiente.
 >>> soluzione
 **La prima prova.** $f_x=0{,}2$.
@@ -208,7 +208,7 @@ In un punto la pendenza è $0{,}2$ nella direzione $(1,0)$ e $0{,}5$ nella direz
 **La salita migliore.** $|\nabla f|=0{,}545$, a $68°$ dall'est. Bastano due direzioni qualunque, purché diverse e non opposte.
 :::
 
-::: esercizio Quando le parziali ingannano [avanzato]
+::: esercizio Derivate parziali senza continuità [avanzato]
 Sia $f(x,y)=\tfrac{xy}{x^2+y^2}$ con $f(0,0)=0$. Calcola $f_x(0,0)$ e $f_y(0,0)$, poi guarda $f$ lungo la retta $y=x$. Che cosa si conclude?
 >>> soluzione
 **Le parziali.** Sugli assi $f=0$, quindi entrambe sono zero.
@@ -220,21 +220,21 @@ Sia $f(x,y)=\tfrac{xy}{x^2+y^2}$ con $f(0,0)=0$. Calcola $f_x(0,0)$ e $f_y(0,0)$
 
 ## Hai capito? {#domande}
 
-::: domanda Curve fitte
+::: domanda Densità delle curve di livello
 Su una mappa di livello le curve sono fitte in $A$ e rade in $B$, con lo stesso intervallo fra le quote. Allora:
 ( ) La quota in $A$ è maggiore. | La densità delle curve parla di pendenza, e tace sulla quota.
 (x) Il gradiente in $A$ è più lungo. | Lo stesso dislivello si fa in meno strada.
 ( ) In $A$ c'è una cima. | Vicino a una cima liscia le curve si diradano.
 :::
 
-::: domanda Camminare in piano
+::: domanda Direzione delle curve di livello
 $\nabla f=(0,5)$ in un punto. Per restare alla stessa quota si parte:
 ( ) Verso nord. | È la direzione del gradiente: la salita più ripida.
 ( ) Verso sud. | È la discesa più ripida.
 (x) Verso est oppure verso ovest. | Le due direzioni perpendicolari al gradiente.
 :::
 
-::: domanda Una variabile alla volta
+::: domanda Significato di una derivata parziale nulla
 $f_x(2,3)=0$. Che cosa significa?
 (x) Muovendosi da $(2,3)$ parallelamente all'asse $x$, sul momento $f$ resta ferma. | La parziale guarda una direzione sola.
 ( ) $f$ è costante vicino a $(2,3)$. | Potrebbe variare molto muovendosi in $y$.

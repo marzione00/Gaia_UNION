@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un terzo di giro ¦ A third of a turn
+::: problema Fase priva di scrittura binaria finita ¦ Phase without a finite binary expansion
 Una porta ha fase $\varphi=\tfrac13$. In base due è $0{,}010101\dots$, senza fine. Con tre qubit di controllo si possono leggere soltanto otto valori: $0,\tfrac18,\tfrac28,\dots,\tfrac78$. Nessuno è $\tfrac13$. Che cosa esce?
 @ A gate has phase $\varphi=\tfrac13$. In base two it is $0.010101\dots$, without end. With three control qubits only eight values can be read: $0,\tfrac18,\tfrac28,\dots,\tfrac78$. None is $\tfrac13$. What comes out?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio si scelgono la fase e il numero di qubit di controllo. La linea tratteggiata è la fase vera, le colonne sono le probabilità delle letture.
 @ In the laboratory the phase and the number of control qubits are chosen. The dashed line is the true phase, the columns are the probabilities of the readings.
-::: previsione Il caso peggiore ¦ The worst case
+::: previsione Fase meno favorevole ¦ Least favourable phase
 Per quale fase, con quattro qubit di controllo, la lettura più probabile ha la probabilità più bassa?
 @ For which phase, with four control qubits, does the most likely reading have the lowest probability?
 ( ) Una fase vicinissima a un valore leggibile.
@@ -88,7 +88,7 @@ Ogni qubit in più raddoppia però gli usi della porta. Esiste una strada più e
 @ Each extra qubit, however, doubles the uses of the gate. There is a cheaper road: repeating a short estimation and taking the **median**. If each reading is good $81\%$ of the time, the median of many errs only when more than half are bad, and this quickly becomes very rare.
 **Con un controllo solo.** Leggendo una cifra alla volta si ottengono esattamente le stesse probabilità, perché le due versioni del circuito differiscono soltanto nel momento in cui si misura.
 @ **With a single control.** Reading one digit at a time gives exactly the same probabilities, because the two versions of the circuit differ only in the moment of measurement.
-::: approfondimento Smorzare le code ¦ Damping the tails
+::: approfondimento Finestre di apodizzazione ¦ Apodisation windows
 Le code nascono dai bordi: la somma sulle lancette comincia e finisce di colpo, come una nota attaccata e troncata. Chi analizza i suoni conosce il rimedio: far crescere e calare il volume con dolcezza. Qui vuol dire preparare i controlli in uno stato con ampiezze più grandi al centro del registro e quasi nulle ai bordi, invece che tutte uguali. Le letture lontane diventano rarissime, a prezzo di un picco un poco più largo. Le stime più accurate dei costi per la chimica usano questa variante.
 @ The tails arise from the edges: the sum over the hands starts and ends abruptly, like a note struck and cut off. Whoever analyses sounds knows the remedy: letting the volume rise and fall gently. Here it means preparing the controls in a state with larger amplitudes in the middle of the register and almost null at the edges, instead of all equal. Distant readings become very rare, at the price of a slightly wider peak. The most accurate cost estimates for chemistry use this variant.
 :::
@@ -105,7 +105,7 @@ Con $k=2^e-1$ si ottiene $\tfrac1{2(2^e-2)}\le\varepsilon$ quando $2^e\ge2+\tfra
 @ With $k=2^e-1$ we get $\tfrac1{2(2^e-2)}\le\varepsilon$ when $2^e\ge2+\tfrac1{2\varepsilon}$. $\square$
 
 # esempi
-::: esempio Un terzo con tre qubit ¦ A third with three qubits
+::: esempio Distribuzione delle letture per un terzo ¦ Distribution of the readings for one third
 $\varphi=\tfrac13$, $t=3$. Calcola la probabilità di leggere $3$ e quella di leggere $2$.
 @ $\varphi=\tfrac13$, $t=3$. Compute the probability of reading $3$ and that of reading $2$.
 **Le distanze.** $8\varphi=\tfrac83\approx2{,}667$: $\delta=-\tfrac13$ per $3$, $\delta=\tfrac23$ per $2$. In entrambi i casi $\sin^2\pi\delta=\tfrac34$.
@@ -115,7 +115,7 @@ $\varphi=\tfrac13$, $t=3$. Calcola la probabilità di leggere $3$ e quella di le
 **La lettura.** Insieme fanno l'$86\%$, sopra il minimo dell'$81\%$, perché la fase è più vicina a uno dei due.
 @ **The reading.** Together they make $86\%$, above the minimum of $81\%$, because the phase is closer to one of the two.
 :::
-::: esempio Dieci cifre affidabili ¦ Ten reliable digits
+::: esempio Dieci cifre con rischio dell'$1\%$ ¦ Ten digits with a risk of $1\%$
 Vuoi dieci cifre binarie con un rischio dell'$1\%$. Quanti controlli e quanti usi della porta?
 @ You want ten binary digits with a risk of $1\%$. How many controls and how many uses of the gate?
 **I controlli.** $2+\tfrac1{0{,}02}=52$, e $\log_252\approx5{,}7$: sei in più, $t=16$.
@@ -125,7 +125,7 @@ Vuoi dieci cifre binarie con un rischio dell'$1\%$. Quanti controlli e quanti us
 **Un'altra strada.** Undici controlli costano $2047$ usi. Una lettura cade in uno dei due posti attorno alla fase almeno l'$81\%$ delle volte, e in quel caso l'errore è sotto $\tfrac1{2^{11}}$. La mediana di $15$ letture sbaglia al più nello $0{,}3\%$ dei casi, con $15\cdot2047=30\,705$ usi: meno della metà, e su circuiti $32$ volte più corti.
 @ **Another road.** Eleven controls cost $2047$ uses. A reading falls in one of the two places around the phase at least $81\%$ of the time, and in that case the error is below $\tfrac1{2^{11}}$. The median of $15$ readings errs in at most $0.3\%$ of cases, with $15\cdot2047=30\,705$ uses: less than half, and on circuits $32$ times shorter.
 :::
-::: esempio Vicino al giro intero ¦ Close to the full turn
+::: esempio Letture vicine al giro completo ¦ Readings close to the full turn
 $\varphi=0{,}98$ e $t=4$. Quali letture escono più spesso? Quale media aritmetica darebbero?
 @ $\varphi=0.98$ and $t=4$. Which readings come out most often? What arithmetic mean would they give?
 **I posti.** $16\varphi=15{,}68$: i vicini sono $15$ e $16$, cioè $0$. Il più vicino è $0$.
@@ -182,21 +182,21 @@ Il rischio vero è circa tre volte più piccolo del limite. Aggiungere un qubit 
 @ The true risk is about three times smaller than the bound. Adding a qubit halves it and doubles the gates; adding readings reduces it much faster.
 
 # errori
-::: errore Prendere una sola lettura per buona ¦ Taking a single reading as good
+::: errore Affidamento a una sola lettura ¦ Reliance on a single reading
 Una lettura su cinque può cadere fuori dai due posti vicini, e qualche volta molto lontano. Servono qubit in più, oppure più letture.
 @ One reading in five can fall outside the two neighbouring places, and sometimes very far. Extra qubits are needed, or more readings.
 :::
-::: errore Fare la media delle letture ¦ Averaging the readings
+::: errore Media aritmetica delle letture ¦ Arithmetic mean of the readings
 Una sola lettura lontana sposta la media di molto, e vicino allo zero la media perde ogni senso. La mediana, o la somma delle lancette, resiste.
 @ A single distant reading moves the average a lot, and near zero the average loses all meaning. The median, or the sum of the hands, holds.
 :::
-::: errore Credere che le cifre in più siano precise ¦ Believing that the extra digits are precise
+::: errore Cifre aggiuntive ritenute affidabili ¦ Extra digits believed reliable
 I qubit aggiunti servono a proteggere le prime $m$ cifre. Le ultime $e$ sono quelle in cui si accumula l'errore, e vanno buttate.
 @ The added qubits serve to protect the first $m$ digits. The last $e$ are those in which the error accumulates, and must be thrown away.
 :::
 
 # esercizi
-::: esercizio Quale lettura ¦ Which reading [base]
+::: esercizio Lettura più probabile ¦ Most probable reading [base]
 $\varphi=0{,}3$ e $t=4$. Quale lettura è la più probabile? Quanto dista dalla fase vera?
 @ $\varphi=0.3$ and $t=4$. Which reading is the most likely? How far is it from the true phase?
 >>> soluzione
@@ -206,7 +206,7 @@ $\varphi=0{,}3$ e $t=4$. Quale lettura è la più probabile? Quanto dista dalla 
 **La distanza.** $\tfrac5{16}=0{,}3125$: l'errore è $0{,}0125$, un quinto di posto.
 @ **The distance.** $\tfrac5{16}=0.3125$: the error is $0.0125$, a fifth of a place.
 :::
-::: esercizio Contare i controlli ¦ Counting the controls [base]
+::: esercizio Controlli per otto cifre affidabili ¦ Controls for eight reliable digits [base]
 Quanti qubit di controllo servono per otto cifre con rischio del $5\%$? E con rischio dell'uno per mille?
 @ How many control qubits are needed for eight digits with a risk of $5\%$? And with a risk of one in a thousand?
 >>> soluzione
@@ -216,7 +216,7 @@ Quanti qubit di controllo servono per otto cifre con rischio del $5\%$? E con ri
 **Uno per mille.** $2+500=502$, $\log_2502\approx8{,}97$: nove in più, $t=17$.
 @ **One in a thousand.** $2+500=502$, $\log_2502\approx8.97$: nine more, $t=17$.
 :::
-::: esercizio A metà strada ¦ Halfway [medio]
+::: esercizio Probabilità per una fase intermedia ¦ Probability for a midway phase [medio]
 Per $t$ grande e una fase esattamente a metà fra due posti, calcola la probabilità dei due posti a distanza $\tfrac32$ e quella dei due a distanza $\tfrac52$. Quanto resta fuori?
 @ For large $t$ and a phase exactly halfway between two places, compute the probability of the two places at distance $\tfrac32$ and that of the two at distance $\tfrac52$. How much is left out?
 >>> soluzione
@@ -229,7 +229,7 @@ Per $t$ grande e una fase esattamente a metà fra due posti, calcola la probabil
 **Il resto.** $81{,}1+9{,}0+3{,}2=93{,}3$: fuori resta il $6{,}7\%$. Le code calano, e lentamente.
 @ **The rest.** $81.1+9.0+3.2=93.3$: $6.7\%$ is left out. The tails fall, and slowly.
 :::
-::: esercizio Due livelli da distinguere ¦ Two levels to tell apart [medio]
+::: esercizio Risoluzione di due livelli vicini ¦ Resolution of two close levels [medio]
 Due fasi differiscono di $0{,}003$ giri. Quanti controlli servono perché distino almeno quattro posti? Quante volte agisce la porta?
 @ Two phases differ by $0.003$ turns. How many controls are needed for them to be at least four places apart? How many times does the gate act?
 >>> soluzione
@@ -239,7 +239,7 @@ Due fasi differiscono di $0{,}003$ giri. Quanti controlli servono perché distin
 **Gli usi.** $2047$. È dell'ordine di $\tfrac1{0{,}003}\approx333$, moltiplicato per la sicurezza voluta.
 @ **The uses.** $2047$. It is of the order of $\tfrac1{0.003}\approx333$, multiplied by the safety desired.
 :::
-::: esercizio La mediana sbaglia di rado ¦ The median rarely errs [avanzato]
+::: esercizio Affidabilità della mediana ¦ Reliability of the median [avanzato]
 Ogni lettura è buona con probabilità $p>\tfrac12$. Dimostra che la mediana di $n$ letture, $n$ dispari, è buona se lo sono più della metà, e che la probabilità del contrario è al più $\bigl(4p(1-p)\bigr)^{n/2}$.
 @ Each reading is good with probability $p>\tfrac12$. Prove that the median of $n$ readings, $n$ odd, is good if more than half are, and that the probability of the contrary is at most $\bigl(4p(1-p)\bigr)^{n/2}$.
 >>> soluzione
@@ -254,7 +254,7 @@ Ogni lettura è buona con probabilità $p>\tfrac12$. Dimostra che la mediana di 
 :::
 
 # domande
-::: domanda Perché la lettura è incerta ¦ Why the reading is uncertain
+::: domanda Origine dell'incertezza sulla lettura ¦ Origin of the uncertainty of the reading
 La porta è perfetta e la fase è $\tfrac13$. Da dove viene l'incertezza della lettura?
 @ The gate is perfect and the phase is $\tfrac13$. Where does the uncertainty of the reading come from?
 ( ) Dagli errori di arrotondamento della macchina. | La macchina è perfetta, e nessuno arrotonda.
@@ -264,7 +264,7 @@ La porta è perfetta e la fase è $\tfrac13$. Da dove viene l'incertezza della l
 ( ) Dal bersaglio, che cambia durante il calcolo. | Lo stato proprio resta identico.
 @ From the target, which changes during the computation. | The eigenstate stays identical.
 :::
-::: domanda A che servono i qubit in più ¦ What the extra qubits are for
+::: domanda Funzione dei qubit di guardia ¦ Function of the guard qubits
 Vuoi dieci cifre e usi quattordici controlli. Che cosa fai delle ultime quattro?
 @ You want ten digits and use fourteen controls. What do you do with the last four?
 ( ) Le tengo: danno una precisione maggiore. | Sono le cifre in cui cade l'errore.
@@ -274,7 +274,7 @@ Vuoi dieci cifre e usi quattordici controlli. Che cosa fai delle ultime quattro?
 (x) Le butto dopo aver arrotondato. | Servivano ad assorbire le letture vicine a quella giusta.
 @ I throw them away after rounding. | They served to absorb the readings close to the right one.
 :::
-::: domanda La forma del picco ¦ The shape of the peak
+::: domanda Invarianza della probabilità di successo ¦ Invariance of the success probability
 Passi da $t$ a $t+1$ controlli. Come cambia la probabilità di cadere in uno dei due posti che racchiudono la fase?
 @ You go from $t$ to $t+1$ controls. How does the probability of falling in one of the two places that enclose the phase change?
 (x) Resta fra l'$81\%$ e il $100\%$, e i posti sono larghi la metà. | La precisione raddoppia, la sicurezza no.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Troppo bello
+::: problema Risultato incompatibile con la difficoltà
 Un gruppo misura mille sostanze nel sangue di cinquanta persone, metà malate. Tiene le venti che distinguono meglio i due gruppi, poi giudica la regola con cinque parti a rotazione: indovina il $93\%$. In un altro ospedale la stessa regola indovina una volta su due. Dov'è l'errore?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Mille colonne di rumore
+::: previsione Selezione delle variabili su tutti i dati
 Nel laboratorio le mille colonne sono numeri a caso e le etichette sono tirate a sorte: nessuna regola può fare meglio di una moneta. Si tengono le venti colonne che separano meglio i due gruppi, poi si fanno cinque parti a rotazione. Quale quota di risposte giuste risulta?
 ( ) Circa il $50\%$, perché le parti a rotazione smascherano il caso.
 ( ) Circa il $60\%$.
@@ -81,7 +81,7 @@ Se cambia la sola quota di casi positivi, da $\pi$ a $\pi'$, e la legge di $x$ d
 
 Negli altri due casi servono dati nuovi del posto nuovo. Vale la pena di metterne da parte alcuni fin dall'inizio, raccolti altrove o più tardi.
 
-::: approfondimento La macchina che leggeva l'ospedale
+::: approfondimento Correlazione spuria con l'ospedale di origine
 Nel $2018$ John Zech e altri addestrarono una rete neurale a riconoscere la polmonite in più di centocinquantamila radiografie del torace, raccolte in tre istituzioni americane. Dentro gli ospedali di provenienza andava bene, altrove peggio. Cercando perché, scoprirono che la rete sapeva dire quasi senza errori in quale ospedale era stata fatta la lastra, da dettagli estranei ai polmoni, come le targhette metalliche appoggiate dai tecnici. Dove la polmonite era più frequente, riconoscere l'ospedale aiutava a indovinare. Nessuna divisione dei dati di un solo gruppo di ospedali avrebbe rivelato il trucco.
 :::
 
@@ -93,7 +93,7 @@ Nel $2018$ John Zech e altri addestrarono una rete neurale a riconoscere la polm
 
 ## Esempi svolti {#esempi}
 
-::: esempio Foto doppie
+::: esempio Duplicati fra addestramento e prova
 In una raccolta il $20\%$ delle foto d'esame compare anche fra quelle da cui si è imparato, e lì la macchina risponde sempre bene. L'errore misurato è il $12\%$. Quanto vale sulle foto davvero nuove?
 
 **Il conto.** Sia $e$ l'errore sulle nuove. Allora $0{,}8\,e+0{,}2\cdot0=0{,}12$.
@@ -103,7 +103,7 @@ In una raccolta il $20\%$ delle foto d'esame compare anche fra quelle da cui si 
 **La lettura.** Un quarto in più di quanto dichiarato. Confrontando due macchine, i doppioni premiano quella che memorizza meglio.
 :::
 
-::: esempio Dal laboratorio alla strada
+::: esempio Cambio della frequenza delle classi
 Una regola è stata imparata con metà casi positivi e metà negativi. Nella vita i positivi sono $1$ su $100$. Per un caso la regola dichiara $p=0{,}90$. Qual è la probabilità giusta?
 
 **Le quote dichiarate.** $\tfrac{0{,}90}{0{,}10}=9$.
@@ -115,7 +115,7 @@ Una regola è stata imparata con metà casi positivi e metà negativi. Nella vit
 **La lettura.** La regola ordina ancora bene i casi, dal meno al più sospetto. I numeri che dichiara vanno tradotti.
 :::
 
-::: esempio Una colonna sospetta
+::: esempio Variabile successiva all'evento
 Per prevedere chi disdirà un abbonamento, una regola indovina il $99\%$ e usa quasi soltanto la colonna «numero di telefonate all'ufficio disdette». Che cosa non va?
 
 **Il tempo.** Le telefonate avvengono quando la decisione è già presa.
@@ -164,21 +164,21 @@ Le due righe usano lo stesso classificatore e gli stessi numeri a caso. Cambia s
 
 ## Gli errori tipici {#errori}
 
-::: errore Portare alla stessa scala prima di dividere
+::: errore Standardizzazione prima della suddivisione
 Media e deviazione calcolate su tutti i dati contengono anche quelli d'esame. L'effetto di solito è piccolo, e l'abitudine è cattiva: con la scelta delle colonne lo stesso gesto rovina tutto.
 :::
 
-::: errore Festeggiare un risultato strano
+::: errore Risultato eccezionale accettato senza verifica
 Un problema difficile risolto al $99\%$ da un pomeriggio di lavoro contiene quasi sempre una fuga. Prima di pubblicarlo si cerca la colonna che sa troppo.
 :::
 
-::: errore Fidarsi di una regola per sempre
+::: errore Modello mai riesaminato
 Prezzi, malattie e modi di scrivere cambiano. Una regola in uso va misurata di nuovo a intervalli regolari, su casi recenti con risposta nota.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prima o dopo [base]
+::: esercizio Disponibilità delle variabili al momento della previsione [base]
 Per prevedere, all'arrivo in pronto soccorso, chi verrà ricoverato, quali colonne puoi usare? (a) età; (b) ora d'arrivo; (c) letto assegnato; (d) temperatura misurata all'ingresso; (e) durata totale della visita.
 >>> soluzione
 **Si possono usare** (a), (b) e (d): esistono al momento della previsione.
@@ -186,7 +186,7 @@ Per prevedere, all'arrivo in pronto soccorso, chi verrà ricoverato, quali colon
 **Tradiscono** (c), che si assegna a chi è ricoverato, ed (e), che si conosce solo alla fine.
 :::
 
-::: esercizio Venti sostanze per caso [base]
+::: esercizio Variabili significative per caso [base]
 Su mille colonne di puro rumore fai mille prove al livello $5\%$. Quante risultano significative in media? Se una vera scoperta ce ne fosse, dieci colonne utili tutte individuate, quale quota delle significative sarebbe falsa?
 >>> soluzione
 **Solo rumore.** $0{,}05\cdot1000=50$.
@@ -194,7 +194,7 @@ Su mille colonne di puro rumore fai mille prove al livello $5\%$. Quante risulta
 **Con dieci utili.** Le false sono $0{,}05\cdot990\approx 49{,}5$ su $59{,}5$: circa l'$83\%$.
 :::
 
-::: esercizio Tradurre una probabilità [medio]
+::: esercizio Correzione di una probabilità per frequenze diverse [medio]
 Una regola imparata con il $30\%$ di positivi dichiara $p=0{,}60$. Nel nuovo posto i positivi sono il $10\%$. Quanto vale la probabilità corretta?
 >>> soluzione
 **Il fattore.** $\tfrac{0{,}1/0{,}9}{0{,}3/0{,}7}=\tfrac{0{,}1111}{0{,}4286}\approx 0{,}259$.
@@ -204,7 +204,7 @@ Una regola imparata con il $30\%$ di positivi dichiara $p=0{,}60$. Nel nuovo pos
 **La probabilità.** $\tfrac{0{,}389}{1{,}389}=0{,}28$.
 :::
 
-::: esercizio Dieci foto per animale [medio]
+::: esercizio Suddivisione per soggetto [medio]
 Hai mille foto di cento cani, dieci per cane, e vuoi riconoscere la razza. Dividendo a caso in cinque parti, qual è la probabilità che un cane d'esame abbia almeno una foto fra quelle da cui si impara? Come dividi?
 >>> soluzione
 **A caso.** Le altre nove foto restano tutte nella parte d'esame con probabilità circa $0{,}2^9$, mezzo milionesimo. Praticamente ogni cane è già noto.
@@ -212,7 +212,7 @@ Hai mille foto di cento cani, dieci per cane, e vuoi riconoscere la razza. Divid
 **Per cane.** Venti cani per parte, con tutte le loro foto insieme, e le razze distribuite in modo simile.
 :::
 
-::: esercizio Quanto pesa ciascun caso [avanzato]
+::: esercizio Pesi di importanza [avanzato]
 Le $x$ d'uso hanno densità $q(x)$ al posto di $p(x)$, e il legame $P(y\mid x)$ è lo stesso. Mostra che il rischio nel mondo d'uso è la media, sui dati vecchi, delle perdite moltiplicate per $w(x)=\tfrac{q(x)}{p(x)}$. Quando questa correzione funziona male?
 >>> soluzione
 **Il conto.** $\int q(x)\,E[L\mid x]\,dx=\int p(x)\,\tfrac{q(x)}{p(x)}E[L\mid x]\,dx=E_p[w(x)L]$.
@@ -224,21 +224,21 @@ Le $x$ d'uso hanno densità $q(x)$ al posto di $p(x)$, e il legame $P(y\mid x)$ 
 
 ## Hai capito? {#domande}
 
-::: domanda Il momento giusto
+::: domanda Posizione della selezione nella procedura
 Vuoi tenere le dieci colonne più legate alla risposta e poi giudicare con parti a rotazione. Quando scegli le colonne?
 ( ) Una volta sola, all'inizio, su tutti i dati. | Le parti che giudicano avrebbero già aiutato a scegliere.
 ( ) Alla fine, sulla parte esclusa. | Sarebbe la fuga più grande di tutte.
 (x) A ogni giro, senza la parte esclusa. | Le dieci colonne possono cambiare da un giro all'altro, ed è normale.
 :::
 
-::: domanda Una regola che invecchia
+::: domanda Degrado di un modello nel tempo
 Una regola contro la posta indesiderata funziona bene per un anno, poi peggiora. I dati erano divisi in modo impeccabile. Qual è la spiegazione più probabile?
 (x) Il legame fra parole e intenzioni è cambiato, anche perché chi scrive si adatta alla regola. | Serve imparare di nuovo, da messaggi recenti.
 ( ) Il sovradattamento, che si manifesta con il tempo. | Un sovradattamento si vede subito sui casi nuovi.
 ( ) La sorte della divisione iniziale. | Peserebbe dal primo giorno.
 :::
 
-::: domanda Probabilità spostate
+::: domanda Tipo di cambio di distribuzione
 La frequenza dei positivi scende da metà a un decimo, e il resto è uguale. Che cosa resta valido della vecchia regola?
 (x) L'ordine dei casi, dal meno al più probabile. | La correzione moltiplica tutte le quote per lo stesso numero, e l'ordine resta.
 ( ) Nulla: bisogna rifare tutto. | Il rapporto fra le leggi dei due gruppi è lo stesso, e la correzione è esatta.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Spostare senza uscire dalle matrici
+::: problema Traslazioni in forma matriciale
 Un videogioco muove migliaia di oggetti sessanta volte al secondo. Ogni oggetto ruota, si ingrandisce, si sposta. Rotazioni e ingrandimenti sono prodotti per una matrice, e si fondono in una matrice sola. Lo spostamento sfugge, perché muove l'origine. Esiste un modo per trattare anche le traslazioni come matrici?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Ruotare e spostare
+::: previsione Ordine di rotazione e traslazione
 Un oggetto sta nell'origine. Primo programma: lo si ruota di $90°$ in senso antiorario e poi lo si sposta di $(3,0)$. Secondo programma: lo si sposta di $(3,0)$ e poi lo si ruota di $90°$ attorno all'origine. Dove si trova alla fine?
 ( ) In $(3,0)$ in entrambi i casi.
 (x) In $(3,0)$ con il primo, in $(0,3)$ con il secondo.
@@ -79,7 +79,7 @@ Nella tabella $T_{\vect{c}}$ è la traslazione di $\vect{c}$, $R$ una rotazione,
 
 **Filtri.** Le applicazioni lineari non riguardano soltanto la geometria. Una fila di $n$ campioni di un segnale, o una riga di pixel, è un vettore di $\mathbb{R}^n$. Sostituire ogni valore con la media dei suoi vicini è lineare, e così la differenza fra un valore e il successivo. Il primo filtro sfuma, il secondo mette in evidenza i bordi, e applicarne due di seguito significa moltiplicare le loro matrici.
 
-::: approfondimento La prospettiva in una riga
+::: approfondimento Trasformazioni prospettiche
 Quando l'ultima riga della matrice è diversa da $(0,0,1)$, la terza coordinata del risultato può essere un numero $w$ diverso da $1$. Si stabilisce allora che $(x,y,w)$ rappresenti il punto $\left(\tfrac xw,\tfrac yw\right)$. Dividere per $w$ fa apparire più piccoli gli oggetti lontani, e due binari paralleli possono incontrarsi in un punto dell'orizzonte. Le schede grafiche eseguono questa divisione per ogni vertice: la trasformazione completa resta un prodotto di matrici, e l'unico passaggio curvo arriva per ultimo.
 :::
 
@@ -93,7 +93,7 @@ Quando l'ultima riga della matrice è diversa da $(0,0,1)$, la terza coordinata 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Ruotare attorno a un punto
+::: esempio Rotazione attorno a un punto generico
 Scrivere la rotazione di $90°$ in senso antiorario attorno a $\vect{c}=(4,1)$ e applicarla a $(6,1)$.
 
 **La parte lineare.** $L=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
@@ -103,7 +103,7 @@ Scrivere la rotazione di $90°$ in senso antiorario attorno a $\vect{c}=(4,1)$ e
 **Il punto.** $L(6,1)+\vect{t}=(-1,6)+(5,-3)=(4,3)$. Era due unità a destra del centro, ora sta due unità sopra. E $\vect{c}$ va in $(-1,4)+(5,-3)=(4,1)$: resta fermo.
 :::
 
-::: esempio Un braccio con due giunti
+::: esempio Cinematica di un braccio a due giunti
 Un braccio ha segmenti lunghi $3$ e $2$. Il primo giunto ruota di $\alpha=90°$, il secondo di $\beta=-90°$ rispetto al primo segmento. Dove sta la mano?
 
 **Da destra.** Nel sistema della mano il punto è l'origine. $T_{(2,0)}$ la porta in $(2,0)$, $R_{\beta}$ in $(0,-2)$, $T_{(3,0)}$ in $(3,-2)$, $R_{\alpha}$ in $(2,3)$.
@@ -113,7 +113,7 @@ Un braccio ha segmenti lunghi $3$ e $2$. Il primo giunto ruota di $\alpha=90°$,
 **Il vantaggio.** Per un braccio con sette giunti si moltiplicano sette coppie di matrici, sempre con la stessa regola.
 :::
 
-::: esempio Trovare il bordo di un'immagine
+::: esempio Rivelazione di un contorno
 Una riga di pixel vale $(2,2,2,9,9)$. Il filtro restituisce la differenza fra ogni pixel e il precedente, a partire dal secondo.
 
 **La matrice.** $\begin{pmatrix}-1&1&0&0&0\\0&-1&1&0&0\\0&0&-1&1&0\\0&0&0&-1&1\end{pmatrix}$, e il risultato è $(0,0,7,0)$.
@@ -158,7 +158,7 @@ for beta in (-90, 0, 60, 180):
 180 (0.0, 1.0)
 ```
 
-::: esempio Quante operazioni si risparmiano
+::: esempio Costo di una catena di trasformazioni
 Un modello ha $50\,000$ vertici e subisce una catena di dieci movimenti nello spazio. Conviene applicarli uno alla volta oppure fonderli prima?
 
 **Uno alla volta.** Un prodotto di una matrice $4\times 4$ per un vettore chiede $16$ moltiplicazioni: in tutto $50\,000\cdot 10\cdot 16=8\,000\,000$.
@@ -170,21 +170,21 @@ Un modello ha $50\,000$ vertici e subisce una catena di dieci movimenti nello sp
 
 ## Gli errori tipici {#errori}
 
-::: errore Scrivere la catena nell'ordine in cui si parla
+::: errore Ordine delle trasformazioni in una catena
 «Ruota, poi sposta» si scrive $TR$, con la rotazione a destra, accanto al vettore. Scrivere $RT$ sposta l'oggetto per primo e poi fa girare anche lo spostamento.
 :::
 
-::: errore Trattare allo stesso modo punti e frecce
+::: errore Punti e direzioni trattati allo stesso modo
 Una velocità o una direzione resta uguale quando si trasla il sistema. Per i vettori liberi si usa la terza coordinata $0$, e lo spostamento li lascia intatti: $(x,y,0)$ diventa $(L(x,y),0)$.
 :::
 
-::: errore Accumulare arrotondamenti a ogni fotogramma
+::: errore Accumulo degli arrotondamenti
 Moltiplicando ogni volta la matrice precedente per una piccola rotazione, dopo migliaia di fotogrammi l'oggetto risulta deformato. Conviene conservare l'angolo totale e ricostruire la matrice, oppure correggerla di tanto in tanto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una matrice affine [base]
+::: esercizio Omotetia in coordinate omogenee [base]
 Scrivi la matrice $3\times 3$ che raddoppia le lunghezze attorno all'origine e poi sposta di $(-1,5)$. Dove va $(3,2)$?
 >>> soluzione
 **La matrice.** $\begin{pmatrix}2&0&-1\\0&2&5\\0&0&1\end{pmatrix}$.
@@ -192,7 +192,7 @@ Scrivi la matrice $3\times 3$ che raddoppia le lunghezze attorno all'origine e p
 **Il punto.** $(6-1,\;4+5)=(5,9)$.
 :::
 
-::: esercizio Annullare un movimento [base]
+::: esercizio Inversa di un movimento rigido [base]
 Un oggetto è stato ruotato di $90°$ in senso antiorario e poi spostato di $(2,-1)$. Scrivi il movimento inverso.
 >>> soluzione
 **La parte lineare.** $L^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, la rotazione di $-90°$.
@@ -202,7 +202,7 @@ Un oggetto è stato ruotato di $90°$ in senso antiorario e poi spostato di $(2,
 **Il controllo.** L'origine era finita in $(2,-1)$; ora $L^{-1}(2,-1)+(1,2)=(-1,-2)+(1,2)=(0,0)$.
 :::
 
-::: esercizio Ingrandire una finestra [medio]
+::: esercizio Ingrandimento attorno a un punto [medio]
 Un programma di disegno triplica le dimensioni di una finestra tenendo fermo il vertice $(2,5)$. Scrivi la matrice e trova dove va $(4,6)$.
 >>> soluzione
 **Lo spostamento.** $\vect{t}=\vect{c}-3\vect{c}=-2\,(2,5)=(-4,-10)$.
@@ -212,7 +212,7 @@ Un programma di disegno triplica le dimensioni di una finestra tenendo fermo il 
 **Il punto.** $(12-4,\;18-10)=(8,8)$. La distanza dal vertice fermo, $(2,1)$, è diventata $(6,3)$.
 :::
 
-::: esercizio Il centro nascosto [medio]
+::: esercizio Centro di una rotazione composta [medio]
 Il movimento $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)$ è una rotazione attorno a un punto. Quale?
 >>> soluzione
 **La condizione.** $x=-y+2$ e $y=x+4$.
@@ -222,7 +222,7 @@ Il movimento $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)
 **Il controllo.** $(-1,3)$ va in $(-3,-1)+(2,4)=(-1,3)$.
 :::
 
-::: esercizio Due riflessioni [avanzato]
+::: esercizio Composizione di due riflessioni assiali [avanzato]
 Si riflette prima rispetto alla retta con angolo $\alpha$ e poi rispetto a quella con angolo $\beta$, entrambe per l'origine. Che movimento si ottiene?
 >>> soluzione
 **Le matrici.** La riflessione con angolo $\theta$ è $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$.
@@ -236,21 +236,21 @@ Si riflette prima rispetto alla retta con angolo $\alpha$ e poi rispetto a quell
 
 ## Hai capito? {#domande}
 
-::: domanda Il ruolo dell'uno
+::: domanda Funzione della terza coordinata
 Perché al punto $(x,y)$ si aggiunge un terzo numero uguale a $1$?
 ( ) Per indicare che il punto sta nello spazio. | Il punto resta nel piano; la terza coordinata è uno strumento di calcolo.
 (x) Perché così l'ultima colonna della matrice può aggiungere quantità fisse. | Il prodotto dà $t_1\cdot 1$ e $t_2\cdot 1$, cioè lo spostamento.
 ( ) Per rendere quadrata la matrice delle rotazioni. | Le rotazioni del piano hanno già matrice quadrata, $2\times 2$.
 :::
 
-::: domanda Una catena da leggere
+::: domanda Interpretazione di un prodotto di tre matrici
 Che cosa fa $T_{(5,0)}\,R\,T_{(-5,0)}$, con $R$ rotazione attorno all'origine?
 ( ) Niente, perché le due traslazioni si cancellano. | Si cancellerebbero se fossero vicine; in mezzo c'è una rotazione, con cui in generale non si scambiano.
 (x) Ruota attorno al punto $(5,0)$. | $(5,0)$ va nell'origine, resta fermo sotto $R$ e torna al suo posto.
 ( ) Ruota attorno al punto $(-5,0)$. | Il punto $(-5,0)$ va in $(-10,0)$, viene ruotato e finisce altrove.
 :::
 
-::: domanda Una traslazione è lineare?
+::: domanda Traslazione e linearità
 La traslazione del piano di $(3,0)$, senza coordinate omogenee, è un'applicazione lineare?
 (x) No, perché sposta l'origine. | $T(\vect{0})=(3,0)$, mentre un'applicazione lineare tiene ferma l'origine.
 ( ) Sì, perché manda rette in rette. | È una condizione necessaria, comune a tutte le trasformazioni affini.

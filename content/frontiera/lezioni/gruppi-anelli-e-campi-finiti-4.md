@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sei dischi, due guasti
+::: problema Ridondanza contro i guasti di due dischi
 Un archivio contiene dati che riempiono quattro dischi. Se ne vogliono usare sei, in modo che **due qualsiasi** possano rompersi insieme senza perdere nulla. Copiare ogni disco tre volte ne richiederebbe dodici. Con sei è possibile?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti valori sbagliati
+::: previsione Errori correggibili con valori aggiuntivi
 Un messaggio di due numeri diventa una retta, e la si invia con sei punti. Quanti valori possono arrivare **sbagliati**, senza sapere quali, perché chi riceve ritrovi con certezza la retta?
 ( ) Nessuno
 ( ) Uno
@@ -90,8 +90,8 @@ Sono pubblici un gruppo ciclico e un generatore $g$. Ada sceglie in segreto $a$ 
 
 Lo schema chiede soltanto un gruppo in cui le potenze siano facili e i logaritmi difficili. I gruppi usati oggi sono spesso formati dai punti di una curva su un campo finito, dove numeri di $256$ bit danno la sicurezza che con i resti ne richiederebbe tremila.
 
-::: approfondimento Un segreto senza volto
-Lo scambio ha un punto debole che la matematica da sola lascia aperto: Ada è certa di avere un segreto comune con **qualcuno**, senza sapere con chi. Un intruso in mezzo alla linea può fare due scambi, uno con Ada fingendosi Bruno e uno con Bruno fingendosi Ada, e leggere tutto mentre passa. Per questo i messaggi $A$ e $B$ vanno firmati, e le firme hanno bisogno di una fiducia iniziale: nei browser la danno i certificati, garantiti da autorità note in anticipo. C'è poi il futuro. L'algoritmo di Peter Shor, su un calcolatore quantistico grande e affidabile, troverebbe logaritmi e fattori in tempi brevi. Una macchina così ancora manca, e gli istituti di standardizzazione hanno già scelto metodi diversi, fondati su problemi di geometria in reticoli di molte dimensioni. La crittografia è una scienza in cui si cambia la serratura prima che qualcuno costruisca la chiave.
+::: approfondimento Autenticazione nello scambio di chiavi
+Lo scambio ha un punto debole che la matematica da sola lascia aperto: Ada è certa di avere un segreto comune con **qualcuno**, senza sapere con chi. Un intruso in mezzo alla linea può fare due scambi, uno con Ada fingendosi Bruno e uno con Bruno fingendosi Ada, e leggere tutto mentre passa. Per questo i messaggi $A$ e $B$ vanno firmati, e le firme hanno bisogno di una fiducia iniziale: nei browser la danno i certificati, garantiti da autorità note in anticipo. C'è poi il futuro. L'algoritmo di Peter Shor, su un calcolatore quantistico grande e affidabile, troverebbe logaritmi e fattori in tempi brevi. Una macchina così ancora manca, e gli istituti di standardizzazione hanno già scelto metodi diversi, fondati su problemi di geometria in [reticoli di molte dimensioni](unit:crittografia-su-reticoli-1). La crittografia è una scienza in cui si cambia la serratura prima che qualcuno costruisca la chiave.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
@@ -104,7 +104,7 @@ Lo scambio ha un punto debole che la matematica da sola lascia aperto: Ada è ce
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre valori rimasti su sette
+::: esempio Ricostruzione da simboli cancellati
 Su $\mathbb Z_7$ tre dati formano $f(x)=a+bx+cx^2$, inviato nei punti $0,\dots,6$. Arrivano soltanto $f(0)=1$, $f(2)=3$, $f(6)=6$.
 
 **Le equazioni.** $a=1$. Poi $2b+4c=2$, e $6b+36c=5$, cioè $-b+c=5$.
@@ -114,7 +114,7 @@ Su $\mathbb Z_7$ tre dati formano $f(x)=a+bx+cx^2$, inviato nei punti $0,\dots,6
 **I dati.** $(1,4,2)$, e i valori mancanti si ricalcolano: $1,0,3,3,0,1,6$. Quattro perdite su sette, nessuna conseguenza.
 :::
 
-::: esempio Una retta con due punti sbagliati
+::: esempio Correzione di due errori su una retta
 Su $\mathbb Z_7$ il messaggio $(3,2)$ diventa la retta $f(x)=3+2x$, inviata nei punti $0,\dots,5$: $3,5,0,2,4,6$. Arriva $3,1,0,2,0,6$.
 
 **La distanza.** $n-k+1=6-2+1=5$: si correggono due errori.
@@ -124,7 +124,7 @@ Su $\mathbb Z_7$ il messaggio $(3,2)$ diventa la retta $f(x)=3+2x$, inviata nei 
 **La certezza.** Un'altra retta coincide con questa in un punto al massimo, quindi può passare al più per $1+2=3$ dei punti ricevuti. Il messaggio è $(3,2)$.
 :::
 
-::: esempio Un segreto ad alta voce
+::: esempio Scambio di Diffie e Hellman
 Pubblici $p=23$ e $g=5$. Ada sceglie $a=9$, Bruno $b=14$.
 
 **I messaggi.** $A=5^9\equiv11$, $B=5^{14}\equiv13$.
@@ -174,21 +174,21 @@ Fino a due errori la risposta è sempre giusta. Con tre, quasi sempre c'è un du
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che riparare sia sempre un bene
+::: errore Correzione oltre la capacità del codice
 Oltre il limite la parola più vicina può essere quella di un altro messaggio, e il ricevitore la consegna senza sospetti. Per questo si tiene un margine: si correggono meno errori del possibile, e si dichiara illeggibile il resto.
 :::
 
-::: errore Confondere codici e cifrari
+::: errore Codici confusi con cifrari
 Un codice correttore è pubblico e aiuta chiunque a leggere. Un cifrario impedisce di leggere a chi è senza chiave. Molte trasmissioni usano entrambi: prima si cifra, poi si protegge dagli errori.
 :::
 
-::: errore Scegliere un generatore che gira poco
+::: errore Generatore di ordine basso
 Con $p=23$ e $g=22$ le potenze sono soltanto $1$ e $22$, e il segreto si indovina. Il sottogruppo generato da $g$ deve essere grande, e il suo ordine va controllato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Codificare una retta [base]
+::: esercizio Codifica con una retta su $\mathbb Z_5$ [base]
 Su $\mathbb Z_5$ codifica il messaggio $(4,3)$ con $f(x)=4+3x$ nei punti $0,1,2,3,4$. Quante cancellazioni e quanti errori sopporta?
 >>> soluzione
 **La parola.** $4,\;7\equiv2,\;10\equiv0,\;13\equiv3,\;16\equiv1$.
@@ -196,7 +196,7 @@ Su $\mathbb Z_5$ codifica il messaggio $(4,3)$ con $f(x)=4+3x$ nei punti $0,1,2,
 **La capacità.** $n-k=3$ cancellazioni, oppure $\lfloor3/2\rfloor=1$ errore.
 :::
 
-::: esercizio Un punto fuori posto [base]
+::: esercizio Localizzazione di un errore [base]
 Con lo stesso codice arriva $1,3,0,1,4$. Un solo valore è sbagliato: quale, e qual era il messaggio?
 >>> soluzione
 **Una prova.** La retta per $(0,1)$ e $(1,3)$ ha pendenza $2$: darebbe $1,3,0,2,4$.
@@ -206,7 +206,7 @@ Con lo stesso codice arriva $1,3,0,1,4$. Un solo valore è sbagliato: quale, e q
 **Il messaggio.** $(1,2)$.
 :::
 
-::: esercizio Lo scambio, passo per passo [medio]
+::: esercizio Scambio di chiavi con numeri piccoli [medio]
 Con $p=17$, $g=3$, $a=4$, $b=7$ calcola i due messaggi e il segreto comune. Poi mettiti nei panni di chi ascolta e trova $a$ da $A$.
 >>> soluzione
 **I messaggi.** $3^4=81\equiv13$. $3^7=3^4\cdot3^3\equiv13\cdot10=130\equiv11$.
@@ -216,7 +216,7 @@ Con $p=17$, $g=3$, $a=4$, $b=7$ calcola i due messaggi e il segreto comune. Poi 
 **Chi ascolta.** Potenze di $3$: $3,9,10,13$. Al quarto tentativo trova $13$: $a=4$.
 :::
 
-::: esercizio Archivi a confronto [medio]
+::: esercizio Confronto fra codici e copie multiple [medio]
 Un archivio divide ogni file in $10$ parti e ne aggiunge $4$ calcolate con un codice di Reed e Solomon. Un altro conserva tre copie intere. Quanto spazio usano, e quanti dischi rotti sopportano? Che cosa costa di più nel primo caso?
 >>> soluzione
 **Lo spazio.** $\tfrac{14}{10}=1{,}4$ volte i dati, contro $3$.
@@ -226,7 +226,7 @@ Un archivio divide ogni file in $10$ parti e ne aggiunge $4$ calcolate con un co
 **Il prezzo.** Per ricostruire una parte bisogna leggerne dieci e fare i conti nel campo; con le copie se ne legge una. Si usa il codice per i dati che si leggono di rado.
 :::
 
-::: esercizio Un segreto diviso [avanzato]
+::: esercizio Condivisione di un segreto di Shamir [avanzato]
 Un numero segreto $s$ va diviso fra cinque persone, in modo che due qualsiasi possano ricostruirlo e una sola non ne sappia nulla. Usa una retta su $\mathbb Z_{11}$ con $f(0)=s$. Con $f(1)=2$ e $f(4)=6$ trova $s$. Perché una sola persona è all'oscuro?
 >>> soluzione
 **La distribuzione.** Si sceglie a caso la pendenza $m$, e alla persona $i$ si dà $f(i)=s+mi$.
@@ -240,21 +240,21 @@ Un numero segreto $s$ va diviso fra cinque persone, in modo che due qualsiasi po
 
 ## Hai capito? {#domande}
 
-::: domanda Perduti o sbagliati
+::: domanda Cancellazioni ed errori
 Lo stesso codice ripara $6$ simboli cancellati oppure $3$ sbagliati. Perché la differenza?
 (x) Di un simbolo sbagliato bisogna scoprire anche il posto. | Sapere dove guardare vale metà della ridondanza.
 ( ) I simboli cancellati contengono meno informazione. | Contenevano la stessa; ciò che cambia è quanto si sa del danno.
 ( ) È un difetto dell'algoritmo. | Il limite vale per qualunque metodo di correzione.
 :::
 
-::: domanda Il messaggio pubblico
+::: domanda Sicurezza del messaggio pubblico
 Nello scambio di Diffie e Hellman, perché Ada può inviare $g^a$ in chiaro?
 ( ) Perché nessuno ascolta. | Lo schema presuppone che tutti ascoltino.
 ( ) Perché $a$ verrà cambiato. | La ragione sta nella difficoltà del ritorno.
 (x) Perché risalire da $g^a$ ad $a$ è troppo lungo, in un gruppo scelto bene. | È il problema del logaritmo discreto.
 :::
 
-::: domanda Polinomi e ridondanza
+::: domanda Ridondanza necessaria
 Un messaggio di $3$ simboli è inviato come valori di un polinomio di grado al più $2$ in $7$ punti. Quanti errori si correggono?
 (x) $2$ | $d=7-3+1=5$, e $\lfloor4/2\rfloor=2$.
 ( ) $4$ | $4$ è il numero di cancellazioni riparabili.
@@ -272,6 +272,6 @@ Un messaggio di $3$ simboli è inviato come valori di un polinomio di grado al p
 
 **Prima di questa lezione**: [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3), [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
 
-**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4), [Grafi e cammini euleriani](unit:grafi-e-alberi-1).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4), [Grafi e cammini euleriani](unit:grafi-e-alberi-1); [Reticoli a moduli e ML-KEM](unit:crittografia-su-reticoli-4), dove gli anelli di polinomi proteggono una chiave.
 
 **Per approfondire**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *Codici e segreti*.

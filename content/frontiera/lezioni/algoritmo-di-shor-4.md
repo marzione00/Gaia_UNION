@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Ventuno, trent'anni dopo
+::: problema Dimostrazioni sperimentali e loro limiti
 L'algoritmo di Shor è del 1994. Nel 2001 una macchina ha scomposto $15$, nel 2012 un'altra ha scomposto $21$, con circuiti accorciati apposta per quei numeri. Le chiavi RSA in uso hanno $2048$ bit, cioè $617$ cifre. C'è da preoccuparsi?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Il laboratorio confronta il lavoro necessario per una chiave RSA con il miglior metodo ordinario e con l'algoritmo di Shor. Le durate quantistiche contano porte Toffoli eseguite una dopo l'altra su qubit già corretti.
 
-::: previsione Raddoppiare la chiave
+::: previsione Effetto del raddoppio della chiave
 Un amministratore propone di difendersi passando da chiavi di $2048$ bit a chiavi di $4096$. Di quanto si allunga il lavoro di chi usa l'algoritmo di Shor?
 ( ) Di miliardi di volte.
 ( ) Di $2048$ volte.
@@ -85,8 +85,8 @@ Sono stime su macchine che non esistono, con ipotesi precise sulla qualità dei 
 Se i dati devono restare segreti per $s$ anni, cambiare i sistemi richiede $m$ anni, e la macchina arriva fra $q$ anni, allora con $s+m>q$ è già tardi: una parte dei messaggi registrati oggi verrà letta quando è ancora importante.
 :::
 
-::: approfondimento Le serrature nuove
-I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ricerca](unit:algoritmo-di-grover-4). Quelli a chiave pubblica vanno sostituiti con problemi in cui nessuno ha trovato un periodo nascosto, come certi reticoli di punti in molte dimensioni. Nell'agosto del 2024 il NIST ha pubblicato i primi tre standard, uno per scambiare chiavi e due per firmare. Nell'ottobre del 2026 ha fissato il calendario: RSA e curve ellittiche sconsigliate dopo il 2030, vietate nei suoi standard dopo il 2035. I nuovi sistemi girano sui calcolatori di oggi, senza nessuna macchina quantistica.
+::: approfondimento Crittografia post-quantum
+I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ricerca](unit:algoritmo-di-grover-4). Quelli a chiave pubblica vanno sostituiti con problemi in cui nessuno ha trovato un periodo nascosto, come certi [reticoli di punti](unit:crittografia-su-reticoli-1) in molte dimensioni. Nell'agosto del 2024 il NIST ha pubblicato i primi tre standard, uno per scambiare chiavi e due per firmare. Il 30 dicembre del 2026 ha anticipato il calendario: le curve ellittiche più comuni vietate nei suoi standard dopo il 2027, RSA sconsigliato dopo il 2028, ogni sistema vulnerabile da abbandonare entro il 2032. Una [lezione più avanti](unit:standard-e-migrazione-post-quantum-1) spiega come si fanno questi conti. I nuovi sistemi girano sui calcolatori di oggi, senza nessuna macchina quantistica.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
@@ -97,7 +97,7 @@ I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ri
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una chiave da 2048 bit
+::: esempio Risorse per una chiave di $2048$ bit
 Con le formule del 2019, quanti qubit logici e quante Toffoli? Quanto dura a centomila Toffoli al secondo?
 
 **I qubit.** $3\cdot2048=6144$, circa $6200$ con le correzioni piccole.
@@ -107,7 +107,7 @@ Con le formule del 2019, quanti qubit logici e quante Toffoli? Quanto dura a cen
 **La durata.** $2{,}6\cdot10^4$ secondi, poco più di sette ore. Centomila al secondo è la velocità che si immagina per macchine a superconduttori; con ioni o atomi sarebbero centinaia di volte più lente, e le ore diventerebbero mesi.
 :::
 
-::: esempio Cartelle cliniche
+::: esempio Riservatezza a lungo termine
 Un ospedale tiene cartelle che devono restare riservate per $30$ anni, e impiega $8$ anni a cambiare i sistemi. Quando dovrebbe cominciare, se la macchina arrivasse fra $20$ anni?
 
 **Il conto.** $s+m=38$, più grande di $20$: con quella previsione avrebbe dovuto cominciare $18$ anni fa.
@@ -117,7 +117,7 @@ Un ospedale tiene cartelle che devono restare riservate per $30$ anni, e impiega
 **La lettura.** La data della macchina è incerta. La durata del segreto e quella del cambio si conoscono, e bastano a decidere.
 :::
 
-::: esempio Un logaritmo piccolo
+::: esempio Logaritmo discreto modulo $23$
 Modulo $23$, con $g=5$ di periodo $22$, è $y=8$. La macchina dà la coppia $k=3$, $l=4$. Quanto vale $x$?
 
 **L'equazione.** $3x+4\equiv0\pmod{22}$, cioè $3x\equiv18$.
@@ -170,21 +170,21 @@ Le due velocità nella tabella sono ordini di grandezza plausibili, e cambiano l
 
 ## Gli errori tipici {#errori}
 
-::: errore Misurare il pericolo con il numero più grande scomposto
+::: errore Progresso misurato dal numero scomposto
 Le dimostrazioni su $15$ e $21$ usavano circuiti semplificati, spesso conoscendo già il periodo. Con quel trucco si può «scomporre» qualunque numero, anche di migliaia di cifre. Contano i qubit corretti e le porte affidabili.
 :::
 
-::: errore Confondere qubit reali e logici
+::: errore Confusione fra qubit fisici e logici
 Una macchina con seimila qubit reali è lontanissima dal rompere una chiave. Ne servono centinaia o migliaia per ogni qubit logico, e devono sbagliare meno di una certa soglia.
 :::
 
-::: errore Rimandare perché la macchina non c'è ancora
+::: errore Rinvio della migrazione
 I messaggi si possono registrare oggi e leggere domani. Per i segreti di lunga durata la data che conta è quella dell'intercettazione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Chiavi più lunghe [base]
+::: esercizio Risorse per $3072$ e $4096$ bit [base]
 Con le formule approssimate, quante Toffoli servono per $3072$ bit? Quante volte più che per $2048$?
 >>> soluzione
 **Le porte.** $0{,}3\cdot3072^3\approx8{,}7\cdot10^9$.
@@ -192,7 +192,7 @@ Con le formule approssimate, quante Toffoli servono per $3072$ bit? Quante volte
 **Il rapporto.** $1{,}5^3=3{,}375$. I qubit logici crescono di metà: $9216$.
 :::
 
-::: esercizio Da ore a giorni [base]
+::: esercizio Durata e velocità delle porte di Toffoli [base]
 La stima del 2025 usa $6{,}5\cdot10^9$ Toffoli. A quante al secondo corrisponde una durata di cinque giorni?
 >>> soluzione
 **I secondi.** $5\cdot86\,400=432\,000$.
@@ -200,7 +200,7 @@ La stima del 2025 usa $6{,}5\cdot10^9$ Toffoli. A quante al secondo corrisponde 
 **Il ritmo.** $\tfrac{6{,}5\cdot10^9}{432\,000}\approx15\,000$ al secondo. Meno qubit, più porte, più tempo: è uno scambio voluto.
 :::
 
-::: esercizio Quanto pochi errori [medio]
+::: esercizio Tasso di errore logico richiesto [medio]
 Un calcolo usa $1400$ qubit logici per $6{,}5\cdot10^9$ passi. Quanto deve valere al più l'errore di un qubit logico per passo, perché la probabilità di arrivare in fondo senza guasti sia almeno $\tfrac12$?
 >>> soluzione
 **Le occasioni di errore.** $1400\cdot6{,}5\cdot10^9=9{,}1\cdot10^{12}$.
@@ -210,7 +210,7 @@ Un calcolo usa $1400$ qubit logici per $6{,}5\cdot10^9$ passi. Quanto deve valer
 **La distanza.** I qubit reali migliori sbagliano intorno a $10^{-3}$: la correzione deve guadagnare dieci ordini di grandezza.
 :::
 
-::: esercizio Il margine [medio]
+::: esercizio Margine temporale per la migrazione [medio]
 Un'azienda firma aggiornamenti per automobili che circolano $15$ anni, e impiega $4$ anni a cambiare il sistema di firma. Che cosa succede se la macchina arriva fra $12$ anni? Il rischio è lo stesso di chi protegge un segreto?
 >>> soluzione
 **Il conto.** $15+4=19>12$: le automobili vendute fra $4$ anni e prima incontrerebbero la macchina mentre circolano ancora.
@@ -220,7 +220,7 @@ Un'azienda firma aggiornamenti per automobili che circolano $15$ anni, e impiega
 **La domanda giusta.** È possibile aggiornare le automobili già vendute? Se la chiave è scritta in un componente fisso, il conto è lo stesso dei segreti.
 :::
 
-::: esercizio Il periodo a due dimensioni [avanzato]
+::: esercizio Periodo bidimensionale del logaritmo discreto [avanzato]
 Modulo $11$, $g=2$ ha periodo $10$, e $y=9$. Trova $x$ con $f(s,t)=2^s9^{-t}$ cercando due coppie con lo stesso valore. Perché una macchina ordinaria non può farlo con numeri grandi?
 >>> soluzione
 **I valori.** $9^{-1}\equiv5$, perché $9\cdot5=45\equiv1$. $f(0,0)=1$, e $f(s,1)=2^s\cdot5$: serve $2^s\equiv9$.
@@ -232,21 +232,21 @@ Modulo $11$, $g=2$ ha periodo $10$, e $y=9$. Trova $x$ con $f(s,t)=2^s9^{-t}$ ce
 
 ## Hai capito? {#domande}
 
-::: domanda Come si misura il progresso
+::: domanda Indicatori di progresso
 Quale notizia avvicinerebbe di più il giorno in cui una chiave RSA può essere rotta?
 ( ) Una macchina con diecimila qubit reali senza correzione. | Dopo poche migliaia di porte il risultato è rumore.
 ( ) Un esperimento che scompone un numero di cento cifre con un circuito semplificato. | Con il periodo già noto si può fare con pochi qubit.
 (x) Cento qubit logici che lavorano a lungo con errori rarissimi. | Dimostrerebbe che la correzione funziona, ed è la parte che manca.
 :::
 
-::: domanda Chi resiste
+::: domanda Priorità di sostituzione
 Quale di questi sistemi va sostituito per primo pensando a una macchina quantistica?
 ( ) Un sistema di password lunghe. | Anche lì resta soltanto la ricerca.
 (x) Uno scambio di chiavi su curva ellittica che protegge segreti di lunga durata. | Il logaritmo discreto cade con Shor, e il traffico si può registrare oggi.
 ( ) Un cifrario a chiave segreta di $256$ bit. | La ricerca di Grover lo lascia al sicuro.
 :::
 
-::: domanda Chiavi più corte, macchina più piccola
+::: domanda Curve ellittiche e RSA a confronto
 Una chiave su curva ellittica da $256$ bit e una RSA da $3072$ sono considerate equivalenti contro le macchine ordinarie. E contro una macchina quantistica?
 ( ) Sono equivalenti anche lì. | L'equivalenza vale per i metodi ordinari, che crescono in modo diverso.
 ( ) RSA cade prima, perché è più antico. | L'età del sistema è indifferente.
@@ -264,6 +264,6 @@ Una chiave su curva ellittica da $256$ bit e una RSA da $3072$ sono considerate 
 
 **Prima di questa lezione**: [Frazioni continue ed estrazione del periodo](unit:algoritmo-di-shor-3); [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4).
 
-**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Codici di superficie](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti.
+**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Codici di superficie](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti; [Reticoli e basi](unit:crittografia-su-reticoli-1), per le serrature che prendono il posto di RSA.
 
 **Per approfondire**: C. Gidney, M. Ekerå, «How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits», 2021; C. Gidney, «How to factor 2048 bit RSA integers with less than a million noisy qubits», 2025; R. Babbush e altri, «Securing elliptic curve cryptocurrencies against quantum vulnerabilities», 2026; J. A. Smolin, G. Smith, A. Vargo, «Oversimplifying quantum factoring», 2013; NIST, *Transition to Post-Quantum Cryptography Standards*, IR 8547, 2026.

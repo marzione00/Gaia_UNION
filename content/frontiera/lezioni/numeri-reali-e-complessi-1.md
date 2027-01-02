@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La diagonale di una piastrella
+::: problema Diagonale del quadrato e numeri irrazionali
 Una piastrella quadrata ha il lato di un metro. Quanto è lunga la diagonale? Un metro lungo e pieghevole la misura benissimo. Esiste una frazione che dica esattamente quel numero?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Frazioni che si fermano, ma dove?
+::: previsione Successione di frazioni con limite irrazionale
 Si calcola $\left(1+\tfrac1n\right)^n$ per $n=1$, $2$, $3$ e così via. Ogni valore è una frazione. Che cosa fanno questi valori?
 ( ) Crescono oltre ogni limite.
 ( ) Si avvicinano a $1$, perché la base si avvicina a $1$.
@@ -81,7 +81,7 @@ La distanza fra due punti della retta è il **valore assoluto** della differenza
 
 Un irrazionale si può comunque nominare con precisione: attraverso un'equazione, come $\sqrt2$, un procedimento che ne produce le cifre, o una figura. La sua scrittura decimale infinita è soltanto una delle descrizioni possibili.
 
-::: approfondimento Più numerosi delle frazioni
+::: approfondimento Non numerabilità dei reali
 Le frazioni si possono mettere in fila e numerare: prima quelle con numeratore e denominatore di somma $2$, poi di somma $3$, e così via. I reali no. Georg Cantor lo dimostrò con un'idea che si racconta in tre righe. Supponiamo di avere un elenco di tutti i numeri fra $0$ e $1$, scritti in cifre. Si costruisce un numero la cui prima cifra è diversa dalla prima cifra del primo numero, la seconda diversa dalla seconda del secondo, e così via, usando solo le cifre $4$ e $5$. Questo numero differisce da ciascuno di quelli elencati, quindi l'elenco era incompleto. Gli infiniti sono di grandezze diverse, e quello dei reali è più grande di quello delle frazioni. La stessa idea, applicata ai programmi, dimostrerà che esistono problemi che nessun calcolatore risolve.
 :::
 
@@ -93,7 +93,7 @@ Le frazioni si possono mettere in fila e numerare: prima quelle con numeratore e
 
 ## Esempi svolti {#esempi}
 
-::: esempio Radici con carta e penna
+::: esempio Metodo babilonese per le radici
 Un metodo antico di quasi quattromila anni: per $\sqrt2$, se $x$ è troppo grande allora $\tfrac2x$ è troppo piccolo, e la loro media va meglio di entrambi.
 
 **Partenza.** $x=\tfrac32$. Allora $\tfrac2x=\tfrac43$, e la media è $\tfrac{17}{12}\approx 1{,}41667$.
@@ -103,7 +103,7 @@ Un metodo antico di quasi quattromila anni: per $\sqrt2$, se $x$ è troppo grand
 **Terzo giro.** $\tfrac{665857}{470832}$: undici decimali giusti. Ogni valore è una frazione, il numero cercato resta fuori da tutte.
 :::
 
-::: esempio Quanto vale 0,999…
+::: esempio Doppia scrittura di un numero decimale
 Molti sentono che $0{,}999\dots$ sia un poco meno di $1$. Quanto meno?
 
 **Il conto.** Se $x=0{,}999\dots$, allora $10x-x=9$, quindi $x=1$.
@@ -113,7 +113,7 @@ Molti sentono che $0{,}999\dots$ sia un poco meno di $1$. Quanto meno?
 **La lettura.** Un numero può avere due scritture decimali. Il numero è il punto, le cifre sono il suo indirizzo.
 :::
 
-::: esempio Un errore di misura
+::: esempio Propagazione di un errore di misura
 Una lunghezza è $x=12{,}4$ cm con un errore al massimo di $0{,}05$; un'altra è $y=7{,}8$ cm con lo stesso errore. Quanto può sbagliare la somma? E la differenza?
 
 **In simboli.** Se $a$ e $b$ sono i valori veri, $|x-a|\le 0{,}05$ e $|y-b|\le 0{,}05$.
@@ -146,21 +146,21 @@ Le cifre giuste raddoppiano a ogni giro, e l'eccesso non arriva mai a zero.
 
 ## Gli errori tipici {#errori}
 
-::: errore Scrivere un numero irrazionale con un uguale di troppo
+::: errore Uguaglianza al posto di un'approssimazione
 $\sqrt2=1{,}41$ è falso, $\sqrt2\approx 1{,}41$ è vero. In un calcolo lungo conviene tenere $\sqrt2$ fino in fondo e arrotondare una volta sola.
 :::
 
-::: errore Credere che denso voglia dire completo
+::: errore Densità confusa con completezza
 Fra due frazioni ce n'è sempre un'altra, e i buchi restano. La densità riguarda le coppie, la completezza riguarda i processi che si stringono senza fine.
 :::
 
-::: errore Perdere un segno con la radice di un quadrato
+::: errore Radice di un quadrato e valore assoluto
 $\sqrt{x^2}=|x|$. Con $x=-3$ vale $3$. Scrivere $\sqrt{x^2}=x$ funziona a metà della retta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dal periodo alla frazione [base]
+::: esercizio Frazione generatrice di un numero periodico [base]
 Scrivi come frazione $0{,}454545\dots$ e $0{,}1666\dots$.
 >>> soluzione
 **Il primo.** $100x-x=45$, quindi $x=\tfrac{45}{99}=\tfrac5{11}$.
@@ -176,7 +176,7 @@ Descrivi come intervalli gli $x$ per cui $|x-3|<0{,}5$ e quelli per cui $|2x+1|\
 **Il secondo.** $-5\le 2x+1\le 5$, quindi $-3\le x\le 2$. È la zona a distanza al più $\tfrac52$ da $-\tfrac12$.
 :::
 
-::: esercizio Somme di irrazionali [medio]
+::: esercizio Somma di razionali e irrazionali [medio]
 La somma di un razionale e un irrazionale può essere razionale? E la somma di due irrazionali?
 >>> soluzione
 **La prima.** Se $r+x=s$ con $r$ e $s$ razionali, allora $x=s-r$ è razionale. Quindi mai.
@@ -184,7 +184,7 @@ La somma di un razionale e un irrazionale può essere razionale? E la somma di d
 **La seconda.** Sì: $\sqrt2+(3-\sqrt2)=3$. Può anche essere irrazionale, come $\sqrt2+\sqrt2$.
 :::
 
-::: esercizio Lo stesso ragionamento per tre [medio]
+::: esercizio Irrazionalità di $\sqrt3$ [medio]
 Dimostra che $\sqrt3$ è irrazionale. Dove si inceppa la dimostrazione se si prova con $\sqrt4$?
 >>> soluzione
 **Il fatto che serve.** Se $3$ divide $p^2$, divide $p$: un numero che dà resto $1$ o $2$ ha il quadrato che dà resto $1$.
@@ -194,7 +194,7 @@ Dimostra che $\sqrt3$ è irrazionale. Dove si inceppa la dimostrazione se si pro
 **Con quattro.** Da $p^2=4q^2$ segue soltanto che $p$ è pari: $2^2$ è divisibile per $4$ e $2$ no. Il passo si ferma, come deve, perché $\sqrt4=2$.
 :::
 
-::: esercizio Frazioni che inseguono un numero [avanzato]
+::: esercizio Teorema di approssimazione di Dirichlet [avanzato]
 Dimostra che per ogni reale $x$ e ogni intero positivo $N$ esiste una frazione $\tfrac pq$ con $1\le q\le N$ e $\left|x-\tfrac pq\right|\le\tfrac1{qN}$.
 >>> soluzione
 **Le parti decimali.** Si considerano le parti decimali di $0,x,2x,\dots,Nx$: sono $N+1$ numeri fra $0$ e $1$.
@@ -208,21 +208,21 @@ Dimostra che per ogni reale $x$ e ogni intero positivo $N$ esiste una frazione $
 
 ## Hai capito? {#domande}
 
-::: domanda Riconoscere un razionale
+::: domanda Riconoscimento di un numero razionale
 Quale di questi numeri è razionale?
 ( ) $\sqrt{10}$ | $10$ è privo di radice intera, e la sua radice è irrazionale.
 (x) $0{,}123123123\dots$ | Le cifre si ripetono: vale $\tfrac{123}{999}=\tfrac{41}{333}$.
 ( ) $0{,}101001000100001\dots$ | C'è una regola, e i blocchi di zeri si allungano: nessun periodo.
 :::
 
-::: domanda Che cosa aggiunge la completezza
+::: domanda Proprietà esclusive dei reali
 Quale affermazione è vera per i reali e falsa per i razionali?
 ( ) Fra due numeri diversi ce n'è sempre un altro. | Vale in entrambi: basta la media.
 ( ) Ogni numero diverso da zero ha un inverso. | Vale in entrambi.
 (x) Intervalli chiusi, uno dentro l'altro e sempre più corti, hanno un punto in comune. | Con le frazioni gli intervalli attorno a $\sqrt2$ si stringono su un posto vuoto.
 :::
 
-::: domanda Una distanza
+::: domanda Disuguaglianza triangolare
 $|x-2|<0{,}1$ e $|y-2|<0{,}1$. Quanto possono distare al massimo $x$ e $y$?
 (x) Meno di $0{,}2$. | $|x-y|\le|x-2|+|2-y|$: si passa per il centro.
 ( ) Meno di $0{,}1$. | Possono stare ai due lati opposti di $2$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Measuring a field by walking around it
+::: problema Area of a polygon from the coordinates
 A field has the shape of an irregular polygon. A satellite receiver records the coordinates of the vertices while someone walks along its edge. How do we get the area from the vertices alone, without dividing the field into triangles on the spot?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The sense of the walk
+::: previsione Orientation of a triangle
 A triangle has vertices $A(0,0)$, $B(4,1)$, $C(1,3)$. The determinant with columns $B-A$ and $C-A$ equals $11$. What is the one with columns $C-A$ and $B-A$, and what does it say about the triangle?
 ( ) $11$: the triangle is the same.
 (x) $-11$: the triangle is the same, walked in the opposite sense.
@@ -85,7 +85,7 @@ The matrix $K$ with whole elements has an inverse modulo $26$ exactly when $\det
 
 The formula is the same as for the $2\times 2$ inverse; what changes is the meaning of “dividing by the determinant”, which here means multiplying by the number $d$ with $d\cdot\det K\equiv 1$.
 
-::: approfondimento The same check, millions of times
+::: approfondimento Orientation predicate in computational geometry
 The question “do we turn left or right?” is the building block of computational geometry. With it we decide whether two segments cross, whether a point lies inside a polygon, which points of a cloud form the outer outline. Each answer costs two multiplications and a few subtractions, without angles or roots. The delicate point is zero: with rounded numbers, three almost aligned points can give the wrong sign, and a program that trusts it blindly ends up building an impossible outline. Serious libraries recalculate with exact numbers when the determinant is too small to be believed.
 :::
 
@@ -99,7 +99,7 @@ The question “do we turn left or right?” is the building block of computatio
 
 ## Worked examples {#esempi}
 
-::: esempio The area of a field
+::: esempio Shoelace formula
 A field has vertices, in decametres and anticlockwise, $(1,1)$, $(7,2)$, $(8,6)$, $(4,8)$, $(2,5)$. How large is it?
 
 **The laces.** $1\cdot 2-7\cdot 1=-5$; $7\cdot 6-8\cdot 2=26$; $8\cdot 8-4\cdot 6=40$; $4\cdot 5-2\cdot 8=4$; $2\cdot 1-1\cdot 5=-3$.
@@ -109,7 +109,7 @@ A field has vertices, in decametres and anticlockwise, $(1,1)$, $(7,2)$, $(8,6)$
 **The reading.** Two laces are negative: they correspond to the sides that, seen from the origin, are walked clockwise. They remove the region between the origin and the field, which the other three had counted in excess.
 :::
 
-::: esempio Encrypting and decrypting a pair
+::: esempio Encryption and decryption of a pair
 With the key $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ we encrypt “NO”, that is $(13,14)$ with $\text{A}=0$.
 
 **Encrypting.** $K(13,14)=(39+42,\;26+70)=(81,96)$. The remainders modulo $26$ are $(3,18)$: we transmit “DS”.
@@ -119,7 +119,7 @@ With the key $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ we encrypt “NO”, that 
 **Decrypting.** $K^{-1}(3,18)=(45+306,\;60+162)=(351,222)$, with remainders $(13,14)$: “NO” again.
 :::
 
-::: esempio The face that looks at us
+::: esempio Back-face culling
 A graphics engine records the vertices of every triangle anticlockwise, as seen from outside. On the screen a triangle appears with vertices $(2,1)$, $(3,5)$, $(6,2)$ in this order. Should it be drawn?
 
 **The determinant.** The sides are $(1,4)$ and $(4,1)$: $1\cdot 1-4\cdot 4=-15$.
@@ -157,21 +157,21 @@ ECKKSZQUAFTV QUIETNIGHTSX
 
 ## Common mistakes {#errori}
 
-::: errore Listing the vertices out of order
+::: errore Wrong order of the vertices
 The shoelace formula follows the edge. Swapping two consecutive vertices of the field gives a walk that crosses itself, and the number that comes out is not the area of any recognisable figure.
 :::
 
-::: errore Forgetting the half or the sixth
+::: errore Omission of the numerical factor
 The determinant measures parallelograms and parallelepipeds. A triangle is half of its parallelogram, a tetrahedron one sixth of its parallelepiped.
 :::
 
-::: errore Believing the Hill cipher to be secure
+::: errore Security attributed to the Hill cipher
 Whoever knows a few pairs of plain text together with their encrypted version recovers $K$ by solving a linear system. Linearity, which makes the calculation convenient, is here the weak point: modern ciphers deliberately insert steps that are not linear.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A triangle [base]
+::: esercizio Area and orientation of a triangle [base]
 Find the area of the triangle with vertices $(1,2)$, $(5,3)$, $(3,7)$ and the sense in which it is walked.
 >>> soluzione
 **The sides.** From the first vertex: $(4,1)$ and $(2,5)$.
@@ -181,7 +181,7 @@ Find the area of the triangle with vertices $(1,2)$, $(5,3)$, $(3,7)$ and the se
 **The result.** Area $9$, anticlockwise walk.
 :::
 
-::: esercizio Three points in a row [base]
+::: esercizio Collinearity condition [base]
 For which $k$ are the points $(1,1)$, $(4,3)$, $(10,k)$ aligned?
 >>> soluzione
 **The determinant.** With columns $(3,2)$ and $(9,k-1)$: $3(k-1)-18$.
@@ -189,7 +189,7 @@ For which $k$ are the points $(1,1)$, $(4,3)$, $(10,k)$ aligned?
 **The condition.** It vanishes when $k-1=6$, that is $k=7$. Indeed from one point to the next we rise by $2$ every $3$.
 :::
 
-::: esercizio The volume of a tetrahedron [medio]
+::: esercizio Volume of a tetrahedron from the determinant [medio]
 Calculate the volume of the tetrahedron with vertices $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
 >>> soluzione
 **The matrix.** The edges from the origin, as rows: $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
@@ -199,7 +199,7 @@ Calculate the volume of the tetrahedron with vertices $(0,0,0)$, $(2,1,0)$, $(0,
 **The volume.** One sixth: $\tfrac{25}{6}\approx 4.17$.
 :::
 
-::: esercizio Good keys and bad keys [medio]
+::: esercizio Invertibility of the key modulo $26$ [medio]
 Which of these matrices can serve as a key for the Hill cipher with $26$ letters: $\begin{pmatrix}2&1\\3&4\end{pmatrix}$, $\begin{pmatrix}1&2\\3&1\end{pmatrix}$, $\begin{pmatrix}5&2\\1&3\end{pmatrix}$, $\begin{pmatrix}4&2\\3&5\end{pmatrix}$?
 >>> soluzione
 **The determinants.** $5$, $-5$, $13$, $14$.
@@ -209,7 +209,7 @@ Which of these matrices can serve as a key for the Hill cipher with $26$ letters
 **The conclusion.** The first two are fine. With the other two, different texts would give the same encryption, although as matrices of real numbers both are invertible.
 :::
 
-::: esercizio Recovering the key [avanzato]
+::: esercizio Known-plaintext attack [avanzato]
 A message encrypted with Hill sends $(1,0)$ to $(7,2)$ and $(3,1)$ to $(0,11)$, modulo $26$. Find the key and check that it can be deciphered.
 >>> soluzione
 **The first column.** $K(1,0)$ is the first column: $(7,2)$.
@@ -223,21 +223,21 @@ A message encrypted with Hill sends $(1,0)$ to $(7,2)$ and $(3,1)$ to $(0,11)$, 
 
 ## Did you get it? {#domande}
 
-::: domanda A negative area
+::: domanda Meaning of a negative area
 The shoelace formula applied to a simple polygon gives $-12$. What does it mean?
 ( ) One of the vertices was misread. | The sign depends on the sense in which the vertices are listed, and a polygon read correctly can give a negative one.
 (x) The area is $12$ and the vertices are clockwise. | Reading them backwards every lace changes sign and we get $+12$.
 ( ) The origin is outside the polygon. | The position of the origin is irrelevant: the outer contributions cancel anyway.
 :::
 
-::: domanda A transformation of the area
+::: domanda Transformation of areas
 A figure of area $6$ is transformed with a matrix of determinant $-\tfrac12$. What do we get?
 ( ) A figure of area $5.5$. | The determinant multiplies areas, so subtraction has nothing to do with it.
 ( ) A figure of area $12$, flipped. | Halving and doubling are opposite actions: here the factor is $\tfrac12$.
 (x) A figure of area $3$, flipped. | The area is multiplied by $\left|-\tfrac12\right|$, and the minus sign indicates the mirror.
 :::
 
-::: domanda Two arithmetics
+::: domanda Invertibility over the reals and modulo $26$
 A whole matrix has determinant $2$. Which statement is correct?
 (x) It has an inverse with real numbers and none modulo $26$. | $2$ is different from zero, yet it shares a divisor with $26$.
 ( ) It has an inverse in both cases. | Modulo $26$ the multiples of $2$ are all even, and none is congruent to $1$.

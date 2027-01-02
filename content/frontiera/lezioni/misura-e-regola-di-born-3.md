@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un bit scritto in due direzioni vicine
+::: problema Codifica di un bit in stati non ortogonali
 Qualcuno ti manda un bit dentro un solo fotone. Se è $0$, il fotone è polarizzato a $0°$. Se è $1$, a $45°$. I due casi sono ugualmente frequenti. Puoi usare qualunque strumento, una volta sola. Quante volte indovinerai? E se ti fosse vietato sbagliare, ma potessi rispondere «non so»?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Il primo tentativo che viene in mente è mettere il braccio «primo» esattamente sul primo stato. Se esce l'altra risposta, il fotone era certamente il secondo.
 
-::: previsione La croce allineata
+::: previsione Errore con la base allineata a uno stato
 Con quella scelta, quanto spesso si sbaglia in media?
 ( ) Mai: una delle due risposte è sicura.
 ( ) $50\%$
@@ -89,7 +89,7 @@ Uno strumento a tre risposte per un qubit solo sembra impossibile, perché una b
 
 **Avere più copie.** Se lo stesso stato arriva $n$ volte, lo stato complessivo è un prodotto tensoriale, e il ricoprimento diventa $c^n$: tende a zero, e i due casi diventano perpendicolari a tutti gli effetti. L'errore cala in modo esponenziale. Per questo le proprietà di uno stato si imparano da molte copie, e mai da una sola.
 
-::: approfondimento Una spia ha lo stesso problema
+::: approfondimento Applicazione alla distribuzione di chiavi
 Nella distribuzione di chiavi segrete chi intercetta un fotone deve capire in quale di quattro stati si trova. Con l'asse a $22{,}5°$ fra le due basi usate indovina il bit $85$ volte su $100$, come in questa lezione. E dopo averlo misurato deve spedirne uno nuovo, che porta i segni del suo asse. Chi riceve se ne accorge dagli errori. La sicurezza poggia su un teorema di geometria; nei sistemi consueti poggia su un calcolo difficile da eseguire.
 :::
 
@@ -107,7 +107,7 @@ Il minimo si ha per $\vartheta+2x=90°$, cioè $x=45°-\tfrac\vartheta2$, e vale
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre strategie per lo stesso fotone
+::: esempio Tre strategie di discriminazione
 Per i due stati a $45°$ del problema, confronta tre comportamenti su $1000$ fotoni: croce allineata, croce migliore, tre risposte.
 
 **Allineata.** $750$ risposte giuste e $250$ sbagliate. Un quarto delle risposte, quelle «secondo», è sicuro.
@@ -119,7 +119,7 @@ Per i due stati a $45°$ del problema, confronta tre comportamenti su $1000$ fot
 **La lettura.** Quale conviene dipende da quanto costa un errore e quanto costa un silenzio.
 :::
 
-::: esempio Cinque copie insieme o una per volta
+::: esempio Misure individuali e misure collettive
 Dello stesso bit arrivano cinque fotoni uguali. Li si può misurare uno per uno, ciascuno con la croce migliore, e votare a maggioranza. Oppure si fa una misura sola sull'insieme. Quanto si sbaglia nei due casi?
 
 **A maggioranza.** Servono almeno tre errori su cinque, ognuno con probabilità $0{,}146$: la somma fa circa $2{,}5\%$.
@@ -129,7 +129,7 @@ Dello stesso bit arrivano cinque fotoni uguali. Li si può misurare uno per uno,
 **La lettura.** La misura collettiva sbaglia tre volte meno. Richiede porte fra i cinque fotoni, e interroga il gruppo su una proprietà che nessuno di loro possiede da solo.
 :::
 
-::: esempio Quando uno dei due è raro
+::: esempio Stati con probabilità a priori diverse
 Con gli stessi stati, il primo arriva l'$80\%$ delle volte. Quanto si sbaglia al minimo? E rispondendo sempre «primo»?
 
 **Il minimo.** $4q_1q_2c^2=4\cdot0{,}8\cdot0{,}2\cdot0{,}5=0{,}32$, quindi $E=\tfrac{1-\sqrt{0{,}68}}2\approx 8{,}8\%$.
@@ -175,21 +175,21 @@ La ricerca prova $1801$ assi e ritrova la formula. L'asse è sempre a metà fra 
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare un rivelatore più preciso
+::: errore Limite attribuito all'imperfezione del rivelatore
 Il limite di Helstrom vale per strumenti perfetti. Un rivelatore reale fa peggio, uno ideale lo raggiunge, e nessuno lo supera. L'incertezza sta negli stati, ed è la stessa per chiunque.
 :::
 
-::: errore Misurare più volte lo stesso fotone
+::: errore Misure ripetute sullo stesso fotone
 Dopo la prima misura il fotone sta sull'asse scelto, e ogni altra domanda riguarda quell'asse. Per guadagnare informazione servono altre copie preparate da capo.
 :::
 
-::: errore Scambiare «diversi» con «distinguibili»
+::: errore Stati diversi creduti distinguibili
 Due stati a $1°$ sono diversi, e su miliardi di copie danno frequenze diverse. Con una copia sola la probabilità di indovinare è il $50{,}9\%$. Distinguibili con certezza sono soltanto gli stati perpendicolari.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trenta gradi [base]
+::: esercizio Errore minimo per stati a 30 gradi [base]
 Due stati ugualmente probabili formano un angolo di $30°$. Quanto vale l'errore minimo? Quante risposte sicure, al massimo, con lo strumento a tre risposte?
 >>> soluzione
 **L'errore.** $\tfrac{1-\sin30°}2=\tfrac{1-0{,}5}2=25\%$.
@@ -197,7 +197,7 @@ Due stati ugualmente probabili formano un angolo di $30°$. Quanto vale l'errore
 **Le risposte sicure.** $1-\cos30°\approx 13{,}4\%$.
 :::
 
-::: esercizio Dove metto la croce? [base]
+::: esercizio Orientazione della misura ottimale [base]
 Due stati sono a $0°$ e a $60°$. A quali angoli vanno messi i due bracci della misura migliore? Con quale probabilità ciascuno stato dà la risposta giusta?
 >>> soluzione
 **I bracci.** Ognuno a $45°-30°=15°$ dal suo stato, all'esterno: $-15°$ e $75°$, che sono perpendicolari.
@@ -205,7 +205,7 @@ Due stati sono a $0°$ e a $60°$. A quali angoli vanno messi i due bracci della
 **La probabilità.** $\cos^215°\approx 93{,}3\%$ per entrambi.
 :::
 
-::: esercizio Un codice affidabile [medio]
+::: esercizio Angolo minimo per un errore assegnato [medio]
 Vuoi scrivere un bit in un fotone in modo che chi legge sbagli meno di una volta su cento, con due casi alla pari. Quanto deve essere grande almeno l'angolo? Perché allora non usare sempre $90°$?
 >>> soluzione
 **L'angolo.** $\tfrac{1-\sin\vartheta}2<0{,}01$ dà $\sin\vartheta>0{,}98$, cioè $\vartheta>78{,}5°$.
@@ -213,7 +213,7 @@ Vuoi scrivere un bit in un fotone in modo che chi legge sbagli meno di una volta
 **Perché no.** A $90°$ legge senza errori anche chi intercetta, e può rispedire una copia perfetta. Due stati vicini rendono difficile la vita a chi legge e a chi spia.
 :::
 
-::: esercizio Quante copie servono? [medio]
+::: esercizio Numero di copie per un errore assegnato [medio]
 Due stati formano un angolo di $20°$. Quante copie servono, misurate insieme, perché l'errore scenda sotto l'$1\%$?
 >>> soluzione
 **La condizione.** $\sqrt{1-c^{2n}}>0{,}98$, cioè $c^{2n}<1-0{,}9604=0{,}0396$, con $c=\cos20°\approx0{,}9397$.
@@ -223,7 +223,7 @@ Due stati formano un angolo di $20°$. Quante copie servono, misurate insieme, p
 **Il confronto.** Con una copia l'errore era il $32{,}9\%$.
 :::
 
-::: esercizio La formula con probabilità diverse [avanzato]
+::: esercizio Limite di Helstrom con probabilità generiche [avanzato]
 Con probabilità $q_1$ e $q_2$ l'errore è $E(x)=q_1\sin^2x+q_2\cos^2(\vartheta+x)$. Riscrivilo con gli angoli doppi e trova il minimo. Controlla che per $q_1=1$ sia zero. Quanto vale $x$ quando $q_1$ è molto maggiore di $q_2$?
 >>> soluzione
 **Angoli doppi.** $E=\tfrac12\bigl(1-[q_1\cos2x-q_2\cos(2x+2\vartheta)]\bigr)$.
@@ -235,21 +235,21 @@ Con probabilità $q_1$ e $q_2$ l'errore è $E(x)=q_1\sin^2x+q_2\cos^2(\vartheta+
 
 ## Hai capito? {#domande}
 
-::: domanda Una risposta sempre sicura
+::: domanda Impossibilità di una discriminazione certa
 Un collega dice di avere uno strumento che distingue $\ket0$ da $\ket+$ senza errori e senza «non so», su un solo qubit. Che cosa pensi?
 (x) Che è impossibile, perché i due stati hanno prodotto interno diverso da zero. | Solo stati perpendicolari danno risposte sempre diverse.
 ( ) Che è costoso. | Nessuna spesa supera un vincolo geometrico.
 ( ) Che funziona solo a bassa temperatura. | Il limite vale per strumenti ideali.
 :::
 
-::: domanda Prima una porta
+::: domanda Invarianza dell'angolo sotto porte unitarie
 Prima di misurare si applica ai due stati la stessa porta unitaria, scelta bene. L'errore minimo può scendere?
 ( ) Sì, ma solo con una porta su più qubit. | Anche con un ausiliario il prodotto interno resta uguale.
 (x) No: la porta gira i due stati insieme. | Conviene per comodità, perché si può scegliere quale asse misurare.
 ( ) Sì, se la porta li allontana. | Una porta conserva i prodotti interni, quindi gli angoli.
 :::
 
-::: domanda Il valore del «non so»
+::: domanda Discriminazione senza ambiguità
 Con due stati a $60°$, su $1000$ fotoni lo strumento a tre risposte dà $500$ «non so». Le altre $500$ risposte come sono?
 ( ) Giuste a metà. | Chi tira a caso avrebbe questa quota.
 ( ) Giuste al $93\%$. | È la quota della misura migliore a due risposte.

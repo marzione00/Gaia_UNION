@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un quiz per due complici
+::: problema Gioco CHSH
 Ada e Bruno partecipano a un quiz. Prima possono accordarsi quanto vogliono; poi vengono chiusi in due studi lontani. A ognuno arriva una domanda, $0$ o $1$, scelta con una moneta, e ognuno risponde $0$ o $1$ senza sapere nulla dell'altro. Vincono se le risposte sono **uguali**, tranne quando le domande sono $1$ e $1$: allora devono essere **diverse**. Qual è la strategia migliore?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il meglio di un accordo
+::: previsione Massimo con strategie classiche
 Con un accordo preso prima, anche tirando a sorte fra molte strategie, qual è la quota massima di vittorie?
 ( ) $100\%$
 ( ) $85{,}4\%$
@@ -90,7 +90,7 @@ Decidi sei colori, uno per ogni strumento e per ogni interruttore, in modo che t
 
 Sei colori scritti in anticipo rispettano al massimo tre prove. Con i qubit le rispettano tutte, a ogni tentativo. Una sola prova riuscita male basterebbe a smentire la teoria, una sola serie riuscita bene smentisce gli accordi.
 
-::: approfondimento Le scappatoie, chiuse una a una
+::: approfondimento Chiusura delle scappatoie sperimentali
 Stuart Freedman e John Clauser fecero il primo esperimento nel $1972$; Alain Aspect, nel $1982$, cambiò gli strumenti mentre i fotoni erano in volo. Restavano due obiezioni: i rivelatori ne perdevano molti, e forse i persi erano speciali; oppure gli strumenti erano troppo vicini, e un segnale poteva passare. Nel $2015$ un gruppo di Delft le chiuse insieme, con due elettroni in due edifici distanti $1{,}3$ chilometri. Nel $2022$ Aspect, Clauser e Zeilinger ricevettero il premio Nobel.
 :::
 
@@ -106,7 +106,7 @@ Stuart Freedman e John Clauser fecero il primo esperimento nel $1972$; Alain Asp
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il punteggio di Delft
+::: esempio Significatività dell'esperimento di Delft
 Nel $2015$ il gruppo di Delft giocò $245$ turni e trovò $S=2{,}42$. A quale quota di vittorie corrisponde? Quante vittorie sono, e quante se ne aspetterebbero al massimo da un accordo?
 
 **La quota.** $P=\tfrac{4+2{,}42}8\approx 80{,}3\%$, cioè circa $197$ vittorie.
@@ -116,7 +116,7 @@ Nel $2015$ il gruppo di Delft giocò $245$ turni e trovò $S=2{,}42$. A quale qu
 **La lettura.** Quasi due errori tipici: gli autori calcolarono una probabilità del $3{,}9\%$ di un colpo di fortuna. Ogni turno richiedeva quasi un'ora, e valeva la pena giocarne così pochi perché, per la prima volta, nessuna scappatoia restava aperta. Altri esperimenti, con fotoni e milioni di turni, tolsero ogni dubbio pochi mesi dopo.
 :::
 
-::: esempio Una sorgente imperfetta
+::: esempio Visibilità minima della sorgente
 Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubit a caso. Per quale $w$ si batte ogni accordo?
 
 **Il punteggio.** Le correlazioni si moltiplicano per $w$: $S=2\sqrt2\,w$.
@@ -126,7 +126,7 @@ Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubi
 **La lettura.** Il gioco misura la qualità di una coppia. Chi costruisce reti quantistiche lo usa così: se il punteggio supera $75\%$, la coppia è intrecciata, qualunque cosa dica il costruttore dell'apparecchio.
 :::
 
-::: esempio Le tre luci con rivelatori veri
+::: esempio Stato GHZ con rivelatori reali
 Nel $2000$ un gruppo di Vienna trovò che i tre fotoni rispettavano ciascuna delle quattro regole nell'$85\%$ dei casi. Sei colori scritti in anticipo, scegliendo a caso la prova, quante volte le rispettano al massimo?
 
 **Il limite.** Tre prove su quattro: $75\%$.
@@ -173,21 +173,21 @@ Sedici accordi per il gioco, sessantaquattro per le tre luci: l'elenco completo 
 
 ## Gli errori tipici {#errori}
 
-::: errore «Quindi Einstein aveva torto su tutto»
+::: errore Contributo di Einstein frainteso
 Einstein vide per primo che la teoria aveva questa conseguenza, e la prese sul serio quando altri la ignoravano. Sbagliata si è rivelata la conclusione che ne traeva. Senza quell'articolo oggi mancherebbero la crittografia quantistica e il teletrasporto.
 :::
 
-::: errore Vincere all'85% vuol dire comunicare
+::: errore Vittoria frequente scambiata per comunicazione
 Ada, dalla propria risposta, ricava zero informazioni sulla domanda di Bruno, e da sola vede sempre una moneta. Il vantaggio sta nel confronto, che si fa dopo, con mezzi ordinari.
 :::
 
-::: errore Scegliere le domande in anticipo
+::: errore Domande fissate in anticipo
 Se le domande sono note, o prevedibili, un accordo vince sempre. L'esperimento ha valore solo se la scelta è imprevedibile e avviene quando i due non possono più parlarsi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una strategia qualunque [base]
+::: esercizio Punteggio di una strategia deterministica [base]
 Ada risponde sempre $0$; Bruno risponde come la domanda che riceve. In quali casi vincono? Quanto vale $S$?
 >>> soluzione
 **I casi.** Con $(0,0)$ e $(1,0)$ le risposte sono $0$ e $0$: vinte. Con $(0,1)$ sono $0$ e $1$: persa. Con $(1,1)$ sono $0$ e $1$, diverse: vinta.
@@ -195,7 +195,7 @@ Ada risponde sempre $0$; Bruno risponde come la domanda che riceve. In quali cas
 **Il punteggio.** $P=\tfrac34$ e $S=8\cdot\tfrac34-4=2$.
 :::
 
-::: esercizio Angoli sbagliati [base]
+::: esercizio Angoli non ottimali [base]
 Con la coppia della lezione Ada usa $0°$ e $90°$, Bruno $0°$ e $90°$. Calcola la probabilità di vincere per ciascuna coppia di domande, e la media.
 >>> soluzione
 **Le quattro.** $(0,0)$: strumenti paralleli, $100\%$. $(0,1)$ e $(1,0)$: a $90°$, $50\%$. $(1,1)$: paralleli, risposte uguali, $0\%$.
@@ -203,7 +203,7 @@ Con la coppia della lezione Ada usa $0°$ e $90°$, Bruno $0°$ e $90°$. Calcol
 **La media.** $50\%$. L'intreccio da solo è inutile, senza gli angoli giusti.
 :::
 
-::: esercizio Quanti turni per convincersi? [medio]
+::: esercizio Numero di turni per una violazione significativa [medio]
 Con la coppia ideale quanti turni servono perché la quota attesa di vittorie superi $75\%$ di tre errori tipici? Con una coppia che vince l'$80\%$?
 >>> soluzione
 **La coppia ideale.** L'errore è $\sqrt{\tfrac{0{,}854\cdot0{,}146}n}$. Serve $0{,}104>3\cdot\tfrac{0{,}353}{\sqrt n}$, cioè $n>\left(\tfrac{1{,}06}{0{,}104}\right)^2\approx 104$.
@@ -211,7 +211,7 @@ Con la coppia ideale quanti turni servono perché la quota attesa di vittorie su
 **Con l'$80\%$.** $0{,}05>3\cdot\tfrac{0{,}4}{\sqrt n}$ dà $n>576$.
 :::
 
-::: esercizio Il caso delle tre luci [medio]
+::: esercizio Assegnazione di colori a tre interruttori [medio]
 Scrivi sei colori che rispettino le tre prove con due interruttori su $2$. Che cosa prevedono per la prova con tutti su $1$? Quanti dei sessantaquattro modi rispettano quelle tre?
 >>> soluzione
 **Un esempio.** Interruttore $2$ sempre verde, interruttore $1$ sempre rosso: ogni prova con due $2$ ha una luce rossa, dispari.
@@ -221,7 +221,7 @@ Scrivi sei colori che rispettino le tre prove con due interruttori su $2$. Che c
 **Quanti.** I tre colori dell'interruttore $2$ si scelgono come si vuole, e ognuna delle tre prove fissa un colore dell'interruttore $1$: $8$ modi, tutti con la quarta sbagliata.
 :::
 
-::: esercizio Il gioco con una coppia sbilanciata [avanzato]
+::: esercizio Massimo di CHSH con intreccio parziale [avanzato]
 Con $\cos\gamma\ket{00}+\sin\gamma\ket{11}$ le correlazioni nel piano sono $E=\cos\alpha\cos\beta+C\sin\alpha\sin\beta$, con $C=\sin2\gamma$. Ada usa $0°$ e $90°$, Bruno $\beta$ e $-\beta$. Scrivi $S$, trova il $\beta$ migliore e mostra che ogni coppia pura intrecciata batte il limite degli accordi.
 >>> soluzione
 **Le correlazioni.** Con $\alpha=0°$: $\cos\beta$ per entrambe le domande di Bruno. Con $\alpha=90°$: $C\sin\beta$ e $-C\sin\beta$.
@@ -233,21 +233,21 @@ Con $\cos\gamma\ket{00}+\sin\gamma\ket{11}$ le correlazioni nel piano sono $E=\c
 
 ## Hai capito? {#domande}
 
-::: domanda Un complice in più
+::: domanda Strategie miste con casualità condivisa
 Ada e Bruno, prima del gioco, tirano a sorte ogni turno fra mille strategie diverse, d'accordo fra loro. Possono superare il $75\%$?
 (x) No: una media di strategie che vincono al più tre volte su quattro resta sotto quel valore. | Il caso condiviso non aiuta.
 ( ) Sì, se il sorteggio è davvero casuale. | Il limite vale per qualunque sorteggio fatto prima.
 ( ) Sì, con abbastanza strategie. | Il loro numero è indifferente.
 :::
 
-::: domanda Punteggi impossibili
+::: domanda Punteggi superiori al limite di Tsirelson
 Una ditta vende due scatole che, dice, vincono il gioco nel $95\%$ dei casi, a qualunque distanza. Che cosa concludi?
 ( ) Che usano un accordo molto astuto. | Un accordo si ferma al $75\%$.
 (x) Che le scatole comunicano fra loro, o conoscono le domande in anticipo. | Oltre l'$85{,}4\%$ nessun altro meccanismo noto arriva.
 ( ) Che contengono coppie intrecciate eccellenti. | Il massimo per le coppie è l'$85{,}4\%$.
 :::
 
-::: domanda La forza delle tre luci
+::: domanda Confronto fra GHZ e CHSH
 Che cosa aggiunge l'esperimento con tre qubit rispetto al gioco con due?
 ( ) Un punteggio più alto nello stesso gioco. | È un esperimento diverso, con regole proprie.
 (x) Una contraddizione fra certezze: gli accordi prevedono dispari dove si osserva sempre pari. | Nel caso ideale nessuna statistica è necessaria.
@@ -266,6 +266,6 @@ Che cosa aggiunge l'esperimento con tre qubit rispetto al gioco con due?
 
 **Prima di questa lezione**: [Correlazioni a distanza e disuguaglianza di Bell](unit:sistemi-composti-ed-entanglement-3); [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3).
 
-**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1), per costruire i circuiti che intrecciano; [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4), dove il gioco si fa su una macchina con i suoi guasti; [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
+**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1), per costruire i circuiti che intrecciano; [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4), dove il gioco si fa su una macchina con i suoi guasti; [Ipotesi nulla e valore p](unit:test-di-ipotesi-1); [Impulsi deboli, perdite e stati esca](unit:distribuzione-di-chiavi-bb84-4), dove la violazione della disuguaglianza garantisce una chiave.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 6; N. D. Mermin, «Quantum mysteries revisited», 1990; J. F. Clauser e altri, «Proposed Experiment to Test Local Hidden-Variable Theories», 1969; B. Hensen e altri, «Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres», 2015.

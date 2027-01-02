@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dieci secondi o dieci millisecondi
+::: problema Ricerca in cento milioni di righe
 Una tabella ha cento milioni di ordini. La domanda «gli ordini del cliente $4\,711$» impiega dieci secondi. Qualcuno scrive una riga, `CREATE INDEX`, aspetta qualche minuto, e la stessa domanda risponde in dieci millisecondi. La tabella è identica, la domanda è identica. Che cosa è stato costruito? E perché allora non farlo per ogni colonna?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quando cresce l'albero
+::: previsione Divisione di un nodo
 Un albero ha al più tre chiavi per nodo, ed è vuoto. Si inseriscono $10$, $20$, $30$, $40$. Che cosa succede al quarto inserimento?
 ( ) Nasce una seconda radice.
 (x) Il nodo si divide in due, e sopra ne nasce uno nuovo con un cartello.
@@ -80,7 +80,7 @@ Se ogni nodo interno ha almeno $b$ figli, un albero con $h$ piani e $N$ chiavi s
 
 La macchina stima quante righe restano dopo ogni passo, con statistiche raccolte sulle colonne, calcola il costo dei piani possibili e sceglie il minore. `EXPLAIN` davanti alla domanda mostra il piano scelto.
 
-::: approfondimento La B di chi
+::: approfondimento Origine dell'albero B
 Nel 1970 Rudolf Bayer ed Edward McCreight lavoravano ai laboratori di ricerca della Boeing, e dovevano tenere ordinati file troppo grandi per la memoria. Il loro articolo, pubblicato nel 1972, chiama la struttura «albero B» e non spiega la lettera. Bilanciato, basso, Boeing, Bayer: le ipotesi sono molte. McCreight, molti anni dopo, rispose che più ci si pensa e meglio si capiscono gli alberi B. L'idea di farli crescere dalla radice, al posto delle foglie, è così efficace che da allora quasi ogni base di dati e quasi ogni disco del mondo ne contengono uno. Una variante recente fa l'opposto: raccoglie le scritture in memoria, le riversa ordinate in file che non si toccano più, e ogni tanto li fonde. Scrive molto più in fretta e legge un po' più piano, e serve dove arrivano fiumi di dati.
 :::
 
@@ -94,7 +94,7 @@ Nel 1970 Rudolf Bayer ed Edward McCreight lavoravano ai laboratori di ricerca de
 
 ## Esempi svolti {#esempi}
 
-::: esempio Costruire un albero a mano
+::: esempio Costruzione di un albero B+
 Con al più tre chiavi per nodo si inseriscono $10,20,30,40,50,60,70$. Disegna l'albero finale. Che cosa cambia rispetto a un inserimento in ordine sparso?
 
 **Le divisioni.** A $40$: foglie $[10,20]$ e $[30,40]$, radice $[30]$. A $60$: la foglia $[30,40,50,60]$ si divide, e la radice diventa $[30,50]$. $70$ trova posto.
@@ -104,7 +104,7 @@ Con al più tre chiavi per nodo si inseriscono $10,20,30,40,50,60,70$. Disegna l
 **In ordine.** Le foglie divise restano piene a metà, perché nessuna chiave torna indietro. Per questo, quando si caricano molti dati già ordinati, conviene costruire l'indice alla fine, riempiendo le foglie da sinistra a destra.
 :::
 
-::: esempio Tre piani per la stessa domanda
+::: esempio Confronto fra tre piani di esecuzione
 «Nomi dei clienti di Lecce con un ordine sopra i mille euro.» I clienti sono $10^6$, di cui $1000$ a Lecce; gli ordini $10^8$, cento per cliente. C'è un indice sugli ordini per cliente e uno sui clienti per città. Quante righe si toccano?
 
 **Dizionario su tutto.** $10^6+10^8$, circa cento milioni.
@@ -176,21 +176,21 @@ Con tre chiavi per nodo servono molte letture, con duecento soltanto tre: la ste
 
 ## Gli errori tipici {#errori}
 
-::: errore Un indice su ogni colonna
+::: errore Indici su ogni colonna
 Ogni indice occupa posto e va aggiornato a ogni scrittura: dieci indici, undici scritture per riga. Si creano per le domande che si fanno davvero, guardando i piani.
 :::
 
-::: errore Nascondere la colonna dentro un calcolo
+::: errore Colonna racchiusa in una funzione
 `WHERE anno(data) = 2026` costringe a calcolare l'anno di ogni riga, e l'indice sulla data resta inutilizzato. Scritta come `data >= '2026-01-01' AND data < '2027-01-01'` la stessa condizione è un intervallo, e l'indice lo trova.
 :::
 
-::: errore Usare un indice doppio dalla parte sbagliata
+::: errore Ordine delle colonne in un indice composto
 Un indice su (cognome, nome) è un elenco telefonico: trova subito tutti i Rossi, e i Rossi di nome Ada. Per trovare tutte le Ada bisogna sfogliarlo per intero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Cercare e scorrere [base]
+::: esercizio Ricerca e intervallo in un albero B+ [base]
 Nell'albero della figura, quali nodi si leggono per cercare $15$? E per trovare tutte le chiavi da $15$ a $33$?
 >>> soluzione
 **Quindici.** La radice, dove $12\le15<20$, poi la foglia $[12,15,18]$: due nodi.
@@ -198,7 +198,7 @@ Nell'albero della figura, quali nodi si leggono per cercare $15$? E per trovare 
 **L'intervallo.** Si scende alla foglia del $15$ e si prosegue in fila: $[20,25,28]$, $[30,33,40]$. Quattro nodi in tutto, e la discesa si fa una volta.
 :::
 
-::: esercizio Quanti piani [base]
+::: esercizio Altezza di un albero B+ [base]
 Ogni nodo occupa un blocco da $8$ kB, e ogni chiave con il suo indirizzo $20$ byte. Quante chiavi stanno in un nodo pieno? Quante righe raggiunge un albero di tre piani pieni? E di quattro?
 >>> soluzione
 **Per nodo.** $8000/20=400$.
@@ -206,7 +206,7 @@ Ogni nodo occupa un blocco da $8$ kB, e ogni chiave con il suo indirizzo $20$ by
 **Tre piani.** $400^3=64$ milioni. **Quattro:** $25{,}6$ miliardi. Un piano in più moltiplica per quattrocento.
 :::
 
-::: esercizio Scegliere la giunzione [medio]
+::: esercizio Scelta dell'algoritmo di giunzione [medio]
 $A$ ha $1000$ righe, $B$ ne ha $10^7$ e un indice di altezza $4$ sulla colonna comune. Confronta cicli annidati, cicli con indice e dizionario. E se le righe di $A$ fossero $5\cdot10^6$?
 >>> soluzione
 **Mille righe.** Annidati $10^{10}$; con indice $4000$ letture, più le righe trovate; dizionario $10^7$. Vince l'indice.
@@ -214,7 +214,7 @@ $A$ ha $1000$ righe, $B$ ne ha $10^7$ e un indice di altezza $4$ sulla colonna c
 **Cinque milioni.** Con indice $2\cdot10^7$ letture sparse; dizionario $1{,}5\cdot10^7$ passi in fila, molto più economici. Vince il dizionario.
 :::
 
-::: esercizio Quando la stima inganna [medio]
+::: esercizio Errore di stima per colonne correlate [medio]
 La macchina stima che il $10\%$ dei clienti sia di Milano e il $10\%$ abbia prefisso $02$, che è quello di Milano. Quante righe si aspetta su un milione per «Milano e prefisso $02$»? Quante sono davvero? Che danno può fare l'errore?
 >>> soluzione
 **La stima.** Supponendo indipendenti le due condizioni, $0{,}1\cdot0{,}1=1\%$: diecimila.
@@ -224,7 +224,7 @@ La macchina stima che il $10\%$ dei clienti sia di Milano e il $10\%$ abbia pref
 **Il danno.** Aspettandosi poche righe sceglie cicli con indice, e fa dieci volte il lavoro previsto. Su più giunzioni gli errori si moltiplicano. I sistemi permettono di raccogliere statistiche su coppie di colonne.
 :::
 
-::: esercizio Quanto costa inserire [avanzato]
+::: esercizio Costo ammortizzato degli inserimenti [avanzato]
 Dimostra che in un albero B+ con al più $m$ chiavi per nodo, costruito con $N$ inserimenti, le divisioni sono in tutto al più circa $\tfrac{2N}m\cdot\tfrac{1}{1-2/m}$. Che cosa se ne conclude per $m=200$?
 >>> soluzione
 **Le foglie.** Ogni divisione di una foglia ne crea una, e ogni foglia ha almeno $\tfrac m2$ chiavi: le foglie sono al più $\tfrac{2N}m$, e così le divisioni di foglie.
@@ -238,21 +238,21 @@ Dimostra che in un albero B+ con al più $m$ chiavi per nodo, costruito con $N$ 
 
 ## Hai capito? {#domande}
 
-::: domanda Perché le foglie sono in fila
+::: domanda Collegamenti fra le foglie
 A che cosa servono i collegamenti da una foglia alla successiva?
 ( ) A tenere bilanciato l'albero. | L'equilibrio viene dalle divisioni.
 ( ) A trovare più in fretta una chiave sola. | Per una chiave basta la discesa dalla radice.
 (x) A leggere un intervallo di chiavi senza risalire. | Si scende una volta e si prosegue di lato.
 :::
 
-::: domanda Un indice ignorato
+::: domanda Indice poco selettivo
 C'è un indice sulla colonna `sesso`, e la macchina legge tutta la tabella lo stesso. Perché?
 ( ) Perché l'indice è rotto. | La scelta è ragionevole.
 (x) Perché ogni valore riguarda circa metà delle righe. | Andarle a prendere una per una costerebbe più che leggere tutto.
 ( ) Perché gli indici funzionano soltanto sui numeri. | Funzionano su qualunque valore che si possa ordinare.
 :::
 
-::: domanda Stessa risposta, tempi diversi
+::: domanda Equivalenza e piani diversi
 Due domande equivalenti impiegano tempi molto diversi. Che cosa conviene guardare per primo?
 ( ) La versione del linguaggio. | La domanda è accettata in entrambe le forme.
 ( ) La lunghezza del testo. | Il testo si legge in un istante.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A rule that doubles, until it stops
+::: problema Regions of a circle cut by chords
 Points are marked on a circle and joined in pairs by all the chords, so that no three chords pass through the same interior point. With $1,2,3,4,5$ points the disk is divided into $1,2,4,8,16$ regions. And with six points?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The sum of the odd numbers
+::: previsione Sum of the first odd numbers
 We add the first hundred odd numbers, $1+3+5+\dots+199$. What is the result?
 ( ) $5050$
 (x) $10\,000$
@@ -86,7 +86,7 @@ It also works for inequalities and divisibility, and there the step requires a l
 
 It remains to understand where a formula comes from, before proving it. A simple method is to look at the **differences** between neighbouring terms. If they are constant, the formula is of first degree; if the differences of the differences are constant, it is of second degree, and so on. For the squares $1,4,9,16,25$ the differences are $3,5,7,9$ and the next ones $2,2,2$. For the sum of the squares $1,5,14,30,55$ we find $4,9,16,25$, then $5,7,9$, then $2,2$: three passages, hence a polynomial of third degree, and its coefficients are obtained from four values. If instead the differences reproduce the starting sequence, as in $1,2,4,8,16$, we have an exponential before us. The method suggests, and the proof decides.
 
-::: approfondimento What really happens in the disk
+::: approfondimento Formula for the regions of the circle
 The regions are counted by reasoning about additions, as in induction. We start from the whole disk, one region. Every new chord crosses some zones and cuts them in two: it adds one region, plus one for every chord it meets. In the end the regions are $1$, plus the number of chords, plus the number of meeting points. The chords are as many as the pairs of points; the meetings are as many as the groups of four points, because four points give a single crossing, that of the diagonals. With six points: $1+15+15=31$. The general formula, $1+\binom n2+\binom n4$, agrees with $2^{n-1}$ as long as $n\le5$, and for a precise reason: $\binom n2+\binom n4+1$ is the sum of the first five numbers of a row of Pascal's triangle, which up to the fifth is the whole row. The station on combinatorics explains these words.
 :::
 
@@ -98,7 +98,7 @@ The regions are counted by reasoning about additions, as in induction. We start 
 
 ## Worked examples {#esempi}
 
-::: esempio A divisibility
+::: esempio Divisibility of $n^3-n$ by three
 Prove that $n^3-n$ is divisible by $3$ for every $n\ge0$.
 
 **Base case.** $0^3-0=0$, divisible.
@@ -108,7 +108,7 @@ Prove that $n^3-n$ is divisible by $3$ for every $n\ge0$.
 **The reading.** The first piece is divisible by the induction hypothesis, the second because it has a factor $3$. $\square$
 :::
 
-::: esempio An inequality that starts late
+::: esempio Inequality valid from a certain index
 For which $n$ does $2^n>n^2$ hold?
 
 **The first cases.** True for $n=0,1$, false for $2,3,4$, true for $5$: $32>25$. We conjecture $n\ge5$.
@@ -118,7 +118,7 @@ For which $n$ does $2^n>n^2$ hold?
 **The base case decides.** The step works already from $3$; the sentence is true from $5$, and from there we start. $\square$
 :::
 
-::: esempio Cutting a pizza
+::: esempio Regions of the plane cut by lines
 With $n$ straight cuts, how many parts can be obtained at most?
 
 **The step in a drawing.** A new cut meets at most the $n$ previous ones, and is divided by them into $n+1$ pieces. Every piece splits one part in two: $n+1$ are added.
@@ -153,21 +153,21 @@ The third line hides a surprise: the sum of the first $n$ cubes is the **square*
 
 ## Common mistakes {#errori}
 
-::: errore Skipping the base case
+::: errore Omission of the base case
 For $P(n)$: "$n=n+1$" the step works, because from $n=n+1$ follows $n+1=n+2$. The sentence is false for every $n$. Without a base case the chain of implications is correct and has no starting point.
 :::
 
-::: errore Taking for granted what is to be proved
+::: errore Thesis assumed in the inductive step
 In the step we suppose $P(n)$ and arrive at $P(n+1)$. Writing $P(n+1)$ at once and manipulating it into something true reverses the argument. It is better to start from the left-hand side of case $n+1$ and transform it.
 :::
 
-::: errore Proving a step without using the hypothesis
+::: errore Step that does not use the hypothesis
 If the induction hypothesis is never needed, either the proof was direct and induction superfluous, or a mistake has slipped through. It is worth marking the exact point at which $P(n)$ comes into play.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Base case and step [base]
+::: esercizio Sum of the powers of two [base]
 Prove by induction that $1+2+4+\dots+2^n=2^{n+1}-1$ for every $n\ge0$.
 >>> soluzione
 **Base case.** $n=0$: $1=2-1$.
@@ -177,7 +177,7 @@ Prove by induction that $1+2+4+\dots+2^n=2^{n+1}-1$ for every $n\ge0$.
 **In binary.** The formula says that $111\dots1$, with $n+1$ digits, is the number that precedes $1000\dots0$.
 :::
 
-::: esercizio Using the sums [base]
+::: esercizio Application of the standard sums [base]
 Calculate $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
 >>> soluzione
 **The first.** $\tfrac{200\cdot201}2=20\,100$.
@@ -187,7 +187,7 @@ Calculate $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
 **The third.** $\tfrac{20\cdot21\cdot41}6=2870$.
 :::
 
-::: esercizio Divisible by seven [medio]
+::: esercizio Divisibility of $8^n-1$ [medio]
 Prove that $8^n-1$ is divisible by $7$ for every $n\ge0$. For which $k$ does the same idea show that $k$ divides $10^n-1$?
 >>> soluzione
 **Base case.** $8^0-1=0$.
@@ -209,7 +209,7 @@ Prove that $(1+x)^n\ge1+nx$ for every $x\ge-1$ and every $n\ge0$. Where is $x\ge
 **What it says.** Compound interest always exceeds simple interest, at the same rate.
 :::
 
-::: esercizio The cubes and the square [avanzato]
+::: esercizio Sum of the cubes [avanzato]
 Prove that $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Then find how much must be added to the square of $T_n=\tfrac{n(n+1)}2$ to obtain that of $T_{n+1}$, without expanding the cubes.
 >>> soluzione
 **Base case.** $1=1^2$.
@@ -223,21 +223,21 @@ Prove that $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Then find how muc
 
 ## Did you get it? {#domande}
 
-::: domanda What is supposed
+::: domanda Permitted assumption in the inductive step
 In the induction step what may be used?
 ( ) That $P(n)$ is true for every $n$. | It is the whole thesis.
 (x) That $P(n)$ is true for the $n$ under discussion. | From here $P(n+1)$ is derived, and nothing more.
 ( ) That $P(n+1)$ is true. | It is what must be proved.
 :::
 
-::: domanda A later base case
+::: domanda Base case different from zero
 It is proved that $P(7)$ is true and that $P(n)\to P(n+1)$ for every $n\ge4$. What can be concluded?
 ( ) $P(n)$ for every $n\ge4$. | Between $4$ and $6$ there is no base case, and the step only goes forward.
 (x) $P(n)$ for every $n\ge7$. | We start from the base case and use the step from there on.
 ( ) Nothing, base case and step must start together. | It is enough that the step hold from the base case onwards.
 :::
 
-::: domanda The sixth point
+::: domanda Apparent regularity of a sequence
 What does the sequence $1,2,4,8,16,31$ teach?
 (x) A few agreeing cases suggest a formula, and the step decides it. | On trying the step we discover that the added regions double only at the beginning.
 ( ) Formulas with powers of two are unreliable. | $1+2+\dots+2^n=2^{n+1}-1$ is a theorem.

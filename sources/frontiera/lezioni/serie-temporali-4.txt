@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Matrimoni in chiesa e mortalità ¦ Church weddings and mortality
+::: problema Correlazione di Yule fra matrimoni e mortalità ¦ Yule's correlation between marriages and mortality
 Fra il $1866$ e il $1911$, in Inghilterra e Galles, la quota di matrimoni celebrati nella Chiesa anglicana e il tasso di mortalità ebbero una correlazione di $0{,}95$. Quarantasei anni di dati, un legame quasi perfetto. Per vivere più a lungo conviene sposarsi altrove?
 @ Between $1866$ and $1911$, in England and Wales, the share of marriages celebrated in the Church of England and the mortality rate had a correlation of $0.95$. Forty-six years of data, an almost perfect link. To live longer is it better to marry elsewhere?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Two hikers tied by a long rope move differently step by step and still stay close. Some series are like this, and looking only at the steps would hide the rope.
 
 # esperimento
-::: previsione Coppie senza legame ¦ Pairs without a link
+::: previsione Correlazione fra passeggiate indipendenti ¦ Correlation between independent random walks
 Si generano migliaia di coppie di passeggiate a caso indipendenti, di cento passi. In quante la correlazione risulta «significativa» al $5\%$, con la formula solita?
 @ Thousands of pairs of independent random walks of a hundred steps are generated. In how many does the correlation turn out “significant” at $5\%$, with the usual formula?
 ( ) Circa il $5\%$.
@@ -85,7 +85,7 @@ $$\parte{v}{r(x_t,\,y_t)=0{,}85}\qquad\parte{d}{r(\Delta x_t,\,\Delta y_t)=-0{,}
 @ | a link with a delay | correlate $x_{t-h}$ with $y_t$, declaring how many delays are tried |
 Superati questi controlli, resta la domanda di sempre: una correlazione vera può venire da una [causa comune](unit:variabili-congiunte-4).
 @ Once these checks are passed, the usual question remains: a true correlation may come from a [common cause](unit:variabili-congiunte-4).
-::: approfondimento La regressione che convinceva tutti ¦ The regression that convinced everyone
+::: approfondimento Granger e Newbold ¦ Granger and Newbold
 L'avviso di Yule fu dimenticato. Per decenni gli economisti pubblicarono regressioni fra serie in crescita, con $R^2$ vicini a uno. Nel $1974$ Clive Granger e Paul Newbold rifecero l'esperimento con il calcolatore: presero passeggiate a caso indipendenti, le misero in regressione l'una sull'altra, e trovarono un legame «significativo» in tre casi su quattro. Suggerirono un campanello d'allarme: un $R^2$ altissimo accompagnato da residui con forte memoria. Granger capì anche il rovescio della medaglia, cioè come riconoscere due serie che vagano legate da una corda, e per questo ebbe il premio Nobel per l'economia nel $2003$.
 @ Yule's warning was forgotten. For decades economists published regressions between growing series, with $R^2$ close to one. In $1974$ Clive Granger and Paul Newbold redid the experiment with the computer: they took independent random walks, regressed one on the other, and found a “significant” link in three cases out of four. They suggested an alarm bell: a very high $R^2$ accompanied by residuals with strong memory. Granger also understood the other side of the coin, that is how to recognise two wandering series tied by a rope, and for this he had the Nobel prize for economics in $2003$.
 :::
@@ -102,7 +102,7 @@ La correlazione tende a uno per qualunque coppia di serie in crescita, perché $
 @ **Why the values stay scattered.** Dividing the time by $n$ and the heights by $\sqrt n$, a long walk resembles a continuous random curve, whose shape has the same law for every $n$. The correlation ignores the scales, so its law stabilises instead of concentrating: collecting more steps enlarges the drawing and leaves the doubt intact. $\square$
 
 # esempi
-::: esempio Salgono insieme, si muovono al contrario ¦ They rise together, they move in opposite ways
+::: esempio Correlazione dei livelli e delle variazioni ¦ Correlation of levels and of changes
 $x$ vale $10,12,15,19$ e $z$ vale $50,55,59,62$. Calcolare la correlazione dei valori e quella delle variazioni.
 @ $x$ is $10,12,15,19$ and $z$ is $50,55,59,62$. Calculate the correlation of the values and that of the changes.
 **I valori.** Scarti $-4,-2,1,5$ e $-6{,}5;\,-1{,}5;\ 2{,}5;\ 5{,}5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0{,}97$.
@@ -112,7 +112,7 @@ $x$ vale $10,12,15,19$ e $z$ vale $50,55,59,62$. Calcolare la correlazione dei v
 **La lettura.** Quando $x$ accelera $z$ rallenta. Le due correlazioni rispondono a domande diverse, ed entrambe sono giuste.
 @ **The reading.** When $x$ accelerates $z$ slows down. The two correlations answer different questions, and both are right.
 :::
-::: esempio Quanto deve essere alta ¦ How high it must be
+::: esempio Soglia di significatività con memoria ¦ Significance threshold with memory
 Due serie giornaliere di cento valori hanno entrambe $\varphi=0{,}9$ e correlazione $0{,}45$. È un indizio?
 @ Two daily series of a hundred values both have $\varphi=0.9$ and correlation $0.45$. Is it a clue?
 **Ingenuo.** La soglia al $5\%$ sarebbe $\tfrac{1{,}96}{10}\approx 0{,}20$: legame evidente.
@@ -156,21 +156,21 @@ La colonna dei valori sale con la lunghezza, quella delle variazioni resta attor
 @ The column of the values rises with the length, that of the changes stays around $5\%$.
 
 # errori
-::: errore Sovrapporre due grafici con due assi ¦ Overlaying two charts with two axes
+::: errore Sovrapposizione di grafici a doppio asse ¦ Overlay of double-axis charts
 Scegliendo le scale si fa combaciare quasi ogni coppia di curve in crescita. L'occhio vede un legame costruito da chi ha disegnato gli assi.
 @ By choosing the scales we can make almost any pair of growing curves match. The eye sees a link built by whoever drew the axes.
 :::
-::: errore Cercare il ritardo che funziona ¦ Looking for the delay that works
+::: errore Ricerca del ritardo più favorevole ¦ Search for the most favourable lag
 Provando venti ritardi fra due serie con memoria si trova quasi sempre un picco. Il ritardo si sceglie prima, con una ragione, oppure si conferma su un altro periodo.
 @ Trying twenty delays between two series with memory we almost always find a peak. The delay is chosen beforehand, with a reason, or confirmed on another period.
 :::
-::: errore Prendere le variazioni sempre ¦ Always taking the changes
+::: errore Differenziazione applicata sempre ¦ Differencing applied always
 Un legame lento, per esempio fra redditi e consumi, può sparire nelle variazioni mensili, dominate dal rumore. Si decide guardando come sono fatte le serie e quale domanda si pone.
 @ A slow link, for example between incomes and consumption, may disappear in the monthly changes, dominated by noise. We decide by looking at how the series are made and at which question is asked.
 :::
 
 # esercizi
-::: esercizio Quale rimedio ¦ Which remedy [base]
+::: esercizio Scelta del rimedio ¦ Choice of the remedy [base]
 Per ogni coppia indica il sospetto e il primo rimedio: (a) gelati venduti e annegamenti, per mese; (b) prezzo di due case editrici in borsa, per giorno; (c) popolazione mondiale e numero di siti web, per anno.
 @ For each pair indicate the suspicion and the first remedy: (a) ice creams sold and drownings, by month; (b) the share prices of two publishers, by day; (c) world population and number of websites, by year.
 >>> soluzione
@@ -183,7 +183,7 @@ Per ogni coppia indica il sospetto e il primo rimedio: (a) gelati venduti e anne
 **(c)** Due tendenze: correlare le crescite, sapendo che i dati annuali sono pochi.
 @ **(c)** Two trends: correlate the growths, knowing that the yearly data are few.
 :::
-::: esercizio Due rette con rumore ¦ Two lines with noise [base]
+::: esercizio Correlazione prodotta da due tendenze ¦ Correlation produced by two trends [base]
 $x_t=2t$ più rumore con deviazione $10$, $y_t=0{,}5t$ più rumore con deviazione $3$, indipendenti, con $n=50$. Stima la correlazione con la formula della dimostrazione, usando $V\approx 208$.
 @ $x_t=2t$ plus noise with standard deviation $10$, $y_t=0.5t$ plus noise with standard deviation $3$, independent, with $n=50$. Estimate the correlation with the formula of the proof, using $V\approx 208$.
 >>> soluzione
@@ -193,7 +193,7 @@ $x_t=2t$ più rumore con deviazione $10$, $y_t=0{,}5t$ più rumore con deviazion
 **La correlazione.** $\tfrac1{\sqrt{1{,}12\cdot 1{,}17}}\approx 0{,}87$, senza alcun legame.
 @ **The correlation.** $\tfrac1{\sqrt{1.12\cdot 1.17}}\approx 0.87$, without any link.
 :::
-::: esercizio Togliere il tempo ¦ Removing time [medio]
+::: esercizio Correlazione parziale rispetto al tempo ¦ Partial correlation with respect to time [medio]
 Due serie hanno correlazione $0{,}81$ fra loro e $0{,}9$ ciascuna con il tempo. La correlazione al netto del tempo è $\dfrac{r_{xy}-r_{xt}r_{yt}}{\sqrt{(1-r_{xt}^2)(1-r_{yt}^2)}}$. Calcolala e interpreta. Con quale tecnica della regressione si ottiene lo stesso risultato?
 @ Two series have correlation $0.81$ with each other and $0.9$ each with time. The correlation net of time is $\dfrac{r_{xy}-r_{xt}r_{yt}}{\sqrt{(1-r_{xt}^2)(1-r_{yt}^2)}}$. Calculate it and interpret it. With which regression technique is the same result obtained?
 >>> soluzione
@@ -206,7 +206,7 @@ Due serie hanno correlazione $0{,}81$ fra loro e $0{,}9$ ciascuna con il tempo. 
 **La tecnica.** Aggiungere il tempo come colonna, oppure correlare i residui delle due rette sul tempo: è la [proprietà](unit:regressione-3) dei coefficienti fra gli altri.
 @ **The technique.** Adding time as a column, or correlating the residuals of the two lines on time: it is the [property](unit:regressione-3) of coefficients among the others.
 :::
-::: esercizio Una memoria sola ¦ A single memory [medio]
+::: esercizio Memoria in una sola delle due serie ¦ Memory in only one of the two series [medio]
 Una serie ha $\varphi=0{,}95$, l'altra è rumore puro. Quanto vale $n_{\text{eff}}$ per la loro correlazione, con $n=100$? E se la seconda ha $\varphi'=0{,}5$? Perché basta «sbiancare» una delle due, cioè sostituirla con le sue scosse?
 @ One series has $\varphi=0.95$, the other is pure noise. What is $n_{\text{eff}}$ for their correlation, with $n=100$? And if the second has $\varphi'=0.5$? Why is it enough to “whiten” one of the two, that is replace it with its shocks?
 >>> soluzione
@@ -219,7 +219,7 @@ Una serie ha $\varphi=0{,}95$, l'altra è rumore puro. Quanto vale $n_{\text{eff
 **Sbiancare.** Le scosse hanno memoria zero, e il prodotto delle memorie si annulla. La formula solita torna valida.
 @ **Whitening.** The shocks have zero memory, and the product of the memories vanishes. The usual formula becomes valid again.
 :::
-::: esercizio La corda ¦ The rope [avanzato]
+::: esercizio Cointegrazione ¦ Cointegration [avanzato]
 $w_t$ è una passeggiata a caso, $x_t=w_t+u_t$ e $y_t=2w_t+v_t$, con $u$ e $v$ rumori indipendenti. Mostra che $x$ e $y$ vagano e che esiste una combinazione stazionaria. Perché correlare le variazioni sottovaluta il loro legame?
 @ $w_t$ is a random walk, $x_t=w_t+u_t$ and $y_t=2w_t+v_t$, with $u$ and $v$ independent noises. Show that $x$ and $y$ wander and that a stationary combination exists. Why does correlating the changes underestimate their link?
 >>> soluzione
@@ -234,7 +234,7 @@ $w_t$ è una passeggiata a caso, $x_t=w_t+u_t$ e $y_t=2w_t+v_t$, con $u$ e $v$ r
 :::
 
 # domande
-::: domanda Una serie più lunga ¦ A longer series
+::: domanda Correlazione spuria e lunghezza della serie ¦ Spurious correlation and series length
 La correlazione fra due indici su dieci anni di dati mensili è $0{,}8$. Il collega propone di allungare a trent'anni per esserne sicuri. Basta?
 @ The correlation between two indices over ten years of monthly data is $0.8$. The colleague proposes to extend to thirty years to be sure. Is that enough?
 ( ) Sì: con più dati il caso si riduce. | Vale per dati indipendenti.
@@ -244,7 +244,7 @@ La correlazione fra due indici su dieci anni di dati mensili è $0{,}8$. Il coll
 ( ) Sì, purché la correlazione resti sopra $0{,}5$. | Capita in quattro coppie su dieci senza alcun legame.
 @ Yes, provided the correlation stays above $0.5$. | It happens in four pairs out of ten without any link.
 :::
-::: domanda Il campanello d'allarme ¦ The alarm bell
+::: domanda Indizi di una regressione spuria ¦ Signs of a spurious regression
 Una regressione fra due serie ha $R^2=0{,}97$ e residui che restano per anni sopra zero e poi per anni sotto. Che cosa sospetti?
 @ A regression between two series has $R^2=0.97$ and residuals that stay above zero for years and then below for years. What do you suspect?
 ( ) Un errore di arrotondamento. | Lascerebbe residui minuscoli e disordinati.
@@ -254,7 +254,7 @@ Una regressione fra due serie ha $R^2=0{,}97$ e residui che restano per anni sop
 ( ) Un modello eccellente con un piccolo difetto. | Il difetto riguarda proprio l'indipendenza su cui si basano gli errori.
 @ An excellent model with a small defect. | The defect concerns precisely the independence on which the errors rest.
 :::
-::: domanda I matrimoni di Yule ¦ Yule's weddings
+::: domanda Spiegazione della correlazione di Yule ¦ Explanation of Yule's correlation
 Come si spiega la correlazione $0{,}95$ fra matrimoni in chiesa e mortalità?
 @ How is the correlation $0.95$ between church weddings and mortality explained?
 ( ) Il matrimonio religioso accorcia la vita. | Nessuno dei due passi, anno per anno, lo suggerisce.

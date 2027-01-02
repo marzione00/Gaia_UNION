@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The eigenstate nobody knows
+::: problema Target other than an eigenstate
 Phase estimation wants the target in an eigenstate $\ket u$. For a molecule the eigenstates of energy are exactly what we are looking for, and nobody knows how to prepare them. What happens starting from any state?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the starting state contains three levels, with different weights. The dashed lines are the true phases. The button prepares the state and makes a reading.
 
-::: previsione After the first reading
+::: previsione Projection onto an eigenstate
 A reading points to the level with phase $0.55$, which weighs $28\%$. Without preparing the state again, you repeat the estimation on the same target. What comes out?
 ( ) A random level, with the same weights as before.
 (x) Almost always the same level.
@@ -87,7 +87,7 @@ With $t$ controls the box is used $2^t-1$ times. With probability at least $\tfr
 
 Counting also says whether a solution **exists**, and how many steps to make to look for it. The same method estimates the probability with which any circuit succeeds: in place of the $H$ we put that circuit, as in [amplification](unit:algoritmo-di-grover-4). The error falls as the inverse of the number of uses, instead of the inverse of the root.
 
-::: approfondimento Where the difficulty lies for molecules
+::: approfondimento Initial overlap in molecules
 Phase estimation reads the lowest energy only if the starting state contains it with a decent weight. For many molecules an approximate ordinary calculation provides a state with weight close to one. For large systems, in which electrons influence one another strongly, that weight can fall quickly, and finding a good start is a problem of its own. In general computing the minimum energy of an arbitrary system is considered hard even for quantum machines: the hope concerns the systems that nature itself brings quickly to their lowest state.
 :::
 
@@ -103,7 +103,7 @@ The modulus is at most $\bigl(\sin2\theta+|\eta|\bigr)|\eta|$. Multiplying by $N
 
 ## Worked examples {#esempi}
 
-::: esempio Two magnetic needles
+::: esempio Energies of two coupled spins
 Two nearby needles tend to align, and a transverse field disturbs them: the energy is $E=-Z_1Z_0-\tfrac12(X_1+X_0)$, in suitable units with $\hbar=1$. The exact levels are $\pm1$ and $\pm\sqrt2$. With $\tau=\tfrac\pi2$ and six controls, what is read for the lowest level?
 
 **The phase.** $\varphi=-\tfrac{E\tau}{2\pi}=-\tfrac E4$: for $E=-\sqrt2$ it is $0.3536$.
@@ -113,7 +113,7 @@ Two nearby needles tend to align, and a transverse field disturbs them: the ener
 **The precision.** A place is worth $\tfrac4{64}=0.0625$. Each extra control halves this step and doubles the evolution time.
 :::
 
-::: esempio Counting five solutions
+::: esempio Quantum counting of five solutions
 $N=64$, $t=7$, and we read $y=12$. How many solutions are estimated? With how many uses of the box?
 
 **The angle.** $\varphi=\tfrac{12}{128}$, so $\pi\varphi\approx16.9°$.
@@ -123,7 +123,7 @@ $N=64$, $t=7$, and we read $y=12$. How many solutions are estimated? With how ma
 **The cost.** $127$ uses, more than the $64$ trials that suffice to count everything by hand. The advantage comes with large $N$: for a count with a fixed relative error of the order of $\sqrt{\tfrac NM}$ uses are enough.
 :::
 
-::: esempio A clock with several durations
+::: esempio Phase measurements of increasing duration
 An atom turns by $\nu T$ turns in a time $T$, and we want to know by how much the frequency $\nu$ of the laboratory is wrong, knowing that the deviation is below half a hertz. Questioning it for $T=1$ second the error on the phase is $0.05$ turns. And with durations $1,2,4,8$ seconds?
 
 **One duration.** $\Delta\nu=0.05$ hertz, without ambiguity because the phase stays below half a turn.
@@ -180,21 +180,21 @@ With the needles prepared in $\ket{++}$ only two levels appear, the two that thi
 
 ## Common mistakes {#errori}
 
-::: errore Expecting the average of the energies
+::: errore Mean energy expected from a reading
 Each reading gives **one** level. The average of the readings is the mean energy of the state, and no single result is bound to resemble it.
 :::
 
-::: errore Choosing too long a time
+::: errore Evolution time too long
 If $\tau$ exceeds $\tfrac{2\pi\hbar}W$ two distant energies can have the same phase. The result is precise and wrong, with no warning sign.
 :::
 
-::: errore Confusing counting and searching
+::: errore Counting confused with search
 Counting says how many solutions there are and leaves their identity unknown. After counting we know how many steps to make, and the search must be run separately.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the reading to the energy [base]
+::: esercizio Energy from the reading [base]
 In the system of the two needles, with $\tau=\tfrac\pi2$ and $t=6$, the readings $16$ and $48$ come out. Which energies do they indicate?
 >>> soluzione
 **Sixteen.** $\varphi=\tfrac14$, $E=-4\varphi=-1$.
@@ -202,7 +202,7 @@ In the system of the two needles, with $\tau=\tfrac\pi2$ and $t=6$, the readings
 **Forty-eight.** $\varphi=\tfrac34$, that is $-\tfrac14$ on the circle: $E=+1$. The choice between $\tfrac34$ and $-\tfrac14$ is made knowing that the energies are at most $2$ in modulus.
 :::
 
-::: esercizio How many solutions [base]
+::: esercizio Number of solutions from the reading [base]
 $N=1024$ and $t=8$. What is estimated by reading $y=8$? And by reading $y=0$? And $y=248$?
 >>> soluzione
 **Eight.** $1024\sin^2\tfrac{8\pi}{256}=1024\sin^25.625°\approx9.8$: about ten.
@@ -212,7 +212,7 @@ $N=1024$ and $t=8$. What is estimated by reading $y=8$? And by reading $y=0$? An
 **Two hundred and forty-eight.** $256-8$: it is the other direction of rotation, and the estimate is the same as for $8$.
 :::
 
-::: esercizio A small weight [medio]
+::: esercizio Level of small weight [medio]
 The starting state contains the lowest level with weight $0.1$. How many preparations are needed to have read it at least once with probability $99\%$? How is the right one recognised among the readings?
 >>> soluzione
 **How many.** $0.9^n<0.01$: $n>\tfrac{\ln0.01}{\ln0.9}\approx43.7$, so $44$.
@@ -222,7 +222,7 @@ The starting state contains the lowest level with weight $0.1$. How many prepara
 **The price.** The work grows as the inverse of the weight. With amplitude amplification as the inverse of its root.
 :::
 
-::: esercizio Choosing the time [medio]
+::: esercizio Choice of the evolution time [medio]
 The energies of a molecule lie in an interval $20$ hartree wide, the atomic unit of energy. Chemistry asks for an error of $0.0016$ hartree. How many binary digits are needed? How many times does the gate act with the longest allowed time?
 >>> soluzione
 **The digits.** A phase covers $20$ hartree in one turn: we need $\tfrac{20}{2^m}<0.0016$, that is $2^m>12\,500$, and $m=14$.
@@ -230,7 +230,7 @@ The energies of a molecule lie in an interval $20$ hartree wide, the atomic unit
 **The gates.** With three more controls for safety $t=17$: $131\,071$ applications. Each simulates the evolution of all the electrons, and contains very many gates.
 :::
 
-::: esercizio The two eigenstates of the step [avanzato]
+::: esercizio Eigenstates of the Grover iteration [avanzato]
 In the basis $\ket B,\ket C$ the Grover step is $G=\begin{pmatrix}\cos2\theta&\sin2\theta\\-\sin2\theta&\cos2\theta\end{pmatrix}$. Find the eigenstates, and prove that the uniform state contains them with the same weight.
 >>> soluzione
 **The eigenstates.** We try $\ket{g_\pm}=\tfrac1{\sqrt2}(\ket B\pm i\ket C)$. The first component of $G\ket{g_\pm}$ is $\tfrac1{\sqrt2}(\cos2\theta\pm i\sin2\theta)$, the second $\tfrac1{\sqrt2}(-\sin2\theta\pm i\cos2\theta)=\tfrac{\pm i}{\sqrt2}(\cos2\theta\pm i\sin2\theta)$: eigenvalues $e^{\pm2i\theta}$.
@@ -242,21 +242,21 @@ In the basis $\ket B,\ket C$ the Grover step is $G=\begin{pmatrix}\cos2\theta&\s
 
 ## Did you get it? {#domande}
 
-::: domanda Reading twice
+::: domanda Repetition of the estimate on the same register
 You have done a phase estimation and read an energy. Why can it be useful to repeat it at once on the same target?
 (x) To confirm or refine the value, because the target has stayed in the eigenstate. | The second reading falls close to the first.
 ( ) To read the other levels. | The target now contains only one.
 ( ) To bring the target back to the initial state. | The starting superposition is lost.
 :::
 
-::: domanda The sign of the phase in counting
+::: domanda Symmetry of the readings in counting
 In counting two groups of readings come out, symmetric. Do we need to know which of the two was read?
 (x) No, because the number of solutions depends on $\sin^2$. | $\theta$ and $-\theta$ give the same $M$.
 ( ) Yes, and a second test with $S^\dagger$ is needed. | That is needed when the direction matters.
 ( ) Yes, otherwise solutions and wrong cases are swapped. | The swap would correspond to $\theta\to90°-\theta$.
 :::
 
-::: domanda The precision of an energy
+::: domanda Cost of the precision on an energy
 You want to halve the error on an energy. What must double?
 ( ) The number of preparations. | It serves to find the right level, and to guard against the tails.
 ( ) The number of control qubits. | One more is enough.

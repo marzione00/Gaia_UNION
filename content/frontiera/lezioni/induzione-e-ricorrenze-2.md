@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Francobolli da quattro e da cinque
+::: problema Affrancature con due valori
 Un ufficio postale ha soltanto francobolli da $4$ e da $5$ centesimi. Con essi si paga $13=4+4+5$, mentre $11$ è impossibile. Quali affrancature si riescono a comporre?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Spezzare la cioccolata
+::: previsione Invariante della divisione di una tavoletta
 Una tavoletta ha $4\times 6$ quadretti. A ogni mossa si prende un pezzo e lo si spezza in due lungo una linea. Quante mosse servono per ottenere $24$ quadretti singoli?
 ( ) Dipende da come si spezza.
 ( ) $8$, se si è bravi.
@@ -85,7 +85,7 @@ Le quattro forme dimostrano le stesse cose. Scegliere quella giusta rende la dim
 
 Accanto alle quattro forme c'è un'idea che le accompagna sempre, l'**invariante**: una quantità che ogni mossa lascia uguale, o fa cambiare in un modo noto. Nella cioccolata è la differenza fra pezzi e mosse, che vale $1$ all'inizio e resta $1$. Trovato l'invariante, l'induzione sul numero delle mosse è una riga, e la conclusione vale per qualunque strategia.
 
-::: approfondimento Discesa infinita
+::: approfondimento Discesa infinita di Fermat
 Pierre de Fermat usava il principio del minimo in un modo che gli dava orgoglio, e lo chiamava discesa infinita. Si suppone che un problema abbia una soluzione in numeri naturali, e da essa se ne costruisce una più piccola. Ripetendo si ottiene una successione di naturali che scende per sempre, ed è impossibile. Un esempio breve: $\sqrt2$ è irrazionale. Se $\sqrt2=\tfrac pq$, un quadrato di lato $p$ ha area doppia di quello di lato $q$, e un conto mostra che anche $\tfrac{2q-p}{p-q}$ vale $\sqrt2$, con denominatore $p-q$ positivo e minore di $q$. Da ogni frazione se ne ricava una con denominatore più piccolo, senza fine: assurdo. Con la discesa Fermat dimostrò che l'area di un triangolo rettangolo con lati interi è sempre diversa da un quadrato perfetto. Un secolo e mezzo dopo la sua morte altri matematici usavano ancora lo stesso metodo per casi particolari del suo ultimo teorema.
 :::
 
@@ -99,7 +99,7 @@ Pierre de Fermat usava il principio del minimo in un modo che gli dava orgoglio,
 
 ## Esempi svolti {#esempi}
 
-::: esempio Ogni numero è prodotto di primi
+::: esempio Esistenza della fattorizzazione in primi
 Dimostrare che ogni $n\ge2$ è primo oppure prodotto di numeri primi.
 
 **Si suppone** vero per tutti i numeri da $2$ a $n-1$.
@@ -111,7 +111,7 @@ Dimostrare che ogni $n\ge2$ è primo oppure prodotto di numeri primi.
 **Perché forte.** I fattori di $n$ possono essere ovunque sotto $n$; di $n-1$ si sa tutto ed è inutile.
 :::
 
-::: esempio Una formula con due basi
+::: esempio Formula chiusa con due casi base
 Sia $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Dimostrare che $a_n=2^n+3^n$.
 
 **Le basi.** $2^0+3^0=2$ e $2^1+3^1=5$.
@@ -121,7 +121,7 @@ Sia $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Dimostrare che $a_n=2^n+3^n$.
 **La chiusura.** Cioè $2^n+3^n$. $\square$ Come si trovi una formula simile lo dirà la prossima lezione.
 :::
 
-::: esempio Un gioco con due mucchi
+::: esempio Strategia di simmetria in un gioco
 Due mucchi con lo stesso numero di sassi. A turno si tolgono quanti sassi si vuole, da un mucchio solo. Vince chi toglie l'ultimo. Chi ha un piano sicuro?
 
 **La strategia.** Il secondo giocatore copia: tolti $k$ sassi da un mucchio, ne toglie $k$ dall'altro.
@@ -159,21 +159,21 @@ La funzione contiene la dimostrazione: i casi di base, e l'appoggio a $n-4$. La 
 
 ## Gli errori tipici {#errori}
 
-::: errore Tutti i cavalli sono dello stesso colore
+::: errore Passo induttivo non valido per $n=1$
 «Un cavallo ha un solo colore. Dati $n+1$ cavalli, i primi $n$ hanno lo stesso colore e gli ultimi $n$ pure; i due gruppi si sovrappongono, quindi tutti e $n+1$ sono uguali.» Il passo cede per $n=1$: con due cavalli i gruppi sono $\{1\}$ e $\{2\}$, senza niente in comune. Un passo va controllato anche per l'$n$ più piccolo.
 :::
 
-::: errore Contare male le basi
+::: errore Numero insufficiente di casi base
 Con i francobolli, una sola base, $12$, dimostrerebbe soltanto $12,16,20,\dots$ Ogni posto da cui il passo pesca prima dell'inizio chiede una base.
 :::
 
-::: errore Prendere il minimo di un insieme che può mancarne
+::: errore Minimo di un insieme che ne è privo
 Il principio vale per i numeri naturali. I razionali positivi sono senza un minimo, e un «più piccolo controesempio» fra i numeri reali può mancare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Altri francobolli [base]
+::: esercizio Affrancature da tre e da cinque [base]
 Con francobolli da $3$ e da $5$ dimostra che si compone ogni affrancatura da $8$ in su. Quante basi servono?
 >>> soluzione
 **Le basi.** $8=3+5$, $9=3+3+3$, $10=5+5$: tre, perché il passo aggiunge un $3$.
@@ -183,7 +183,7 @@ Con francobolli da $3$ e da $5$ dimostra che si compone ogni affrancatura da $8$
 **Il confronto con la formula.** $3\cdot5-3-5=7$ è la più grande impossibile.
 :::
 
-::: esercizio Somme di potenze di due [base]
+::: esercizio Rappresentazione binaria [base]
 Dimostra per induzione forte che ogni $n\ge1$ è somma di potenze di $2$ tutte diverse.
 >>> soluzione
 **La mossa.** Sia $2^k$ la più grande potenza $\le n$. Se $n=2^k$, si è finito.
@@ -191,7 +191,7 @@ Dimostra per induzione forte che ogni $n\ge1$ è somma di potenze di $2$ tutte d
 **Il resto.** Altrimenti $n-2^k<2^k$, perché $n<2^{k+1}$. Per ipotesi $n-2^k$ è somma di potenze diverse, tutte minori di $2^k$. $\square$
 :::
 
-::: esercizio Un'altra ricorrenza [medio]
+::: esercizio Ricorrenza con radice doppia [medio]
 $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calcola i primi sei termini, congettura che $a_n=(n+1)2^n$, e dimostralo.
 >>> soluzione
 **I termini.** $1,4,12,32,80,192$, cioè $1\cdot1,2\cdot2,3\cdot4,4\cdot8,5\cdot16,6\cdot32$.
@@ -201,7 +201,7 @@ $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calcola i primi sei termini, congettu
 **Il passo.** $4\cdot n\,2^{n-1}-4(n-1)2^{n-2}=2^n\big(2n-(n-1)\big)=(n+1)2^n$. $\square$
 :::
 
-::: esercizio Il torneo [medio]
+::: esercizio Numero di partite di un torneo [medio]
 In un torneo a eliminazione diretta ogni partita elimina un giocatore. Dimostra che con $n$ iscritti si giocano $n-1$ partite, comunque sia fatto il tabellone, in due modi: con l'induzione forte e con un invariante.
 >>> soluzione
 **Induzione forte.** Con un iscritto, zero partite. La finale oppone i vincitori di due parti con $a$ e $b$ iscritti, $a+b=n$: le partite sono $(a-1)+(b-1)+1=n-1$. $\square$
@@ -209,7 +209,7 @@ In un torneo a eliminazione diretta ogni partita elimina un giocatore. Dimostra 
 **Invariante.** Giocatori ancora in gara più partite giocate è costante. All'inizio vale $n$, alla fine $1$ più le partite. $\square$
 :::
 
-::: esercizio Una discesa [avanzato]
+::: esercizio Equazione $a^2+b^2=3c^2$ [avanzato]
 Dimostra con il principio del minimo che l'equazione $a^2+b^2=3c^2$ ha tra i numeri naturali soltanto la soluzione $a=b=c=0$.
 >>> soluzione
 **I resti.** Un quadrato diviso per $3$ dà resto $0$ o $1$, perché $(3k\pm1)^2=9k^2\pm6k+1$. Se $a^2+b^2$ è multiplo di $3$, i due resti sono $0$: $a=3a'$ e $b=3b'$.
@@ -223,21 +223,21 @@ Dimostra con il principio del minimo che l'equazione $a^2+b^2=3c^2$ ha tra i num
 
 ## Hai capito? {#domande}
 
-::: domanda Quante basi
+::: domanda Numero di basi richiesto dal passo
 Il passo di una dimostrazione ricava $P(n)$ da $P(n-3)$. Per concludere da $n=10$ in poi si controllano a mano:
 ( ) $P(10)$ | Si otterrebbero $10,13,16,\dots$ soltanto.
 ( ) $P(7)$ | Il caso $7$ serve per $10$; $11$ e $12$ restano scoperti.
 (x) $P(10)$, $P(11)$, $P(12)$ | Ogni numero più grande arriva a uno di questi, togliendo $3$.
 :::
 
-::: domanda Riconoscere la forma
+::: domanda Scelta della forma di induzione
 Si vuole dimostrare che un programma, che ordina un elenco dividendolo in due pezzi di lunghezza qualsiasi e richiamandosi su ciascuno, è corretto. Quale forma conviene?
 ( ) Induzione semplice sulla lunghezza. | I pezzi possono essere molto più corti di $n-1$.
 (x) Induzione forte sulla lunghezza. | L'ipotesi copre tutte le lunghezze minori.
 ( ) Nessuna: basta provarlo su molti elenchi. | Le prove scoprono errori; la correttezza chiede un ragionamento.
 :::
 
-::: domanda Il controesempio minimo
+::: domanda Proprietà del controesempio minimo
 Sia $m$ il più piccolo numero per cui una frase fallisce. Che cosa si sa di $m-1$, se appartiene ai casi considerati?
 (x) La frase vale per $m-1$. | Altrimenti $m$ avrebbe un controesempio più piccolo.
 ( ) La frase fallisce anche per $m-1$. | Contraddice la scelta di $m$.

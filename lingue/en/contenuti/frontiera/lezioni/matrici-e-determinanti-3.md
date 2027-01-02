@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two roads to the same number
+::: problema Cost of two algorithms for the determinant
 A program calculates the determinant of a $20\times 20$ matrix by expanding it along the first row, as one learns in the first exercises. Another uses elimination. The first, on a computer that performs one billion multiplications per second, would take about seventy-seven years. The second finishes in a few millionths of a second. How is that possible, if the result is the same?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 To find an inverse we place the identity beside the matrix and carry out the moves on the whole table. When the identity appears on the left, the inverse is on the right.
 
-::: previsione What is left on the right
+::: previsione Gauss-Jordan method
 The starting table is $(A\mid I)$ with $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$. Which number will appear at the bottom right, in the end?
 ( ) $\tfrac13$, the inverse of $3$.
 (x) $2$
@@ -91,7 +91,7 @@ If $\det A\neq 0$, the solution of $A\vect{x}=\vect{b}$ has components $x_j=\dfr
 
 Cramer's rule is elegant and slow: it asks for $n+1$ determinants where elimination solves everything with the work of one. It is worth using with $2\times 2$ systems, with literal coefficients, or when only one unknown is of interest.
 
-::: approfondimento The inverse is hardly ever really needed
+::: approfondimento Explicit inverse and solution of systems
 To solve $A\vect{x}=\vect{b}$ it seems natural to calculate $A^{-1}$ and then multiply. With numbers it is best avoided: finding the inverse costs about three times as much as elimination, and rounding errors accumulate more. For this reason numerical programs have a dedicated function, which solves the system without going through the inverse. The inverse remains useful in reasoning, and when its elements are precisely what we want, for example to know how much each unknown changes as each constant term varies.
 :::
 
@@ -107,7 +107,7 @@ where $\vect{a}_k$ is in place $j$. If $k\neq j$ the column $\vect{a}_k$ appears
 
 ## Worked examples {#esempi}
 
-::: esempio The same determinant in two ways
+::: esempio Determinant by expansion and by elimination
 Calculate $\det A$ with $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 
 **With the expansion.** Along the first row, where there is a zero: $2(3\cdot 5-(-1)\cdot 2)-0+1(1\cdot 2-3\cdot 4)=2\cdot 17-10=24$.
@@ -117,7 +117,7 @@ Calculate $\det A$ with $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 **The product of the pivots.** $-(1\cdot(-6)\cdot 4)=24$. The two calculations confirm each other.
 :::
 
-::: esempio A three by three inverse
+::: esempio Inverse of a matrix of order three
 Invert $A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&2\end{pmatrix}$ with the Gauss-Jordan method.
 
 **The descent.** We start from $(A\mid I)$. With $R_3\leftarrow R_3-R_1$ and then $R_3\leftarrow R_3+R_2$:
@@ -131,7 +131,7 @@ $$A^{-1}=\frac13\begin{pmatrix}2&-2&1\\1&2&-1\\-1&1&1\end{pmatrix}.$$
 **The check.** First row of $A$ times the three columns: $\tfrac13(2+1,\;-2+2,\;1-1)=(1,0,0)$. The other two rows agree in the same way. The determinant is the product of the pivots, $1\cdot 1\cdot 3=3$, and explains the denominator.
 :::
 
-::: esempio A single unknown, with letters
+::: esempio Cramer's rule with parameters
 An electrical divider gives the system $(R_1+R_2)i_1-R_2i_2=E$, $-R_2i_1+(R_2+R_3)i_2=0$. Only the current $i_2$ is of interest.
 
 **The determinant.** $(R_1+R_2)(R_2+R_3)-R_2^2=R_1R_2+R_1R_3+R_2R_3$. It is a sum of products of resistances, so it is always positive: the circuit has a unique solution whatever the values.
@@ -191,21 +191,21 @@ for n in (3, 6, 8):
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the chessboard of signs
+::: errore Signs of the cofactors
 In the expansion along the first row the second term has a minus sign. Adding the three products with a plus sign, for the identity matrix with its first two rows swapped we find $1$ instead of $-1$.
 :::
 
-::: errore Using the rule of Sarrus beyond order three
+::: errore Rule of Sarrus beyond order three
 The scheme with the diagonals, which is repeated by copying the first two columns, holds only for $3\times 3$ matrices. For a $4\times 4$ matrix there are $24$ terms, and the diagonals give $8$.
 :::
 
-::: errore Multiplying a row without keeping account
+::: errore Row multiplied without compensation
 To avoid fractions one often writes $R_2\leftarrow 3R_2-R_1$. The move is allowed when solving a system, while the determinant is multiplied by $3$, and at the end we must divide. The neutral move is $R_2\leftarrow R_2-kR_1$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Choosing the right row [base]
+::: esercizio Choice of the row for the expansion [base]
 Calculate $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 >>> soluzione
 **The choice.** The second row has two zeros: a single term remains.
@@ -215,7 +215,7 @@ Calculate $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 **The calculation.** $3\,(4\cdot 6-(-2)\cdot 1)=3\cdot 26=78$.
 :::
 
-::: esercizio Cramer with two unknowns [base]
+::: esercizio Cramer's rule in two unknowns [base]
 Solve with Cramer's rule $3x+2y=7$, $x-4y=-7$.
 >>> soluzione
 **The denominator.** $\det A=3\cdot(-4)-2\cdot 1=-14$.
@@ -225,7 +225,7 @@ Solve with Cramer's rule $3x+2y=7$, $x-4y=-7$.
 **The solution.** $x=1$, $y=2$. Check: $3+4=7$ and $1-8=-7$.
 :::
 
-::: esercizio A four by four determinant [medio]
+::: esercizio Determinant of order four [medio]
 Calculate $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ by elimination.
 >>> soluzione
 **First column.** $R_2\leftarrow R_2-2R_1$ gives $(0,0,1,-1)$, $R_4\leftarrow R_4-R_1$ gives $(0,0,1,3)$.
@@ -237,7 +237,7 @@ Calculate $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ b
 **The result.** Pivots $1$, $1$, $1$, $4$ and one swap: $\det=-4$.
 :::
 
-::: esercizio An inverse with a parameter [medio]
+::: esercizio Inverse of a matrix with a parameter [medio]
 For which $t$ is the matrix $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ invertible? Write the inverse and explain what happens as $t$ approaches $1$.
 >>> soluzione
 **The condition.** $\det A=1-t^2$, different from zero for $t\neq\pm 1$.
@@ -247,7 +247,7 @@ For which $t$ is the matrix $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ invertible?
 **Near $1$.** For $t=0.99$ the factor in front is about $50$: a small error in the constant terms is magnified. The system can still be solved, and it is called **ill-conditioned**.
 :::
 
-::: esercizio A growing matrix [avanzato]
+::: esercizio Determinant of a tridiagonal matrix [avanzato]
 Let $D_n$ be the determinant of the $n\times n$ matrix with $2$ on the diagonal, $-1$ just above and just below, $0$ elsewhere. Find a relation among $D_n$, $D_{n-1}$, $D_{n-2}$ and calculate $D_n$.
 >>> soluzione
 **The first values.** $D_1=2$ and $D_2=4-1=3$.
@@ -261,21 +261,21 @@ Let $D_n$ be the determinant of the $n\times n$ matrix with $2$ on the diagonal,
 
 ## Did you get it? {#domande}
 
-::: domanda The right method
+::: domanda Choice of the method for large matrices
 We need the determinant of a $50\times 50$ matrix of decimal numbers. How is it best calculated?
 ( ) With the expansion along the row with the most zeros. | Even with a few zeros the number of terms stays enormous: $50!$ has $65$ digits.
 (x) With elimination, multiplying the pivots. | About $\tfrac13\cdot 50^3\approx 42\,000$ multiplications are enough.
 ( ) With Cramer's rule. | Cramer is for systems and itself requires calculating determinants.
 :::
 
-::: domanda Counting the swaps
+::: domanda Sign of the determinant and row exchanges
 Elimination needed three swaps, and the pivots are $2$, $-1$, $3$. What is the determinant?
 ( ) $-6$ | It is the product of the pivots. Three swaps change the sign three times, so once overall.
 (x) $6$ | $(-1)^3\cdot 2\cdot(-1)\cdot 3=6$.
 ( ) $4$ | The pivots are multiplied; $4$ is their sum.
 :::
 
-::: domanda The side-by-side table
+::: domanda Reduction of a singular matrix
 While reducing $(A\mid I)$ a row of zeros appears on the left. What does it mean?
 ( ) That there was a calculation mistake. | It can happen without any mistake: it is how the procedure signals a rank smaller than $n$.
 ( ) That the inverse has a row of zeros. | A matrix with a zero row has zero determinant, and the inverse of a matrix is always invertible.

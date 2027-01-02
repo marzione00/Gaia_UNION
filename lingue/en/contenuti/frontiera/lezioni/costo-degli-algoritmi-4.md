@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## The problem {#problema}
 
-::: problema Six minutes of waiting
+::: problema Slow loading of a video game
 A famous game, played by millions of people, took six minutes to load. For years people blamed complicated calculations or the network. In $2021$ an enthusiast, without having the source code, looked at **where** the program spent its time. He discovered two innocent loops that read a list of sixty-three thousand objects making almost two billion comparisons. He fixed them, and the wait went down to less than two minutes. How does one find a mistake like that?
 :::
 
@@ -28,7 +28,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Reading an exponent
+::: previsione Exponent estimated from the times
 A program takes $0.5$ seconds for $n=10\,000$, $1.4$ for $20\,000$, $4.0$ for $40\,000$. Which growth best describes the measurements?
 ( ) $n$
 (x) $n^{1.5}$
@@ -83,13 +83,13 @@ This is **Amdahl's law**, stated by Gene Amdahl in $1967$.
 
 With $q=0.1$ not even an infinite speed gains more than $11\%$. With $q=0.7$ we can get to $3.3$ times. First we measure $q$, then decide whether it is worth it. An instrument that measures the time of every function is called a **profiler**, and almost every language has one.
 
-::: approfondimento Two loops and a reward
+::: approfondimento Fix of the GTA Online loading time
 The enthusiast of the initial problem calls himself T0ST. He noticed that during the wait a single core of the processor was busy and that the network was silent. With a profiler he interrupted the program hundreds of times, and almost always found it at the same point. The first loop read ten megabytes of text one number at a time, and every reading began by measuring the length of **all the remaining text**. The second put every object in a list after checking, one by one, that it was missing, while the objects were all different. Two squares, probably written when the objects were a few dozen. He published analysis and remedy; the producer confirmed, corrected the game and paid him ten thousand dollars. The code had stayed that way for seven years.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio The arithmetic of the list
+::: esempio Cost of the repeated comparisons
 In the game the objects were $63\,000$, and every new arrival was compared with all the previous ones. How many comparisons? How much is gained with a hash table? And if the check were useless?
 
 **By pairs.** $\tfrac{63\,000\cdot62\,999}2\approx1.98\cdot10^9$.
@@ -99,7 +99,7 @@ In the game the objects were $63\,000$, and every new arrival was compared with 
 **Without the check.** The objects are different by construction: the fastest fix is removing the work. Before speeding something up we ask whether it is needed.
 :::
 
-::: esempio Which piece to treat
+::: esempio Choice of the part to optimise
 A program lasts $100$ seconds: $70$ reading the file, $25$ calculating, $5$ drawing. You have a week. Is it better to make the calculation ten times faster or the reading twice?
 
 **The calculation.** $70+2.5+5=77.5$ seconds: $1.29$ times.
@@ -173,21 +173,21 @@ The last column is the prediction for the sixty-three thousand objects of the ga
 
 ## Common mistakes {#errori}
 
-::: errore Measuring only once
+::: errore Single measurement
 The first run loads files, fills the cache, wakes the processor. We repeat, discard the first, look at how much the others oscillate. A difference smaller than the oscillation is noise.
 :::
 
-::: errore Making fast what is already fast
+::: errore Optimisation of an irrelevant part
 An elegant line becomes unreadable to gain a thousandth of the total. First we write clearly and correctly; we measure; we complicate only where the numbers ask for it.
 :::
 
-::: errore Testing with data that are too kind
+::: errore Unrepresentative test data
 Random, short data without repetitions hide the cases in which things go badly: sorted files, all equal values, very long texts. We also measure the worst plausible case.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three series of times [base]
+::: esercizio Exponents of three series of measurements [base]
 For $n=1,2,4,8$ thousand we measure: $A$: $10,41,159,642$ ms; $B$: $6,12,25,49$; $C$: $3,24,190,1540$. Find the exponents and predict the times for $16$ thousand.
 >>> soluzione
 **A.** Ratios $4.1$, $3.9$, $4.0$: $p=2$, about $2570$ ms.
@@ -197,7 +197,7 @@ For $n=1,2,4,8$ thousand we measure: $A$: $10,41,159,642$ ms; $B$: $6,12,25,49$;
 **C.** Ratios $8$, $7.9$, $8.1$: $p=3$, about $12$ seconds.
 :::
 
-::: esercizio What speeding up is worth [base]
+::: esercizio Application of Amdahl's law [base]
 A function takes $40\%$ of the time. You make it $4$ times faster: by how much does the program speed up? What gain is impossible to exceed?
 >>> soluzione
 **The gain.** $\tfrac1{0.6+0.1}\approx1.43$.
@@ -205,7 +205,7 @@ A function takes $40\%$ of the time. You make it $4$ times faster: by how much d
 **The ceiling.** $\tfrac1{0.6}\approx1.67$, even with an instantaneous function.
 :::
 
-::: esercizio The square in disguise [medio]
+::: esercizio Repeated string concatenation [medio]
 A program builds a text by adding one letter at a time with `text = text + c`, and every sum copies everything. How many letters are copied for a text of $n$? And collecting the letters in a list and joining them at the end? For $n=10^6$?
 >>> soluzione
 **One at a time.** $1+2+\dots+n=\tfrac{n(n+1)}2$: $5\cdot10^{11}$ copies.
@@ -215,7 +215,7 @@ A program builds a text by adding one letter at a time with `text = text + c`, a
 **Remark.** Certain languages notice the case and remedy it by themselves, sometimes. Relying on it is a risk: we write the healthy version.
 :::
 
-::: esercizio A logarithm in hiding [medio]
+::: esercizio Apparent exponent of $n\log n$ [medio]
 For $T(n)=c\,n\log_2n$ calculate $\log_2\tfrac{T(2n)}{T(n)}$ with $n=2^{10}$ and $n=2^{20}$. Can you tell $n\log n$ from $n^{1.07}$ by looking at measurements between $2^{10}$ and $2^{20}$?
 >>> soluzione
 **The calculation.** $\tfrac{T(2n)}{T(n)}=2\,\tfrac{\log_2n+1}{\log_2n}$. With $\log_2n=10$: $1+\log_21.1\approx1.138$. With $20$: $1+\log_21.05\approx1.070$.
@@ -225,7 +225,7 @@ For $T(n)=c\,n\log_2n$ calculate $\log_2\tfrac{T(2n)}{T(n)}$ with $n=2^{10}$ and
 **The answer.** With measurements precise to one per cent yes, by looking at whether the exponent **decreases**. With noisy times almost never: the analysis of the code decides.
 :::
 
-::: esercizio How many trials before trusting [avanzato]
+::: esercizio Minimum of repeated measurements [avanzato]
 Every measurement is the true time $\tau$ plus a random, positive delay, which with probability $\tfrac15$ is less than $0.01\,\tau$. How many repetitions are needed for the **minimum** to be within $1\%$ of $\tau$ with probability at least $0.99$? Why would the average be a bad choice, if the delays are at times enormous?
 >>> soluzione
 **The probability.** The minimum misses the target only if all the $r$ measurements miss it: $(\tfrac45)^r$.
@@ -237,21 +237,21 @@ Every measurement is the true time $\tau$ plus a random, positive delay, which w
 
 ## Did you get it? {#domande}
 
-::: domanda Where to begin
+::: domanda First step of an optimisation
 A program is too slow. What is the first step?
 ( ) Buying a faster machine. | With a quadratic cost the relief is short-lived.
 ( ) Rewriting the most complicated part in another language. | It might take a hundredth of the time.
 (x) Measuring how much time each part takes, and how it grows. | The right point is treated, and we know how much can be gained.
 :::
 
-::: domanda It quadruples
+::: domanda Growth inferred from doubling
 Doubling the data the time goes from $3$ to $12$ seconds, then to $47$. The code has a single loop, with one line inside. What do you suspect?
 ( ) That a single loop always costs $n^2$. | It costs as much as the sum of the costs of its rounds.
 (x) That the line hides a loop proportional to $n$. | A search in a list, a copy, a `pop(0)`.
 ( ) That the machine is faulty. | A stable ratio of four is too regular for a fault.
 :::
 
-::: domanda The limit of the gain
+::: domanda Maximum achievable gain
 A part that takes $20\%$ of the time becomes instantaneous. The program speeds up by at most
 ( ) as much as one likes. | The other $80\%$ always remains.
 ( ) $5$ times. | It would be the opposite case, with $80\%$ removed.

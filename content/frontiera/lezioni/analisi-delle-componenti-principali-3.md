@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tredici analisi per ogni bottiglia
+::: problema Analisi chimiche di tre vini
 Di centosettantotto vini piemontesi, fatti con uve di tre vitigni, un laboratorio ha misurato alcol, acidi, fenoli, colore, prolina: tredici numeri per bottiglia. Vuoi disegnarli su un foglio. Quante dimensioni nuove servono, e che cosa succede se le misure hanno unità diversissime?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Senza cambiare scala
+::: previsione Dominio di una variabile non standardizzata
 Calcoli le componenti sui numeri così come sono. Quanta varianza tiene la prima, e che cosa rappresenta?
 ( ) Circa il $36\%$: la ricchezza di fenoli.
 ( ) Circa l'$8\%$, un tredicesimo.
@@ -90,7 +90,7 @@ Sulla scala comune la correlazione fra la misura $j$ e la componente $k$ è $\sq
 
 Nel primo asse pesano flavonoidi ($0{,}42$), fenoli totali ($0{,}40$) e assorbimento ($0{,}38$): si può leggere come ricchezza di fenoli. Nel secondo colore ($0{,}53$), alcol ($0{,}48$) e prolina ($0{,}37$): un vino robusto. Il Barolo è alto in entrambi, il Barbera basso nel primo e alto nel secondo, il Grignolino basso nel secondo.
 
-::: approfondimento Otto o due intelligenze
+::: approfondimento Spearman e i fattori dell'intelligenza
 Nel $1904$ Charles Spearman notò che i ragazzi bravi in una prova scolastica tendono a esserlo nelle altre, e propose un fattore comune. Da allora la domanda «quanti fattori?» ha diviso la psicologia: due, sette, otto. Il punto delicato è che i conti non lo decidono da soli. La stessa tabella di correlazioni si può raccontare con assi girati in modi diversi, tutti ugualmente precisi. Nel $1965$ John Horn propose di confrontare gli autovalori con quelli di dati senza legami: da quarant'anni gli studi di confronto la indicano fra le regole più affidabili, e i programmi spesso offrono come scelta predefinita la regola dell'uno, che ne tiene troppi.
 :::
 
@@ -104,7 +104,7 @@ Nel $1904$ Charles Spearman notò che i ragazzi bravi in una prova scolastica te
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto racconta il primo asse
+::: esempio Correlazioni dalla prima componente
 Il primo autovalore è $4{,}71$, i pesi dei flavonoidi e delle ceneri sono $0{,}423$ e $-0{,}002$. Quanta varianza di ciascuna misura racconta il primo asse?
 
 **I flavonoidi.** Correlazione $\sqrt{4{,}71}\cdot0{,}423\approx 0{,}92$, al quadrato $84\%$.
@@ -114,7 +114,7 @@ Il primo autovalore è $4{,}71$, i pesi dei flavonoidi e delle ceneri sono $0{,}
 **La lettura.** Una componente riassume bene alcune misure e ne ignora altre. Guardare soltanto la quota totale lo nasconde.
 :::
 
-::: esempio I gruppi sulle componenti
+::: esempio Raggruppamento sulle componenti
 Con le tre medie i vini si dividono in tre gruppi. L'accordo con i vitigni è $0{,}37$ sui numeri grezzi, $0{,}90$ sulla scala comune con tutte le misure, $0{,}90$ con due sole componenti. Che cosa se ne ricava?
 
 **La scala** conta moltissimo: senza, il metodo raggruppa per prolina.
@@ -124,7 +124,7 @@ Con le tre medie i vini si dividono in tre gruppi. L'accordo con i vitigni è $0
 **La lettura.** La parte scartata, il $45\%$ della varianza, parlava d'altro.
 :::
 
-::: esempio Tre regole, tre numeri
+::: esempio Confronto fra tre regole di arresto
 Un questionario con dieci domande e $100$ persone ha autovalori $3{,}1$; $1{,}6$; $1{,}15$; $1{,}02$; $0{,}8$ e poi minori. Quanti fattori?
 
 **La regola dell'uno** dice quattro.
@@ -187,21 +187,21 @@ Sei misure, due cause nascoste. Il confronto con le colonne mescolate le trova e
 
 ## Gli errori tipici {#errori}
 
-::: errore Cambiare scala per abitudine
+::: errore Standardizzazione non giustificata
 In un'immagine un quadretto quasi sempre bianco ha varianza minuscola. Portandolo a varianza uno, il suo rumore conta quanto il centro della figura.
 :::
 
-::: errore Tenere l'ottanta per cento come una legge
+::: errore Soglia fissa di varianza
 Con misure molto rumorose l'$80\%$ contiene soprattutto rumore. Con misure quasi gemelle una componente arriva al $95\%$ e la seconda può contenere la notizia.
 :::
 
-::: errore Interpretare la componente undici
+::: errore Componenti con autovalori vicini
 Le ultime componenti hanno autovalori vicini, quindi assi instabili: con altri vini i loro pesi cambierebbero del tutto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Fermarsi in tre modi [base]
+::: esercizio Tre regole per otto variabili [base]
 Sulla scala comune otto misure danno autovalori $3{,}2$; $1{,}8$; $1{,}1$; $0{,}7$; $0{,}5$; $0{,}3$; $0{,}25$; $0{,}15$. Quante componenti tengono la regola dell'uno e quella dell'$80\%$?
 >>> soluzione
 **L'uno.** Tre.
@@ -209,7 +209,7 @@ Sulla scala comune otto misure danno autovalori $3{,}2$; $1{,}8$; $1{,}1$; $0{,}
 **L'ottanta.** La somma è $8$. Le quote raccolte: $40\%$, $62{,}5\%$, $76{,}3\%$, $85\%$. Quattro.
 :::
 
-::: esercizio Due misure alla pari [base]
+::: esercizio Componenti di due variabili standardizzate [base]
 Due misure con correlazione $r$ sono portate sulla scala comune. Trova gli autovalori e gli assi. Quanta varianza tiene il primo per $r=0{,}5$ e $r=0{,}9$?
 >>> soluzione
 **Gli autovalori.** Di $\begin{pmatrix}1&r\\r&1\end{pmatrix}$ sono $1+r$ e $1-r$, con assi $\tfrac{(1,1)}{\sqrt2}$ e $\tfrac{(1,-1)}{\sqrt2}$.
@@ -217,7 +217,7 @@ Due misure con correlazione $r$ sono portate sulla scala comune. Trova gli autov
 **Le quote.** $\tfrac{1+r}2$: $75\%$ e $95\%$. L'asse è sempre a $45°$, qualunque siano le misure.
 :::
 
-::: esercizio Il limite della sorte [medio]
+::: esercizio Limite di Marčenko e Pastur [medio]
 Calcola il limite alto di Marčenko e Pastur per $p=20$ con $n=50$, $n=200$, $n=2000$. Quante righe servono perché sia sotto $1{,}2$? Che cosa dice sulla regola dell'uno?
 >>> soluzione
 **I valori.** $(1+0{,}632)^2\approx 2{,}66$; $(1+0{,}316)^2\approx 1{,}73$; $(1{,}1)^2=1{,}21$.
@@ -227,7 +227,7 @@ Calcola il limite alto di Marčenko e Pastur per $p=20$ con $n=50$, $n=200$, $n=
 **La regola dell'uno** è ragionevole soltanto con moltissime righe per ogni misura.
 :::
 
-::: esercizio Componenti e regressione [medio]
+::: esercizio Regressione sulle componenti principali [medio]
 Al posto di $p$ colonne correlate si usano le prime $q$ componenti come colonne di una regressione. Che cosa si guadagna nella stima dei coefficienti? Che cosa si rischia? Come si sceglie $q$?
 >>> soluzione
 **Il guadagno.** Le colonne sono scorrelate, quindi ogni coefficiente si stima per conto suo. Si evitano le direzioni con varianza quasi nulla, dove l'errore standard esplode.
@@ -237,7 +237,7 @@ Al posto di $p$ colonne correlate si usano le prime $q$ componenti come colonne 
 **La scelta.** Con la validazione incrociata sull'errore di previsione, ricalcolando media, scala e assi in ogni piega.
 :::
 
-::: esercizio Il voto che manca [avanzato]
+::: esercizio Comunalità di una variabile [avanzato]
 Sulla scala comune la somma $\sum_{k\le q}\lambda_ku_{jk}^2$ è la quota di varianza della misura $j$ raccontata dalle prime $q$ componenti. Mostra che la media di queste quote sulle misure è la quota totale di varianza tenuta. Per i vini, con due componenti, la quota totale è $55\%$: può esserci una misura raccontata al $90\%$ e una al $5\%$? Verificalo per i flavonoidi (pesi $0{,}423$ e $-0{,}003$) e il magnesio ($0{,}142$ e $0{,}300$).
 >>> soluzione
 **La media.** $\tfrac1p\sum_j\sum_{k\le q}\lambda_ku_{jk}^2=\tfrac1p\sum_{k\le q}\lambda_k$, perché ogni asse ha lunghezza uno. È la quota totale, dato che $p=\sum_k\lambda_k$.
@@ -249,21 +249,21 @@ Sulla scala comune la somma $\sum_{k\le q}\lambda_ku_{jk}^2$ è la quota di vari
 
 ## Hai capito? {#domande}
 
-::: domanda Con o senza scala comune
+::: domanda Sensori con la stessa unità
 Quattro sensori uguali misurano la stessa temperatura in quattro stanze, in gradi. Vuoi le componenti. Porti tutto sulla stessa scala?
 (x) Probabilmente no: che una stanza vari più delle altre è un'informazione. | Se interessa soltanto chi varia insieme a chi, si può fare anche l'altra scelta, dicendolo.
 ( ) È indifferente: gli assi sono gli stessi. | Cambiano, a meno che le varianze siano già uguali.
 ( ) Sì, sempre. | Con le stesse unità la scelta è aperta, e le differenze di varianza possono essere la notizia.
 :::
 
-::: domanda Autovalori tutti vicini a uno
+::: domanda Autovalori compatibili con il rumore
 Su dodici misure in scala comune gli autovalori vanno da $1{,}25$ a $0{,}8$, con mille righe. Che cosa ne ricavi?
 ( ) Che le prime sei componenti bastano. | Terrebbero poco più della metà della varianza, senza alcuna struttura.
 ( ) Che c'è un errore di calcolo. | È ciò che ci si aspetta da misure senza legami: il limite della sorte è $1{,}23$.
 (x) Che le misure sono quasi scorrelate, e c'è poco da riassumere. | Una nuvola quasi rotonda ha ombre tutte uguali.
 :::
 
-::: domanda Tre nuvole nel disegno
+::: domanda Gruppi visibili e classi note
 Nel disegno delle prime due componenti dei vini compaiono tre nuvole, e nessuno ha dato i vitigni al metodo. Che cosa si può affermare?
 ( ) Che le altre undici componenti sono rumore. | Possono raccontare l'annata, la zona, la cantina.
 (x) Che le direzioni in cui i vini variano di più sono anche quelle in cui i vitigni differiscono. | È una proprietà di questi dati, e poteva andare diversamente.

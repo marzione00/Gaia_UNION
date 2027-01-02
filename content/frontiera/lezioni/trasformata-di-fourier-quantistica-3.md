@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un miliardo per un miliardo
+::: problema Riduzione della matrice a poche porte
 La matrice della trasformata su $30$ qubit ha un miliardo di righe e un miliardo di colonne, e nessuno zero. Scritta come elenco di numeri occuperebbe più memoria di tutti i calcolatori di una nazione. Quante porte servono per eseguirla?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il circuito agisce su un numero $x$ di quattro bit. A destra di ogni filo c'è la sua cifra, che a un certo punto diventa una lancetta. Il secondo cursore elimina le rotazioni fra qubit lontani.
 
-::: previsione Chi diventa lancetta per primo
+::: previsione Ordine di trattamento dei qubit
 Il circuito comincia dal qubit $3$, il più alto. Potrebbe cominciare dal qubit $0$?
 ( ) Sì, l'ordine dei qubit è indifferente.
 ( ) No, perché il qubit $0$ non ha una $H$.
@@ -84,7 +84,7 @@ Tenendo le rotazioni a distanza minore di $c$, lo stato finale dista da quello e
 
 **Se si legge subito dopo.** Quando la trasformata è l'ultima cosa prima della misura, le porte controllate spariscono del tutto. Un controllo si può misurare prima, invece che dopo, senza cambiare le probabilità. Basta allora leggere un qubit, e usare il bit ottenuto per decidere **a voce** quali rotazioni applicare ai successivi. Restano porte su un qubit solo e decisioni prese da un calcolatore ordinario: è la forma che usano le macchine vere, e la useremo per [leggere una fase](unit:stima-di-fase-2).
 
-::: approfondimento La parentela con la trasformata veloce
+::: approfondimento Relazione con l'algoritmo di Cooley e Tukey
 L'algoritmo veloce di Cooley e Tukey divide un elenco in pari e dispari, trasforma le due metà e le ricombina con $\tfrac N2$ moltiplicazioni. Lo fa $n$ volte, per un totale di circa $\tfrac12Nn$ moltiplicazioni. Il circuito quantistico è la stessa ricetta: ogni livello corrisponde a una $H$ con le sue rotazioni. La differenza sta nel fatto che una porta su un qubit agisce in un colpo su tutte le $\tfrac N2$ coppie di ampiezze, e così ogni livello costa al più $n$ porte.
 :::
 
@@ -100,7 +100,7 @@ $$\sum_{d=c}^{n-1}(n-d)\frac\pi{2^d}\le n\pi\sum_{d=c}^\infty\frac1{2^d}=\frac{2
 
 ## Esempi svolti {#esempi}
 
-::: esempio Undici, porta per porta
+::: esempio Esecuzione del circuito per $x=11$
 $x=11=1011_2$ su quattro qubit. Segui la lancetta del qubit $3$.
 
 **La H.** $x_3=1$: la lancetta va a $\tfrac12$.
@@ -110,7 +110,7 @@ $x=11=1011_2$ su quattro qubit. Segui la lancetta del qubit $3$.
 **Il risultato.** $\tfrac12+\tfrac18+\tfrac1{16}=\tfrac{11}{16}$, che è la lancetta del qubit $0$ nella forma a prodotto. Uno scambio la porta lì.
 :::
 
-::: esempio Quante porte si tagliano
+::: esempio Trasformata approssimata su $4096$ qubit
 Per un registro di $4096$ qubit, quante rotazioni controllate ha la trasformata esatta? E tenendo le distanze minori di $25$?
 
 **L'esatta.** $\tfrac{4096\cdot4095}2=8\,386\,560$.
@@ -120,7 +120,7 @@ Per un registro di $4096$ qubit, quante rotazioni controllate ha la trasformata 
 **L'errore.** Al più $\tfrac{2\pi\cdot4096}{2^{25}}\approx7{,}7\cdot10^{-4}$. Con l'uno per cento delle porte si ottiene lo stesso stato, a meno di un millesimo.
 :::
 
-::: esempio Una lettura senza porte a due qubit
+::: esempio Trasformata semiclassica
 Tre qubit, trasformata inversa e poi misura. Come si evitano i controlli?
 
 **Il primo.** Si comincia dal qubit la cui lancetta è $0{,}x_0$: una $H$, una lettura, e si conosce $x_0$.
@@ -174,21 +174,21 @@ La colonna dell'errore dà la distanza nel caso peggiore, sempre sotto il limite
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare gli scambi
+::: errore Scambi finali omessi
 Senza scambi le lancette sono giuste e i fili rovesciati: la lettura esce con i bit in ordine inverso. Va bene ometterli, purché si rovesci il numero letto.
 :::
 
-::: errore Scrivere l'angolo in giri e usarlo in radianti
+::: errore Giri e radianti
 A distanza $d$ la lancetta avanza di $\tfrac1{2^{d+1}}$ di **giro**, cioè di $\tfrac\pi{2^d}$ radianti. Chi mette $\tfrac{2\pi}{2^d}$ usa il doppio dell'angolo giusto: con due qubit la $S$ diventa una $Z$.
 :::
 
-::: errore Tenere le rotazioni minuscole per scrupolo
+::: errore Rotazioni trascurabili conservate
 Ogni porta porta anche il suo errore. Una rotazione di un milionesimo eseguita con un errore di un millesimo peggiora il risultato: tagliarla è più preciso che tenerla.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il circuito su due qubit [base]
+::: esercizio Circuito su due qubit [base]
 Scrivi il circuito per $n=2$ e applicalo a $\ket{01}$. Confronta con la colonna $x=1$ della matrice.
 >>> soluzione
 **Le porte.** $H$ sul qubit $1$, $S$ controllata da $0$ su $1$, $H$ sul qubit $0$, uno scambio.
@@ -198,7 +198,7 @@ Scrivi il circuito per $n=2$ e applicalo a $\ket{01}$. Confronta con la colonna 
 **Il confronto.** Svolgendo: $\tfrac12(1,i,-1,-i)$, che è la seconda colonna.
 :::
 
-::: esercizio Contare [base]
+::: esercizio Conteggio delle porte [base]
 Quante $H$, quante rotazioni controllate e quanti scambi servono per $n=10$? E per $n=100$?
 >>> soluzione
 **Dieci.** $10$, $\tfrac{10\cdot9}2=45$, $5$.
@@ -206,7 +206,7 @@ Quante $H$, quante rotazioni controllate e quanti scambi servono per $n=10$? E p
 **Cento.** $100$, $\tfrac{100\cdot99}2=4950$, $50$. La matrice avrebbe $2^{200}$ numeri.
 :::
 
-::: esercizio Dove tagliare [medio]
+::: esercizio Scelta della distanza di taglio [medio]
 Per $n=20$ vuoi un errore sotto $0{,}01$. Quale taglio garantisce il risultato secondo la legge? Quante rotazioni restano?
 >>> soluzione
 **Il taglio.** $\tfrac{2\pi\cdot20}{2^c}<0{,}01$ chiede $2^c>12\,566$: $c=14$, perché $2^{13}=8192$ e $2^{14}=16\,384$.
@@ -214,7 +214,7 @@ Per $n=20$ vuoi un errore sotto $0{,}01$. Quale taglio garantisce il risultato s
 **Le rotazioni.** Distanze da $1$ a $13$: $\sum(20-d)=13\cdot20-91=169$ su $190$. Con pochi qubit il risparmio è piccolo; cresce con $n$, perché il taglio aumenta soltanto come il logaritmo.
 :::
 
-::: esercizio Che cosa si esegue insieme [medio]
+::: esercizio Profondità del circuito [medio]
 Nel circuito su quattro qubit la $H$ del qubit $2$ può partire prima che siano finite le rotazioni del qubit $3$. Quando, esattamente? Trova la profondità del circuito su $n$ qubit, senza scambi.
 >>> soluzione
 **Quando.** Appena il qubit $2$ ha finito di fare da controllo per il qubit $3$, cioè dopo la seconda porta.
@@ -224,7 +224,7 @@ Nel circuito su quattro qubit la $H$ del qubit $2$ può partire prima che siano 
 **La profondità.** L'ultimo a finire è il qubit $0$: $2n-1$. Le porte crescono come $n^2$, il tempo soltanto come $n$.
 :::
 
-::: esercizio Misurare prima [avanzato]
+::: esercizio Misura anticipata dei controlli [avanzato]
 Dimostra che misurare il controllo di una $P(\varphi)$ controllata prima della porta, e applicare $P(\varphi)$ soltanto se è uscito $1$, dà le stesse probabilità che eseguire la porta e misurare il controllo dopo.
 >>> soluzione
 **Lo stato.** $\ket0\ket{\alpha}+\ket1\ket{\beta}$, con il controllo a sinistra e due stati qualunque a destra, di lunghezze i cui quadrati hanno somma $1$.
@@ -236,21 +236,21 @@ Dimostra che misurare il controllo di una $P(\varphi)$ controllata prima della p
 
 ## Hai capito? {#domande}
 
-::: domanda L'ordine del circuito
+::: domanda Ordine delle rotazioni e delle porte di Hadamard
 Perché le rotazioni sul qubit più alto vengono prima delle $H$ sugli altri?
 ( ) Perché il qubit più alto è il più fragile. | L'ordine dipende dal contenuto dei qubit, qualunque sia la loro qualità.
 (x) Perché hanno bisogno delle cifre degli altri qubit, che una $H$ cancellerebbe. | Ogni cifra si usa prima di trasformarla in lancetta.
 ( ) Per ridurre la profondità. | L'ordine inverso darebbe un'altra trasformazione.
 :::
 
-::: domanda Il prezzo del taglio
+::: domanda Errore introdotto dal taglio
 Togliendo le rotazioni a distanza $20$ o più, che cosa si perde?
 ( ) I bit più bassi della lettura. | Le letture sono quasi identiche, in tutte le cifre.
 (x) Una precisione minore dell'errore di qualunque porta reale. | Gli angoli tolti sono di pochi milionesimi di radiante.
 ( ) La possibilità di trasformare le sovrapposizioni. | Il circuito resta lineare, e lievemente diverso.
 :::
 
-::: domanda Trasformata e misura
+::: domanda Semplificazioni prima della misura
 La trasformata è l'ultima operazione prima di leggere. Che cosa permette di togliere le porte a due qubit?
 ( ) Il fatto che i qubit sono indipendenti. | In generale lo stato da trasformare è intrecciato.
 ( ) Il fatto che dopo la lettura le fasi sono inutili. | Le fasi decidono le probabilità delle letture successive.

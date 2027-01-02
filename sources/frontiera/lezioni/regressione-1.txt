@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto manca alla prossima eruzione ¦ How long until the next eruption
+::: problema Previsione di un'eruzione ¦ Prediction of an eruption
 Il geyser Old Faithful ha appena finito di eruttare. L'eruzione è durata due minuti, e un visitatore chiede quando sarà la prossima. Quaranta coppie di dati mostrano che dopo un'eruzione lunga si aspetta di più. I [minimi quadrati](unit:ortogonalita-e-minimi-quadrati-4) danno la retta migliore: attesa $=33{,}2+11{,}0\times$ durata. Con altre quaranta eruzioni la retta sarebbe stata un po' diversa. Quanto?
 @ The geyser Old Faithful has just finished erupting. The eruption lasted two minutes, and a visitor asks when the next will be. Forty pairs of data show that after a long eruption the wait is longer. [Least squares](unit:ortogonalita-e-minimi-quadrati-4) give the best line: wait $=33.2+11.0\times$ length. With another forty eruptions the line would have been slightly different. By how much?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A still plank holds whoever walks on it. A very secure line may still leave the single data far from it.
 
 # esperimento
-::: previsione Due fasce ¦ Two bands
+::: previsione Fascia per la media e fascia di previsione ¦ Band for the mean and prediction band
 Attorno alla retta del geyser si disegnano due fasce al $95\%$: una per l'attesa media dopo eruzioni di tre minuti, una per l'attesa di una singola volta. Quanto sono larghe?
 @ Around the geyser line two bands at $95\%$ are drawn: one for the mean wait after eruptions of three minutes, one for the wait of a single time. How wide are they?
 ( ) Sono la stessa fascia.
@@ -77,7 +77,7 @@ $$\parte{r}{b_0+b_1x}\ \pm\ t\,s\sqrt{\parte{d}{1}+\parte{m}{\frac1n+\frac{(x-\b
 @ **Is there really a link?** With $\beta_1=0$ the ratio $t=\tfrac{b_1}{\operatorname{es}(b_1)}$ follows Student's law with $n-2$ degrees. For the geyser $t=\tfrac{11.03}{0.755}\approx 14.6$: no doubt. The interval says more: every minute of eruption brings from $9.5$ to $12.6$ minutes of waiting.
 **Fuori dai dati.** Le fasce si allargano con $(x-\bar x)^2$ e continuano a supporre che la retta prosegua dritta. Un'eruzione di otto minuti, mai vista, avrebbe un'attesa prevista di $121\pm 13$ minuti: una precisione che riguarda la formula, e nessuno sa se riguarda il geyser.
 @ **Outside the data.** The bands widen with $(x-\bar x)^2$ and go on supposing that the line continues straight. An eruption of eight minutes, never seen, would have a predicted wait of $121\pm 13$ minutes: a precision that concerns the formula, and nobody knows whether it concerns the geyser.
-::: approfondimento Un geyser che cambia abitudini ¦ A geyser that changes habits
+::: approfondimento Variazioni di Old Faithful nel tempo ¦ Changes of Old Faithful over time
 I ranger di Yellowstone annunciano davvero l'ora della prossima eruzione guardando quanto è durata l'ultima. La loro regola è cambiata nel tempo. Alla fine degli anni trenta l'intervallo medio era di circa $66$ minuti; oggi supera i novanta. I terremoti della zona hanno modificato i condotti sotterranei e il geyser si è adattato. La retta calcolata su dati degli anni ottanta è ancora la migliore per quel periodo di osservazione, e sbaglia di molto per un visitatore di oggi. L'intervallo di previsione vale finché vale il modello, e il modello ha una data di scadenza che nessuna formula stampa.
 @ The Yellowstone rangers really do announce the time of the next eruption by looking at how long the last one lasted. Their rule has changed over time. At the end of the nineteen-thirties the mean interval was about $66$ minutes; today it exceeds ninety. The earthquakes of the area have modified the underground conduits and the geyser has adapted. The line calculated on data from the nineteen-eighties is still the best for that period of observation, and is very wrong for a visitor of today. The prediction interval holds as long as the model holds, and the model has an expiry date that no formula prints.
 :::
@@ -91,7 +91,7 @@ I ranger di Yellowstone annunciano davvero l'ora della prossima eruzione guardan
 @ **A new datum.** Its deviation $\varepsilon$ is independent of the data used for the line and brings another $\sigma^2$: the variance of the prediction error is $\sigma^2\left(1+\tfrac1n+\tfrac{(x-\bar x)^2}{S_{xx}}\right)$. $\square$
 
 # esempi
-::: esempio Cinque punti a mano ¦ Five points by hand
+::: esempio Retta dei minimi quadrati per cinque punti ¦ Least-squares line for five points
 I punti sono $(1,2),(2,4),(3,5),(4,4),(5,5)$. Trovare la retta e l'intervallo al $95\%$ per la pendenza, con $t_3=3{,}18$.
 @ The points are $(1,2),(2,4),(3,5),(4,4),(5,5)$. Find the line and the interval at $95\%$ for the slope, with $t_3=3.18$.
 **La retta.** $\bar x=3$, $\bar y=4$, $S_{xx}=10$, somma dei prodotti $6$: $b_1=0{,}6$, $b_0=2{,}2$.
@@ -101,7 +101,7 @@ I punti sono $(1,2),(2,4),(3,5),(4,4),(5,5)$. Trovare la retta e l'intervallo al
 **L'intervallo.** $\operatorname{es}=\tfrac{0{,}89}{\sqrt{10}}\approx 0{,}28$: $0{,}6\pm 0{,}9$, da $-0{,}3$ a $1{,}5$. Con cinque punti una pendenza che all'occhio pare evidente è compatibile con zero.
 @ **The interval.** $\operatorname{es}=\tfrac{0.89}{\sqrt{10}}\approx 0.28$: $0.6\pm 0.9$, from $-0.3$ to $1.5$. With five points a slope that looks evident to the eye is compatible with zero.
 :::
-::: esempio Che cosa dire al visitatore ¦ What to tell the visitor
+::: esempio Previsioni con incertezza ¦ Predictions with uncertainty
 Dopo un'eruzione di due minuti, e dopo una di quattro e mezzo, quando conviene essere pronti?
 @ After an eruption of two minutes, and after one of four and a half, when should one be ready?
 **Due minuti.** $33{,}2+22{,}1=55{,}3$, con fascia larga $\pm 11{,}3$: fra $44$ e $67$ minuti.
@@ -142,21 +142,21 @@ Il numero $2{,}306$ è il moltiplicatore di Student con otto gradi di libertà, 
 @ The number $2.306$ is Student's multiplier with eight degrees of freedom, ten data minus two.
 
 # errori
-::: errore Usare la fascia stretta per una previsione ¦ Using the narrow band for a prediction
+::: errore Fascia della media usata per previsioni ¦ Mean band used for predictions
 Un grafico con la retta e una sottile striscia attorno fa pensare che i nuovi dati cadranno lì. Quella striscia riguarda la media. Per un singolo caso serve la fascia larga.
 @ A chart with the line and a thin strip around it suggests that new data will fall there. That strip concerns the mean. For a single case we need the wide band.
 :::
-::: errore Prolungare la retta ¦ Extending the line
+::: errore Estrapolazione della retta ¦ Extrapolation of the line
 Una pianta che cresce due centimetri al giorno per un mese arriverebbe a sette metri in un anno. Fuori dall'intervallo delle $x$ osservate il modello è un'ipotesi priva di dati.
 @ A plant that grows two centimetres a day for a month would reach seven metres in a year. Outside the range of the observed $x$ the model is a hypothesis without data.
 :::
-::: errore Confondere pendenza ripida e legame certo ¦ Confusing a steep slope with a certain link
+::: errore Pendenza confusa con forza del legame ¦ Slope confused with strength of the relationship
 La pendenza dipende dalle unità: in secondi sarebbe sessanta volte più piccola. Quanto il legame sia sicuro lo dice il rapporto fra la pendenza e il suo errore.
 @ The slope depends on the units: in seconds it would be sixty times smaller. How secure the link is comes from the ratio between the slope and its error.
 :::
 
 # esercizi
-::: esercizio Leggere un risultato ¦ Reading a result [base]
+::: esercizio Interpretazione di una retta stimata ¦ Interpretation of a fitted line [base]
 Per $27$ appartamenti, prezzo in migliaia di euro $=40+2{,}8\times$ superficie in metri quadri, con errore standard della pendenza $0{,}35$ e $t_{25}=2{,}06$. Trova l'intervallo per la pendenza e spiegala in parole.
 @ For $27$ flats, price in thousands of euros $=40+2.8\times$ area in square metres, with standard error of the slope $0.35$ and $t_{25}=2.06$. Find the interval for the slope and explain it in words.
 >>> soluzione
@@ -166,7 +166,7 @@ Per $27$ appartamenti, prezzo in migliaia di euro $=40+2{,}8\times$ superficie i
 **In parole.** Fra due appartamenti che differiscono di un metro quadro, il prezzo medio differisce di una cifra fra $2100$ e $3500$ euro.
 @ **In words.** Between two flats that differ by one square metre, the mean price differs by a figure between $2100$ and $3500$ euros.
 :::
-::: esercizio Dove misurare ¦ Where to measure [base]
+::: esercizio Progetto delle misure per una pendenza ¦ Design of the measurements for a slope [base]
 Puoi fare quattro misure per stimare una pendenza, con $x$ fra $0$ e $10$. Confronta $S_{xx}$ per le scelte $4,5,5,6$; $0,3,7,10$; $0,0,10,10$. Quale dà l'errore più piccolo, e che cosa nasconde?
 @ You can take four measurements to estimate a slope, with $x$ between $0$ and $10$. Compare $S_{xx}$ for the choices $4,5,5,6$; $0,3,7,10$; $0,0,10,10$. Which gives the smallest error, and what does it hide?
 >>> soluzione
@@ -179,7 +179,7 @@ Puoi fare quattro misure per stimare una pendenza, con $x$ fra $0$ e $10$. Confr
 **Il rovescio.** Con due soli valori di $x$ una curva passa inosservata. La seconda è un compromesso ragionevole.
 @ **The drawback.** With only two values of $x$ a curve goes unnoticed. The second is a reasonable compromise.
 :::
-::: esercizio Le due fasce, a mano ¦ The two bands, by hand [medio]
+::: esercizio Calcolo delle due fasce ¦ Computation of the two bands [medio]
 Per i cinque punti dell'esempio calcola al $95\%$ la fascia della media e quella di un dato nuovo in $x=3$ e in $x=5$.
 @ For the five points of the example calculate at $95\%$ the band of the mean and that of a new datum at $x=3$ and at $x=5$.
 >>> soluzione
@@ -189,7 +189,7 @@ Per i cinque punti dell'esempio calcola al $95\%$ la fascia della media e quella
 **In $x=5$.** $\tfrac15+\tfrac4{10}=0{,}6$: media $5{,}2\pm 2{,}20$, dato nuovo $5{,}2\pm 3{,}60$.
 @ **At $x=5$.** $\tfrac15+\tfrac4{10}=0.6$: mean $5.2\pm 2.20$, new datum $5.2\pm 3.60$.
 :::
-::: esercizio Pendenza e correlazione ¦ Slope and correlation [medio]
+::: esercizio Relazione fra statistica $t$ e correlazione ¦ Relation between the $t$ statistic and correlation [medio]
 Mostra che $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$, con $r$ la correlazione. Verificalo per i cinque punti, con $r^2=0{,}6$.
 @ Show that $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$, with $r$ the correlation. Check it for the five points, with $r^2=0.6$.
 >>> soluzione
@@ -202,7 +202,7 @@ Mostra che $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^
 **I numeri.** $\sqrt{\tfrac{0{,}6\cdot 3}{0{,}4}}\approx 2{,}12$, uguale a $\tfrac{0{,}6}{0{,}283}$.
 @ **The numbers.** $\sqrt{\tfrac{0.6\cdot 3}{0.4}}\approx 2.12$, equal to $\tfrac{0.6}{0.283}$.
 :::
-::: esercizio Leggere al contrario ¦ Reading backwards [avanzato]
+::: esercizio Regressione inversa ¦ Inverse regression [avanzato]
 Con i dati del geyser si vuole stimare quanto era durata l'eruzione sapendo che l'attesa è stata di $80$ minuti. Un compagno risolve $80=33{,}2+11{,}0\,x$; un altro calcola la retta di $x$ su $y$. Con $r^2=0{,}849$, quale pendenza ha la seconda, scritta come $y$ in funzione di $x$? Quale serve qui?
 @ With the geyser data we want to estimate how long the eruption had lasted knowing that the wait was $80$ minutes. One classmate solves $80=33.2+11.0\,x$; another calculates the line of $x$ on $y$. With $r^2=0.849$, what slope does the second have, written as $y$ as a function of $x$? Which is needed here?
 >>> soluzione
@@ -217,7 +217,7 @@ Con i dati del geyser si vuole stimare quanto era durata l'eruzione sapendo che 
 :::
 
 # domande
-::: domanda Più dati ¦ More data
+::: domanda Ampiezza delle fasce e numerosità ¦ Width of the bands and sample size
 Raccogliendo quattrocento eruzioni, che cosa accade alle due fasce attorno alla retta?
 @ Collecting four hundred eruptions, what happens to the two bands around the line?
 ( ) Si stringono entrambe di circa tre volte. | La larga contiene l'uno sotto radice, che resta.
@@ -227,7 +227,7 @@ Raccogliendo quattrocento eruzioni, che cosa accade alle due fasce attorno alla 
 ( ) Nessuna cambia: la pendenza è già certa. | Certo è il segno; il valore si precisa ancora.
 @ Neither changes: the slope is already certain. | The sign is certain; the value can still be sharpened.
 :::
-::: domanda Una pendenza dubbia ¦ A doubtful slope
+::: domanda Intervallo di una pendenza che contiene zero ¦ Interval of a slope containing zero
 La pendenza è $0{,}9$ con intervallo $[-0{,}1;\ 1{,}9]$. Che cosa si scrive?
 @ The slope is $0.9$ with interval $[-0.1;\ 1.9]$. What do we write?
 (x) «I dati suggeriscono una crescita e sono compatibili anche con nessuna; servono altre osservazioni.» | Dice insieme la stima e quanto è incerta.
@@ -237,7 +237,7 @@ La pendenza è $0{,}9$ con intervallo $[-0{,}1;\ 1{,}9]$. Che cosa si scrive?
 ( ) «Fra $x$ e $y$ manca ogni legame.» | L'intervallo ammette anche legami forti.
 @ “There is no link at all between $x$ and $y$.” | The interval also admits strong links.
 :::
-::: domanda La vita della fascia ¦ The waist of the band
+::: domanda Punto di massima precisione della retta ¦ Point of maximum precision of the line
 Perché la fascia della media è più stretta sopra $\bar x$?
 @ Why is the band of the mean narrowest above $\bar x$?
 (x) Lì un errore sulla pendenza non sposta la retta. | La retta passa sempre per $(\bar x,\bar y)$ e ruota attorno a quel punto.

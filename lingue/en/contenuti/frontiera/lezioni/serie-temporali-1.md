@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Consumption collapses, perhaps
+::: problema Gas consumption and seasonality
 In the third quarter of $1967$ the United Kingdom consumed $112$ million therms of gas, against $176$ in the second: $36\%$ less. A headline would say “consumption collapses”. And yet in those years consumption was growing. What must be removed from the number to know how things were really going?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many quarters to average
+::: previsione Width of a moving average
 To bring out the trend every value is replaced with the mean of its neighbours. The data are quarterly. How many quarters is it best to average?
 ( ) Two, to stay close to the data.
 ( ) Three, because an odd number has a centre.
@@ -80,7 +80,7 @@ The **seasonally adjusted** value is $y_t-S_t$. It is what statistical institute
 | a sudden step | something has changed: method, law, definition |
 | a remainder that waves for long above and then below zero | there is [memory](unit:serie-temporali-2) between neighbouring observations |
 
-::: approfondimento The breathing of the planet
+::: approfondimento Keeling curve
 In March $1958$ Charles David Keeling began to measure the carbon dioxide in the air on the volcano Mauna Loa, in Hawaii. The first year he found a wave: the value falls from May to September, when the forests of the northern hemisphere grow, and rises again in winter. The second year the wave was the same and slightly higher. Since then the season has stayed at about $6$ parts per million, while the trend has passed from $315$ to over $420$. A short series would have shown only the breathing of the forests. A long one was needed, kept alive for decades against budget cuts, to see the other story.
 :::
 
@@ -94,7 +94,7 @@ In March $1958$ Charles David Keeling began to measure the carbon dioxide in the
 
 ## Worked examples {#esempi}
 
-::: esempio Two years by hand
+::: esempio Decomposition of a quarterly series
 Decompose the quarterly series $10,14,8,12,14,18,12,16$.
 
 **The trend.** At the third quarter: $\tfrac14(5+14+8+12+7)=11.5$. Then $12.5;\ 13.5;\ 14.5$: it grows by one per quarter.
@@ -104,7 +104,7 @@ Decompose the quarterly series $10,14,8,12,14,18,12,16$.
 **The remainder.** Zero everywhere: the series was a line plus a cycle.
 :::
 
-::: esempio The headline to be corrected
+::: esempio Seasonally adjusted data
 Rewrite the news of the third quarter of $1967$ with the seasonally adjusted data, and compare it with the same quarter of the year before, $102.5$.
 
 **Seasonally adjusted.** $176.1-10.9=165.2$ and $112.1+43.4=155.5$: $-6\%$.
@@ -143,21 +143,21 @@ The largest remainder falls in the first quarters, when the season was less wide
 
 ## Common mistakes {#errori}
 
-::: errore Comparing neighbouring months without removing the season
+::: errore Consecutive months compared without adjustment
 Ice cream sales down in October, unemployment up in January: it happens every year. We compare with the same month of the year before, or use seasonally adjusted data.
 :::
 
-::: errore Reading the trend up to the last day
+::: errore Trend at the ends of the series
 The centred moving average stops before the edges. The methods that extend it to today must guess the missing data, and revise it when they arrive. The turning point announced on the last point is often an effect of this.
 :::
 
-::: errore Seeing cycles in smoothed noise
+::: errore Cycles produced by smoothing
 The moving average of pure noise produces slow and regular waves. Before giving them a name we check whether they also appear with another method.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Adjusting two months [base]
+::: esercizio Seasonal adjustment of two months [base]
 A shop sells $240$ in December and $150$ in January. The season is worth $+80$ in December and $-20$ in January. Net of the calendar, did sales rise or fall?
 >>> soluzione
 **The values.** $240-80=160$ and $150+20=170$.
@@ -165,7 +165,7 @@ A shop sells $240$ in December and $150$ in January. The season is worth $+80$ i
 **The answer.** They rose, by about $6\%$, while the raw numbers show a fall of $37\%$.
 :::
 
-::: esercizio A week of visits [base]
+::: esercizio Moving average of period seven [base]
 The daily visits to a site have a weekly cycle. How many days must the moving average contain? Is the trick of the half weights needed? How many values of the trend are missing with $30$ days of data?
 >>> soluzione
 **The window.** Seven days, an odd number: no half weights.
@@ -173,7 +173,7 @@ The daily visits to a site have a weekly cycle. How many days must the moving av
 **The edges.** Three values are missing at the beginning and three at the end: $24$ remain.
 :::
 
-::: esercizio The difference over a year [medio]
+::: esercizio Seasonal difference [medio]
 Let $y_t=a+bt+S_t+R_t$ with $S$ of period $s$. Calculate $y_t-y_{t-s}$. What has disappeared, what remains, and what happens to the variance of the noise?
 >>> soluzione
 **The calculation.** $bs+(S_t-S_{t-s})+(R_t-R_{t-s})=bs+R_t-R_{t-s}$.
@@ -183,7 +183,7 @@ Let $y_t=a+bt+S_t+R_t$ with $S$ of period $s$. Calculate $y_t-y_{t-s}$. What has
 **The noise.** With independent remainders the variance doubles: it is the price of the method, and explains why yearly changes jump about.
 :::
 
-::: esercizio Additive or multiplicative [medio]
+::: esercizio Additive model and multiplicative model [medio]
 In $1949$ the passengers of international flights go from $104$ to $148$ thousand per month, in $1960$ from $390$ to $622$. Which decomposition is best? Check with the difference and the ratio between maximum and minimum.
 >>> soluzione
 **The differences.** $44$ and $232$: five times as much.
@@ -193,7 +193,7 @@ In $1949$ the passengers of international flights go from $104$ to $148$ thousan
 **The choice.** Multiplicative, that is additive on the logarithms. The ratio also grows a little: people travelled more and more in summer.
 :::
 
-::: esercizio Waves born of nothing [avanzato]
+::: esercizio Autocorrelation induced by a moving average [avanzato]
 The $e_t$ are independent noise with variance $\sigma^2$, and $m_t=\tfrac{e_{t-1}+e_t+e_{t+1}}3$. Calculate the covariance between $m_t$ and $m_{t+1}$, $m_{t+2}$, $m_{t+3}$ and the correlations. What does someone looking at the chart of $m$ see?
 >>> soluzione
 **The common terms.** $m_t$ and $m_{t+1}$ share two, $m_{t+2}$ one, $m_{t+3}$ none. Covariances $\tfrac{2\sigma^2}9$, $\tfrac{\sigma^2}9$, $0$; variance $\tfrac{3\sigma^2}9$.
@@ -205,21 +205,21 @@ The $e_t$ are independent noise with variance $\sigma^2$, and $m_t=\tfrac{e_{t-1
 
 ## Did you get it? {#domande}
 
-::: domanda What is news
+::: domanda Seasonal peak and news
 An airport announces a record number of passengers in August. The trend has been growing for years and August is always the highest month. In which part of the decomposition do we look for the news?
 ( ) In the season. | August is the maximum every year.
 ( ) In the trend. | If it has been growing for years, the record of every August was expected.
 (x) In the remainder. | It is the part that calendar and usual growth leave without explanation.
 :::
 
-::: domanda The wrong window
+::: domanda Window different from the period
 With monthly data and a yearly cycle a moving average of ten months is used. What do we see in the trend?
 ( ) The same as with twelve months, slightly rougher. | Two months would always be missing, different ones each time.
 (x) A residual yearly wave. | The season cancels only if the window contains whole cycles.
 ( ) A line. | It would be if the series had no curves.
 :::
 
-::: domanda Shuffling the cards
+::: domanda Importance of time order
 What stays the same if the thirty-two quarters are shuffled at random?
 ( ) The season. | Every place of the cycle would receive any quarters.
 ( ) The trend. | It would become an almost flat line with random undulations.
